@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-demo/
+desktop/web-dist/
+desktop/bin/
+desktop/obj/
+*.tgz
+*.tsbuildinfo
+.env
+.env.*
+.wrangler/
+*.log

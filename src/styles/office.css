@@ -1,0 +1,28 @@
+/* Hanabok Office — 제품 루트 범위 디자인 토큰 및 기본 스타일
+ * 호스트 앱의 전역 글꼴/색상/버튼 스타일을 덮어쓰지 않도록 .hanabok-office-root 하위로 제한한다.
+ */
+.hanabok-office-root {
+  --hanabok-forest: #166349;
+  --hanabok-paper: #fff7eb;
+  --hanabok-marigold: #f49a32;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  color: #182e25;
+}
+
+.hanabok-office-root h1,
+.hanabok-office-root h2,
+.hanabok-office-root h3 {
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.hanabok-office-root button:not(:disabled) {
+  cursor: pointer;
+}
+
+.hanabok-office-root button:focus-visible {
+  outline: 3px solid var(--hanabok-forest);
+  outline-offset: 2px;
+}
