@@ -12,7 +12,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/office.css"
+    "./styles.css": "./dist/office.css",
+    "./fonts/*": "./dist/fonts/*"
   },
   "files": [
     "dist",

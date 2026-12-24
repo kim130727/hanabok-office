@@ -1,3 +1,76 @@
+/* Hanabok Office — 김정철서체 (고딕 / 명조 / 스크립트) */
+@font-face {
+  font-family: "KimjungchulGothic";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulGothic-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulGothic";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulGothic-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulGothic";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulGothic-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulMyungjo";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulMyungjo-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulMyungjo";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulMyungjo-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulMyungjo";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulMyungjo-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulScript";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulScript-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulScript";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulScript-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimjungchulScript";
+  src: url("../../font/Kimjungchul_Font/otf/KimjungchulScript-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Hanabok Office — 제품 루트 범위 디자인 토큰 및 기본 스타일
  * 호스트 앱의 전역 글꼴/색상/버튼 스타일을 덮어쓰지 않도록 .hanabok-office-root 하위로 제한한다.
  */
@@ -5,7 +78,7 @@
   --hanabok-forest: #166349;
   --hanabok-paper: #fff7eb;
   --hanabok-marigold: #f49a32;
-  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "KimjungchulGothic", "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: -0.02em;
   color: #182e25;
 }

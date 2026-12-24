@@ -1,7 +1,36 @@
+import { copyFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+
+const FONT_OTF_DIR = resolve(__dirname, "font/Kimjungchul_Font/otf");
+
+/**
+ * Vite 라이브러리 모드(build.lib)는 기본적으로 CSS url() 에셋을 base64로 인라인한다.
+ * 대용량 한글 OTF 폰트가 dist/office.css에 인라인되는 것을 막고 dist/fonts/로 분리 복사한다.
+ */
+function externalizeOfficeFonts(): Plugin {
+  return {
+    name: "hanabok-externalize-office-fonts",
+    enforce: "pre",
+    transform(code, id) {
+      if (id.replace(/\\/g, "/").endsWith("/src/styles/office.css")) {
+        return code.replaceAll("../../font/Kimjungchul_Font/otf/", "./fonts/");
+      }
+      return null;
+    },
+    writeBundle() {
+      const outFontsDir = resolve(__dirname, "dist/fonts");
+      mkdirSync(outFontsDir, { recursive: true });
+      for (const file of readdirSync(FONT_OTF_DIR)) {
+        if (file.endsWith(".otf")) {
+          copyFileSync(resolve(FONT_OTF_DIR, file), resolve(outFontsDir, file));
+        }
+      }
+    },
+  };
+}
 
 const EXTERNAL_PACKAGES = [
   "react",
@@ -32,7 +61,7 @@ function isExternal(id: string): boolean {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [externalizeOfficeFonts(), react(), tailwindcss()],
   // Keep each BetterOffice WASM worker URL relative to its package during dev.
   optimizeDeps: {
     exclude: [

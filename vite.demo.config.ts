@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   root: resolve(__dirname, "demo"),
-  publicDir: false,
+  publicDir: resolve(__dirname, "demo/public"),
   plugins: [react(), tailwindcss()],
   // Keep each BetterOffice WASM worker URL relative to its package during dev.
   optimizeDeps: {
