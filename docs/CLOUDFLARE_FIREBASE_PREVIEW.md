@@ -18,7 +18,7 @@ Cloudflare Pages 프로젝트 생성 시 아래 값을 입력합니다.
 | **Build output directory** | `dist-demo` |
 | **Node.js version** | `20` 이상 |
 
-`demo/public/_headers`와 `demo/public/_redirects`가 `dist-demo/`로 자동 복사되어 WASM MIME 타입, 김정철서체 OTF 캐시, SPA 라우팅이 적용됩니다.
+`demo/public/_headers`가 `dist-demo/`로 자동 복사되어 WASM MIME 타입과 김정철서체 OTF 캐시가 적용됩니다.
 
 ## 3. 환경 변수 설정 (Firebase 연결)
 
