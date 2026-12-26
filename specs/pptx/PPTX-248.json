@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-248",
+  "title": "개체 대체 텍스트 검사",
+  "scope": "PPTX 슬라이드 내 그림(<p:pic>) 개체의 접근성 대체 텍스트(p:cNvPr descr 속성) 누락 여부 자동 진단",
+  "out_of_scope": ["도형/차트 전체 자동 AI 대체 텍스트 생성"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.12 cNvPr (descr attribute)",
+      "qnames": ["p:pic", "p:cNvPr"],
+      "parts": ["ppt/slides/slide*.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["scan all slide*.xml for <p:pic> elements", "flag entries with missing or empty descr attribute"],
+  "ensure": ["accurate_totalImages_and_missingAltCount_reported"],
+  "failures": { "no_images": "return_zero_counts_safely" },
+  "io": { "formats": [".pptx"], "import": true, "export": false, "roundtrip": "read-only audit" },
+  "tests": ["pptxOutline_auditPptxAltText_flags_images_missing_descr"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts", "src/components/PptxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

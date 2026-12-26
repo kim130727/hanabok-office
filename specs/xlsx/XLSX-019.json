@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-019",
+  "title": "행 숨기기",
+  "scope": "숨김 처리된 행·열(hidden='1')을 데이터 손실 없이 일괄 표시 복원(unhideAllRowsAndColumns)",
+  "out_of_scope": ["개별 행 컨텍스트 메뉴 우클릭 숨기기(엔진 확장 예정)"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.73 row / §18.3.1.13 col (hidden attribute)",
+      "qnames": ["row", "col"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "action": "unhideAllRowsAndColumns" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["clear hidden flag on all rows and columns while preserving cell data"],
+  "ensure": ["hidden_rows_and_cols_restored", "all_cell_values_intact"],
+  "failures": { "no_hidden_rows": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve all row data" },
+  "tests": ["xlsxTransform_autoFitColumns_and_unhideAll_work_cleanly"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -6,9 +6,11 @@ import { resolveMetricCompatFace } from "@betteroffice/fonts";
 import { FileDown, ListTree, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
+  auditPptxAltText,
   exportPptxOutlineScript,
   extractPptxOutline,
   parseSlideRange,
+  type PptxAltTextAudit,
   type PptxSlideOutlineItem,
 } from "../adapters/office/pptxOutline";
 import {
@@ -125,10 +127,11 @@ export default function PptxEditorPanel({
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesSlides, setNotesSlides] = useState<Array<{ id: string; index: number }>>([]);
   const [selectedNoteSlideId, setSelectedNoteSlideId] = useState("");
-  // PPTX-249/250: 슬라이드 개요 보기 및 텍스트 검색 팝오버
+  // PPTX-249/250/248: 슬라이드 개요 보기, 텍스트 검색 및 대체 텍스트 접근성 검사
   const [outlineOpen, setOutlineOpen] = useState(false);
   const [outlineItems, setOutlineItems] = useState<PptxSlideOutlineItem[]>([]);
   const [outlineQuery, setOutlineQuery] = useState("");
+  const [altAudit, setAltAudit] = useState<PptxAltTextAudit | null>(null);
   const [noteText, setNoteText] = useState("");
   const [savingNote, setSavingNote] = useState(false);
 
@@ -524,7 +527,13 @@ export default function PptxEditorPanel({
                     try {
                       const bytes = await editorApiRef.current?.save();
                       if (bytes) {
-                        setOutlineItems(await extractPptxOutline(new Uint8Array(bytes)));
+                        const u8 = new Uint8Array(bytes);
+                        const [items, audit] = await Promise.all([
+                          extractPptxOutline(u8),
+                          auditPptxAltText(u8),
+                        ]);
+                        setOutlineItems(items);
+                        setAltAudit(audit);
                       }
                     } catch {
                       // ignore
@@ -584,6 +593,19 @@ export default function PptxEditorPanel({
                     placeholder="슬라이드 텍스트 검색..."
                     className="w-full px-2 py-1 rounded border border-slate-200 text-xs"
                   />
+                  {altAudit && altAudit.totalImages > 0 && (
+                    <div
+                      className={`px-2 py-1 rounded text-[11px] ${
+                        altAudit.missingAltCount > 0
+                          ? "bg-amber-50 text-amber-800 border border-amber-200"
+                          : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      }`}
+                    >
+                      {altAudit.missingAltCount > 0
+                        ? `접근성 안내: 그림 ${altAudit.totalImages}개 중 ${altAudit.missingAltCount}개에 대체 텍스트 누락`
+                        : `접근성 양호: 그림 ${altAudit.totalImages}개 모두 대체 텍스트 포함`}
+                    </div>
+                  )}
                   <div className="space-y-1.5">
                     {outlineItems
                       .filter((it) => {

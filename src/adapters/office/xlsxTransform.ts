@@ -18,6 +18,8 @@ export type XlsxTransformAction =
   | { kind: "trimWhitespace" }
   | { kind: "removeEmptyRows" }
   | { kind: "appendSummaryRow" }
+  | { kind: "autoFitColumns" }
+  | { kind: "unhideAllRowsAndColumns" }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -272,6 +274,29 @@ export async function transformXlsxWorkbook(
           cell.numFmt = "#,##0";
         }
       }
+    }
+  } else if (action.kind === "autoFitColumns") {
+    const colCount = Math.max(1, ws.columnCount);
+    for (let c = 1; c <= colCount; c++) {
+      let maxWidth = 10;
+      ws.eachRow({ includeEmpty: false }, (row) => {
+        const text = String(comparableCellValue(row.getCell(c).value) ?? "");
+        // 한글(전각)은 영문 대비 1.8배 폭으로 계산
+        let width = 0;
+        for (const ch of text) {
+          width += /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(ch) ? 1.8 : 1;
+        }
+        if (width + 4 > maxWidth) maxWidth = width + 4;
+      });
+      ws.getColumn(c).width = Math.min(48, Math.ceil(maxWidth));
+    }
+  } else if (action.kind === "unhideAllRowsAndColumns") {
+    ws.eachRow({ includeEmpty: true }, (row) => {
+      if (row.hidden) row.hidden = false;
+    });
+    for (let c = 1; c <= ws.columnCount; c++) {
+      const col = ws.getColumn(c);
+      if (col.hidden) col.hidden = false;
     }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {

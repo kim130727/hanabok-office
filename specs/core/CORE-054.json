@@ -1,0 +1,29 @@
+{
+  "id": "CORE-054",
+  "title": "버전 비교",
+  "scope": "버전 기록 드로어에서 이전 DOCX 스냅샷과 현재 버전 간의 비파괴 줄 단위 텍스트 변경(+추가/-삭제) 비교 표시",
+  "out_of_scope": ["바이너리 이미지 픽셀 차이 비교"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "VersionHistoryDrawer + docxStats.diffDocxPlainText"
+    }
+  ],
+  "input": { "previousSnapshot": "LocalRevisionSnapshot", "currentSnapshot": "LocalRevisionSnapshot" },
+  "require": ["both_snapshots_available_in_version_history"],
+  "behavior": ["decode base64 snapshots", "extract plain text and compute LCS diff without mutating either snapshot"],
+  "ensure": ["added_and_removed_lines_highlighted_accurately"],
+  "failures": { "missing_snapshot": "hide_compare_button_safely" },
+  "io": { "formats": [".docx"], "import": true, "export": false, "roundtrip": "read-only comparison" },
+  "tests": ["docxStats_diffDocxPlainText_identifies_added_and_removed_lines"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/VersionHistoryDrawer.tsx", "src/adapters/office/docxStats.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

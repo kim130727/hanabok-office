@@ -507,3 +507,40 @@ test("DOCX diffDocxPlainText identifies added, removed, and unchanged lines (DOC
   assert.equal(diff.removedCount, 1);
   assert.equal(diff.addedCount, 2);
 });
+
+test("XLSX transform auto-fits Korean column widths and unhides rows/columns (XLSX-018/019)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("자동맞춤");
+  ws.addRow(["긴 한글 부서명 헤더 테스트입니다", "금액"]);
+  const r2 = ws.addRow(["선교부", 100000]);
+  r2.hidden = true;
+  ws.getColumn(2).hidden = true;
+  const buf = new Uint8Array(await wb.xlsx.writeBuffer());
+
+  const fitted = await transformXlsxWorkbook(buf, { kind: "autoFitColumns" });
+  const unhidden = await transformXlsxWorkbook(fitted, { kind: "unhideAllRowsAndColumns" });
+  const rep = inspectOoxmlPackage(unhidden, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  assert.match(xml, /<cols>/, "XLSX-018: expected <cols> element with computed widths");
+  assert.doesNotMatch(xml, /hidden="1"/, "XLSX-019: expected hidden rows and columns restored");
+});
+
+test("PPTX alt-text auditor detects images missing descr attribute (PPTX-248)", async () => {
+  const { auditPptxAltText } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const syntheticPptx = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "ppt/slides/slide1.xml":
+      '<p:sld><p:cSld><p:spTree>' +
+      '<p:pic><p:nvPicPr><p:cNvPr id="2" name="Picture 1" descr="하나복 로고"/></p:nvPicPr></p:pic>' +
+      '<p:pic><p:nvPicPr><p:cNvPr id="3" name="Picture 2"/></p:nvPicPr></p:pic>' +
+      "</p:spTree></p:cSld></p:sld>",
+  });
+  const audit = await auditPptxAltText(new Uint8Array(syntheticPptx));
+  assert.equal(audit.totalImages, 2);
+  assert.equal(audit.missingAltCount, 1);
+  assert.equal(audit.issues[0].slideNumber, 1);
+  assert.equal(audit.issues[0].name, "Picture 2");
+});

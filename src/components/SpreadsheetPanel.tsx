@@ -470,6 +470,20 @@ export default function SpreadsheetPanel({
                     >
                       자동 합계 행
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "autoFitColumns" }, "열 너비 자동 맞춤")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      열 자동 맞춤
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "unhideAllRowsAndColumns" }, "숨긴 행·열 모두 표시")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      숨김 해제
+                    </button>
                   </div>
                 </div>
                 <div className="space-y-1">

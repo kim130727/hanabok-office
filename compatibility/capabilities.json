@@ -32,9 +32,9 @@
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 410,
+      "implemented": 400,
       "proposed": 390,
-      "unit-tested": 200
+      "unit-tested": 210
     }
   },
   "groups": [
@@ -1254,7 +1254,7 @@
       "ooxmlHints": "row,col,sheet,sheetData",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1270,9 +1270,11 @@
           "deleteColumns"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "행/열 삽입·삭제 리본 연결 완료"
+        "notes": "행/열 삽입·삭제, 한글 폭 기반 열 자동 맞춤(XLSX-018), 숨긴 행·열 일괄 해제(XLSX-019/020) 지원"
       },
       "featureCount": 10,
       "featureIds": [

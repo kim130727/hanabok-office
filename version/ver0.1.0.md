@@ -55,6 +55,10 @@
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 숫자 열 자동 합계(`=SUM(...)`) 행 삽입 및 시트 데이터 기반 **`차트`** 막대 미리보기 팝오버 추가.
   - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): PDF 내보내기 슬라이드 범위 입력(`예: 1-3, 5`) 지원(`parseSlideRange`).
   - [docxStats.ts](../src/adapters/office/docxStats.ts): 비파괴 줄 단위 LCS 문서 비교(`diffDocxPlainText`) 추가, 계약 4건 추가(총 **53건**, 구현률 **61.0%** · `unit-tested` **200**) 및 자동 테스트 **38건** 통과.
+- **DOCX 버전 비교 UI, XLSX 열 자동 맞춤·숨김 해제, PPTX 대체 텍스트 접근성 검사 (`CORE-054`, `XLSX-018/019`, `PPTX-248`)**:
+  - [VersionHistoryDrawer.tsx](../src/components/VersionHistoryDrawer.tsx): DOCX 이전 스냅샷과 현재 버전 간 인라인 변경 비교(`현재와 비교`, `+추가`/`-삭제`) UI 연결.
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 한글 폭(1.8x) 기반 **`열 자동 맞춤`**(`XLSX-018`) 및 **`숨김 해제`**(`XLSX-019/020`) 추가.
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): 그림 대체 텍스트(`descr`) 누락 검사(`auditPptxAltText`)를 `개요` 팝오버에 통합, 계약 4건 추가(총 **57건**, `unit-tested` **210**) 및 자동 테스트 **40건** 통과.
 
 ### 미확인 사항 및 다음 작업
 

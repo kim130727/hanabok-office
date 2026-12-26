@@ -218,3 +218,74 @@ export function parseSlideRange(rangeText: string, totalSlides: number): number[
   }
   return [...indices].sort((a, b) => a - b);
 }
+
+export interface PptxAltTextIssue {
+  slideNumber: number;
+  name: string;
+}
+
+export interface PptxAltTextAudit {
+  totalImages: number;
+  missingAltCount: number;
+  issues: PptxAltTextIssue[];
+}
+
+/**
+ * 슬라이드 내 그림(<p:pic>) 개체의 대체 텍스트(descr 속성) 누락 여부를 검사한다 (PPTX-248).
+ */
+export async function auditPptxAltText(pptxBytes: Uint8Array): Promise<PptxAltTextAudit> {
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return { totalImages: 0, missingAltCount: 0, issues: [] };
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  let totalImages = 0;
+  const issues: PptxAltTextIssue[] = [];
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+    const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    const m = name.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
+    if (!m) continue;
+    const slideNumber = Number(m[1]);
+    const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+    const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+    const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+    const raw = pptxBytes.subarray(dataStart, dataStart + compSize);
+    const xmlBytes = method === 0 ? raw : await inflateRawBytes(raw);
+    const xml = decoder.decode(xmlBytes);
+
+    const picRegex = /<p:pic\b[^>]*>([\s\S]*?)<\/p:pic>/g;
+    let pm: RegExpExecArray | null;
+    while ((pm = picRegex.exec(xml)) !== null) {
+      totalImages++;
+      const cNvPr = pm[1].match(/<p:cNvPr\b([^>]*?)\/?>/)?.[1] ?? "";
+      const objName = cNvPr.match(/\bname="([^"]*)"/)?.[1] ?? "그림";
+      const descr = cNvPr.match(/\bdescr="([^"]*)"/)?.[1]?.trim() ?? "";
+      if (!descr) {
+        issues.push({ slideNumber, name: decodeXmlEntities(objName) });
+      }
+    }
+  }
+
+  issues.sort((a, b) => a.slideNumber - b.slideNumber);
+  return { totalImages, missingAltCount: issues.length, issues };
+}

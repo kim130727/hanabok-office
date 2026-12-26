@@ -3,7 +3,7 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 53건
+- **상세 계약(Contract) 작성 수**: 57건
 - **기능 구현률 (참고 지표)**: 61% (610 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `implemented` | 410 | 41.0% |
+| `implemented` | 400 | 40.0% |
 | `proposed` | 390 | 39.0% |
-| `unit-tested` | 200 | 20.0% |
+| `unit-tested` | 210 | 21.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -42,6 +42,7 @@
 | `CORE-001` | OPC 패키지 검증 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-021` | 저장 단축키 | P0 | `adapter` | `implemented` | No |
 | `CORE-041` | dirty 표시 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-054` | 버전 비교 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-061` | 읽기 전용 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-066` | XML 안전 파싱 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-067` | ZIP 안전 처리 | P0 | `adapter` | `unit-tested` | No |
@@ -71,8 +72,11 @@
 | `PPTX-235` | 노트 인쇄 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-241` | 전체 슬라이드 PDF | P1 | `adapter` | `implemented` | No |
 | `PPTX-242` | 선택 슬라이드 PDF | P1 | `adapter` | `unit-tested` | No |
+| `PPTX-248` | 개체 대체 텍스트 검사 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-249` | 개요 보기 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-250` | 전체 텍스트 찾기·바꾸기 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-018` | 열 자동 맞춤 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-019` | 행 숨기기 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-021` | 시트 추가 | P0 | `native` | `unit-tested` | No |
 | `XLSX-025` | 시트 복제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-061` | 일반 형식 | P0 | `native` | `unit-tested` | No |

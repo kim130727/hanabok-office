@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 53,
+  "contractCount": 57,
   "implementationRate": 61,
   "verificationRate": 0,
   "counts": {
     "implemented": 610,
-    "unitTested": 200,
+    "unitTested": 210,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -35,9 +35,9 @@
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 410,
+    "implemented": 400,
     "proposed": 390,
-    "unit-tested": 200
+    "unit-tested": 210
   },
   "contracts": [
     {
@@ -60,6 +60,14 @@
       "id": "CORE-041",
       "title": "dirty 표시",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-054",
+      "title": "버전 비교",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false
@@ -297,6 +305,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-248",
+      "title": "개체 대체 텍스트 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-249",
       "title": "개요 보기",
       "priority": "P1",
@@ -308,6 +324,22 @@
       "id": "PPTX-250",
       "title": "전체 텍스트 찾기·바꾸기",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-018",
+      "title": "열 자동 맞춤",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-019",
+      "title": "행 숨기기",
+      "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false
