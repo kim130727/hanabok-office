@@ -1,0 +1,29 @@
+{
+  "id": "CORE-094",
+  "title": "Office 재열기",
+  "scope": "정식 Windows Microsoft Office 기준 환경에서 기준 픽스처 3종을 복구 경고 없이 재열기·검증하기 위한 Oracle 절차 및 게이트",
+  "out_of_scope": ["CI 클라우드 리눅스 서버에서 MS Office COM 자동화 실행"],
+  "priority": "P0",
+  "status": "specified",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "v2.0 Section 4.3 & verification/office-oracle/README.md"
+    }
+  ],
+  "input": { "fixtures": ["fixtures/docx/korean-official-doc.docx", "fixtures/xlsx/budget-summary.xlsx", "fixtures/pptx/worship-slides.pptx"] },
+  "require": ["windows_reference_office_installed", "opc_integrity_precheck_passed"],
+  "behavior": ["open golden fixtures in Word/Excel/PowerPoint", "verify zero repair warnings, font rendering, formula recalc, and print preview"],
+  "ensure": ["referenceOfficeBuild_recorded_before_verified_true"],
+  "failures": { "repair_warning_shown": "block_release_gate" },
+  "io": { "formats": [".docx", ".xlsx", ".pptx"], "import": true, "export": false, "roundtrip": "verified on reference Office" },
+  "tests": ["office_oracle_guide_and_golden_fixtures_exist"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["verification/office-oracle/README.md"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -383,10 +383,13 @@ export default function SpreadsheetPanel({
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[11px] font-semibold text-slate-500">인쇄 · CSV 데이터 (XLSX-353/371/378)</div>
+                  <div className="text-[11px] font-semibold text-slate-500">인쇄 · 보호 · CSV (XLSX-353~378)</div>
                   <div className="flex flex-wrap gap-1">
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "pageSetup", orientation: "landscape", fitToWidth: 1 }, "가로 · 1페이지 폭 맞춤")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">가로 1폭 맞춤</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "pageSetup", orientation: "portrait", fitToWidth: 1 }, "세로 · 1페이지 폭 맞춤")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">세로 1폭 맞춤</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "printTitleRows", rows: "1:1" }, "1행 제목 반복 인쇄")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">1행 반복 인쇄</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "sheetProtection", protected: true }, "시트 보호 설정")} className="px-2 py-1 rounded border border-slate-200 hover:bg-amber-50 text-amber-800">시트 보호</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "sheetProtection", protected: false }, "시트 보호 해제")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">보호 해제</button>
                     <button type="button" onClick={() => csvInputRef.current?.click()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV 가져오기</button>
                     <button type="button" onClick={() => void handleExportCsv()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV 내보내기</button>
                   </div>

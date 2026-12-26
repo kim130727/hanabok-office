@@ -13,6 +13,8 @@ export type XlsxTransformAction =
   | { kind: "conditionalHighlight"; rule: "negativeOrExcess" | "clear" }
   | { kind: "duplicateSheet" }
   | { kind: "dataValidationList"; colIndex: number; options: string[]; hasHeader?: boolean }
+  | { kind: "printTitleRows"; rows: string | null }
+  | { kind: "sheetProtection"; protected: boolean }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -190,6 +192,23 @@ export async function transformXlsxWorkbook(
         errorTitle: "입력 제한",
         error: `허용 목록(${action.options.join(", ")})에서 선택해 주세요.`,
       };
+    }
+  } else if (action.kind === "printTitleRows") {
+    ws.pageSetup = {
+      ...ws.pageSetup,
+      printTitlesRow: action.rows ?? undefined,
+    };
+  } else if (action.kind === "sheetProtection") {
+    if (action.protected) {
+      await ws.protect("", {
+        selectLockedCells: true,
+        selectUnlockedCells: true,
+        formatCells: false,
+        insertRows: false,
+        deleteRows: false,
+      });
+    } else {
+      ws.unprotect();
     }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {

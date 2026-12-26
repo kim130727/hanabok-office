@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-363",
+  "title": "시트 보호",
+  "scope": "워크시트 보호(<sheetProtection>) 설정 및 해제 토글 직렬화",
+  "out_of_scope": ["사용자 지정 비밀번호 해시 암호화 UI"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.85 sheetProtection",
+      "qnames": ["sheetProtection"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "protected": "boolean" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["apply ws.protect() or ws.unprotect() and re-serialize valid SpreadsheetML"],
+  "ensure": ["protected_true_writes_sheetProtection_element", "protected_false_removes_sheetProtection"],
+  "failures": { "invalid_workbook": "throw_descriptive_error" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve sheetProtection element" },
+  "tests": ["xlsxTransform_printTitleRows_and_sheetProtection_toggle_cleanly"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

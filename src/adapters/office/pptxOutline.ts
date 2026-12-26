@@ -125,3 +125,66 @@ export async function extractPptxOutline(pptxBytes: Uint8Array): Promise<PptxSli
 
   return outline;
 }
+
+/**
+ * 슬라이드 개요와 발표자 노트(ppt/notesSlides/notesSlide*.xml)를 합쳐
+ * 발표 대본 Markdown으로 내보낸다 (PPTX-235).
+ */
+export async function exportPptxOutlineScript(pptxBytes: Uint8Array): Promise<string> {
+  const outline = await extractPptxOutline(pptxBytes);
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+
+  const notesByNum = new Map<number, string>();
+  if (eocd >= 0) {
+    const totalEntries = view.getUint16(eocd + 10, true);
+    let offset = view.getUint32(eocd + 16, true);
+    for (let i = 0; i < totalEntries; i++) {
+      if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+      const method = view.getUint16(offset + 10, true);
+      const compSize = view.getUint32(offset + 20, true);
+      const nameLen = view.getUint16(offset + 28, true);
+      const extraLen = view.getUint16(offset + 30, true);
+      const commentLen = view.getUint16(offset + 32, true);
+      const lfhOffset = view.getUint32(offset + 42, true);
+      const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+      offset += 46 + nameLen + extraLen + commentLen;
+
+      const m = name.match(/^ppt\/notesSlides\/notesSlide(\d+)\.xml$/i);
+      if (m) {
+        const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+        const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+        const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+        const raw = pptxBytes.subarray(dataStart, dataStart + compSize);
+        const xmlBytes = method === 0 ? raw : await inflateRawBytes(raw);
+        const noteLines = extractSlideTextsFromXml(decoder.decode(xmlBytes)).filter(
+          (l) => !/^\d+$/.test(l),
+        );
+        if (noteLines.length > 0) notesByNum.set(Number(m[1]), noteLines.join("\n"));
+      }
+    }
+  }
+
+  const sections = outline.map((item) => {
+    const lines = [`## 슬라이드 ${item.slideNumber}: ${item.title}`];
+    if (item.texts.length > 1) {
+      lines.push("", ...item.texts.slice(1).map((t) => `- ${t}`));
+    }
+    const note = notesByNum.get(item.slideNumber);
+    if (note) {
+      lines.push("", `> 발표자 노트: ${note}`);
+    }
+    return lines.join("\n");
+  });
+
+  return sections.join("\n\n") + "\n";
+}

@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-235",
+  "title": "노트 인쇄",
+  "scope": "슬라이드 개요와 발표자 노트(ppt/notesSlides/notesSlide*.xml)를 결합해 발표 대본 Markdown으로 내보내기",
+  "out_of_scope": ["PPTX notesMaster 레이아웃 그래픽 직접 PDF 렌더링"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "PresentationML notesSlide Text Extraction",
+      "qnames": ["p:notes", "a:p", "a:t"],
+      "parts": ["ppt/slides/slide*.xml", "ppt/notesSlides/notesSlide*.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["extract slide titles/bodies and matching notesSlide texts", "format as Markdown speaker script"],
+  "ensure": ["script_contains_slide_headings_and_speaker_notes"],
+  "failures": { "missing_notes": "export_slides_without_note_blocks" },
+  "io": { "formats": [".pptx", ".md"], "import": true, "export": true, "roundtrip": "export only" },
+  "tests": ["pptxOutline_exports_combined_slides_and_speaker_notes_script"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts", "src/components/PptxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

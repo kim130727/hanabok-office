@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 41,
-  "implementationRate": 58,
+  "contractCount": 45,
+  "implementationRate": 59,
   "verificationRate": 0,
   "counts": {
-    "implemented": 580,
-    "unitTested": 140,
+    "implemented": 590,
+    "unitTested": 160,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 440,
     "extend-engine": 50,
-    "adapter": 210,
+    "adapter": 220,
     "preserve-only": 50,
-    "unknown": 220,
+    "unknown": 210,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 440,
-    "proposed": 420,
-    "unit-tested": 140
+    "implemented": 430,
+    "proposed": 410,
+    "unit-tested": 160
   },
   "contracts": [
     {
@@ -94,6 +94,14 @@
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-094",
+      "title": "Office 재열기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "specified",
       "verified": false
     },
     {
@@ -241,6 +249,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-235",
+      "title": "노트 인쇄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-241",
       "title": "전체 슬라이드 PDF",
       "priority": "P1",
@@ -349,6 +365,22 @@
       "title": "인쇄 영역",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-358",
+      "title": "제목 행 반복",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-363",
+      "title": "시트 보호",
+      "priority": "P1",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },

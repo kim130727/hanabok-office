@@ -166,3 +166,25 @@ export async function exportDocxToMarkdown(docxBytes: Uint8Array): Promise<strin
   const xml = await readDocumentXmlFromZip(docxBytes);
   return xml ? extractMarkdownFromDocxXml(xml) : "";
 }
+
+/**
+ * `.docx` 바이너리를 순수 텍스트(.txt)로 추출한다.
+ */
+export async function exportDocxToPlainText(docxBytes: Uint8Array): Promise<string> {
+  const xml = await readDocumentXmlFromZip(docxBytes);
+  if (!xml) return "";
+  const lines: string[] = [];
+  const pRegex = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
+  let pm: RegExpExecArray | null;
+  while ((pm = pRegex.exec(xml)) !== null) {
+    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
+    const runs: string[] = [];
+    let tm: RegExpExecArray | null;
+    while ((tm = tRegex.exec(pm[1])) !== null) {
+      runs.push(decodeXmlEntities(tm[1]));
+    }
+    const line = runs.join("");
+    if (line.trim().length > 0) lines.push(line);
+  }
+  return lines.join("\n") + "\n";
+}

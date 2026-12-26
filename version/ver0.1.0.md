@@ -38,6 +38,11 @@
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 현재 시트 독립 복제(`XLSX-025`) 및 선택 열 상태 드롭다운 유효성 검사(`<dataValidation type="list">`, `XLSX-271`) 추가.
   - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): 전체 슬라이드 텍스트 개요 보기 및 실시간 키워드 검색 팝오버(`개요`) 추가.
   - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): DOCX → Markdown(`.md`) 원클릭 내보내기 추가, 계약 4건 추가(총 **41건**, 구현률 **58.0%**) 및 자동 테스트 **29건** 통과.
+- **XLSX 제목 행 반복·시트 보호, PPTX 발표 대본, DOCX TXT 및 Office Oracle 가이드 (`XLSX-358/363`, `PPTX-235`, `CORE-094`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 1행 제목 반복 인쇄(`_xlnm.Print_Titles`) 및 시트 보호/해제(`<sheetProtection>`) 토글 추가.
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): 슬라이드+발표자 노트 통합 대본(`.md`) 내보내기 추가.
+  - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): DOCX → 순수 텍스트(`.txt`) 내보내기 추가.
+  - [verification/office-oracle/README.md](../verification/office-oracle/README.md): Windows 정식 MS Office 기준 검증 체크리스트·승격 절차 정리, 계약 4건 추가(총 **45건**, 구현률 **59.0%**) 및 자동 테스트 **32건** 통과.
 
 ### 미확인 사항 및 다음 작업
 

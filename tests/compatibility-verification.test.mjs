@@ -407,3 +407,39 @@ test("DOCX Markdown exporter converts headings and bullet items cleanly", async 
   assert.match(md, /^# 하나복오피스 공문서 호환성 기준 문서/m);
   assert.match(md, /^- 항목 1:/m);
 });
+
+test("XLSX transform sets printTitleRows and toggles sheetProtection (XLSX-358/363)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const base = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+
+  const withTitles = await transformXlsxWorkbook(base, { kind: "printTitleRows", rows: "1:1" });
+  const titleReport = inspectOoxmlPackage(withTitles, "xlsx");
+  assert.equal(titleReport.ok, true, titleReport.errors.join("\n"));
+  assert.match(titleReport.readPartText("xl/workbook.xml") ?? "", /_xlnm\.Print_Titles/);
+
+  const locked = await transformXlsxWorkbook(withTitles, { kind: "sheetProtection", protected: true });
+  const lockedReport = inspectOoxmlPackage(locked, "xlsx");
+  assert.equal(lockedReport.ok, true, lockedReport.errors.join("\n"));
+  assert.match(lockedReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /<sheetProtection\b/);
+
+  const unlocked = await transformXlsxWorkbook(locked, { kind: "sheetProtection", protected: false });
+  const unlockedReport = inspectOoxmlPackage(unlocked, "xlsx");
+  assert.equal(unlockedReport.ok, true);
+  assert.doesNotMatch(unlockedReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /<sheetProtection\b/);
+});
+
+test("PPTX speaker script combines slides and notesSlides (PPTX-235)", async () => {
+  const { exportPptxOutlineScript } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const pptxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "pptx", "worship-slides.pptx"));
+  const script = await exportPptxOutlineScript(new Uint8Array(pptxBuf));
+  assert.match(script, /## 슬라이드 1:/);
+  assert.match(script, /> 발표자 노트:.*환영 인사/);
+});
+
+test("DOCX plain text exporter extracts clean Korean text", async () => {
+  const { exportDocxToPlainText } = await importTsModule("src/adapters/office/docxStats.ts");
+  const docxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx"));
+  const txt = await exportDocxToPlainText(new Uint8Array(docxBuf));
+  assert.match(txt, /하나복오피스 공문서 호환성 기준 문서/);
+  assert.match(txt, /2페이지: 쪽 나누기 이후 본문/);
+});

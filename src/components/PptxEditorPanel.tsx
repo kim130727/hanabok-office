@@ -5,7 +5,11 @@ import { PptxEditor, type PptxAsyncEditorApi } from "@betteroffice/pptx-react";
 import { resolveMetricCompatFace } from "@betteroffice/fonts";
 import { FileDown, ListTree, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
-import { extractPptxOutline, type PptxSlideOutlineItem } from "../adapters/office/pptxOutline";
+import {
+  exportPptxOutlineScript,
+  extractPptxOutline,
+  type PptxSlideOutlineItem,
+} from "../adapters/office/pptxOutline";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
@@ -524,13 +528,37 @@ export default function PptxEditorPanel({
                 <div className="absolute right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-80 max-h-80 overflow-y-auto text-xs space-y-2">
                   <div className="flex items-center justify-between pb-1 border-b border-slate-100">
                     <span className="font-bold text-slate-800">슬라이드 개요 ({outlineItems.length}장)</span>
-                    <button
-                      type="button"
-                      onClick={() => setOutlineOpen(false)}
-                      className="text-slate-400 hover:text-slate-600 text-[11px]"
-                    >
-                      닫기
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const bytes = await editorApiRef.current?.save();
+                            if (!bytes) return;
+                            const md = await exportPptxOutlineScript(new Uint8Array(bytes));
+                            const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+                            const link = document.createElement("a");
+                            link.href = url;
+                            link.download = `${doc.title.replace(/\.pptx$/i, "")}_대본.md`;
+                            link.click();
+                            setTimeout(() => URL.revokeObjectURL(url), 15000);
+                            setMessage("발표 대본(.md) 내보내기 완료");
+                          } catch (err) {
+                            reportError(err);
+                          }
+                        }}
+                        className="px-1.5 py-0.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[10px] font-medium"
+                      >
+                        대본(.md)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setOutlineOpen(false)}
+                        className="text-slate-400 hover:text-slate-600 text-[11px]"
+                      >
+                        닫기
+                      </button>
+                    </div>
                   </div>
                   <input
                     type="search"

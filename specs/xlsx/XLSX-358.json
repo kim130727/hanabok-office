@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-358",
+  "title": "제목 행 반복",
+  "scope": "다중 페이지 인쇄 시 1행 제목 행이 매 페이지 상단에 반복되도록 definedNames(_xlnm.Print_Titles) 직렬화",
+  "out_of_scope": ["복합 행+열 동시 반복 UI(XLSX-359)"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.2.5 definedName (_xlnm.Print_Titles)",
+      "qnames": ["definedNames", "definedName"],
+      "parts": ["xl/workbook.xml"]
+    }
+  ],
+  "input": { "rows": "string (e.g. '1:1') | null" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["set ws.pageSetup.printTitlesRow and serialize _xlnm.Print_Titles in xl/workbook.xml"],
+  "ensure": ["workbook_xml_contains_Print_Titles", "opc_integrity_passes"],
+  "failures": { "null_rows": "clear_printTitlesRow" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve _xlnm.Print_Titles" },
+  "tests": ["xlsxTransform_printTitleRows_and_sheetProtection_toggle_cleanly"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}
