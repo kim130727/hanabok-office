@@ -48,16 +48,13 @@ VITE_FIREBASE_COLLECTION_PREFIX=hanabok_office
 
 로컬에서 테스트할 때는 루트에 `.env.local` 파일을 만들어 위 값을 넣은 뒤 `npm run dev`로 확인합니다(`.env.*`는 `.gitignore`에 포함되어 커밋되지 않습니다).
 
-## 5. Firebase 콘솔 준비 사항 (Spark 무료 요금제)
+## 5. Firebase 콘솔 준비 사항 (Spark 무료 요금제 테스트용)
 
-1. **Firestore Database** 활성화 (프로덕션 모드 권장)
-2. **Firebase Authentication** 활성화
-   - **이메일/비밀번호** 로그인 활성화
-   - (선택) 빠른 프리뷰 체험을 원하면 **익명(Anonymous)** 로그인도 활성화
-3. **Firestore 보안 규칙 배포**
+1. **Firestore Database** 활성화
+2. **Firestore 보안 규칙 배포**
    - 저장소 루트의 [`firestore.rules`](../firestore.rules) 내용을 Firebase 콘솔 → Firestore Database → 규칙(Rules)에 붙여넣어 게시합니다.
-   - 규칙은 모든 읽기/쓰기에 `request.auth != null`을 요구하며, 개인 문서(`PRIVATE`) 및 문서 수정·삭제는 `owner_uid == request.auth.uid`인 소유자만 허용합니다.
-   - 청크 문서 크기는 900,000 B 이하로 검증해 1 MiB 제한 위반을 사전에 차단합니다.
-4. **주의 사항**
-   - 프리뷰 단계에서 실제 교회 데이터나 개인정보는 넣지 마세요.
+   - 별도 Firebase 로그인 없이 바로 로컬/프리뷰 테스트가 가능하도록 개방하되, Spark 무료 한도를 보호하기 위해 **문서당 최대 5 MiB**, **최대 10개 청크**, **청크당 900,000 B 이하**, 지정 컬렉션 외 전면 차단 규칙을 적용했습니다.
+   - (선택) 로그인 기능을 함께 테스트하고 싶다면 Firebase 콘솔 → Authentication에서 시작하기 후 이메일/익명 로그인을 활성화할 수 있습니다.
+3. **주의 사항**
+   - 프리뷰/테스트 단계이므로 실제 교회 데이터나 개인정보는 넣지 마세요.
    - 운영 전환 시에는 Firebase 대신 `saenuree3` Django 백엔드(`createHostOfficeAdapter`)로 연결합니다.

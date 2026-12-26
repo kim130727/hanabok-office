@@ -240,11 +240,28 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
   const loaded = await api.getDocumentBytes(docxDoc.id);
   assert.deepEqual(new Uint8Array(loaded.buffer), payloadBytes);
 
-  // :runQuery 기반 목록 조회 시 OFFICIAL + 내 PRIVATE 문서가 중복 없이 모두 조회되는지 검증
+  // 목록 조회 시 생성한 문서들이 모두 반환되는지 검증
   const listed = await api.listDocuments();
   assert.equal(listed.documents.length, 2);
   assert.ok(listed.documents.some((d) => d.id === created.id));
   assert.ok(listed.documents.some((d) => d.id === docxDoc.id));
+
+  // 용량 한도 초과 시 413 PAYLOAD_TOO_LARGE 검증
+  const strictApi = createFirebaseOfficeAdapter({
+    ...cfg,
+    maxDocumentBytes: 100,
+    draftStore,
+    fetchImpl: fakeFetch,
+  });
+  await assert.rejects(
+    strictApi.createDocument({
+      title: "용량 초과 테스트",
+      doc_type: "TXT",
+      visibility: "OFFICIAL",
+      content: "A".repeat(120),
+    }),
+    (err) => err.status === 413 && err.code === "PAYLOAD_TOO_LARGE",
+  );
 
   await assert.rejects(
     api.saveDocumentBytes(docxDoc.id, Uint8Array.of(9), { expectedEtag: "v1" }),

@@ -125,7 +125,7 @@ function DemoApp() {
       },
       ownerUid: authUser?.uid ?? null,
       getIdToken: authClient ? () => authClient.getValidIdToken() : undefined,
-      canEdit: activeActor.canEdit && (!authClient || Boolean(authUser)),
+      canEdit: activeActor.canEdit,
       draftStore,
       onDraftChange: () => {
         void refreshDrafts();
@@ -337,12 +337,6 @@ function DemoApp() {
         </div>
       </header>
 
-      {isFirebaseMode && !firebaseConfig?.apiKey && (
-        <div className="bg-rose-50 border-b border-rose-200 px-4 py-1.5 text-xs text-rose-900 shrink-0">
-          `VITE_FIREBASE_API_KEY` 환경 변수가 설정되지 않아 Firebase 로그인을 사용할 수 없습니다. 환경 변수에 Web API Key를 추가해 주세요.
-        </div>
-      )}
-
       {notice && (
         <div className="bg-amber-50 border-b border-amber-200 px-4 py-1.5 text-xs text-amber-900 flex items-center justify-between gap-2 shrink-0">
           <span>{notice}</span>
@@ -357,72 +351,30 @@ function DemoApp() {
       )}
 
       <main className="flex-1 min-h-0 overflow-hidden">
-        {isFirebaseMode && authClient && !authUser ? (
-          <div className="h-full w-full flex items-center justify-center p-6 bg-slate-50">
-            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 w-full max-w-md space-y-4 text-center">
-              <div className="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 mx-auto flex items-center justify-center">
-                <Cloud className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h2 className="text-base font-bold text-slate-900">하나복오피스 Firebase 로그인</h2>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Firestore 보안 규칙이 적용되어 있어 로그인한 사용자만 문서를 조회하고 저장할 수 있습니다.
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthError("");
-                    setAuthModalOpen(true);
-                  }}
-                  className="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-                >
-                  <LogIn className="w-4 h-4" />
-                  이메일로 로그인 / 회원가입
-                </button>
-                <button
-                  type="button"
-                  disabled={authBusy}
-                  onClick={() => void handleAnonymousLogin()}
-                  className="w-full py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold disabled:opacity-50"
-                >
-                  {authBusy ? "로그인 중..." : "익명으로 바로 시작"}
-                </button>
-              </div>
-              {authError && (
-                <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
-                  {authError}
-                </p>
-              )}
-            </div>
-          </div>
-        ) : (
-          <HanabokOfficeWorkspace
-            key={instanceKey}
-            api={api}
-            templatesApi={mockApi}
-            host={{
-              church: {
-                id: 0,
-                name: isFirebaseMode ? "하나복오피스 (Firebase Spark)" : "가상 교회 (데모)",
-                slug: isFirebaseMode ? "preview" : "demo",
-              },
-              user: { id: activeActor.id, display_name: activeActor.display_name },
-            }}
-            departments={DEMO_DEPARTMENTS}
-            onSubmitApproval={(doc) =>
-              setNotice(
-                `[프리뷰] "${doc.title}" 전자결재 상신은 호스트(saenuree3) 연동 환경에서 수행됩니다.`,
-              )
-            }
-            onSubmitTemplateApproval={(sub) =>
-              setNotice(
-                `[프리뷰] "${sub.title}" 템플릿 제출물 결재 상신은 호스트(saenuree3) 연동 환경에서 수행됩니다.`,
-              )
-            }
-          />
-        )}
+        <HanabokOfficeWorkspace
+          key={instanceKey}
+          api={api}
+          templatesApi={mockApi}
+          host={{
+            church: {
+              id: 0,
+              name: isFirebaseMode ? "하나복오피스 (Firebase Spark)" : "가상 교회 (데모)",
+              slug: isFirebaseMode ? "preview" : "demo",
+            },
+            user: { id: activeActor.id, display_name: activeActor.display_name },
+          }}
+          departments={DEMO_DEPARTMENTS}
+          onSubmitApproval={(doc) =>
+            setNotice(
+              `[프리뷰] "${doc.title}" 전자결재 상신은 호스트(saenuree3) 연동 환경에서 수행됩니다.`,
+            )
+          }
+          onSubmitTemplateApproval={(sub) =>
+            setNotice(
+              `[프리뷰] "${sub.title}" 템플릿 제출물 결재 상신은 호스트(saenuree3) 연동 환경에서 수행됩니다.`,
+            )
+          }
+        />
       </main>
 
       {/* Firebase Authentication 모달 */}

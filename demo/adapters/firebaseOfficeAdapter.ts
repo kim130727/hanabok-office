@@ -25,6 +25,10 @@ import {
 
 /** Firestore 단일 문서 한도(1,048,576 B) 대비 메타데이터·필드 오버헤드 여유를 둔 기본 청크 크기 */
 export const DEFAULT_MAX_CHUNK_BYTES = 700_000;
+/** Spark 무료 요금제 테스트용 문서당 최대 원본 용량 (기본 5 MiB) */
+export const DEFAULT_MAX_DOCUMENT_BYTES = 5 * 1024 * 1024;
+/** 문서당 최대 청크 개수 (기본 10개) */
+export const DEFAULT_MAX_CHUNKS_PER_DOCUMENT = 10;
 
 export class FirebaseOfficeError extends Error {
   readonly status: number;
@@ -58,6 +62,10 @@ export interface FirebaseOfficeConfig {
   ownerUid?: string | null;
   /** 청크 최대 UTF-8 바이트 크기 (기본: 700,000 B < 1 MiB) */
   maxChunkBytes?: number;
+  /** 문서당 최대 원본 바이트 크기 (기본: 5 MiB) */
+  maxDocumentBytes?: number;
+  /** 문서당 최대 청크 개수 (기본: 10) */
+  maxChunksPerDocument?: number;
   /** IndexedDB 임시 저장소 주입 (생략 시 브라우저 IndexedDB 자동 사용) */
   draftStore?: DraftStore;
   /** 임시 저장 상태 변경 콜백 */
@@ -332,7 +340,7 @@ export function readFirebaseConfigFromEnv(
 function buildAuthErrorHint(status: number, action: string): FirebaseOfficeError {
   if (status === 401 || status === 403) {
     return new FirebaseOfficeError(
-      `${action} 권한이 없습니다 (${status}). 상단에서 Firebase 로그인 후 다시 시도해 주세요.`,
+      `${action} 권한이 없습니다 (${status}). Firebase 콘솔의 Firestore 규칙(firestore.rules)이 게시되었는지 확인해 주세요.`,
       status,
       "PERMISSION_DENIED",
     );
@@ -348,6 +356,19 @@ export function createFirebaseOfficeAdapter(
   const collection = `${prefix}_documents`;
   const firestoreBase = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents`;
   const maxChunkBytes = config.maxChunkBytes ?? DEFAULT_MAX_CHUNK_BYTES;
+  const maxDocumentBytes = config.maxDocumentBytes ?? DEFAULT_MAX_DOCUMENT_BYTES;
+  const maxChunksPerDocument = config.maxChunksPerDocument ?? DEFAULT_MAX_CHUNKS_PER_DOCUMENT;
+
+  const assertWithinSizeLimit = (byteLength: number): void => {
+    if (byteLength > maxDocumentBytes) {
+      const limitMb = (maxDocumentBytes / (1024 * 1024)).toFixed(1);
+      throw new FirebaseOfficeError(
+        `문서 용량 한도(${limitMb} MB)를 초과했습니다. (현재 ${(byteLength / (1024 * 1024)).toFixed(2)} MB)`,
+        413,
+        "PAYLOAD_TOO_LARGE",
+      );
+    }
+  };
   const draftStore = config.draftStore ?? createIndexedDbDraftStore(`hanabok_office_drafts_${config.projectId}`);
   const actor = config.actor ?? {
     id: 1,
@@ -390,6 +411,13 @@ export function createFirebaseOfficeAdapter(
     const jsonString = JSON.stringify(body);
     const payloadBytes = new TextEncoder().encode(jsonString).byteLength;
     const chunks = splitUtf8ByMaxBytes(jsonString, maxChunkBytes);
+    if (chunks.length > maxChunksPerDocument) {
+      throw new FirebaseOfficeError(
+        `문서 분할 청크 한도(${maxChunksPerDocument}개)를 초과했습니다. 더 작은 파일로 시도해 주세요.`,
+        413,
+        "PAYLOAD_TOO_LARGE",
+      );
+    }
     const headers = { ...(await authHeaders()), "Content-Type": "application/json" };
     const now = new Date().toISOString();
 
@@ -542,66 +570,13 @@ export function createFirebaseOfficeAdapter(
     draftStore,
 
     async listDocuments(params = {}) {
-      const headers = { ...(await authHeaders()), "Content-Type": "application/json" };
-      const runQueryUrl = withApiKey(`${firestoreBase}:runQuery`);
-
-      const runStructuredQuery = async (
-        where: Record<string, unknown>,
-      ): Promise<OfficeDocumentItem[]> => {
-        const res = await fetchFn(runQueryUrl, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            structuredQuery: {
-              from: [{ collectionId: collection }],
-              where,
-              limit: 200,
-            },
-          }),
-        });
-        if (!res.ok) {
-          throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
-        }
-        const rows = (await res.json()) as Array<{ document?: FirestoreDocument }>;
-        return rows
-          .filter((row): row is { document: FirestoreDocument } => Boolean(row.document?.fields))
-          .map((row) => decodeMetaDocument(row.document).item);
-      };
-
-      // Firestore 보안 규칙은 필터가 아니므로, 규칙 조건과 일치하는 두 쿼리(내 문서 + 공유 문서)로 조회 후 병합한다.
-      const queries: Promise<OfficeDocumentItem[]>[] = [
-        runStructuredQuery({
-          fieldFilter: {
-            field: { fieldPath: "visibility" },
-            op: "IN",
-            value: {
-              arrayValue: {
-                values: [{ stringValue: "OFFICIAL" }, { stringValue: "DEPARTMENT" }],
-              },
-            },
-          },
-        }),
-      ];
-      if (ownerUid) {
-        queries.push(
-          runStructuredQuery({
-            fieldFilter: {
-              field: { fieldPath: "owner_uid" },
-              op: "EQUAL",
-              value: { stringValue: ownerUid },
-            },
-          }),
-        );
+      const url = withApiKey(`${firestoreBase}/${encodeURIComponent(collection)}?pageSize=200`);
+      const res = await fetchFn(url, { method: "GET", headers: await authHeaders() });
+      if (!res.ok) {
+        throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
       }
-
-      const results = await Promise.all(queries);
-      const merged = new Map<number, OfficeDocumentItem>();
-      for (const batch of results) {
-        for (const doc of batch) {
-          merged.set(doc.id, doc);
-        }
-      }
-      let docs = Array.from(merged.values());
+      const data = (await res.json()) as { documents?: FirestoreDocument[] };
+      let docs = (data.documents ?? []).map((d) => decodeMetaDocument(d).item);
 
       if (params.doc_type) {
         const types = new Set(params.doc_type.split(",").map((t) => t.trim().toUpperCase()));
@@ -622,6 +597,7 @@ export function createFirebaseOfficeAdapter(
       const isText = isTextDocType(docType);
       const textContent = isText ? (payload.content ?? "") : "";
       const bytes = isText ? new TextEncoder().encode(textContent) : new Uint8Array(0);
+      assertWithinSizeLimit(bytes.byteLength);
       const mimeType = DOC_TYPE_MIME[docType] ?? "application/octet-stream";
       const visibility = normalizeVisibility(payload.visibility);
       const title = payload.title.trim() || "새 문서";
@@ -757,6 +733,7 @@ export function createFirebaseOfficeAdapter(
       if (hasContentChange) {
         const nextText = payload.content ?? "";
         const nextBytes = new TextEncoder().encode(nextText);
+        assertWithinSizeLimit(nextBytes.byteLength);
         nextFileSize = nextBytes.byteLength;
         nextEncoding = "utf8";
 
@@ -835,6 +812,7 @@ export function createFirebaseOfficeAdapter(
       const id = Date.now();
       const now = new Date().toISOString();
       const bytes = new Uint8Array(await payload.file.arrayBuffer());
+      assertWithinSizeLimit(bytes.byteLength);
       const mimeType = payload.file.type || DOC_TYPE_MIME[docType] || "application/octet-stream";
       const isText = isTextDocType(docType);
       const encoding: "utf8" | "base64" = isText ? "utf8" : "base64";
@@ -932,6 +910,7 @@ export function createFirebaseOfficeAdapter(
       const record = await fetchMetaRecord(id);
       const current = record.item;
       assertEtag(current, options.expectedEtag);
+      assertWithinSizeLimit(bytes.byteLength);
 
       const docOwnerUid = record.ownerUid || ownerUid;
       const isText = isTextDocType(current.doc_type);

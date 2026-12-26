@@ -1,60 +1,42 @@
 rules_version = '2';
 
-// 하나복오피스 Firebase Spark(무료 요금제) 전용 Firestore 보안 규칙
-// - Firebase Storage를 사용하지 않으며, 문서 메타데이터 및 JSON 분할 청크를 Firestore에만 저장한다.
-// - 기본 컬렉션 접두사: hanabok_office (hanabok_office_documents)
+// 하나복오피스 Firebase Spark(무료 요금제) 테스트용 Firestore 보안 규칙
+// - 별도 로그인 없이 바로 테스트할 수 있도록 개방하되, 문서 스키마와 용량 한도를 엄격히 제한한다.
+// - 문서당 최대 원본 크기: 5 MiB (5,242,880 B), 최대 청크 개수: 10개, 청크당 최대 900,000 B (< 1 MiB)
+// - 실제 교회 데이터나 개인정보는 입력하지 마세요. (운영 시 saenuree3 호스트 백엔드 사용)
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(data) {
-      return isSignedIn() && data.owner_uid == request.auth.uid;
-    }
-
-    function canReadDoc(data) {
-      return isSignedIn() && (
-        data.visibility in ['OFFICIAL', 'DEPARTMENT'] ||
-        data.owner_uid == request.auth.uid
-      );
-    }
-
     function isValidDocumentPayload() {
-      return request.resource.data.owner_uid == request.auth.uid
-        && request.resource.data.title is string
+      return request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 300
         && request.resource.data.doc_type in ['DOCX', 'XLSX', 'PPTX', 'HWP', 'HWPX', 'PDF', 'HTML', 'MD', 'TXT']
         && request.resource.data.visibility in ['PRIVATE', 'DEPARTMENT', 'OFFICIAL']
+        && request.resource.data.file_size is int
+        && request.resource.data.file_size >= 0
+        && request.resource.data.file_size <= 5242880
         && request.resource.data.chunk_count is int
-        && request.resource.data.chunk_count >= 0;
+        && request.resource.data.chunk_count >= 0
+        && request.resource.data.chunk_count <= 10;
     }
 
     // 문서 메타데이터 컬렉션 (기본 prefix: hanabok_office)
     match /hanabok_office_documents/{docId} {
-      allow read: if canReadDoc(resource.data);
-      allow create: if isSignedIn() && isValidDocumentPayload();
-      allow update: if isOwner(resource.data) && isValidDocumentPayload();
-      allow delete: if isOwner(resource.data);
+      allow read, delete: if true;
+      allow create, update: if isValidDocumentPayload();
 
       // 1 MiB 제한 대응 JSON 본문 분할 청크 하위 컬렉션
       match /chunks/{chunkId} {
-        allow read: if isSignedIn() && (
-          !exists(/databases/$(database)/documents/hanabok_office_documents/$(docId))
-          || canReadDoc(get(/databases/$(database)/documents/hanabok_office_documents/$(docId)).data)
-        );
-        allow create, update: if isSignedIn()
-          && request.resource.data.owner_uid == request.auth.uid
-          && request.resource.data.index is int
+        allow read, delete: if true;
+        allow create, update: if request.resource.data.index is int
           && request.resource.data.index >= 0
+          && request.resource.data.index < 10
           && request.resource.data.data is string
           && request.resource.data.data.size() <= 900000;
-        allow delete: if isOwner(resource.data);
       }
     }
 
-    // 명시적으로 허용되지 않은 모든 경로 차단
+    // 지정된 컬렉션 외 모든 경로 차단
     match /{document=**} {
       allow read, write: if false;
     }
