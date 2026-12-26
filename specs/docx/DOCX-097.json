@@ -1,0 +1,42 @@
+{
+  "id": "DOCX-097",
+  "title": "페이지 번호",
+  "scope": "DOCX 바닥글(word/footer1.xml)에 동적 PAGE 및 NUMPAGES 필드 생성",
+  "out_of_scope": ["로마자·한글 자모 페이지 번호 형식 커스텀 대화상자"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.16.5.44 PAGE / NUMPAGES",
+      "qnames": ["w:footerReference", "w:ftr", "w:fldSimple", "w:instrText"],
+      "parts": ["word/document.xml", "word/footer1.xml"]
+    }
+  ],
+  "input": { "includeHeaderFooter": "boolean" },
+  "require": ["includeHeaderFooter === true"],
+  "behavior": ["generate word/footer1.xml containing PAGE and NUMPAGES fields"],
+  "ensure": ["footer1_xml_contains_PAGE_and_NUMPAGES_fields"],
+  "failures": { "disabled": "omit_footer_part" },
+  "io": {
+    "formats": [".docx"],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve PAGE and NUMPAGES fields in footer"
+  },
+  "tests": ["docxPresets_official_generates_header_footer_and_titlePg"],
+  "evidence": {
+    "engineVersion": "docx@9.16.2 + @betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

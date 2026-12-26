@@ -1,0 +1,42 @@
+{
+  "id": "XLSX-344",
+  "title": "틀 고정 해제",
+  "scope": "XLSX 워크시트 틀 고정 설정(첫 행/첫 열) 및 해제(state=normal), 자동 필터 토글, 열 정렬 변환",
+  "out_of_scope": ["분할 창(split) 동시 조작"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.66 pane",
+      "qnames": ["sheetViews", "sheetView", "pane"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "mode": "topRow | firstColumn | none" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["load workbook via exceljs", "update ws.views and re-serialize valid OOXML"],
+  "ensure": ["none_mode_removes_frozen_pane", "resaved_xlsx_passes_opc_integrity"],
+  "failures": { "missing_worksheet": "throw_descriptive_error_without_corruption" },
+  "io": {
+    "formats": [".xlsx"],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve all other sheets and data values"
+  },
+  "tests": ["xlsxTransform_freeze_filter_sort_and_pageSetup_roundtrip"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @betteroffice/xlsx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

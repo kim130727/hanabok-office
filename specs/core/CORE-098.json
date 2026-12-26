@@ -1,0 +1,40 @@
+{
+  "id": "CORE-098",
+  "title": "성능 벤치마크",
+  "scope": "기준 DOCX/XLSX/PPTX 픽스처의 OPC 검사 p50/p95 응답 시간 및 힙 메모리 변화량 측정 및 JSON 기록",
+  "out_of_scope": ["실제 GPU 브라우저 프레임레이트 자동 프로파일링"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "v2.0 Section 4.2 & CORE-098 Performance Benchmark"
+    }
+  ],
+  "input": { "iterations": "integer (default 30)" },
+  "require": ["golden_fixtures_present"],
+  "behavior": ["run warmup + N timed iterations per fixture", "compute p50, p95, max, heapDeltaKb", "write reports/performance.json"],
+  "ensure": ["performance_json_contains_all_3_formats_with_finite_p95"],
+  "failures": { "missing_fixture": "exit_nonzero" },
+  "io": {
+    "formats": [".docx", ".xlsx", ".pptx", ".json"],
+    "import": true,
+    "export": true,
+    "roundtrip": "N/A"
+  },
+  "tests": ["verify_bench_generates_valid_performance_json"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["verification/benchmark-ooxml.mjs"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

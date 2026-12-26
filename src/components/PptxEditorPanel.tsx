@@ -111,9 +111,9 @@ export default function PptxEditorPanel({
   const [slideshowCount, setSlideshowCount] = useState(0);
   const [slideshowNotes, setSlideshowNotes] = useState<string[]>([]);
   const slideshowHandleRef = useRef<PresentationHandle | null>(null);
-  // PPTX-02: 전체 슬라이드 PDF 내보내기(1/2/4장 유인물 지원) 진행 상태
+  // PPTX-02: 전체 슬라이드 PDF 내보내기(1/2/4/6장 유인물 지원) 진행 상태
   const [exportingPdf, setExportingPdf] = useState(false);
-  const [pdfSlidesPerPage, setPdfSlidesPerPage] = useState<1 | 2 | 4>(1);
+  const [pdfSlidesPerPage, setPdfSlidesPerPage] = useState<1 | 2 | 4 | 6>(1);
   // PPTX-03: 발표자 노트 패널 상태
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesSlides, setNotesSlides] = useState<Array<{ id: string; index: number }>>([]);
@@ -187,7 +187,7 @@ export default function PptxEditorPanel({
             page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
           }
         }
-      } else {
+      } else if (pdfSlidesPerPage === 4) {
         // A4 가로 유인물 (1페이지당 4슬라이드 2×2)
         const a4W = 841.89;
         const a4H = 595.28;
@@ -198,6 +198,26 @@ export default function PptxEditorPanel({
         for (let i = 0; i < embedded.length; i += 4) {
           const page = pdfDoc.addPage([a4W, a4H]);
           for (let j = 0; j < 4 && i + j < embedded.length; j++) {
+            const col = j % 2;
+            const row = Math.floor(j / 2);
+            const drawW = Math.min(slotW, slotH * aspect);
+            const drawH = drawW / aspect;
+            const x = margin + col * (slotW + gap) + (slotW - drawW) / 2;
+            const y = a4H - margin - (row + 1) * slotH - row * gap + (slotH - drawH) / 2;
+            page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
+          }
+        }
+      } else {
+        // PPTX-246: A4 세로 유인물 6장 (2열 × 3행)
+        const a4W = 595.28;
+        const a4H = 841.89;
+        const margin = 28;
+        const gap = 14;
+        const slotW = (a4W - margin * 2 - gap) / 2;
+        const slotH = (a4H - margin * 2 - gap * 2) / 3;
+        for (let i = 0; i < embedded.length; i += 6) {
+          const page = pdfDoc.addPage([a4W, a4H]);
+          for (let j = 0; j < 6 && i + j < embedded.length; j++) {
             const col = j % 2;
             const row = Math.floor(j / 2);
             const drawW = Math.min(slotW, slotH * aspect);
@@ -458,12 +478,13 @@ export default function PptxEditorPanel({
               <select
                 aria-label="PDF 유인물 배치"
                 value={pdfSlidesPerPage}
-                onChange={(e) => setPdfSlidesPerPage(Number(e.target.value) as 1 | 2 | 4)}
+                onChange={(e) => setPdfSlidesPerPage(Number(e.target.value) as 1 | 2 | 4 | 6)}
                 className="px-1.5 py-1 border-l border-slate-200 bg-slate-50 text-[11px] text-slate-600"
               >
                 <option value={1}>1장/쪽</option>
                 <option value={2}>유인물 2장</option>
                 <option value={4}>유인물 4장</option>
+                <option value={6}>유인물 6장</option>
               </select>
             </div>
             <button

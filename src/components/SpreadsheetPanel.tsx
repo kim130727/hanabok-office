@@ -2,8 +2,9 @@ import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
-import { BookOpen, Copy, Check, Loader2 } from "lucide-react";
+import { BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
+import { transformXlsxWorkbook, type XlsxTransformAction } from "../adapters/office/xlsxTransform";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
@@ -57,8 +58,11 @@ export default function SpreadsheetPanel({
   const [commands, setCommands] = useState<ChurchOfficeCommandAdapter | null>(null);
 
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
+  const [sheetNonce, setSheetNonce] = useState(0);
   const [loading, setLoading] = useState(true);
   const [formulaOpen, setFormulaOpen] = useState(false);
+  const [dataToolsOpen, setDataToolsOpen] = useState(false);
+  const [transforming, setTransforming] = useState(false);
   const [copiedFormula, setCopiedFormula] = useState<string | null>(null);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
@@ -79,6 +83,32 @@ export default function SpreadsheetPanel({
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),
   });
+
+  const handleTransformSheet = useCallback(
+    async (action: XlsxTransformAction, label: string) => {
+      if (!canEdit || transforming) return;
+      const api = editorApiRef.current;
+      if (!api) return;
+      setTransforming(true);
+      setDataToolsOpen(false);
+      setMessage(`${label} 적용 중...`);
+      try {
+        const currentBytes = await api.save();
+        const nextBytes = await transformXlsxWorkbook(currentBytes, action);
+        setCommands(null);
+        editorApiRef.current = null;
+        setFileBytes(nextBytes);
+        setSheetNonce((n) => n + 1);
+        markDirty();
+        setMessage(`${label} 적용 완료`);
+      } catch (err) {
+        reportError(err);
+      } finally {
+        setTransforming(false);
+      }
+    },
+    [canEdit, markDirty, reportError, setMessage, transforming],
+  );
 
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
@@ -164,13 +194,69 @@ export default function SpreadsheetPanel({
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <button
               type="button"
-              onClick={() => setFormulaOpen((v) => !v)}
+              onClick={() => {
+                setFormulaOpen((v) => !v);
+                setDataToolsOpen(false);
+              }}
               className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1"
               title="실무 핵심 엑셀 함수 예제 복사"
             >
               <BookOpen className="w-3.5 h-3.5" />
               함수 도우미
             </button>
+            {canEdit && (
+              <button
+                type="button"
+                disabled={!commands || transforming}
+                onClick={() => {
+                  setDataToolsOpen((v) => !v);
+                  setFormulaOpen(false);
+                }}
+                className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+                title="틀 고정, 자동 필터, 열 정렬, 인쇄 설정"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                데이터·보기
+              </button>
+            )}
+            {dataToolsOpen && (
+              <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-72 text-xs space-y-2.5">
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                  <span className="font-bold text-slate-800">데이터·보기·인쇄 설정</span>
+                  <button
+                    type="button"
+                    onClick={() => setDataToolsOpen(false)}
+                    className="text-slate-400 hover:text-slate-600 text-[11px]"
+                  >
+                    닫기
+                  </button>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[11px] font-semibold text-slate-500">틀 고정 (XLSX-341~344)</div>
+                  <div className="flex flex-wrap gap-1">
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "freeze", mode: "topRow" }, "첫 행 고정")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">첫 행 고정</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "freeze", mode: "firstColumn" }, "첫 열 고정")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">첫 열 고정</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "freeze", mode: "none" }, "틀 고정 해제")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">해제</button>
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[11px] font-semibold text-slate-500">자동 필터 · 정렬 (XLSX-251~260)</div>
+                  <div className="flex flex-wrap gap-1">
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "autoFilter", enabled: true }, "자동 필터 켜기")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">필터 켜기</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "autoFilter", enabled: false }, "자동 필터 해제")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">필터 해제</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "sortColumn", colIndex: 1, direction: "asc", hasHeader: true }, "A열 오름차순 정렬")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">A열 오름차순</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "sortColumn", colIndex: 1, direction: "desc", hasHeader: true }, "A열 내림차순 정렬")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">A열 내림차순</button>
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[11px] font-semibold text-slate-500">인쇄 설정 (XLSX-353/356)</div>
+                  <div className="flex flex-wrap gap-1">
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "pageSetup", orientation: "landscape", fitToWidth: 1 }, "가로 · 1페이지 폭 맞춤")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">가로 1폭 맞춤</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "pageSetup", orientation: "portrait", fitToWidth: 1 }, "세로 · 1페이지 폭 맞춤")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">세로 1폭 맞춤</button>
+                  </div>
+                </div>
+              </div>
+            )}
             {formulaOpen && (
               <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-80 max-h-80 overflow-y-auto text-xs space-y-1.5">
                 <div className="flex items-center justify-between pb-1 border-b border-slate-100">
@@ -241,6 +327,7 @@ export default function SpreadsheetPanel({
       ) : (
         <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
+            key={`${doc.id}-${doc.version}-${sheetNonce}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             file={fileBytes}

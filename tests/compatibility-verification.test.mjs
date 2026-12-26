@@ -2,13 +2,30 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
 import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
 import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
 import ExcelJS from "exceljs";
+import ts from "typescript";
+
+async function importTsModule(relPath) {
+  const src = fs.readFileSync(path.join(ROOT, relPath), "utf8");
+  const out = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  const cacheDir = path.join(ROOT, "node_modules", ".cache");
+  fs.mkdirSync(cacheDir, { recursive: true });
+  const tmpFile = path.join(cacheDir, `hanabok-test-${path.basename(relPath, ".ts")}-${Date.now()}.mjs`);
+  fs.writeFileSync(tmpFile, out.outputText, "utf8");
+  try {
+    return await import(pathToFileURL(tmpFile).href);
+  } finally {
+    fs.rmSync(tmpFile, { force: true });
+  }
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -228,4 +245,44 @@ test("Excel calculation comparator matches integer exactness, float tolerance, a
   ]);
   assert.equal(result.ok, true, result.failures.join("\n"));
   assert.equal(result.passed, 5);
+});
+
+test("DOCX presets generate valid header, footer, PAGE/NUMPAGES fields, and differentFirstPage (DOCX-091/097)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("official", "2026년 정기 제직회 공문", {
+    includeHeaderFooter: true,
+    differentFirstPage: true,
+  });
+  const report = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(report.ok, true, report.errors.join("\n"));
+  const headerPart = report.partNames.find((n) => /^word\/header\d+\.xml$/i.test(n));
+  const footerPart = report.partNames.find((n) => /^word\/footer\d+\.xml$/i.test(n));
+  assert.ok(headerPart, "DOCX-091: expected word/header*.xml");
+  assert.ok(footerPart, "DOCX-092: expected word/footer*.xml");
+  const footerXml = report.readPartText(footerPart) ?? "";
+  assert.match(footerXml, /PAGE/, "DOCX-097: expected PAGE field in footer");
+  assert.match(footerXml, /NUMPAGES/, "DOCX-098: expected NUMPAGES field in footer");
+  const docXml = report.readPartText("word/document.xml") ?? "";
+  assert.match(docXml, /w:titlePg/, "DOCX-093: expected w:titlePg when differentFirstPage is true");
+});
+
+test("XLSX transform adapter supports freeze/unfreeze, autoFilter toggle, column sort, and portrait pageSetup (XLSX-251/255/344/353)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const base = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+
+  const unfrozen = await transformXlsxWorkbook(base, { kind: "freeze", mode: "none" });
+  const unfrozenReport = inspectOoxmlPackage(unfrozen, "xlsx");
+  assert.equal(unfrozenReport.ok, true, unfrozenReport.errors.join("\n"));
+  assert.doesNotMatch(unfrozenReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /state="frozen"/);
+
+  const noFilter = await transformXlsxWorkbook(unfrozen, { kind: "autoFilter", enabled: false });
+  const noFilterReport = inspectOoxmlPackage(noFilter, "xlsx");
+  assert.equal(noFilterReport.ok, true);
+  assert.doesNotMatch(noFilterReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /<autoFilter\b/);
+
+  const sorted = await transformXlsxWorkbook(noFilter, { kind: "sortColumn", colIndex: 1, direction: "asc", hasHeader: true });
+  const portrait = await transformXlsxWorkbook(sorted, { kind: "pageSetup", orientation: "portrait", fitToWidth: 1 });
+  const portraitReport = inspectOoxmlPackage(portrait, "xlsx");
+  assert.equal(portraitReport.ok, true, portraitReport.errors.join("\n"));
+  assert.match(portraitReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /orientation="portrait"/);
 });

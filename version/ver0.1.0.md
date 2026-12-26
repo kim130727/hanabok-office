@@ -21,6 +21,11 @@
   - [roundtrip-comparator.mjs](../verification/roundtrip-comparator.mjs): OOXML 무편집/편집 라운드트립 파트 보존 및 조용한 파트 손실(`SILENT_PART_LOSS`) 탐지.
   - [calculation-comparator.mjs](../verification/calculation-comparator.mjs): XLSX 수식 원문·정수 정확 일치·실수 허용 오차 차등 비교기 구축.
   - [ribbonCommands.ts](../src/adapters/office/ribbonCommands.ts): BetterOffice `0.6.1` 네이티브 미연결 명령 17건 추가 연결(DOCX 서식 없이 붙여넣기·전체 선택·연속 구역 나누기, XLSX 값만 붙여넣기·글자 확대/축소·글자색/채우기색, PPTX 서식 없이 붙여넣기·글자색·도형 채우기/윤곽선).
+- **실무 공백 보강 및 성능 벤치마크 (`DOCX-091/097`, `XLSX-251~356`, `PPTX-246`, `CORE-098`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): 공문서·회의록·보고서·주보 프리셋에 머리글(`word/header1.xml`), 바닥글(`word/footer1.xml`), 동적 `PAGE / NUMPAGES` 페이지 번호 및 `differentFirstPage`(`w:titlePg`) 지원 추가.
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `데이터·보기` 팝오버 추가(첫 행/첫 열 고정·해제, 자동 필터 켜기/끄기, A열 오름/내림차순 정렬, 가로/세로 1폭 맞춤 인쇄 설정).
+  - [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): A4 유인물 **6장/쪽**(`2×3`, `PPTX-246`) PDF 내보내기 추가.
+  - [benchmark-ooxml.mjs](../verification/benchmark-ooxml.mjs) (`npm run verify:bench`) → [performance.json](../reports/performance.json) p50/p95 성능 지표 기록, P0 계약 4건 추가(총 29건) 및 자동 테스트 21건 통과.
 
 ### 미확인 사항 및 다음 작업
 

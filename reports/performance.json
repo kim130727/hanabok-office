@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordedAt": "2026-12-26T13:47:39.439Z",
+  "environment": {
+    "node": "v20.11.0",
+    "platform": "win32-x64",
+    "cpuCount": 16
+  },
+  "fixtureSizesBytes": {
+    "docx": 10253,
+    "xlsx": 6981,
+    "pptx": 55417
+  },
+  "benchmarks": [
+    {
+      "label": "DOCX OPC inspect (korean-official-doc.docx)",
+      "iterations": 30,
+      "p50Ms": 0.49,
+      "p95Ms": 1.376,
+      "maxMs": 1.512,
+      "heapDeltaKb": -373.6
+    },
+    {
+      "label": "XLSX OPC inspect (budget-summary.xlsx)",
+      "iterations": 30,
+      "p50Ms": 0.249,
+      "p95Ms": 0.468,
+      "maxMs": 0.587,
+      "heapDeltaKb": 291.3
+    },
+    {
+      "label": "PPTX OPC inspect (worship-slides.pptx)",
+      "iterations": 30,
+      "p50Ms": 0.38,
+      "p95Ms": 0.609,
+      "maxMs": 0.662,
+      "heapDeltaKb": 177.8
+    }
+  ]
+}

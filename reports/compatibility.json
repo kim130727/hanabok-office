@@ -4,7 +4,7 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 25,
+  "contractCount": 29,
   "implementationRate": 53,
   "verificationRate": 0,
   "counts": {
@@ -97,6 +97,14 @@
       "verified": false
     },
     {
+      "id": "CORE-098",
+      "title": "성능 벤치마크",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-011",
       "title": "글꼴 선택",
       "priority": "P0",
@@ -125,6 +133,22 @@
       "title": "글머리 기호",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-091",
+      "title": "머리글 삽입",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-097",
+      "title": "페이지 번호",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
@@ -229,6 +253,14 @@
       "title": "첫 행 고정",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-344",
+      "title": "틀 고정 해제",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },

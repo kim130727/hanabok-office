@@ -22,12 +22,34 @@ export const DOCX_PRESETS: readonly DocxPresetMeta[] = [
 
 const FONT = "KimjungchulGothic";
 
+export interface DocxPresetOptions {
+  /** 머리글·바닥글 및 페이지 번호 포함 여부 (기본: blank 제외 true) */
+  includeHeaderFooter?: boolean;
+  /** 머리글 문구 (기본: 문서 제목) */
+  headerText?: string;
+  /** 첫 페이지 다르게 지정 (표지 페이지 번호 숨김, DOCX-093) */
+  differentFirstPage?: boolean;
+}
+
 export async function buildDocxPresetBytes(
   preset: DocxPresetKey,
   title: string,
+  options: DocxPresetOptions = {},
 ): Promise<Uint8Array> {
-  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType } =
-    await import("docx");
+  const {
+    Document,
+    Footer,
+    Header,
+    Packer,
+    PageNumber,
+    Paragraph,
+    TextRun,
+    Table,
+    TableRow,
+    TableCell,
+    WidthType,
+    AlignmentType,
+  } = await import("docx");
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -154,6 +176,55 @@ export async function buildDocxPresetBytes(
     ];
   }
 
+  const includeHeaderFooter = options.includeHeaderFooter ?? preset !== "blank";
+  const headerLabel = (options.headerText ?? title).trim() || "하나복오피스 문서";
+
+  const sectionConfig: {
+    properties?: { titlePage?: boolean };
+    headers?: { default: InstanceType<typeof Header> };
+    footers?: { default: InstanceType<typeof Footer> };
+    children: typeof children;
+  } = { children };
+
+  if (includeHeaderFooter) {
+    if (options.differentFirstPage) {
+      sectionConfig.properties = { titlePage: true };
+    }
+    sectionConfig.headers = {
+      default: new Header({
+        children: [
+          new Paragraph({
+            alignment: AlignmentType.RIGHT,
+            children: [
+              new TextRun({
+                text: `${headerLabel} · 하나복오피스`,
+                font: FONT,
+                size: 18,
+                color: "64748B",
+              }),
+            ],
+          }),
+        ],
+      }),
+    };
+    sectionConfig.footers = {
+      default: new Footer({
+        children: [
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            children: [
+              new TextRun({ text: "- ", font: FONT, size: 18, color: "64748B" }),
+              new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 18, color: "475569" }),
+              new TextRun({ text: " / ", font: FONT, size: 18, color: "64748B" }),
+              new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT, size: 18, color: "475569" }),
+              new TextRun({ text: " -", font: FONT, size: 18, color: "64748B" }),
+            ],
+          }),
+        ],
+      }),
+    };
+  }
+
   const doc = new Document({
     styles: {
       default: {
@@ -165,7 +236,7 @@ export async function buildDocxPresetBytes(
         },
       },
     },
-    sections: [{ children }],
+    sections: [sectionConfig],
   });
 
   const blob = await Packer.toBlob(doc);
