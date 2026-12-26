@@ -144,18 +144,27 @@
 }
 
 /* Hanabok Office — 제품 루트 범위 디자인 토큰 및 기본 스타일
+ * 하나님나라복음 DNA NETWORK(hanabok_design.png) 브랜드 팔레트 + 김정철서체 기본 적용.
  * 호스트 앱의 전역 글꼴/색상/버튼 스타일을 덮어쓰지 않도록 .hanabok-office-root 하위로 제한한다.
  */
 .hanabok-office-root {
+  --hanabok-olive: #56533e;
+  --hanabok-navy: #1b3c73;
+  --hanabok-navy-dark: #142d57;
+  --hanabok-blue: #21579a;
+  --hanabok-mint: #44b592;
+  --hanabok-coral: #ee7b80;
+  --hanabok-wine: #6f2239;
   --hanabok-forest: #166349;
-  --hanabok-paper: #fff7eb;
+  --hanabok-paper: #f7f6f2;
+  --hanabok-border: #e5e4de;
   --hanabok-marigold: #f49a32;
   --hanabok-font-sans: "KimjungchulGothic", "김정철고딕", "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --hanabok-font-serif: "KimjungchulMyungjo", "김정철명조", "Batang", Georgia, serif;
   --hanabok-font-script: "KimjungchulScript", "김정철손글씨", cursive;
   font-family: var(--hanabok-font-sans);
   letter-spacing: -0.02em;
-  color: #182e25;
+  color: #1f2937;
 }
 
 .hanabok-office-root button,
@@ -177,7 +186,19 @@
   cursor: pointer;
 }
 
-.hanabok-office-root button:focus-visible {
-  outline: 3px solid var(--hanabok-forest);
+.hanabok-office-root button:focus-visible,
+.hanabok-office-root input:focus-visible,
+.hanabok-office-root select:focus-visible,
+.hanabok-office-root textarea:focus-visible {
+  outline: 2px solid var(--hanabok-navy);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanabok-office-root *,
+  .hanabok-office-root *::before,
+  .hanabok-office-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

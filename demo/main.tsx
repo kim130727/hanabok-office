@@ -217,25 +217,28 @@ function DemoApp() {
   };
 
   return (
-    <div className="h-dvh w-screen flex flex-col overflow-hidden bg-slate-100">
-      {/* 독립 데모/프리뷰 전용 상단 컨트롤 바 (npm 패키지에 포함되지 않음) */}
-      <header className="bg-slate-900 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-        <div className="flex flex-wrap items-center gap-2">
+    <div className="h-dvh w-screen flex flex-col overflow-hidden bg-[#f7f6f2]">
+      {/* 하나님나라복음 DNA NETWORK 상단 유틸리티 바 (hanabok_design.png #56533e 올리브 톤) */}
+      <header className="bg-[#56533e] text-white/95 px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 border-b border-black/10">
+        <div className="flex flex-wrap items-center gap-3">
+          <nav aria-label="하나복 네트워크" className="hidden sm:inline-flex items-center gap-3 text-[11px] font-medium text-white/85">
+            <span className="hover:text-white transition-colors">하나복edu</span>
+            <span className="hover:text-white transition-colors">His Table</span>
+            <span className="hover:text-white transition-colors">ein</span>
+          </nav>
+          <span className="hidden sm:inline text-white/30">|</span>
           <span
-            className={`px-2 py-0.5 rounded font-bold text-[11px] inline-flex items-center gap-1 ${
-              isFirebaseMode ? "bg-sky-600" : "bg-emerald-600"
+            className={`px-2 py-0.5 rounded-[3px] font-bold text-[10px] tracking-wide inline-flex items-center gap-1 ${
+              isFirebaseMode ? "bg-[#21579a] text-white" : "bg-[#44b592] text-white"
             }`}
           >
             {isFirebaseMode && <Cloud className="w-3 h-3" />}
             {isFirebaseMode ? "FIREBASE SPARK" : "DEMO v0.1.0"}
           </span>
-          <span className="font-semibold">
-            {isFirebaseMode ? "하나복오피스 프리뷰" : "하나복오피스 정적 데모"}
-          </span>
-          <span className="text-slate-400 hidden md:inline">
+          <span className="text-white/75 text-[11px] hidden lg:inline">
             {isFirebaseMode
-              ? `(Firestore JSON 분할 저장 · IndexedDB 임시 저장 · ${firebaseConfig?.projectId})`
-              : "(메모리 가상 데이터 · 실제 API/DB 없음 · 새로고침 시 초기화)"}
+              ? `Firestore JSON 분할 저장 · IndexedDB 임시 저장 (${firebaseConfig?.projectId})`
+              : "메모리 가상 데이터 · 새로고침 시 초기화"}
           </span>
         </div>
 
@@ -248,29 +251,29 @@ function DemoApp() {
                   void refreshDrafts();
                   setDraftModalOpen(true);
                 }}
-                className={`px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1 transition-colors ${
+                className={`px-2.5 py-0.5 rounded-[3px] text-[11px] font-semibold inline-flex items-center gap-1 transition-colors ${
                   unsyncedCount > 0
-                    ? "bg-amber-600 hover:bg-amber-700 text-white"
-                    : "bg-slate-800 hover:bg-slate-700 text-slate-200"
+                    ? "bg-[#ee7b80] hover:bg-[#e1676d] text-white"
+                    : "bg-white/12 hover:bg-white/20 text-white"
                 }`}
                 title="IndexedDB 브라우저 임시 저장본 관리"
               >
-                <Database className="w-3.5 h-3.5" />
+                <Database className="w-3 h-3" />
                 임시 저장 ({drafts.length}
                 {unsyncedCount > 0 ? ` · 미동기화 ${unsyncedCount}` : ""})
               </button>
 
               {authClient &&
                 (authUser ? (
-                  <div className="inline-flex items-center gap-1.5 bg-slate-800 rounded-lg px-2.5 py-1">
-                    <span className="text-sky-300 font-semibold">{authUser.displayName}</span>
+                  <div className="inline-flex items-center gap-1.5 bg-white/12 rounded-[3px] px-2.5 py-0.5 text-[11px]">
+                    <span className="text-white font-semibold">{authUser.displayName}</span>
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="text-slate-300 hover:text-white inline-flex items-center gap-1 ml-1"
+                      className="text-white/80 hover:text-white inline-flex items-center gap-1 ml-1"
                       title="Firebase 로그아웃"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
+                      <LogOut className="w-3 h-3" />
                       로그아웃
                     </button>
                   </div>
@@ -281,18 +284,18 @@ function DemoApp() {
                       setAuthError("");
                       setAuthModalOpen(true);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold inline-flex items-center gap-1"
+                    className="px-2.5 py-0.5 rounded-[3px] text-[11px] text-white/90 hover:text-white hover:bg-white/12 font-medium inline-flex items-center gap-1 transition-colors"
                   >
-                    <LogIn className="w-3.5 h-3.5" />
-                    Firebase 로그인
+                    <LogIn className="w-3 h-3" />
+                    로그인
                   </button>
                 ))}
             </>
           )}
 
-          <div className="inline-flex items-center gap-1.5 bg-slate-800 rounded-lg px-2 py-1">
-            <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-slate-300">역할:</span>
+          <div className="inline-flex items-center gap-1 bg-black/15 rounded-[3px] px-2 py-0.5">
+            <UserCheck className="w-3 h-3 text-[#8ee2c5]" />
+            <span className="text-white/75 text-[11px]">역할:</span>
             {(Object.keys(DEMO_USERS) as DemoRole[]).map((r) => (
               <button
                 key={r}
@@ -301,10 +304,10 @@ function DemoApp() {
                   setRole(r);
                   setNotice(`역할을 "${DEMO_USERS[r].label}"로 전환했습니다.`);
                 }}
-                className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                className={`px-1.5 py-0.5 rounded-[2px] text-[10px] font-semibold transition-colors ${
                   role === r
-                    ? "bg-emerald-600 text-white"
-                    : "text-slate-300 hover:bg-slate-700"
+                    ? "bg-[#44b592] text-white"
+                    : "text-white/80 hover:bg-white/15"
                 }`}
               >
                 {DEMO_USERS[r].label}
@@ -318,18 +321,18 @@ function DemoApp() {
                 type="button"
                 onClick={() => void handleTriggerConflict()}
                 title="문서 #1의 서버 버전을 외부에서 올려 버전 충돌(409)을 시험합니다"
-                className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold inline-flex items-center gap-1"
+                className="px-2 py-0.5 rounded-[3px] bg-[#ee7b80] hover:bg-[#df696e] text-white text-[11px] font-semibold inline-flex items-center gap-1"
               >
-                <ShieldAlert className="w-3.5 h-3.5" />
-                충돌 시뮬레이션
+                <ShieldAlert className="w-3 h-3" />
+                충돌 시험
               </button>
 
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold inline-flex items-center gap-1"
+                className="px-2 py-0.5 rounded-[3px] bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold inline-flex items-center gap-1"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3 h-3" />
                 초기화
               </button>
             </>

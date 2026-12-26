@@ -322,47 +322,110 @@ export function HanabokOfficeWorkspace({
 
   return (
     <OfficeStorage.Provider value={api}>
-      <div className="hanabok-office-root flex flex-col h-full min-h-0 bg-slate-50">
-        {/* 상단 바 */}
-        <div className="bg-white border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex items-center gap-2 font-bold text-slate-900">
-              <FileText className="w-5 h-5 text-indigo-600 shrink-0" />
-              <span>하나복오피스</span>
-              {host?.church?.name && (
-                <span className="text-xs font-medium text-slate-500 hidden sm:inline">
-                  · {host.church.name}
-                </span>
-              )}
-            </div>
+      <div className="hanabok-office-root flex flex-col h-full min-h-0 bg-[#f7f6f2]">
+        {/* 메인 화이트 네비게이션 헤더 (hanabok_design.png 브랜드 구조 반영) */}
+        <div className="bg-white border-b border-[#e5e4de] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-5 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSection("documents");
+                setActiveTabId(null);
+              }}
+              className="flex items-center gap-2.5 text-left group shrink-0"
+              aria-label="하나복오피스 홈으로 이동"
+            >
+              {/* 하나님나라복음 DNA NETWORK 시그니처 웨이브 엠블럼 */}
+              <svg
+                width="34"
+                height="26"
+                viewBox="0 0 40 30"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <path
+                  d="M4 22C9 8 20 3 34 6C23 8 15 14 11 24C8 24.5 5.5 23.8 4 22Z"
+                  fill="#21579a"
+                />
+                <path
+                  d="M8 25C14 13 24 8 36 10C26 12 19 17 15 26C12 26.5 9.8 26 8 25Z"
+                  fill="#44b592"
+                />
+                <path
+                  d="M2 23.5C7 26.5 14 27 22 24.5C15 28.5 7.5 28 2 23.5Z"
+                  fill="#1b3c73"
+                />
+              </svg>
+              <div className="leading-tight">
+                <div className="text-[15px] font-bold text-[#1b3c73] tracking-tight group-hover:text-[#21579a] transition-colors">
+                  하나복오피스
+                </div>
+                <div className="text-[9px] font-medium tracking-[0.14em] text-[#7a7768] uppercase">
+                  DNA NETWORK OFFICE
+                </div>
+              </div>
+            </button>
 
-            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
+            <nav aria-label="오피스 주 메뉴" className="flex items-center gap-1 sm:gap-2 text-[13px]">
               <button
                 type="button"
-                onClick={() => setSection("documents")}
-                className={`px-3 py-1 rounded-md font-semibold transition-colors ${
-                  section === "documents"
-                    ? "bg-white text-indigo-700 shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
+                onClick={() => {
+                  setSection("documents");
+                  setActiveTabId(null);
+                }}
+                className={`px-3 py-1.5 font-semibold border-b-2 transition-colors ${
+                  section === "documents" && activeTabId === null
+                    ? "border-[#1b3c73] text-[#1b3c73]"
+                    : "border-transparent text-[#4b4940] hover:text-[#1b3c73]"
                 }`}
               >
-                문서 편집기
+                문서함
               </button>
               {templatesApi && (
                 <button
                   type="button"
                   onClick={() => setSection("templates")}
-                  className={`px-3 py-1 rounded-md font-semibold inline-flex items-center gap-1 transition-colors ${
+                  className={`px-3 py-1.5 font-semibold border-b-2 inline-flex items-center gap-1.5 transition-colors ${
                     section === "templates"
-                      ? "bg-white text-indigo-700 shadow-2xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "border-[#1b3c73] text-[#1b3c73]"
+                      : "border-transparent text-[#4b4940] hover:text-[#1b3c73]"
                   }`}
                 >
                   <LayoutTemplate className="w-3.5 h-3.5" />
                   템플릿 · 바인딩
                 </button>
               )}
-            </div>
+              <span className="hidden md:inline text-[#d8d6cc] mx-1">|</span>
+              <button
+                type="button"
+                onClick={() => openCreateModal("HWPX")}
+                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#1b3c73] transition-colors"
+              >
+                한글
+              </button>
+              <button
+                type="button"
+                onClick={() => openCreateModal("DOCX")}
+                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#21579a] transition-colors"
+              >
+                워드
+              </button>
+              <button
+                type="button"
+                onClick={() => openCreateModal("XLSX")}
+                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#2e8b6e] transition-colors"
+              >
+                엑셀
+              </button>
+              <button
+                type="button"
+                onClick={() => openCreateModal("PPTX")}
+                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#c9565b] transition-colors"
+              >
+                PPT
+              </button>
+            </nav>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -376,7 +439,7 @@ export function HanabokOfficeWorkspace({
             <button
               type="button"
               onClick={() => uploadInputRef.current?.click()}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-[3px] border border-[#d6d4ca] bg-white hover:bg-[#f7f6f2] text-[#3a3830] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
               <Upload className="w-3.5 h-3.5" />
               로컬 파일 열기
@@ -384,24 +447,24 @@ export function HanabokOfficeWorkspace({
             <button
               type="button"
               onClick={() => openCreateModal("DOCX")}
-              className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-[3px] bg-[#1b3c73] hover:bg-[#142d57] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
-              새 문서
+              새 문서 만들기
             </button>
           </div>
         </div>
 
         {/* 열린 문서 멀티 탭 바 */}
         {section === "documents" && openTabs.length > 0 && (
-          <div className="bg-slate-100 border-b border-slate-200 px-3 pt-1.5 flex items-center gap-1 overflow-x-auto shrink-0">
+          <div className="bg-[#efeee8] border-b border-[#e0dfd7] px-3 pt-1.5 flex items-center gap-1 overflow-x-auto shrink-0">
             <button
               type="button"
               onClick={() => setActiveTabId(null)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-t-lg border border-b-0 inline-flex items-center gap-1.5 shrink-0 ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-t-[4px] border border-b-0 inline-flex items-center gap-1.5 shrink-0 transition-colors ${
                 activeTabId === null
-                  ? "bg-white border-slate-200 text-indigo-700"
-                  : "bg-slate-200/70 border-transparent text-slate-600 hover:text-slate-900"
+                  ? "bg-white border-[#dfddd4] text-[#1b3c73]"
+                  : "bg-[#e6e4dc] border-transparent text-[#56533e] hover:text-[#1b3c73]"
               }`}
             >
               <FolderOpen className="w-3.5 h-3.5" />
@@ -412,10 +475,10 @@ export function HanabokOfficeWorkspace({
               return (
                 <div
                   key={tab.doc.id}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-t-lg border border-b-0 shrink-0 max-w-56 ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-t-[4px] border border-b-0 shrink-0 max-w-56 transition-colors ${
                     active
-                      ? "bg-white border-slate-200 text-slate-900 font-semibold"
-                      : "bg-slate-200/60 border-transparent text-slate-600 hover:bg-slate-200"
+                      ? "bg-white border-[#dfddd4] text-[#1b3c73] font-semibold"
+                      : "bg-[#e6e4dc] border-transparent text-[#56533e] hover:bg-[#dedcd2]"
                   }`}
                 >
                   <button
@@ -616,48 +679,98 @@ export function HanabokOfficeWorkspace({
                 )}
             </div>
           ) : (
-            <div className="max-w-6xl mx-auto space-y-4">
-              {/* 빠른 생성 카드 */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <QuickCreateCard
-                  icon={<FileCode2 className="w-5 h-5 text-blue-600" />}
-                  title="새 워드 문서"
-                  subtitle="BetterOffice DOCX WASM"
-                  onClick={() => openCreateModal("DOCX")}
+            <div className="max-w-6xl mx-auto space-y-5 pb-8">
+              {/* 하나님나라복음 히어로 배너 (hanabok_design.png 와인·크림 무드 반영) */}
+              <section className="relative overflow-hidden rounded-[6px] bg-gradient-to-r from-[#6f2239] via-[#8a334e] to-[#6f2239] text-white px-6 sm:px-8 py-6 shadow-xs">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-16 w-72 h-72 rounded-full bg-white/10"
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-10 -bottom-20 w-56 h-56 rounded-full border-[18px] border-white/10"
+                />
+                <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="space-y-1.5 max-w-2xl">
+                    <p className="text-[11px] font-semibold tracking-[0.16em] text-rose-100/90 uppercase">
+                      {host?.church?.name || "하나님나라복음 DNA NETWORK"}
+                    </p>
+                    <h1
+                      className="text-xl sm:text-2xl font-bold tracking-tight text-white"
+                      style={{ fontFamily: "var(--hanabok-font-serif)" }}
+                    >
+                      교회와 공동체를 위한 하나복 문서 작업실
+                    </h1>
+                    <p className="text-xs sm:text-sm text-rose-50/90 leading-relaxed">
+                      한글(HWPX) · 워드(DOCX) · 엑셀(XLSX) · 프레젠테이션(PPTX) 문서를 설치 없이 브라우저에서 바로 작성하고 공유하세요.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openCreateModal("DOCX")}
+                      className="px-4 py-2.5 rounded-[3px] bg-white text-[#1b3c73] hover:bg-[#f7f6f2] text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
+                    >
+                      <Plus className="w-4 h-4" />
+                      새 문서 작성
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => uploadInputRef.current?.click()}
+                      className="px-4 py-2.5 rounded-[3px] bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <Upload className="w-4 h-4" />
+                      파일 불러오기
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              {/* hanabok_design.png 시그니처 기하학 컬러 카드 (민트 / 로열블루 / 코랄 / 딥네이비) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <QuickCreateCard
-                  icon={<FileSpreadsheet className="w-5 h-5 text-emerald-600" />}
+                  variant="mint"
+                  icon={<FileSpreadsheet className="w-5 h-5 text-white" />}
                   title="새 스프레드시트"
-                  subtitle="BetterOffice XLSX WASM"
+                  subtitle="예산·재정·일정표 (XLSX)"
                   onClick={() => openCreateModal("XLSX")}
                 />
                 <QuickCreateCard
-                  icon={<Presentation className="w-5 h-5 text-amber-600" />}
+                  variant="blue"
+                  icon={<FileCode2 className="w-5 h-5 text-white" />}
+                  title="새 워드 문서"
+                  subtitle="공문·회의록·기획안 (DOCX)"
+                  onClick={() => openCreateModal("DOCX")}
+                />
+                <QuickCreateCard
+                  variant="coral"
+                  icon={<Presentation className="w-5 h-5 text-white" />}
                   title="새 프레젠테이션"
-                  subtitle="BetterOffice PPTX WASM"
+                  subtitle="강의·예배·교육 자료 (PPTX)"
                   onClick={() => openCreateModal("PPTX")}
                 />
                 <QuickCreateCard
-                  icon={<FileText className="w-5 h-5 text-indigo-600" />}
+                  variant="navy"
+                  icon={<FileText className="w-5 h-5 text-white" />}
                   title="새 한글 문서"
-                  subtitle="@rhwp/editor HWPX WASM"
+                  subtitle="한글 양식·보고서 (HWPX)"
                   onClick={() => openCreateModal("HWPX")}
                 />
               </div>
 
               {/* 검색 & 형식 필터 */}
-              <section className="bg-white rounded-2xl border border-slate-200 p-4 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+              <section className="bg-white rounded-[6px] border border-[#e5e4de] p-4 sm:p-5 space-y-4 shadow-2xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#efeee8]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {FILTERS.map((f) => (
                       <button
                         key={f.key}
                         type="button"
                         onClick={() => setFilter(f.key)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                        className={`px-3 py-1.5 rounded-[3px] text-xs font-semibold transition-colors ${
                           filter === f.key
-                            ? "bg-indigo-600 text-white"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            ? "bg-[#1b3c73] text-white"
+                            : "bg-[#f3f2ec] text-[#4b4940] hover:bg-[#e6e4dc]"
                         }`}
                       >
                         {f.label}
@@ -665,13 +778,13 @@ export function HanabokOfficeWorkspace({
                     ))}
                   </div>
                   <div className="relative w-full sm:w-64">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-[#8c897a] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="문서 제목 검색..."
-                      className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-indigo-500"
+                      className="w-full pl-9 pr-3 py-1.5 rounded-[3px] border border-[#d6d4ca] text-xs bg-white focus:border-[#1b3c73]"
                     />
                   </div>
                 </div>
@@ -861,7 +974,7 @@ export function HanabokOfficeWorkspace({
                 <button
                   type="button"
                   onClick={() => void handleCreateDoc()}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                  className="px-4 py-2 rounded-[3px] bg-[#1b3c73] text-white text-sm font-semibold hover:bg-[#142d57] transition-colors"
                 >
                   생성
                 </button>
@@ -874,12 +987,23 @@ export function HanabokOfficeWorkspace({
   );
 }
 
+type QuickCardVariant = "mint" | "blue" | "coral" | "navy";
+
+const QUICK_CARD_STYLES: Record<QuickCardVariant, string> = {
+  mint: "bg-[#44b592] hover:bg-[#3aa483]",
+  blue: "bg-[#21579a] hover:bg-[#1a4882]",
+  coral: "bg-[#ee7b80] hover:bg-[#e16b70]",
+  navy: "bg-[#1b3c73] hover:bg-[#142d57]",
+};
+
 function QuickCreateCard({
+  variant,
   icon,
   title,
   subtitle,
   onClick,
 }: {
+  variant: QuickCardVariant;
   icon: React.ReactNode;
   title: string;
   subtitle: string;
@@ -889,13 +1013,57 @@ function QuickCreateCard({
     <button
       type="button"
       onClick={onClick}
-      className="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-xs text-left flex items-center gap-3 transition-all"
+      className={`group relative overflow-hidden p-5 rounded-[4px] ${QUICK_CARD_STYLES[variant]} text-white text-left flex flex-col justify-between min-h-[104px] transition-all duration-200 shadow-xs hover:shadow-md`}
     >
-      <div className="p-2 rounded-lg bg-slate-50 border border-slate-100 shrink-0">{icon}</div>
-      <div className="min-w-0">
-        <div className="font-bold text-sm text-slate-900 truncate">{title}</div>
-        <div className="text-[11px] text-slate-500 truncate">{subtitle}</div>
+      {/* hanabok_design.png 하단 카드 기하학 패턴 오버레이 */}
+      {variant === "mint" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 100"
+          className="pointer-events-none absolute right-0 bottom-0 h-full w-28 opacity-25"
+        >
+          <circle cx="110" cy="95" r="78" fill="none" stroke="white" strokeWidth="14" />
+          <circle cx="110" cy="95" r="50" fill="none" stroke="white" strokeWidth="12" />
+          <circle cx="110" cy="95" r="24" fill="none" stroke="white" strokeWidth="10" />
+        </svg>
+      )}
+      {variant === "blue" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 100"
+          className="pointer-events-none absolute right-0 top-0 h-full w-28 opacity-20"
+        >
+          <polygon points="40,100 120,0 120,100" fill="white" />
+          <polygon points="82,0 120,0 120,38" fill="#ffffff" opacity="0.6" />
+        </svg>
+      )}
+      {variant === "coral" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 100"
+          className="pointer-events-none absolute right-0 top-0 h-full w-28 opacity-20"
+        >
+          <polygon points="20,100 58,0 85,0 47,100" fill="white" />
+          <polygon points="62,100 100,0 120,0 82,100" fill="white" />
+        </svg>
+      )}
+      {variant === "navy" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 100"
+          className="pointer-events-none absolute right-0 bottom-0 h-full w-28 opacity-20"
+        >
+          <path d="M10 95C35 45 70 25 120 20V100H10Z" fill="white" />
+        </svg>
+      )}
+
+      <div className="relative flex items-center justify-between gap-2">
+        <span className="font-bold text-[15px] tracking-tight text-white">{title}</span>
+        <span className="p-1.5 rounded-[3px] bg-white/15 shrink-0 group-hover:scale-105 transition-transform">
+          {icon}
+        </span>
       </div>
+      <div className="relative text-xs text-white/90 mt-2 font-medium">{subtitle}</div>
     </button>
   );
 }
