@@ -1,6 +1,8 @@
 import { useEffect, useReducer, useState } from "react";
 import {
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Download,
   ExternalLink,
   FileCheck2,
@@ -10,6 +12,7 @@ import {
   Printer,
   Redo2,
   Save,
+  Search,
   Send,
   ShieldAlert,
   Sparkles,
@@ -51,10 +54,23 @@ export interface OfficeRibbonProps {
 
 type RibbonTab = "home" | "file" | "review" | CommandGroup;
 
+const HOME_QUICK_IDS = new Set([
+  "bold",
+  "italic",
+  "underline",
+  "strikethrough",
+  "alignment",
+  "horizontalAlignment",
+  "bulletList",
+  "numberedList",
+  "merge",
+  "insertSlide",
+]);
+
 /**
- * GenOffice 스타일의 공통 리본 메뉴 (AI 사이드바 제외).
- * ChurchOfficeCommandAdapter 및 capability를 통해 지원되는 기능만 활성화하고,
- * 미지원 기능은 명시적으로 비활성화한다.
+ * 하나복오피스 MS Office 스타일 통합 리본 메뉴.
+ * - 상단 탭 바(빠른 실행 + 탭 전환 + 명령 검색 + 상태 표시)와 접이식 명령 리본 패널의 2단 구조.
+ * - 중복 탭을 제거하고 하나복 네이비(#1b3c73) 브랜드 시스템을 일관되게 적용한다.
  */
 export function OfficeRibbon({
   docTypeBadge,
@@ -85,7 +101,7 @@ export function OfficeRibbon({
   compact = false,
 }: OfficeRibbonProps) {
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
-
+  const [ribbonExpanded, setRibbonExpanded] = useState(true);
   const [query, setQuery] = useState("");
   const [failure, setFailure] = useState("");
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -95,91 +111,132 @@ export function OfficeRibbon({
   const groups = engine && engine !== "rhwp" ? officeCommands[engine] : null;
   const tabs: { key: RibbonTab; label: string }[] = [
     { key: "home", label: "홈" },
-    ...(Object.keys(groups ?? {}) as CommandGroup[]).map(key => ({ key, label: key })),
-    ...(onVerify || onPrint ? [{ key: "review" as const, label: "검토·서식" }] : []),
+    ...(Object.keys(groups ?? {}) as CommandGroup[]).map((key) => ({ key, label: key })),
+    // BetterOffice 엔진은 자체 검토/보기 탭이 있으므로 중복되는 '검토·서식' 탭을 숨긴다.
+    ...(!groups && (onVerify || onPrint) ? [{ key: "review" as const, label: "검토·서식" }] : []),
     { key: "file", label: onSubmitApproval ? "파일·결재" : "파일" },
   ];
+
   const busy = loading || saving;
   const canUndo = canEdit && !busy && commandAdapter?.canExecute("undo");
   const canRedo = canEdit && !busy && commandAdapter?.canExecute("redo");
   const canSave = Boolean(canEdit && onSave && !busy);
   const term = groups ? query.trim().toLowerCase() : "";
-  const actions: RibbonAction[] = groups ? term
-    ? (Object.values(groups).flat() as RibbonAction[]).filter(([label, id]) =>
-        label.includes(term) || id.toLowerCase().includes(term))
-    : activeTab in groups ? groups[activeTab as CommandGroup] : [] : [];
+
+  const actions: RibbonAction[] = groups
+    ? term
+      ? (Object.values(groups).flat() as RibbonAction[]).filter(
+          ([label, id]) => label.toLowerCase().includes(term) || id.toLowerCase().includes(term),
+        )
+      : activeTab in groups
+      ? groups[activeTab as CommandGroup]
+      : []
+    : [];
+
+  const homeQuickActions: RibbonAction[] = groups
+    ? (groups["서식"] as RibbonAction[]).filter(([, id]) => HOME_QUICK_IDS.has(id)).slice(0, 8)
+    : [];
+
   const run = async (label: string, id: string, args: unknown = null) => {
     setFailure("");
-    if (!await commandAdapter?.execute(id, args)) setFailure(label + " 명령을 실행할 수 없습니다.");
+    if (!(await commandAdapter?.execute(id, args))) {
+      setFailure(`${label} 명령을 실행할 수 없습니다.`);
+    }
   };
+
   const selectTab = (tab: RibbonTab) => {
     setQuery("");
     setFailure("");
     setActiveTab(tab);
+    setRibbonExpanded(true);
   };
 
-  const ribbonCommands = (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {(term || (groups && activeTab in groups)) && (
-        <div className="flex items-center gap-1 overflow-x-auto max-w-[90vw] py-1">
-          {actions.map(([label, id, args, viewOnly]) => {
-            const state = commandAdapter?.getCommandState(id, args);
-            return (
-              <button key={label} type="button"
-                disabled={busy || !state?.enabled || (!canEdit && !viewOnly)}
-                aria-pressed={state?.active}
-                onMouseDown={event => event.preventDefault()}
-                onClick={() => void run(label, id, args)}
-                className="shrink-0 text-xs font-medium rounded-md px-2.5 py-1.5 text-slate-700 hover:bg-slate-100 aria-pressed:bg-indigo-100 aria-pressed:text-indigo-800 disabled:opacity-40 disabled:cursor-not-allowed">
-                {label}
-              </button>
-            );
-          })}
-          {!actions.length && <span className="text-xs text-slate-500">일치하는 명령이 없습니다.</span>}
-        </div>
-      )}
+  const renderCommandPills = (list: RibbonAction[]) => (
+    <div className="flex flex-wrap items-center gap-1">
+      {list.map(([label, id, args, viewOnly]) => {
+        const state = commandAdapter?.getCommandState(id, args);
+        return (
+          <button
+            key={label}
+            type="button"
+            disabled={busy || !state?.enabled || (!canEdit && !viewOnly)}
+            aria-pressed={state?.active}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => void run(label, id, args)}
+            className="shrink-0 text-xs font-medium rounded-[4px] px-2.5 py-1 text-slate-700 bg-white border border-slate-200/80 hover:border-[#1b3c73]/40 hover:bg-[#f0f4fa] hover:text-[#1b3c73] aria-pressed:bg-[#e5edf9] aria-pressed:border-[#1b3c73] aria-pressed:text-[#1b3c73] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            {label}
+          </button>
+        );
+      })}
+      {!list.length && <span className="text-xs text-slate-500">일치하는 명령이 없습니다.</span>}
+    </div>
+  );
+
+  const ribbonPanel = (
+    <div className="px-3 py-1.5 bg-white border-t border-slate-200/80 flex flex-wrap items-center gap-2 min-h-[40px]">
+      {(term || (groups && activeTab in groups)) && renderCommandPills(actions)}
+
       {!term && activeTab === "home" && (
-        <>
-          <RibbonButton
-            icon={<Save className="w-3.5 h-3.5" />}
-            label={saving ? "저장 중..." : "저장"}
-            primary
-            disabled={!canSave}
-            title={canSave ? "문서 저장" : "편집 권한이 없거나 준비 중"}
-            onClick={onSave}
-          />
-          <div className="w-px h-5 bg-slate-200 mx-0.5" />
-          <RibbonButton
-            icon={<Undo2 className="w-3.5 h-3.5" />}
-            label="실행 취소"
-            disabled={!canUndo}
-            title={canUndo ? "실행 취소 (Undo)" : "현재 엔진에서 Command Undo 미지원"}
-            onClick={() => void run("실행 취소", "undo")}
-          />
-          <RibbonButton
-            icon={<Redo2 className="w-3.5 h-3.5" />}
-            label="다시 실행"
-            disabled={!canRedo}
-            title={canRedo ? "다시 실행 (Redo)" : "현재 엔진에서 Command Redo 미지원"}
-            onClick={() => void run("다시 실행", "redo")}
-          />
+        <div className="flex flex-wrap items-center gap-2 w-full">
+          <RibbonGroup label="문서">
+            <RibbonButton
+              icon={<Save className="w-3.5 h-3.5" />}
+              label={saving ? "저장 중..." : "저장"}
+              primary
+              disabled={!canSave}
+              title={canSave ? "문서 저장 (Ctrl+S)" : "편집 권한이 없거나 준비 중"}
+              onClick={onSave}
+            />
+            {onPrint && (
+              <RibbonButton
+                icon={<Printer className="w-3.5 h-3.5" />}
+                label="인쇄·PDF"
+                disabled={loading}
+                title="인쇄 / PDF (Ctrl+P)"
+                onClick={onPrint}
+              />
+            )}
+          </RibbonGroup>
+
+          <RibbonGroup label="편집">
+            <RibbonButton
+              icon={<Undo2 className="w-3.5 h-3.5" />}
+              label="실행 취소"
+              disabled={!canUndo}
+              title={canUndo ? "실행 취소 (Ctrl+Z)" : "현재 엔진에서 미지원 또는 취소할 작업 없음"}
+              onClick={() => void run("실행 취소", "undo")}
+            />
+            <RibbonButton
+              icon={<Redo2 className="w-3.5 h-3.5" />}
+              label="다시 실행"
+              disabled={!canRedo}
+              title={canRedo ? "다시 실행 (Ctrl+Y)" : "현재 엔진에서 미지원 또는 다시 실행할 작업 없음"}
+              onClick={() => void run("다시 실행", "redo")}
+            />
+          </RibbonGroup>
+
+          {homeQuickActions.length > 0 && (
+            <RibbonGroup label="빠른 서식">{renderCommandPills(homeQuickActions)}</RibbonGroup>
+          )}
+
           {onApplyFields && (
-            <>
-              <div className="w-px h-5 bg-slate-200 mx-0.5" />
+            <RibbonGroup label="자동화">
               <RibbonButton
                 icon={<Sparkles className="w-3.5 h-3.5" />}
                 label="누름틀 자동 입력"
                 disabled={!canEdit || loading}
                 onClick={onApplyFields}
               />
-            </>
+            </RibbonGroup>
           )}
-          {extraControls}
-        </>
+
+          {extraControls && <RibbonGroup label="도구">{extraControls}</RibbonGroup>}
+        </div>
       )}
 
       {!term && activeTab === "review" && (
-        <>
+        <div className="flex flex-wrap items-center gap-2">
           <RibbonButton
             icon={<FileCheck2 className="w-3.5 h-3.5" />}
             label="원본 서식 검증"
@@ -201,20 +258,16 @@ export function OfficeRibbon({
               onClick={onSwitchOnlyOffice}
             />
           )}
-        </>
+        </div>
       )}
 
       {!term && activeTab === "file" && (
-        <>
+        <div className="flex flex-wrap items-center gap-1.5">
           {groups && onSwitchOnlyOffice && (
             <RibbonButton icon={<ExternalLink size={14} />} label="ONLYOFFICE 전환" onClick={onSwitchOnlyOffice} />
           )}
           {onCreateNew && (
-            <RibbonButton
-              icon={<FilePlus2 className="w-3.5 h-3.5" />}
-              label="새 파일"
-              onClick={onCreateNew}
-            />
+            <RibbonButton icon={<FilePlus2 className="w-3.5 h-3.5" />} label="새 파일" onClick={onCreateNew} />
           )}
           <RibbonButton
             icon={<Save className="w-3.5 h-3.5" />}
@@ -240,7 +293,7 @@ export function OfficeRibbon({
           {downloadUrl && (
             <a
               href={downloadUrl}
-              className="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1.5"
+              className="px-2.5 py-1 rounded-[4px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               원본 다운로드
@@ -266,118 +319,129 @@ export function OfficeRibbon({
               />
             </>
           )}
-        </>
-      )}
-    </div>
-  );
-
-  const search = groups && (
-    <input type="search" aria-label="편집 명령 검색" placeholder="명령 검색" value={query}
-      onChange={event => { setQuery(event.target.value); setFailure(""); }}
-      onKeyDown={event => { if (event.key === "Escape") setQuery(""); }}
-      className="w-28 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs focus:border-indigo-500" />
-  );
-
-  const statusIndicator = failure && statusTone !== "error" ? <span role="alert" className="text-xs text-rose-700">{failure}</span> : (
-    <div className="text-xs text-slate-500 flex items-center gap-1.5 min-w-0">
-      {statusTone === "working" ? (
-        <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600 shrink-0" />
-      ) : statusTone === "error" ? (
-        <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-      ) : (
-        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-      )}
-      <span className={`truncate ${statusTone === "error" ? "text-rose-700 font-medium" : ""}`}>
-        {statusMessage}
-      </span>
-    </div>
-  );
-
-  if (compact) {
-    return (
-      <div className="bg-white border-b border-slate-200 select-none shrink-0 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className={`px-2 py-0.5 rounded text-white text-[11px] font-bold shrink-0 ${badgeColorClass}`}>
-            {docTypeBadge}
-          </span>
-          <span className="text-xs text-slate-500 shrink-0">v{version}</span>
-
-          <div className="inline-flex flex-wrap items-center rounded-md bg-slate-100 p-0.5">
-            {tabs.map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onMouseDown={event => event.preventDefault()}
-                onClick={() => selectTab(t.key)}
-                className={`px-2.5 py-0.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
-                  !term && activeTab === t.key
-                    ? "bg-white text-indigo-700 shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="w-px h-5 bg-slate-200 hidden sm:block" />
-          {search}
-          {ribbonCommands}
         </div>
+      )}
+    </div>
+  );
 
-        {statusIndicator}
-        <div className="sr-only">{engineLabel}</div>
+  const statusIndicator =
+    failure && statusTone !== "error" ? (
+      <span role="alert" className="text-xs text-rose-700 font-medium">
+        {failure}
+      </span>
+    ) : (
+      <div className="text-xs text-slate-500 flex items-center gap-1.5 min-w-0">
+        {statusTone === "working" ? (
+          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1b3c73] shrink-0" />
+        ) : statusTone === "error" ? (
+          <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+        ) : (
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+        )}
+        <span className={`truncate max-w-[220px] ${statusTone === "error" ? "text-rose-700 font-medium" : ""}`}>
+          {statusMessage}
+        </span>
       </div>
     );
-  }
 
   return (
-    <div className="bg-slate-50 border-b border-slate-200 select-none shrink-0">
-      {/* 상단 타이틀 + 리본 탭 바 */}
-      <div className="px-4 pt-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className={`px-2 py-0.5 rounded text-white text-[11px] font-bold shrink-0 ${badgeColorClass}`}>
-            {docTypeBadge}
-          </span>
-          <h2 className="font-bold text-slate-900 text-sm truncate">{title}</h2>
-          <span className="text-xs text-slate-500 shrink-0">v{version}</span>
+    <div className="bg-[#f3f5f8] border-b border-slate-200 select-none shrink-0">
+      {/* 1단: MS Office 스타일 탭 스트립 + 빠른 검색 + 상태 */}
+      <div className="px-3 pt-1 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5 pb-1">
+            <span className={`px-2 py-0.5 rounded-[3px] text-white text-[10px] font-bold tracking-wide shrink-0 ${badgeColorClass}`}>
+              {docTypeBadge}
+            </span>
+            <h2 className="font-bold text-slate-800 text-xs truncate max-w-[200px]" title={title}>
+              {title}
+            </h2>
+            <span className="text-[11px] text-slate-400 shrink-0">v{version}</span>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-1 ml-3">
-            {tabs.map((t) => (
-              <button
-                key={t.key}
-                onMouseDown={event => event.preventDefault()}
-                onClick={() => selectTab(t.key)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-t-lg border-b-2 transition-colors cursor-pointer ${
-                  !term && activeTab === t.key
-                    ? "border-indigo-600 text-indigo-700 bg-white"
-                    : "border-transparent text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-0.5 ml-1">
+            {tabs.map((t) => {
+              const active = !term && activeTab === t.key && ribbonExpanded;
+              return (
+                <button
+                  key={t.key}
+                  type="button"
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => selectTab(t.key)}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-t-[4px] border-t border-x transition-colors cursor-pointer ${
+                    active
+                      ? "bg-white text-[#1b3c73] border-slate-200 -mb-px relative z-10"
+                      : "bg-transparent border-transparent text-slate-600 hover:text-[#1b3c73] hover:bg-slate-200/50"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <button
-          onClick={onClose}
-          className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer mb-1"
-          aria-label="문서 닫기"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-2 pb-1">
+          {groups && (
+            <div className="relative flex items-center">
+              <Search className="w-3 h-3 text-slate-400 absolute left-2 pointer-events-none" />
+              <input
+                type="search"
+                aria-label="편집 명령 검색"
+                placeholder="명령 검색"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setFailure("");
+                  if (event.target.value) setRibbonExpanded(true);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setQuery("");
+                }}
+                className="w-32 rounded-[4px] border border-slate-200 bg-white pl-6 pr-2 py-1 text-xs focus:border-[#1b3c73] focus:outline-none"
+              />
+            </div>
+          )}
+
+          {statusIndicator}
+
+          <button
+            type="button"
+            onClick={() => setRibbonExpanded((v) => !v)}
+            className="p-1 rounded hover:bg-slate-200/70 text-slate-500 hover:text-slate-800 cursor-pointer"
+            title={ribbonExpanded ? "리본 접기" : "리본 펼치기"}
+            aria-label={ribbonExpanded ? "리본 접기" : "리본 펼치기"}
+          >
+            {ribbonExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+
+          {!compact && (
+            <button
+              onClick={onClose}
+              className="p-1 rounded text-slate-500 hover:bg-slate-200 cursor-pointer"
+              aria-label="문서 닫기"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* 리본 명령 그룹 */}
-      <div className="px-4 py-2 bg-white flex flex-wrap items-center justify-between gap-3">
-        {search}
-        {ribbonCommands}
-        {statusIndicator}
-      </div>
+      {/* 2단: 펼쳐진 MS Office 그룹형 리본 패널 */}
+      {(ribbonExpanded || Boolean(term)) && ribbonPanel}
 
-      {/* 엔진 정보 보조 표시 (접근성/상태) */}
       <div className="sr-only">{engineLabel}</div>
+    </div>
+  );
+}
+
+function RibbonGroup({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="inline-flex items-center gap-1.5 pr-2.5 border-r border-slate-200 last:border-r-0 last:pr-0">
+      <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-tight hidden xl:inline mr-0.5">
+        {label}
+      </span>
+      {children}
     </div>
   );
 }
@@ -396,11 +460,13 @@ export function OfficeStatusBar({
   extraText?: string;
 }) {
   return (
-    <div className="px-3 py-1 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0">
+    <div className="px-3 py-1 bg-[#f3f5f8] border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0">
       <div className="flex items-center gap-3">
-        <span className="font-semibold text-slate-700">{engineLabel}</span>
+        <span className="font-semibold text-[#1b3c73]">{engineLabel}</span>
         <span>버전 v{version}</span>
-        <span>{canEdit ? "편집 모드" : "읽기 전용"}</span>
+        <span className={canEdit ? "text-slate-700" : "text-amber-700 font-medium"}>
+          {canEdit ? "편집 모드" : "읽기 전용"}
+        </span>
       </div>
       <div className="flex items-center gap-3">
         {extraText && <span>{extraText}</span>}
@@ -432,14 +498,14 @@ function RibbonButton({
       type="button"
       disabled={disabled || !onClick}
       title={title}
-      onMouseDown={event => event.preventDefault()}
+      onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
-      className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
+      className={`px-2.5 py-1 rounded-[4px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
         primary
-          ? "bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40"
+          ? "bg-[#1b3c73] hover:bg-[#142d57] text-white disabled:opacity-40"
           : danger
           ? "border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 disabled:opacity-40"
-          : "border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40"
+          : "border border-slate-200 bg-white hover:bg-[#f0f4fa] hover:border-[#1b3c73]/40 hover:text-[#1b3c73] text-slate-700 disabled:opacity-40"
       } ${disabled || !onClick ? "cursor-not-allowed" : "cursor-pointer"}`}
     >
       {icon}

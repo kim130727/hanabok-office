@@ -1,7 +1,7 @@
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/docx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
+import { DocxEditor, EditorToolbar, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
 import { BarChart3, Loader2, Table2 } from "lucide-react";
@@ -417,6 +417,12 @@ export default function DocxEditorPanel({
             fileName={`${doc.title}.docx`}
             fontFamilies={HANABOK_DOCX_FONTS}
             measurementFontProvider={fontProvider}
+            showRuler={true}
+            toolbar={
+              <EditorToolbar>
+                <EditorToolbar.Toolbar />
+              </EditorToolbar>
+            }
             i18n={ko}
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}

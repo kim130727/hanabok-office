@@ -43,6 +43,9 @@
   - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): 슬라이드+발표자 노트 통합 대본(`.md`) 내보내기 추가.
   - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): DOCX → 순수 텍스트(`.txt`) 내보내기 추가.
   - [verification/office-oracle/README.md](../verification/office-oracle/README.md): Windows 정식 MS Office 기준 검증 체크리스트·승격 절차 정리, 계약 4건 추가(총 **45건**, 구현률 **59.0%**) 및 자동 테스트 **32건** 통과.
+- **MS Office 스타일 통합 리본 개편 및 이중 툴바 제거**:
+  - [OfficeRibbon.tsx](../src/components/OfficeRibbon.tsx): 중복 탭(`검토·서식`) 제거, 하나복 네이비(`#1b3c73`) 브랜드 시스템 통일, 2단 MS Office 스타일 그룹형 리본(문서·편집·빠른 서식·도구) + 접기/펼치기 토글 적용.
+  - [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): `toolbar={<DocxEditor.Toolbar />}` 및 `showRuler={true}` 적용으로 중복되던 BetterOffice 상단 타이틀바·메뉴바(`파일 서식 삽입 레이아웃 도움말`)를 제거하고 가로 눈금자 표시.
 
 ### 미확인 사항 및 다음 작업
 
