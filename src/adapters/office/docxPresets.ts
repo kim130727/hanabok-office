@@ -1,0 +1,173 @@
+/**
+ * DOCX-05: 한국 교회·기관 실무용 DOCX 기본 양식 프리셋 생성기.
+ * - `docx` 라이브러리는 사용자가 프리셋 문서를 생성할 때만 동적 import로 로드한다.
+ * - 모든 본문과 표에 김정철고딕(`KimjungchulGothic`)을 기본 적용한다.
+ */
+
+export type DocxPresetKey = "blank" | "official" | "minutes" | "report" | "bulletin";
+
+export interface DocxPresetMeta {
+  key: DocxPresetKey;
+  label: string;
+  description: string;
+}
+
+export const DOCX_PRESETS: readonly DocxPresetMeta[] = [
+  { key: "blank", label: "빈 문서", description: "제목과 빈 본문으로 시작" },
+  { key: "official", label: "공문서", description: "문서번호·수신·발신·결재란 포함" },
+  { key: "minutes", label: "회의록", description: "일시·장소·참석자·안건·결정사항" },
+  { key: "report", label: "주간 사역 보고서", description: "금주 사역·차주 계획·기도제목 표" },
+  { key: "bulletin", label: "주보 초안", description: "예배 순서·교회 소식·광고 구성" },
+];
+
+const FONT = "KimjungchulGothic";
+
+export async function buildDocxPresetBytes(
+  preset: DocxPresetKey,
+  title: string,
+): Promise<Uint8Array> {
+  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType } =
+    await import("docx");
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  const p = (text: string, opts: { bold?: boolean; size?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType]; spaceAfter?: number } = {}) =>
+    new Paragraph({
+      alignment: opts.align,
+      spacing: { after: opts.spaceAfter ?? 120 },
+      children: [
+        new TextRun({
+          text,
+          bold: opts.bold,
+          size: opts.size ?? 22,
+          font: FONT,
+        }),
+      ],
+    });
+
+  const kvRow = (label: string, value: string) =>
+    new TableRow({
+      children: [
+        new TableCell({
+          width: { size: 25, type: WidthType.PERCENTAGE },
+          children: [p(label, { bold: true, size: 20, spaceAfter: 40 })],
+        }),
+        new TableCell({
+          width: { size: 75, type: WidthType.PERCENTAGE },
+          children: [p(value, { size: 20, spaceAfter: 40 })],
+        }),
+      ],
+    });
+
+  let children: Array<InstanceType<typeof Paragraph> | InstanceType<typeof Table>> = [];
+
+  if (preset === "official") {
+    children = [
+      p("하나님나라복음 DNA NETWORK", { bold: true, size: 28, align: AlignmentType.CENTER, spaceAfter: 200 }),
+      new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [
+          kvRow("문서번호", `하나복-${today.slice(0, 4)}-001`),
+          kvRow("시행일자", today),
+          kvRow("수    신", "관계 부서 및 담당자"),
+          kvRow("제    목", title),
+        ],
+      }),
+      p("", { spaceAfter: 160 }),
+      p("1. 주님의 평강이 섬기시는 사역 위에 가득하시기를 기원합니다."),
+      p("2. 아래와 같이 안내(요청)드리오니 협조 부탁드립니다."),
+      p("   가. 일시 및 장소: "),
+      p("   나. 주요 내용: "),
+      p("   다. 문의 및 회신: "),
+      p("", { spaceAfter: 240 }),
+      p("하나복오피스 발신", { bold: true, size: 24, align: AlignmentType.CENTER }),
+    ];
+  } else if (preset === "minutes") {
+    children = [
+      p(title, { bold: true, size: 30, align: AlignmentType.CENTER, spaceAfter: 200 }),
+      new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [
+          kvRow("회의 일시", `${today} 19:00`),
+          kvRow("회의 장소", "세미나실 / 온라인"),
+          kvRow("참 석 자", ""),
+          kvRow("작 성 자", ""),
+        ],
+      }),
+      p("", { spaceAfter: 140 }),
+      p("1. 개회 및 기도", { bold: true, size: 24 }),
+      p(" - "),
+      p("2. 주요 안건 및 논의 내용", { bold: true, size: 24 }),
+      p(" - 안건 1: "),
+      p(" - 안건 2: "),
+      p("3. 결정 사항 및 후속 담당", { bold: true, size: 24 }),
+      p(" - "),
+      p("4. 폐회 및 차기 일정", { bold: true, size: 24 }),
+      p(" - "),
+    ];
+  } else if (preset === "report") {
+    children = [
+      p(title, { bold: true, size: 28, align: AlignmentType.CENTER, spaceAfter: 180 }),
+      new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [
+          kvRow("보고 일자", today),
+          kvRow("담당 부서", ""),
+          kvRow("보 고 자", ""),
+        ],
+      }),
+      p("", { spaceAfter: 140 }),
+      p("1. 금주 사역 실적", { bold: true, size: 24 }),
+      p(" - "),
+      p("2. 차주 사역 계획", { bold: true, size: 24 }),
+      p(" - "),
+      p("3. 건의 및 협조 요청", { bold: true, size: 24 }),
+      p(" - "),
+      p("4. 기도 제목", { bold: true, size: 24 }),
+      p(" - "),
+    ];
+  } else if (preset === "bulletin") {
+    children = [
+      p(title, { bold: true, size: 30, align: AlignmentType.CENTER, spaceAfter: 100 }),
+      p(`${today} 주일 예배 주보`, { size: 20, align: AlignmentType.CENTER, spaceAfter: 220 }),
+      p("■ 예배 순서", { bold: true, size: 24 }),
+      new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [
+          kvRow("경배와 찬양", "찬양팀"),
+          kvRow("대표 기도", ""),
+          kvRow("성경 봉독", ""),
+          kvRow("말씀 선포", ""),
+          kvRow("봉헌 및 축도", ""),
+        ],
+      }),
+      p("", { spaceAfter: 160 }),
+      p("■ 교회 소식 및 광고", { bold: true, size: 24 }),
+      p("1. "),
+      p("2. "),
+      p("3. "),
+    ];
+  } else {
+    children = [
+      p(title, { bold: true, size: 28 }),
+      p(""),
+    ];
+  }
+
+  const doc = new Document({
+    styles: {
+      default: {
+        document: {
+          run: {
+            font: FONT,
+            size: 22,
+          },
+        },
+      },
+    },
+    sections: [{ children }],
+  });
+
+  const blob = await Packer.toBlob(doc);
+  return new Uint8Array(await blob.arrayBuffer());
+}

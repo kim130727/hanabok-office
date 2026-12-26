@@ -2,7 +2,7 @@ import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
-import { Loader2 } from "lucide-react";
+import { BookOpen, Copy, Check, Loader2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   createBetterOfficeCommandAdapter,
@@ -22,6 +22,20 @@ export interface SpreadsheetPanelProps {
   onDelete?: () => void;
   onClose: () => void;
 }
+
+const FORMULA_HELPERS = [
+  { category: "집계", name: "SUM", syntax: "=SUM(C2:C20)", desc: "선택 범위의 합계" },
+  { category: "집계", name: "AVERAGE", syntax: "=AVERAGE(C2:C20)", desc: "선택 범위의 평균" },
+  { category: "집계", name: "COUNT", syntax: "=COUNT(C2:C20)", desc: "숫자 셀 개수" },
+  { category: "조건", name: "IF", syntax: '=IF(C2>=D2, "적정", "초과")', desc: "조건에 따라 값 분기" },
+  { category: "조건", name: "IFERROR", syntax: "=IFERROR(D2/C2, 0)", desc: "오류 시 대체값 반환" },
+  { category: "조건", name: "SUMIF", syntax: '=SUMIF(B2:B20, "청년부", C2:C20)', desc: "조건 일치 항목 합계" },
+  { category: "조건", name: "COUNTIF", syntax: '=COUNTIF(B2:B20, "청년부")', desc: "조건 일치 셀 개수" },
+  { category: "조회", name: "VLOOKUP", syntax: "=VLOOKUP(A2, Sheet2!A:C, 3, FALSE)", desc: "세로 표에서 값 검색" },
+  { category: "조회", name: "XLOOKUP", syntax: '=XLOOKUP(A2, Sheet2!A:A, Sheet2!C:C, "없음")', desc: "유연한 키-값 검색" },
+  { category: "날짜", name: "TODAY", syntax: "=TODAY()", desc: "오늘 날짜 자동 입력" },
+  { category: "서식", name: "TEXT", syntax: '=TEXT(C2, "#,##0원")', desc: "숫자·날짜를 서식 텍스트로 변환" },
+] as const;
 
 /**
  * BetterOffice Rust/WASM XLSX 공식 React 에디터 (@betteroffice/xlsx-react@0.6.1, Apache-2.0).
@@ -44,6 +58,8 @@ export default function SpreadsheetPanel({
 
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
   const [loading, setLoading] = useState(true);
+  const [formulaOpen, setFormulaOpen] = useState(false);
+  const [copiedFormula, setCopiedFormula] = useState<string | null>(null);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
   const {
@@ -145,17 +161,75 @@ export default function SpreadsheetPanel({
         onClose={onClose}
         compact={fullScreen}
         extraControls={
-          canEdit ? (
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 ml-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={autoSaveEnabled}
-                onChange={(e) => setAutoSaveEnabled(e.target.checked)}
-                className="rounded border-slate-300"
-              />
-              자동 저장
-            </label>
-          ) : null
+          <div className="inline-flex items-center gap-2 ml-2 relative">
+            <button
+              type="button"
+              onClick={() => setFormulaOpen((v) => !v)}
+              className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1"
+              title="실무 핵심 엑셀 함수 예제 복사"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              함수 도우미
+            </button>
+            {formulaOpen && (
+              <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-80 max-h-80 overflow-y-auto text-xs space-y-1.5">
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                  <span className="font-bold text-slate-800">실무 함수 도우미 (클릭 시 복사)</span>
+                  <button
+                    type="button"
+                    onClick={() => setFormulaOpen(false)}
+                    className="text-slate-400 hover:text-slate-600 text-[11px]"
+                  >
+                    닫기
+                  </button>
+                </div>
+                {FORMULA_HELPERS.map((fn) => (
+                  <button
+                    key={fn.name}
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(fn.syntax).catch(() => {});
+                      setCopiedFormula(fn.name);
+                      setMessage(`수식 복사됨: ${fn.syntax} (셀에 Ctrl+V로 붙여넣기)`);
+                      setTimeout(() => setCopiedFormula((cur) => (cur === fn.name ? null : cur)), 1800);
+                    }}
+                    className="w-full text-left p-2 rounded border border-slate-100 hover:border-emerald-300 hover:bg-emerald-50/40 transition-colors flex items-start justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="px-1 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                          {fn.category}
+                        </span>
+                        <span className="font-bold text-slate-900">{fn.name}</span>
+                        <span className="text-[11px] text-slate-500 truncate">{fn.desc}</span>
+                      </div>
+                      <code className="block text-[11px] text-emerald-800 mt-0.5 truncate">
+                        {fn.syntax}
+                      </code>
+                    </div>
+                    <span className="text-slate-400 shrink-0 mt-0.5">
+                      {copiedFormula === fn.name ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {canEdit && (
+              <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSaveEnabled}
+                  onChange={(e) => setAutoSaveEnabled(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                자동 저장
+              </label>
+            )}
+          </div>
         }
       />
 

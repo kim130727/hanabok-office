@@ -3,7 +3,7 @@ import ko from "@betteroffice/pptx-i18n/ko";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PptxEditor, type PptxAsyncEditorApi } from "@betteroffice/pptx-react";
 import { resolveMetricCompatFace } from "@betteroffice/fonts";
-import { FileDown, Loader2, Play } from "lucide-react";
+import { FileDown, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   createBetterOfficeCommandAdapter,
@@ -59,6 +59,12 @@ export default function PptxEditorPanel({
   } | null>(null);
   // PPTX-02: 전체 슬라이드 PDF 내보내기 진행 상태
   const [exportingPdf, setExportingPdf] = useState(false);
+  // PPTX-03: 발표자 노트 패널 상태
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notesSlides, setNotesSlides] = useState<Array<{ id: string; index: number }>>([]);
+  const [selectedNoteSlideId, setSelectedNoteSlideId] = useState("");
+  const [noteText, setNoteText] = useState("");
+  const [savingNote, setSavingNote] = useState(false);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
 
@@ -173,6 +179,41 @@ export default function PptxEditorPanel({
     if (!handle) throw new Error("슬라이드쇼 세션이 닫혔습니다.");
     return handle.renderPng({ slide: zeroBasedIndex + 1 }, { scale: 2, background: "slide" });
   }, []);
+
+  const loadSlideNotesList = useCallback(async () => {
+    const api = editorApiRef.current;
+    if (!api) return;
+    try {
+      const handle = await api.handleAsync();
+      const snap = await handle.snapshot();
+      const items = snap.slides.map((s, idx) => ({ id: s.id, index: idx + 1 }));
+      setNotesSlides(items);
+      if (items.length > 0) {
+        const targetId = items.some((s) => s.id === selectedNoteSlideId)
+          ? selectedNoteSlideId
+          : items[0].id;
+        setSelectedNoteSlideId(targetId);
+      }
+    } catch {
+      // ignore
+    }
+  }, [selectedNoteSlideId]);
+
+  const handleSaveSpeakerNote = useCallback(async () => {
+    const api = editorApiRef.current;
+    if (!api || !selectedNoteSlideId || !canEdit) return;
+    setSavingNote(true);
+    try {
+      const handle = await api.handleAsync();
+      await handle.setSlideNotes(selectedNoteSlideId, noteText);
+      markDirty();
+      setMessage("발표자 노트가 슬라이드에 반영되었습니다.");
+    } catch (err) {
+      reportError(err);
+    } finally {
+      setSavingNote(false);
+    }
+  }, [canEdit, markDirty, noteText, reportError, selectedNoteSlideId, setMessage]);
 
   // F5 단축키로 슬라이드쇼 시작
   useEffect(() => {
@@ -313,6 +354,24 @@ export default function PptxEditorPanel({
               <FileDown className="w-3.5 h-3.5" />
               전체 PDF
             </button>
+            <button
+              type="button"
+              disabled={!commands}
+              onClick={() => {
+                const next = !notesOpen;
+                setNotesOpen(next);
+                if (next) void loadSlideNotesList();
+              }}
+              className={`px-2 py-1 rounded border text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40 ${
+                notesOpen
+                  ? "border-[#1b3c73] bg-[#f0f4fa] text-[#1b3c73]"
+                  : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+              }`}
+              title="발표자 노트 편집 패널 열기/닫기"
+            >
+              <StickyNote className="w-3.5 h-3.5" />
+              발표자 노트
+            </button>
             {canEdit && (
               <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                 <input
@@ -354,6 +413,45 @@ export default function PptxEditorPanel({
             onError={(err) => {
               reportError(err);
             }}
+          />
+        </div>
+      )}
+
+      {notesOpen && (
+        <div className="border-t border-slate-200 bg-[#faf9f5] px-4 py-2.5 shrink-0 space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-slate-800">발표자 노트</span>
+              <select
+                value={selectedNoteSlideId}
+                onChange={(e) => setSelectedNoteSlideId(e.target.value)}
+                className="px-2 py-1 rounded border border-slate-300 bg-white text-xs"
+              >
+                {notesSlides.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    슬라이드 {s.index}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {canEdit && (
+              <button
+                type="button"
+                disabled={savingNote || !selectedNoteSlideId}
+                onClick={() => void handleSaveSpeakerNote()}
+                className="px-3 py-1 rounded bg-[#1b3c73] hover:bg-[#142d57] text-white font-semibold disabled:opacity-40"
+              >
+                {savingNote ? "적용 중..." : "노트 반영"}
+              </button>
+            )}
+          </div>
+          <textarea
+            rows={2}
+            value={noteText}
+            onChange={(e) => setNoteText(e.target.value)}
+            readOnly={!canEdit}
+            placeholder="발표 시 참고할 메모나 설교·강의 요점을 입력하세요..."
+            className="w-full px-3 py-1.5 rounded border border-slate-300 bg-white text-xs resize-none"
           />
         </div>
       )}

@@ -8,6 +8,8 @@ import {
   type ChangeEvent,
 } from "react";
 import {
+  Clock,
+  Copy,
   FileCode2,
   FileSpreadsheet,
   FileText,
@@ -28,6 +30,11 @@ import {
   type OfficeTemplatesPort,
   type OfficeWorkspacePort,
 } from "../adapters/office/storage";
+import {
+  DOCX_PRESETS,
+  buildDocxPresetBytes,
+  type DocxPresetKey,
+} from "../adapters/office/docxPresets";
 import type { HostContext } from "../contracts/ports";
 import type {
   DepartmentMembershipInfo,
@@ -106,6 +113,7 @@ export function HanabokOfficeWorkspace({
   getApprovalUrl,
 }: HanabokOfficeWorkspaceProps) {
   const [section, setSection] = useState<"documents" | "templates">("documents");
+  const [libraryView, setLibraryView] = useState<"all" | "recent" | "starred">("all");
   const [filter, setFilter] = useState<FilterKey>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [documents, setDocuments] = useState<OfficeDocumentItem[]>([]);
@@ -120,6 +128,7 @@ export function HanabokOfficeWorkspace({
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newDocType, setNewDocType] = useState<OfficeDocType>("DOCX");
+  const [newDocxPreset, setNewDocxPreset] = useState<DocxPresetKey>("blank");
   const [newVisibility, setNewVisibility] = useState<"PRIVATE" | "DEPARTMENT" | "OFFICIAL">("PRIVATE");
   const [newContent, setNewContent] = useState("");
 
@@ -217,20 +226,61 @@ export function HanabokOfficeWorkspace({
     try {
       const deptId =
         newVisibility === "DEPARTMENT" && departments[0] ? departments[0].department_id : null;
+      const trimmedTitle = newTitle.trim();
       const res = await api.createDocument({
-        title: newTitle.trim(),
+        title: trimmedTitle,
         doc_type: newDocType,
         visibility: newVisibility,
         department_id: deptId,
         content: newContent,
       });
+      if (newDocType === "DOCX" && newDocxPreset !== "blank") {
+        const presetBytes = await buildDocxPresetBytes(newDocxPreset, trimmedTitle);
+        await api.saveDocumentBytes(res.document.id, presetBytes, {
+          expectedEtag: res.document.remote_etag,
+          note: `DOCX 양식 프리셋(${newDocxPreset}) 적용`,
+        });
+      }
       setCreateOpen(false);
       setNewTitle("");
       setNewContent("");
+      setNewDocxPreset("blank");
       await refreshDocuments();
       await handleOpenDoc(res.document.id);
     } catch (err) {
       setListError(err instanceof Error ? err.message : "문서 생성에 실패했습니다.");
+    }
+  };
+
+  const handleDuplicateDoc = async (doc: OfficeDocumentItem) => {
+    setListError("");
+    try {
+      const copyTitle = `${doc.title} (사본)`;
+      if (["HTML", "MD", "TXT"].includes(doc.doc_type)) {
+        const detail = await api.getDocument(doc.id);
+        await api.createDocument({
+          title: copyTitle,
+          doc_type: doc.doc_type,
+          visibility: doc.visibility,
+          content: detail.text_content ?? "",
+        });
+      } else {
+        const { buffer } = await api.getDocumentBytes(doc.id);
+        const created = await api.createDocument({
+          title: copyTitle,
+          doc_type: doc.doc_type,
+          visibility: doc.visibility,
+        });
+        if (buffer.byteLength > 0) {
+          await api.saveDocumentBytes(created.document.id, new Uint8Array(buffer), {
+            expectedEtag: created.document.remote_etag,
+            note: `"${doc.title}" 사본 복제`,
+          });
+        }
+      }
+      await refreshDocuments();
+    } catch (err) {
+      setListError(err instanceof Error ? err.message : "문서 복제에 실패했습니다.");
     }
   };
 
@@ -758,8 +808,49 @@ export function HanabokOfficeWorkspace({
                 />
               </div>
 
-              {/* 검색 & 형식 필터 */}
+              {/* 검색 & 형식 필터 + CORE-04 뷰 전환(전체/최근/즐겨찾기) */}
               <section className="bg-white rounded-[6px] border border-[#e5e4de] p-4 sm:p-5 space-y-4 shadow-2xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#efeee8]">
+                  <div className="inline-flex items-center gap-1 bg-[#f3f2ec] p-1 rounded-[4px] text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setLibraryView("all")}
+                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                        libraryView === "all"
+                          ? "bg-white text-[#1b3c73] shadow-2xs"
+                          : "text-[#56533e] hover:text-[#1b3c73]"
+                      }`}
+                    >
+                      <FolderOpen className="w-3.5 h-3.5" />
+                      전체 문서 ({documents.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLibraryView("recent")}
+                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                        libraryView === "recent"
+                          ? "bg-white text-[#1b3c73] shadow-2xs"
+                          : "text-[#56533e] hover:text-[#1b3c73]"
+                      }`}
+                    >
+                      <Clock className="w-3.5 h-3.5" />
+                      최근 문서
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLibraryView("starred")}
+                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                        libraryView === "starred"
+                          ? "bg-white text-[#1b3c73] shadow-2xs"
+                          : "text-[#56533e] hover:text-[#1b3c73]"
+                      }`}
+                    >
+                      <Star className="w-3.5 h-3.5" />
+                      즐겨찾기 ({documents.filter((d) => d.is_starred).length})
+                    </button>
+                  </div>
+                </div>
+
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#efeee8]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {FILTERS.map((f) => (
@@ -820,7 +911,18 @@ export function HanabokOfficeWorkspace({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
-                        {documents.map((doc) => (
+                        {(libraryView === "starred"
+                          ? documents.filter((d) => d.is_starred)
+                          : libraryView === "recent"
+                            ? [...documents]
+                                .sort((a, b) =>
+                                  (b.last_opened_at || b.updated_at).localeCompare(
+                                    a.last_opened_at || a.updated_at,
+                                  ),
+                                )
+                                .slice(0, 10)
+                            : documents
+                        ).map((doc) => (
                           <tr key={doc.id} className="hover:bg-slate-50">
                             <td className="py-2.5 pr-3">
                               <button
@@ -862,6 +964,15 @@ export function HanabokOfficeWorkspace({
                                 className="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold"
                               >
                                 열기
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => void handleDuplicateDoc(doc)}
+                                aria-label="사본 복제"
+                                title="사본 복제"
+                                className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -950,6 +1061,32 @@ export function HanabokOfficeWorkspace({
                     </select>
                   </div>
                 </div>
+                {newDocType === "DOCX" && (
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">
+                      워드 양식 프리셋
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {DOCX_PRESETS.map((preset) => (
+                        <button
+                          key={preset.key}
+                          type="button"
+                          onClick={() => setNewDocxPreset(preset.key)}
+                          className={`p-2 rounded-[4px] border text-left transition-colors ${
+                            newDocxPreset === preset.key
+                              ? "border-[#1b3c73] bg-[#f0f4fa] text-[#1b3c73]"
+                              : "border-slate-200 hover:border-slate-300 text-slate-700"
+                          }`}
+                        >
+                          <div className="text-xs font-bold">{preset.label}</div>
+                          <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
+                            {preset.description}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {(newDocType === "MD" || newDocType === "TXT" || newDocType === "HTML") && (
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">초기 내용</label>
