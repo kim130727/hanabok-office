@@ -25,16 +25,16 @@
     },
     "byCapability": {
       "native": 440,
-      "extend-engine": 60,
-      "adapter": 200,
+      "extend-engine": 50,
+      "adapter": 210,
       "preserve-only": 50,
       "unknown": 220,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 450,
-      "proposed": 430,
-      "unit-tested": 120
+      "implemented": 440,
+      "proposed": 420,
+      "unit-tested": 140
     }
   },
   "groups": [
@@ -2391,19 +2391,22 @@
       ],
       "ooxmlHints": "dataValidations,dataValidation",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "extend-engine",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "@betteroffice/xlsx 0.6.1 타입에 dataValidation 미노출"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "선택 열 목록 제한 드롭다운(<dataValidation type=list>) 적용 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4004,7 +4007,7 @@
       "ooxmlHints": "p:sldIdLst,p:handoutMaster; 출력·실행 동작 비교",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -4018,9 +4021,10 @@
           "exportPng"
         ],
         "hanabokFiles": [
-          "src/components/PptxEditorPanel.tsx"
+          "src/components/PptxEditorPanel.tsx",
+          "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "전체 슬라이드 PDF 및 1/2/4장 A4 유인물 PDF 내보내기(pdf-lib), PNG 내보내기, 화면 맞춤 지원"
+        "notes": "전체 슬라이드 PDF(1/2/4/6장 유인물), PNG 내보내기, 개요 보기 및 전체 텍스트 검색 지원"
       },
       "featureCount": 10,
       "featureIds": [

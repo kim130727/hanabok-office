@@ -11,6 +11,8 @@ export type XlsxTransformAction =
   | { kind: "sortColumn"; colIndex: number; direction: "asc" | "desc"; hasHeader?: boolean }
   | { kind: "removeDuplicates"; colIndex: number; hasHeader?: boolean }
   | { kind: "conditionalHighlight"; rule: "negativeOrExcess" | "clear" }
+  | { kind: "duplicateSheet" }
+  | { kind: "dataValidationList"; colIndex: number; options: string[]; hasHeader?: boolean }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -152,6 +154,42 @@ export async function transformXlsxWorkbook(
           },
         ],
       });
+    }
+  } else if (action.kind === "duplicateSheet") {
+    let baseName = `${ws.name.slice(0, 24)}_복사본`;
+    let n = 2;
+    while (wb.getWorksheet(baseName)) {
+      baseName = `${ws.name.slice(0, 22)}_복사${n++}`;
+    }
+    const copyWs = wb.addWorksheet(baseName, {
+      views: ws.views ? ws.views.map((v) => ({ ...v })) : undefined,
+      pageSetup: ws.pageSetup ? { ...ws.pageSetup } : undefined,
+    });
+    ws.eachRow({ includeEmpty: true }, (row, rowNumber) => {
+      const target = copyWs.getRow(rowNumber);
+      row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+        const dest = target.getCell(colNumber);
+        dest.value = cell.value;
+        if (cell.numFmt) dest.numFmt = cell.numFmt;
+        if (cell.font) dest.font = { ...cell.font };
+      });
+      target.commit();
+    });
+    if (ws.autoFilter) copyWs.autoFilter = ws.autoFilter;
+  } else if (action.kind === "dataValidationList") {
+    const startRow = (action.hasHeader ?? true) ? 2 : 1;
+    const endRow = Math.max(50, ws.rowCount + 20);
+    const colLetter = colIndexToLetter(action.colIndex);
+    const formulaList = `"${action.options.map((o) => o.replace(/"/g, "")).join(",")}"`;
+    for (let r = startRow; r <= endRow; r++) {
+      ws.getCell(`${colLetter}${r}`).dataValidation = {
+        type: "list",
+        allowBlank: true,
+        formulae: [formulaList],
+        showErrorMessage: true,
+        errorTitle: "입력 제한",
+        error: `허용 목록(${action.options.join(", ")})에서 선택해 주세요.`,
+      };
     }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {

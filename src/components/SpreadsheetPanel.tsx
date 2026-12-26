@@ -361,6 +361,25 @@ export default function SpreadsheetPanel({
                     >
                       음수·초과 강조
                     </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "dataValidationList", colIndex: sortColIndex, options: ["정상", "보류", "초과", "완료"], hasHeader: true },
+                          `${String.fromCharCode(64 + sortColIndex)}열 상태 드롭다운`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      상태 드롭다운
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "duplicateSheet" }, "현재 시트 복제")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      시트 복제
+                    </button>
                   </div>
                 </div>
                 <div className="space-y-1">

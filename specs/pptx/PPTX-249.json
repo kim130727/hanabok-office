@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-249",
+  "title": "개요 보기",
+  "scope": "PPTX 전체 슬라이드(ppt/slides/slide*.xml)에서 슬라이드 번호순 제목·본문 텍스트 개요 추출 및 표시",
+  "out_of_scope": ["개요 패널 내 인라인 텍스트 직접 수정"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "PresentationML a:p / a:t Slide Text Extraction",
+      "qnames": ["p:sld", "a:p", "a:t"],
+      "parts": ["ppt/slides/slide*.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["enumerate slide*.xml in numeric order", "decode XML entities and group paragraphs per slide"],
+  "ensure": ["outline_count_matches_slide_count", "korean_titles_extracted_cleanly"],
+  "failures": { "invalid_zip": "return_empty_array" },
+  "io": { "formats": [".pptx"], "import": true, "export": false, "roundtrip": "read-only" },
+  "tests": ["pptxOutline_extracts_korean_titles_and_texts_from_golden_pptx"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts", "src/components/PptxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

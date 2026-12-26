@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-271",
+  "title": "목록 제한",
+  "scope": "선택 열에 허용 목록 드롭다운 데이터 유효성 검사(<dataValidation type=list>) 적용 및 경고 메시지 직렬화",
+  "out_of_scope": ["다른 시트 동적 범위 기반 드롭다운 UI(XLSX-272)"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.32 dataValidation",
+      "qnames": ["dataValidations", "dataValidation"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "colIndex": "1-based integer", "options": "string[]" },
+  "require": ["non_empty_options", "edit_permission"],
+  "behavior": ["write <dataValidation type=list> with comma-joined formula list on data rows"],
+  "ensure": ["worksheet_xml_contains_dataValidation_type_list", "opc_integrity_passes"],
+  "failures": { "empty_options": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve dataValidations" },
+  "tests": ["xlsxTransform_duplicateSheet_and_dataValidationList_pass_opc_check"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

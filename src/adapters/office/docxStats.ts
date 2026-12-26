@@ -84,14 +84,35 @@ async function inflateRawBytes(compressed: Uint8Array): Promise<Uint8Array> {
   }
 }
 
-/**
- * `.docx` 바이너리에서 `word/document.xml`을 추출해 통계를 계산한다.
- */
-export async function computeDocxTextStats(docxBytes: Uint8Array): Promise<DocxTextStats> {
+export function extractMarkdownFromDocxXml(documentXml: string): string {
+  const lines: string[] = [];
+  const pRegex = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
+  let pm: RegExpExecArray | null;
+  while ((pm = pRegex.exec(documentXml)) !== null) {
+    const body = pm[1];
+    const runs: string[] = [];
+    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
+    let tm: RegExpExecArray | null;
+    while ((tm = tRegex.exec(body)) !== null) {
+      runs.push(decodeXmlEntities(tm[1]));
+    }
+    const text = runs.join("").trim();
+    if (!text) continue;
+    const styleMatch = body.match(/w:pStyle\s+w:val="([^"]+)"/);
+    const style = styleMatch?.[1] ?? "";
+    if (/Heading1/i.test(style)) lines.push(`# ${text}`);
+    else if (/Heading2/i.test(style)) lines.push(`## ${text}`);
+    else if (/Heading3/i.test(style)) lines.push(`### ${text}`);
+    else if (/<w:numPr\b/.test(body)) lines.push(`- ${text}`);
+    else lines.push(text);
+  }
+  return lines.join("\n\n") + "\n";
+}
+
+async function readDocumentXmlFromZip(docxBytes: Uint8Array): Promise<string | null> {
   const view = new DataView(docxBytes.buffer, docxBytes.byteOffset, docxBytes.byteLength);
   const decoder = new TextDecoder("utf-8");
 
-  // Find EOCD signature 0x06054b50
   const minOff = Math.max(0, docxBytes.byteLength - 65557);
   let eocd = -1;
   for (let i = docxBytes.byteLength - 22; i >= minOff; i--) {
@@ -100,9 +121,7 @@ export async function computeDocxTextStats(docxBytes: Uint8Array): Promise<DocxT
       break;
     }
   }
-  if (eocd < 0) {
-    return { paragraphs: 0, words: 0, charsWithSpaces: 0, charsWithoutSpaces: 0 };
-  }
+  if (eocd < 0) return null;
 
   const totalEntries = view.getUint16(eocd + 10, true);
   let offset = view.getUint32(eocd + 16, true);
@@ -125,9 +144,25 @@ export async function computeDocxTextStats(docxBytes: Uint8Array): Promise<DocxT
       const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
       const raw = docxBytes.subarray(dataStart, dataStart + compSize);
       const xmlBytes = method === 0 ? raw : await inflateRawBytes(raw);
-      return computeDocxStatsFromXml(decoder.decode(xmlBytes));
+      return decoder.decode(xmlBytes);
     }
   }
+  return null;
+}
 
-  return { paragraphs: 0, words: 0, charsWithSpaces: 0, charsWithoutSpaces: 0 };
+/**
+ * `.docx` 바이너리에서 `word/document.xml`을 추출해 통계를 계산한다.
+ */
+export async function computeDocxTextStats(docxBytes: Uint8Array): Promise<DocxTextStats> {
+  const xml = await readDocumentXmlFromZip(docxBytes);
+  if (!xml) return { paragraphs: 0, words: 0, charsWithSpaces: 0, charsWithoutSpaces: 0 };
+  return computeDocxStatsFromXml(xml);
+}
+
+/**
+ * `.docx` 바이너리를 Markdown 텍스트로 변환한다.
+ */
+export async function exportDocxToMarkdown(docxBytes: Uint8Array): Promise<string> {
+  const xml = await readDocumentXmlFromZip(docxBytes);
+  return xml ? extractMarkdownFromDocxXml(xml) : "";
 }

@@ -1,0 +1,29 @@
+{
+  "id": "PPTX-250",
+  "title": "전체 텍스트 찾기·바꾸기",
+  "scope": "PPTX 개요 패널에서 전체 슬라이드 텍스트 실시간 키워드 검색 및 일치 슬라이드 필터링",
+  "out_of_scope": ["정규식 일괄 치환(엔진 확장 예정)"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "PresentationML Full-Deck Text Search"
+    }
+  ],
+  "input": { "query": "case-insensitive keyword string" },
+  "require": ["outline_extracted"],
+  "behavior": ["filter extracted slide outline items by matching keyword across all slide paragraphs"],
+  "ensure": ["matching_slides_returned_without_mutating_presentation"],
+  "failures": { "no_match": "render_empty_result_safely" },
+  "io": { "formats": [".pptx"], "import": true, "export": false, "roundtrip": "read-only" },
+  "tests": ["pptxOutline_extracts_korean_titles_and_texts_from_golden_pptx"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts", "src/components/PptxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -6,7 +6,11 @@ import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjung
 import "@betteroffice/docx-react/styles.css";
 import { BarChart3, Loader2, Table2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
-import { computeDocxTextStats, type DocxTextStats } from "../adapters/office/docxStats";
+import {
+  computeDocxTextStats,
+  exportDocxToMarkdown,
+  type DocxTextStats,
+} from "../adapters/office/docxStats";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
@@ -191,6 +195,24 @@ export default function DocxEditorPanel({
     }
   };
 
+  const handleExportMarkdown = async () => {
+    try {
+      const bytes = await editorApiRef.current?.save();
+      if (!bytes) return;
+      const md = await exportDocxToMarkdown(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+      const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${doc.title.replace(/\.docx$/i, "")}.md`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+      setStatsOpen(false);
+      setMessage("Markdown(.md) 내보내기 완료");
+    } catch (err) {
+      reportError(err);
+    }
+  };
+
   return (
     <section
       className={
@@ -263,6 +285,15 @@ export default function DocxEditorPanel({
                     <div className="flex justify-between">
                       <dt className="text-slate-500">문자 수 (공백 제외)</dt>
                       <dd className="font-semibold">{docStats.charsWithoutSpaces.toLocaleString()}</dd>
+                    </div>
+                    <div className="pt-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => void handleExportMarkdown()}
+                        className="w-full px-2 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-[11px]"
+                      >
+                        Markdown(.md) 내보내기
+                      </button>
                     </div>
                   </dl>
                 ) : (

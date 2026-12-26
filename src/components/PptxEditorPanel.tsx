@@ -3,8 +3,9 @@ import ko from "@betteroffice/pptx-i18n/ko";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PptxEditor, type PptxAsyncEditorApi } from "@betteroffice/pptx-react";
 import { resolveMetricCompatFace } from "@betteroffice/fonts";
-import { FileDown, Loader2, Play, StickyNote } from "lucide-react";
+import { FileDown, ListTree, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
+import { extractPptxOutline, type PptxSlideOutlineItem } from "../adapters/office/pptxOutline";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
@@ -118,6 +119,10 @@ export default function PptxEditorPanel({
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesSlides, setNotesSlides] = useState<Array<{ id: string; index: number }>>([]);
   const [selectedNoteSlideId, setSelectedNoteSlideId] = useState("");
+  // PPTX-249/250: 슬라이드 개요 보기 및 텍스트 검색 팝오버
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [outlineItems, setOutlineItems] = useState<PptxSlideOutlineItem[]>([]);
+  const [outlineQuery, setOutlineQuery] = useState("");
   const [noteText, setNoteText] = useState("");
   const [savingNote, setSavingNote] = useState(false);
 
@@ -486,6 +491,76 @@ export default function PptxEditorPanel({
                 <option value={4}>유인물 4장</option>
                 <option value={6}>유인물 6장</option>
               </select>
+            </div>
+            <div className="relative inline-flex items-center">
+              <button
+                type="button"
+                disabled={!commands}
+                onClick={async () => {
+                  const next = !outlineOpen;
+                  setOutlineOpen(next);
+                  if (next) {
+                    try {
+                      const bytes = await editorApiRef.current?.save();
+                      if (bytes) {
+                        setOutlineItems(await extractPptxOutline(new Uint8Array(bytes)));
+                      }
+                    } catch {
+                      // ignore
+                    }
+                  }
+                }}
+                className={`px-2 py-1 rounded border text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40 ${
+                  outlineOpen
+                    ? "border-[#1b3c73] bg-[#f0f4fa] text-[#1b3c73]"
+                    : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+                }`}
+                title="슬라이드 텍스트 개요 보기 및 검색 (PPTX-249/250)"
+              >
+                <ListTree className="w-3.5 h-3.5" />
+                개요
+              </button>
+              {outlineOpen && (
+                <div className="absolute right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-80 max-h-80 overflow-y-auto text-xs space-y-2">
+                  <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                    <span className="font-bold text-slate-800">슬라이드 개요 ({outlineItems.length}장)</span>
+                    <button
+                      type="button"
+                      onClick={() => setOutlineOpen(false)}
+                      className="text-slate-400 hover:text-slate-600 text-[11px]"
+                    >
+                      닫기
+                    </button>
+                  </div>
+                  <input
+                    type="search"
+                    value={outlineQuery}
+                    onChange={(e) => setOutlineQuery(e.target.value)}
+                    placeholder="슬라이드 텍스트 검색..."
+                    className="w-full px-2 py-1 rounded border border-slate-200 text-xs"
+                  />
+                  <div className="space-y-1.5">
+                    {outlineItems
+                      .filter((it) => {
+                        const q = outlineQuery.trim().toLowerCase();
+                        if (!q) return true;
+                        return it.texts.some((t) => t.toLowerCase().includes(q));
+                      })
+                      .map((it) => (
+                        <div key={it.slideNumber} className="p-2 rounded border border-slate-100 bg-slate-50/60">
+                          <div className="font-semibold text-slate-800">
+                            {it.slideNumber}. {it.title}
+                          </div>
+                          {it.texts.length > 1 && (
+                            <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">
+                              {it.texts.slice(1).join(" · ")}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
             </div>
             <button
               type="button"

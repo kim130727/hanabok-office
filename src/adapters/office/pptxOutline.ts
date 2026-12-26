@@ -1,0 +1,127 @@
+/**
+ * PPTX 슬라이드 개요 추출기 (PPTX-249 개요 보기 · PPTX-250 전체 텍스트 검색).
+ * 외부 의존성 없이 Web Standard `DecompressionStream("deflate-raw")` (Node 20 zlib 폴백)로
+ * `ppt/slides/slide*.xml`에서 슬라이드별 제목·본문 텍스트를 추출한다.
+ */
+
+export interface PptxSlideOutlineItem {
+  slideNumber: number;
+  partName: string;
+  title: string;
+  texts: string[];
+}
+
+function decodeXmlEntities(str: string): string {
+  return str
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+async function inflateRawBytes(compressed: Uint8Array): Promise<Uint8Array> {
+  try {
+    const ds = new DecompressionStream("deflate-raw");
+    const writer = ds.writable.getWriter();
+    const copy = new Uint8Array(compressed.byteLength);
+    copy.set(compressed);
+    await writer.write(copy);
+    await writer.close();
+    const reader = ds.readable.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.byteLength;
+    }
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      out.set(c, offset);
+      offset += c.byteLength;
+    }
+    return out;
+  } catch {
+    const zlibName = "node:" + "zlib";
+    const zlib = (await import(/* @vite-ignore */ zlibName)) as {
+      inflateRawSync(buf: Uint8Array): Uint8Array;
+    };
+    return new Uint8Array(zlib.inflateRawSync(compressed));
+  }
+}
+
+export function extractSlideTextsFromXml(slideXml: string): string[] {
+  const paragraphs: string[] = [];
+  const pRegex = /<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g;
+  let pm: RegExpExecArray | null;
+  while ((pm = pRegex.exec(slideXml)) !== null) {
+    const tRegex = /<a:t\b[^>]*>([\s\S]*?)<\/a:t>/g;
+    const runs: string[] = [];
+    let tm: RegExpExecArray | null;
+    while ((tm = tRegex.exec(pm[1])) !== null) {
+      runs.push(decodeXmlEntities(tm[1]));
+    }
+    const line = runs.join("").trim();
+    if (line.length > 0) paragraphs.push(line);
+  }
+  return paragraphs;
+}
+
+export async function extractPptxOutline(pptxBytes: Uint8Array): Promise<PptxSlideOutlineItem[]> {
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return [];
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  const slideEntries: Array<{ num: number; name: string; method: number; compSize: number; lfhOffset: number }> = [];
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+    const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    const m = name.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
+    if (m) {
+      slideEntries.push({ num: Number(m[1]), name, method, compSize, lfhOffset });
+    }
+  }
+
+  slideEntries.sort((a, b) => a.num - b.num);
+  const outline: PptxSlideOutlineItem[] = [];
+
+  for (const entry of slideEntries) {
+    const lfhNameLen = view.getUint16(entry.lfhOffset + 26, true);
+    const lfhExtraLen = view.getUint16(entry.lfhOffset + 28, true);
+    const dataStart = entry.lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+    const raw = pptxBytes.subarray(dataStart, dataStart + entry.compSize);
+    const xmlBytes = entry.method === 0 ? raw : await inflateRawBytes(raw);
+    const texts = extractSlideTextsFromXml(decoder.decode(xmlBytes));
+    outline.push({
+      slideNumber: entry.num,
+      partName: entry.name,
+      title: texts[0] ?? `(제목 없음 - 슬라이드 ${entry.num})`,
+      texts,
+    });
+  }
+
+  return outline;
+}

@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-025",
+  "title": "시트 복제",
+  "scope": "활성 워크시트의 셀 값·수식·숫자 서식·틀 고정·인쇄 설정을 고유 이름의 새 시트로 독립 복제",
+  "out_of_scope": ["시트 내 차트/도형 바인딩 자동 복제"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.2.19 sheet",
+      "qnames": ["workbook", "sheets", "sheet"],
+      "parts": ["xl/workbook.xml", "xl/worksheets/sheet*.xml"]
+    }
+  ],
+  "input": { "bytes": "Uint8Array XLSX", "sheetIndex": "0-based integer" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["generate unique <name>_복사본 sheet name", "copy cell values, numFmt, font, views, pageSetup, autoFilter"],
+  "ensure": ["worksheet_count_increases_by_one", "opc_integrity_passes_with_zero_dangling_rels"],
+  "failures": { "name_collision": "append_numeric_suffix" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve original and duplicated sheets" },
+  "tests": ["xlsxTransform_duplicateSheet_and_dataValidationList_pass_opc_check"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

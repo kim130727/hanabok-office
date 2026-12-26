@@ -369,3 +369,41 @@ test("XLSX transform removes duplicate rows and applies conditional formatting r
   assert.match(sheetXml, /<conditionalFormatting\b/, "XLSX-281: expected conditionalFormatting XML");
   assert.match(sheetXml, /operator="lessThan"/, "XLSX-281: expected lessThan rule");
 });
+
+test("XLSX transform duplicates worksheet and applies dropdown dataValidation (XLSX-025/271)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const base = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+
+  const duped = await transformXlsxWorkbook(base, { kind: "duplicateSheet" });
+  const dupReport = inspectOoxmlPackage(duped, "xlsx");
+  assert.equal(dupReport.ok, true, dupReport.errors.join("\n"));
+  const sheets = dupReport.partNames.filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(n));
+  assert.equal(sheets.length, 2, "XLSX-025: expected 2 worksheets after duplication");
+
+  const validated = await transformXlsxWorkbook(duped, {
+    kind: "dataValidationList",
+    colIndex: 4,
+    options: ["정상", "보류", "초과", "완료"],
+    hasHeader: true,
+  });
+  const valReport = inspectOoxmlPackage(validated, "xlsx");
+  assert.equal(valReport.ok, true, valReport.errors.join("\n"));
+  assert.match(valReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /dataValidation[^>]*type="list"/);
+});
+
+test("PPTX outline extracts Korean titles and texts for search/outline view (PPTX-249/250)", async () => {
+  const { extractPptxOutline } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const pptxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "pptx", "worship-slides.pptx"));
+  const outline = await extractPptxOutline(new Uint8Array(pptxBuf));
+  assert.equal(outline.length, 2);
+  assert.match(outline[0].title, /하나복오피스 프레젠테이션/);
+  assert.ok(outline[1].texts.some((t) => t.includes("도형 및 표")));
+});
+
+test("DOCX Markdown exporter converts headings and bullet items cleanly", async () => {
+  const { exportDocxToMarkdown } = await importTsModule("src/adapters/office/docxStats.ts");
+  const docxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx"));
+  const md = await exportDocxToMarkdown(new Uint8Array(docxBuf));
+  assert.match(md, /^# 하나복오피스 공문서 호환성 기준 문서/m);
+  assert.match(md, /^- 항목 1:/m);
+});

@@ -34,6 +34,10 @@
   - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): 무의존 `DecompressionStream` 기반 실시간 문단·단어·문자 수(공백 포함/제외) `글자 수` 통계 팝오버 추가.
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 선택 열 기준 중복 행 제거(`XLSX-270`) 및 음수(`<0`)·`"초과"` 텍스트 조건부 서식 강조(`XLSX-281`) 추가.
   - 계약 4건 추가(총 **37건**), `capabilities.json`·`reports/compatibility.json` 갱신(구현률 **57.0%**) 및 자동 테스트 **26건** 통과.
+- **XLSX 시트 복제·드롭다운, PPTX 개요·검색, DOCX Markdown 내보내기 (`XLSX-025/271`, `PPTX-249/250`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 현재 시트 독립 복제(`XLSX-025`) 및 선택 열 상태 드롭다운 유효성 검사(`<dataValidation type="list">`, `XLSX-271`) 추가.
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): 전체 슬라이드 텍스트 개요 보기 및 실시간 키워드 검색 팝오버(`개요`) 추가.
+  - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): DOCX → Markdown(`.md`) 원클릭 내보내기 추가, 계약 4건 추가(총 **41건**, 구현률 **58.0%**) 및 자동 테스트 **29건** 통과.
 
 ### 미확인 사항 및 다음 작업
 

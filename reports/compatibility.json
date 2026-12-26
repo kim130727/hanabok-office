@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 37,
-  "implementationRate": 57,
+  "contractCount": 41,
+  "implementationRate": 58,
   "verificationRate": 0,
   "counts": {
-    "implemented": 570,
-    "unitTested": 120,
+    "implemented": 580,
+    "unitTested": 140,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -28,16 +28,16 @@
   },
   "byCapability": {
     "native": 440,
-    "extend-engine": 60,
-    "adapter": 200,
+    "extend-engine": 50,
+    "adapter": 210,
     "preserve-only": 50,
     "unknown": 220,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 450,
-    "proposed": 430,
-    "unit-tested": 120
+    "implemented": 440,
+    "proposed": 420,
+    "unit-tested": 140
   },
   "contracts": [
     {
@@ -249,10 +249,34 @@
       "verified": false
     },
     {
+      "id": "PPTX-249",
+      "title": "개요 보기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-250",
+      "title": "전체 텍스트 찾기·바꾸기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-021",
       "title": "시트 추가",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-025",
+      "title": "시트 복제",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
@@ -283,6 +307,14 @@
     {
       "id": "XLSX-270",
       "title": "중복 제거",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-271",
+      "title": "목록 제한",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
