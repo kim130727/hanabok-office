@@ -1,0 +1,72 @@
+{
+  "id": "DOCX-051",
+  "title": "기본 본문 스타일",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "Normal 및 Heading1~3 문단 스타일(w:pStyle) 적용 및 기본 양식 프리셋 제공",
+  "out_of_scope": [
+    "사용자 정의 스타일 계층 편집기"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.7 Styles",
+      "qnames": [
+        "w:pStyle",
+        "w:styles",
+        "w:style"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "styleId": "Normal | Heading1 | Heading2 | Heading3"
+  },
+  "require": [
+    "valid_paragraph_selection",
+    "edit_permission"
+  ],
+  "behavior": [
+    "invoke BetterOffice paragraphStyle({ styleId })"
+  ],
+  "ensure": [
+    "paragraph_references_styleId_in_w_pStyle",
+    "docx_presets_apply_heading_hierarchy"
+  ],
+  "failures": {
+    "readonly_mode": "blocked_by_ribbon_and_adapter"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve w:pStyle and word/styles.xml"
+  },
+  "tests": [
+    "fixture_docx_contains_Heading1_style"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/ribbonCommands.ts",
+      "src/adapters/office/docxPresets.ts"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

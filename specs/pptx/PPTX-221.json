@@ -1,0 +1,73 @@
+{
+  "id": "PPTX-221",
+  "title": "첫 장부터 발표",
+  "priority": "P1",
+  "status": "implemented",
+  "capability": "adapter",
+  "scope": "F5 전체 화면 슬라이드쇼, 0-based PNG 렌더링, 발표자 도구(P), B/W 화면 전환, 숫자 이동",
+  "out_of_scope": [
+    "듀얼 모니터 OS 레벨 창 분리(웹 브라우저 제약)"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "PresentationML Slideshow Runtime",
+      "qnames": [
+        "p:sldIdLst",
+        "p:notes"
+      ],
+      "parts": [
+        "ppt/presentation.xml",
+        "ppt/notesSlides/*"
+      ]
+    }
+  ],
+  "input": {
+    "startIndex": "0-based integer (default 0)",
+    "presenterMode": "boolean"
+  },
+  "require": [
+    "presentation_has_at_least_one_slide"
+  ],
+  "behavior": [
+    "openPresentation with Kimjungchul OTF registered",
+    "render slide PNGs with 0-based index",
+    "support keyboard navigation and Presenter View"
+  ],
+  "ensure": [
+    "first_slide_renders_at_index_0",
+    "notes_displayed_in_presenter_view"
+  ],
+  "failures": {
+    "empty_presentation": "show_friendly_error_message"
+  },
+  "io": {
+    "formats": [
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "read-only playback does not mutate file"
+  },
+  "tests": [
+    "fixture_pptx_contains_notesSlide_parts"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/PptxSlideshowOverlay.tsx",
+      "src/components/PptxEditorPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "DOCX-011",
+  "title": "글꼴 선택",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "선택 범위 또는 기본 문서 글꼴을 김정철서체(KimjungchulGothic) 및 지정 글꼴로 적용·보존",
+  "out_of_scope": [
+    "글꼴 바이너리 임베딩(embedRegular) 자동 생성"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.2.26 rFonts",
+      "qnames": [
+        "w:rPr",
+        "w:rFonts"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "fontFamily": "string (default KimjungchulGothic)",
+    "selection": "range or caret"
+  },
+  "require": [
+    "non_empty_font_family",
+    "edit_permission"
+  ],
+  "behavior": [
+    "apply fontFamily via BetterOffice SDK",
+    "resolve cjk-kr fallback to local Kimjungchul OTF metrics"
+  ],
+  "ensure": [
+    "selected_run_contains_w_rFonts",
+    "korean_glyphs_render_without_tofu"
+  ],
+  "failures": {
+    "readonly_mode": "blocked_by_ribbon_and_adapter",
+    "missing_cjk_font": "fallback_to_kimjungchul_provider"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve w:rFonts across save/reopen"
+  },
+  "tests": [
+    "fixture_docx_contains_KimjungchulGothic_rFonts",
+    "kimjungchul_cjk_kr_fallback_unit_test"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/kimjungchulFontProvider.ts",
+      "src/components/DocxEditorPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/office.test.mjs",
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

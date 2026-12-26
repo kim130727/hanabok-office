@@ -1,0 +1,74 @@
+{
+  "id": "DOCX-131",
+  "title": "그림 삽입",
+  "priority": "P0",
+  "status": "implemented",
+  "capability": "native",
+  "scope": "DOCX 본문에 이미지 삽입 및 텍스트 배치(inline/square/topAndBottom/behind/inFront) 설정",
+  "out_of_scope": [
+    "3D 회전 및 예술 효과 필터"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §20.4 DrawingML WordprocessingDrawing",
+      "qnames": [
+        "w:drawing",
+        "wp:inline",
+        "wp:anchor",
+        "a:blip"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/media/*"
+      ]
+    }
+  ],
+  "input": {
+    "file": "PNG/JPEG/WebP image",
+    "wrap": "inline | square | topAndBottom | behind | inFront"
+  },
+  "require": [
+    "supported_image_format",
+    "edit_permission"
+  ],
+  "behavior": [
+    "invoke BetterOffice insertImage and imageWrap commands"
+  ],
+  "ensure": [
+    "media_part_and_relationship_created",
+    "no_dangling_blip_relationships"
+  ],
+  "failures": {
+    "unsupported_image": "reject_without_mutation",
+    "readonly_mode": "blocked_by_ribbon_and_adapter"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve word/media/* and drawing anchors"
+  },
+  "tests": [
+    "ribbon_exposes_insertImage_and_imageWrap_commands"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/ribbonCommands.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs"
+    ]
+  }
+}

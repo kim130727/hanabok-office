@@ -1,14 +1,64 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import { Document, Packer, Paragraph, Table, TableCell, TableRow, TextRun } from "docx";
-import ExcelJS from "exceljs";
-
-const require = createRequire(import.meta.url);
-const PptxGenJS = require("pptxgenjs");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
 import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+/**
+ * Minimal uncompressed (method=0) ZIP builder for security negative tests
+ * (CORE-001 dangling rels, CORE-066 XXE DOCTYPE, CORE-067 path traversal, CORE-069 macros/OLE).
+ */
+function buildStoredZip(files) {
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const [name, content] of Object.entries(files)) {
+    const nameBuf = Buffer.from(name, "utf8");
+    const dataBuf = Buffer.isBuffer(content) ? content : Buffer.from(content, "utf8");
+
+    const lfh = Buffer.alloc(30);
+    lfh.writeUInt32LE(0x04034b50, 0);
+    lfh.writeUInt16LE(20, 4);
+    lfh.writeUInt16LE(0, 6);
+    lfh.writeUInt16LE(0, 8); // store
+    lfh.writeUInt32LE(dataBuf.length, 18);
+    lfh.writeUInt32LE(dataBuf.length, 22);
+    lfh.writeUInt16LE(nameBuf.length, 26);
+    lfh.writeUInt16LE(0, 28);
+    localParts.push(lfh, nameBuf, dataBuf);
+
+    const cdh = Buffer.alloc(46);
+    cdh.writeUInt32LE(0x02014b50, 0);
+    cdh.writeUInt16LE(20, 4);
+    cdh.writeUInt16LE(20, 6);
+    cdh.writeUInt16LE(0, 10); // store
+    cdh.writeUInt32LE(dataBuf.length, 20);
+    cdh.writeUInt32LE(dataBuf.length, 24);
+    cdh.writeUInt16LE(nameBuf.length, 28);
+    cdh.writeUInt32LE(offset, 42);
+    centralParts.push(cdh, nameBuf);
+
+    offset += lfh.length + nameBuf.length + dataBuf.length;
+  }
+
+  const cdBuf = Buffer.concat(centralParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  const count = Object.keys(files).length;
+  eocd.writeUInt16LE(count, 8);
+  eocd.writeUInt16LE(count, 10);
+  eocd.writeUInt32LE(cdBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+
+  return Buffer.concat([...localParts, cdBuf, eocd]);
+}
 
 test("compatibility/capabilities.json covers all 100 groups and 1,000 unique features", () => {
   const result = validateCapabilities();
@@ -27,71 +77,112 @@ test("compatibility/capabilities.json covers all 100 groups and 1,000 unique fea
   });
 });
 
-test("all Contract-First JSON specs under specs/ conform to contract.schema.json", () => {
+test("all 25+ Contract-First JSON specs under specs/ conform to contract.schema.json", () => {
   const result = validateContracts();
   assert.equal(result.ok, true, result.errors.join("\n"));
-  assert.ok(result.contractCount >= 4, "Expected at least 4 starter P0 contracts");
+  assert.ok(result.contractCount >= 25, `Expected at least 25 contracts, got ${result.contractCount}`);
 });
 
-test("OOXML OPC inspector validates generated DOCX package (DOCX-101 / CORE-001)", async () => {
-  const doc = new Document({
-    sections: [
-      {
-        children: [
-          new Paragraph({
-            children: [new TextRun({ text: "하나복오피스 공문서 테스트", font: "KimjungchulGothic" })],
-          }),
-          new Table({
-            rows: [
-              new TableRow({
-                children: [
-                  new TableCell({ children: [new Paragraph("항목")] }),
-                  new TableCell({ children: [new Paragraph("내용")] }),
-                ],
-              }),
-            ],
-          }),
-        ],
-      },
-    ],
-  });
-  const buf = await Packer.toBuffer(doc);
+test("Golden DOCX fixture passes OPC integrity and XML contract checks (DOCX-011/031/051/061/101)", () => {
+  const buf = fs.readFileSync(path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx"));
   const report = inspectOoxmlPackage(buf, "docx");
   assert.equal(report.ok, true, report.errors.join("\n"));
   assert.equal(report.detectedFormat, "docx");
   assert.equal(report.danglingTargets.length, 0);
   assert.equal(report.securityFlags.hasVbaMacros, false);
+
+  const docXml = report.readPartText("word/document.xml") ?? "";
+  assert.match(docXml, /KimjungchulGothic/, "DOCX-011: expected KimjungchulGothic font");
+  assert.match(docXml, /w:jc\s+w:val="center"/, "DOCX-031: expected center alignment");
+  assert.match(docXml, /w:jc\s+w:val="both"/, "DOCX-031: expected justify(both) alignment");
+  assert.match(docXml, /Heading1/, "DOCX-051: expected Heading1 style");
+  assert.match(docXml, /w:numPr/, "DOCX-061: expected bullet numbering properties");
+  assert.match(docXml, /w:tbl/, "DOCX-101: expected table XML");
+  assert.match(docXml, /w:gridSpan\s+w:val="2"/, "DOCX-101: expected merged cell gridSpan");
+  assert.match(docXml, /w:type="page"/, "DOCX page break expected");
+  assert.ok(report.partNames.includes("word/numbering.xml"), "DOCX-061: numbering.xml part required");
 });
 
-test("OOXML OPC inspector validates generated XLSX package (XLSX-021 / CORE-001)", async () => {
-  const wb = new ExcelJS.Workbook();
-  const ws = wb.addWorksheet("예산안");
-  ws.addRow(["구분", "금액"]);
-  ws.addRow(["선교부", 1500000]);
-  ws.views = [{ state: "frozen", ySplit: 1 }];
-  ws.autoFilter = "A1:B1";
-  const buf = Buffer.from(await wb.xlsx.writeBuffer());
+test("Golden XLSX fixture passes OPC integrity and XML contract checks (XLSX-021/061/071/251/341/351)", () => {
+  const buf = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
   const report = inspectOoxmlPackage(buf, "xlsx");
   assert.equal(report.ok, true, report.errors.join("\n"));
   assert.equal(report.detectedFormat, "xlsx");
   assert.equal(report.danglingTargets.length, 0);
+
+  const sheetXml = report.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  const stylesXml = report.readPartText("xl/styles.xml") ?? "";
+  assert.match(stylesXml, /numFmtId="3"[^>]*applyNumberFormat="1"/, "XLSX-061: expected ECMA-376 built-in #,##0 (numFmtId=3)");
+  assert.match(sheetXml, /SUM\(B2:B4\)/, "XLSX-071: expected SUM formula");
+  assert.match(sheetXml, /AVERAGE\(B2:B4\)/, "XLSX-071: expected AVERAGE formula");
+  assert.match(sheetXml, /IF\(C2&lt;=B2/, "XLSX-071: expected IF formula");
+  assert.match(sheetXml, /autoFilter\s+ref="A1:D1"/, "XLSX-251: expected autoFilter ref");
+  assert.match(sheetXml, /ySplit="1"[^>]*state="frozen"|state="frozen"[^>]*ySplit="1"/, "XLSX-341: expected frozen top row pane");
+  assert.match(sheetXml, /orientation="landscape"/, "XLSX-351: expected landscape orientation");
+  assert.match(sheetXml, /fitToWidth="1"/, "XLSX-351: expected fitToWidth=1");
 });
 
-test("OOXML OPC inspector validates generated PPTX package (PPTX-001 / CORE-001)", async () => {
-  const pptx = new PptxGenJS();
-  pptx.layout = "LAYOUT_16x9";
-  const slide = pptx.addSlide();
-  slide.addText("하나복오피스 발표 테스트", { x: 1, y: 1, fontFace: "KimjungchulGothic" });
-  const buf = await pptx.write({ outputType: "nodebuffer" });
+test("Golden PPTX fixture passes OPC integrity and XML contract checks (PPTX-001/011/051/091/221/241)", () => {
+  const buf = fs.readFileSync(path.join(ROOT, "fixtures", "pptx", "worship-slides.pptx"));
   const report = inspectOoxmlPackage(buf, "pptx");
   assert.equal(report.ok, true, report.errors.join("\n"));
   assert.equal(report.detectedFormat, "pptx");
   assert.equal(report.danglingTargets.length, 0);
+
+  const presXml = report.readPartText("ppt/presentation.xml") ?? "";
+  const slide1Xml = report.readPartText("ppt/slides/slide1.xml") ?? "";
+  const slide2Xml = report.readPartText("ppt/slides/slide2.xml") ?? "";
+  assert.match(presXml, /p:sldSz/, "PPTX-011: expected p:sldSz");
+  assert.match(slide1Xml, /KimjungchulGothic/, "PPTX-091: expected KimjungchulGothic typeface");
+  assert.match(slide2Xml, /prst="roundRect"/, "PPTX-051: expected roundRect shape");
+  assert.match(slide2Xml, /a:tbl/, "PPTX table XML expected");
+  assert.ok(
+    report.partNames.some((n) => /^ppt\/notesSlides\/notesSlide\d+\.xml$/i.test(n)),
+    "PPTX-221: expected notesSlide part for Presenter View",
+  );
 });
 
-test("OOXML OPC inspector rejects corrupt ZIP buffers (CORE-067)", () => {
-  assert.throws(
-    () => inspectOoxmlPackage(Buffer.from("not-a-zip-archive")),
-    /INVALID_ZIP/,
-  );
+test("OOXML security guards reject corrupt ZIP, path traversal, XXE DOCTYPE, dangling rels, and flag macros/OLE (CORE-001/066/067/069)", () => {
+  // Corrupt ZIP (CORE-067)
+  assert.throws(() => inspectOoxmlPackage(Buffer.from("not-a-zip-archive")), /INVALID_ZIP/);
+
+  // Path traversal (CORE-067)
+  const traversalZip = buildStoredZip({
+    "../evil.xml": "<evil/>",
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+  });
+  assert.throws(() => inspectOoxmlPackage(traversalZip), /ZIP_PATH_TRAVERSAL/);
+
+  // XXE / DOCTYPE (CORE-066)
+  const xxeZip = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml": '<!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><w:document/>',
+  });
+  const xxeReport = inspectOoxmlPackage(xxeZip, "docx");
+  assert.equal(xxeReport.ok, false);
+  assert.ok(xxeReport.errors.some((e) => e.includes("XML_SECURITY")));
+
+  // Dangling internal relationship (CORE-001)
+  const danglingZip = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": '<Relationships><Relationship Id="rId1" Type="test" Target="word/missing.xml"/></Relationships>',
+    "word/document.xml": "<w:document/>",
+  });
+  const danglingReport = inspectOoxmlPackage(danglingZip, "docx");
+  assert.equal(danglingReport.ok, false);
+  assert.equal(danglingReport.danglingTargets.length, 1);
+
+  // Macro & OLE detection (CORE-069)
+  const macroZip = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml": "<w:document/>",
+    "word/vbaProject.bin": "dummy-vba",
+    "word/embeddings/oleObject1.bin": "dummy-ole",
+  });
+  const macroReport = inspectOoxmlPackage(macroZip, "docx");
+  assert.equal(macroReport.securityFlags.hasVbaMacros, true);
+  assert.equal(macroReport.securityFlags.hasOleObjects, true);
 });

@@ -1,0 +1,65 @@
+{
+  "id": "CORE-021",
+  "title": "저장 단축키",
+  "priority": "P0",
+  "status": "implemented",
+  "capability": "adapter",
+  "scope": "DOCX/XLSX/PPTX 편집기 공통 Ctrl/Cmd+S(저장), P(인쇄), F(찾기), H(바꾸기) 전역 단축키 통일",
+  "out_of_scope": [
+    "사용자 커스텀 단축키 리맵핑 UI"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "useOfficeFile shortcut handler"
+    }
+  ],
+  "input": {
+    "key": "s | p | f | h",
+    "modifier": "Ctrl | Meta"
+  },
+  "require": [
+    "active_editor_mounted"
+  ],
+  "behavior": [
+    "prevent browser default dialog",
+    "dispatch save or ribbon command"
+  ],
+  "ensure": [
+    "ctrl_s_triggers_save_when_editable",
+    "ctrl_s_noop_in_readonly"
+  ],
+  "failures": {
+    "readonly_mode": "ignore_save_shortcut"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": false,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "useOfficeFile_shortcut_bindings_typechecked"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs"
+    ]
+  }
+}

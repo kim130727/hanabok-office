@@ -1,0 +1,70 @@
+{
+  "id": "XLSX-071",
+  "title": "산술 연산",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "수식(<f>) 및 캐시 결과(<v>) 직렬화와 한국어 수식 도우미(SUM/AVERAGE/IF 등) 지원",
+  "out_of_scope": [
+    "동적 배열 SPILL 수식(P2)"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.40 f (Formula)",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "formula": "string starting with ="
+  },
+  "require": [
+    "valid_formula_syntax",
+    "edit_permission"
+  ],
+  "behavior": [
+    "store formula text in <f> element and evaluate via Rust WASM engine"
+  ],
+  "ensure": [
+    "worksheet_xml_contains_formula_nodes",
+    "cached_result_consistent"
+  ],
+  "failures": {
+    "syntax_error": "surface_excel_error_code_without_crash"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve <f> formula definitions"
+  },
+  "tests": [
+    "fixture_xlsx_contains_SUM_AVERAGE_IF_formulas"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

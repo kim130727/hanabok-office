@@ -1,0 +1,71 @@
+{
+  "id": "XLSX-351",
+  "title": "인쇄 영역",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "가로 방향·1페이지 폭 맞춤(fitToWidth=1) 페이지 설정 및 인쇄/PDF 출력",
+  "out_of_scope": [
+    "수동 페이지 나누기 미리보기 드래그"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.64 pageSetup",
+      "qnames": [
+        "pageSetup",
+        "sheetPr",
+        "pageSetUpPr"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "orientation": "landscape | portrait",
+    "fitToWidth": "integer"
+  },
+  "require": [
+    "valid_worksheet"
+  ],
+  "behavior": [
+    "write pageSetup orientation and fitToWidth properties",
+    "invoke print command"
+  ],
+  "ensure": [
+    "worksheet_xml_contains_landscape_and_fitToWidth"
+  ],
+  "failures": {
+    "invalid_page_setup": "fallback_to_default_a4"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve pageSetup attributes"
+  },
+  "tests": [
+    "fixture_xlsx_contains_landscape_fitToWidth_pageSetup"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/SpreadsheetPanel.tsx",
+      "src/adapters/office/ribbonCommands.ts"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

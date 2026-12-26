@@ -1,0 +1,70 @@
+{
+  "id": "PPTX-091",
+  "title": "글꼴 지정",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "슬라이드 텍스트에 김정철서체(KimjungchulGothic) 지정 및 BetterOffice PPTX 런타임 CJK 폰트 등록",
+  "out_of_scope": [
+    "외부 @betteroffice/fonts-cjk CDN 의존"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §21.1.2.3.7 latin / ea",
+      "qnames": [
+        "a:rPr",
+        "a:latin",
+        "a:ea"
+      ],
+      "parts": [
+        "ppt/slides/slide1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "fontFace": "string (default KimjungchulGothic)"
+  },
+  "require": [
+    "valid_text_selection"
+  ],
+  "behavior": [
+    "register local Kimjungchul OTF bytes via registerFont and registerFallbackFont on PresentationHandle"
+  ],
+  "ensure": [
+    "slide_xml_specifies_KimjungchulGothic",
+    "no_CJK_FONT_ASSET_URLS_error_during_render"
+  ],
+  "failures": {
+    "missing_otf_fetch": "graceful_fallback_without_crash"
+  },
+  "io": {
+    "formats": [
+      ".pptx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve a:latin and a:ea typeface"
+  },
+  "tests": [
+    "fixture_pptx_contains_KimjungchulGothic_typeface"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/kimjungchulFontProvider.ts",
+      "src/components/PptxEditorPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

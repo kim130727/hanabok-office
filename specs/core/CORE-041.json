@@ -1,0 +1,71 @@
+{
+  "id": "CORE-041",
+  "title": "dirty 표시",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "편집 변경 감지(dirty), 8초 디바운스 자동 저장, 409 ETag 충돌 감지 및 IndexedDB 로컬 임시 보관",
+  "out_of_scope": [
+    "오프라인 다중 사용자 3-way merge"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "OfficeStorageAdapter / useOfficeFile"
+    }
+  ],
+  "input": {
+    "bytes": "Uint8Array",
+    "expectedEtag": "string | undefined"
+  },
+  "require": [
+    "storage_adapter_configured"
+  ],
+  "behavior": [
+    "track dirty flag",
+    "debounce auto-save",
+    "send X-Expected-ETag and surface 409 CONFLICT"
+  ],
+  "ensure": [
+    "stale_etag_rejected_with_409",
+    "indexeddb_draft_preserved_on_network_failure"
+  ],
+  "failures": {
+    "conflict_409": "surface_OfficeHttpError_and_preserve_local_bytes"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx",
+      ".hwp",
+      ".hwpx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "atomic ETag-checked save"
+  },
+  "tests": [
+    "hostHttpAdapter_409_conflict_test",
+    "firebaseOfficeAdapter_indexeddb_draft_test"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/useOfficeFile.ts",
+      "src/adapters/office/hostHttpAdapter.ts",
+      "demo/adapters/indexedDbDraftStore.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs"
+    ]
+  }
+}

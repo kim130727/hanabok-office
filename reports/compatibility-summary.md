@@ -1,0 +1,64 @@
+# 하나복오피스 호환성 현황 리포트 (자동 생성)
+
+- **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
+- **실사 기준일**: 2026-12-26
+- **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
+- **상세 계약(Contract) 작성 수**: 25건
+
+## 1. 제품별 · 우선순위별 규모
+
+| 제품 | 기능 수 | 기반 엔진 |
+|---|---:|---|
+| DOCX | 250 | `@betteroffice/docx-react@0.6.1 + docx@9.x` |
+| XLSX | 400 | `@betteroffice/xlsx-react@0.6.1 + exceljs@4.x` |
+| PPTX | 250 | `@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x` |
+| CORE | 100 | `@hanabok/office@0.1.0` |
+
+## 2. 엔진 능력(Capability) 분포
+
+| Capability | 기능 수 | 비율 |
+|---|---:|---:|
+| `native` | 450 | 45.0% |
+| `unknown` | 240 | 24.0% |
+| `adapter` | 160 | 16.0% |
+| `extend-engine` | 70 | 7.0% |
+| `preserve-only` | 50 | 5.0% |
+| `unsupported` | 30 | 3.0% |
+
+## 3. 완료 단계(Status) 분포
+
+| Status | 기능 수 | 비율 |
+|---|---:|---:|
+| `implemented` | 470 | 47.0% |
+| `proposed` | 470 | 47.0% |
+| `unit-tested` | 60 | 6.0% |
+
+## 4. 상세 계약(Contract) 목록
+
+| ID | 기능명 | 우선순위 | Capability | Status | Verified |
+|---|---|---|---|---|---|
+| `CORE-001` | OPC 패키지 검증 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-021` | 저장 단축키 | P0 | `adapter` | `implemented` | No |
+| `CORE-041` | dirty 표시 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-061` | 읽기 전용 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-066` | XML 안전 파싱 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-067` | ZIP 안전 처리 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-069` | 매크로 및 OLE 차단 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
+| `DOCX-031` | 왼쪽 정렬 | P0 | `native` | `unit-tested` | No |
+| `DOCX-051` | 기본 본문 스타일 | P0 | `native` | `unit-tested` | No |
+| `DOCX-061` | 글머리 기호 | P0 | `native` | `unit-tested` | No |
+| `DOCX-101` | 표 삽입 | P0 | `native` | `unit-tested` | No |
+| `DOCX-131` | 그림 삽입 | P0 | `native` | `implemented` | No |
+| `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
+| `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
+| `PPTX-051` | 사각형 | P1 | `native` | `unit-tested` | No |
+| `PPTX-091` | 글꼴 지정 | P0 | `native` | `unit-tested` | No |
+| `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
+| `PPTX-241` | 전체 슬라이드 PDF | P1 | `adapter` | `implemented` | No |
+| `XLSX-021` | 시트 추가 | P0 | `native` | `unit-tested` | No |
+| `XLSX-061` | 일반 형식 | P0 | `native` | `unit-tested` | No |
+| `XLSX-071` | 산술 연산 | P0 | `native` | `unit-tested` | No |
+| `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-341` | 첫 행 고정 | P0 | `native` | `unit-tested` | No |
+| `XLSX-351` | 인쇄 영역 | P0 | `native` | `unit-tested` | No |

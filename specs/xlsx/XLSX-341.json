@@ -1,0 +1,69 @@
+{
+  "id": "XLSX-341",
+  "title": "첫 행 고정",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "워크시트 첫 행 틀 고정(<pane state=frozen ySplit=1/>) 직렬화 및 보존",
+  "out_of_scope": [
+    "분할 창(split) 동시 스크롤"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.66 pane",
+      "qnames": [
+        "sheetViews",
+        "sheetView",
+        "pane"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "state": "frozen",
+    "ySplit": "integer >= 1"
+  },
+  "require": [
+    "valid_worksheet"
+  ],
+  "behavior": [
+    "write frozen pane element in sheetView"
+  ],
+  "ensure": [
+    "worksheet_xml_contains_frozen_pane_ySplit_1"
+  ],
+  "failures": {
+    "invalid_split": "no_mutation"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve frozen pane on reopen"
+  },
+  "tests": [
+    "fixture_xlsx_contains_frozen_top_row_pane"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

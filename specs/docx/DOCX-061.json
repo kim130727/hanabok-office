@@ -1,0 +1,71 @@
+{
+  "id": "DOCX-061",
+  "title": "글머리 기호",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "문단에 글머리 기호(w:numPr) 목록 적용 및 numbering.xml 관계 유지",
+  "out_of_scope": [
+    "그림 글머리 기호 사용자 업로드"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.9 Numbering",
+      "qnames": [
+        "w:numPr",
+        "w:ilvl",
+        "w:numId"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/numbering.xml"
+      ]
+    }
+  ],
+  "input": {
+    "selection": "one or more paragraphs"
+  },
+  "require": [
+    "valid_paragraph_selection",
+    "edit_permission"
+  ],
+  "behavior": [
+    "invoke BetterOffice bulletList command"
+  ],
+  "ensure": [
+    "list_items_reference_valid_numId",
+    "numbering_xml_relationship_valid"
+  ],
+  "failures": {
+    "readonly_mode": "blocked_by_ribbon_and_adapter"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve w:numPr and word/numbering.xml"
+  },
+  "tests": [
+    "fixture_docx_contains_bullet_list_and_numbering_part"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/ribbonCommands.ts"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

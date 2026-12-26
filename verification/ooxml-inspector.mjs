@@ -219,5 +219,10 @@ export function inspectOoxmlPackage(input, expectedFormat) {
     securityFlags,
     errors,
     warnings,
+    partNames,
+    readPartText(partName) {
+      const bytes = readEntryBytes(partName);
+      return bytes ? bytes.toString("utf8") : null;
+    },
   };
 }

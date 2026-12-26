@@ -1,0 +1,71 @@
+{
+  "id": "XLSX-061",
+  "title": "일반 형식",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "scope": "셀 숫자 표시 형식(일반/숫자/통화/백분율/날짜 및 #,##0 사용자 서식) 직렬화",
+  "out_of_scope": [
+    "로케일별 사용자 지정 회계 통화 기호 자동 변환"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.8.30 numFmt",
+      "qnames": [
+        "numFmts",
+        "numFmt",
+        "cellXfs"
+      ],
+      "parts": [
+        "xl/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "format": "number | currency | percent | date | custom numFmt"
+  },
+  "require": [
+    "valid_cell_selection",
+    "edit_permission"
+  ],
+  "behavior": [
+    "apply numberFormat / decimalPlaces via BetterOffice SDK or exceljs"
+  ],
+  "ensure": [
+    "styles_xml_contains_numFmt",
+    "raw_numeric_value_preserved"
+  ],
+  "failures": {
+    "readonly_mode": "blocked_by_ribbon_and_adapter"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve numFmtId and cell value"
+  },
+  "tests": [
+    "fixture_xlsx_contains_currency_numFmt"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/ribbonCommands.ts",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

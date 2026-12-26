@@ -1,0 +1,69 @@
+{
+  "id": "PPTX-241",
+  "title": "전체 슬라이드 PDF",
+  "priority": "P1",
+  "status": "implemented",
+  "capability": "adapter",
+  "scope": "전체 슬라이드 1장/2장/4장 A4 유인물 PDF 생성(pdf-lib) 및 다운로드",
+  "out_of_scope": [
+    "벡터 PDF 텍스트 직접 임베딩(현재 고해상도 래스터 페이지 결합)"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "Presentation Export Pipeline",
+      "qnames": [
+        "p:sldIdLst"
+      ],
+      "parts": [
+        "ppt/slides/*"
+      ]
+    }
+  ],
+  "input": {
+    "slidesPerPage": "1 | 2 | 4"
+  },
+  "require": [
+    "presentation_has_at_least_one_slide"
+  ],
+  "behavior": [
+    "render each 0-based slide PNG with Kimjungchul OTF registered",
+    "compose PDF pages via pdf-lib"
+  ],
+  "ensure": [
+    "pdf_page_count_matches_ceil_slides_div_perPage",
+    "all_slides_included_in_order"
+  ],
+  "failures": {
+    "render_failure": "surface_error_and_abort_download"
+  },
+  "io": {
+    "formats": [
+      ".pptx",
+      ".pdf"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "export only"
+  },
+  "tests": [
+    "fixture_pptx_has_multiple_slides_for_pdf_export"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + pdf-lib@1.17.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/PptxEditorPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

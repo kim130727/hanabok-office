@@ -1,0 +1,67 @@
+{
+  "id": "CORE-069",
+  "title": "매크로 및 OLE 차단",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "OOXML 패키지 내 VBA 매크로(vbaProject.bin) 및 OLE 임베딩(embeddings/oleObject*) 탐지 및 자동 실행 차단",
+  "out_of_scope": [
+    "VBA 매크로 인터프리터 실행"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/openspecs/office_standards/",
+      "clause": "MS-OVBA / OLE Security Policy"
+    }
+  ],
+  "input": {
+    "ooxmlBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "no_macro_execution_runtime"
+  ],
+  "behavior": [
+    "detect vbaProject.bin and embeddings/oleObject parts in securityFlags",
+    "never execute embedded scripts or OLE binaries"
+  ],
+  "ensure": [
+    "vba_macro_part_sets_hasVbaMacros_true",
+    "ole_part_sets_hasOleObjects_true"
+  ],
+  "failures": {
+    "macro_present": "flag_and_never_execute"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx",
+      ".docm",
+      ".xlsm",
+      ".pptm"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "preserve-only or reject execution"
+  },
+  "tests": [
+    "ooxml_inspector_flags_vbaProject_bin_and_oleObject"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/ooxml-inspector.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

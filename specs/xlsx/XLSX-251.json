@@ -1,0 +1,67 @@
+{
+  "id": "XLSX-251",
+  "title": "오름차순 정렬",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "워크시트 자동 필터(<autoFilter>) 범위 직렬화 및 기본 헤더 필터 구성",
+  "out_of_scope": [
+    "런타임 다중 조건 정렬 모달(엔진 확장 예정)"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.2 autoFilter",
+      "qnames": [
+        "autoFilter",
+        "sortState"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "ref": "A1:D1 range string"
+  },
+  "require": [
+    "valid_cell_range"
+  ],
+  "behavior": [
+    "configure worksheet autoFilter ref in SpreadsheetML"
+  ],
+  "ensure": [
+    "worksheet_xml_contains_autoFilter_ref"
+  ],
+  "failures": {
+    "invalid_range": "no_mutation"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve <autoFilter> element"
+  },
+  "tests": [
+    "fixture_xlsx_contains_autoFilter_element"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

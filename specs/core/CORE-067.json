@@ -1,0 +1,66 @@
+{
+  "id": "CORE-067",
+  "title": "ZIP 안전 처리",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "ZIP 경로 탈출(../, 절대경로, 백슬래시), 과도한 엔트리 수 및 압축 폭탄 비율 차단",
+  "out_of_scope": [
+    "ZIP64 4GB 초과 아카이브"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 §10.1.2 ZIP Item Names"
+    }
+  ],
+  "input": {
+    "zipBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "zip_limits_enforced"
+  ],
+  "behavior": [
+    "reject any entry containing .., leading /, or backslash",
+    "enforce maxEntries, maxTotalUncompressedBytes, maxCompressionRatio"
+  ],
+  "ensure": [
+    "path_traversal_throws_ZIP_PATH_TRAVERSAL",
+    "corrupt_zip_throws_INVALID_ZIP"
+  ],
+  "failures": {
+    "path_traversal": "throws ZIP_PATH_TRAVERSAL",
+    "zip_bomb": "throws ZIP_BOMB_GUARD"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "ooxml_inspector_rejects_corrupt_zip",
+    "ooxml_inspector_rejects_path_traversal_entry"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/ooxml-inspector.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

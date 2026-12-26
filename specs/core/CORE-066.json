@@ -1,0 +1,62 @@
+{
+  "id": "CORE-066",
+  "title": "XML 안전 파싱",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "OOXML 내부 XML 파트의 DOCTYPE/ENTITY 선언(XXE 공격 벡터) 탐지 및 거부",
+  "out_of_scope": [
+    "외부 XSD 원격 다운로드 검증"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 §9.1.4 XML Security"
+    }
+  ],
+  "input": {
+    "ooxmlBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "valid_zip_archive"
+  ],
+  "behavior": [
+    "scan all .xml and .rels parts for <!DOCTYPE or <!ENTITY declarations"
+  ],
+  "ensure": [
+    "doctype_or_entity_flagged_as_XML_SECURITY_error"
+  ],
+  "failures": {
+    "xxe_detected": "return_ok_false_with_XML_SECURITY"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "ooxml_inspector_rejects_xxe_doctype_part"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/ooxml-inspector.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

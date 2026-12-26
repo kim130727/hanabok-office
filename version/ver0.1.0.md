@@ -16,7 +16,7 @@
   - [contract.schema.json](../specs/contract.schema.json): 명세서 4절 필수 필드·6단계 상태·5축(`read/edit/write/render/verified`) 스키마 정의.
   - [validate-contracts.mjs](../verification/validate-contracts.mjs): `capabilities.json` 100분류/1,000 ID 무결성 및 `specs/` 하위 계약 검증(`npm run verify:contracts`).
   - [ooxml-inspector.mjs](../verification/ooxml-inspector.mjs): Node.js 내장 `zlib` 기반 무의존 OOXML OPC 검증기(`[Content_Types].xml`, `_rels/.rels`, 내부 관계 참조 무결성, 경로 탈출·ZIP 폭탄·DOCTYPE/XXE·매크로/OLE 탐지).
-  - P0 초기 계약 4건(`specs/docx/DOCX-101.json`, `specs/xlsx/XLSX-021.json`, `specs/pptx/PPTX-001.json`, `specs/core/CORE-001.json`) 및 자동 테스트(`tests/compatibility-verification.test.mjs`)를 `npm test`에 통합.
+  - P0/핵심 계약 25건(`specs/docx/`, `specs/xlsx/`, `specs/pptx/`, `specs/core/`) 작성, 기준 픽스처 3종(`fixtures/docx/korean-official-doc.docx`, `fixtures/xlsx/budget-summary.xlsx`, `fixtures/pptx/worship-slides.pptx`) 생성, 보안 부정 테스트(XXE `DOCTYPE`, ZIP 경로 탈출, 끊긴 `.rels`, VBA/OLE 탐지)를 `tests/compatibility-verification.test.mjs`에 통합 및 [compatibility-summary.md](../reports/compatibility-summary.md) 자동 리포트 생성기 구축.
 
 ### 미확인 사항 및 다음 작업
 
