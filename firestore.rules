@@ -15,8 +15,7 @@ service cloud.firestore {
 
     function canReadDoc(data) {
       return isSignedIn() && (
-        data.visibility == 'OFFICIAL' ||
-        data.visibility == 'DEPARTMENT' ||
+        data.visibility in ['OFFICIAL', 'DEPARTMENT'] ||
         data.owner_uid == request.auth.uid
       );
     }

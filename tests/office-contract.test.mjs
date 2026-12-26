@@ -124,6 +124,31 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
       authHeadersSeen.push(init.headers.Authorization);
     }
 
+    if (u.includes(":runQuery") && method === "POST") {
+      const { structuredQuery } = JSON.parse(init.body);
+      const col = structuredQuery.from[0].collectionId;
+      const filter = structuredQuery.where?.fieldFilter;
+      const fieldPath = filter?.field?.fieldPath;
+      const op = filter?.op;
+      const prefix = `${col}/`;
+      const rows = [];
+      for (const [k, v] of store.entries()) {
+        if (!k.startsWith(prefix) || k.slice(prefix.length).includes("/")) continue;
+        const fieldVal = v.fields?.[fieldPath]?.stringValue;
+        if (op === "EQUAL" && fieldVal === filter.value.stringValue) {
+          rows.push({ document: v });
+        } else if (
+          op === "IN" &&
+          filter.value.arrayValue.values.some((x) => x.stringValue === fieldVal)
+        ) {
+          rows.push({ document: v });
+        }
+      }
+      return new Response(JSON.stringify(rows.length ? rows : [{ readTime: "now" }]), {
+        status: 200,
+      });
+    }
+
     const pathPart = u.split("/documents/")[1].split("?")[0];
     if (method === "PATCH") {
       const body = JSON.parse(init.body);
@@ -214,6 +239,12 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
   assert.equal(savedBin.version, 2);
   const loaded = await api.getDocumentBytes(docxDoc.id);
   assert.deepEqual(new Uint8Array(loaded.buffer), payloadBytes);
+
+  // :runQuery 기반 목록 조회 시 OFFICIAL + 내 PRIVATE 문서가 중복 없이 모두 조회되는지 검증
+  const listed = await api.listDocuments();
+  assert.equal(listed.documents.length, 2);
+  assert.ok(listed.documents.some((d) => d.id === created.id));
+  assert.ok(listed.documents.some((d) => d.id === docxDoc.id));
 
   await assert.rejects(
     api.saveDocumentBytes(docxDoc.id, Uint8Array.of(9), { expectedEtag: "v1" }),

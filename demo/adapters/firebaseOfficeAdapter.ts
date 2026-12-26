@@ -542,13 +542,66 @@ export function createFirebaseOfficeAdapter(
     draftStore,
 
     async listDocuments(params = {}) {
-      const url = withApiKey(`${firestoreBase}/${encodeURIComponent(collection)}?pageSize=200`);
-      const res = await fetchFn(url, { method: "GET", headers: await authHeaders() });
-      if (!res.ok) {
-        throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
+      const headers = { ...(await authHeaders()), "Content-Type": "application/json" };
+      const runQueryUrl = withApiKey(`${firestoreBase}:runQuery`);
+
+      const runStructuredQuery = async (
+        where: Record<string, unknown>,
+      ): Promise<OfficeDocumentItem[]> => {
+        const res = await fetchFn(runQueryUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            structuredQuery: {
+              from: [{ collectionId: collection }],
+              where,
+              limit: 200,
+            },
+          }),
+        });
+        if (!res.ok) {
+          throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
+        }
+        const rows = (await res.json()) as Array<{ document?: FirestoreDocument }>;
+        return rows
+          .filter((row): row is { document: FirestoreDocument } => Boolean(row.document?.fields))
+          .map((row) => decodeMetaDocument(row.document).item);
+      };
+
+      // Firestore 보안 규칙은 필터가 아니므로, 규칙 조건과 일치하는 두 쿼리(내 문서 + 공유 문서)로 조회 후 병합한다.
+      const queries: Promise<OfficeDocumentItem[]>[] = [
+        runStructuredQuery({
+          fieldFilter: {
+            field: { fieldPath: "visibility" },
+            op: "IN",
+            value: {
+              arrayValue: {
+                values: [{ stringValue: "OFFICIAL" }, { stringValue: "DEPARTMENT" }],
+              },
+            },
+          },
+        }),
+      ];
+      if (ownerUid) {
+        queries.push(
+          runStructuredQuery({
+            fieldFilter: {
+              field: { fieldPath: "owner_uid" },
+              op: "EQUAL",
+              value: { stringValue: ownerUid },
+            },
+          }),
+        );
       }
-      const data = (await res.json()) as { documents?: FirestoreDocument[] };
-      let docs = (data.documents ?? []).map((d) => decodeMetaDocument(d).item);
+
+      const results = await Promise.all(queries);
+      const merged = new Map<number, OfficeDocumentItem>();
+      for (const batch of results) {
+        for (const doc of batch) {
+          merged.set(doc.id, doc);
+        }
+      }
+      let docs = Array.from(merged.values());
 
       if (params.doc_type) {
         const types = new Set(params.doc_type.split(",").map((t) => t.trim().toUpperCase()));
