@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-061",
+  "title": "선 도형 삽입 및 스타일 (prst=\"line\")",
+  "scope": "하나복 네이비 프리셋 슬라이드 3에 구분선 도형(<a:prstGeom prst=\"line\">) 및 네이비 선 색상을 직렬화 검증",
+  "out_of_scope": ["자동 라우팅 직각 연결선 스냅 편집기"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §20.1.9.18 prstGeom (line)",
+      "qnames": ["a:prstGeom", "a:ln"],
+      "parts": ["ppt/slides/slide3.xml"]
+    }
+  ],
+  "input": { "preset": "hanabok-navy" },
+  "require": ["valid_pptx_preset"],
+  "behavior": ["emit line shape with navy stroke on slide 3"],
+  "ensure": ["slide3_contains_line_geometry", "opc_integrity_passes"],
+  "failures": { "zero_width": "preserve_valid_line" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve line shapes" },
+  "tests": ["pptx_serializes_line_shape_slide_master_and_native_ooxml_chart"],
+  "evidence": {
+    "engineVersion": "pptxgenjs@4.x + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

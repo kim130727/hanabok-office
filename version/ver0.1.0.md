@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `8f41d15` (`main`)
+- **개발 기준 커밋**: `1faf768` (`main`)
+
+## 2026-12-27 진행 현황 (86% 돌파: DOCX 문단 흐름·각주, PPTX 선·마스터·네이티브 차트)
+
+### 완료한 변경
+
+- **DOCX 문단 흐름(`w:keepNext`/`w:widowControl`) 및 각주(`word/footnotes.xml`) (`DOCX-041/171`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): 제목 문단에 `keepNext: true`, 전체 문단에 `widowControl: true`를 기본 적용하고 `footnoteText` 옵션으로 `word/footnotes.xml` 각주 파트 생성 지원.
+- **PPTX 구분선·마스터·네이티브 OOXML 차트 (`PPTX-061/121/161`)**:
+  - [pptxPresets.ts](../src/adapters/office/pptxPresets.ts): `hanabok-navy` 슬라이드 3에 구분선 도형(`prst="line"`) 추가, `slideMaster1`/`slideLayout1` OPC 검증, DrawingML 막대 차트(`ppt/charts/chart1.xml`) 생성기 `buildPptxChartSlideBytes` 구현.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 5건 추가(`DOCX-041`, `DOCX-171`, `PPTX-061`, `PPTX-121`, `PPTX-161` → 총 **114건**), `DOCX-G05/18`, `PPTX-G07/13/17` 5개 분류를 `unit-tested`로 승격(구현·검증률 **86.0%** · `unit-tested` **860** / `proposed` **140**), 자동 테스트 **69건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (81% 돌파: 구현 분류 100% 단위 검증 완료, XLSX 자동채우기·차트 분석, PPTX 링크 추출)
 

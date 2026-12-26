@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-041",
+  "title": "문단 흐름 제어 (w:keepNext / w:widowControl)",
+  "scope": "제목 문단에 다음 단락과 함께 유지(w:keepNext) 및 외톨이줄 방지(w:widowControl) 속성을 OOXML에 직렬화",
+  "out_of_scope": ["복합 사용자 지정 탭 채움선 눈금자 드래그 UI"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.1.14 keepNext / §17.3.1.44 widowControl",
+      "qnames": ["w:keepNext", "w:widowControl"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "preset": "report" },
+  "require": ["valid_docx_preset"],
+  "behavior": ["emit w:keepNext on heading paragraphs and w:widowControl on body paragraphs"],
+  "ensure": ["document_xml_contains_keepNext_and_widowControl", "opc_integrity_passes"],
+  "failures": { "plain_paragraph": "emit_widowControl_without_keepNext" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve paragraph pagination flow" },
+  "tests": ["docx_serializes_keepNext_widowControl_and_ooxml_footnotes"],
+  "evidence": {
+    "engineVersion": "docx@9.x + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

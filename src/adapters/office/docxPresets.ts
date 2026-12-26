@@ -35,6 +35,8 @@ export interface DocxPresetOptions {
   orientation?: "portrait" | "landscape";
   /** 용지 여백 프리셋 (보통/좁게/넓게, DOCX-072) */
   margins?: "normal" | "narrow" | "wide";
+  /** 첫 문단에 첨부할 각주 텍스트 (DOCX-171) */
+  footnoteText?: string;
 }
 
 export async function buildDocxPresetBytes(
@@ -45,6 +47,7 @@ export async function buildDocxPresetBytes(
   const {
     Document,
     Footer,
+    FootnoteReferenceRun,
     Header,
     HeadingLevel,
     Packer,
@@ -76,6 +79,8 @@ export async function buildDocxPresetBytes(
     new Paragraph({
       alignment: opts.align,
       heading: opts.heading,
+      keepNext: opts.heading !== undefined,
+      widowControl: true,
       ...(opts.bulletLevel !== undefined ? { bullet: { level: opts.bulletLevel } } : {}),
       spacing: { after: opts.spaceAfter ?? 120 },
       children: [
@@ -298,7 +303,33 @@ export async function buildDocxPresetBytes(
     sectionConfig.properties = sectionProps;
   }
 
+  const footnotes =
+    options.footnoteText && options.footnoteText.trim().length > 0
+      ? {
+          1: {
+            children: [
+              new Paragraph({
+                children: [new TextRun({ text: options.footnoteText.trim(), font: FONT, size: 18 })],
+              }),
+            ],
+          },
+        }
+      : undefined;
+
+  if (footnotes) {
+    children.push(
+      new Paragraph({
+        spacing: { before: 80 },
+        children: [
+          new TextRun({ text: "※ 주석 참조", font: FONT, size: 20 }),
+          new FootnoteReferenceRun(1),
+        ],
+      }),
+    );
+  }
+
   const doc = new Document({
+    ...(footnotes ? { footnotes } : {}),
     styles: {
       default: {
         document: {

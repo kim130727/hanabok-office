@@ -1062,3 +1062,42 @@ test("PPTX verifies object transforms (a:xfrm), p:spTree ordering, and slide hyp
   assert.equal(links[0].slideNumber, 1);
   assert.equal(links[0].target, "https://hanabok.org");
 });
+
+test("DOCX serializes keepNext, widowControl, and word/footnotes.xml (DOCX-041/171)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("report", "사역 결산 보고서", {
+    footnoteText: "제직회 2026년 12월 결의 기준",
+  });
+  const rep = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const docXml = rep.readPartText("word/document.xml") ?? "";
+  assert.match(docXml, /<w:keepNext\b/);
+  assert.match(docXml, /<w:widowControl\b/);
+  assert.match(docXml, /<w:footnoteReference\b/);
+  const fnXml = rep.readPartText("word/footnotes.xml") ?? "";
+  assert.match(fnXml, /제직회 2026년 12월 결의 기준/);
+});
+
+test("PPTX serializes line shape, slideMaster/slideLayout parts, and native OOXML bar chart (PPTX-061/121/161)", async () => {
+  const { buildPptxPresetBytes, buildPptxChartSlideBytes } = await importTsModule(
+    "src/adapters/office/pptxPresets.ts",
+  );
+  const deck = await buildPptxPresetBytes("hanabok-navy", "연말 보고");
+  const rep = inspectOoxmlPackage(deck, "pptx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("ppt/slides/slide3.xml") ?? "", /prst="line"/);
+  assert.ok(rep.partNames.includes("ppt/slideMasters/slideMaster1.xml"));
+  assert.ok(rep.partNames.includes("ppt/slideLayouts/slideLayout1.xml"));
+
+  const chartDeck = await buildPptxChartSlideBytes(
+    "부서별 예산 현황",
+    "예산(만원)",
+    ["선교부", "교육부", "청년부"],
+    [500, 320, 280],
+  );
+  const chartRep = inspectOoxmlPackage(chartDeck, "pptx");
+  assert.equal(chartRep.ok, true, chartRep.errors.join("\n"));
+  const chartXml = chartRep.readPartText("ppt/charts/chart1.xml") ?? "";
+  assert.match(chartXml, /<c:barChart>/);
+  assert.match(chartXml, /선교부/);
+});

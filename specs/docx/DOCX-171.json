@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-171",
+  "title": "각주 삽입 및 직렬화 (word/footnotes.xml)",
+  "scope": "DOCX 프리셋 옵션(footnoteText)으로 본문 각주 참조(<w:footnoteReference>)와 word/footnotes.xml 파트를 생성·직렬화",
+  "out_of_scope": ["편집기 실시간 각주 번호 재정렬 편집 UI"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.11.14 footnoteReference / §17.11.15 footnotes",
+      "qnames": ["w:footnoteReference", "w:footnotes"],
+      "parts": ["word/document.xml", "word/footnotes.xml"]
+    }
+  ],
+  "input": { "footnoteText": "string" },
+  "require": ["valid_docx_preset"],
+  "behavior": ["emit w:footnoteReference in document.xml and footnote body in word/footnotes.xml"],
+  "ensure": ["footnotes_part_present_and_text_preserved", "opc_integrity_passes"],
+  "failures": { "empty_footnote": "omit_footnotes_part" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve footnotes part" },
+  "tests": ["docx_serializes_keepNext_widowControl_and_ooxml_footnotes"],
+  "evidence": {
+    "engineVersion": "docx@9.x + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

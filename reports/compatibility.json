@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 109,
-  "implementationRate": 81,
+  "contractCount": 114,
+  "implementationRate": 86,
   "verificationRate": 0,
   "counts": {
-    "implemented": 810,
-    "unitTested": 810,
+    "implemented": 860,
+    "unitTested": 860,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -28,15 +28,15 @@
   },
   "byCapability": {
     "native": 410,
-    "extend-engine": 50,
-    "adapter": 410,
+    "extend-engine": 30,
+    "adapter": 460,
     "preserve-only": 40,
-    "unknown": 60,
+    "unknown": 30,
     "unsupported": 30
   },
   "byStatus": {
-    "unit-tested": 810,
-    "proposed": 190
+    "unit-tested": 860,
+    "proposed": 140
   },
   "contracts": [
     {
@@ -160,6 +160,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-041",
+      "title": "문단 흐름 제어 (w:keepNext / w:widowControl)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-051",
       "title": "기본 본문 스타일",
       "priority": "P0",
@@ -266,6 +274,14 @@
     {
       "id": "DOCX-166",
       "title": "개요 탐색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-171",
+      "title": "각주 삽입 및 직렬화 (word/footnotes.xml)",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
@@ -384,6 +400,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-061",
+      "title": "선 도형 삽입 및 스타일 (prst=\"line\")",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-071",
       "title": "도형 채우기 및 윤곽선 스타일 (a:prstGeom / a:solidFill)",
       "priority": "P1",
@@ -424,6 +448,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-121",
+      "title": "슬라이드 마스터 및 레이아웃 구조 (slideMaster1 / slideLayout1)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-131",
       "title": "슬라이드 그림 삽입 및 이미지 구조 (p:pic / p:blipFill)",
       "priority": "P0",
@@ -443,6 +475,14 @@
       "id": "PPTX-151",
       "title": "슬라이드 표 디자인·헤더 채우기·테두리 (a:tcPr)",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-161",
+      "title": "슬라이드 네이티브 OOXML 차트 삽입 (ppt/charts/chart1.xml)",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

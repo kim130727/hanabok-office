@@ -36,6 +36,7 @@ export async function buildPptxPresetBytes(
       addNotes(notes: string): void;
       addShape(shapeName: string, opts: Record<string, unknown>): void;
       addTable(rows: Array<Array<string | { text: string; options?: Record<string, unknown> }>>, opts: Record<string, unknown>): void;
+      addChart(type: string, data: Array<{ name: string; labels: string[]; values: number[] }>, opts: Record<string, unknown>): void;
     };
     write(opts: { outputType: "uint8array" }): Promise<Uint8Array>;
   };
@@ -134,6 +135,13 @@ export async function buildPptxPresetBytes(
 
     const s3 = pptx.addSlide();
     s3.background = { color: "F8FAFC" };
+    s3.addShape("line", {
+      x: 2.2,
+      y: 3.15,
+      w: 5.6,
+      h: 0,
+      line: { color: "1B3C73", width: 2 },
+    });
     s3.addText("감사합니다", {
       x: 0.8,
       y: 2.1,
@@ -221,6 +229,61 @@ export async function buildPptxPresetBytes(
     });
   }
 
+  const out = await pptx.write({ outputType: "uint8array" });
+  return new Uint8Array(out);
+}
+
+/**
+ * 실제 OOXML 막대 차트(`ppt/charts/chart1.xml`)가 포함된 1장 PPTX 프레젠테이션을 생성한다 (PPTX-161).
+ */
+export async function buildPptxChartSlideBytes(
+  title: string,
+  seriesName: string,
+  labels: string[],
+  values: number[],
+): Promise<Uint8Array> {
+  const mod = await import("pptxgenjs");
+  const PptxGenJS = (mod.default ?? mod) as unknown as new () => {
+    layout: string;
+    author: string;
+    title: string;
+    addSlide(): {
+      background?: { color: string };
+      addText(text: string, opts: Record<string, unknown>): void;
+      addChart(type: string, data: Array<{ name: string; labels: string[]; values: number[] }>, opts: Record<string, unknown>): void;
+    };
+    write(opts: { outputType: "uint8array" }): Promise<Uint8Array>;
+  };
+
+  const pptx = new PptxGenJS();
+  pptx.layout = "LAYOUT_16x9";
+  pptx.author = "Hanabok Office";
+  pptx.title = title;
+  const s = pptx.addSlide();
+  s.background = { color: "FFFFFF" };
+  s.addText(title, {
+    x: 0.6,
+    y: 0.4,
+    w: 8.8,
+    h: 0.6,
+    fontFace: FONT,
+    fontSize: 24,
+    bold: true,
+    color: "1B3C73",
+  });
+  s.addChart(
+    "bar",
+    [{ name: seriesName, labels, values }],
+    {
+      x: 0.8,
+      y: 1.2,
+      w: 8.4,
+      h: 3.8,
+      barDir: "col",
+      chartColors: ["1B3C73"],
+      showValue: true,
+    },
+  );
   const out = await pptx.write({ outputType: "uint8array" });
   return new Uint8Array(out);
 }

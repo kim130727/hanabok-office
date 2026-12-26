@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-121",
+  "title": "슬라이드 마스터 및 레이아웃 구조 (slideMaster1 / slideLayout1)",
+  "scope": "생성된 PPTX 패키지의 ppt/slideMasters/slideMaster1.xml 및 ppt/slideLayouts/slideLayout1.xml 파트·관계 무결성 검증",
+  "out_of_scope": ["런타임 슬라이드 마스터 편집기 UI"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.42 sldMaster / §19.3.1.39 sldLayout",
+      "qnames": ["p:sldMaster", "p:sldLayout"],
+      "parts": ["ppt/slideMasters/slideMaster1.xml", "ppt/slideLayouts/slideLayout1.xml"]
+    }
+  ],
+  "input": { "preset": "hanabok-navy" },
+  "require": ["valid_pptx_preset"],
+  "behavior": ["verify slideMaster and slideLayout parts exist with valid OPC relationships"],
+  "ensure": ["master_and_layout_parts_present_and_valid"],
+  "failures": { "missing_master": "fail_opc_integrity" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve master and layout parts" },
+  "tests": ["pptx_serializes_line_shape_slide_master_and_native_ooxml_chart"],
+  "evidence": {
+    "engineVersion": "pptxgenjs@4.x + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

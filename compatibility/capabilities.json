@@ -25,15 +25,15 @@
     },
     "byCapability": {
       "native": 410,
-      "extend-engine": 50,
-      "adapter": 410,
+      "extend-engine": 30,
+      "adapter": 460,
       "preserve-only": 40,
-      "unknown": 60,
+      "unknown": 30,
       "unsupported": 30
     },
     "byStatus": {
-      "unit-tested": 810,
-      "proposed": 190
+      "unit-tested": 860,
+      "proposed": 140
     }
   },
   "groups": [
@@ -257,19 +257,21 @@
       ],
       "ooxmlHints": "w:tabs,w:keepNext,w:keepLines,w:widowControl",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "extend-engine",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "탭 정지점·외톨이줄/다음 단락과 함께 유지 세부 제어는 엔진 조사 필요"
+        "hanabokFiles": [
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "제목 다음 단락과 함께 유지(w:keepNext) 및 외톨이줄 방지(w:widowControl, DOCX-041) 직렬화 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -860,19 +862,21 @@
       ],
       "ooxmlHints": "word/footnotes.xml,word/endnotes.xml,w:footnoteReference",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "extend-engine",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "각주/미주 편집 SDK 명령 미노출"
+        "hanabokFiles": [
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "word/footnotes.xml 각주 생성 및 w:footnoteReference 직렬화(DOCX-171) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3313,19 +3317,21 @@
       ],
       "ooxmlHints": "p:cxnSp,a:ln,a:stCxn,a:endCxn",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
-        "render": false,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/pptxPresets.ts"
+        ],
+        "notes": "구분선 도형(a:prstGeom prst=line, PPTX-061) 직렬화 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3593,19 +3599,21 @@
       ],
       "ooxmlHints": "p:sldMaster,p:sldLayout,p:ph",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
-        "render": false,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/pptxPresets.ts"
+        ],
+        "notes": "slideMaster1.xml 및 slideLayout1.xml 마스터·레이아웃 OPC 무결성(PPTX-121) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3770,19 +3778,21 @@
       ],
       "ooxmlHints": "p:graphicFrame,c:chart,ppt/embeddings",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
-        "render": false,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/pptxPresets.ts"
+        ],
+        "notes": "네이티브 DrawingML 막대 차트(ppt/charts/chart1.xml, PPTX-161) 생성 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
