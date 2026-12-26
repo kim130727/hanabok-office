@@ -1,0 +1,92 @@
+# 하나복오피스 (`@hanabok/office`) v0.1.0 개발 내역
+
+- **작성일**: 2026-12-26
+- **버전**: `v0.1.0`
+- **개발 기준 커밋**: `7e1259e` (`main`)
+
+## 2026-12-26 진행 현황 (Phase 1 P0 & Phase 2 P1 완료)
+
+| 구분 | 내용 |
+|---|---|
+| Phase 1 (P0) 완료 (`9ae30af`) | `CORE-01/02` DOCX·XLSX·PPTX 8초 디바운스 자동 저장 및 `Ctrl/Cmd+S·P·F·H` 전역 단축키 통일, `DOCX-01~03` 제목 스타일·정렬·줄간격·색상·가변 표 삽입(`1×1`~`20×12`) 및 표 행/열/병합/테두리 명령, `XLSX-01~03` 정렬·행/열/시트 삭제 및 신규 시트 첫 행 틀 고정·자동 필터·가로 1페이지 맞춤 인쇄 기본값, `PPTX-01~02` Fullscreen API 전체 화면 슬라이드쇼(`F5`, `PptxSlideshowOverlay.tsx`) 및 `pdf-lib` 전체 슬라이드 PDF 내보내기 구현. |
+| Phase 2 (P1) 완료 (`7e1259e`) | `CORE-04` 문서함 전체/최근/즐겨찾기 뷰 전환 및 문서 사본 복제, `DOCX-05` 한국 교회·실무용 워드 양식 프리셋 5종(`docxPresets.ts`: 빈 문서·공문서·회의록·주간 사역 보고서·주보 초안), `PPTX-03/04` 발표자 노트 편집 패널(`setSlideNotes`) 및 확장 도형(둥근 사각형·삼각형·마름모·오각형), `XLSX-04` 실무 핵심 11종 함수 도우미 팝오버 구현. |
+| 검증 완료 | `npm run typecheck`, `npm test` (10/10 통과), `npm run build`, `npm run build:demo`, `npm run build:desktop`, `npm pack --dry-run` 전 항목 통과. |
+| 미확인 사항 | 실제 Windows 설치 환경에서의 한글 IME 입력 위치, 실제 MS Word·Excel·PowerPoint에서의 편집 전후 라운드트립 서식·인쇄 비교, 김정철서체 재배포 라이선스 및 아이콘 저작권 고지 확인 필요. |
+| 다음 작업 | [마이크로소프트 오피스 호환성 기능 명세](../docs/마이크로소프트_오피스_호환성_기능_명세.md)의 잔여 P1(`CORE-03` 버전 히스토리 복원, `CORE-04` 폴더/휴지통, `XLSX-05` 차트·조건부 서식) 및 P2(`CORE-05` Yjs 실시간 공동 편집) 순차 진행. |
+
+### 이전 기록 (2026-12-26 초기 정리)
+
+### 워드 제목의 한글 표시 보완
+
+- **변경 사항** — DOCX 편집 엔진이 한국어 대체 글꼴을 요청하면 내장 김정철서체를 먼저 사용합니다. 글꼴을 가져오지 못하면 기존 대체 경로를 사용하고 다음 요청에서 다시 시도합니다. 원본 문서의 서체 지정은 바꾸지 않습니다.
+- **검증 결과** — 로컬 Chrome에서 외부 글꼴 연결을 허용한 경우와 차단한 경우 모두 제목·소제목이 한글로 표시되고 표 안의 문장이 줄바꿈되는 것을 확인했습니다. 글꼴 굵기와 언어별 선택 테스트를 포함한 10개 테스트가 통과했습니다.
+- **추가 확인** — 수정 전 로컬 환경에서 네모 표시 자체는 재현되지 않았습니다. 최초 증상이 발생한 환경과 Windows 설치판에서 재확인이 필요합니다.
+
+### 전체 진행 요약
+
+| 구분 | 내용 |
+|---|---|
+| 구현 완료 | 미리보기 환경의 문서 분할 저장과 임시 보관, 독립 실행 화면 정리, 한글 입력 위치를 계산하는 글꼴 공급 기능을 반영했습니다. |
+| 문서 정리 완료 | `docs`의 문서 45개를 한글 이름으로 정리하고 내부 링크와 개발 지침을 갱신했습니다. |
+| 검증 완료 | 형식 검사, 자동 테스트 10개, 패키지·데모·데스크톱 웹 빌드, 배포 파일 목록 검사를 통과했습니다. |
+| 추가 확인 필요 | 실제 Windows 설치 환경에서 한글 입력 위치를 확인하고, Word·Excel·PowerPoint에서 편집 전후 문서의 서식과 인쇄 결과를 비교해야 합니다. |
+| 배포 전 과제 | 김정철서체 재배포 조건을 확인하고, 글꼴별 라이선스와 아이콘 저작권 고지를 정리해야 합니다. |
+
+다음 개발 범위는 [오피스 호환성 기능 명세](../docs/마이크로소프트_오피스_호환성_기능_명세.md)의 우선순위에 따라 정합니다. 세 편집기의 자동 저장과 복구는 미리보기 환경의 임시 보관과 별도로 검증해야 합니다.
+
+---
+
+## 1. Firebase Spark 무료 요금제 전환 (Storage 제거 및 Firestore JSON 분할 저장)
+
+- **Firebase Storage 의존성 제거**
+  - Blaze 요금제가 필요한 `firebasestorage.googleapis.com` 및 `VITE_FIREBASE_STORAGE_BUCKET` 의존성을 완전히 제거했습니다.
+  - `demo/adapters/firebaseOfficeAdapter.ts`, `demo/vite-env.d.ts`를 `VITE_FIREBASE_PROJECT_ID` 중심으로 경량화했습니다.
+- **Firestore JSON 직렬화 및 1 MiB 제한 대응 분할 저장**
+  - 텍스트(`HTML`, `MD`, `TXT`)는 `utf8`, 바이너리(`DOCX`, `XLSX`, `PPTX`, `HWP`, `HWPX`, `PDF`)는 `base64`로 감싼 JSON(`FirestoreDocumentBodyJson`)으로 직렬화해 저장합니다.
+  - Firestore 단일 문서 1 MiB 한도를 넘지 않도록 UTF-8 바이트 안전 분할 함수(`splitUtf8ByMaxBytes`)로 **700,000 B** 단위 청크 분할 후 `{prefix}_documents/{docId}/chunks/{index}` 하위 컬렉션에 저장합니다.
+  - 문서 축소 시 잔여 구 청크 정리 및 문서 삭제 시 하위 청크 일괄 삭제를 지원합니다.
+  - Spark 무료 한도 보호를 위해 **문서당 최대 5 MiB, 최대 10개 청크** 제한(`413 PAYLOAD_TOO_LARGE`)을 클라이언트와 `firestore.rules`에 동시 적용했습니다.
+- **IndexedDB 임시 저장소 도입**
+  - `demo/adapters/indexedDbDraftStore.ts`를 추가해 저장 전 브라우저 IndexedDB에 미동기화 초안(`synced: false`)을 먼저 기록하고, Firestore 저장 성공 시 `synced: true`로 갱신합니다.
+- **Firebase Authentication REST 클라이언트 및 보안 규칙**
+  - `demo/adapters/firebaseAuth.ts`에 추가 npm 의존성 없는 REST 기반 이메일/익명 로그인 및 토큰 자동 갱신 클라이언트를 구현했습니다.
+  - 루트에 `firestore.rules`를 추가하고, 로컬/프리뷰 테스트 시 별도 로그인 없이 용량·스키마 제한 하에 바로 테스트할 수 있도록 구성했습니다.
+  - [클라우드플레어와 파이어베이스 미리보기 배포 안내](../docs/클라우드플레어와_파이어베이스_미리보기_배포.md)를 Spark 무료 요금제 기준으로 갱신했습니다.
+
+---
+
+## 2. UI/UX 개편 (`hanabok_design.png` 반영) 및 레이아웃 정리
+
+- **하나님나라복음 DNA NETWORK 브랜드 UI 적용** (`src/components/HanabokOfficeWorkspace.tsx`, `src/styles/office.css`)
+  - `ui-ux-pro-max-skill` 설치 및 접근성 기준(포커스 링, 명암비, `prefers-reduced-motion`) 반영.
+  - 메인 화이트 네비게이션 헤더에 DNA NETWORK 웨이브 엠블럼(SVG), 문서함·형식별 바로가기 메뉴, 딥네이비(`#1b3c73`) CTA 버튼(`새 문서 만들기`)을 배치했습니다.
+  - 와인(`#6f2239`) 톤의 에디토리얼 히어로 배너와 시안 하단 4종 기하학 컬러 카드(민트 `#44b592` 엑셀 / 로열블루 `#21579a` 워드 / 코랄 `#ee7b80` PPT / 딥네이비 `#1b3c73` 한글)를 구성했습니다.
+- **독립 실행 화면 단순화** (`demo/main.tsx`, `src/components/OfficeRibbon.tsx`)
+  - 상단 개발/데모용 유틸리티 바(역할 전환, 임시 저장/로그인 배지 등)를 제거해 깔끔한 워크스페이스 화면으로 정리했습니다.
+  - 호스트(`saenuree3`) 전용 기능인 **템플릿 · 바인딩** 탭과 **전자결재 상신** 버튼을 독립 모드에서 숨기고, 리본 탭 명칭도 `"파일·결재"` → `"파일"`로 자동 전환되도록 수정했습니다.
+- **전체 화면 편집기 캔버스 및 한글 에디터 렌더링 수정**
+  - `demo/demo.css`에 Tailwind CSS v4 `@source "../src";`를 추가해 `src/` 하위 레이아웃 클래스가 누락되어 발생하던 `@rhwp/editor` 캔버스 높이 0px 오류(`첫 화면의 페이지를 그리지 못했습니다`)를 해결했습니다.
+  - 한글(HWP/HWPX)·워드(DOCX)·엑셀(XLSX)·파워포인트(PPTX) 편집 탭 진입 시 외곽 여백을 제거하고 본문 캔버스가 브라우저 전체 영역을 꽉 채우도록 수정했습니다.
+
+---
+
+## 3. 김정철서체 기본 적용 및 DOCX 한글 IME 커서 정렬 수정
+
+- **웹사이트 및 오피스 문서 기본 서체 통일**
+  - `src/styles/office.css`와 `demo/demo.css`에서 Tailwind v4 `@theme`의 `--font-sans`/`--font-serif`를 김정철고딕/김정철명조로 재정의하고, `font-weight` 범위(`300`, `400 500`, `600 900`) 및 한글 별칭(`김정철고딕`, `김정철명조`, `김정철손글씨`)을 매핑했습니다.
+  - DOCX 글꼴 드롭다운 최상단에 김정철서체 3종을 추가하고, 신규 생성되는 DOCX/XLSX/PPTX 문서의 기본 글꼴을 `KimjungchulGothic`으로 설정했습니다.
+- **DOCX 한글 IME 조합 글자 밀림 현상 해결**
+  - `src/adapters/office/kimjungchulFontProvider.ts`를 추가해 브라우저에 로드된 김정철서체 OTF 실제 바이트를 BetterOffice DOCX WASM의 `measurementFontProvider`에 직접 공급하도록 구현했습니다.
+  - `.hanabok-office-canvas` 영역에 `letter-spacing: normal;`을 적용해 UI 자간 상속으로 인한 커서·IME 위치 오차를 제거했습니다.
+
+---
+
+## 4. 문서화 및 테스트 검증
+
+- [마이크로소프트 오피스 호환성 기능 명세](../docs/마이크로소프트_오피스_호환성_기능_명세.md)에 Word·Excel·PowerPoint 대비 기능 격차, 우선순위(P0~P2), 수용 기준과 개발 순서를 정리했습니다.
+- **자동화 테스트 확장 (`tests/office-contract.test.mjs`)**:
+  - Firebase Storage 미호출 검증, UTF-8 바이트 분할, 청크 축소/삭제, 5 MiB 용량 초과(`413 PAYLOAD_TOO_LARGE`), ETag 충돌(`409 CONFLICT`), IndexedDB 임시 저장, Firebase Auth 토큰 자동 갱신 테스트를 추가했습니다.
+- **전체 검증 통과**:
+  - `npm run typecheck` 통과
+  - `npm test` (10/10 통과)
+  - `npm run build` / `npm run build:demo` / `npm run build:desktop` / `npm pack --dry-run` 모두 통과

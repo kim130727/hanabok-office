@@ -19,6 +19,28 @@ const {
   resolveFieldBindings,
 } = await loadTs("../src/adapters/office/templateBinder.ts");
 
+test("DOCX Korean fallback uses local font weights without replacing Latin or Japanese faces", async (t) => {
+  const { createKimjungchulMeasurementProvider } = await loadTs("../src/adapters/office/kimjungchulFontProvider.ts");
+  // The data URL test module cannot resolve the optional BetterOffice provider.
+  const provider = await createKimjungchulMeasurementProvider();
+  const rules = ["400 500", "600 900"].map((weight, i) => ({
+    type: 5,
+    style: { getPropertyValue: key => ({
+      "font-family": "KimjungchulGothic", "font-weight": weight, src: `url(./${i}.otf)`,
+    })[key] },
+  }));
+  t.after(() => { delete globalThis.document; delete globalThis.CSSRule; });
+  globalThis.CSSRule = { FONT_FACE_RULE: 5 };
+  globalThis.document = { styleSheets: [{ href: "https://local.test/fonts/main.css", cssRules: rules }] };
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response(new Uint8Array([1])));
+  assert.equal(provider.resolve("Calibri", false, false), undefined);
+  assert.equal(provider.resolveScriptFallback("cjk-jp", false, false, "Calibri"), undefined);
+  await provider.resolveScriptFallback("cjk-kr", false, false, "Calibri")();
+  await provider.resolveScriptFallback("cjk-kr", true, false, "Noto Sans CJK KR")();
+  assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]),
+    ["https://local.test/fonts/0.otf", "https://local.test/fonts/1.otf"]);
+});
+
 test("disabled, missing and refused commands never report success", async () => {
   assert.equal(await adapter("betteroffice-docx", null).undo(), false);
   const calls = [];

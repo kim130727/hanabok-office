@@ -1,7 +1,7 @@
 /**
  * Hanabok Office — 실제 호스트(saenuree3 Django) 연동 HTTP 어댑터
  *
- * contracts/v1/routes.json 및 docs/HANABOK_API_CONTRACTS.md 규격을 따른다.
+ * contracts/v1/routes.json 및 docs/하나복_공통_연동_규격.md 규격을 따른다.
  * 독립 데모에서는 사용하지 않으며, 통합 호스트가 세션 쿠키/CSRF와 함께 주입한다.
  */
 import type { OfficeFilePort } from "../../contracts/ports";

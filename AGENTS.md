@@ -42,8 +42,14 @@ npm pack --dry-run
 
 ## 4. 주요 문서
 
-- `docs/MIGRATION_INVENTORY.md`: `saenuree3` 원본 파일 분류 및 이관 내역
-- `docs/FEATURE_PARITY.md`: 기존 기능 대비 1:1 이관 검증 표
-- `docs/HANABOK_OFFICE_HANDOVER.md`: 하나복오피스 첫 개발 지침
-- `docs/OFFICE_ADAPTER.md`: Office Adapter 및 명령 계층 설계
-- `docs/OPEN_SOURCE_REFERENCES.md`: 오픈소스 라이선스 및 채택 기준
+- `docs/오피스_이관_대상_목록.md`: `saenuree3` 원본 파일 분류 및 이관 내역
+- `docs/오피스_기능_보존_검증표.md`: 기존 기능 대비 1:1 이관 검증 표
+- `docs/하나복오피스_개발_지침.md`: 하나복오피스 첫 개발 지침
+- `docs/오피스_어댑터와_명령_설계.md`: Office Adapter 및 명령 계층 설계
+- `docs/오픈소스_참조와_라이선스.md`: 오픈소스 라이선스 및 채택 기준
+
+## 5. 개발 진행 현황 기록
+
+- 개발 작업을 마치고 검증한 뒤 `version/ver0.1.0.md`부터 해당 버전의 진행 현황을 한글로 갱신한다.
+- 날짜별로 완료한 변경, 검증 결과, 미확인 사항과 다음 작업을 구분한다. 기존 기록을 유지하며 최신 날짜를 위에 둔다.
+- `docs/`의 새 문서에는 내용을 알아볼 수 있는 한글 파일명을 사용하고 이름을 바꾸면 내부 참조도 갱신한다.

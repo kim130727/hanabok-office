@@ -15,7 +15,7 @@ npm run build:desktop
 
 출력 폴더는 `desktop/web-dist/`이며, `base: "./"` 상대 경로와 `wasm-unsafe-eval` + `worker-src 'self' blob:` CSP가 적용되어 오프라인 환경에서 WASM/Worker를 로드한다.
 
-## 향후 Windows 설치판 검증 과제 (`HANABOK_OFFICE_HANDOVER.md`)
+## 향후 Windows 설치판 검증 과제 (`하나복오피스_개발_지침.md`)
 
 1. WebView2(.NET) 초안과 Tauri 2 후보 간 동일 DOCX 열기·다른 이름으로 저장·오프라인 재실행 비교.
 2. 저장 취소, 외부 파일 변경, 덮어쓰기 충돌, 읽기 전용 파일 테스트.

@@ -70,6 +70,7 @@ function fetchFontBytesCached(url: string): Promise<ArrayBuffer> {
       return res.arrayBuffer();
     });
     fontBytesCache.set(url, pending);
+    pending.catch(() => fontBytesCache.delete(url));
   }
   return pending.then((buf) => buf.slice(0));
 }
@@ -99,7 +100,26 @@ export async function createKimjungchulMeasurementProvider(): Promise<BundledFon
     resolveFamily(family, bold, italic) {
       return resolveKimjungchul(family, bold) ?? base?.resolveFamily?.(family, bold, italic);
     },
-    resolveScriptFallback: base?.resolveScriptFallback?.bind(base),
+    resolveScriptFallback(script, bold, italic, family) {
+      // Word 테마가 영문/일본어 글꼴로 해석될 때 본문과 제목의 한글 측정값을 일치시킨다.
+      // 원본 글꼴 지정은 유지하고 엔진이 한국어 대체 글꼴을 요청할 때만 적용한다.
+      if (script === "cjk-kr") {
+        const name = family ?? "";
+        const serif = /Cambria|Times New Roman|Batang|바탕|명조|Mincho|明朝|^Serif$|Noto Serif/i.test(name);
+        const local = resolveKimjungchul(normalizeKimjungchulFamily(name) ? name :
+          serif ? "KimjungchulMyungjo" : "KimjungchulGothic", bold);
+        if (local) return async () => {
+          try {
+            return await local();
+          } catch (error) {
+            const fallback = base?.resolveScriptFallback?.(script, bold, italic, family);
+            if (!fallback) throw error;
+            return fallback();
+          }
+        };
+      }
+      return base?.resolveScriptFallback?.(script, bold, italic, family);
+    },
     resolveGlyphFallback: base?.resolveGlyphFallback?.bind(base),
     resolveLastResort: base?.resolveLastResort?.bind(base),
   };
