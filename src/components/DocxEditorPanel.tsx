@@ -1,7 +1,8 @@
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/docx-i18n/ko";
 import { useEffect, useRef, useState } from "react";
-import { DocxEditor, type DocxEditorRef } from "@betteroffice/docx-react";
+import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
+import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
 import { Loader2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
@@ -56,6 +57,7 @@ export default function DocxEditorPanel({
   const [commands, setCommands] = useState<ChurchOfficeCommandAdapter | null>(null);
 
   const [docBytes, setDocBytes] = useState<Uint8Array | null>(null);
+  const [fontProvider, setFontProvider] = useState<BundledFontProvider | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const { message, setMessage, failed, setFailed, saving, savedVersion, write, reportError } =
     useOfficeFile(doc, "DOCX", canEdit, async () => editorApiRef.current?.save(), onUpdated);
@@ -80,7 +82,11 @@ export default function DocxEditorPanel({
           })
           .catch(() => {});
 
-        const { buffer } = await workspaceApi.getDocumentBytes(doc.id);
+        const [{ buffer }, provider] = await Promise.all([
+          workspaceApi.getDocumentBytes(doc.id),
+          createKimjungchulMeasurementProvider(),
+        ]);
+        if (!cancelled) setFontProvider(provider);
         let bytes: Uint8Array;
         if (buffer.byteLength === 0) {
           const { Document, Packer, Paragraph, TextRun } = await import("docx");
@@ -170,13 +176,14 @@ export default function DocxEditorPanel({
           {message}
         </div>
       ) : (
-        <div className="flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
+        <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             documentBuffer={docBytes}
             fileName={`${doc.title}.docx`}
             fontFamilies={HANABOK_DOCX_FONTS}
+            measurementFontProvider={fontProvider}
             i18n={ko}
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}

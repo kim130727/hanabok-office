@@ -194,6 +194,11 @@
   outline-offset: 2px;
 }
 
+/* 편집기 본문 캔버스 내부는 WASM 글꼴 메트릭과 1:1 일치하도록 자간(letter-spacing)을 기본값으로 초기화 */
+.hanabok-office-canvas {
+  letter-spacing: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hanabok-office-root *,
   .hanabok-office-root *::before,
