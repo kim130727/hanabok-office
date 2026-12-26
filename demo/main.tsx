@@ -355,6 +355,7 @@ function DemoApp() {
           key={instanceKey}
           api={api}
           templatesApi={mockApi}
+          fullScreen
           host={{
             church: {
               id: 0,
