@@ -14,6 +14,7 @@ export default defineConfig({
   },
   optimizeDeps: {
     exclude: [
+      "@betteroffice/fonts", // 글꼴 파일 URL은 패키지 모듈 위치를 기준으로 계산한다.
       "@betteroffice/docx",
       "@betteroffice/xlsx",
       "@betteroffice/pptx",

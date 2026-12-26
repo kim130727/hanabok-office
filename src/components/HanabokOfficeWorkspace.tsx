@@ -13,12 +13,16 @@ import {
   FileCode2,
   FileSpreadsheet,
   FileText,
+  Folder,
   FolderOpen,
+  FolderPlus,
+  History,
   LayoutTemplate,
   Pencil,
   Plus,
   Presentation,
   RefreshCw,
+  RotateCcw,
   Search,
   Star,
   Trash2,
@@ -35,6 +39,25 @@ import {
   buildDocxPresetBytes,
   type DocxPresetKey,
 } from "../adapters/office/docxPresets";
+import {
+  decodeBase64ToBytes,
+  deleteRevisionSnapshots,
+  encodeBytesToBase64,
+  listRevisionSnapshots,
+  loadDocFolderMap,
+  loadFolders,
+  loadTrashMap,
+  saveDocFolderMap,
+  saveFolders,
+  saveRevisionSnapshot,
+  saveTrashMap,
+  type LocalRevisionSnapshot,
+  type TrashedDocMeta,
+} from "../adapters/office/localWorkspaceMeta";
+import {
+  VersionHistoryDrawer,
+  type MergedRevisionEntry,
+} from "./VersionHistoryDrawer";
 import type { HostContext } from "../contracts/ports";
 import type {
   DepartmentMembershipInfo,
@@ -113,7 +136,18 @@ export function HanabokOfficeWorkspace({
   getApprovalUrl,
 }: HanabokOfficeWorkspaceProps) {
   const [section, setSection] = useState<"documents" | "templates">("documents");
-  const [libraryView, setLibraryView] = useState<"all" | "recent" | "starred">("all");
+  const [libraryView, setLibraryView] = useState<"all" | "recent" | "starred" | "trash">("all");
+  const [folders, setFolders] = useState<string[]>(() => loadFolders());
+  const [selectedFolder, setSelectedFolder] = useState<string>("__ALL__");
+  const [docFolderMap, setDocFolderMap] = useState<Record<string, string>>(() => loadDocFolderMap());
+  const [trashMap, setTrashMap] = useState<Record<string, TrashedDocMeta>>(() => loadTrashMap());
+
+  // CORE-03: 버전 히스토리 드로어 상태
+  const [historyDoc, setHistoryDoc] = useState<OfficeDocumentItem | null>(null);
+  const [historyRevisions, setHistoryRevisions] = useState<MergedRevisionEntry[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [restoringVersion, setRestoringVersion] = useState<number | null>(null);
+
   const [filter, setFilter] = useState<FilterKey>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [documents, setDocuments] = useState<OfficeDocumentItem[]>([]);
@@ -192,6 +226,36 @@ export function HanabokOfficeWorkspace({
       }
       try {
         const detail = await api.getDocument(docId);
+        // CORE-03: 열기 시 현재 버전의 로컬 스냅샷이 없으면 최초 스냅샷을 1회 기록
+        if (["HTML", "MD", "TXT"].includes(detail.document.doc_type)) {
+          const text = detail.text_content ?? "";
+          void saveRevisionSnapshot({
+            docId: detail.document.id,
+            version: detail.document.version,
+            fileSize: new TextEncoder().encode(text).byteLength,
+            note: `v${detail.document.version} 열기 스냅샷`,
+            createdAt: detail.document.updated_at,
+            encoding: "utf8",
+            content: text,
+          }).catch(() => {});
+        } else {
+          void api
+            .getDocumentBytes(docId)
+            .then(({ buffer }) => {
+              if (buffer.byteLength === 0) return;
+              const bytes = new Uint8Array(buffer);
+              return saveRevisionSnapshot({
+                docId: detail.document.id,
+                version: detail.document.version,
+                fileSize: bytes.byteLength,
+                note: `v${detail.document.version} 열기 스냅샷`,
+                createdAt: detail.document.updated_at,
+                encoding: "base64",
+                content: encodeBytesToBase64(bytes),
+              });
+            })
+            .catch(() => {});
+        }
         const nextTab: OpenTab = {
           doc: detail.document,
           canEdit: detail.can_edit,
@@ -308,6 +372,15 @@ export function HanabokOfficeWorkspace({
         note: "웹 편집 저장",
       });
       updateTab(openedDoc.doc.id, (t) => ({ ...t, doc: res.document }));
+      void saveRevisionSnapshot({
+        docId: res.document.id,
+        version: res.document.version,
+        fileSize: new TextEncoder().encode(openedDoc.content).byteLength,
+        note: "웹 편집 저장",
+        createdAt: res.document.updated_at,
+        encoding: "utf8",
+        content: openedDoc.content,
+      }).catch(() => {});
       setTextSaveMessage(`저장 완료 (v${res.document.version})`);
       await refreshDocuments();
     } catch (err) {
@@ -329,15 +402,157 @@ export function HanabokOfficeWorkspace({
     }
   };
 
+  // CORE-04: 소프트 삭제(휴지통 이동) / 복원 / 영구 삭제
+  const handleMoveToTrash = (doc: OfficeDocumentItem) => {
+    const next: Record<string, TrashedDocMeta> = {
+      ...trashMap,
+      [String(doc.id)]: { docId: doc.id, trashedAt: new Date().toISOString() },
+    };
+    setTrashMap(next);
+    saveTrashMap(next);
+    handleCloseTab(doc.id);
+  };
+
+  const handleRestoreFromTrash = (docId: number) => {
+    const next = { ...trashMap };
+    delete next[String(docId)];
+    setTrashMap(next);
+    saveTrashMap(next);
+  };
+
   const handleDeleteDoc = async (doc: OfficeDocumentItem) => {
-    const ok = window.confirm(`"${doc.title}" 문서를 삭제하시겠습니까?`);
+    // 일반 보기에서는 휴지통으로 이동, 휴지통에서는 영구 삭제
+    if (!trashMap[String(doc.id)]) {
+      handleMoveToTrash(doc);
+      return;
+    }
+    const ok = window.confirm(`"${doc.title}" 문서를 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.`);
     if (!ok) return;
     try {
       await api.deleteDocument(doc.id);
+      await deleteRevisionSnapshots(doc.id).catch(() => {});
+      handleRestoreFromTrash(doc.id);
       handleCloseTab(doc.id);
       await refreshDocuments();
     } catch (err) {
-      window.alert(err instanceof Error ? err.message : "문서 삭제에 실패했습니다.");
+      window.alert(err instanceof Error ? err.message : "문서 영구 삭제에 실패했습니다.");
+    }
+  };
+
+  const handleEmptyTrash = async () => {
+    const trashedDocs = documents.filter((d) => Boolean(trashMap[String(d.id)]));
+    if (trashedDocs.length === 0) return;
+    const ok = window.confirm(`휴지통의 문서 ${trashedDocs.length}건을 모두 영구 삭제하시겠습니까?`);
+    if (!ok) return;
+    for (const d of trashedDocs) {
+      try {
+        await api.deleteDocument(d.id);
+        await deleteRevisionSnapshots(d.id).catch(() => {});
+      } catch {
+        // continue purging remaining items
+      }
+    }
+    setTrashMap({});
+    saveTrashMap({});
+    await refreshDocuments();
+  };
+
+  const handleCreateFolder = () => {
+    const name = window.prompt("새 폴더 이름을 입력하세요:");
+    if (!name) return;
+    const trimmed = name.trim();
+    if (!trimmed || folders.includes(trimmed)) return;
+    const next = [...folders, trimmed];
+    setFolders(next);
+    saveFolders(next);
+    setSelectedFolder(trimmed);
+  };
+
+  const handleAssignFolder = (docId: number, folderName: string) => {
+    const next = { ...docFolderMap };
+    if (!folderName) {
+      delete next[String(docId)];
+    } else {
+      next[String(docId)] = folderName;
+    }
+    setDocFolderMap(next);
+    saveDocFolderMap(next);
+  };
+
+  // CORE-03: 버전 히스토리 열기 및 복원
+  const handleOpenHistory = async (doc: OfficeDocumentItem) => {
+    setHistoryDoc(doc);
+    setHistoryLoading(true);
+    setHistoryRevisions([]);
+    try {
+      const [detail, localSnaps] = await Promise.all([
+        api.getDocument(doc.id),
+        listRevisionSnapshots(doc.id),
+      ]);
+      const mergedMap = new Map<number, MergedRevisionEntry>();
+      for (const rev of detail.revisions ?? []) {
+        mergedMap.set(rev.version_number, {
+          version: rev.version_number,
+          fileSize: rev.file_size,
+          note: rev.note,
+          createdAt: rev.created_at,
+        });
+      }
+      for (const snap of localSnaps) {
+        const existing = mergedMap.get(snap.version);
+        mergedMap.set(snap.version, {
+          version: snap.version,
+          fileSize: snap.fileSize || existing?.fileSize || 0,
+          note: snap.note || existing?.note || "문서 저장",
+          createdAt: snap.createdAt || existing?.createdAt || doc.updated_at,
+          snapshot: snap,
+        });
+      }
+      const list = Array.from(mergedMap.values()).sort((a, b) => b.version - a.version);
+      setHistoryRevisions(list);
+    } catch (err) {
+      setListError(err instanceof Error ? err.message : "버전 기록을 불러오지 못했습니다.");
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  const handleRestoreVersion = async (snapshot: LocalRevisionSnapshot) => {
+    if (!historyDoc) return;
+    setRestoringVersion(snapshot.version);
+    try {
+      let savedDoc: OfficeDocumentItem;
+      if (snapshot.encoding === "utf8") {
+        const res = await api.updateDocument(historyDoc.id, {
+          content: snapshot.content,
+          note: `v${snapshot.version}에서 복원`,
+        });
+        savedDoc = res.document;
+        updateTab(historyDoc.id, (t) => ({ ...t, doc: savedDoc, content: snapshot.content }));
+      } else {
+        const bytes = decodeBase64ToBytes(snapshot.content);
+        const res = await api.saveDocumentBytes(historyDoc.id, bytes, {
+          note: `v${snapshot.version}에서 복원`,
+        });
+        savedDoc = res.document;
+        updateTab(historyDoc.id, (t) => ({ ...t, doc: savedDoc }));
+      }
+      await saveRevisionSnapshot({
+        docId: savedDoc.id,
+        version: savedDoc.version,
+        fileSize: snapshot.fileSize,
+        note: `v${snapshot.version}에서 복원`,
+        createdAt: savedDoc.updated_at,
+        encoding: snapshot.encoding,
+        content: snapshot.content,
+      }).catch(() => {});
+      setHistoryDoc(savedDoc);
+      await refreshDocuments();
+      await handleOpenHistory(savedDoc);
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : "이전 버전 복원에 실패했습니다.");
+    } finally {
+      setRestoringVersion(null);
     }
   };
 
@@ -808,10 +1023,10 @@ export function HanabokOfficeWorkspace({
                 />
               </div>
 
-              {/* 검색 & 형식 필터 + CORE-04 뷰 전환(전체/최근/즐겨찾기) */}
+              {/* 검색 & 형식 필터 + CORE-04 뷰 전환(전체/최근/즐겨찾기/휴지통) 및 폴더 분류 */}
               <section className="bg-white rounded-[6px] border border-[#e5e4de] p-4 sm:p-5 space-y-4 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#efeee8]">
-                  <div className="inline-flex items-center gap-1 bg-[#f3f2ec] p-1 rounded-[4px] text-xs">
+                  <div className="inline-flex flex-wrap items-center gap-1 bg-[#f3f2ec] p-1 rounded-[4px] text-xs">
                     <button
                       type="button"
                       onClick={() => setLibraryView("all")}
@@ -822,7 +1037,7 @@ export function HanabokOfficeWorkspace({
                       }`}
                     >
                       <FolderOpen className="w-3.5 h-3.5" />
-                      전체 문서 ({documents.length})
+                      전체 문서 ({documents.filter((d) => !trashMap[String(d.id)]).length})
                     </button>
                     <button
                       type="button"
@@ -846,9 +1061,69 @@ export function HanabokOfficeWorkspace({
                       }`}
                     >
                       <Star className="w-3.5 h-3.5" />
-                      즐겨찾기 ({documents.filter((d) => d.is_starred).length})
+                      즐겨찾기 ({documents.filter((d) => !trashMap[String(d.id)] && d.is_starred).length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLibraryView("trash")}
+                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                        libraryView === "trash"
+                          ? "bg-white text-rose-700 shadow-2xs"
+                          : "text-[#56533e] hover:text-rose-700"
+                      }`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      휴지통 ({documents.filter((d) => Boolean(trashMap[String(d.id)])).length})
                     </button>
                   </div>
+
+                  {libraryView === "trash" ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleEmptyTrash()}
+                      className="px-2.5 py-1 rounded-[3px] bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold"
+                    >
+                      휴지통 비우기
+                    </button>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-1 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedFolder("__ALL__")}
+                        className={`px-2 py-1 rounded-[3px] inline-flex items-center gap-1 transition-colors ${
+                          selectedFolder === "__ALL__"
+                            ? "bg-[#1b3c73] text-white font-semibold"
+                            : "bg-[#f3f2ec] text-[#56533e] hover:bg-[#e6e4dc]"
+                        }`}
+                      >
+                        전체 폴더
+                      </button>
+                      {folders.map((folderName) => (
+                        <button
+                          key={folderName}
+                          type="button"
+                          onClick={() => setSelectedFolder(folderName)}
+                          className={`px-2 py-1 rounded-[3px] inline-flex items-center gap-1 transition-colors ${
+                            selectedFolder === folderName
+                              ? "bg-[#1b3c73] text-white font-semibold"
+                              : "bg-[#f3f2ec] text-[#56533e] hover:bg-[#e6e4dc]"
+                          }`}
+                        >
+                          <Folder className="w-3 h-3" />
+                          {folderName}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={handleCreateFolder}
+                        className="px-2 py-1 rounded-[3px] border border-dashed border-[#c8c5b8] text-[#56533e] hover:border-[#1b3c73] hover:text-[#1b3c73] inline-flex items-center gap-1"
+                        title="새 폴더 추가"
+                      >
+                        <FolderPlus className="w-3 h-3" />
+                        새 폴더
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#efeee8]">
@@ -903,6 +1178,7 @@ export function HanabokOfficeWorkspace({
                       <thead>
                         <tr className="border-b border-slate-200 text-xs text-slate-500">
                           <th className="py-2 pr-3">문서</th>
+                          <th className="py-2 px-3">폴더</th>
                           <th className="py-2 px-3">형식</th>
                           <th className="py-2 px-3">버전</th>
                           <th className="py-2 px-3">크기</th>
@@ -911,18 +1187,30 @@ export function HanabokOfficeWorkspace({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
-                        {(libraryView === "starred"
-                          ? documents.filter((d) => d.is_starred)
-                          : libraryView === "recent"
-                            ? [...documents]
-                                .sort((a, b) =>
-                                  (b.last_opened_at || b.updated_at).localeCompare(
-                                    a.last_opened_at || a.updated_at,
-                                  ),
-                                )
-                                .slice(0, 10)
-                            : documents
-                        ).map((doc) => (
+                        {(() => {
+                          let visible = documents.filter((d) =>
+                            libraryView === "trash"
+                              ? Boolean(trashMap[String(d.id)])
+                              : !trashMap[String(d.id)],
+                          );
+                          if (libraryView !== "trash" && selectedFolder !== "__ALL__") {
+                            visible = visible.filter(
+                              (d) => docFolderMap[String(d.id)] === selectedFolder,
+                            );
+                          }
+                          if (libraryView === "starred") {
+                            visible = visible.filter((d) => d.is_starred);
+                          } else if (libraryView === "recent") {
+                            visible = [...visible]
+                              .sort((a, b) =>
+                                (b.last_opened_at || b.updated_at).localeCompare(
+                                  a.last_opened_at || a.updated_at,
+                                ),
+                              )
+                              .slice(0, 10);
+                          }
+                          return visible;
+                        })().map((doc) => (
                           <tr key={doc.id} className="hover:bg-slate-50">
                             <td className="py-2.5 pr-3">
                               <button
@@ -932,6 +1220,21 @@ export function HanabokOfficeWorkspace({
                               >
                                 {doc.title}
                               </button>
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <select
+                                aria-label={`${doc.title} 폴더 지정`}
+                                value={docFolderMap[String(doc.id)] ?? ""}
+                                onChange={(e) => handleAssignFolder(doc.id, e.target.value)}
+                                className="px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[11px] text-slate-600"
+                              >
+                                <option value="">미분류</option>
+                                {folders.map((f) => (
+                                  <option key={f} value={f}>
+                                    {f}
+                                  </option>
+                                ))}
+                              </select>
                             </td>
                             <td className="py-2.5 px-3">
                               <span
@@ -948,48 +1251,82 @@ export function HanabokOfficeWorkspace({
                               {doc.created_by.display_name}
                             </td>
                             <td className="py-2.5 pl-3 text-right whitespace-nowrap space-x-1">
-                              <button
-                                type="button"
-                                onClick={() => void handleToggleStar(doc)}
-                                aria-label="즐겨찾기"
-                                className={`p-1.5 rounded hover:bg-slate-100 ${
-                                  doc.is_starred ? "text-amber-500" : "text-slate-400"
-                                }`}
-                              >
-                                <Star className="w-3.5 h-3.5" fill={doc.is_starred ? "currentColor" : "none"} />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => void handleOpenDoc(doc.id)}
-                                className="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold"
-                              >
-                                열기
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => void handleDuplicateDoc(doc)}
-                                aria-label="사본 복제"
-                                title="사본 복제"
-                                className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
-                              >
-                                <Copy className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => void handleRenameDoc(doc)}
-                                aria-label="이름 변경"
-                                className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
-                              >
-                                <Pencil className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => void handleDeleteDoc(doc)}
-                                aria-label="삭제"
-                                className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                              {libraryView === "trash" ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRestoreFromTrash(doc.id)}
+                                    className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold inline-flex items-center gap-1"
+                                  >
+                                    <RotateCcw className="w-3 h-3" />
+                                    복원
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleDeleteDoc(doc)}
+                                    aria-label="영구 삭제"
+                                    title="영구 삭제"
+                                    className="px-2 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold"
+                                  >
+                                    영구 삭제
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleToggleStar(doc)}
+                                    aria-label="즐겨찾기"
+                                    className={`p-1.5 rounded hover:bg-slate-100 ${
+                                      doc.is_starred ? "text-amber-500" : "text-slate-400"
+                                    }`}
+                                  >
+                                    <Star className="w-3.5 h-3.5" fill={doc.is_starred ? "currentColor" : "none"} />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleOpenDoc(doc.id)}
+                                    className="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold"
+                                  >
+                                    열기
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleOpenHistory(doc)}
+                                    aria-label="버전 기록"
+                                    title="버전 기록 조회 및 복원"
+                                    className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                                  >
+                                    <History className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleDuplicateDoc(doc)}
+                                    aria-label="사본 복제"
+                                    title="사본 복제"
+                                    className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                                  >
+                                    <Copy className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleRenameDoc(doc)}
+                                    aria-label="이름 변경"
+                                    className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleDeleteDoc(doc)}
+                                    aria-label="휴지통으로 이동"
+                                    title="휴지통으로 이동"
+                                    className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </>
+                              )}
                             </td>
                           </tr>
                         ))}
@@ -1118,6 +1455,17 @@ export function HanabokOfficeWorkspace({
               </div>
             </div>
           </div>
+        )}
+        {/* CORE-03: 버전 히스토리 조회 및 이전 버전 복원 드로어 */}
+        {historyDoc && (
+          <VersionHistoryDrawer
+            doc={historyDoc}
+            revisions={historyRevisions}
+            loading={historyLoading}
+            restoringVersion={restoringVersion}
+            onRestore={handleRestoreVersion}
+            onClose={() => setHistoryDoc(null)}
+          />
         )}
       </div>
     </OfficeStorage.Provider>

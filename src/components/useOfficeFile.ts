@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOfficeStorage } from "../adapters/office/storage";
+import {
+  encodeBytesToBase64,
+  saveRevisionSnapshot,
+} from "../adapters/office/localWorkspaceMeta";
 import type { OfficeDocumentItem } from "../types/office";
 
 type Binary = ArrayBuffer | Uint8Array;
@@ -88,14 +92,25 @@ export function useOfficeFile(
           setMessage(mode === "original" ? "저장된 원본 다운로드" : "현재 편집본 다운로드");
           return;
         }
+        const outBytes = data instanceof Uint8Array ? data : new Uint8Array(data);
         const { document } = await workspaceApi.saveDocumentBytes(
           current.id,
-          data instanceof Uint8Array ? data : new Uint8Array(data),
+          outBytes,
           {
             expectedEtag: current.remote_etag,
             note: isAuto ? `BetterOffice ${format} 자동 저장` : `BetterOffice ${format} 저장`,
           },
         );
+        // CORE-03: 버전 히스토리 복원용 로컬 스냅샷 저장
+        void saveRevisionSnapshot({
+          docId: document.id,
+          version: document.version,
+          fileSize: outBytes.byteLength,
+          note: isAuto ? `${format} 자동 저장` : `${format} 수동 저장`,
+          createdAt: document.updated_at,
+          encoding: "base64",
+          content: encodeBytesToBase64(outBytes),
+        }).catch(() => {});
         // Acknowledging our own write must not remount the editor or discard later edits.
         savedVersion.current = document.version;
         latest.current = document;

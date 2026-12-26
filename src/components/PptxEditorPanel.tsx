@@ -13,6 +13,13 @@ import { OfficeRibbon, OfficeStatusBar } from "./OfficeRibbon";
 import { PptxSlideshowOverlay } from "./PptxSlideshowOverlay";
 import type { OfficeDocumentItem } from "../types/office";
 
+type PresentationHandle = ReturnType<typeof import("@betteroffice/pptx").openPresentation>;
+
+// 화면에 표시할 때만 1을 더한다. renderPng는 첫 장부터 0으로 센다.
+function renderSlidePng(handle: PresentationHandle, index: number) {
+  return handle.renderPng({ slide: index }, { scale: 2, background: "slide" });
+}
+
 export interface PptxEditorPanelProps {
   document: OfficeDocumentItem;
   canEdit: boolean;
@@ -53,10 +60,7 @@ export default function PptxEditorPanel({
   // PPTX-01: 전체 화면 슬라이드쇼 상태 (열린 PresentationHandle 보관 후 종료 시 dispose)
   const [slideshowOpen, setSlideshowOpen] = useState(false);
   const [slideshowCount, setSlideshowCount] = useState(0);
-  const slideshowHandleRef = useRef<{
-    renderPng: (target: { slide: number }, options?: { scale?: number; background?: "slide" }) => Promise<Uint8Array>;
-    dispose?: () => void;
-  } | null>(null);
+  const slideshowHandleRef = useRef<PresentationHandle | null>(null);
   // PPTX-02: 전체 슬라이드 PDF 내보내기 진행 상태
   const [exportingPdf, setExportingPdf] = useState(false);
   // PPTX-03: 발표자 노트 패널 상태
@@ -69,7 +73,7 @@ export default function PptxEditorPanel({
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
 
   const disposeSlideshowHandle = useCallback(() => {
-    slideshowHandleRef.current?.dispose?.();
+    slideshowHandleRef.current?.dispose();
     slideshowHandleRef.current = null;
   }, []);
 
@@ -81,7 +85,7 @@ export default function PptxEditorPanel({
     if (!api || exportingPdf) return;
     setExportingPdf(true);
     setMessage("전체 슬라이드를 PDF로 변환하는 중...");
-    let pres: { dispose?: () => void } | null = null;
+    let pres: PresentationHandle | null = null;
     try {
       const [bytes, pptxMod, { PDFDocument }] = await Promise.all([
         api.save(),
@@ -90,7 +94,7 @@ export default function PptxEditorPanel({
       ]);
       await pptxMod.initWasm();
       const opened = pptxMod.openPresentation(bytes);
-      pres = opened as unknown as { dispose?: () => void };
+      pres = opened;
       const snap = opened.snapshot();
       const total = snap.slides.length;
       if (!total) {
@@ -102,10 +106,7 @@ export default function PptxEditorPanel({
 
       for (let i = 0; i < total; i++) {
         setMessage(`PDF 변환 중... (${i + 1} / ${total} 슬라이드)`);
-        const pngBytes = await opened.renderPng(
-          { slide: i + 1 },
-          { scale: 2, background: "slide" },
-        );
+        const pngBytes = await renderSlidePng(opened, i);
         const pngImage = await pdfDoc.embedPng(pngBytes);
         const page = pdfDoc.addPage([pageWidth, pageHeight]);
         page.drawImage(pngImage, {
@@ -129,7 +130,7 @@ export default function PptxEditorPanel({
     } catch (err) {
       reportError(err);
     } finally {
-      pres?.dispose?.();
+      pres?.dispose();
       setExportingPdf(false);
     }
   }, [doc.title, exportingPdf]);
@@ -161,11 +162,11 @@ export default function PptxEditorPanel({
       const opened = pptxMod.openPresentation(bytes);
       const snap = opened.snapshot();
       if (!snap.slides.length) {
-        (opened as unknown as { dispose?: () => void }).dispose?.();
+        opened.dispose();
         setMessage("재생할 슬라이드가 없습니다.");
         return;
       }
-      slideshowHandleRef.current = opened as unknown as typeof slideshowHandleRef.current;
+      slideshowHandleRef.current = opened;
       setSlideshowCount(snap.slides.length);
       setSlideshowOpen(true);
       setMessage("편집기 준비 완료");
@@ -177,7 +178,7 @@ export default function PptxEditorPanel({
   const renderSlidePngForShow = useCallback(async (zeroBasedIndex: number) => {
     const handle = slideshowHandleRef.current;
     if (!handle) throw new Error("슬라이드쇼 세션이 닫혔습니다.");
-    return handle.renderPng({ slide: zeroBasedIndex + 1 }, { scale: 2, background: "slide" });
+    return renderSlidePng(handle, zeroBasedIndex);
   }, []);
 
   const loadSlideNotesList = useCallback(async () => {
