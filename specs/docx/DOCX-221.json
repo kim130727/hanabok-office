@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-221",
+  "title": "템플릿 바인딩 및 교적·통화 데이터 병합",
+  "scope": "templateBinder 엔진을 통해 기본 바인딩 필드 해석 및 원화 통화 포맷팅으로 공문·증명서 템플릿 병합 지원",
+  "out_of_scope": ["Word ODBC/Access 메일 머지 위저드"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "Hanabok Office Template Binder Contract",
+      "qnames": ["w:t"],
+      "parts": ["src/adapters/office/templateBinder.ts"]
+    }
+  ],
+  "input": { "template": "string", "bindings": "Record<string, unknown>" },
+  "require": ["valid_binding_schema"],
+  "behavior": ["resolve default binding kinds and format KRW currency values"],
+  "ensure": ["resolved_values_formatted_deterministically"],
+  "failures": { "missing_key": "fallback_to_empty_or_default" },
+  "io": { "formats": [".docx", ".html", ".md"], "import": true, "export": true, "roundtrip": "preserve template placeholders" },
+  "tests": ["templateBinder resolves default binding kinds and formats KRW currency values"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/templateBinder.ts"],
+    "testFiles": ["tests/office.test.mjs"]
+  }
+}

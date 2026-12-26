@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `fae8981` (`main`)
+- **개발 기준 커밋**: `8f41d15` (`main`)
+
+## 2026-12-27 진행 현황 (81% 돌파: 구현 분류 100% 단위 검증 완료, XLSX 자동채우기·차트 분석, PPTX 링크 추출)
+
+### 완료한 변경
+
+- **XLSX 열 아래로 자동 채우기 및 차트 추세 분석 (`XLSX-241/301`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts): 2행 기준값을 비어 있는 하위 행에 안전하게 채우는 `fillDownColumn` 및 차트 데이터 합계·평균·최대 점유율(%)을 산출하는 `computeChartTrendStats` 구현 및 단위 검증.
+- **PPTX 개체 변환(`a:xfrm`)·Z-Order(`p:spTree`)·하이퍼링크 추출 (`PPTX-021/041/131/181`)**:
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts): 슬라이드 `<a:hlinkClick>`과 `slide*.xml.rels` 대상을 매칭하는 `extractPptxHyperlinks` 구현 및 개체 좌표·순서 단위 검증 완료.
+- **구현 분류 100% `unit-tested` 전환 및 계약·테스트 갱신**:
+  - 신규 계약 7건 추가(`DOCX-221`, `XLSX-241`, `XLSX-301`, `PPTX-021`, `PPTX-041`, `PPTX-131`, `PPTX-181` → 총 **109건**), 잔여 `implemented` 5개 분류와 신규 3개 분류(`DOCX-G14/23`, `XLSX-G25/31`, `PPTX-G03/05/14/19`) 총 8개 분류를 `unit-tested`로 승격(구현·검증률 **81.0%** · `unit-tested` **810** / `implemented` **0**), 자동 테스트 **67건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (100+ 계약 돌파: PPTX 도형·표 디자인, DOCX 메모·변경추적·필드 감사, XLSX 기본 입력)
 

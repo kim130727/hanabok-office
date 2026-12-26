@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 102,
-  "implementationRate": 78,
+  "contractCount": 109,
+  "implementationRate": 81,
   "verificationRate": 0,
   "counts": {
-    "implemented": 780,
-    "unitTested": 730,
+    "implemented": 810,
+    "unitTested": 810,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,14 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 390,
+    "adapter": 410,
     "preserve-only": 40,
-    "unknown": 80,
+    "unknown": 60,
     "unsupported": 30
   },
   "byStatus": {
-    "unit-tested": 730,
-    "proposed": 220,
-    "implemented": 50
+    "unit-tested": 810,
+    "proposed": 190
   },
   "contracts": [
     {
@@ -297,6 +296,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-221",
+      "title": "템플릿 바인딩 및 교적·통화 데이터 병합",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-246",
       "title": "단어 수",
       "priority": "P1",
@@ -353,6 +360,22 @@
       "verified": false
     },
     {
+      "id": "PPTX-021",
+      "title": "슬라이드 개체 위치·크기 변환 (a:xfrm / a:off / a:ext)",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-041",
+      "title": "개체 겹침 순서 (p:spTree Z-Order)",
+      "priority": "P1",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-051",
       "title": "사각형",
       "priority": "P1",
@@ -401,6 +424,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-131",
+      "title": "슬라이드 그림 삽입 및 이미지 구조 (p:pic / p:blipFill)",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-141",
       "title": "슬라이드 표 삽입 및 구조 (a:tbl / a:tr / a:tc)",
       "priority": "P1",
@@ -412,6 +443,14 @@
       "id": "PPTX-151",
       "title": "슬라이드 표 디자인·헤더 채우기·테두리 (a:tcPr)",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-181",
+      "title": "슬라이드 하이퍼링크 추출 및 관계 매칭 (a:hlinkClick)",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false
@@ -697,6 +736,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-241",
+      "title": "열 아래로 자동 채우기 (Fill Down)",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-251",
       "title": "오름차순 정렬",
       "priority": "P0",
@@ -747,6 +794,14 @@
     {
       "id": "XLSX-294",
       "title": "원형 차트",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-301",
+      "title": "차트 데이터 분석 요약 (합계·평균·최대 점유율)",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

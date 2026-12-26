@@ -1015,3 +1015,50 @@ test("PPTX hanabok-navy slide 2 serializes rect shape fill and styled 3x3 table 
   assert.equal((s2.match(/<a:tr\b/g) ?? []).length, 3);
   assert.match(s2, /1B3C73/);
 });
+
+test("XLSX fill-down column and chart trend analytics compute exact results (XLSX-241/301)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook, extractXlsxChartData, computeChartTrendStats } =
+    await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const csv = "부서,금액\n선교부,600000\n교육부,\n청년부,400000";
+  const initial = await importCsvIntoXlsx(null, csv, "자동채우기");
+  const filled = await transformXlsxWorkbook(initial, { kind: "fillDownColumn", colIndex: 2 });
+  const calc = compareXlsxCalculations(filled, [
+    { cell: "B2", expectedValue: 600000 },
+    { cell: "B3", expectedValue: 600000 },
+    { cell: "B4", expectedValue: 400000 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+
+  const chart = await extractXlsxChartData(filled);
+  const stats = computeChartTrendStats(chart);
+  assert.equal(stats.total, 1600000);
+  assert.equal(stats.topLabel, "선교부");
+  assert.equal(stats.topSharePercent, 37.5);
+});
+
+test("PPTX verifies object transforms (a:xfrm), p:spTree ordering, and slide hyperlinks (PPTX-021/041/181)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const { extractPptxHyperlinks } = await importTsModule("src/adapters/office/pptxOutline.ts");
+
+  const deck = await buildPptxPresetBytes("hanabok-navy", "개체 검증");
+  const rep = inspectOoxmlPackage(deck, "pptx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const s2 = rep.readPartText("ppt/slides/slide2.xml") ?? "";
+  assert.match(s2, /<a:xfrm>/);
+  assert.match(s2, /<a:off\b/);
+  assert.match(s2, /<a:ext\b/);
+  assert.ok((s2.match(/<p:sp\b/g) ?? []).length >= 3, "PPTX-041: expected multiple ordered shapes in p:spTree");
+
+  const syntheticLinkPptx = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "ppt/slides/slide1.xml":
+      '<p:sld><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:rPr><a:hlinkClick r:id="rId9"/></a:rPr><a:t>하나복</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>',
+    "ppt/slides/_rels/slide1.xml.rels":
+      '<Relationships><Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://hanabok.org" TargetMode="External"/></Relationships>',
+  });
+  const links = await extractPptxHyperlinks(new Uint8Array(syntheticLinkPptx));
+  assert.equal(links.length, 1);
+  assert.equal(links[0].slideNumber, 1);
+  assert.equal(links[0].target, "https://hanabok.org");
+});

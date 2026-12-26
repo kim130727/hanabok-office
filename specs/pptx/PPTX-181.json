@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-181",
+  "title": "슬라이드 하이퍼링크 추출 및 관계 매칭 (a:hlinkClick)",
+  "scope": "슬라이드 XML의 a:hlinkClick r:id와 slide*.xml.rels의 Target URL을 매칭해 전체 하이퍼링크 목록 추출",
+  "out_of_scope": ["임베디드 동영상 트랜스코딩 재생"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §20.1.2.2.23 hlinkClick",
+      "qnames": ["a:hlinkClick", "Relationship"],
+      "parts": ["ppt/slides/slide1.xml", "ppt/slides/_rels/slide1.xml.rels"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["match a:hlinkClick r:id to slide relationship Target URL"],
+  "ensure": ["all_hyperlinks_resolved_with_slide_number"],
+  "failures": { "missing_rels": "fallback_to_raw_rid" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "read-only link extraction" },
+  "tests": ["pptx_verifies_object_transforms_zorder_spTree_and_hyperlinks"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

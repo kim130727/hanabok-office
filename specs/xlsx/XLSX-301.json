@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-301",
+  "title": "차트 데이터 분석 요약 (합계·평균·최대 점유율)",
+  "scope": "추출된 차트 데이터셋(XlsxChartPreviewData)에서 합계·평균·최대 항목·점유율(%)을 산출하는 computeChartTrendStats 검증",
+  "out_of_scope": ["3D 분산형 회귀 추세선 렌더링"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §21.2 DrawingML Charts (Data Series Analytics)",
+      "qnames": ["c:ser", "c:val"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "chart": "XlsxChartPreviewData" },
+  "require": ["valid_chart_dataset"],
+  "behavior": ["compute total, 1-decimal average, topLabel, and topSharePercent"],
+  "ensure": ["analytics_values_match_exact_arithmetic"],
+  "failures": { "empty_points": "return_zero_stats_safely" },
+  "io": { "formats": [".xlsx"], "import": true, "export": false, "roundtrip": "read-only chart analytics" },
+  "tests": ["xlsx_fill_down_and_chart_trend_analytics_verify_accurately"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

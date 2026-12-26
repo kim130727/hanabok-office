@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-241",
+  "title": "열 아래로 자동 채우기 (Fill Down)",
+  "scope": "선택 열의 2행 기준값을 비어 있는 하위 데이터 행으로 안전하게 채워 넣는 fillDownColumn 변환 및 리본 복사/붙여넣기 검증",
+  "out_of_scope": ["AI 패턴 추론 Flash Fill"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.4 c (Fill Down Cell Values)",
+      "qnames": ["c", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "colIndex": "number (1-based)" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["copy row 2 seed value into blank cells below without overwriting existing values"],
+  "ensure": ["blank_cells_filled_and_existing_values_preserved", "opc_integrity_passes"],
+  "failures": { "single_row": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve filled cells" },
+  "tests": ["xlsx_fill_down_and_chart_trend_analytics_verify_accurately"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

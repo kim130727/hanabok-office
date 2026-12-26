@@ -44,6 +44,7 @@ export type XlsxTransformAction =
   | { kind: "applyReportTableStyle" }
   | { kind: "groupDetailRows"; startRow?: number; endRow?: number }
   | { kind: "appendVarianceCheckColumn"; actualCol?: number; budgetCol?: number }
+  | { kind: "fillDownColumn"; colIndex?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -704,6 +705,16 @@ export async function transformXlsxWorkbook(
       cell.font = { name: "KimjungchulGothic", size: 11 };
       cell.numFmt = "#,##0";
     }
+  } else if (action.kind === "fillDownColumn") {
+    const colIndex = Math.max(1, action.colIndex ?? 2);
+    const seedVal = ws.getRow(2).getCell(colIndex).value;
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    for (let r = 3; r <= lastRow; r++) {
+      const target = ws.getRow(r).getCell(colIndex);
+      if (target.value === null || target.value === undefined || String(target.value).trim() === "") {
+        target.value = seedVal;
+      }
+    }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,
@@ -886,4 +897,28 @@ export async function extractXlsxChartData(
     }
   }
   return { seriesName, points };
+}
+
+export interface XlsxChartTrendStats {
+  total: number;
+  average: number;
+  topLabel: string | null;
+  topSharePercent: number;
+}
+
+/**
+ * 추출된 차트 데이터셋에서 합계·평균·최대 항목·점유율(%)을 계산한다 (XLSX-301).
+ */
+export function computeChartTrendStats(chart: XlsxChartPreviewData): XlsxChartTrendStats {
+  if (chart.points.length === 0) {
+    return { total: 0, average: 0, topLabel: null, topSharePercent: 0 };
+  }
+  const total = chart.points.reduce((acc, p) => acc + p.value, 0);
+  const average = Math.round((total / chart.points.length) * 10) / 10;
+  let top = chart.points[0];
+  for (const p of chart.points) {
+    if (p.value > top.value) top = p;
+  }
+  const topSharePercent = total > 0 ? Math.round((top.value / total) * 1000) / 10 : 0;
+  return { total, average, topLabel: top.label, topSharePercent };
 }

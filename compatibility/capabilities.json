@@ -26,15 +26,14 @@
     "byCapability": {
       "native": 410,
       "extend-engine": 50,
-      "adapter": 390,
+      "adapter": 410,
       "preserve-only": 40,
-      "unknown": 80,
+      "unknown": 60,
       "unsupported": 30
     },
     "byStatus": {
-      "unit-tested": 730,
-      "proposed": 220,
-      "implemented": 50
+      "unit-tested": 810,
+      "proposed": 190
     }
   },
   "groups": [
@@ -674,7 +673,7 @@
       "ooxmlHints": "w:drawing,wp:inline,wp:anchor,a:blip",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -690,9 +689,10 @@
           "imageProperties"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxStats.ts"
         ],
-        "notes": "그림 삽입·배치(inline/square/topAndBottom/behind/inFront)·속성 지원"
+        "notes": "그림 삽입·배치(inline/square/topAndBottom/behind/inFront)·속성 및 w:drawing/wp:docPr 감사(DOCX-131/147) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1084,20 +1084,21 @@
       "ooxmlHints": "w:mailMerge,w:instrText,customXml",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "adapter",
-      "status": "proposed",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
+          "src/adapters/office/templateBinder.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "편지 병합·템플릿 바인딩은 호스트(saenuree3) 연동 시 어댑터 확장 대상"
+        "notes": "templateBinder 기본 바인딩·원화 포맷팅 단위 테스트(DOCX-221) 및 공문/보고서/주보 프리셋 지원"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2324,7 +2325,7 @@
       "ooxmlHints": "sheetData,cellXfs; 편집 동작 비교",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2340,9 +2341,10 @@
           "paintFormat"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "복사/붙여넣기/서식 복사 지원, 선택하여 붙여넣기 세부 옵션 확장 필요"
+        "notes": "복사/붙여넣기/서식 복사 및 열 아래로 자동 채우기(fillDownColumn, XLSX-241) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2562,7 +2564,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "시트 데이터 기반 하나복 막대 차트 미리보기 구현 및 단위 테스트 완료"
+        "notes": "시트 데이터 기반 하나복 막대/원형 차트 미리보기 구현 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2591,19 +2593,21 @@
       ],
       "ooxmlHints": "c:catAx,c:valAx,c:legend,c:dLbls",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
         "write": false,
-        "render": false,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "차트 데이터셋 합계·평균·최대 항목·점유율(%) 분석(computeChartTrendStats, XLSX-301) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3126,7 +3130,7 @@
       "ooxmlHints": "p:spTree,a:xfrm,p:cNvPr",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3143,9 +3147,10 @@
           "paste"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "개체 선택·이동·크기 조절·삭제 지원"
+        "notes": "개체 선택·이동·크기 조절·삭제 및 a:xfrm/a:off/a:ext 좌표 직렬화(PPTX-021) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3216,7 +3221,7 @@
       "ooxmlHints": "p:grpSp,p:spTree,a:xfrm",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3229,9 +3234,10 @@
           "zOrder"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "Z-Order(front/forward/backward/back) 지원, 그룹화는 엔진 확장 필요"
+        "notes": "Z-Order(front/forward/backward/back) 및 p:spTree 개체 순서 직렬화(PPTX-041) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3629,7 +3635,7 @@
       "ooxmlHints": "p:pic,a:blipFill,a:srcRect",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3642,9 +3648,10 @@
           "insertImage"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "그림 삽입 지원"
+        "notes": "그림 삽입 리본 연결 및 p:pic 대체 텍스트 감사(PPTX-131/248) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3845,19 +3852,21 @@
       ],
       "ooxmlHints": "p:video,p:audio,a:hlinkClick,ppt/media",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
-        "render": false,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/pptxOutline.ts"
+        ],
+        "notes": "슬라이드 하이퍼링크(a:hlinkClick) 및 .rels Target URL 추출(PPTX-181) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

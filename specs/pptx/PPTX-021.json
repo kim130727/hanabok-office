@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-021",
+  "title": "슬라이드 개체 위치·크기 변환 (a:xfrm / a:off / a:ext)",
+  "scope": "슬라이드 도형·텍스트 상자의 위치(a:off x/y) 및 크기(a:ext cx/cy) EMU 변환 직렬화 및 선택/삭제 리본 명령 검증",
+  "out_of_scope": ["3D 카메라 원근 회전 변환"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §20.1.7.6 xfrm / §20.1.7.4 off / §20.1.7.3 ext",
+      "qnames": ["a:xfrm", "a:off", "a:ext"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "preset": "hanabok-navy" },
+  "require": ["valid_pptx_bytes"],
+  "behavior": ["serialize object bounding boxes in EMU coordinates inside a:xfrm"],
+  "ensure": ["slide_xml_contains_xfrm_off_and_ext", "opc_integrity_passes"],
+  "failures": { "zero_size": "preserve_valid_ext" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve object geometry" },
+  "tests": ["pptx_verifies_object_transforms_zorder_spTree_and_hyperlinks"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

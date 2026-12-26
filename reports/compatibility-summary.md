@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 102건
-- **기능 구현률 (참고 지표)**: 78% (780 / 1000)
+- **상세 계약(Contract) 작성 수**: 109건
+- **기능 구현률 (참고 지표)**: 81% (810 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 40)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `native` | 410 | 41.0% |
-| `adapter` | 390 | 39.0% |
-| `unknown` | 80 | 8.0% |
+| `adapter` | 410 | 41.0% |
+| `unknown` | 60 | 6.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 40 | 4.0% |
 | `unsupported` | 30 | 3.0% |
@@ -31,9 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `unit-tested` | 730 | 73.0% |
-| `proposed` | 220 | 22.0% |
-| `implemented` | 50 | 5.0% |
+| `unit-tested` | 810 | 81.0% |
+| `proposed` | 190 | 19.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -71,6 +70,7 @@
 | `DOCX-181` | 동적 필드 코드 (PAGE / NUMPAGES) | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-191` | 검토 메모 범위 감사 및 사이드바 연동 (w:commentRangeStart) | P1 | `native` | `unit-tested` | No |
 | `DOCX-201` | 변경 추적 마커 감사 및 승인/거부 연동 (w:ins / w:del) | P1 | `native` | `unit-tested` | No |
+| `DOCX-221` | 템플릿 바인딩 및 교적·통화 데이터 병합 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-250` | 문서 비교 | P1 | `adapter` | `unit-tested` | No |
@@ -78,14 +78,18 @@
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-013` | 슬라이드 크기·화면 비율(16:9 / 4:3) 감지 및 표시 | P0 | `adapter` | `unit-tested` | No |
+| `PPTX-021` | 슬라이드 개체 위치·크기 변환 (a:xfrm / a:off / a:ext) | P0 | `native` | `unit-tested` | No |
+| `PPTX-041` | 개체 겹침 순서 (p:spTree Z-Order) | P1 | `native` | `unit-tested` | No |
 | `PPTX-051` | 사각형 | P1 | `native` | `unit-tested` | No |
 | `PPTX-071` | 도형 채우기 및 윤곽선 스타일 (a:prstGeom / a:solidFill) | P1 | `native` | `unit-tested` | No |
 | `PPTX-081` | 텍스트 상자 삽입 및 본문 직렬화 (p:sp / p:txBody) | P0 | `native` | `unit-tested` | No |
 | `PPTX-091` | 글꼴 지정 | P0 | `native` | `unit-tested` | No |
 | `PPTX-101` | 슬라이드 문단 정렬 (a:pPr algn) | P0 | `native` | `unit-tested` | No |
 | `PPTX-111` | 테마 배경색 및 브랜드 글꼴 검증 | P1 | `adapter` | `unit-tested` | No |
+| `PPTX-131` | 슬라이드 그림 삽입 및 이미지 구조 (p:pic / p:blipFill) | P0 | `native` | `unit-tested` | No |
 | `PPTX-141` | 슬라이드 표 삽입 및 구조 (a:tbl / a:tr / a:tc) | P1 | `native` | `unit-tested` | No |
 | `PPTX-151` | 슬라이드 표 디자인·헤더 채우기·테두리 (a:tcPr) | P1 | `adapter` | `unit-tested` | No |
+| `PPTX-181` | 슬라이드 하이퍼링크 추출 및 관계 매칭 (a:hlinkClick) | P2 | `adapter` | `unit-tested` | No |
 | `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
 | `PPTX-231` | 발표자 노트 생성 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-235` | 노트 인쇄 | P1 | `adapter` | `unit-tested` | No |
@@ -121,6 +125,7 @@
 | `XLSX-201` | 통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-211` | 정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-231` | 금융 수식 (PMT 월 상환액 계산) | P2 | `adapter` | `unit-tested` | No |
+| `XLSX-241` | 열 아래로 자동 채우기 (Fill Down) | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-253` | 다중 키 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |
@@ -128,6 +133,7 @@
 | `XLSX-281` | 셀 값 비교 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-291` | 세로 막대 차트 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-294` | 원형 차트 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-301` | 차트 데이터 분석 요약 (합계·평균·최대 점유율) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-341` | 첫 행 고정 | P0 | `native` | `unit-tested` | No |
 | `XLSX-344` | 틀 고정 해제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-347` | 눈금선 표시 | P0 | `adapter` | `unit-tested` | No |

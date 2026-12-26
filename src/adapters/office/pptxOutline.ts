@@ -463,3 +463,77 @@ export function resolveSlideshowTargetIndex(
   }
   return Math.max(0, Math.min(totalSlides - 1, parsed - 1));
 }
+
+export interface PptxHyperlinkItem {
+  slideNumber: number;
+  rId: string;
+  target: string;
+}
+
+/**
+ * 슬라이드 내 하이퍼링크(`a:hlinkClick r:id="..."`)와 `.rels` 대상을 매칭해 추출한다 (PPTX-181).
+ */
+export async function extractPptxHyperlinks(pptxBytes: Uint8Array): Promise<PptxHyperlinkItem[]> {
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return [];
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  const slides = new Map<number, string>();
+  const rels = new Map<number, Map<string, string>>();
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+    const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    const sm = name.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
+    const rm = name.match(/^ppt\/slides\/_rels\/slide(\d+)\.xml\.rels$/i);
+    if (!sm && !rm) continue;
+
+    const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+    const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+    const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+    const raw = pptxBytes.subarray(dataStart, dataStart + compSize);
+    const xml = decoder.decode(method === 0 ? raw : await inflateRawBytes(raw));
+
+    if (sm) {
+      slides.set(Number(sm[1]), xml);
+    } else if (rm) {
+      const map = new Map<string, string>();
+      const relRegex = /<Relationship\b[^>]*\bId="([^"]+)"[^>]*\bTarget="([^"]+)"/g;
+      let m: RegExpExecArray | null;
+      while ((m = relRegex.exec(xml)) !== null) {
+        map.set(m[1], decodeXmlEntities(m[2]));
+      }
+      rels.set(Number(rm[1]), map);
+    }
+  }
+
+  const out: PptxHyperlinkItem[] = [];
+  for (const [slideNumber, xml] of [...slides.entries()].sort((a, b) => a[0] - b[0])) {
+    const rMap = rels.get(slideNumber);
+    const linkRegex = /<a:hlinkClick\b[^>]*\br:id="([^"]+)"/g;
+    let lm: RegExpExecArray | null;
+    while ((lm = linkRegex.exec(xml)) !== null) {
+      const rId = lm[1];
+      out.push({ slideNumber, rId, target: rMap?.get(rId) ?? rId });
+    }
+  }
+  return out;
+}
