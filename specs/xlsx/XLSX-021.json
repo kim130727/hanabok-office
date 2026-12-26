@@ -1,0 +1,60 @@
+{
+  "id": "XLSX-021",
+  "title": "시트 추가",
+  "scope": "XLSX 워크북 내 신규 워크시트 추가 및 패키지 관계 무결성 유지",
+  "out_of_scope": ["매크로 시트(.xlsm)", "차트 전용 시트"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.2.19 sheet",
+      "qnames": ["workbook", "sheets", "sheet"],
+      "parts": ["xl/workbook.xml", "xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": {
+    "name": "optional unique worksheet name (<= 31 chars, no : \\ / ? * [ ])"
+  },
+  "require": ["valid_workbook_loaded", "edit_permission"],
+  "behavior": [
+    "invoke BetterOffice insertSheet command",
+    "append new sheet entry and worksheet XML part with valid r:id"
+  ],
+  "ensure": [
+    "sheet_count_increases_by_one",
+    "saved_xlsx_passes_opc_integrity_check",
+    "undo_removes_added_sheet"
+  ],
+  "failures": {
+    "readonly_mode": "blocked_by_ribbon_and_adapter"
+  },
+  "io": {
+    "formats": [".xlsx"],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve all sheets and relationships across save/reopen"
+  },
+  "tests": [
+    "generated_xlsx_contains_valid_workbook_and_worksheet",
+    "ooxml_opc_integrity_check_on_generated_xlsx"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/SpreadsheetPanel.tsx",
+      "src/adapters/office/ribbonCommands.ts"
+    ],
+    "testFiles": ["tests/compatibility-verification.test.mjs"],
+    "notes": "리본 명령 연결 및 신규 워크북 OPC 무결성 테스트 완료. 정식 MS Excel 비교 검증 대기."
+  }
+}

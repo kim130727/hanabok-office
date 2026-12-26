@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+/**
+ * Parses `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` and combines it with the
+ * audited BetterOffice 0.6.1 / hanabok-office capability map to generate
+ * `compatibility/capabilities.json`.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const SPEC_PATH = path.join(ROOT, "docs", "하나복오피스_1000기능_호환성_명세_v2.0.md");
+const OUT_PATH = path.join(ROOT, "compatibility", "capabilities.json");
+
+const ENGINE_VERSIONS = {
+  DOCX: "@betteroffice/docx-react@0.6.1 + docx@9.x",
+  XLSX: "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+  PPTX: "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+  CORE: "@hanabok/office@0.1.0",
+};
+
+/**
+ * Audited group-level capability baseline (2026-12-26).
+ * Only marks `implemented` where actual SDK commands or hanabok-office adapters exist.
+ * Never marks `compatibility-verified` or `axes.verified = true` without reference Office tests.
+ */
+const GROUP_AUDIT = {
+  // DOCX (25 groups)
+  "DOCX-G01": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["undo", "redo", "cut", "copy", "paste", "pasteAsPlainText", "selectAll"], hanabokFiles: ["src/components/DocxEditorPanel.tsx", "src/adapters/office/ribbonCommands.ts"], notes: "기본 입력·선택·IME 조합(Kimjungchul 메트릭 보정 포함)" },
+  "DOCX-G02": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["bold", "italic", "underline", "strikethrough", "superscript", "subscript", "fontFamily", "fontSize", "textColor", "highlightColor", "clearFormatting"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts", "src/adapters/office/kimjungchulFontProvider.ts"], notes: "인라인 서식 및 김정철서체 기본 폰트·한글 폴백 적용" },
+  "DOCX-G03": { capability: "extend-engine", status: "proposed", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: ["setLtr", "setRtl"], hanabokFiles: ["src/adapters/office/kimjungchulFontProvider.ts"], notes: "고급 한글 조판(자간/장평/금칙/루비 등)은 BetterOffice 엔진 확장 필요" },
+  "DOCX-G04": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["alignment", "lineSpacing", "paragraphSpacing", "paragraphSpacingDialog", "indent", "outdent"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "좌/중/우/양쪽 맞춤, 줄간격, 들여쓰기·단락 간격 리본 연결" },
+  "DOCX-G05": { capability: "extend-engine", status: "proposed", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "탭 정지점·외톨이줄/다음 단락과 함께 유지 세부 제어는 엔진 조사 필요" },
+  "DOCX-G06": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["paragraphStyle"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts", "src/adapters/office/docxPresets.ts"], notes: "Normal/Heading1~3 스타일 적용 및 5종 한국어 공문서 프리셋 지원" },
+  "DOCX-G07": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["bulletList", "numberedList", "indent", "outdent"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "글머리 기호·번호 매기기 및 수준 증감 지원" },
+  "DOCX-G08": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["pageSetup", "insertPageBreak"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "페이지 설정 대화상자 및 쪽 나누기 지원" },
+  "DOCX-G09": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertSectionBreakNextPage", "insertSectionBreakContinuous"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "구역 나누기 지원, 다단 레이아웃 편집은 엔진 추가 확인 필요" },
+  "DOCX-G10": { capability: "extend-engine", status: "proposed", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/docxPresets.ts"], notes: "신규 생성(docx) 머리글/바닥글 생성은 가능하나 라이브 편집 SDK 명령 미노출" },
+  "DOCX-G11": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertTable", "tableAction"], hanabokFiles: ["src/components/DocxEditorPanel.tsx", "src/adapters/office/ribbonCommands.ts"], notes: "가변 표 삽입 팝오버(1×1~10×10), 행/열 추가·삭제, 셀 병합/분할 지원" },
+  "DOCX-G12": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["tableAction", "tableGridlines"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "표 눈금선 및 셀 병합/분할 지원, 열 너비 수치 입력은 확장 필요" },
+  "DOCX-G13": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["tableAction"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "표 테두리(borderAll/borderNone) 지원, 머리글 행 반복·음영 확장은 보강 필요" },
+  "DOCX-G14": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertImage", "imageWrap", "imageTransform", "imageProperties"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "그림 삽입·배치(inline/square/topAndBottom/behind/inFront)·속성 지원" },
+  "DOCX-G15": { capability: "extend-engine", status: "proposed", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: ["imageTransform"], hanabokFiles: [], notes: "자르기·테두리·그림자 등 부동 그림 고급 서식은 엔진 확장 필요" },
+  "DOCX-G16": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertLink"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "하이퍼링크 삽입 지원, 책갈피/상호참조는 엔진 확장 필요" },
+  "DOCX-G17": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertTOC", "find", "replace"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "목차 삽입 및 찾기/바꾸기 지원" },
+  "DOCX-G18": { capability: "extend-engine", status: "proposed", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "각주/미주 편집 SDK 명령 미노출" },
+  "DOCX-G19": { capability: "preserve-only", status: "proposed", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "필드 코드(PAGE/NUMPAGES/DATE 등) 원본 보존 위주, 편집기 내 동적 필드 삽입 확장 필요" },
+  "DOCX-G20": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["commentsSidebar"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "메모 사이드바 연결 완료" },
+  "DOCX-G21": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["editingMode", "reviewAccept", "reviewReject", "reviewPrevious", "reviewNext"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "변경 추적 탐색·승인·거부 리본 연결 완료" },
+  "DOCX-G22": { capability: "native", status: "proposed", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "@betteroffice/docx/yrs에 DocxContentControls API 존재, UI 어댑터 미연결" },
+  "DOCX-G23": { capability: "adapter", status: "proposed", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/docxPresets.ts"], notes: "편지 병합·템플릿 바인딩은 호스트(saenuree3) 연동 시 어댑터 확장 대상" },
+  "DOCX-G24": { capability: "preserve-only", status: "proposed", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: ["watermark"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "워터마크 지원, 수식(OMML)·SmartArt·OLE는 안전 보존 정책 적용" },
+  "DOCX-G25": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["zoom", "print", "find", "replace"], hanabokFiles: ["src/components/DocxEditorPanel.tsx"], notes: "확대/축소, 전체 화면 캔버스, 인쇄/PDF, 찾기/바꾸기 지원" },
+
+  // XLSX (40 groups)
+  "XLSX-G01": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["undo", "redo", "clearContents", "cut", "copy", "paste", "pastePlainText"], hanabokFiles: ["src/components/SpreadsheetPanel.tsx"], notes: "셀 입력·편집·지우기·클립보드 기본 동작 지원" },
+  "XLSX-G02": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertRows", "deleteRows", "insertColumns", "deleteColumns"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "행/열 삽입·삭제 리본 연결 완료" },
+  "XLSX-G03": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertSheet", "deleteSheet", "renameSheet", "moveSheet"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "시트 추가/삭제/이름변경/이동 리본 연결 완료" },
+  "XLSX-G04": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/SpreadsheetPanel.tsx"], notes: "문자/숫자/불리언/날짜/수식 셀 직렬화(BetterOffice + exceljs)" },
+  "XLSX-G05": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["bold", "italic", "strikethrough", "fontFamily", "fontSize", "fontSizeStep", "textColor", "fillColor", "paintFormat"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "글꼴·채우기·서식 복사 지원" },
+  "XLSX-G06": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["horizontalAlignment", "verticalAlignment", "textWrapping", "borderPreset", "borderStyle", "borderColor", "merge"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "가로/세로 정렬, 줄바꿈, 테두리, 셀 병합 리본 연결 완료" },
+  "XLSX-G07": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["numberFormat", "decimalPlaces"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "숫자/통화/백분율/날짜 및 소수점 자릿수 증감 연결 완료" },
+  "XLSX-G08": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/SpreadsheetPanel.tsx"], notes: "기본 수식 문법·셀/범위 참조 지원, 함수별 정확도는 차등 테스트 필요" },
+  "XLSX-G09": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/SpreadsheetPanel.tsx"], notes: "BetterOffice Rust WASM 수식 계산 엔진 내장" },
+  "XLSX-G10": { capability: "adapter", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/SpreadsheetPanel.tsx"], notes: "11종 한국어 수식 도우미 팝오버 제공, 인라인 자동완성은 추가 확장 대상" },
+  "XLSX-G11": { capability: "native", status: "proposed", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "집계 함수(SUM/AVERAGE/COUNT 등) 계산 비교 테스트 필요" },
+  "XLSX-G12": { capability: "native", status: "proposed", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "논리 함수(IF/AND/OR/IFERROR 등) 계산 비교 테스트 필요" },
+  "XLSX-G13": { capability: "native", status: "proposed", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "조건부 집계(SUMIF/SUMIFS/COUNTIF 등) 계산 비교 테스트 필요" },
+  "XLSX-G14": { capability: "native", status: "proposed", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "조회 함수(VLOOKUP/INDEX/MATCH/XLOOKUP) 엔진 지원 범위 검증 필요" },
+  "XLSX-G25": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["copy", "paste", "pastePlainText", "paintFormat"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "복사/붙여넣기/서식 복사 지원, 선택하여 붙여넣기 세부 옵션 확장 필요" },
+  "XLSX-G26": { capability: "adapter", status: "implemented", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/SpreadsheetPanel.tsx"], notes: "신규 시트 기본 AutoFilter(A1:E1) 생성 지원, 런타임 정렬/필터 UI는 엔진 확장 필요" },
+  "XLSX-G28": { capability: "extend-engine", status: "proposed", axes: { read: true, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "@betteroffice/xlsx 0.6.1 타입에 dataValidation 미노출" },
+  "XLSX-G29": { capability: "native", status: "proposed", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "@betteroffice/xlsx 0.6.1에 conditionalFormat 타입 존재, 편집 UI 미연결" },
+  "XLSX-G30": { capability: "native", status: "proposed", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "@betteroffice/xlsx 0.6.1에 chart 타입 존재, 차트 삽입 UI 미연결" },
+  "XLSX-G32": { capability: "unsupported", status: "proposed", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "@betteroffice/xlsx 0.6.1에 PivotTable 미지원 (P2 장기 엔진 확장 대상)" },
+  "XLSX-G33": { capability: "unsupported", status: "proposed", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "PivotTable 집계/표시 미지원 (P2)" },
+  "XLSX-G34": { capability: "unsupported", status: "proposed", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "PivotTable 슬라이서/그룹/새로고침 미지원 (P2)" },
+  "XLSX-G35": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["zoom", "findReplace"], hanabokFiles: ["src/components/SpreadsheetPanel.tsx", "src/adapters/office/ribbonCommands.ts"], notes: "확대/축소, 찾기/바꾸기, 기본 1행 틀 고정(exceljs) 지원" },
+  "XLSX-G36": { capability: "native", status: "implemented", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: ["print", "exportPng"], hanabokFiles: ["src/components/SpreadsheetPanel.tsx", "src/adapters/office/ribbonCommands.ts"], notes: "인쇄/PDF, PNG 내보내기, 신규 시트 가로 1페이지 폭 맞춤(fitToWidth:1) 기본 적용" },
+
+  // PPTX (25 groups)
+  "PPTX-G01": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertSlide", "duplicateSlide", "deleteSlide"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "슬라이드 추가/복제/삭제 리본 연결 완료" },
+  "PPTX-G02": { capability: "adapter", status: "implemented", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/PptxEditorPanel.tsx"], notes: "16:9 기본 생성(pptxgenjs) 및 렌더링, 런타임 배경/비율 편집 UI는 확장 필요" },
+  "PPTX-G03": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["tool", "deleteObject", "cut", "copy", "paste"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "개체 선택·이동·크기 조절·삭제 지원" },
+  "PPTX-G05": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["zOrder"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "Z-Order(front/forward/backward/back) 지원, 그룹화는 엔진 확장 필요" },
+  "PPTX-G06": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["tool", "shapeAdjustment"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "사각형/둥근사각형/타원/삼각형/마름모/오각형 도형 삽입 지원" },
+  "PPTX-G08": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["shapeFill", "shapeStrokeColor", "shapeStrokeWidth"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "도형 채우기·윤곽선 색/굵기 SDK 명령 지원" },
+  "PPTX-G09": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["tool", "pasteAsPlainText"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "텍스트 상자 삽입 및 입력 지원" },
+  "PPTX-G10": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["bold", "italic", "underline", "strikethrough", "fontFamily", "fontSize", "fontSizeStep", "textColor"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts", "src/adapters/office/kimjungchulFontProvider.ts"], notes: "글자 서식 및 김정철서체 OTF 런타임 등록(registerFont/registerFallbackFont)" },
+  "PPTX-G11": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["alignment"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "문단 정렬(l/ctr/r/just) 리본 연결 완료" },
+  "PPTX-G14": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertImage"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "그림 삽입 지원" },
+  "PPTX-G15": { capability: "native", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["tableInsert", "tableDelete"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts"], notes: "표 행/열 삽입·삭제 리본 연결 완료" },
+  "PPTX-G20": { capability: "preserve-only", status: "proposed", axes: { read: true, edit: false, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "화면 전환 편집·재생은 P2 범위" },
+  "PPTX-G21": { capability: "preserve-only", status: "proposed", axes: { read: true, edit: false, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "개체 애니메이션은 P2 범위" },
+  "PPTX-G22": { capability: "preserve-only", status: "proposed", axes: { read: true, edit: false, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "애니메이션 세부 제어는 P2 범위" },
+  "PPTX-G23": { capability: "adapter", status: "implemented", axes: { read: true, edit: false, write: false, render: true, verified: false }, sdkCommands: ["slideshow"], hanabokFiles: ["src/components/PptxSlideshowOverlay.tsx", "src/components/PptxEditorPanel.tsx"], notes: "F5 전체 화면 슬라이드쇼, P 발표자 도구(다음 슬라이드·노트·타이머), B/W 블랙/화이트 화면, 숫자 이동 구현" },
+  "PPTX-G24": { capability: "adapter", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["proposalsPanel"], hanabokFiles: ["src/components/PptxEditorPanel.tsx"], notes: "하단 발표자 노트 패널(setSlideNotes) 및 변경 제안 패널 연결" },
+  "PPTX-G25": { capability: "adapter", status: "implemented", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: ["zoom", "exportPng"], hanabokFiles: ["src/components/PptxEditorPanel.tsx"], notes: "전체 슬라이드 PDF 및 1/2/4장 A4 유인물 PDF 내보내기(pdf-lib), PNG 내보내기, 화면 맞춤 지원" },
+
+  // CORE (10 groups)
+  "CORE-G01": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["verification/ooxml-inspector.mjs", "src/adapters/office/docxPresets.ts"], notes: "OOXML OPC ZIP/[Content_Types].xml/_rels 무결성 자동 검증기 구축" },
+  "CORE-G02": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/commandAdapter.ts", "src/adapters/office/ribbonCommands.ts", "src/components/OfficeRibbon.tsx"], notes: "통합 리본 명령 계층·검색·권한(viewOnly) 차단 구현" },
+  "CORE-G03": { capability: "adapter", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/useOfficeFile.ts"], notes: "Ctrl/Cmd+S/P/F/H 공통 단축키 통일 구현" },
+  "CORE-G04": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/HanabokOfficeWorkspace.tsx", "src/adapters/office/localWorkspaceMeta.ts"], notes: "멀티 탭, 최근/즐겨찾기/폴더 분류, 소프트 삭제 휴지통·복원 구현" },
+  "CORE-G05": { capability: "adapter", status: "implemented", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/useOfficeFile.ts", "demo/adapters/indexedDbDraftStore.ts"], notes: "DOCX/XLSX/PPTX 8초 디바운스 자동 저장 + IndexedDB 임시 저장 + 409 ETag 충돌 감지" },
+  "CORE-G06": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/VersionHistoryDrawer.tsx", "src/adapters/office/localWorkspaceMeta.ts"], notes: "버전 히스토리 조회 및 이전 버전 복원 드로어 구현" },
+  "CORE-G07": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/OfficeRibbon.tsx", "src/components/HanabokOfficeWorkspace.tsx"], notes: "읽기 전용 모드 차단, HTML DOMPurify 정제, 매크로/OLE 미실행 원칙" },
+  "CORE-G08": { capability: "extend-engine", status: "proposed", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: [], notes: "실시간 공동편집(Yjs/Yrs)은 P2 범위" },
+  "CORE-G09": { capability: "adapter", status: "implemented", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/styles/office.css", "src/adapters/office/kimjungchulFontProvider.ts"], notes: "김정철서체 기본 글꼴, .hanabok-office-root 스타일 격리, 웹/Windows WebView2 공용 구조" },
+  "CORE-G10": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["specs/contract.schema.json", "verification/validate-contracts.mjs", "verification/ooxml-inspector.mjs", "tests/compatibility-verification.test.mjs"], notes: "계약 스키마 검증기·capabilities.json 무결성·OOXML 패키지 검증기 구축" },
+};
+
+function parseSpec(md) {
+  const groupRegex = /^###\s+((?:DOCX|XLSX|PPTX|CORE)-G\d+)\.\s+(.+?)\s+\(((?:DOCX|XLSX|PPTX|CORE)-\d{3}~\d{3})\)\r?\n([\s\S]*?)(?=^###\s+(?:DOCX|XLSX|PPTX|CORE)-G\d+\.|^##\s+\d+\.|(?![\s\S]))/gm;
+  const groups = [];
+  let match;
+  while ((match = groupRegex.exec(md)) !== null) {
+    const [, groupId, name, idRange, body] = match;
+    const product = groupId.split("-")[0];
+    const priorityMatch = body.match(/\*\*우선순위:\*\*\s*(P[012])/);
+    const refMatch = body.match(/\*\*참조 후보:\*\*\s*(.+)/);
+    const hintMatch = body.match(/\*\*구조\/계약 조사 (?:후보|키워드):\*\*\s*(.+)/);
+
+    const featureRows = [];
+    const rowRegex = /^\|\s*((?:DOCX|XLSX|PPTX|CORE)-\d{3})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/gm;
+    let row;
+    while ((row = rowRegex.exec(body)) !== null) {
+      featureRows.push({
+        id: row[1].trim(),
+        title: row[2].trim(),
+        acceptanceCriteria: row[3].trim(),
+      });
+    }
+
+    const audit = GROUP_AUDIT[groupId] ?? {
+      capability: "unknown",
+      status: "proposed",
+      axes: { read: false, edit: false, write: false, render: false, verified: false },
+      sdkCommands: [],
+      hanabokFiles: [],
+      notes: "상세 엔진 조사 및 계약 작성 대기",
+    };
+
+    groups.push({
+      groupId,
+      product,
+      name: name.trim(),
+      idRange,
+      priority: priorityMatch ? priorityMatch[1] : "P1",
+      references: refMatch ? refMatch[1].split("·").map((s) => s.trim()).filter(Boolean) : [],
+      ooxmlHints: hintMatch ? hintMatch[1].trim() : "",
+      engine: ENGINE_VERSIONS[product],
+      capability: audit.capability,
+      status: audit.status,
+      axes: audit.axes,
+      evidence: {
+        sdkCommands: audit.sdkCommands,
+        hanabokFiles: audit.hanabokFiles,
+        notes: audit.notes,
+      },
+      featureCount: featureRows.length,
+      featureIds: featureRows.map((f) => f.id),
+    });
+  }
+  return groups;
+}
+
+const md = fs.readFileSync(SPEC_PATH, "utf8");
+const groups = parseSpec(md);
+
+const summary = {
+  totalGroups: groups.length,
+  totalFeatures: groups.reduce((acc, g) => acc + g.featureCount, 0),
+  byProduct: {},
+  byPriority: { P0: 0, P1: 0, P2: 0 },
+  byCapability: {},
+  byStatus: {},
+};
+
+for (const g of groups) {
+  summary.byProduct[g.product] = (summary.byProduct[g.product] ?? 0) + g.featureCount;
+  summary.byPriority[g.priority] = (summary.byPriority[g.priority] ?? 0) + g.featureCount;
+  summary.byCapability[g.capability] = (summary.byCapability[g.capability] ?? 0) + g.featureCount;
+  summary.byStatus[g.status] = (summary.byStatus[g.status] ?? 0) + g.featureCount;
+}
+
+const payload = {
+  schemaVersion: "1.0.0",
+  specVersion: "v2.0",
+  specSource: "docs/하나복오피스_1000기능_호환성_명세_v2.0.md",
+  auditedAt: "2026-12-26",
+  engines: ENGINE_VERSIONS,
+  summary,
+  groups,
+};
+
+fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + "\n", "utf8");
+console.log("Generated compatibility/capabilities.json:", JSON.stringify(summary, null, 2));

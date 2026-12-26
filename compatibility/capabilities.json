@@ -1,0 +1,4478 @@
+{
+  "schemaVersion": "1.0.0",
+  "specVersion": "v2.0",
+  "specSource": "docs/하나복오피스_1000기능_호환성_명세_v2.0.md",
+  "auditedAt": "2026-12-26",
+  "engines": {
+    "DOCX": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "XLSX": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+    "PPTX": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+    "CORE": "@hanabok/office@0.1.0"
+  },
+  "summary": {
+    "totalGroups": 100,
+    "totalFeatures": 1000,
+    "byProduct": {
+      "DOCX": 250,
+      "XLSX": 400,
+      "PPTX": 250,
+      "CORE": 100
+    },
+    "byPriority": {
+      "P0": 430,
+      "P1": 410,
+      "P2": 160
+    },
+    "byCapability": {
+      "native": 450,
+      "extend-engine": 70,
+      "preserve-only": 50,
+      "adapter": 160,
+      "unknown": 240,
+      "unsupported": 30
+    },
+    "byStatus": {
+      "implemented": 470,
+      "proposed": 470,
+      "unit-tested": 60
+    }
+  },
+  "groups": [
+    {
+      "groupId": "DOCX-G01",
+      "product": "DOCX",
+      "name": "본문 입력과 선택",
+      "idRange": "DOCX-001~010",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:p,w:r,w:t",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "undo",
+          "redo",
+          "cut",
+          "copy",
+          "paste",
+          "pasteAsPlainText",
+          "selectAll"
+        ],
+        "hanabokFiles": [
+          "src/components/DocxEditorPanel.tsx",
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "기본 입력·선택·IME 조합(Kimjungchul 메트릭 보정 포함)"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-001",
+        "DOCX-002",
+        "DOCX-003",
+        "DOCX-004",
+        "DOCX-005",
+        "DOCX-006",
+        "DOCX-007",
+        "DOCX-008",
+        "DOCX-009",
+        "DOCX-010"
+      ]
+    },
+    {
+      "groupId": "DOCX-G02",
+      "product": "DOCX",
+      "name": "글자 서식",
+      "idRange": "DOCX-011~020",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:rPr",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "bold",
+          "italic",
+          "underline",
+          "strikethrough",
+          "superscript",
+          "subscript",
+          "fontFamily",
+          "fontSize",
+          "textColor",
+          "highlightColor",
+          "clearFormatting"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/kimjungchulFontProvider.ts"
+        ],
+        "notes": "인라인 서식 및 김정철서체 기본 폰트·한글 폴백 적용"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-011",
+        "DOCX-012",
+        "DOCX-013",
+        "DOCX-014",
+        "DOCX-015",
+        "DOCX-016",
+        "DOCX-017",
+        "DOCX-018",
+        "DOCX-019",
+        "DOCX-020"
+      ]
+    },
+    {
+      "groupId": "DOCX-G03",
+      "product": "DOCX",
+      "name": "고급 문자 및 한글 조판",
+      "idRange": "DOCX-021~030",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:rPr,w:lang,w:themeFontLang",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "setLtr",
+          "setRtl"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/kimjungchulFontProvider.ts"
+        ],
+        "notes": "고급 한글 조판(자간/장평/금칙/루비 등)은 BetterOffice 엔진 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-021",
+        "DOCX-022",
+        "DOCX-023",
+        "DOCX-024",
+        "DOCX-025",
+        "DOCX-026",
+        "DOCX-027",
+        "DOCX-028",
+        "DOCX-029",
+        "DOCX-030"
+      ]
+    },
+    {
+      "groupId": "DOCX-G04",
+      "product": "DOCX",
+      "name": "문단 배열",
+      "idRange": "DOCX-031~040",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:pPr,w:jc,w:spacing,w:ind",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "alignment",
+          "lineSpacing",
+          "paragraphSpacing",
+          "paragraphSpacingDialog",
+          "indent",
+          "outdent"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "좌/중/우/양쪽 맞춤, 줄간격, 들여쓰기·단락 간격 리본 연결"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-031",
+        "DOCX-032",
+        "DOCX-033",
+        "DOCX-034",
+        "DOCX-035",
+        "DOCX-036",
+        "DOCX-037",
+        "DOCX-038",
+        "DOCX-039",
+        "DOCX-040"
+      ]
+    },
+    {
+      "groupId": "DOCX-G05",
+      "product": "DOCX",
+      "name": "탭과 문단 흐름",
+      "idRange": "DOCX-041~050",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:tabs,w:keepNext,w:keepLines,w:widowControl",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "탭 정지점·외톨이줄/다음 단락과 함께 유지 세부 제어는 엔진 조사 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-041",
+        "DOCX-042",
+        "DOCX-043",
+        "DOCX-044",
+        "DOCX-045",
+        "DOCX-046",
+        "DOCX-047",
+        "DOCX-048",
+        "DOCX-049",
+        "DOCX-050"
+      ]
+    },
+    {
+      "groupId": "DOCX-G06",
+      "product": "DOCX",
+      "name": "스타일 시스템",
+      "idRange": "DOCX-051~060",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "word/styles.xml,w:style",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "paragraphStyle"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "Normal/Heading1~3 스타일 적용 및 5종 한국어 공문서 프리셋 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-051",
+        "DOCX-052",
+        "DOCX-053",
+        "DOCX-054",
+        "DOCX-055",
+        "DOCX-056",
+        "DOCX-057",
+        "DOCX-058",
+        "DOCX-059",
+        "DOCX-060"
+      ]
+    },
+    {
+      "groupId": "DOCX-G07",
+      "product": "DOCX",
+      "name": "목록 및 번호",
+      "idRange": "DOCX-061~070",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "word/numbering.xml,w:numPr",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "bulletList",
+          "numberedList",
+          "indent",
+          "outdent"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "글머리 기호·번호 매기기 및 수준 증감 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-061",
+        "DOCX-062",
+        "DOCX-063",
+        "DOCX-064",
+        "DOCX-065",
+        "DOCX-066",
+        "DOCX-067",
+        "DOCX-068",
+        "DOCX-069",
+        "DOCX-070"
+      ]
+    },
+    {
+      "groupId": "DOCX-G08",
+      "product": "DOCX",
+      "name": "페이지 기본 설정",
+      "idRange": "DOCX-071~080",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:sectPr,w:pgSz,w:pgMar",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "pageSetup",
+          "insertPageBreak"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "페이지 설정 대화상자 및 쪽 나누기 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-071",
+        "DOCX-072",
+        "DOCX-073",
+        "DOCX-074",
+        "DOCX-075",
+        "DOCX-076",
+        "DOCX-077",
+        "DOCX-078",
+        "DOCX-079",
+        "DOCX-080"
+      ]
+    },
+    {
+      "groupId": "DOCX-G09",
+      "product": "DOCX",
+      "name": "구역 및 다단",
+      "idRange": "DOCX-081~090",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:sectPr,w:cols,w:type",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertSectionBreakNextPage",
+          "insertSectionBreakContinuous"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "구역 나누기 지원, 다단 레이아웃 편집은 엔진 추가 확인 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-081",
+        "DOCX-082",
+        "DOCX-083",
+        "DOCX-084",
+        "DOCX-085",
+        "DOCX-086",
+        "DOCX-087",
+        "DOCX-088",
+        "DOCX-089",
+        "DOCX-090"
+      ]
+    },
+    {
+      "groupId": "DOCX-G10",
+      "product": "DOCX",
+      "name": "머리글과 바닥글",
+      "idRange": "DOCX-091~100",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "word/header*.xml,word/footer*.xml,w:headerReference",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "신규 생성(docx) 머리글/바닥글 생성은 가능하나 라이브 편집 SDK 명령 미노출"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-091",
+        "DOCX-092",
+        "DOCX-093",
+        "DOCX-094",
+        "DOCX-095",
+        "DOCX-096",
+        "DOCX-097",
+        "DOCX-098",
+        "DOCX-099",
+        "DOCX-100"
+      ]
+    },
+    {
+      "groupId": "DOCX-G11",
+      "product": "DOCX",
+      "name": "표 생성과 구조",
+      "idRange": "DOCX-101~110",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:tbl,w:tblGrid,w:tr,w:tc",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertTable",
+          "tableAction"
+        ],
+        "hanabokFiles": [
+          "src/components/DocxEditorPanel.tsx",
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "가변 표 삽입 팝오버(1×1~10×10), 행/열 추가·삭제, 셀 병합/분할 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-101",
+        "DOCX-102",
+        "DOCX-103",
+        "DOCX-104",
+        "DOCX-105",
+        "DOCX-106",
+        "DOCX-107",
+        "DOCX-108",
+        "DOCX-109",
+        "DOCX-110"
+      ]
+    },
+    {
+      "groupId": "DOCX-G12",
+      "product": "DOCX",
+      "name": "표 레이아웃",
+      "idRange": "DOCX-111~120",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:tblPr,w:tcPr,w:trPr",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "tableAction",
+          "tableGridlines"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "표 눈금선 및 셀 병합/분할 지원, 열 너비 수치 입력은 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-111",
+        "DOCX-112",
+        "DOCX-113",
+        "DOCX-114",
+        "DOCX-115",
+        "DOCX-116",
+        "DOCX-117",
+        "DOCX-118",
+        "DOCX-119",
+        "DOCX-120"
+      ]
+    },
+    {
+      "groupId": "DOCX-G13",
+      "product": "DOCX",
+      "name": "표 서식과 페이지 흐름",
+      "idRange": "DOCX-121~130",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:tblBorders,w:shd,w:tblHeader,w:cantSplit",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "tableAction"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "표 테두리(borderAll/borderNone) 지원, 머리글 행 반복·음영 확장은 보강 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-121",
+        "DOCX-122",
+        "DOCX-123",
+        "DOCX-124",
+        "DOCX-125",
+        "DOCX-126",
+        "DOCX-127",
+        "DOCX-128",
+        "DOCX-129",
+        "DOCX-130"
+      ]
+    },
+    {
+      "groupId": "DOCX-G14",
+      "product": "DOCX",
+      "name": "이미지 배치",
+      "idRange": "DOCX-131~140",
+      "priority": "P0",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:drawing,wp:inline,wp:anchor,a:blip",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertImage",
+          "imageWrap",
+          "imageTransform",
+          "imageProperties"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "그림 삽입·배치(inline/square/topAndBottom/behind/inFront)·속성 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-131",
+        "DOCX-132",
+        "DOCX-133",
+        "DOCX-134",
+        "DOCX-135",
+        "DOCX-136",
+        "DOCX-137",
+        "DOCX-138",
+        "DOCX-139",
+        "DOCX-140"
+      ]
+    },
+    {
+      "groupId": "DOCX-G15",
+      "product": "DOCX",
+      "name": "부동 객체와 그림 서식",
+      "idRange": "DOCX-141~150",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "wp:anchor,a:xfrm,a:ln,a:effectLst",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "imageTransform"
+        ],
+        "hanabokFiles": [],
+        "notes": "자르기·테두리·그림자 등 부동 그림 고급 서식은 엔진 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-141",
+        "DOCX-142",
+        "DOCX-143",
+        "DOCX-144",
+        "DOCX-145",
+        "DOCX-146",
+        "DOCX-147",
+        "DOCX-148",
+        "DOCX-149",
+        "DOCX-150"
+      ]
+    },
+    {
+      "groupId": "DOCX-G16",
+      "product": "DOCX",
+      "name": "참조와 링크",
+      "idRange": "DOCX-151~160",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:hyperlink,w:bookmarkStart,w:fldSimple",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertLink"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "하이퍼링크 삽입 지원, 책갈피/상호참조는 엔진 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-151",
+        "DOCX-152",
+        "DOCX-153",
+        "DOCX-154",
+        "DOCX-155",
+        "DOCX-156",
+        "DOCX-157",
+        "DOCX-158",
+        "DOCX-159",
+        "DOCX-160"
+      ]
+    },
+    {
+      "groupId": "DOCX-G17",
+      "product": "DOCX",
+      "name": "목차 및 문서 탐색",
+      "idRange": "DOCX-161~170",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:instrText,w:outlineLvl,w:fldChar",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertTOC",
+          "find",
+          "replace"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "목차 삽입 및 찾기/바꾸기 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-161",
+        "DOCX-162",
+        "DOCX-163",
+        "DOCX-164",
+        "DOCX-165",
+        "DOCX-166",
+        "DOCX-167",
+        "DOCX-168",
+        "DOCX-169",
+        "DOCX-170"
+      ]
+    },
+    {
+      "groupId": "DOCX-G18",
+      "product": "DOCX",
+      "name": "각주와 미주",
+      "idRange": "DOCX-171~180",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "word/footnotes.xml,word/endnotes.xml,w:footnoteReference",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "각주/미주 편집 SDK 명령 미노출"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-171",
+        "DOCX-172",
+        "DOCX-173",
+        "DOCX-174",
+        "DOCX-175",
+        "DOCX-176",
+        "DOCX-177",
+        "DOCX-178",
+        "DOCX-179",
+        "DOCX-180"
+      ]
+    },
+    {
+      "groupId": "DOCX-G19",
+      "product": "DOCX",
+      "name": "필드와 자동 데이터",
+      "idRange": "DOCX-181~190",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:fldChar,w:instrText,w:fldSimple",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "preserve-only",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "필드 코드(PAGE/NUMPAGES/DATE 등) 원본 보존 위주, 편집기 내 동적 필드 삽입 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-181",
+        "DOCX-182",
+        "DOCX-183",
+        "DOCX-184",
+        "DOCX-185",
+        "DOCX-186",
+        "DOCX-187",
+        "DOCX-188",
+        "DOCX-189",
+        "DOCX-190"
+      ]
+    },
+    {
+      "groupId": "DOCX-G20",
+      "product": "DOCX",
+      "name": "검토와 댓글",
+      "idRange": "DOCX-191~200",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "word/comments.xml,w:commentRangeStart,w:commentReference",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "commentsSidebar"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "메모 사이드바 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-191",
+        "DOCX-192",
+        "DOCX-193",
+        "DOCX-194",
+        "DOCX-195",
+        "DOCX-196",
+        "DOCX-197",
+        "DOCX-198",
+        "DOCX-199",
+        "DOCX-200"
+      ]
+    },
+    {
+      "groupId": "DOCX-G21",
+      "product": "DOCX",
+      "name": "변경 추적",
+      "idRange": "DOCX-201~210",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:ins,w:del,w:moveFrom,w:moveTo,w:pPrChange",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "editingMode",
+          "reviewAccept",
+          "reviewReject",
+          "reviewPrevious",
+          "reviewNext"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "변경 추적 탐색·승인·거부 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-201",
+        "DOCX-202",
+        "DOCX-203",
+        "DOCX-204",
+        "DOCX-205",
+        "DOCX-206",
+        "DOCX-207",
+        "DOCX-208",
+        "DOCX-209",
+        "DOCX-210"
+      ]
+    },
+    {
+      "groupId": "DOCX-G22",
+      "product": "DOCX",
+      "name": "양식 및 콘텐츠 컨트롤",
+      "idRange": "DOCX-211~220",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:sdt,w:sdtPr,w:dataBinding",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "@betteroffice/docx/yrs에 DocxContentControls API 존재, UI 어댑터 미연결"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-211",
+        "DOCX-212",
+        "DOCX-213",
+        "DOCX-214",
+        "DOCX-215",
+        "DOCX-216",
+        "DOCX-217",
+        "DOCX-218",
+        "DOCX-219",
+        "DOCX-220"
+      ]
+    },
+    {
+      "groupId": "DOCX-G23",
+      "product": "DOCX",
+      "name": "템플릿 및 편지 병합",
+      "idRange": "DOCX-221~230",
+      "priority": "P2",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "w:mailMerge,w:instrText,customXml",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "adapter",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "편지 병합·템플릿 바인딩은 호스트(saenuree3) 연동 시 어댑터 확장 대상"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-221",
+        "DOCX-222",
+        "DOCX-223",
+        "DOCX-224",
+        "DOCX-225",
+        "DOCX-226",
+        "DOCX-227",
+        "DOCX-228",
+        "DOCX-229",
+        "DOCX-230"
+      ]
+    },
+    {
+      "groupId": "DOCX-G24",
+      "product": "DOCX",
+      "name": "특수 문서 요소",
+      "idRange": "DOCX-231~240",
+      "priority": "P2",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "m:oMath,w:sym,w:ruby,a:graphicData",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "preserve-only",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "watermark"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "워터마크 지원, 수식(OMML)·SmartArt·OLE는 안전 보존 정책 적용"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-231",
+        "DOCX-232",
+        "DOCX-233",
+        "DOCX-234",
+        "DOCX-235",
+        "DOCX-236",
+        "DOCX-237",
+        "DOCX-238",
+        "DOCX-239",
+        "DOCX-240"
+      ]
+    },
+    {
+      "groupId": "DOCX-G25",
+      "product": "DOCX",
+      "name": "문서 렌더링 및 편집 보조",
+      "idRange": "DOCX-241~250",
+      "priority": "P1",
+      "references": [
+        "W1",
+        "W2",
+        "S1"
+      ],
+      "ooxmlHints": "WordprocessingML 레이아웃; OOXML 및 동작 비교",
+      "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "zoom",
+          "print",
+          "find",
+          "replace"
+        ],
+        "hanabokFiles": [
+          "src/components/DocxEditorPanel.tsx"
+        ],
+        "notes": "확대/축소, 전체 화면 캔버스, 인쇄/PDF, 찾기/바꾸기 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "DOCX-241",
+        "DOCX-242",
+        "DOCX-243",
+        "DOCX-244",
+        "DOCX-245",
+        "DOCX-246",
+        "DOCX-247",
+        "DOCX-248",
+        "DOCX-249",
+        "DOCX-250"
+      ]
+    },
+    {
+      "groupId": "XLSX-G01",
+      "product": "XLSX",
+      "name": "셀 입력 및 이동",
+      "idRange": "XLSX-001~010",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "sheetData,c,v,f",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "undo",
+          "redo",
+          "clearContents",
+          "cut",
+          "copy",
+          "paste",
+          "pastePlainText"
+        ],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "셀 입력·편집·지우기·클립보드 기본 동작 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-001",
+        "XLSX-002",
+        "XLSX-003",
+        "XLSX-004",
+        "XLSX-005",
+        "XLSX-006",
+        "XLSX-007",
+        "XLSX-008",
+        "XLSX-009",
+        "XLSX-010"
+      ]
+    },
+    {
+      "groupId": "XLSX-G02",
+      "product": "XLSX",
+      "name": "행 열 및 시트 구조",
+      "idRange": "XLSX-011~020",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "row,col,sheet,sheetData",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertRows",
+          "deleteRows",
+          "insertColumns",
+          "deleteColumns"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "행/열 삽입·삭제 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-011",
+        "XLSX-012",
+        "XLSX-013",
+        "XLSX-014",
+        "XLSX-015",
+        "XLSX-016",
+        "XLSX-017",
+        "XLSX-018",
+        "XLSX-019",
+        "XLSX-020"
+      ]
+    },
+    {
+      "groupId": "XLSX-G03",
+      "product": "XLSX",
+      "name": "워크북 관리",
+      "idRange": "XLSX-021~030",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "workbook.xml,sheets,definedNames",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertSheet",
+          "deleteSheet",
+          "renameSheet",
+          "moveSheet"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "시트 추가/삭제/이름변경/이동 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-021",
+        "XLSX-022",
+        "XLSX-023",
+        "XLSX-024",
+        "XLSX-025",
+        "XLSX-026",
+        "XLSX-027",
+        "XLSX-028",
+        "XLSX-029",
+        "XLSX-030"
+      ]
+    },
+    {
+      "groupId": "XLSX-G04",
+      "product": "XLSX",
+      "name": "셀 타입 및 직렬화",
+      "idRange": "XLSX-031~040",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "c",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "문자/숫자/불리언/날짜/수식 셀 직렬화(BetterOffice + exceljs)"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-031",
+        "XLSX-032",
+        "XLSX-033",
+        "XLSX-034",
+        "XLSX-035",
+        "XLSX-036",
+        "XLSX-037",
+        "XLSX-038",
+        "XLSX-039",
+        "XLSX-040"
+      ]
+    },
+    {
+      "groupId": "XLSX-G05",
+      "product": "XLSX",
+      "name": "셀 글꼴 및 스타일",
+      "idRange": "XLSX-041~050",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "styles.xml,fonts,cellXfs",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "bold",
+          "italic",
+          "strikethrough",
+          "fontFamily",
+          "fontSize",
+          "fontSizeStep",
+          "textColor",
+          "fillColor",
+          "paintFormat"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "글꼴·채우기·서식 복사 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-041",
+        "XLSX-042",
+        "XLSX-043",
+        "XLSX-044",
+        "XLSX-045",
+        "XLSX-046",
+        "XLSX-047",
+        "XLSX-048",
+        "XLSX-049",
+        "XLSX-050"
+      ]
+    },
+    {
+      "groupId": "XLSX-G06",
+      "product": "XLSX",
+      "name": "셀 정렬 및 테두리",
+      "idRange": "XLSX-051~060",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "alignment,borders,mergeCells",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "horizontalAlignment",
+          "verticalAlignment",
+          "textWrapping",
+          "borderPreset",
+          "borderStyle",
+          "borderColor",
+          "merge"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "가로/세로 정렬, 줄바꿈, 테두리, 셀 병합 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-051",
+        "XLSX-052",
+        "XLSX-053",
+        "XLSX-054",
+        "XLSX-055",
+        "XLSX-056",
+        "XLSX-057",
+        "XLSX-058",
+        "XLSX-059",
+        "XLSX-060"
+      ]
+    },
+    {
+      "groupId": "XLSX-G07",
+      "product": "XLSX",
+      "name": "숫자 표시 형식",
+      "idRange": "XLSX-061~070",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "numFmts,cellXfs",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "numberFormat",
+          "decimalPlaces"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "숫자/통화/백분율/날짜 및 소수점 자릿수 증감 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-061",
+        "XLSX-062",
+        "XLSX-063",
+        "XLSX-064",
+        "XLSX-065",
+        "XLSX-066",
+        "XLSX-067",
+        "XLSX-068",
+        "XLSX-069",
+        "XLSX-070"
+      ]
+    },
+    {
+      "groupId": "XLSX-G08",
+      "product": "XLSX",
+      "name": "수식 문법과 참조",
+      "idRange": "XLSX-071~080",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "f,definedNames,calcPr",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "기본 수식 문법·셀/범위 참조 지원, 함수별 정확도는 차등 테스트 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-071",
+        "XLSX-072",
+        "XLSX-073",
+        "XLSX-074",
+        "XLSX-075",
+        "XLSX-076",
+        "XLSX-077",
+        "XLSX-078",
+        "XLSX-079",
+        "XLSX-080"
+      ]
+    },
+    {
+      "groupId": "XLSX-G09",
+      "product": "XLSX",
+      "name": "수식 계산 엔진",
+      "idRange": "XLSX-081~090",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "f,calcChain,calcPr",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "BetterOffice Rust WASM 수식 계산 엔진 내장"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-081",
+        "XLSX-082",
+        "XLSX-083",
+        "XLSX-084",
+        "XLSX-085",
+        "XLSX-086",
+        "XLSX-087",
+        "XLSX-088",
+        "XLSX-089",
+        "XLSX-090"
+      ]
+    },
+    {
+      "groupId": "XLSX-G10",
+      "product": "XLSX",
+      "name": "수식 편집 지원",
+      "idRange": "XLSX-091~100",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "f,definedNames; 편집 동작 비교",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "11종 한국어 수식 도우미 팝오버 제공, 인라인 자동완성은 추가 확장 대상"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-091",
+        "XLSX-092",
+        "XLSX-093",
+        "XLSX-094",
+        "XLSX-095",
+        "XLSX-096",
+        "XLSX-097",
+        "XLSX-098",
+        "XLSX-099",
+        "XLSX-100"
+      ]
+    },
+    {
+      "groupId": "XLSX-G11",
+      "product": "XLSX",
+      "name": "집계 함수",
+      "idRange": "XLSX-101~110",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "집계 함수(SUM/AVERAGE/COUNT 등) 계산 비교 테스트 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-101",
+        "XLSX-102",
+        "XLSX-103",
+        "XLSX-104",
+        "XLSX-105",
+        "XLSX-106",
+        "XLSX-107",
+        "XLSX-108",
+        "XLSX-109",
+        "XLSX-110"
+      ]
+    },
+    {
+      "groupId": "XLSX-G12",
+      "product": "XLSX",
+      "name": "조건 및 논리 함수",
+      "idRange": "XLSX-111~120",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "논리 함수(IF/AND/OR/IFERROR 등) 계산 비교 테스트 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-111",
+        "XLSX-112",
+        "XLSX-113",
+        "XLSX-114",
+        "XLSX-115",
+        "XLSX-116",
+        "XLSX-117",
+        "XLSX-118",
+        "XLSX-119",
+        "XLSX-120"
+      ]
+    },
+    {
+      "groupId": "XLSX-G13",
+      "product": "XLSX",
+      "name": "조건부 집계 함수",
+      "idRange": "XLSX-121~130",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "조건부 집계(SUMIF/SUMIFS/COUNTIF 등) 계산 비교 테스트 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-121",
+        "XLSX-122",
+        "XLSX-123",
+        "XLSX-124",
+        "XLSX-125",
+        "XLSX-126",
+        "XLSX-127",
+        "XLSX-128",
+        "XLSX-129",
+        "XLSX-130"
+      ]
+    },
+    {
+      "groupId": "XLSX-G14",
+      "product": "XLSX",
+      "name": "조회 및 참조 함수",
+      "idRange": "XLSX-131~140",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "조회 함수(VLOOKUP/INDEX/MATCH/XLOOKUP) 엔진 지원 범위 검증 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-131",
+        "XLSX-132",
+        "XLSX-133",
+        "XLSX-134",
+        "XLSX-135",
+        "XLSX-136",
+        "XLSX-137",
+        "XLSX-138",
+        "XLSX-139",
+        "XLSX-140"
+      ]
+    },
+    {
+      "groupId": "XLSX-G15",
+      "product": "XLSX",
+      "name": "문자열 함수 기초",
+      "idRange": "XLSX-141~150",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-141",
+        "XLSX-142",
+        "XLSX-143",
+        "XLSX-144",
+        "XLSX-145",
+        "XLSX-146",
+        "XLSX-147",
+        "XLSX-148",
+        "XLSX-149",
+        "XLSX-150"
+      ]
+    },
+    {
+      "groupId": "XLSX-G16",
+      "product": "XLSX",
+      "name": "문자열 함수 확장",
+      "idRange": "XLSX-151~160",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-151",
+        "XLSX-152",
+        "XLSX-153",
+        "XLSX-154",
+        "XLSX-155",
+        "XLSX-156",
+        "XLSX-157",
+        "XLSX-158",
+        "XLSX-159",
+        "XLSX-160"
+      ]
+    },
+    {
+      "groupId": "XLSX-G17",
+      "product": "XLSX",
+      "name": "날짜 시간 함수",
+      "idRange": "XLSX-161~170",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; date1904; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-161",
+        "XLSX-162",
+        "XLSX-163",
+        "XLSX-164",
+        "XLSX-165",
+        "XLSX-166",
+        "XLSX-167",
+        "XLSX-168",
+        "XLSX-169",
+        "XLSX-170"
+      ]
+    },
+    {
+      "groupId": "XLSX-G18",
+      "product": "XLSX",
+      "name": "달력 및 근무일 함수",
+      "idRange": "XLSX-171~180",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-171",
+        "XLSX-172",
+        "XLSX-173",
+        "XLSX-174",
+        "XLSX-175",
+        "XLSX-176",
+        "XLSX-177",
+        "XLSX-178",
+        "XLSX-179",
+        "XLSX-180"
+      ]
+    },
+    {
+      "groupId": "XLSX-G19",
+      "product": "XLSX",
+      "name": "수학 및 반올림 함수",
+      "idRange": "XLSX-181~190",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-181",
+        "XLSX-182",
+        "XLSX-183",
+        "XLSX-184",
+        "XLSX-185",
+        "XLSX-186",
+        "XLSX-187",
+        "XLSX-188",
+        "XLSX-189",
+        "XLSX-190"
+      ]
+    },
+    {
+      "groupId": "XLSX-G20",
+      "product": "XLSX",
+      "name": "수학 및 삼각 함수",
+      "idRange": "XLSX-191~200",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-191",
+        "XLSX-192",
+        "XLSX-193",
+        "XLSX-194",
+        "XLSX-195",
+        "XLSX-196",
+        "XLSX-197",
+        "XLSX-198",
+        "XLSX-199",
+        "XLSX-200"
+      ]
+    },
+    {
+      "groupId": "XLSX-G21",
+      "product": "XLSX",
+      "name": "통계 함수",
+      "idRange": "XLSX-201~210",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-201",
+        "XLSX-202",
+        "XLSX-203",
+        "XLSX-204",
+        "XLSX-205",
+        "XLSX-206",
+        "XLSX-207",
+        "XLSX-208",
+        "XLSX-209",
+        "XLSX-210"
+      ]
+    },
+    {
+      "groupId": "XLSX-G22",
+      "product": "XLSX",
+      "name": "정보 및 오류 함수",
+      "idRange": "XLSX-211~220",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-211",
+        "XLSX-212",
+        "XLSX-213",
+        "XLSX-214",
+        "XLSX-215",
+        "XLSX-216",
+        "XLSX-217",
+        "XLSX-218",
+        "XLSX-219",
+        "XLSX-220"
+      ]
+    },
+    {
+      "groupId": "XLSX-G23",
+      "product": "XLSX",
+      "name": "동적 배열 함수",
+      "idRange": "XLSX-221~230",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X3"
+      ],
+      "ooxmlHints": "f, 확장 메타데이터; MS-XLSX",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-221",
+        "XLSX-222",
+        "XLSX-223",
+        "XLSX-224",
+        "XLSX-225",
+        "XLSX-226",
+        "XLSX-227",
+        "XLSX-228",
+        "XLSX-229",
+        "XLSX-230"
+      ]
+    },
+    {
+      "groupId": "XLSX-G24",
+      "product": "XLSX",
+      "name": "금융 및 고급 수식",
+      "idRange": "XLSX-231~240",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "f; Microsoft 함수 설명",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-231",
+        "XLSX-232",
+        "XLSX-233",
+        "XLSX-234",
+        "XLSX-235",
+        "XLSX-236",
+        "XLSX-237",
+        "XLSX-238",
+        "XLSX-239",
+        "XLSX-240"
+      ]
+    },
+    {
+      "groupId": "XLSX-G25",
+      "product": "XLSX",
+      "name": "자동 채우기 및 붙여넣기",
+      "idRange": "XLSX-241~250",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "sheetData,cellXfs; 편집 동작 비교",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "copy",
+          "paste",
+          "pastePlainText",
+          "paintFormat"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "복사/붙여넣기/서식 복사 지원, 선택하여 붙여넣기 세부 옵션 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-241",
+        "XLSX-242",
+        "XLSX-243",
+        "XLSX-244",
+        "XLSX-245",
+        "XLSX-246",
+        "XLSX-247",
+        "XLSX-248",
+        "XLSX-249",
+        "XLSX-250"
+      ]
+    },
+    {
+      "groupId": "XLSX-G26",
+      "product": "XLSX",
+      "name": "정렬과 필터",
+      "idRange": "XLSX-251~260",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "sortState,autoFilter,filterColumn",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "신규 시트 기본 AutoFilter(A1:E1) 생성 지원, 런타임 정렬/필터 UI는 엔진 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-251",
+        "XLSX-252",
+        "XLSX-253",
+        "XLSX-254",
+        "XLSX-255",
+        "XLSX-256",
+        "XLSX-257",
+        "XLSX-258",
+        "XLSX-259",
+        "XLSX-260"
+      ]
+    },
+    {
+      "groupId": "XLSX-G27",
+      "product": "XLSX",
+      "name": "표와 구조화 참조",
+      "idRange": "XLSX-261~270",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "tableParts,table,tableColumn,autoFilter",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-261",
+        "XLSX-262",
+        "XLSX-263",
+        "XLSX-264",
+        "XLSX-265",
+        "XLSX-266",
+        "XLSX-267",
+        "XLSX-268",
+        "XLSX-269",
+        "XLSX-270"
+      ]
+    },
+    {
+      "groupId": "XLSX-G28",
+      "product": "XLSX",
+      "name": "데이터 유효성 검사",
+      "idRange": "XLSX-271~280",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "dataValidations,dataValidation",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "@betteroffice/xlsx 0.6.1 타입에 dataValidation 미노출"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-271",
+        "XLSX-272",
+        "XLSX-273",
+        "XLSX-274",
+        "XLSX-275",
+        "XLSX-276",
+        "XLSX-277",
+        "XLSX-278",
+        "XLSX-279",
+        "XLSX-280"
+      ]
+    },
+    {
+      "groupId": "XLSX-G29",
+      "product": "XLSX",
+      "name": "조건부 서식",
+      "idRange": "XLSX-281~290",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "conditionalFormatting,cfRule,dxf",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "@betteroffice/xlsx 0.6.1에 conditionalFormat 타입 존재, 편집 UI 미연결"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-281",
+        "XLSX-282",
+        "XLSX-283",
+        "XLSX-284",
+        "XLSX-285",
+        "XLSX-286",
+        "XLSX-287",
+        "XLSX-288",
+        "XLSX-289",
+        "XLSX-290"
+      ]
+    },
+    {
+      "groupId": "XLSX-G30",
+      "product": "XLSX",
+      "name": "기본 차트",
+      "idRange": "XLSX-291~300",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "xl/charts/chart*.xml,c:chart,c:ser",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "@betteroffice/xlsx 0.6.1에 chart 타입 존재, 차트 삽입 UI 미연결"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-291",
+        "XLSX-292",
+        "XLSX-293",
+        "XLSX-294",
+        "XLSX-295",
+        "XLSX-296",
+        "XLSX-297",
+        "XLSX-298",
+        "XLSX-299",
+        "XLSX-300"
+      ]
+    },
+    {
+      "groupId": "XLSX-G31",
+      "product": "XLSX",
+      "name": "차트 편집과 분석",
+      "idRange": "XLSX-301~310",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "c:catAx,c:valAx,c:legend,c:dLbls",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-301",
+        "XLSX-302",
+        "XLSX-303",
+        "XLSX-304",
+        "XLSX-305",
+        "XLSX-306",
+        "XLSX-307",
+        "XLSX-308",
+        "XLSX-309",
+        "XLSX-310"
+      ]
+    },
+    {
+      "groupId": "XLSX-G32",
+      "product": "XLSX",
+      "name": "피벗 테이블 생성과 필드",
+      "idRange": "XLSX-311~320",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X4",
+        "X5"
+      ],
+      "ooxmlHints": "pivotTableDefinition,pivotCacheDefinition,pivotCacheRecords",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unsupported",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "@betteroffice/xlsx 0.6.1에 PivotTable 미지원 (P2 장기 엔진 확장 대상)"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-311",
+        "XLSX-312",
+        "XLSX-313",
+        "XLSX-314",
+        "XLSX-315",
+        "XLSX-316",
+        "XLSX-317",
+        "XLSX-318",
+        "XLSX-319",
+        "XLSX-320"
+      ]
+    },
+    {
+      "groupId": "XLSX-G33",
+      "product": "XLSX",
+      "name": "피벗 집계와 표시",
+      "idRange": "XLSX-321~330",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X4",
+        "X5"
+      ],
+      "ooxmlHints": "dataField,rowFields,colFields,pivotTableStyleInfo",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unsupported",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "PivotTable 집계/표시 미지원 (P2)"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-321",
+        "XLSX-322",
+        "XLSX-323",
+        "XLSX-324",
+        "XLSX-325",
+        "XLSX-326",
+        "XLSX-327",
+        "XLSX-328",
+        "XLSX-329",
+        "XLSX-330"
+      ]
+    },
+    {
+      "groupId": "XLSX-G34",
+      "product": "XLSX",
+      "name": "피벗 고급 동작",
+      "idRange": "XLSX-331~340",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1",
+        "X4",
+        "X5"
+      ],
+      "ooxmlHints": "pivotCacheDefinition,pivotTableDefinition, 확장 slicer 및 chart",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unsupported",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "PivotTable 슬라이서/그룹/새로고침 미지원 (P2)"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-331",
+        "XLSX-332",
+        "XLSX-333",
+        "XLSX-334",
+        "XLSX-335",
+        "XLSX-336",
+        "XLSX-337",
+        "XLSX-338",
+        "XLSX-339",
+        "XLSX-340"
+      ]
+    },
+    {
+      "groupId": "XLSX-G35",
+      "product": "XLSX",
+      "name": "보기 및 탐색",
+      "idRange": "XLSX-341~350",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "sheetViews,pane,selection",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "zoom",
+          "findReplace"
+        ],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "확대/축소, 찾기/바꾸기, 기본 1행 틀 고정(exceljs) 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-341",
+        "XLSX-342",
+        "XLSX-343",
+        "XLSX-344",
+        "XLSX-345",
+        "XLSX-346",
+        "XLSX-347",
+        "XLSX-348",
+        "XLSX-349",
+        "XLSX-350"
+      ]
+    },
+    {
+      "groupId": "XLSX-G36",
+      "product": "XLSX",
+      "name": "인쇄 및 페이지 설정",
+      "idRange": "XLSX-351~360",
+      "priority": "P0",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "pageSetup,pageMargins,printOptions,definedNames",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "print",
+          "exportPng"
+        ],
+        "hanabokFiles": [
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "인쇄/PDF, PNG 내보내기, 신규 시트 가로 1페이지 폭 맞춤(fitToWidth:1) 기본 적용"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-351",
+        "XLSX-352",
+        "XLSX-353",
+        "XLSX-354",
+        "XLSX-355",
+        "XLSX-356",
+        "XLSX-357",
+        "XLSX-358",
+        "XLSX-359",
+        "XLSX-360"
+      ]
+    },
+    {
+      "groupId": "XLSX-G37",
+      "product": "XLSX",
+      "name": "보호와 감사",
+      "idRange": "XLSX-361~370",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "sheetProtection,workbookProtection,cellXfs",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-361",
+        "XLSX-362",
+        "XLSX-363",
+        "XLSX-364",
+        "XLSX-365",
+        "XLSX-366",
+        "XLSX-367",
+        "XLSX-368",
+        "XLSX-369",
+        "XLSX-370"
+      ]
+    },
+    {
+      "groupId": "XLSX-G38",
+      "product": "XLSX",
+      "name": "데이터 가져오기와 정제",
+      "idRange": "XLSX-371~380",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "worksheet,table,connections; 외부I/O 정책",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-371",
+        "XLSX-372",
+        "XLSX-373",
+        "XLSX-374",
+        "XLSX-375",
+        "XLSX-376",
+        "XLSX-377",
+        "XLSX-378",
+        "XLSX-379",
+        "XLSX-380"
+      ]
+    },
+    {
+      "groupId": "XLSX-G39",
+      "product": "XLSX",
+      "name": "개요와 분석 도구",
+      "idRange": "XLSX-381~390",
+      "priority": "P2",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "row outlineLevel,col outlineLevel; 계산 동작 비교",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-381",
+        "XLSX-382",
+        "XLSX-383",
+        "XLSX-384",
+        "XLSX-385",
+        "XLSX-386",
+        "XLSX-387",
+        "XLSX-388",
+        "XLSX-389",
+        "XLSX-390"
+      ]
+    },
+    {
+      "groupId": "XLSX-G40",
+      "product": "XLSX",
+      "name": "삽입 개체 및 시트 주석",
+      "idRange": "XLSX-391~400",
+      "priority": "P1",
+      "references": [
+        "X1",
+        "X2",
+        "S1"
+      ],
+      "ooxmlHints": "drawing,comments,threadedComments,hyperlinks",
+      "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "XLSX-391",
+        "XLSX-392",
+        "XLSX-393",
+        "XLSX-394",
+        "XLSX-395",
+        "XLSX-396",
+        "XLSX-397",
+        "XLSX-398",
+        "XLSX-399",
+        "XLSX-400"
+      ]
+    },
+    {
+      "groupId": "PPTX-G01",
+      "product": "PPTX",
+      "name": "슬라이드 관리",
+      "idRange": "PPTX-001~010",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:presentation,p:sldIdLst,p:sld",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertSlide",
+          "duplicateSlide",
+          "deleteSlide"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "슬라이드 추가/복제/삭제 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-001",
+        "PPTX-002",
+        "PPTX-003",
+        "PPTX-004",
+        "PPTX-005",
+        "PPTX-006",
+        "PPTX-007",
+        "PPTX-008",
+        "PPTX-009",
+        "PPTX-010"
+      ]
+    },
+    {
+      "groupId": "PPTX-G02",
+      "product": "PPTX",
+      "name": "슬라이드 크기 및 배경",
+      "idRange": "PPTX-011~020",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:sldSz,p:bg,p:spPr",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "16:9 기본 생성(pptxgenjs) 및 렌더링, 런타임 배경/비율 편집 UI는 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-011",
+        "PPTX-012",
+        "PPTX-013",
+        "PPTX-014",
+        "PPTX-015",
+        "PPTX-016",
+        "PPTX-017",
+        "PPTX-018",
+        "PPTX-019",
+        "PPTX-020"
+      ]
+    },
+    {
+      "groupId": "PPTX-G03",
+      "product": "PPTX",
+      "name": "개체 선택 및 변환",
+      "idRange": "PPTX-021~030",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:spTree,a:xfrm,p:cNvPr",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "tool",
+          "deleteObject",
+          "cut",
+          "copy",
+          "paste"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "개체 선택·이동·크기 조절·삭제 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-021",
+        "PPTX-022",
+        "PPTX-023",
+        "PPTX-024",
+        "PPTX-025",
+        "PPTX-026",
+        "PPTX-027",
+        "PPTX-028",
+        "PPTX-029",
+        "PPTX-030"
+      ]
+    },
+    {
+      "groupId": "PPTX-G04",
+      "product": "PPTX",
+      "name": "정렬 배분 및 스냅",
+      "idRange": "PPTX-031~040",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:spTree,a:xfrm; 편집 동작 비교",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-031",
+        "PPTX-032",
+        "PPTX-033",
+        "PPTX-034",
+        "PPTX-035",
+        "PPTX-036",
+        "PPTX-037",
+        "PPTX-038",
+        "PPTX-039",
+        "PPTX-040"
+      ]
+    },
+    {
+      "groupId": "PPTX-G05",
+      "product": "PPTX",
+      "name": "개체 그룹 및 순서",
+      "idRange": "PPTX-041~050",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:grpSp,p:spTree,a:xfrm",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "zOrder"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "Z-Order(front/forward/backward/back) 지원, 그룹화는 엔진 확장 필요"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-041",
+        "PPTX-042",
+        "PPTX-043",
+        "PPTX-044",
+        "PPTX-045",
+        "PPTX-046",
+        "PPTX-047",
+        "PPTX-048",
+        "PPTX-049",
+        "PPTX-050"
+      ]
+    },
+    {
+      "groupId": "PPTX-G06",
+      "product": "PPTX",
+      "name": "도형 종류",
+      "idRange": "PPTX-051~060",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:sp,a:prstGeom,a:custGeom",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "tool",
+          "shapeAdjustment"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "사각형/둥근사각형/타원/삼각형/마름모/오각형 도형 삽입 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-051",
+        "PPTX-052",
+        "PPTX-053",
+        "PPTX-054",
+        "PPTX-055",
+        "PPTX-056",
+        "PPTX-057",
+        "PPTX-058",
+        "PPTX-059",
+        "PPTX-060"
+      ]
+    },
+    {
+      "groupId": "PPTX-G07",
+      "product": "PPTX",
+      "name": "선 및 연결선",
+      "idRange": "PPTX-061~070",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:cxnSp,a:ln,a:stCxn,a:endCxn",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-061",
+        "PPTX-062",
+        "PPTX-063",
+        "PPTX-064",
+        "PPTX-065",
+        "PPTX-066",
+        "PPTX-067",
+        "PPTX-068",
+        "PPTX-069",
+        "PPTX-070"
+      ]
+    },
+    {
+      "groupId": "PPTX-G08",
+      "product": "PPTX",
+      "name": "도형 채우기 및 효과",
+      "idRange": "PPTX-071~080",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "a:solidFill,a:gradFill,a:pattFill,a:effectLst",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "shapeFill",
+          "shapeStrokeColor",
+          "shapeStrokeWidth"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "도형 채우기·윤곽선 색/굵기 SDK 명령 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-071",
+        "PPTX-072",
+        "PPTX-073",
+        "PPTX-074",
+        "PPTX-075",
+        "PPTX-076",
+        "PPTX-077",
+        "PPTX-078",
+        "PPTX-079",
+        "PPTX-080"
+      ]
+    },
+    {
+      "groupId": "PPTX-G09",
+      "product": "PPTX",
+      "name": "텍스트 상자와 입력",
+      "idRange": "PPTX-081~090",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:txBody,a:p,a:r,a:t",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "tool",
+          "pasteAsPlainText"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "텍스트 상자 삽입 및 입력 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-081",
+        "PPTX-082",
+        "PPTX-083",
+        "PPTX-084",
+        "PPTX-085",
+        "PPTX-086",
+        "PPTX-087",
+        "PPTX-088",
+        "PPTX-089",
+        "PPTX-090"
+      ]
+    },
+    {
+      "groupId": "PPTX-G10",
+      "product": "PPTX",
+      "name": "슬라이드 문자 서식",
+      "idRange": "PPTX-091~100",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "a:rPr,a:defRPr,a:latin,a:ea",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "bold",
+          "italic",
+          "underline",
+          "strikethrough",
+          "fontFamily",
+          "fontSize",
+          "fontSizeStep",
+          "textColor"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/kimjungchulFontProvider.ts"
+        ],
+        "notes": "글자 서식 및 김정철서체 OTF 런타임 등록(registerFont/registerFallbackFont)"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-091",
+        "PPTX-092",
+        "PPTX-093",
+        "PPTX-094",
+        "PPTX-095",
+        "PPTX-096",
+        "PPTX-097",
+        "PPTX-098",
+        "PPTX-099",
+        "PPTX-100"
+      ]
+    },
+    {
+      "groupId": "PPTX-G11",
+      "product": "PPTX",
+      "name": "슬라이드 문단 및 목록",
+      "idRange": "PPTX-101~110",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "a:pPr,a:buChar,a:buAutoNum,a:lnSpc",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "alignment"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "문단 정렬(l/ctr/r/just) 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-101",
+        "PPTX-102",
+        "PPTX-103",
+        "PPTX-104",
+        "PPTX-105",
+        "PPTX-106",
+        "PPTX-107",
+        "PPTX-108",
+        "PPTX-109",
+        "PPTX-110"
+      ]
+    },
+    {
+      "groupId": "PPTX-G12",
+      "product": "PPTX",
+      "name": "테마 및 디자인",
+      "idRange": "PPTX-111~120",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "ppt/theme/theme*.xml,a:clrScheme,a:fontScheme",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-111",
+        "PPTX-112",
+        "PPTX-113",
+        "PPTX-114",
+        "PPTX-115",
+        "PPTX-116",
+        "PPTX-117",
+        "PPTX-118",
+        "PPTX-119",
+        "PPTX-120"
+      ]
+    },
+    {
+      "groupId": "PPTX-G13",
+      "product": "PPTX",
+      "name": "슬라이드 마스터 및 레이아웃",
+      "idRange": "PPTX-121~130",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:sldMaster,p:sldLayout,p:ph",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-121",
+        "PPTX-122",
+        "PPTX-123",
+        "PPTX-124",
+        "PPTX-125",
+        "PPTX-126",
+        "PPTX-127",
+        "PPTX-128",
+        "PPTX-129",
+        "PPTX-130"
+      ]
+    },
+    {
+      "groupId": "PPTX-G14",
+      "product": "PPTX",
+      "name": "이미지 삽입과 편집",
+      "idRange": "PPTX-131~140",
+      "priority": "P0",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:pic,a:blipFill,a:srcRect",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "insertImage"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "그림 삽입 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-131",
+        "PPTX-132",
+        "PPTX-133",
+        "PPTX-134",
+        "PPTX-135",
+        "PPTX-136",
+        "PPTX-137",
+        "PPTX-138",
+        "PPTX-139",
+        "PPTX-140"
+      ]
+    },
+    {
+      "groupId": "PPTX-G15",
+      "product": "PPTX",
+      "name": "표 삽입 및 편집",
+      "idRange": "PPTX-141~150",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "a:tbl,a:tr,a:tc,a:tblPr",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "native",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "tableInsert",
+          "tableDelete"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/ribbonCommands.ts"
+        ],
+        "notes": "표 행/열 삽입·삭제 리본 연결 완료"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-141",
+        "PPTX-142",
+        "PPTX-143",
+        "PPTX-144",
+        "PPTX-145",
+        "PPTX-146",
+        "PPTX-147",
+        "PPTX-148",
+        "PPTX-149",
+        "PPTX-150"
+      ]
+    },
+    {
+      "groupId": "PPTX-G16",
+      "product": "PPTX",
+      "name": "표 디자인",
+      "idRange": "PPTX-151~160",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "a:tcPr,a:tblStyleId,a:tblPr",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-151",
+        "PPTX-152",
+        "PPTX-153",
+        "PPTX-154",
+        "PPTX-155",
+        "PPTX-156",
+        "PPTX-157",
+        "PPTX-158",
+        "PPTX-159",
+        "PPTX-160"
+      ]
+    },
+    {
+      "groupId": "PPTX-G17",
+      "product": "PPTX",
+      "name": "차트 삽입 및 편집",
+      "idRange": "PPTX-161~170",
+      "priority": "P2",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:graphicFrame,c:chart,ppt/embeddings",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-161",
+        "PPTX-162",
+        "PPTX-163",
+        "PPTX-164",
+        "PPTX-165",
+        "PPTX-166",
+        "PPTX-167",
+        "PPTX-168",
+        "PPTX-169",
+        "PPTX-170"
+      ]
+    },
+    {
+      "groupId": "PPTX-G18",
+      "product": "PPTX",
+      "name": "고급 개체와 문서 콘텐츠",
+      "idRange": "PPTX-171~180",
+      "priority": "P2",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "a:graphicData,p:oleObj,p:sp,ppt/diagrams",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-171",
+        "PPTX-172",
+        "PPTX-173",
+        "PPTX-174",
+        "PPTX-175",
+        "PPTX-176",
+        "PPTX-177",
+        "PPTX-178",
+        "PPTX-179",
+        "PPTX-180"
+      ]
+    },
+    {
+      "groupId": "PPTX-G19",
+      "product": "PPTX",
+      "name": "오디오 비디오와 링크",
+      "idRange": "PPTX-181~190",
+      "priority": "P2",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:video,p:audio,a:hlinkClick,ppt/media",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "unknown",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "상세 엔진 조사 및 계약 작성 대기"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-181",
+        "PPTX-182",
+        "PPTX-183",
+        "PPTX-184",
+        "PPTX-185",
+        "PPTX-186",
+        "PPTX-187",
+        "PPTX-188",
+        "PPTX-189",
+        "PPTX-190"
+      ]
+    },
+    {
+      "groupId": "PPTX-G20",
+      "product": "PPTX",
+      "name": "화면 전환",
+      "idRange": "PPTX-191~200",
+      "priority": "P2",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:transition, 확장 transition 요소",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "preserve-only",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "화면 전환 편집·재생은 P2 범위"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-191",
+        "PPTX-192",
+        "PPTX-193",
+        "PPTX-194",
+        "PPTX-195",
+        "PPTX-196",
+        "PPTX-197",
+        "PPTX-198",
+        "PPTX-199",
+        "PPTX-200"
+      ]
+    },
+    {
+      "groupId": "PPTX-G21",
+      "product": "PPTX",
+      "name": "개체 애니메이션",
+      "idRange": "PPTX-201~210",
+      "priority": "P2",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:timing,p:anim,p:animEffect,p:cTn",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "preserve-only",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "개체 애니메이션은 P2 범위"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-201",
+        "PPTX-202",
+        "PPTX-203",
+        "PPTX-204",
+        "PPTX-205",
+        "PPTX-206",
+        "PPTX-207",
+        "PPTX-208",
+        "PPTX-209",
+        "PPTX-210"
+      ]
+    },
+    {
+      "groupId": "PPTX-G22",
+      "product": "PPTX",
+      "name": "애니메이션 세부 제어",
+      "idRange": "PPTX-211~220",
+      "priority": "P2",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:timing,p:cTn,p:condLst,p:iterate",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "preserve-only",
+      "status": "proposed",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "애니메이션 세부 제어는 P2 범위"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-211",
+        "PPTX-212",
+        "PPTX-213",
+        "PPTX-214",
+        "PPTX-215",
+        "PPTX-216",
+        "PPTX-217",
+        "PPTX-218",
+        "PPTX-219",
+        "PPTX-220"
+      ]
+    },
+    {
+      "groupId": "PPTX-G23",
+      "product": "PPTX",
+      "name": "발표 운영",
+      "idRange": "PPTX-221~230",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:showPr,p:showMasterSp,p:custShowLst; 실행 동작 비교",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": false,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "slideshow"
+        ],
+        "hanabokFiles": [
+          "src/components/PptxSlideshowOverlay.tsx",
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "F5 전체 화면 슬라이드쇼, P 발표자 도구(다음 슬라이드·노트·타이머), B/W 블랙/화이트 화면, 숫자 이동 구현"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-221",
+        "PPTX-222",
+        "PPTX-223",
+        "PPTX-224",
+        "PPTX-225",
+        "PPTX-226",
+        "PPTX-227",
+        "PPTX-228",
+        "PPTX-229",
+        "PPTX-230"
+      ]
+    },
+    {
+      "groupId": "PPTX-G24",
+      "product": "PPTX",
+      "name": "노트와 검토",
+      "idRange": "PPTX-231~240",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:notes,p:notesMaster,p:cmLst,ppt/comments",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "proposalsPanel"
+        ],
+        "hanabokFiles": [
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "하단 발표자 노트 패널(setSlideNotes) 및 변경 제안 패널 연결"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-231",
+        "PPTX-232",
+        "PPTX-233",
+        "PPTX-234",
+        "PPTX-235",
+        "PPTX-236",
+        "PPTX-237",
+        "PPTX-238",
+        "PPTX-239",
+        "PPTX-240"
+      ]
+    },
+    {
+      "groupId": "PPTX-G25",
+      "product": "PPTX",
+      "name": "출력과 탐색",
+      "idRange": "PPTX-241~250",
+      "priority": "P1",
+      "references": [
+        "P1",
+        "P2",
+        "S1"
+      ],
+      "ooxmlHints": "p:sldIdLst,p:handoutMaster; 출력·실행 동작 비교",
+      "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [
+          "zoom",
+          "exportPng"
+        ],
+        "hanabokFiles": [
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "전체 슬라이드 PDF 및 1/2/4장 A4 유인물 PDF 내보내기(pdf-lib), PNG 내보내기, 화면 맞춤 지원"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "PPTX-241",
+        "PPTX-242",
+        "PPTX-243",
+        "PPTX-244",
+        "PPTX-245",
+        "PPTX-246",
+        "PPTX-247",
+        "PPTX-248",
+        "PPTX-249",
+        "PPTX-250"
+      ]
+    },
+    {
+      "groupId": "CORE-G01",
+      "product": "CORE",
+      "name": "파일 형식 및 패키지 무결성",
+      "idRange": "CORE-001~010",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "OPC,[Content_Types].xml,.rels; ECMA-376",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "verification/ooxml-inspector.mjs",
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "OOXML OPC ZIP/[Content_Types].xml/_rels 무결성 자동 검증기 구축"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-003",
+        "CORE-004",
+        "CORE-005",
+        "CORE-006",
+        "CORE-007",
+        "CORE-008",
+        "CORE-009",
+        "CORE-010"
+      ]
+    },
+    {
+      "groupId": "CORE-G02",
+      "product": "CORE",
+      "name": "명령 실행 및 계약",
+      "idRange": "CORE-011~020",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "ChurchOfficeCommandAdapter; 제품 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/adapters/office/commandAdapter.ts",
+          "src/adapters/office/ribbonCommands.ts",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "통합 리본 명령 계층·검색·권한(viewOnly) 차단 구현"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-011",
+        "CORE-012",
+        "CORE-013",
+        "CORE-014",
+        "CORE-015",
+        "CORE-016",
+        "CORE-017",
+        "CORE-018",
+        "CORE-019",
+        "CORE-020"
+      ]
+    },
+    {
+      "groupId": "CORE-G03",
+      "product": "CORE",
+      "name": "키보드와 클립보드",
+      "idRange": "CORE-021~030",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "플랫폼 입력·Clipboard API 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "Ctrl/Cmd+S/P/F/H 공통 단축키 통일 구현"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-021",
+        "CORE-022",
+        "CORE-023",
+        "CORE-024",
+        "CORE-025",
+        "CORE-026",
+        "CORE-027",
+        "CORE-028",
+        "CORE-029",
+        "CORE-030"
+      ]
+    },
+    {
+      "groupId": "CORE-G04",
+      "product": "CORE",
+      "name": "편집 세션 및 문서함",
+      "idRange": "CORE-031~040",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "OfficeWorkspacePort; 제품 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/HanabokOfficeWorkspace.tsx",
+          "src/adapters/office/localWorkspaceMeta.ts"
+        ],
+        "notes": "멀티 탭, 최근/즐겨찾기/폴더 분류, 소프트 삭제 휴지통·복원 구현"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-031",
+        "CORE-032",
+        "CORE-033",
+        "CORE-034",
+        "CORE-035",
+        "CORE-036",
+        "CORE-037",
+        "CORE-038",
+        "CORE-039",
+        "CORE-040"
+      ]
+    },
+    {
+      "groupId": "CORE-G05",
+      "product": "CORE",
+      "name": "자동저장 및 복구",
+      "idRange": "CORE-041~050",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "OfficeFilePort,IndexedDB,ETag; 제품 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/useOfficeFile.ts",
+          "demo/adapters/indexedDbDraftStore.ts"
+        ],
+        "notes": "DOCX/XLSX/PPTX 8초 디바운스 자동 저장 + IndexedDB 임시 저장 + 409 ETag 충돌 감지"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-041",
+        "CORE-042",
+        "CORE-043",
+        "CORE-044",
+        "CORE-045",
+        "CORE-046",
+        "CORE-047",
+        "CORE-048",
+        "CORE-049",
+        "CORE-050"
+      ]
+    },
+    {
+      "groupId": "CORE-G06",
+      "product": "CORE",
+      "name": "버전 이력 및 워크플로",
+      "idRange": "CORE-051~060",
+      "priority": "P1",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "OfficeWorkspacePort,HostContext; 제품 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/VersionHistoryDrawer.tsx",
+          "src/adapters/office/localWorkspaceMeta.ts"
+        ],
+        "notes": "버전 히스토리 조회 및 이전 버전 복원 드로어 구현"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-051",
+        "CORE-052",
+        "CORE-053",
+        "CORE-054",
+        "CORE-055",
+        "CORE-056",
+        "CORE-057",
+        "CORE-058",
+        "CORE-059",
+        "CORE-060"
+      ]
+    },
+    {
+      "groupId": "CORE-G07",
+      "product": "CORE",
+      "name": "권한 및 보안",
+      "idRange": "CORE-061~070",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "OfficeFilePort,호스트 인증; 보안 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/components/OfficeRibbon.tsx",
+          "src/components/HanabokOfficeWorkspace.tsx"
+        ],
+        "notes": "읽기 전용 모드 차단, HTML DOMPurify 정제, 매크로/OLE 미실행 원칙"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-061",
+        "CORE-062",
+        "CORE-063",
+        "CORE-064",
+        "CORE-065",
+        "CORE-066",
+        "CORE-067",
+        "CORE-068",
+        "CORE-069",
+        "CORE-070"
+      ]
+    },
+    {
+      "groupId": "CORE-G08",
+      "product": "CORE",
+      "name": "공동편집과 동기화",
+      "idRange": "CORE-071~080",
+      "priority": "P2",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "협업 포트; CRDT/OT는 엔진 능력 확인 후 선택",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "extend-engine",
+      "status": "proposed",
+      "axes": {
+        "read": false,
+        "edit": false,
+        "write": false,
+        "render": false,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [],
+        "notes": "실시간 공동편집(Yjs/Yrs)은 P2 범위"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-071",
+        "CORE-072",
+        "CORE-073",
+        "CORE-074",
+        "CORE-075",
+        "CORE-076",
+        "CORE-077",
+        "CORE-078",
+        "CORE-079",
+        "CORE-080"
+      ]
+    },
+    {
+      "groupId": "CORE-G09",
+      "product": "CORE",
+      "name": "출력·접근성·환경",
+      "idRange": "CORE-081~090",
+      "priority": "P1",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "렌더러·PDF·플랫폼 계약",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "implemented",
+      "axes": {
+        "read": true,
+        "edit": false,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "src/styles/office.css",
+          "src/adapters/office/kimjungchulFontProvider.ts"
+        ],
+        "notes": "김정철서체 기본 글꼴, .hanabok-office-root 스타일 격리, 웹/Windows WebView2 공용 구조"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-081",
+        "CORE-082",
+        "CORE-083",
+        "CORE-084",
+        "CORE-085",
+        "CORE-086",
+        "CORE-087",
+        "CORE-088",
+        "CORE-089",
+        "CORE-090"
+      ]
+    },
+    {
+      "groupId": "CORE-G10",
+      "product": "CORE",
+      "name": "검증 및 성능 인프라",
+      "idRange": "CORE-091~100",
+      "priority": "P0",
+      "references": [
+        "S1",
+        "S2",
+        "H1",
+        "S4"
+      ],
+      "ooxmlHints": "Open XML SDK,ECMA-376,제품 CI",
+      "engine": "@hanabok/office@0.1.0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "axes": {
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
+        "verified": false
+      },
+      "evidence": {
+        "sdkCommands": [],
+        "hanabokFiles": [
+          "specs/contract.schema.json",
+          "verification/validate-contracts.mjs",
+          "verification/ooxml-inspector.mjs",
+          "tests/compatibility-verification.test.mjs"
+        ],
+        "notes": "계약 스키마 검증기·capabilities.json 무결성·OOXML 패키지 검증기 구축"
+      },
+      "featureCount": 10,
+      "featureIds": [
+        "CORE-091",
+        "CORE-092",
+        "CORE-093",
+        "CORE-094",
+        "CORE-095",
+        "CORE-096",
+        "CORE-097",
+        "CORE-098",
+        "CORE-099",
+        "CORE-100"
+      ]
+    }
+  ]
+}

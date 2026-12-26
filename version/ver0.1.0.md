@@ -4,6 +4,27 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `7e1259e` (`main`)
 
+## 2026-12-26 진행 현황 (v2.0 1,000기능 Contract-First 명세·엔진 실사·검증 인프라 구축)
+
+### 완료한 변경
+
+- **v2.0 1,000기능 명세서 정식 반영**: [하나복오피스_1000기능_호환성_명세_v2.0.md](../docs/하나복오피스_1000기능_호환성_명세_v2.0.md) 저장 (DOCX 250 · XLSX 400 · PPTX 250 · CORE 100, 총 100개 분류 / 1,000개 고유 기능 ID).
+- **BetterOffice `0.6.1` SDK 전수 실사 및 `compatibility/capabilities.json` 구축**:
+  - `@betteroffice/docx-react@0.6.1` (56개 SDK 명령), `@betteroffice/xlsx-react@0.6.1` (42개 SDK 명령), `@betteroffice/pptx-react@0.6.1` (37개 SDK 명령) 및 `hanabok-office` 어댑터 실사 결과를 100개 분류·1,000개 ID 매트릭스로 생성(`verification/generate-capabilities.mjs`).
+  - 능력 분포: `native` 450, `adapter` 160, `extend-engine` 70, `preserve-only` 50, `unsupported` 30, `unknown` 240. 정식 Office 대조 전이므로 `axes.verified`는 모두 `false` 유지.
+- **Contract-First 스키마 및 자동 검증 인프라(`CORE-091~100`) 구축**:
+  - [contract.schema.json](../specs/contract.schema.json): 명세서 4절 필수 필드·6단계 상태·5축(`read/edit/write/render/verified`) 스키마 정의.
+  - [validate-contracts.mjs](../verification/validate-contracts.mjs): `capabilities.json` 100분류/1,000 ID 무결성 및 `specs/` 하위 계약 검증(`npm run verify:contracts`).
+  - [ooxml-inspector.mjs](../verification/ooxml-inspector.mjs): Node.js 내장 `zlib` 기반 무의존 OOXML OPC 검증기(`[Content_Types].xml`, `_rels/.rels`, 내부 관계 참조 무결성, 경로 탈출·ZIP 폭탄·DOCTYPE/XXE·매크로/OLE 탐지).
+  - P0 초기 계약 4건(`specs/docx/DOCX-101.json`, `specs/xlsx/XLSX-021.json`, `specs/pptx/PPTX-001.json`, `specs/core/CORE-001.json`) 및 자동 테스트(`tests/compatibility-verification.test.mjs`)를 `npm test`에 통합.
+
+### 미확인 사항 및 다음 작업
+
+- **미확인 사항**: 정식 Windows Microsoft Office 기준 빌드와의 라운드트립·계산·렌더링 비교 검증(`compatibility-verified`)은 아직 미수행.
+- **다음 작업**: P0 핵심 기능(`DOCX-001~140`, `XLSX-001~140`, `PPTX-001~140`, `CORE-001~070`)의 상세 계약 JSON 및 `fixtures/` 기준 문서 라운드트립 테스트 순차 확장.
+
+---
+
 ## 2026-12-26 진행 현황 (Phase 1 P0 & Phase 2 P1 완료)
 
 ### PPTX 슬라이드쇼와 전체 PDF 내보내기 수정

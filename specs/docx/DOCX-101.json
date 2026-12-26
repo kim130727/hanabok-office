@@ -1,0 +1,69 @@
+{
+  "id": "DOCX-101",
+  "title": "표 삽입",
+  "scope": "DOCX 문서 내 임의 행×열(1×1~10×10) 표 생성 및 직렬화",
+  "out_of_scope": ["중첩 표 자동 병합 스타일", "엑셀 링크 표(OLE)"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.4 Tables",
+      "qnames": ["w:tbl", "w:tblPr", "w:tblGrid", "w:tr", "w:tc"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": {
+    "rows": "integer (1..10)",
+    "columns": "integer (1..10)",
+    "selection": "valid editable caret inside body"
+  },
+  "require": [
+    "rows >= 1 && rows <= 10",
+    "columns >= 1 && columns <= 10",
+    "edit_permission"
+  ],
+  "behavior": [
+    "invoke BetterOffice insertTable({ rows, columns })",
+    "create w:tbl with exact row and column cell grid"
+  ],
+  "ensure": [
+    "inserted_table_has_exact_dimensions",
+    "saved_docx_passes_opc_integrity_check",
+    "undo_restores_prior_document_state"
+  ],
+  "failures": {
+    "invalid_dimensions": "no_mutation",
+    "readonly_mode": "blocked_by_ribbon_and_adapter"
+  },
+  "io": {
+    "formats": [".docx"],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve w:tbl structure and cell text across open/save/reopen"
+  },
+  "tests": [
+    "insert_variable_table_2x2_3x3_4x4",
+    "ooxml_opc_integrity_check_on_generated_docx",
+    "readonly_mode_blocks_insertTable"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.16.2",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/DocxEditorPanel.tsx",
+      "src/adapters/office/ribbonCommands.ts",
+      "src/adapters/office/docxPresets.ts"
+    ],
+    "testFiles": ["tests/compatibility-verification.test.mjs"],
+    "notes": "가변 표 삽입 팝오버 및 OPC 무결성 테스트 완료. 정식 MS Word 비교 검증 대기."
+  }
+}

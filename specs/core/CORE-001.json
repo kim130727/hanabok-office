@@ -1,0 +1,62 @@
+{
+  "id": "CORE-001",
+  "title": "OPC 패키지 검증",
+  "scope": "OOXML(.docx/.xlsx/.pptx) ZIP 패키지의 [Content_Types].xml, _rels/.rels 및 내부 관계 무결성·보안 검증",
+  "out_of_scope": ["암호화된 OLE 컨테이너 복호화"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 Open Packaging Conventions",
+      "qnames": ["Types", "Relationships", "Relationship"],
+      "parts": ["[Content_Types].xml", "_rels/.rels"]
+    }
+  ],
+  "input": {
+    "buffer": "Uint8Array | Buffer of OOXML ZIP package",
+    "expectedFormat": "optional 'docx' | 'xlsx' | 'pptx'"
+  },
+  "require": ["valid_zip_structure", "no_path_traversal", "within_zip_bomb_limits"],
+  "behavior": [
+    "parse ZIP central directory safely",
+    "reject path traversal and excessive decompression ratios",
+    "verify [Content_Types].xml, _rels/.rels, and all internal .rels targets",
+    "flag VBA macros and OLE embeddings"
+  ],
+  "ensure": [
+    "valid_ooxml_returns_ok_true_with_zero_dangling_targets",
+    "corrupt_or_malicious_zip_rejected_without_crash"
+  ],
+  "failures": {
+    "invalid_zip": "throws INVALID_ZIP",
+    "path_traversal": "throws ZIP_PATH_TRAVERSAL",
+    "dangling_relationship": "returns ok=false with DANGLING_REL error"
+  },
+  "io": {
+    "formats": [".docx", ".xlsx", ".pptx"],
+    "import": true,
+    "export": false,
+    "roundtrip": "validates output of every OOXML round-trip test"
+  },
+  "tests": [
+    "valid_docx_xlsx_pptx_pass_opc_inspection",
+    "corrupt_buffer_throws_INVALID_ZIP",
+    "path_traversal_entry_throws_ZIP_PATH_TRAVERSAL"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["verification/ooxml-inspector.mjs"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"],
+    "notes": "Node.js 내장 zlib 기반 무의존 OPC 검증기 구축 및 자동 테스트 통과."
+  }
+}

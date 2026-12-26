@@ -47,6 +47,7 @@ npm pack --dry-run
 - `docs/하나복오피스_개발_지침.md`: 하나복오피스 첫 개발 지침
 - `docs/오피스_어댑터와_명령_설계.md`: Office Adapter 및 명령 계층 설계
 - `docs/오픈소스_참조와_라이선스.md`: 오픈소스 라이선스 및 채택 기준
+- `docs/하나복오피스_1000기능_호환성_명세_v2.0.md`: MS Office 1,000개 호환 기능 Contract-First 명세서 (`compatibility/capabilities.json`, `specs/`, `verification/`와 연동)
 
 ## 5. 개발 진행 현황 기록
 
