@@ -1101,3 +1101,50 @@ test("PPTX serializes line shape, slideMaster/slideLayout parts, and native OOXM
   assert.match(chartXml, /<c:barChart>/);
   assert.match(chartXml, /선교부/);
 });
+
+test("PPTX aligns, distributes, snaps boxes and emits slideNumber field (PPTX-031/171)", async () => {
+  const { alignAndDistributeBoxes } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+
+  const boxes = [
+    { id: "a", x: 10, y: 20, w: 100, h: 40 },
+    { id: "b", x: 250, y: 50, w: 100, h: 40 },
+    { id: "c", x: 410, y: 80, w: 100, h: 40 },
+  ];
+  const alignedLeft = alignAndDistributeBoxes(boxes, "alignLeft", 10);
+  assert.deepEqual(alignedLeft.map((b) => b.x), [10, 10, 10]);
+
+  const distH = alignAndDistributeBoxes(boxes, "distributeHorizontal");
+  assert.equal(distH[0].x, 10);
+  assert.equal(distH[1].x, 210);
+  assert.equal(distH[2].x, 410);
+
+  const deck = await buildPptxPresetBytes("hanabok-navy", "슬라이드 번호 검증");
+  const rep = inspectOoxmlPackage(deck, "pptx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("ppt/slides/slide2.xml") ?? "", /type="slidenum"/);
+});
+
+test("XLSX appends dynamic array _xlfn.UNIQUE column and DOCX audits OMML math elements (XLSX-221/DOCX-231)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const { auditDocxStructure } = await importTsModule("src/adapters/office/docxStats.ts");
+
+  const csv = "부서,금액\n선교부,100\n교육부,200\n선교부,300";
+  const initial = await importCsvIntoXlsx(null, csv, "고유목록");
+  const withUnique = await transformXlsxWorkbook(initial, { kind: "appendUniqueListColumn", sourceCol: 1 });
+  const rep = inspectOoxmlPackage(withUnique, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("xl/worksheets/sheet1.xml") ?? "", /_xlfn\.UNIQUE\(A2:A4\)/);
+  const calc = compareXlsxCalculations(withUnique, [{ cell: "C2", expectedValue: "선교부" }]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+
+  const mathDocx = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml": "<w:document><w:body><w:p><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:p></w:body></w:document>",
+  });
+  const audit = await auditDocxStructure(new Uint8Array(mathDocx));
+  assert.equal(audit.oMathCount, 1);
+});

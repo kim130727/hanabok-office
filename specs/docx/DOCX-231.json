@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-231",
+  "title": "특수 문서 요소(OMML 수식·워터마크) 감사 및 안전 보존",
+  "scope": "DOCX 본문의 OMML 수식(<m:oMath>) 개수를 감사하고 리본 워터마크 명령 및 OLE 비실행 보존 원칙을 검증",
+  "out_of_scope": ["OMML 수식 시각 편집기", "ActiveX/OLE 실행"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §22.1 Office Math (m:oMath)",
+      "qnames": ["m:oMath"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count m:oMath elements without executing embedded objects"],
+  "ensure": ["accurate_omml_count_returned"],
+  "failures": { "no_math": "return_zero" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve-only for OMML/OLE" },
+  "tests": ["xlsx_appends_dynamic_array_unique_column_and_docx_audits_omml"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

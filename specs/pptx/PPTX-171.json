@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-171",
+  "title": "슬라이드 번호 필드 삽입 (a:fld type=\"slidenum\")",
+  "scope": "하나복 네이비 프리셋 본문 슬라이드에 슬라이드 번호 필드(<a:fld type=\"slidenum\">)를 직렬화하고 검증",
+  "out_of_scope": ["슬라이드 마스터 바닥글 일괄 대화상자 UI"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §21.1.2.2.4 fld (slidenum)",
+      "qnames": ["a:fld"],
+      "parts": ["ppt/slides/slide2.xml"]
+    }
+  ],
+  "input": { "preset": "hanabok-navy" },
+  "require": ["valid_pptx_preset"],
+  "behavior": ["emit slideNumber field in slide2.xml"],
+  "ensure": ["slide2_contains_slidenum_field", "opc_integrity_passes"],
+  "failures": { "omitted_slide_number": "preserve_valid_slide" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve slide number field" },
+  "tests": ["pptx_aligns_distributes_snaps_boxes_and_emits_slide_numbers"],
+  "evidence": {
+    "engineVersion": "pptxgenjs@4.x + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

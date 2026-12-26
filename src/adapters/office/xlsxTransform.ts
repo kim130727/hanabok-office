@@ -45,6 +45,7 @@ export type XlsxTransformAction =
   | { kind: "groupDetailRows"; startRow?: number; endRow?: number }
   | { kind: "appendVarianceCheckColumn"; actualCol?: number; budgetCol?: number }
   | { kind: "fillDownColumn"; colIndex?: number }
+  | { kind: "appendUniqueListColumn"; sourceCol?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -713,6 +714,36 @@ export async function transformXlsxWorkbook(
       const target = ws.getRow(r).getCell(colIndex);
       if (target.value === null || target.value === undefined || String(target.value).trim() === "") {
         target.value = seedVal;
+      }
+    }
+  } else if (action.kind === "appendUniqueListColumn") {
+    const sourceCol = Math.max(1, action.sourceCol ?? 1);
+    const targetCol = Math.max(sourceCol + 1, (ws.columnCount || sourceCol) + 1);
+    const srcLetter = colIndexToLetter(sourceCol);
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    const seen = new Set<string>();
+    const uniques: string[] = [];
+    for (let r = 2; r <= lastRow; r++) {
+      const v = String(comparableCellValue(ws.getRow(r).getCell(sourceCol).value)).trim();
+      if (v && !seen.has(v)) {
+        seen.add(v);
+        uniques.push(v);
+      }
+    }
+    const hdr = ws.getRow(1).getCell(targetCol);
+    hdr.value = "고유목록";
+    hdr.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    if (uniques.length > 0) {
+      const firstCell = ws.getRow(2).getCell(targetCol);
+      firstCell.value = {
+        formula: `_xlfn.UNIQUE(${srcLetter}2:${srcLetter}${lastRow})`,
+        result: uniques[0],
+      };
+      firstCell.font = { name: "KimjungchulGothic", size: 11 };
+      for (let i = 1; i < uniques.length; i++) {
+        const spillCell = ws.getRow(2 + i).getCell(targetCol);
+        spillCell.value = uniques[i];
+        spillCell.font = { name: "KimjungchulGothic", size: 11 };
       }
     }
   } else if (action.kind === "pageSetup") {

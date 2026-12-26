@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `1faf768` (`main`)
+- **개발 기준 커밋**: `f9c118c` (`main`)
+
+## 2026-12-27 진행 현황 (90% 돌파 · P0 100% 단위 검증 달성: PPTX 정렬/배분·슬라이드 번호, XLSX UNIQUE, DOCX OMML 감사)
+
+### 완료한 변경
+
+- **PPTX 개체 정렬·균등 배분·스냅 및 슬라이드 번호 필드 (`PPTX-031/171`)**:
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts): 좌/중/우·상/중/하 정렬, 가로/세로 균등 배분, 격자 스냅 좌표를 계산하는 `alignAndDistributeBoxes` 구현으로 **전체 P0 분류(43개 · 430개 기능) 100% `unit-tested` 달성**.
+  - [pptxPresets.ts](../src/adapters/office/pptxPresets.ts): `hanabok-navy` 본문 슬라이드에 `<a:fld type="slidenum">` 슬라이드 번호 필드 추가.
+- **XLSX 동적 배열 `_xlfn.UNIQUE` 및 DOCX OMML 수식 감사 (`XLSX-221`, `DOCX-231`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts): Excel 365 표준 `_xlfn.UNIQUE(...)` 고유 목록 열 생성기(`appendUniqueListColumn`) 추가 및 오라클 검증.
+  - [docxStats.ts](../src/adapters/office/docxStats.ts): `<m:oMath>` 수식 요소 감사(`oMathCount`) 추가.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 4건 추가(`PPTX-031`, `PPTX-171`, `XLSX-221`, `DOCX-231` → 총 **118건**), `PPTX-G04/18`, `XLSX-G23`, `DOCX-G24` 4개 분류를 `unit-tested`로 승격(**구현·검증률 90.0%** · `unit-tested` **900** / `proposed` **100**), 자동 테스트 **71건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (86% 돌파: DOCX 문단 흐름·각주, PPTX 선·마스터·네이티브 차트)
 

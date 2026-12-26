@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-221",
+  "title": "동적 배열 수식 (_xlfn.UNIQUE 고유 목록 추출)",
+  "scope": "지정 열에서 중복 없는 고유 항목 목록을 Excel 365 표준 접두사 _xlfn.UNIQUE(...) 수식과 캐시 결과로 직렬화",
+  "out_of_scope": ["실시간 다차원 동적 스필 충돌(#SPILL!) 재계산 UI"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "MS-XLSX Dynamic Array Functions (_xlfn.UNIQUE)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "sourceCol": "number (1-based)" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["deduplicate column values", "emit _xlfn.UNIQUE(range) formula with cached spill values"],
+  "ensure": ["unique_formula_and_values_match_oracle", "opc_integrity_passes"],
+  "failures": { "empty_column": "emit_header_only_safely" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve _xlfn.UNIQUE formula" },
+  "tests": ["xlsx_appends_dynamic_array_unique_column_and_docx_audits_omml"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

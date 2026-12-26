@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-031",
+  "title": "슬라이드 개체 정렬·균등 배분 및 격자 스냅",
+  "scope": "다중 슬라이드 개체의 좌/중/우·상/중/하 정렬, 가로/세로 균등 배분, 격자 스냅 좌표를 결정적으로 산출하는 alignAndDistributeBoxes 검증",
+  "out_of_scope": ["실시간 캔버스 자석 가이드선 오버레이 렌더링"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §20.1.7.6 xfrm (Object Alignment & Distribution)",
+      "qnames": ["a:xfrm", "a:off", "a:ext"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "boxes": "SlideBoxRect[]", "mode": "SlideAlignMode", "snapGrid": "number" },
+  "require": ["valid_box_rects"],
+  "behavior": ["align left/center/right/top/middle/bottom", "distribute horizontal/vertical evenly", "snap to grid"],
+  "ensure": ["deterministic_coordinates_and_equal_gaps", "input_array_not_mutated"],
+  "failures": { "empty_boxes": "return_empty_array" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "pure geometry layout" },
+  "tests": ["pptx_aligns_distributes_snaps_boxes_and_emits_slide_numbers"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

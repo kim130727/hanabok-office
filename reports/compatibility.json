@@ -4,16 +4,16 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 114,
-  "implementationRate": 86,
+  "contractCount": 118,
+  "implementationRate": 90,
   "verificationRate": 0,
   "counts": {
-    "implemented": 860,
-    "unitTested": 860,
+    "implemented": 900,
+    "unitTested": 900,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
-    "preserveOnly": 40
+    "preserveOnly": 30
   },
   "byProduct": {
     "DOCX": 250,
@@ -29,14 +29,13 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 30,
-    "adapter": 460,
-    "preserve-only": 40,
-    "unknown": 30,
-    "unsupported": 30
+    "adapter": 500,
+    "unsupported": 30,
+    "preserve-only": 30
   },
   "byStatus": {
-    "unit-tested": 860,
-    "proposed": 140
+    "unit-tested": 900,
+    "proposed": 100
   },
   "contracts": [
     {
@@ -320,6 +319,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-231",
+      "title": "특수 문서 요소(OMML 수식·워터마크) 감사 및 안전 보존",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-246",
       "title": "단어 수",
       "priority": "P1",
@@ -380,6 +387,14 @@
       "title": "슬라이드 개체 위치·크기 변환 (a:xfrm / a:off / a:ext)",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-031",
+      "title": "슬라이드 개체 정렬·균등 배분 및 격자 스냅",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
@@ -482,6 +497,14 @@
     {
       "id": "PPTX-161",
       "title": "슬라이드 네이티브 OOXML 차트 삽입 (ppt/charts/chart1.xml)",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-171",
+      "title": "슬라이드 번호 필드 삽입 (a:fld type=\"slidenum\")",
       "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
@@ -763,6 +786,14 @@
       "id": "XLSX-211",
       "title": "정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR)",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-221",
+      "title": "동적 배열 수식 (_xlfn.UNIQUE 고유 목록 추출)",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

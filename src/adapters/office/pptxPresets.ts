@@ -32,6 +32,7 @@ export async function buildPptxPresetBytes(
     title: string;
     addSlide(): {
       background?: { color: string };
+      slideNumber?: Record<string, unknown>;
       addText(text: string, opts: Record<string, unknown>): void;
       addNotes(notes: string): void;
       addShape(shapeName: string, opts: Record<string, unknown>): void;
@@ -77,6 +78,7 @@ export async function buildPptxPresetBytes(
 
     const s2 = pptx.addSlide();
     s2.background = { color: "FFFFFF" };
+    s2.slideNumber = { x: 9.1, y: 5.2, fontFace: FONT, fontSize: 10, color: "64748B" };
     s2.addShape("rect", {
       x: 0.6,
       y: 1.15,
@@ -249,6 +251,7 @@ export async function buildPptxChartSlideBytes(
     title: string;
     addSlide(): {
       background?: { color: string };
+      slideNumber?: Record<string, unknown>;
       addText(text: string, opts: Record<string, unknown>): void;
       addChart(type: string, data: Array<{ name: string; labels: string[]; values: number[] }>, opts: Record<string, unknown>): void;
     };

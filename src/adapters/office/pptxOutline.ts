@@ -537,3 +537,92 @@ export async function extractPptxHyperlinks(pptxBytes: Uint8Array): Promise<Pptx
   }
   return out;
 }
+
+export interface SlideBoxRect {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export type SlideAlignMode =
+  | "alignLeft"
+  | "alignCenterX"
+  | "alignRight"
+  | "alignTop"
+  | "alignMiddleY"
+  | "alignBottom"
+  | "distributeHorizontal"
+  | "distributeVertical";
+
+/**
+ * 슬라이드 다중 개체 정렬·균등 배분 및 격자 스냅 좌표를 계산한다 (PPTX-031).
+ */
+export function alignAndDistributeBoxes(
+  boxes: readonly SlideBoxRect[],
+  mode: SlideAlignMode,
+  snapGrid = 0,
+): SlideBoxRect[] {
+  if (boxes.length === 0) return [];
+  const snap = (v: number) => (snapGrid > 0 ? Math.round(v / snapGrid) * snapGrid : Math.round(v * 100) / 100);
+  const cloned = boxes.map((b) => ({ ...b }));
+
+  if (mode === "alignLeft") {
+    const minX = Math.min(...cloned.map((b) => b.x));
+    return cloned.map((b) => ({ ...b, x: snap(minX) }));
+  }
+  if (mode === "alignRight") {
+    const maxR = Math.max(...cloned.map((b) => b.x + b.w));
+    return cloned.map((b) => ({ ...b, x: snap(maxR - b.w) }));
+  }
+  if (mode === "alignCenterX") {
+    const minX = Math.min(...cloned.map((b) => b.x));
+    const maxR = Math.max(...cloned.map((b) => b.x + b.w));
+    const mid = (minX + maxR) / 2;
+    return cloned.map((b) => ({ ...b, x: snap(mid - b.w / 2) }));
+  }
+  if (mode === "alignTop") {
+    const minY = Math.min(...cloned.map((b) => b.y));
+    return cloned.map((b) => ({ ...b, y: snap(minY) }));
+  }
+  if (mode === "alignBottom") {
+    const maxB = Math.max(...cloned.map((b) => b.y + b.h));
+    return cloned.map((b) => ({ ...b, y: snap(maxB - b.h) }));
+  }
+  if (mode === "alignMiddleY") {
+    const minY = Math.min(...cloned.map((b) => b.y));
+    const maxB = Math.max(...cloned.map((b) => b.y + b.h));
+    const mid = (minY + maxB) / 2;
+    return cloned.map((b) => ({ ...b, y: snap(mid - b.h / 2) }));
+  }
+  if (mode === "distributeHorizontal" && cloned.length >= 3) {
+    const sorted = [...cloned].sort((a, b) => a.x - b.x);
+    const left = sorted[0].x;
+    const right = sorted[sorted.length - 1].x + sorted[sorted.length - 1].w;
+    const totalW = sorted.reduce((acc, b) => acc + b.w, 0);
+    const gap = (right - left - totalW) / (sorted.length - 1);
+    let cursor = left;
+    const byId = new Map<string, number>();
+    for (const b of sorted) {
+      byId.set(b.id, snap(cursor));
+      cursor += b.w + gap;
+    }
+    return cloned.map((b) => ({ ...b, x: byId.get(b.id) ?? b.x }));
+  }
+  if (mode === "distributeVertical" && cloned.length >= 3) {
+    const sorted = [...cloned].sort((a, b) => a.y - b.y);
+    const top = sorted[0].y;
+    const bottom = sorted[sorted.length - 1].y + sorted[sorted.length - 1].h;
+    const totalH = sorted.reduce((acc, b) => acc + b.h, 0);
+    const gap = (bottom - top - totalH) / (sorted.length - 1);
+    let cursor = top;
+    const byId = new Map<string, number>();
+    for (const b of sorted) {
+      byId.set(b.id, snap(cursor));
+      cursor += b.h + gap;
+    }
+    return cloned.map((b) => ({ ...b, y: byId.get(b.id) ?? b.y }));
+  }
+  return cloned.map((b) => ({ ...b, x: snap(b.x), y: snap(b.y) }));
+}
