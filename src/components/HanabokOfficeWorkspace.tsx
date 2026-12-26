@@ -170,6 +170,8 @@ export function HanabokOfficeWorkspace({
   const [newDocxPreset, setNewDocxPreset] = useState<DocxPresetKey>("blank");
   const [newDocxHeaderFooter, setNewDocxHeaderFooter] = useState(true);
   const [newDocxColumns, setNewDocxColumns] = useState<1 | 2 | 3>(1);
+  const [newDocxOrientation, setNewDocxOrientation] = useState<"portrait" | "landscape">("portrait");
+  const [newDocxMargins, setNewDocxMargins] = useState<"normal" | "narrow" | "wide">("normal");
   const [newPptxPreset, setNewPptxPreset] = useState<PptxPresetKey>("blank-16x9");
   const [newVisibility, setNewVisibility] = useState<"PRIVATE" | "DEPARTMENT" | "OFFICIAL">("PRIVATE");
   const [newContent, setNewContent] = useState("");
@@ -308,15 +310,21 @@ export function HanabokOfficeWorkspace({
       });
       if (
         newDocType === "DOCX" &&
-        (newDocxPreset !== "blank" || newDocxHeaderFooter || newDocxColumns > 1)
+        (newDocxPreset !== "blank" ||
+          newDocxHeaderFooter ||
+          newDocxColumns > 1 ||
+          newDocxOrientation !== "portrait" ||
+          newDocxMargins !== "normal")
       ) {
         const presetBytes = await buildDocxPresetBytes(newDocxPreset, trimmedTitle, {
           includeHeaderFooter: newDocxHeaderFooter,
           columns: newDocxColumns,
+          orientation: newDocxOrientation,
+          margins: newDocxMargins,
         });
         await api.saveDocumentBytes(res.document.id, presetBytes, {
           expectedEtag: res.document.remote_etag,
-          note: `DOCX 양식 프리셋(${newDocxPreset}, ${newDocxColumns}단) 적용`,
+          note: `DOCX 양식 프리셋(${newDocxPreset}, ${newDocxColumns}단, ${newDocxOrientation === "landscape" ? "가로" : "세로"}) 적용`,
         });
       } else if (newDocType === "PPTX" && newPptxPreset !== "blank-16x9") {
         const presetBytes = await buildPptxPresetBytes(newPptxPreset, trimmedTitle);
@@ -330,6 +338,8 @@ export function HanabokOfficeWorkspace({
       setNewContent("");
       setNewDocxPreset("blank");
       setNewDocxColumns(1);
+      setNewDocxOrientation("portrait");
+      setNewDocxMargins("normal");
       setNewPptxPreset("blank-16x9");
       await refreshDocuments();
       await handleOpenDoc(res.document.id);
@@ -1479,6 +1489,29 @@ export function HanabokOfficeWorkspace({
                           <option value={1}>1단 (기본)</option>
                           <option value={2}>2단 (주보·소식지)</option>
                           <option value={3}>3단</option>
+                        </select>
+                      </label>
+                      <label className="inline-flex items-center gap-1.5">
+                        <span>용지:</span>
+                        <select
+                          value={newDocxOrientation}
+                          onChange={(e) => setNewDocxOrientation(e.target.value as "portrait" | "landscape")}
+                          className="px-2 py-0.5 rounded border border-slate-300 bg-white text-xs"
+                        >
+                          <option value="portrait">세로</option>
+                          <option value="landscape">가로</option>
+                        </select>
+                      </label>
+                      <label className="inline-flex items-center gap-1.5">
+                        <span>여백:</span>
+                        <select
+                          value={newDocxMargins}
+                          onChange={(e) => setNewDocxMargins(e.target.value as "normal" | "narrow" | "wide")}
+                          className="px-2 py-0.5 rounded border border-slate-300 bg-white text-xs"
+                        >
+                          <option value="normal">보통</option>
+                          <option value="narrow">좁게</option>
+                          <option value="wide">넓게</option>
                         </select>
                       </label>
                     </div>

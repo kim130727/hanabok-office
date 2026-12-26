@@ -1424,3 +1424,17 @@ test("End-to-end DOCX comments/track-changes/OMML, PPTX aligned shapes, and Base
   const pptxBuf = Buffer.from(await pptx.write({ outputType: "uint8array" }));
   assert.equal(compareOoxmlRoundTrip(pptxBuf, pptxBuf, { expectedFormat: "pptx" }).ok, true);
 });
+
+test("DOCX serializes Korean characterSpacing (w:spacing) and horizontal scale (w:w) cleanly (DOCX-021)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("official", "자간 장평 공문서", {
+    characterSpacing: 24,
+    scale: 95,
+  });
+  const rt = compareOoxmlRoundTrip(Buffer.from(bytes), Buffer.from(bytes), { expectedFormat: "docx" });
+  assert.equal(rt.ok, true, rt.errors.join("\n"));
+  const rep = inspectOoxmlPackage(bytes, "docx");
+  const xml = rep.readPartText("word/document.xml") ?? "";
+  assert.match(xml, /<w:spacing\b[^>]*w:val="24"/);
+  assert.match(xml, /<w:w\b[^>]*w:val="95"/);
+});

@@ -37,6 +37,10 @@ export interface DocxPresetOptions {
   margins?: "normal" | "narrow" | "wide";
   /** 첫 문단에 첨부할 각주 텍스트 (DOCX-171) */
   footnoteText?: string;
+  /** 한글 자간(twips, 예: 20 = 1pt, DOCX-021) */
+  characterSpacing?: number;
+  /** 장평(%, 예: 95 = 95%, DOCX-022) */
+  scale?: number;
 }
 
 export async function buildDocxPresetBytes(
@@ -74,6 +78,8 @@ export async function buildDocxPresetBytes(
       spaceAfter?: number;
       heading?: (typeof HeadingLevel)[keyof typeof HeadingLevel];
       bulletLevel?: number;
+      characterSpacing?: number;
+      scale?: number;
     } = {},
   ) =>
     new Paragraph({
@@ -89,6 +95,10 @@ export async function buildDocxPresetBytes(
           bold: opts.bold,
           size: opts.size ?? 22,
           font: FONT,
+          ...(opts.characterSpacing ?? options.characterSpacing
+            ? { characterSpacing: opts.characterSpacing ?? options.characterSpacing }
+            : {}),
+          ...(opts.scale ?? options.scale ? { scale: opts.scale ?? options.scale } : {}),
         }),
       ],
     });
@@ -115,7 +125,7 @@ export async function buildDocxPresetBytes(
 
   if (preset === "official") {
     children = [
-      p("하나님나라복음 DNA NETWORK", { bold: true, size: 28, align: AlignmentType.CENTER, spaceAfter: 200 }),
+      p("하나님나라복음 DNA NETWORK", { bold: true, size: 28, align: AlignmentType.CENTER, spaceAfter: 200, characterSpacing: 20 }),
       new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         rows: [

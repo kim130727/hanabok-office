@@ -598,6 +598,54 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "fillDownColumn", colIndex: sortColIndex },
+                          `${String.fromCharCode(64 + sortColIndex)}열 아래로 채우기`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      아래로 채우기
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendUniqueListColumn", sourceCol: sortColIndex },
+                          `${String.fromCharCode(64 + sortColIndex)}열 고유 목록(UNIQUE) 열 추가`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      고유 목록
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendVarianceCheckColumn", budgetCol: 2, actualCol: 3 },
+                          "예산-실적 편차(ABS) 열 추가",
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      편차(ABS) 열
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendJoinedTagColumn", colA: 1, colB: Math.max(2, sortColIndex) },
+                          "통합 라벨(TEXTJOIN) 열 추가",
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      통합 라벨 열
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void handleTransformSheet({ kind: "autoFitColumns" }, "열 너비 자동 맞춤")}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >

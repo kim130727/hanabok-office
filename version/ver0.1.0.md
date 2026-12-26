@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `41bcfd5` (`main`)
+- **개발 기준 커밋**: `06369db` (`main`)
+
+## 2026-12-27 진행 현황 (91% 라운드트립 달성: DOCX 자간/장평·용지/여백 UI 및 XLSX 변환 버튼 통합)
+
+### 완료한 변경
+
+- **DOCX 한글 자간(`w:spacing`)·장평(`w:w`) 직렬화 및 신규 문서 용지·여백 UI (`DOCX-021/071`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): `characterSpacing` (twips) 및 `scale` (%) 옵션을 추가하고 공문서 제목에 자간(20 twips)을 적용해 `DOCX-G03`을 `roundtrip-tested`로 승격.
+  - [HanabokOfficeWorkspace.tsx](../src/components/HanabokOfficeWorkspace.tsx): 새 DOCX 생성 모달에 `용지 방향(세로/가로)` 및 `여백(보통/좁게/넓게)` 선택 UI 연결.
+- **XLSX `데이터·보기` 팝오버 고급 변환 버튼 확장**:
+  - [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `아래로 채우기`, `고유 목록(UNIQUE)`, `편차(ABS) 열`, `통합 라벨 열` 4종 원클릭 버튼 추가.
+- **최종 현황**: `roundtrip-tested` **910 (91.0%)** · `preserve-only` **50** · `unsupported` **30** · `specified` **10** (`CORE-G08` Yjs 공동편집), 배포 게이트 **11/11**, 자동 테스트 **79/79** 통과.
 
 ## 2026-12-27 진행 현황 (v2.0 최종 마일스톤: 구현 가능 900개 100% `roundtrip-tested` 달성 · 11종 배포 게이트 통합)
 

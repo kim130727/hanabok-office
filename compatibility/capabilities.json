@@ -25,16 +25,16 @@
     },
     "byCapability": {
       "native": 410,
-      "extend-engine": 30,
-      "adapter": 500,
+      "adapter": 510,
+      "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 900,
-      "specified": 20,
+      "roundtrip-tested": 910,
       "preserve-only": 50,
-      "unsupported": 30
+      "unsupported": 30,
+      "specified": 10
     }
   },
   "groups": [
@@ -161,12 +161,12 @@
       ],
       "ooxmlHints": "w:rPr,w:lang,w:themeFontLang",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "extend-engine",
-      "status": "specified",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": true,
         "verified": false
       },
@@ -176,9 +176,10 @@
           "setRtl"
         ],
         "hanabokFiles": [
-          "src/adapters/office/kimjungchulFontProvider.ts"
+          "src/adapters/office/kimjungchulFontProvider.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "고급 한글 조판(자간/장평/금칙/루비 등) 엔진 확장 계약(DOCX-021) 명시 완료"
+        "notes": "한글 자간(w:spacing)·장평(w:w) 직렬화 및 라운드트립 검증(DOCX-021) 완료"
       },
       "featureCount": 10,
       "featureIds": [

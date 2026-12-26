@@ -5,11 +5,11 @@
   "totalGroups": 100,
   "totalFeatures": 1000,
   "contractCount": 128,
-  "implementationRate": 90,
+  "implementationRate": 91,
   "verificationRate": 0,
   "counts": {
-    "implemented": 900,
-    "roundtripTested": 900,
+    "implemented": 910,
+    "roundtripTested": 910,
     "unitTested": 0,
     "compatibilityVerified": 0,
     "untested": 1000,
@@ -29,16 +29,16 @@
   },
   "byCapability": {
     "native": 410,
-    "extend-engine": 30,
-    "adapter": 500,
+    "adapter": 510,
+    "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 900,
-    "specified": 20,
+    "roundtrip-tested": 910,
     "preserve-only": 50,
-    "unsupported": 30
+    "unsupported": 30,
+    "specified": 10
   },
   "contracts": [
     {
@@ -163,10 +163,10 @@
     },
     {
       "id": "DOCX-021",
-      "title": "고급 문자 및 한글 조판 (자간·장평·루비·금칙)",
+      "title": "고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w)",
       "priority": "P1",
-      "capability": "extend-engine",
-      "status": "specified",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "verified": false
     },
     {
