@@ -9,6 +9,8 @@ export type XlsxTransformAction =
   | { kind: "freeze"; mode: "topRow" | "firstColumn" | "none" }
   | { kind: "autoFilter"; enabled: boolean }
   | { kind: "sortColumn"; colIndex: number; direction: "asc" | "desc"; hasHeader?: boolean }
+  | { kind: "removeDuplicates"; colIndex: number; hasHeader?: boolean }
+  | { kind: "conditionalHighlight"; rule: "negativeOrExcess" | "clear" }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -103,6 +105,53 @@ export async function transformXlsxWorkbook(
         }
         targetRow.commit();
       }
+    }
+  } else if (action.kind === "removeDuplicates") {
+    const hasHeader = action.hasHeader ?? true;
+    const startRow = hasHeader ? 2 : 1;
+    const seen = new Set<string>();
+    const rowsToRemove: number[] = [];
+    for (let r = startRow; r <= ws.rowCount; r++) {
+      const key = String(comparableCellValue(ws.getRow(r).getCell(action.colIndex).value)).trim();
+      if (!key) continue;
+      if (seen.has(key)) rowsToRemove.push(r);
+      else seen.add(key);
+    }
+    for (let i = rowsToRemove.length - 1; i >= 0; i--) {
+      ws.spliceRows(rowsToRemove[i], 1);
+    }
+  } else if (action.kind === "conditionalHighlight") {
+    if (action.rule === "clear") {
+      ws.removeConditionalFormatting({});
+    } else {
+      const lastCol = colIndexToLetter(Math.max(5, ws.columnCount || 5));
+      const lastRow = Math.max(50, ws.rowCount + 10);
+      const ref = `A2:${lastCol}${lastRow}`;
+      ws.addConditionalFormatting({
+        ref,
+        rules: [
+          {
+            type: "cellIs",
+            operator: "lessThan",
+            formulae: [0],
+            priority: 1,
+            style: {
+              fill: { type: "pattern", pattern: "solid", bgColor: { argb: "FFFEE2E2" } },
+              font: { color: { argb: "FFB91C1C" }, bold: true },
+            },
+          },
+          {
+            type: "containsText",
+            operator: "containsText",
+            text: "초과",
+            priority: 2,
+            style: {
+              fill: { type: "pattern", pattern: "solid", bgColor: { argb: "FFFEE2E2" } },
+              font: { color: { argb: "FFB91C1C" }, bold: true },
+            },
+          },
+        ],
+      });
     }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {

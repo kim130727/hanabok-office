@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-247",
+  "title": "문자 수",
+  "scope": "DOCX 본문(word/document.xml)의 공백 포함·공백 제외 유니코드 문자 수 구분 집계",
+  "out_of_scope": ["원고지 매수 환산"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "WordprocessingML w:t Unicode Codepoint Counting",
+      "qnames": ["w:p", "w:t"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count unicode codepoints with spaces and without whitespace separately"],
+  "ensure": ["charsWithSpaces >= charsWithoutSpaces > 0 for Korean fixture"],
+  "failures": { "invalid_zip": "return_zero_stats_without_crash" },
+  "io": { "formats": [".docx"], "import": true, "export": false, "roundtrip": "read-only" },
+  "tests": ["docxStats_counts_paragraphs_words_and_chars_from_golden_docx"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/components/DocxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -1,0 +1,133 @@
+/**
+ * DOCX 문서 통계 추출기 (DOCX-246 단어 수 · DOCX-247 문자 수).
+ * 외부 의존성 없이 Web Standard `DecompressionStream("deflate-raw")`로
+ * `.docx` ZIP 내부의 `word/document.xml`을 읽어 문단·단어·문자 수를 계산한다.
+ */
+
+export interface DocxTextStats {
+  paragraphs: number;
+  words: number;
+  charsWithSpaces: number;
+  charsWithoutSpaces: number;
+}
+
+function decodeXmlEntities(str: string): string {
+  return str
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+export function computeDocxStatsFromXml(documentXml: string): DocxTextStats {
+  const paragraphs: string[] = [];
+  const pRegex = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
+  let pm: RegExpExecArray | null;
+  while ((pm = pRegex.exec(documentXml)) !== null) {
+    const body = pm[1];
+    const runs: string[] = [];
+    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
+    let tm: RegExpExecArray | null;
+    while ((tm = tRegex.exec(body)) !== null) {
+      runs.push(decodeXmlEntities(tm[1]));
+    }
+    const text = runs.join("");
+    if (text.trim().length > 0) paragraphs.push(text);
+  }
+
+  const joined = paragraphs.join("\n");
+  const charsWithSpaces = [...joined.replace(/\n/g, "")].length;
+  const charsWithoutSpaces = [...joined.replace(/\s+/g, "")].length;
+  const trimmed = joined.trim();
+  const words = trimmed.length === 0 ? 0 : trimmed.split(/\s+/).filter(Boolean).length;
+
+  return {
+    paragraphs: paragraphs.length,
+    words,
+    charsWithSpaces,
+    charsWithoutSpaces,
+  };
+}
+
+async function inflateRawBytes(compressed: Uint8Array): Promise<Uint8Array> {
+  try {
+    const ds = new DecompressionStream("deflate-raw");
+    const writer = ds.writable.getWriter();
+    const copy = new Uint8Array(compressed.byteLength);
+    copy.set(compressed);
+    await writer.write(copy);
+    await writer.close();
+    const reader = ds.readable.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.byteLength;
+    }
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      out.set(c, offset);
+      offset += c.byteLength;
+    }
+    return out;
+  } catch {
+    // Node.js 20.x fallback where DecompressionStream('deflate-raw') is not yet enabled
+    const zlibName = "node:" + "zlib";
+    const zlib = (await import(/* @vite-ignore */ zlibName)) as {
+      inflateRawSync(buf: Uint8Array): Uint8Array;
+    };
+    return new Uint8Array(zlib.inflateRawSync(compressed));
+  }
+}
+
+/**
+ * `.docx` 바이너리에서 `word/document.xml`을 추출해 통계를 계산한다.
+ */
+export async function computeDocxTextStats(docxBytes: Uint8Array): Promise<DocxTextStats> {
+  const view = new DataView(docxBytes.buffer, docxBytes.byteOffset, docxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+
+  // Find EOCD signature 0x06054b50
+  const minOff = Math.max(0, docxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = docxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) {
+    return { paragraphs: 0, words: 0, charsWithSpaces: 0, charsWithoutSpaces: 0 };
+  }
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > docxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+
+    const name = decoder.decode(docxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    if (name === "word/document.xml") {
+      const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+      const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+      const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+      const raw = docxBytes.subarray(dataStart, dataStart + compSize);
+      const xmlBytes = method === 0 ? raw : await inflateRawBytes(raw);
+      return computeDocxStatsFromXml(decoder.decode(xmlBytes));
+    }
+  }
+
+  return { paragraphs: 0, words: 0, charsWithSpaces: 0, charsWithoutSpaces: 0 };
+}

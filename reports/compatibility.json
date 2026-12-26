@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 33,
-  "implementationRate": 53,
+  "contractCount": 37,
+  "implementationRate": 57,
   "verificationRate": 0,
   "counts": {
-    "implemented": 530,
-    "unitTested": 60,
+    "implemented": 570,
+    "unitTested": 120,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -27,17 +27,17 @@
     "P2": 160
   },
   "byCapability": {
-    "native": 450,
-    "extend-engine": 70,
+    "native": 440,
+    "extend-engine": 60,
+    "adapter": 200,
     "preserve-only": 50,
-    "adapter": 160,
-    "unknown": 240,
+    "unknown": 220,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 470,
-    "proposed": 470,
-    "unit-tested": 60
+    "implemented": 450,
+    "proposed": 430,
+    "unit-tested": 120
   },
   "contracts": [
     {
@@ -177,6 +177,22 @@
       "verified": false
     },
     {
+      "id": "DOCX-246",
+      "title": "단어 수",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-247",
+      "title": "문자 수",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-001",
       "title": "새 슬라이드",
       "priority": "P0",
@@ -260,6 +276,22 @@
       "id": "XLSX-251",
       "title": "오름차순 정렬",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-270",
+      "title": "중복 제거",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-281",
+      "title": "셀 값 비교",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

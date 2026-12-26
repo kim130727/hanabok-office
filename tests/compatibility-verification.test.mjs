@@ -335,3 +335,37 @@ test("PPTX presets generate valid 4:3 standard and Hanabok Navy 3-slide decks (P
   const slideParts = reportNavy.partNames.filter((n) => /^ppt\/slides\/slide\d+\.xml$/i.test(n));
   assert.equal(slideParts.length, 3);
 });
+
+test("DOCX stats extracts Korean paragraph, word, and char counts (DOCX-246/247)", async () => {
+  const { computeDocxTextStats } = await importTsModule("src/adapters/office/docxStats.ts");
+  const docxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx"));
+  const stats = await computeDocxTextStats(new Uint8Array(docxBuf));
+  assert.ok(stats.paragraphs >= 5, `Expected >=5 paragraphs, got ${stats.paragraphs}`);
+  assert.ok(stats.words >= 20, `Expected >=20 words, got ${stats.words}`);
+  assert.ok(stats.charsWithSpaces > stats.charsWithoutSpaces);
+  assert.ok(stats.charsWithoutSpaces > 50);
+});
+
+test("XLSX transform removes duplicate rows and applies conditional formatting rules (XLSX-270/281)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook, exportXlsxSheetToCsv, parseCsvRows } =
+    await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const dupCsv = "부서,금액\n선교부,100\n교육부,-50\n선교부,200\n봉사부,300";
+  const initial = await importCsvIntoXlsx(null, dupCsv, "중복테스트");
+
+  const deduped = await transformXlsxWorkbook(initial, { kind: "removeDuplicates", colIndex: 1, hasHeader: true });
+  const rows = parseCsvRows(await exportXlsxSheetToCsv(deduped, 0));
+  assert.equal(rows.length, 4, "Header + 3 unique departments expected");
+  assert.equal(rows[1][0], "선교부");
+  assert.equal(rows[2][0], "교육부");
+  assert.equal(rows[3][0], "봉사부");
+
+  const highlighted = await transformXlsxWorkbook(deduped, {
+    kind: "conditionalHighlight",
+    rule: "negativeOrExcess",
+  });
+  const report = inspectOoxmlPackage(highlighted, "xlsx");
+  assert.equal(report.ok, true, report.errors.join("\n"));
+  const sheetXml = report.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  assert.match(sheetXml, /<conditionalFormatting\b/, "XLSX-281: expected conditionalFormatting XML");
+  assert.match(sheetXml, /operator="lessThan"/, "XLSX-281: expected lessThan rule");
+});

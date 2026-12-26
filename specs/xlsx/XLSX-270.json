@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-270",
+  "title": "중복 제거",
+  "scope": "선택 열 기준으로 워크시트 중복 행을 제거하고 첫 번째 항목과 머리글 행 보존",
+  "out_of_scope": ["복합 다중 열 키 중복 제거 모달"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML Row Deduplication",
+      "qnames": ["sheetData", "row", "c"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "colIndex": "1-based column index", "hasHeader": "boolean (default true)" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["preserve header row", "keep first occurrence per key", "splice duplicate rows from bottom up"],
+  "ensure": ["duplicate_rows_removed", "unique_rows_and_header_preserved", "opc_integrity_passes"],
+  "failures": { "empty_sheet": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve remaining rows and styles" },
+  "tests": ["xlsxTransform_removeDuplicates_and_conditionalHighlight_work_cleanly"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

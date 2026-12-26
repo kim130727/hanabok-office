@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
-import { Loader2, Table2 } from "lucide-react";
+import { BarChart3, Loader2, Table2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
+import { computeDocxTextStats, type DocxTextStats } from "../adapters/office/docxStats";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
@@ -66,6 +67,9 @@ export default function DocxEditorPanel({
   const [tablePopoverOpen, setTablePopoverOpen] = useState(false);
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(4);
+  // DOCX-246/247: 문서 통계(단어/문자 수) 팝오버
+  const [statsOpen, setStatsOpen] = useState(false);
+  const [docStats, setDocStats] = useState<DocxTextStats | null>(null);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
   const {
@@ -170,6 +174,23 @@ export default function DocxEditorPanel({
     await commands?.execute("insertTable", { rows: r, columns: c });
   };
 
+  const handleToggleStats = async () => {
+    if (statsOpen) {
+      setStatsOpen(false);
+      return;
+    }
+    setTablePopoverOpen(false);
+    setStatsOpen(true);
+    try {
+      const bytes = await editorApiRef.current?.save();
+      if (bytes) {
+        setDocStats(await computeDocxTextStats(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)));
+      }
+    } catch {
+      // ignore stats error
+    }
+  };
+
   return (
     <section
       className={
@@ -202,18 +223,68 @@ export default function DocxEditorPanel({
         onClose={onClose}
         compact={fullScreen}
         extraControls={
-          canEdit ? (
-            <div className="inline-flex items-center gap-2 ml-2 relative">
-              <button
-                type="button"
-                disabled={!commands}
-                onClick={() => setTablePopoverOpen((v) => !v)}
-                className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
-                title="원하는 행·열 크기로 표 삽입"
-              >
-                <Table2 className="w-3.5 h-3.5" />
-                표 삽입
-              </button>
+          <div className="inline-flex items-center gap-2 ml-2 relative">
+            <button
+              type="button"
+              disabled={!commands}
+              onClick={() => void handleToggleStats()}
+              className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+              title="단어 수 및 문자 수 통계 보기 (DOCX-246/247)"
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              글자 수
+            </button>
+            {statsOpen && (
+              <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-3 w-56 text-xs space-y-1.5">
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                  <span className="font-bold text-slate-800">문서 통계</span>
+                  <button
+                    type="button"
+                    onClick={() => setStatsOpen(false)}
+                    className="text-slate-400 hover:text-slate-600 text-[11px]"
+                  >
+                    닫기
+                  </button>
+                </div>
+                {docStats ? (
+                  <dl className="space-y-1 text-slate-700">
+                    <div className="flex justify-between">
+                      <dt className="text-slate-500">문단 수</dt>
+                      <dd className="font-semibold">{docStats.paragraphs.toLocaleString()}</dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className="text-slate-500">단어 수</dt>
+                      <dd className="font-semibold">{docStats.words.toLocaleString()}</dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className="text-slate-500">문자 수 (공백 포함)</dt>
+                      <dd className="font-semibold">{docStats.charsWithSpaces.toLocaleString()}</dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className="text-slate-500">문자 수 (공백 제외)</dt>
+                      <dd className="font-semibold">{docStats.charsWithoutSpaces.toLocaleString()}</dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <div className="text-slate-400 py-1">집계 중...</div>
+                )}
+              </div>
+            )}
+            {canEdit && (
+              <>
+                <button
+                  type="button"
+                  disabled={!commands}
+                  onClick={() => {
+                    setTablePopoverOpen((v) => !v);
+                    setStatsOpen(false);
+                  }}
+                  className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+                  title="원하는 행·열 크기로 표 삽입"
+                >
+                  <Table2 className="w-3.5 h-3.5" />
+                  표 삽입
+                </button>
               {tablePopoverOpen && (
                 <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-3 w-52 text-xs space-y-2">
                   <div className="font-semibold text-slate-800">표 크기 선택 (행 × 열)</div>
@@ -269,8 +340,9 @@ export default function DocxEditorPanel({
                 />
                 자동 저장
               </label>
-            </div>
-          ) : null
+              </>
+            )}
+          </div>
         }
       />
 

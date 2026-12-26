@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-246",
+  "title": "단어 수",
+  "scope": "DOCX 본문(word/document.xml)의 공백 기준 단어 수 및 문단 수 실시간 집계",
+  "out_of_scope": ["머리글/바닥글·각주 별도 토글 집계"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "WordprocessingML w:p / w:t Text Extraction",
+      "qnames": ["w:p", "w:t"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["inflate word/document.xml via DecompressionStream", "decode XML entities and count whitespace-delimited tokens"],
+  "ensure": ["word_count_positive_for_non_empty_korean_doc", "works_in_readonly_and_edit_modes"],
+  "failures": { "invalid_zip": "return_zero_stats_without_crash" },
+  "io": { "formats": [".docx"], "import": true, "export": false, "roundtrip": "read-only" },
+  "tests": ["docxStats_counts_paragraphs_words_and_chars_from_golden_docx"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/components/DocxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

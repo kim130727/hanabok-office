@@ -336,6 +336,32 @@ export default function SpreadsheetPanel({
                       내림차순
                     </button>
                   </div>
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "removeDuplicates", colIndex: sortColIndex, hasHeader: true },
+                          `${String.fromCharCode(64 + sortColIndex)}열 중복 행 제거`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      중복 제거
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "conditionalHighlight", rule: "negativeOrExcess" },
+                          "음수·초과 조건부 서식",
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-rose-50 text-rose-700"
+                    >
+                      음수·초과 강조
+                    </button>
+                  </div>
                 </div>
                 <div className="space-y-1">
                   <div className="text-[11px] font-semibold text-slate-500">인쇄 · CSV 데이터 (XLSX-353/371/378)</div>

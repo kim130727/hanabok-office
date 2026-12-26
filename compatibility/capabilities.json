@@ -24,17 +24,17 @@
       "P2": 160
     },
     "byCapability": {
-      "native": 450,
-      "extend-engine": 70,
+      "native": 440,
+      "extend-engine": 60,
+      "adapter": 200,
       "preserve-only": 50,
-      "adapter": 160,
-      "unknown": 240,
+      "unknown": 220,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 470,
-      "proposed": 470,
-      "unit-tested": 60
+      "implemented": 450,
+      "proposed": 430,
+      "unit-tested": 120
     }
   },
   "groups": [
@@ -482,12 +482,12 @@
       ],
       "ooxmlHints": "word/header*.xml,word/footer*.xml,w:headerReference",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "extend-engine",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": true,
         "verified": false
       },
@@ -496,7 +496,7 @@
         "hanabokFiles": [
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "신규 생성(docx) 머리글/바닥글 생성은 가능하나 라이브 편집 SDK 명령 미노출"
+        "notes": "머리글/바닥글·PAGE/NUMPAGES·첫 페이지 다르게(w:titlePg) 프리셋 생성 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2304,10 +2304,10 @@
       "ooxmlHints": "sortState,autoFilter,filterColumn",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
-        "edit": false,
+        "edit": true,
         "write": true,
         "render": true,
         "verified": false
@@ -2315,9 +2315,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "신규 시트 기본 AutoFilter(A1:E1) 생성 지원, 런타임 정렬/필터 UI는 엔진 확장 필요"
+        "notes": "자동 필터 토글 및 A~F열 오름/내림차순 정렬(머리글 보존) 런타임 변환 구현"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2346,19 +2347,22 @@
       ],
       "ooxmlHints": "tableParts,table,tableColumn,autoFilter",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "열 기준 중복 행 제거(XLSX-270) 구현 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2428,19 +2432,22 @@
       ],
       "ooxmlHints": "conditionalFormatting,cfRule,dxf",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "native",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
-        "edit": false,
+        "edit": true,
         "write": true,
         "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "@betteroffice/xlsx 0.6.1에 conditionalFormat 타입 존재, 편집 UI 미연결"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "음수(<0)·'초과' 텍스트 조건부 서식(<conditionalFormatting>) 적용/해제 구현"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2728,10 +2735,10 @@
       "ooxmlHints": "pageSetup,pageMargins,printOptions,definedNames",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
-        "edit": false,
+        "edit": true,
         "write": true,
         "render": true,
         "verified": false
@@ -2742,10 +2749,11 @@
           "exportPng"
         ],
         "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx",
           "src/adapters/office/ribbonCommands.ts"
         ],
-        "notes": "인쇄/PDF, PNG 내보내기, 신규 시트 가로 1페이지 폭 맞춤(fitToWidth:1) 기본 적용"
+        "notes": "인쇄/PDF, PNG 내보내기, 가로/세로 1페이지 폭 맞춤(fitToWidth:1) 런타임 전환 지원"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2815,19 +2823,22 @@
       ],
       "ooxmlHints": "worksheet,table,connections; 외부I/O 정책",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "RFC 4180 CSV 가져오기 및 한글 Excel 호환 UTF-8 BOM CSV 내보내기 구현"
       },
       "featureCount": 10,
       "featureIds": [
