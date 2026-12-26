@@ -7,11 +7,13 @@ import "@betteroffice/docx-react/styles.css";
 import { BarChart3, Loader2, Table2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
+  auditDocxStructure,
   computeDocxTextStats,
   exportDocxToMarkdown,
   exportDocxToPlainText,
   extractDocxHeadings,
   type DocxHeadingItem,
+  type DocxStructureAudit,
   type DocxTextStats,
 } from "../adapters/office/docxStats";
 import {
@@ -74,10 +76,11 @@ export default function DocxEditorPanel({
   const [tablePopoverOpen, setTablePopoverOpen] = useState(false);
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(4);
-  // DOCX-246/247/166: 문서 통계(단어/문자 수) 및 제목 개요 팝오버
+  // DOCX-246/247/166/147: 문서 통계, 제목 개요 및 구조 감사 팝오버
   const [statsOpen, setStatsOpen] = useState(false);
   const [docStats, setDocStats] = useState<DocxTextStats | null>(null);
   const [docHeadings, setDocHeadings] = useState<DocxHeadingItem[]>([]);
+  const [docAudit, setDocAudit] = useState<DocxStructureAudit | null>(null);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
   const {
@@ -193,12 +196,14 @@ export default function DocxEditorPanel({
       const bytes = await editorApiRef.current?.save();
       if (bytes) {
         const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-        const [stats, headings] = await Promise.all([
+        const [stats, headings, audit] = await Promise.all([
           computeDocxTextStats(u8),
           extractDocxHeadings(u8),
+          auditDocxStructure(u8),
         ]);
         setDocStats(stats);
         setDocHeadings(headings);
+        setDocAudit(audit);
       }
     } catch {
       // ignore stats error
@@ -314,6 +319,18 @@ export default function DocxEditorPanel({
                       <dt className="text-slate-500">문자 수 (공백 제외)</dt>
                       <dd className="font-semibold">{docStats.charsWithoutSpaces.toLocaleString()}</dd>
                     </div>
+                    {docAudit && (
+                      <div className="pt-1 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
+                        <div>
+                          표 {docAudit.tableCount} · 그림 {docAudit.imageCount} · 링크 {docAudit.hyperlinkCount}
+                        </div>
+                        {docAudit.missingAltTextCount > 0 && (
+                          <div className="text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 text-[10px]">
+                            접근성: 대체 텍스트 누락 그림 {docAudit.missingAltTextCount}건
+                          </div>
+                        )}
+                      </div>
+                    )}
                     {docHeadings.length > 0 && (
                       <div className="pt-1.5 border-t border-slate-100">
                         <div className="text-[10px] font-semibold text-slate-400 mb-1">

@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-147",
+  "title": "개체 대체 텍스트",
+  "scope": "DOCX 본문 내 표·그림·하이퍼링크 집계 및 그림(<w:drawing>/<wp:docPr>)의 대체 텍스트(descr) 누락 진단",
+  "out_of_scope": ["그림 대체 텍스트 직접 편집 모달"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §20.4.2.5 docPr (descr attribute)",
+      "qnames": ["w:drawing", "wp:docPr", "w:tbl", "w:hyperlink"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count tables, hyperlinks, drawings, and drawings missing non-empty descr attribute"],
+  "ensure": ["accurate_table_image_link_and_missingAltText_counts"],
+  "failures": { "invalid_zip": "return_zero_counts_safely" },
+  "io": { "formats": [".docx"], "import": true, "export": false, "roundtrip": "read-only audit" },
+  "tests": ["docxStats_auditDocxStructure_counts_tables_links_and_missing_alt_text"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/components/DocxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

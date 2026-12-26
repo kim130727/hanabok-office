@@ -70,6 +70,7 @@ export default function SpreadsheetPanel({
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [dataToolsOpen, setDataToolsOpen] = useState(false);
   const [chartOpen, setChartOpen] = useState(false);
+  const [chartType, setChartType] = useState<"bar" | "pie">("bar");
   const [chartData, setChartData] = useState<XlsxChartPreviewData | null>(null);
   const [sortColIndex, setSortColIndex] = useState(1);
   const [transforming, setTransforming] = useState(false);
@@ -278,34 +279,88 @@ export default function SpreadsheetPanel({
                   <span className="font-bold text-slate-800">
                     차트 미리보기 ({chartData?.seriesName ?? "데이터"})
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setChartOpen(false)}
-                    className="text-slate-400 hover:text-slate-600 text-[11px]"
-                  >
-                    닫기
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <div className="inline-flex rounded border border-slate-200 overflow-hidden text-[10px]">
+                      <button
+                        type="button"
+                        onClick={() => setChartType("bar")}
+                        className={`px-1.5 py-0.5 ${chartType === "bar" ? "bg-[#1b3c73] text-white font-semibold" : "bg-white text-slate-600"}`}
+                      >
+                        막대
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setChartType("pie")}
+                        className={`px-1.5 py-0.5 ${chartType === "pie" ? "bg-[#1b3c73] text-white font-semibold" : "bg-white text-slate-600"}`}
+                      >
+                        원형
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setChartOpen(false)}
+                      className="text-slate-400 hover:text-slate-600 text-[11px]"
+                    >
+                      닫기
+                    </button>
+                  </div>
                 </div>
                 {chartData && chartData.points.length > 0 ? (
-                  <div className="space-y-1.5 max-h-56 overflow-y-auto">
-                    {(() => {
-                      const maxVal = Math.max(1, ...chartData.points.map((p) => Math.abs(p.value)));
-                      return chartData.points.map((pt, i) => (
-                        <div key={`${pt.label}-${i}`} className="space-y-0.5">
-                          <div className="flex justify-between text-[11px] text-slate-700">
-                            <span className="truncate max-w-[140px]">{pt.label}</span>
-                            <span className="font-semibold">{pt.value.toLocaleString()}</span>
+                  chartType === "bar" ? (
+                    <div className="space-y-1.5 max-h-56 overflow-y-auto">
+                      {(() => {
+                        const maxVal = Math.max(1, ...chartData.points.map((p) => Math.abs(p.value)));
+                        return chartData.points.map((pt, i) => (
+                          <div key={`${pt.label}-${i}`} className="space-y-0.5">
+                            <div className="flex justify-between text-[11px] text-slate-700">
+                              <span className="truncate max-w-[140px]">{pt.label}</span>
+                              <span className="font-semibold">{pt.value.toLocaleString()}</span>
+                            </div>
+                            <div className="h-2 rounded bg-slate-100 overflow-hidden">
+                              <div
+                                className={`h-full rounded ${pt.value < 0 ? "bg-rose-500" : "bg-[#1b3c73]"}`}
+                                style={{ width: `${Math.min(100, (Math.abs(pt.value) / maxVal) * 100)}%` }}
+                              />
+                            </div>
                           </div>
-                          <div className="h-2 rounded bg-slate-100 overflow-hidden">
-                            <div
-                              className={`h-full rounded ${pt.value < 0 ? "bg-rose-500" : "bg-[#1b3c73]"}`}
-                              style={{ width: `${Math.min(100, (Math.abs(pt.value) / maxVal) * 100)}%` }}
-                            />
-                          </div>
+                        ));
+                      })()}
+                    </div>
+                  ) : (
+                    (() => {
+                      const palette = ["#1b3c73", "#44b592", "#21579a", "#ee7b80", "#6f2239", "#56533e"];
+                      const positive = chartData.points.filter((p) => p.value > 0);
+                      const sum = positive.reduce((a, p) => a + p.value, 0) || 1;
+                      let acc = 0;
+                      const slices = positive.map((p, i) => {
+                        const pct = (p.value / sum) * 100;
+                        const start = acc;
+                        acc += pct;
+                        return { ...p, pct, start, end: acc, color: palette[i % palette.length] };
+                      });
+                      const gradient = slices.map((s) => `${s.color} ${s.start.toFixed(1)}% ${s.end.toFixed(1)}%`).join(", ");
+                      return (
+                        <div className="flex items-center gap-3 py-1">
+                          <div
+                            className="w-24 h-24 rounded-full shrink-0 border border-slate-200"
+                            style={{ background: slices.length ? `conic-gradient(${gradient})` : "#e2e8f0" }}
+                            aria-label="원형 차트 미리보기"
+                          />
+                          <ul className="flex-1 space-y-1 max-h-36 overflow-y-auto text-[11px]">
+                            {slices.map((s, i) => (
+                              <li key={`${s.label}-${i}`} className="flex items-center justify-between gap-1">
+                                <span className="inline-flex items-center gap-1 min-w-0">
+                                  <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
+                                  <span className="truncate">{s.label}</span>
+                                </span>
+                                <span className="font-semibold text-slate-700 shrink-0">{s.pct.toFixed(1)}%</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                      ));
-                    })()}
-                  </div>
+                      );
+                    })()
+                  )
                 ) : (
                   <div className="text-slate-400 py-2">
                     A열(항목명)과 B열(숫자)에 데이터를 입력하면 차트가 표시됩니다.
@@ -359,6 +414,8 @@ export default function SpreadsheetPanel({
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "freeze", mode: "topRow" }, "첫 행 고정")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">첫 행 고정</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "freeze", mode: "firstColumn" }, "첫 열 고정")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">첫 열 고정</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "freeze", mode: "none" }, "틀 고정 해제")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">해제</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "toggleGridLines", show: true }, "눈금선 표시")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">눈금선 켜기</button>
+                    <button type="button" onClick={() => void handleTransformSheet({ kind: "toggleGridLines", show: false }, "눈금선 숨기기")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">눈금선 끄기</button>
                   </div>
                 </div>
                 <div className="space-y-1">

@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-253",
+  "title": "다중 키 정렬",
+  "scope": "1차 키 열과 2차 타이브레이커 열을 지정해 머리글 행을 보존하면서 오름/내림차순 다중 정렬",
+  "out_of_scope": ["3개 이상 키 사용자 지정 정렬 대화상자"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML Multi-Key Row Sort",
+      "qnames": ["sheetData", "row", "c"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "primaryCol": "1-based integer", "primaryDir": "asc | desc", "secondaryCol": "1-based integer", "secondaryDir": "asc | desc" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["preserve header row when hasHeader=true", "compare primary key then secondary key using Korean numeric-aware collation"],
+  "ensure": ["ties_in_primary_column_ordered_by_secondary_column", "opc_integrity_passes"],
+  "failures": { "single_row_sheet": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve all row cells" },
+  "tests": ["xlsxTransform_sortMultiColumn_and_toggleGridLines_work_cleanly"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -288,3 +288,35 @@ export function diffDocxPlainText(beforeText: string, afterText: string): DocxDi
 
   return { lines, addedCount, removedCount, unchangedCount };
 }
+
+export interface DocxStructureAudit {
+  tableCount: number;
+  imageCount: number;
+  missingAltTextCount: number;
+  hyperlinkCount: number;
+}
+
+/**
+ * DOCX 본문의 표·그림·하이퍼링크 수 및 그림 대체 텍스트(wp:docPr descr) 누락 여부를 집계한다 (DOCX-147/151).
+ */
+export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStructureAudit> {
+  const xml = await readDocumentXmlFromZip(docxBytes);
+  if (!xml) {
+    return { tableCount: 0, imageCount: 0, missingAltTextCount: 0, hyperlinkCount: 0 };
+  }
+  const tableCount = (xml.match(/<w:tbl\b/g) ?? []).length;
+  const hyperlinkCount = (xml.match(/<w:hyperlink\b/g) ?? []).length;
+
+  let imageCount = 0;
+  let missingAltTextCount = 0;
+  const drawingRegex = /<w:drawing\b[^>]*>([\s\S]*?)<\/w:drawing>/g;
+  let m: RegExpExecArray | null;
+  while ((m = drawingRegex.exec(xml)) !== null) {
+    imageCount++;
+    const docPr = m[1].match(/<wp:docPr\b([^>]*?)\/?>/)?.[1] ?? "";
+    const descr = docPr.match(/\bdescr="([^"]*)"/)?.[1]?.trim() ?? "";
+    if (!descr) missingAltTextCount++;
+  }
+
+  return { tableCount, imageCount, missingAltTextCount, hyperlinkCount };
+}

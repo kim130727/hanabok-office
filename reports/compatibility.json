@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 57,
+  "contractCount": 61,
   "implementationRate": 61,
   "verificationRate": 0,
   "counts": {
     "implemented": 610,
-    "unitTested": 210,
+    "unitTested": 220,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -35,9 +35,9 @@
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 400,
+    "implemented": 390,
     "proposed": 390,
-    "unit-tested": 210
+    "unit-tested": 220
   },
   "contracts": [
     {
@@ -198,6 +198,14 @@
       "priority": "P0",
       "capability": "native",
       "status": "implemented",
+      "verified": false
+    },
+    {
+      "id": "DOCX-147",
+      "title": "개체 대체 텍스트",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
       "verified": false
     },
     {
@@ -393,6 +401,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-253",
+      "title": "다중 키 정렬",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-270",
       "title": "중복 제거",
       "priority": "P1",
@@ -425,6 +441,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-294",
+      "title": "원형 차트",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-341",
       "title": "첫 행 고정",
       "priority": "P0",
@@ -435,6 +459,14 @@
     {
       "id": "XLSX-344",
       "title": "틀 고정 해제",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-347",
+      "title": "눈금선 표시",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

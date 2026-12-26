@@ -544,3 +544,51 @@ test("PPTX alt-text auditor detects images missing descr attribute (PPTX-248)", 
   assert.equal(audit.issues[0].slideNumber, 1);
   assert.equal(audit.issues[0].name, "Picture 2");
 });
+
+test("XLSX transform supports multi-key sort and gridlines toggle (XLSX-253/347)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook, exportXlsxSheetToCsv, parseCsvRows } =
+    await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const csv = "부서,금액\n선교부,100\n교육부,300\n선교부,500\n교육부,100";
+  const initial = await importCsvIntoXlsx(null, csv, "다중정렬");
+  const sorted = await transformXlsxWorkbook(initial, {
+    kind: "sortMultiColumn",
+    primaryCol: 1,
+    primaryDir: "asc",
+    secondaryCol: 2,
+    secondaryDir: "desc",
+    hasHeader: true,
+  });
+  const rows = parseCsvRows(await exportXlsxSheetToCsv(sorted, 0));
+  assert.equal(rows[1][0], "교육부");
+  assert.equal(rows[1][1], "300");
+  assert.equal(rows[2][0], "교육부");
+  assert.equal(rows[2][1], "100");
+  assert.equal(rows[3][0], "선교부");
+  assert.equal(rows[3][1], "500");
+
+  const noGrid = await transformXlsxWorkbook(sorted, { kind: "toggleGridLines", show: false });
+  const rep = inspectOoxmlPackage(noGrid, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("xl/worksheets/sheet1.xml") ?? "", /showGridLines="0"/);
+});
+
+test("DOCX structure auditor counts tables, hyperlinks, and missing image alt text (DOCX-147/151)", async () => {
+  const { auditDocxStructure } = await importTsModule("src/adapters/office/docxStats.ts");
+  const golden = fs.readFileSync(path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx"));
+  const goldenAudit = await auditDocxStructure(new Uint8Array(golden));
+  assert.equal(goldenAudit.tableCount, 1);
+
+  const syntheticDocx = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml":
+      '<w:document><w:body><w:hyperlink r:id="rId1"/>' +
+      '<w:drawing><wp:inline><wp:docPr id="1" name="img1" descr="설명 있음"/></wp:inline></w:drawing>' +
+      '<w:drawing><wp:inline><wp:docPr id="2" name="img2"/></wp:inline></w:drawing>' +
+      "</w:body></w:document>",
+  });
+  const synAudit = await auditDocxStructure(new Uint8Array(syntheticDocx));
+  assert.equal(synAudit.hyperlinkCount, 1);
+  assert.equal(synAudit.imageCount, 2);
+  assert.equal(synAudit.missingAltTextCount, 1);
+});

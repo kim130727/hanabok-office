@@ -3,7 +3,7 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 57건
+- **상세 계약(Contract) 작성 수**: 61건
 - **기능 구현률 (참고 지표)**: 61% (610 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `implemented` | 400 | 40.0% |
+| `implemented` | 390 | 39.0% |
 | `proposed` | 390 | 39.0% |
-| `unit-tested` | 210 | 21.0% |
+| `unit-tested` | 220 | 22.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -59,6 +59,7 @@
 | `DOCX-097` | 페이지 번호 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-101` | 표 삽입 | P0 | `native` | `unit-tested` | No |
 | `DOCX-131` | 그림 삽입 | P0 | `native` | `implemented` | No |
+| `DOCX-147` | 개체 대체 텍스트 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-166` | 개요 탐색 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
@@ -83,12 +84,15 @@
 | `XLSX-071` | 산술 연산 | P0 | `native` | `unit-tested` | No |
 | `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-253` | 다중 키 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-271` | 목록 제한 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-281` | 셀 값 비교 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-291` | 세로 막대 차트 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-294` | 원형 차트 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-341` | 첫 행 고정 | P0 | `native` | `unit-tested` | No |
 | `XLSX-344` | 틀 고정 해제 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-347` | 눈금선 표시 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-351` | 인쇄 영역 | P0 | `native` | `unit-tested` | No |
 | `XLSX-358` | 제목 행 반복 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-363` | 시트 보호 | P1 | `adapter` | `unit-tested` | No |

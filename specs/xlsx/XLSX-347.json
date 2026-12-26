@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-347",
+  "title": "눈금선 표시",
+  "scope": "워크시트 보기 속성(sheetView showGridLines='0'|'1') 토글 및 기존 틀 고정 설정 보존",
+  "out_of_scope": ["인쇄용 격자선(printOptions gridLines) 별도 토글"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.87 sheetView (showGridLines)",
+      "qnames": ["sheetViews", "sheetView"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "show": "boolean" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["merge showGridLines into existing ws.views[0] without dropping freezePane"],
+  "ensure": ["show_false_writes_showGridLines_0", "opc_integrity_passes"],
+  "failures": { "missing_views": "initialize_normal_view" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve showGridLines attribute" },
+  "tests": ["xlsxTransform_sortMultiColumn_and_toggleGridLines_work_cleanly"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

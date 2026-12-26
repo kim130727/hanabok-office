@@ -9,6 +9,15 @@ export type XlsxTransformAction =
   | { kind: "freeze"; mode: "topRow" | "firstColumn" | "none" }
   | { kind: "autoFilter"; enabled: boolean }
   | { kind: "sortColumn"; colIndex: number; direction: "asc" | "desc"; hasHeader?: boolean }
+  | {
+      kind: "sortMultiColumn";
+      primaryCol: number;
+      primaryDir: "asc" | "desc";
+      secondaryCol: number;
+      secondaryDir: "asc" | "desc";
+      hasHeader?: boolean;
+    }
+  | { kind: "toggleGridLines"; show: boolean }
   | { kind: "removeDuplicates"; colIndex: number; hasHeader?: boolean }
   | { kind: "conditionalHighlight"; rule: "negativeOrExcess" | "clear" }
   | { kind: "duplicateSheet" }
@@ -115,6 +124,53 @@ export async function transformXlsxWorkbook(
         targetRow.commit();
       }
     }
+  } else if (action.kind === "sortMultiColumn") {
+    const hasHeader = action.hasHeader ?? true;
+    const startRow = hasHeader ? 2 : 1;
+    const lastRow = ws.rowCount;
+    const maxCol = Math.max(action.primaryCol, action.secondaryCol, ws.columnCount);
+
+    if (lastRow >= startRow) {
+      const rowsData: Array<{ k1: number | string; k2: number | string; values: unknown[] }> = [];
+      for (let r = startRow; r <= lastRow; r++) {
+        const row = ws.getRow(r);
+        const vals: unknown[] = [];
+        let hasAny = false;
+        for (let c = 1; c <= maxCol; c++) {
+          const v = row.getCell(c).value;
+          if (v !== null && v !== undefined && v !== "") hasAny = true;
+          vals.push(v);
+        }
+        if (!hasAny) continue;
+        rowsData.push({
+          k1: comparableCellValue(vals[action.primaryCol - 1]),
+          k2: comparableCellValue(vals[action.secondaryCol - 1]),
+          values: vals,
+        });
+      }
+
+      const cmp = (a: number | string, b: number | string, dir: "asc" | "desc") => {
+        const sign = dir === "asc" ? 1 : -1;
+        if (typeof a === "number" && typeof b === "number") return (a - b) * sign;
+        return String(a).localeCompare(String(b), "ko", { numeric: true }) * sign;
+      };
+
+      rowsData.sort(
+        (a, b) => cmp(a.k1, b.k1, action.primaryDir) || cmp(a.k2, b.k2, action.secondaryDir),
+      );
+
+      for (let i = 0; i < rowsData.length; i++) {
+        const targetRow = ws.getRow(startRow + i);
+        const vals = rowsData[i].values;
+        for (let c = 1; c <= maxCol; c++) {
+          targetRow.getCell(c).value = vals[c - 1] as never;
+        }
+        targetRow.commit();
+      }
+    }
+  } else if (action.kind === "toggleGridLines") {
+    const existing = ws.views && ws.views.length > 0 ? ws.views[0] : { state: "normal" as const };
+    ws.views = [{ ...existing, showGridLines: action.show }];
   } else if (action.kind === "removeDuplicates") {
     const hasHeader = action.hasHeader ?? true;
     const startRow = hasHeader ? 2 : 1;

@@ -1,0 +1,29 @@
+{
+  "id": "XLSX-294",
+  "title": "원형 차트",
+  "scope": "양수 데이터 계열의 비율 합계를 계산해 하나복 브랜드 팔레트 원형 차트와 백분율 범례를 미리보기 렌더링",
+  "out_of_scope": ["3D 원형 차트 회전"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML Data -> Pie Chart Proportion Preview"
+    }
+  ],
+  "input": { "points": "XlsxChartDataPoint[]" },
+  "require": ["at_least_one_positive_value"],
+  "behavior": ["compute percentage share per category", "render conic-gradient pie chart and legend"],
+  "ensure": ["percentages_sum_to_100_percent"],
+  "failures": { "no_positive_values": "render_neutral_placeholder" },
+  "io": { "formats": [".xlsx"], "import": true, "export": false, "roundtrip": "read-only visualization" },
+  "tests": ["xlsxTransform_appends_auto_SUM_row_and_extracts_chart_preview_data"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/SpreadsheetPanel.tsx", "src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}
