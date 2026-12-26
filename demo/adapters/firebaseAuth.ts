@@ -67,6 +67,8 @@ function mapFirebaseAuthError(rawCode?: string): string {
       return "이메일 또는 비밀번호가 올바르지 않습니다.";
     case "USER_DISABLED":
       return "비활성화된 계정입니다.";
+    case "CONFIGURATION_NOT_FOUND":
+      return "Firebase 콘솔에서 Authentication(인증) 서비스의 [시작하기]를 먼저 눌러 활성화해 주세요.";
     case "OPERATION_NOT_ALLOWED":
       return "Firebase 콘솔에서 해당 로그인 방식(이메일/익명)을 활성화해 주세요.";
     case "ADMIN_RESTRICTED_OPERATION":
