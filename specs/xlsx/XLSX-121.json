@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-121",
+  "title": "SUMIF",
+  "scope": "그룹별 요약 시트 생성 시 조건부 집계 수식(SUMIF/COUNTIF/AVERAGEIF)과 정확한 캐시 결과 직렬화",
+  "out_of_scope": ["와일드카드 복합 다중 조건 편집 마법사(XLSX-130)"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7.310 SUMIF / COUNTIF / AVERAGEIF",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet2.xml"]
+    }
+  ],
+  "input": { "groupCol": "1-based integer", "valueCol": "optional 1-based integer" },
+  "require": ["source_worksheet_has_rows", "edit_permission"],
+  "behavior": ["aggregate unique groups and write COUNTIF, SUMIF, AVERAGEIF formulas referencing source sheet"],
+  "ensure": ["summary_sheet_contains_SUMIF_COUNTIF_AVERAGEIF_and_exact_cached_totals"],
+  "failures": { "no_data_rows": "create_header_only_summary_sheet" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve cross-sheet SUMIF formulas" },
+  "tests": ["xlsxTransform_creates_group_summary_sheet_and_sets_tabColor"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @betteroffice/xlsx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

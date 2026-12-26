@@ -29,6 +29,8 @@ export type XlsxTransformAction =
   | { kind: "appendSummaryRow" }
   | { kind: "autoFitColumns" }
   | { kind: "unhideAllRowsAndColumns" }
+  | { kind: "sheetTabColor"; argb: string | null }
+  | { kind: "createGroupSummarySheet"; groupCol?: number; valueCol?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -354,6 +356,85 @@ export async function transformXlsxWorkbook(
       const col = ws.getColumn(c);
       if (col.hidden) col.hidden = false;
     }
+  } else if (action.kind === "sheetTabColor") {
+    if (action.argb) {
+      ws.properties.tabColor = { argb: action.argb };
+    } else {
+      delete (ws.properties as { tabColor?: unknown }).tabColor;
+    }
+  } else if (action.kind === "createGroupSummarySheet") {
+    const groupCol = action.groupCol ?? 1;
+    let valueCol = action.valueCol ?? 2;
+    if (action.valueCol === undefined) {
+      for (let c = 2; c <= Math.max(2, ws.columnCount); c++) {
+        if (typeof comparableCellValue(ws.getRow(2).getCell(c).value) === "number") {
+          valueCol = c;
+          break;
+        }
+      }
+    }
+    const lastDataRow = Math.max(2, ws.rowCount);
+    const groups = new Map<string, { count: number; sum: number }>();
+    for (let r = 2; r <= lastDataRow; r++) {
+      const key = String(comparableCellValue(ws.getRow(r).getCell(groupCol).value) || "").trim();
+      if (!key || key === "합계" || key.toLowerCase() === "total") continue;
+      const rawVal = comparableCellValue(ws.getRow(r).getCell(valueCol).value);
+      const num = typeof rawVal === "number" ? rawVal : Number(rawVal);
+      const cur = groups.get(key) ?? { count: 0, sum: 0 };
+      cur.count += 1;
+      if (Number.isFinite(num)) cur.sum += num;
+      groups.set(key, cur);
+    }
+
+    let summaryName = "그룹별_요약";
+    let idx = 2;
+    while (wb.getWorksheet(summaryName)) summaryName = `그룹별_요약_${idx++}`;
+    const summaryWs = wb.addWorksheet(summaryName, {
+      views: [{ state: "frozen", ySplit: 1 }],
+      properties: { tabColor: { argb: "FF1B3C73" } },
+    });
+
+    const srcName = `'${ws.name.replace(/'/g, "''")}'`;
+    const gColLetter = colIndexToLetter(groupCol);
+    const vColLetter = colIndexToLetter(valueCol);
+    const gRange = `${srcName}!$${gColLetter}$2:$${gColLetter}$${lastDataRow}`;
+    const vRange = `${srcName}!$${vColLetter}$2:$${vColLetter}$${lastDataRow}`;
+
+    const hdr = summaryWs.addRow(["구분", "건수", "합계", "평균"]);
+    hdr.font = { name: "KimjungchulGothic", size: 11, bold: true };
+
+    let rowNum = 2;
+    let totalCount = 0;
+    let totalSum = 0;
+    for (const [label, agg] of groups.entries()) {
+      const r = summaryWs.addRow([
+        label,
+        { formula: `COUNTIF(${gRange},A${rowNum})`, result: agg.count },
+        { formula: `SUMIF(${gRange},A${rowNum},${vRange})`, result: agg.sum },
+        { formula: `AVERAGEIF(${gRange},A${rowNum},${vRange})`, result: agg.count > 0 ? agg.sum / agg.count : 0 },
+      ]);
+      r.font = { name: "KimjungchulGothic", size: 11 };
+      r.getCell(2).numFmt = "#,##0";
+      r.getCell(3).numFmt = "#,##0";
+      r.getCell(4).numFmt = "#,##0";
+      totalCount += agg.count;
+      totalSum += agg.sum;
+      rowNum++;
+    }
+
+    if (rowNum > 2) {
+      const tot = summaryWs.addRow([
+        "총합계",
+        { formula: `SUM(B2:B${rowNum - 1})`, result: totalCount },
+        { formula: `SUM(C2:C${rowNum - 1})`, result: totalSum },
+        { formula: `AVERAGE(D2:D${rowNum - 1})`, result: totalCount > 0 ? totalSum / groups.size : 0 },
+      ]);
+      tot.font = { name: "KimjungchulGothic", size: 11, bold: true };
+      tot.getCell(2).numFmt = "#,##0";
+      tot.getCell(3).numFmt = "#,##0";
+      tot.getCell(4).numFmt = "#,##0";
+    }
+    summaryWs.columns = [{ width: 20 }, { width: 12 }, { width: 18 }, { width: 18 }];
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

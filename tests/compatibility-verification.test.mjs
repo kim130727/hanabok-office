@@ -592,3 +592,35 @@ test("DOCX structure auditor counts tables, hyperlinks, and missing image alt te
   assert.equal(synAudit.imageCount, 2);
   assert.equal(synAudit.missingAltTextCount, 1);
 });
+
+test("XLSX transform creates group summary sheet with SUMIF/COUNTIF/AVERAGEIF and sets tabColor (XLSX-029/121/386)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const csv = "부서,지출\n선교부,300000\n교육부,200000\n선교부,500000";
+  const initial = await importCsvIntoXlsx(null, csv, "지출내역");
+  const colored = await transformXlsxWorkbook(initial, { kind: "sheetTabColor", argb: "FF1B3C73" });
+  const summarized = await transformXlsxWorkbook(colored, { kind: "createGroupSummarySheet", groupCol: 1 });
+
+  const rep = inspectOoxmlPackage(summarized, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("xl/worksheets/sheet1.xml") ?? "", /tabColor\s+rgb="FF1B3C73"/);
+
+  const summaryXml = rep.readPartText("xl/worksheets/sheet2.xml") ?? "";
+  assert.match(summaryXml, /COUNTIF\(/);
+  assert.match(summaryXml, /SUMIF\(/);
+  assert.match(summaryXml, /AVERAGEIF\(/);
+
+  const calc = compareXlsxCalculations(
+    summarized,
+    [
+      { cell: "B2", expectedValue: 2 },
+      { cell: "C2", expectedValue: 800000 },
+      { cell: "B3", expectedValue: 1 },
+      { cell: "C3", expectedValue: 200000 },
+      { cell: "C4", expectedValue: 1000000 },
+    ],
+    "xl/worksheets/sheet2.xml",
+  );
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});

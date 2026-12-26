@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 61건
-- **기능 구현률 (참고 지표)**: 61% (610 / 1000)
+- **상세 계약(Contract) 작성 수**: 65건
+- **기능 구현률 (참고 지표)**: 62% (620 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `implemented` | 390 | 39.0% |
-| `proposed` | 390 | 39.0% |
-| `unit-tested` | 220 | 22.0% |
+| `implemented` | 380 | 38.0% |
+| `proposed` | 380 | 38.0% |
+| `unit-tested` | 240 | 24.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -60,6 +60,7 @@
 | `DOCX-101` | 표 삽입 | P0 | `native` | `unit-tested` | No |
 | `DOCX-131` | 그림 삽입 | P0 | `native` | `implemented` | No |
 | `DOCX-147` | 개체 대체 텍스트 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-161` | 자동 목차 생성 | P1 | `native` | `implemented` | No |
 | `DOCX-166` | 개요 탐색 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
@@ -80,9 +81,11 @@
 | `XLSX-019` | 행 숨기기 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-021` | 시트 추가 | P0 | `native` | `unit-tested` | No |
 | `XLSX-025` | 시트 복제 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-029` | 탭 색 지정 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-061` | 일반 형식 | P0 | `native` | `unit-tested` | No |
 | `XLSX-071` | 산술 연산 | P0 | `native` | `unit-tested` | No |
 | `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
+| `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-253` | 다중 키 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |
@@ -100,3 +103,4 @@
 | `XLSX-372` | TSV 열기 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-376` | 공백 정리 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-378` | CSV 내보내기 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-386` | 부분합 생성 | P2 | `adapter` | `unit-tested` | No |

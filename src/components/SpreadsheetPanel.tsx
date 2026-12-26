@@ -541,6 +541,25 @@ export default function SpreadsheetPanel({
                     >
                       숨김 해제
                     </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "createGroupSummarySheet", groupCol: sortColIndex },
+                          `${String.fromCharCode(64 + sortColIndex)}열 그룹별 요약 시트 생성`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-[#1b3c73]/30 bg-[#f0f4fa] text-[#1b3c73] font-semibold hover:bg-[#e5edf9]"
+                    >
+                      그룹 요약 시트
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "sheetTabColor", argb: "FF1B3C73" }, "네이비 시트 탭 색상")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      네이비 탭 색
+                    </button>
                   </div>
                 </div>
                 <div className="space-y-1">

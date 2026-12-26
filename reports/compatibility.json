@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 61,
-  "implementationRate": 61,
+  "contractCount": 65,
+  "implementationRate": 62,
   "verificationRate": 0,
   "counts": {
-    "implemented": 610,
-    "unitTested": 220,
+    "implemented": 620,
+    "unitTested": 240,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -35,9 +35,9 @@
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 390,
-    "proposed": 390,
-    "unit-tested": 220
+    "implemented": 380,
+    "proposed": 380,
+    "unit-tested": 240
   },
   "contracts": [
     {
@@ -209,6 +209,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-161",
+      "title": "자동 목차 생성",
+      "priority": "P1",
+      "capability": "native",
+      "status": "implemented",
+      "verified": false
+    },
+    {
       "id": "DOCX-166",
       "title": "개요 탐색",
       "priority": "P1",
@@ -369,6 +377,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-029",
+      "title": "탭 색 지정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-061",
       "title": "일반 형식",
       "priority": "P0",
@@ -387,6 +403,14 @@
     {
       "id": "XLSX-101",
       "title": "SUM",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-121",
+      "title": "SUMIF",
       "priority": "P0",
       "capability": "native",
       "status": "unit-tested",
@@ -524,6 +548,14 @@
       "id": "XLSX-378",
       "title": "CSV 내보내기",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-386",
+      "title": "부분합 생성",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

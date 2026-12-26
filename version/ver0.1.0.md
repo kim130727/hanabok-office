@@ -62,6 +62,9 @@
 - **XLSX 다중 키 정렬·원형 차트·눈금선 토글 및 DOCX 구조·접근성 감사 (`XLSX-253/294/347`, `DOCX-147`)**:
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 1차/2차 다중 키 정렬(`sortMultiColumn`), 눈금선 표시 토글(`showGridLines`), `차트` 팝오버 **막대/원형 차트 전환** 추가.
   - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): 표·그림·링크 개수 및 그림 대체 텍스트(`wp:docPr descr`) 누락 진단을 `글자 수` 팝오버에 통합, 계약 4건 추가(총 **61건**, `unit-tested` **220**) 및 자동 테스트 **42건** 통과.
+- **XLSX 그룹별 SUMIF/COUNTIF 요약 시트 및 시트 탭 색상 (`XLSX-029/121/386`, `DOCX-161`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 선택 열 기준으로 `건수(COUNTIF)`·`합계(SUMIF)`·`평균(AVERAGEIF)`·`총합계(SUM)`를 자동 집계하는 **`그룹 요약 시트`** 생성 및 **`네이비 탭 색`**(`tabColor`) 지정 추가.
+  - 계약 4건 추가(총 **65건**, 구현률 **62.0%** · `unit-tested` **240**) 및 자동 테스트 **43건** 통과.
 
 ### 미확인 사항 및 다음 작업
 
