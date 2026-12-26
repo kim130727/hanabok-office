@@ -26,15 +26,15 @@
     "byCapability": {
       "native": 410,
       "extend-engine": 50,
-      "adapter": 290,
+      "adapter": 320,
       "preserve-only": 50,
-      "unknown": 170,
+      "unknown": 140,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 310,
-      "proposed": 320,
-      "unit-tested": 370
+      "implemented": 280,
+      "proposed": 290,
+      "unit-tested": 430
     }
   },
   "groups": [
@@ -297,7 +297,7 @@
       "ooxmlHints": "word/styles.xml,w:style",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -313,7 +313,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "Normal/Heading1~3 스타일 적용 및 5종 한국어 공문서 프리셋 지원"
+        "notes": "Normal/Heading1~3 스타일 적용, 보고서·회의록·주보 프리셋 Heading1/Heading2 직렬화 및 개요 추출 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -529,7 +529,7 @@
       "ooxmlHints": "w:tbl,w:tblGrid,w:tr,w:tc",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -544,9 +544,10 @@
         ],
         "hanabokFiles": [
           "src/components/DocxEditorPanel.tsx",
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "가변 표 삽입 팝오버(1×1~10×10), 행/열 추가·삭제, 셀 병합/분할 지원"
+        "notes": "가변 표 삽입 팝오버(1×1~10×10), 행/열 추가·삭제, 셀 병합/분할 및 공문/보고서 표 직렬화 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1863,19 +1864,22 @@
       ],
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "LEFT/TRIM/LEN 기반 텍스트 정규화 코드 열 자동 생성(XLSX-141) 및 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1947,19 +1951,22 @@
       ],
       "ooxmlHints": "f; date1904; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "DATE/YEAR/MONTH 작성기준일 메타 행 생성(XLSX-161) 및 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2163,19 +2170,21 @@
       ],
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "ISBLANK/ISNUMBER/IFERROR 방어 수식 생성(XLSX-211) 및 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4460,7 +4469,7 @@
       "ooxmlHints": "렌더러·PDF·플랫폼 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -4474,7 +4483,7 @@
           "src/styles/office.css",
           "src/adapters/office/kimjungchulFontProvider.ts"
         ],
-        "notes": "김정철서체 기본 글꼴, .hanabok-office-root 스타일 격리, 웹/Windows WebView2 공용 구조"
+        "notes": "김정철서체 로컬 한글 폴백 단위 테스트(CORE-081), .hanabok-office-root 스타일 격리, 웹/Windows WebView2 공용 구조"
       },
       "featureCount": 10,
       "featureIds": [

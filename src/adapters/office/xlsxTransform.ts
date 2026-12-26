@@ -36,6 +36,8 @@ export type XlsxTransformAction =
   | { kind: "appendStatusFormulaColumn"; valueCol?: number; threshold?: number; headerTitle?: string }
   | { kind: "appendLookupFormulaRow"; keyCol?: number; valueCol?: number; lookupKey?: string }
   | { kind: "appendStatsSummaryBlock"; valueCol?: number }
+  | { kind: "appendTextNormalizedColumn"; sourceCol?: number; headerTitle?: string }
+  | { kind: "appendDateAuditRow"; dateIso?: string }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -539,6 +541,39 @@ export async function transformXlsxWorkbook(
       row.font = { name: "KimjungchulGothic", size: 11, bold: true };
       row.getCell(2).numFmt = "#,##0.##";
     }
+  } else if (action.kind === "appendTextNormalizedColumn") {
+    const sourceCol = Math.max(1, action.sourceCol ?? 1);
+    const targetCol = Math.max(sourceCol + 1, (ws.columnCount || sourceCol) + 1);
+    const srcLetter = colIndexToLetter(sourceCol);
+    const hdr = ws.getRow(1).getCell(targetCol);
+    hdr.value = action.headerTitle ?? "정규화코드";
+    hdr.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    for (let r = 2; r <= lastRow; r++) {
+      const raw = String(comparableCellValue(ws.getRow(r).getCell(sourceCol).value)).trim();
+      const normalized = `${raw.slice(0, 4)}-${raw.length}`;
+      const cell = ws.getRow(r).getCell(targetCol);
+      cell.value = {
+        formula: `IF(ISBLANK(${srcLetter}${r}),"",LEFT(TRIM(${srcLetter}${r}),4)&"-"&LEN(TRIM(${srcLetter}${r})))`,
+        result: raw.length === 0 ? "" : normalized,
+      };
+      cell.font = { name: "KimjungchulGothic", size: 11 };
+    }
+  } else if (action.kind === "appendDateAuditRow") {
+    const iso = action.dateIso ?? new Date().toISOString().slice(0, 10);
+    const [yStr, mStr, dStr] = iso.split("-");
+    const y = Number(yStr) || 2026;
+    const m = Number(mStr) || 12;
+    const d = Number(dStr) || 27;
+    const nextRowIdx = (ws.rowCount || 1) + 1;
+    const row = ws.addRow([
+      "작성기준일",
+      { formula: `DATE(${y},${m},${d})`, result: new Date(Date.UTC(y, m - 1, d)) },
+      { formula: `YEAR(B${nextRowIdx})`, result: y },
+      { formula: `MONTH(B${nextRowIdx})`, result: m },
+    ]);
+    row.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    row.getCell(2).numFmt = "yyyy-mm-dd";
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

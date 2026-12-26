@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-211",
+  "title": "정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR)",
+  "scope": "빈 셀 및 비숫자 셀을 안전하게 방어하는 ISBLANK·ISNUMBER·IFERROR 수식 조합 생성 및 계산 오라클 검증",
+  "out_of_scope": ["CELL/INFO 호스트 환경 메타 함수"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Information Functions (ISBLANK/ISNUMBER/IFERROR)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "sourceCol": "number (1-based)" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["guard empty cells via ISBLANK and numeric checks via ISNUMBER/IFERROR"],
+  "ensure": ["blank_and_non_numeric_cells_produce_safe_results"],
+  "failures": { "blank_cell": "emit_empty_string_no_error" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve info/error guards" },
+  "tests": ["xlsxTransform_appends_text_normalized_and_date_audit_formulas_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 77건
-- **기능 구현률 (참고 지표)**: 68% (680 / 1000)
+- **상세 계약(Contract) 작성 수**: 81건
+- **기능 구현률 (참고 지표)**: 71% (710 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `native` | 410 | 41.0% |
-| `adapter` | 290 | 29.0% |
-| `unknown` | 170 | 17.0% |
+| `adapter` | 320 | 32.0% |
+| `unknown` | 140 | 14.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 50 | 5.0% |
 | `unsupported` | 30 | 3.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `unit-tested` | 370 | 37.0% |
-| `proposed` | 320 | 32.0% |
-| `implemented` | 310 | 31.0% |
+| `unit-tested` | 430 | 43.0% |
+| `proposed` | 290 | 29.0% |
+| `implemented` | 280 | 28.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -47,6 +47,7 @@
 | `CORE-066` | XML 안전 파싱 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-067` | ZIP 안전 처리 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-069` | 매크로 및 OLE 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-081` | 김정철서체 한국어 폰트 폴백 및 스타일 격리 환경 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-094` | Office 재열기 | P0 | `adapter` | `specified` | No |
 | `CORE-098` | 성능 벤치마크 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-100` | 회귀 배포 게이트 | P0 | `adapter` | `unit-tested` | No |
@@ -95,8 +96,11 @@
 | `XLSX-111` | 논리 함수 (IF/AND/IFERROR) 상태 판정 열 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-131` | 조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-141` | 문자열 함수 기초 (LEFT / LEN / TRIM) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-161` | 날짜·시간 함수 (DATE / YEAR / MONTH) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-181` | 수학·반올림 함수 (ROUND) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-201` | 통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-211` | 정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-253` | 다중 키 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |

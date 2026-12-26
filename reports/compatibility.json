@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 77,
-  "implementationRate": 68,
+  "contractCount": 81,
+  "implementationRate": 71,
   "verificationRate": 0,
   "counts": {
-    "implemented": 680,
-    "unitTested": 370,
+    "implemented": 710,
+    "unitTested": 430,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 290,
+    "adapter": 320,
     "preserve-only": 50,
-    "unknown": 170,
+    "unknown": 140,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 310,
-    "proposed": 320,
-    "unit-tested": 370
+    "implemented": 280,
+    "proposed": 290,
+    "unit-tested": 430
   },
   "contracts": [
     {
@@ -100,6 +100,14 @@
       "id": "CORE-069",
       "title": "매크로 및 OLE 차단",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-081",
+      "title": "김정철서체 한국어 폰트 폴백 및 스타일 격리 환경",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false
@@ -489,6 +497,22 @@
       "verified": false
     },
     {
+      "id": "XLSX-141",
+      "title": "문자열 함수 기초 (LEFT / LEN / TRIM)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-161",
+      "title": "날짜·시간 함수 (DATE / YEAR / MONTH)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-181",
       "title": "수학·반올림 함수 (ROUND)",
       "priority": "P1",
@@ -499,6 +523,14 @@
     {
       "id": "XLSX-201",
       "title": "통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-211",
+      "title": "정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR)",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

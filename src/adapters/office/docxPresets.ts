@@ -46,6 +46,7 @@ export async function buildDocxPresetBytes(
     Document,
     Footer,
     Header,
+    HeadingLevel,
     Packer,
     PageNumber,
     PageOrientation,
@@ -60,9 +61,19 @@ export async function buildDocxPresetBytes(
 
   const today = new Date().toISOString().slice(0, 10);
 
-  const p = (text: string, opts: { bold?: boolean; size?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType]; spaceAfter?: number } = {}) =>
+  const p = (
+    text: string,
+    opts: {
+      bold?: boolean;
+      size?: number;
+      align?: (typeof AlignmentType)[keyof typeof AlignmentType];
+      spaceAfter?: number;
+      heading?: (typeof HeadingLevel)[keyof typeof HeadingLevel];
+    } = {},
+  ) =>
     new Paragraph({
       alignment: opts.align,
+      heading: opts.heading,
       spacing: { after: opts.spaceAfter ?? 120 },
       children: [
         new TextRun({
@@ -124,19 +135,19 @@ export async function buildDocxPresetBytes(
         ],
       }),
       p("", { spaceAfter: 140 }),
-      p("1. 개회 및 기도", { bold: true, size: 24 }),
+      p("1. 개회 및 기도", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
-      p("2. 주요 안건 및 논의 내용", { bold: true, size: 24 }),
+      p("2. 주요 안건 및 논의 내용", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - 안건 1: "),
       p(" - 안건 2: "),
-      p("3. 결정 사항 및 후속 담당", { bold: true, size: 24 }),
+      p("3. 결정 사항 및 후속 담당", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
-      p("4. 폐회 및 차기 일정", { bold: true, size: 24 }),
+      p("4. 폐회 및 차기 일정", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
     ];
   } else if (preset === "report") {
     children = [
-      p(title, { bold: true, size: 28, align: AlignmentType.CENTER, spaceAfter: 180 }),
+      p(title, { bold: true, size: 28, align: AlignmentType.CENTER, spaceAfter: 180, heading: HeadingLevel.HEADING_1 }),
       new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         rows: [
@@ -146,20 +157,20 @@ export async function buildDocxPresetBytes(
         ],
       }),
       p("", { spaceAfter: 140 }),
-      p("1. 금주 사역 실적", { bold: true, size: 24 }),
+      p("1. 금주 사역 실적", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
-      p("2. 차주 사역 계획", { bold: true, size: 24 }),
+      p("2. 차주 사역 계획", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
-      p("3. 건의 및 협조 요청", { bold: true, size: 24 }),
+      p("3. 건의 및 협조 요청", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
-      p("4. 기도 제목", { bold: true, size: 24 }),
+      p("4. 기도 제목", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       p(" - "),
     ];
   } else if (preset === "bulletin") {
     children = [
-      p(title, { bold: true, size: 30, align: AlignmentType.CENTER, spaceAfter: 100 }),
+      p(title, { bold: true, size: 30, align: AlignmentType.CENTER, spaceAfter: 100, heading: HeadingLevel.HEADING_1 }),
       p(`${today} 주일 예배 주보`, { size: 20, align: AlignmentType.CENTER, spaceAfter: 220 }),
-      p("■ 예배 순서", { bold: true, size: 24 }),
+      p("■ 예배 순서", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
       new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         rows: [

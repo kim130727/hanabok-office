@@ -1,0 +1,31 @@
+{
+  "id": "CORE-081",
+  "title": "김정철서체 한국어 폰트 폴백 및 스타일 격리 환경",
+  "scope": "로컬 김정철서체(KimjungchulGothic/Myungjo/Script) OTF 폰트 프로바이더가 라틴·일본어 폰트를 덮어쓰지 않고 한글 폴백을 제공하며 .hanabok-office-root로 스타일을 격리",
+  "out_of_scope": ["OS 시스템 폰트 강제 설치"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "AGENTS.md §2.4 Style Isolation & Kimjungchul Font Provider",
+      "qnames": ["w:rFonts"],
+      "parts": ["dist/fonts/KimjungchulGothic-Regular.otf", "dist/office.css"]
+    }
+  ],
+  "input": { "fontFamily": "string", "weight": "number" },
+  "require": ["bundled_otf_assets"],
+  "behavior": ["resolve Kimjungchul font weights for Korean text without replacing Latin/Japanese faces"],
+  "ensure": ["korean_fallback_resolves_locally", "latin_faces_preserved"],
+  "failures": { "unknown_weight": "fallback_to_regular_weight" },
+  "io": { "formats": [".docx", ".xlsx", ".pptx", ".hwp", ".hwpx"], "import": true, "export": true, "roundtrip": "preserve font metadata" },
+  "tests": ["DOCX Korean fallback uses local font weights without replacing Latin or Japanese faces"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/kimjungchulFontProvider.ts", "src/styles/office.css"],
+    "testFiles": ["tests/office.test.mjs"]
+  }
+}

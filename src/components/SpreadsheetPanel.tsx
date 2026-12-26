@@ -565,6 +565,25 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendTextNormalizedColumn", sourceCol: sortColIndex },
+                          `${String.fromCharCode(64 + sortColIndex)}열 텍스트 정규화 코드 추가`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      텍스트 정규화
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "appendDateAuditRow" }, "작성기준일(DATE/YEAR/MONTH) 행 추가")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      작성일 메타 행
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void handleTransformSheet({ kind: "autoFitColumns" }, "열 너비 자동 맞춤")}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >

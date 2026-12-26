@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `4b6536a` (`main`)
+- **개발 기준 커밋**: `8e181ff` (`main`)
+
+## 2026-12-27 진행 현황 (DOCX 제목 스타일·표 구조, XLSX 텍스트·날짜·정보 함수, CORE 폰트 폴백)
+
+### 완료한 변경
+
+- **DOCX 프리셋 제목 스타일(`Heading1`/`Heading2`) 및 표 검증 (`DOCX-051/101`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): 회의록·보고서·주보 프리셋의 섹션 제목에 `HeadingLevel.HEADING_1`/`HEADING_2`를 적용해 문서 개요 탐색(`extractDocxHeadings`)과 즉시 연동.
+- **XLSX 텍스트 정규화(`LEFT`/`TRIM`/`LEN`/`ISBLANK`) 및 날짜 메타 행(`DATE`/`YEAR`/`MONTH`) (`XLSX-141/161/211`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `텍스트 정규화` 코드 열 및 `작성일 메타 행` 버튼 추가 및 계산 오라클 검증 완료.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 4건 추가(`XLSX-141`, `XLSX-161`, `XLSX-211`, `CORE-081` → 총 **81건**), `DOCX-G06`, `DOCX-G11`, `XLSX-G15`, `XLSX-G17`, `XLSX-G22`, `CORE-G09` 6개 분류를 `unit-tested`로 승격(구현률 **71.0%** · `unit-tested` **430**), 자동 테스트 **53건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (DOCX 용지 방향·여백, XLSX 통계 요약 블록, PPTX 테마 추출)
 

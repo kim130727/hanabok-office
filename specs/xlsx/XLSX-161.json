@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-161",
+  "title": "날짜·시간 함수 (DATE / YEAR / MONTH)",
+  "scope": "시트 하단에 DATE(Y,M,D), YEAR(), MONTH() 수식과 yyyy-mm-dd 서식·캐시 결과를 추가하고 오라클 검증",
+  "out_of_scope": ["1904 날짜 시스템 혼합 변환"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Date and Time Functions (DATE/YEAR/MONTH)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "dateIso": "optional YYYY-MM-DD" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["append DATE, YEAR, MONTH formula cells with yyyy-mm-dd format and cached values"],
+  "ensure": ["year_and_month_match_oracle", "opc_integrity_passes"],
+  "failures": { "invalid_iso": "fallback_to_default_date" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve date formulas" },
+  "tests": ["xlsxTransform_appends_text_normalized_and_date_audit_formulas_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

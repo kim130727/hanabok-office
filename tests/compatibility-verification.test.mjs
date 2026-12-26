@@ -757,3 +757,37 @@ test("PPTX theme summary extracts Hanabok Navy background and KimjungchulGothic 
   assert.ok(theme.backgroundColors.includes("#1B3C73"), `expected #1B3C73 in ${JSON.stringify(theme.backgroundColors)}`);
   assert.ok(theme.fonts.includes("KimjungchulGothic"), `expected KimjungchulGothic in ${JSON.stringify(theme.fonts)}`);
 });
+
+test("DOCX report preset emits Heading1/Heading2 styles and structured table (DOCX-051/101)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const { extractDocxHeadings, auditDocxStructure } = await importTsModule("src/adapters/office/docxStats.ts");
+  const bytes = await buildDocxPresetBytes("report", "주간 사역 보고서");
+  const headings = await extractDocxHeadings(bytes);
+  assert.ok(headings.some((h) => h.level === 1 && h.text.includes("주간 사역 보고서")));
+  assert.ok(headings.some((h) => h.level === 2 && h.text.includes("금주 사역 실적")));
+  const audit = await auditDocxStructure(bytes);
+  assert.equal(audit.tableCount, 1);
+});
+
+test("XLSX transform appends text-normalized (LEFT/TRIM/LEN/ISBLANK) and DATE/YEAR/MONTH rows matching oracle (XLSX-141/161/211)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const csv = "부서,금액\n  청년부사역  ,100\n,200";
+  const initial = await importCsvIntoXlsx(null, csv, "메타");
+  const withText = await transformXlsxWorkbook(initial, { kind: "appendTextNormalizedColumn", sourceCol: 1 });
+  const withDate = await transformXlsxWorkbook(withText, { kind: "appendDateAuditRow", dateIso: "2026-12-27" });
+  const rep = inspectOoxmlPackage(withDate, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  assert.match(xml, /ISBLANK\(A2\)/);
+  assert.match(xml, /LEFT\(TRIM\(A2\),4\)/);
+  assert.match(xml, /DATE\(2026,12,27\)/);
+
+  const calc = compareXlsxCalculations(withDate, [
+    { cell: "C2", expectedValue: "청년부사-5" },
+    { cell: "C4", expectedValue: 2026 },
+    { cell: "D4", expectedValue: 12 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
