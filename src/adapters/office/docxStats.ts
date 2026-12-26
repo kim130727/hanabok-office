@@ -224,3 +224,67 @@ export async function extractDocxHeadings(docxBytes: Uint8Array): Promise<DocxHe
   }
   return headings;
 }
+
+export interface DocxDiffLine {
+  kind: "unchanged" | "added" | "removed";
+  text: string;
+}
+
+export interface DocxDiffResult {
+  lines: DocxDiffLine[];
+  addedCount: number;
+  removedCount: number;
+  unchangedCount: number;
+}
+
+/**
+ * 두 DOCX 버전의 추출 텍스트를 비파괴 줄 단위로 비교한다 (DOCX-250 / CORE-054).
+ */
+export function diffDocxPlainText(beforeText: string, afterText: string): DocxDiffResult {
+  const a = beforeText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  const b = afterText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+
+  // LCS matrix
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+
+  const lines: DocxDiffLine[] = [];
+  let i = 0;
+  let j = 0;
+  let addedCount = 0;
+  let removedCount = 0;
+  let unchangedCount = 0;
+
+  while (i < m && j < n) {
+    if (a[i] === b[j]) {
+      lines.push({ kind: "unchanged", text: a[i] });
+      unchangedCount++;
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      lines.push({ kind: "removed", text: a[i] });
+      removedCount++;
+      i++;
+    } else {
+      lines.push({ kind: "added", text: b[j] });
+      addedCount++;
+      j++;
+    }
+  }
+  while (i < m) {
+    lines.push({ kind: "removed", text: a[i++] });
+    removedCount++;
+  }
+  while (j < n) {
+    lines.push({ kind: "added", text: b[j++] });
+    addedCount++;
+  }
+
+  return { lines, addedCount, removedCount, unchangedCount };
+}

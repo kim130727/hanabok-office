@@ -8,6 +8,7 @@ import { useOfficeStorage } from "../adapters/office/storage";
 import {
   exportPptxOutlineScript,
   extractPptxOutline,
+  parseSlideRange,
   type PptxSlideOutlineItem,
 } from "../adapters/office/pptxOutline";
 import {
@@ -116,9 +117,10 @@ export default function PptxEditorPanel({
   const [slideshowCount, setSlideshowCount] = useState(0);
   const [slideshowNotes, setSlideshowNotes] = useState<string[]>([]);
   const slideshowHandleRef = useRef<PresentationHandle | null>(null);
-  // PPTX-02: 전체 슬라이드 PDF 내보내기(1/2/4/6장 유인물 지원) 진행 상태
+  // PPTX-02: 전체/선택 슬라이드 PDF 내보내기(1/2/4/6장 유인물 지원) 진행 상태
   const [exportingPdf, setExportingPdf] = useState(false);
   const [pdfSlidesPerPage, setPdfSlidesPerPage] = useState<1 | 2 | 4 | 6>(1);
+  const [pdfSlideRange, setPdfSlideRange] = useState("");
   // PPTX-03: 발표자 노트 패널 상태
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesSlides, setNotesSlides] = useState<Array<{ id: string; index: number }>>([]);
@@ -166,10 +168,16 @@ export default function PptxEditorPanel({
       const slideH = snap.heightEmu > 0 ? snap.heightEmu / 12700 : 405;
       const aspect = slideW / slideH;
 
+      const targetIndices = parseSlideRange(pdfSlideRange, total);
+      if (!targetIndices.length) {
+        throw new Error(`유효한 슬라이드 범위(1~${total})를 입력해 주세요.`);
+      }
+
       const embedded: Awaited<ReturnType<typeof pdfDoc.embedPng>>[] = [];
-      for (let i = 0; i < total; i++) {
-        setMessage(`PDF 변환 중... (${i + 1} / ${total} 슬라이드)`);
-        const pngBytes = await renderSlidePng(opened, i);
+      for (let k = 0; k < targetIndices.length; k++) {
+        const slideIdx = targetIndices[k];
+        setMessage(`PDF 변환 중... (${k + 1} / ${targetIndices.length} 슬라이드)`);
+        const pngBytes = await renderSlidePng(opened, slideIdx);
         embedded.push(await pdfDoc.embedPng(pngBytes));
       }
 
@@ -255,7 +263,7 @@ export default function PptxEditorPanel({
       pres?.dispose();
       setExportingPdf(false);
     }
-  }, [doc.title, exportingPdf, pdfSlidesPerPage]);
+  }, [doc.title, exportingPdf, pdfSlideRange, pdfSlidesPerPage]);
 
   const {
     message,
@@ -495,6 +503,15 @@ export default function PptxEditorPanel({
                 <option value={4}>유인물 4장</option>
                 <option value={6}>유인물 6장</option>
               </select>
+              <input
+                type="text"
+                aria-label="PDF 슬라이드 범위"
+                value={pdfSlideRange}
+                onChange={(e) => setPdfSlideRange(e.target.value)}
+                placeholder="전체 (예: 1-3)"
+                title="선택 슬라이드 범위 지정 (예: 1-3, 5 / 비우면 전체)"
+                className="w-20 px-1.5 py-1 border-l border-slate-200 bg-white text-[11px] text-slate-700 focus:outline-none"
+              />
             </div>
             <div className="relative inline-flex items-center">
               <button

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 49건
-- **기능 구현률 (참고 지표)**: 59% (590 / 1000)
+- **상세 계약(Contract) 작성 수**: 53건
+- **기능 구현률 (참고 지표)**: 61% (610 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `native` | 440 | 44.0% |
-| `adapter` | 220 | 22.0% |
+| `native` | 430 | 43.0% |
+| `adapter` | 230 | 23.0% |
 | `unknown` | 210 | 21.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 50 | 5.0% |
@@ -32,8 +32,8 @@
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
 | `implemented` | 410 | 41.0% |
-| `proposed` | 410 | 41.0% |
-| `unit-tested` | 180 | 18.0% |
+| `proposed` | 390 | 39.0% |
+| `unit-tested` | 200 | 20.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -61,6 +61,7 @@
 | `DOCX-166` | 개요 탐색 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-250` | 문서 비교 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
@@ -69,16 +70,19 @@
 | `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
 | `PPTX-235` | 노트 인쇄 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-241` | 전체 슬라이드 PDF | P1 | `adapter` | `implemented` | No |
+| `PPTX-242` | 선택 슬라이드 PDF | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-249` | 개요 보기 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-250` | 전체 텍스트 찾기·바꾸기 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-021` | 시트 추가 | P0 | `native` | `unit-tested` | No |
 | `XLSX-025` | 시트 복제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-061` | 일반 형식 | P0 | `native` | `unit-tested` | No |
 | `XLSX-071` | 산술 연산 | P0 | `native` | `unit-tested` | No |
+| `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-271` | 목록 제한 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-281` | 셀 값 비교 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-291` | 세로 막대 차트 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-341` | 첫 행 고정 | P0 | `native` | `unit-tested` | No |
 | `XLSX-344` | 틀 고정 해제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-351` | 인쇄 영역 | P0 | `native` | `unit-tested` | No |

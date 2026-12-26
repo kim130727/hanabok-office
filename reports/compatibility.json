@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 49,
-  "implementationRate": 59,
+  "contractCount": 53,
+  "implementationRate": 61,
   "verificationRate": 0,
   "counts": {
-    "implemented": 590,
-    "unitTested": 180,
+    "implemented": 610,
+    "unitTested": 200,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -27,17 +27,17 @@
     "P2": 160
   },
   "byCapability": {
-    "native": 440,
+    "native": 430,
     "extend-engine": 50,
-    "adapter": 220,
+    "adapter": 230,
     "preserve-only": 50,
     "unknown": 210,
     "unsupported": 30
   },
   "byStatus": {
     "implemented": 410,
-    "proposed": 410,
-    "unit-tested": 180
+    "proposed": 390,
+    "unit-tested": 200
   },
   "contracts": [
     {
@@ -217,6 +217,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-250",
+      "title": "문서 비교",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-001",
       "title": "새 슬라이드",
       "priority": "P0",
@@ -281,6 +289,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-242",
+      "title": "선택 슬라이드 PDF",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-249",
       "title": "개요 보기",
       "priority": "P1",
@@ -329,6 +345,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-101",
+      "title": "SUM",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-251",
       "title": "오름차순 정렬",
       "priority": "P0",
@@ -355,6 +379,14 @@
     {
       "id": "XLSX-281",
       "title": "셀 값 비교",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-291",
+      "title": "세로 막대 차트",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

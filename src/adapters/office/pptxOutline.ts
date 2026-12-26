@@ -188,3 +188,33 @@ export async function exportPptxOutlineScript(pptxBytes: Uint8Array): Promise<st
 
   return sections.join("\n\n") + "\n";
 }
+
+/**
+ * 사용자 입력 슬라이드 범위 문자열(예: "1-3, 5")을 0-based 오름차순 고유 인덱스 배열로 변환한다 (PPTX-242).
+ * 빈 문자열이면 전체 슬라이드 [0..totalSlides-1]을 반환한다.
+ */
+export function parseSlideRange(rangeText: string, totalSlides: number): number[] {
+  const max = Math.max(0, Math.floor(totalSlides));
+  if (max === 0) return [];
+  const trimmed = rangeText.trim();
+  if (!trimmed) {
+    return Array.from({ length: max }, (_, i) => i);
+  }
+  const indices = new Set<number>();
+  for (const token of trimmed.split(",")) {
+    const part = token.trim();
+    if (!part) continue;
+    const rangeMatch = part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (rangeMatch) {
+      const start = Math.max(1, Math.min(max, Number(rangeMatch[1])));
+      const end = Math.max(1, Math.min(max, Number(rangeMatch[2])));
+      const lo = Math.min(start, end);
+      const hi = Math.max(start, end);
+      for (let n = lo; n <= hi; n++) indices.add(n - 1);
+    } else if (/^\d+$/.test(part)) {
+      const n = Number(part);
+      if (n >= 1 && n <= max) indices.add(n - 1);
+    }
+  }
+  return [...indices].sort((a, b) => a - b);
+}

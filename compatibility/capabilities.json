@@ -24,17 +24,17 @@
       "P2": 160
     },
     "byCapability": {
-      "native": 440,
+      "native": 430,
       "extend-engine": 50,
-      "adapter": 220,
+      "adapter": 230,
       "preserve-only": 50,
       "unknown": 210,
       "unsupported": 30
     },
     "byStatus": {
       "implemented": 410,
-      "proposed": 410,
-      "unit-tested": 180
+      "proposed": 390,
+      "unit-tested": 200
     }
   },
   "groups": [
@@ -1673,7 +1673,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "proposed",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1683,8 +1683,11 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "집계 함수(SUM/AVERAGE/COUNT 등) 계산 비교 테스트 필요"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "자동 합계(SUM) 행 삽입 및 황금 픽스처 SUM/AVERAGE/IF 계산 차등 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2482,19 +2485,22 @@
       ],
       "ooxmlHints": "xl/charts/chart*.xml,c:chart,c:ser",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "native",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
-        "write": true,
+        "write": false,
         "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "@betteroffice/xlsx 0.6.1에 chart 타입 존재, 차트 삽입 UI 미연결"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "시트 데이터 기반 하나복 막대 차트 미리보기 구현 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

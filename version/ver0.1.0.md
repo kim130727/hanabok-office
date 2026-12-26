@@ -51,6 +51,10 @@
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): TSV 자동 감지 가져오기(`XLSX-372`), 셀 공백 정리(`XLSX-376`), 빈 행 제거(`XLSX-377`) 추가.
   - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): Heading1~3 문서 개요 탐색 목록(`DOCX-166`)을 `글자 수` 팝오버에 통합.
   - [release-gate.mjs](../verification/release-gate.mjs) (`npm run verify:gate`, `CORE-100`): 7종 필수 호환성·보안·라운드트립·수식 게이트 자동 판정 구축, 계약 4건 추가(총 **49건**, `unit-tested` 180) 및 자동 테스트 **35건** 통과.
+- **XLSX 자동 합계·차트 미리보기, PPTX 선택 슬라이드 PDF, DOCX 문서 비교 (`XLSX-101/291`, `PPTX-242`, `DOCX-250`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 숫자 열 자동 합계(`=SUM(...)`) 행 삽입 및 시트 데이터 기반 **`차트`** 막대 미리보기 팝오버 추가.
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): PDF 내보내기 슬라이드 범위 입력(`예: 1-3, 5`) 지원(`parseSlideRange`).
+  - [docxStats.ts](../src/adapters/office/docxStats.ts): 비파괴 줄 단위 LCS 문서 비교(`diffDocxPlainText`) 추가, 계약 4건 추가(총 **53건**, 구현률 **61.0%** · `unit-tested` **200**) 및 자동 테스트 **38건** 통과.
 
 ### 미확인 사항 및 다음 작업
 

@@ -2,12 +2,14 @@ import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
-import { BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
+import { BarChart3, BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   exportXlsxSheetToCsv,
+  extractXlsxChartData,
   importCsvIntoXlsx,
   transformXlsxWorkbook,
+  type XlsxChartPreviewData,
   type XlsxTransformAction,
 } from "../adapters/office/xlsxTransform";
 import {
@@ -67,6 +69,8 @@ export default function SpreadsheetPanel({
   const [loading, setLoading] = useState(true);
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [dataToolsOpen, setDataToolsOpen] = useState(false);
+  const [chartOpen, setChartOpen] = useState(false);
+  const [chartData, setChartData] = useState<XlsxChartPreviewData | null>(null);
   const [sortColIndex, setSortColIndex] = useState(1);
   const [transforming, setTransforming] = useState(false);
   const csvInputRef = useRef<HTMLInputElement | null>(null);
@@ -247,9 +251,74 @@ export default function SpreadsheetPanel({
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <button
               type="button"
+              disabled={!commands}
+              onClick={async () => {
+                const next = !chartOpen;
+                setChartOpen(next);
+                setFormulaOpen(false);
+                setDataToolsOpen(false);
+                if (next) {
+                  try {
+                    const bytes = await editorApiRef.current?.save();
+                    if (bytes) setChartData(await extractXlsxChartData(bytes));
+                  } catch {
+                    // ignore
+                  }
+                }
+              }}
+              className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+              title="현재 시트 데이터로 막대 차트 미리보기 (XLSX-291)"
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              차트
+            </button>
+            {chartOpen && (
+              <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-80 text-xs space-y-2">
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                  <span className="font-bold text-slate-800">
+                    차트 미리보기 ({chartData?.seriesName ?? "데이터"})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setChartOpen(false)}
+                    className="text-slate-400 hover:text-slate-600 text-[11px]"
+                  >
+                    닫기
+                  </button>
+                </div>
+                {chartData && chartData.points.length > 0 ? (
+                  <div className="space-y-1.5 max-h-56 overflow-y-auto">
+                    {(() => {
+                      const maxVal = Math.max(1, ...chartData.points.map((p) => Math.abs(p.value)));
+                      return chartData.points.map((pt, i) => (
+                        <div key={`${pt.label}-${i}`} className="space-y-0.5">
+                          <div className="flex justify-between text-[11px] text-slate-700">
+                            <span className="truncate max-w-[140px]">{pt.label}</span>
+                            <span className="font-semibold">{pt.value.toLocaleString()}</span>
+                          </div>
+                          <div className="h-2 rounded bg-slate-100 overflow-hidden">
+                            <div
+                              className={`h-full rounded ${pt.value < 0 ? "bg-rose-500" : "bg-[#1b3c73]"}`}
+                              style={{ width: `${Math.min(100, (Math.abs(pt.value) / maxVal) * 100)}%` }}
+                            />
+                          </div>
+                        </div>
+                      ));
+                    })()}
+                  </div>
+                ) : (
+                  <div className="text-slate-400 py-2">
+                    A열(항목명)과 B열(숫자)에 데이터를 입력하면 차트가 표시됩니다.
+                  </div>
+                )}
+              </div>
+            )}
+            <button
+              type="button"
               onClick={() => {
                 setFormulaOpen((v) => !v);
                 setDataToolsOpen(false);
+                setChartOpen(false);
               }}
               className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1"
               title="실무 핵심 엑셀 함수 예제 복사"
@@ -393,6 +462,13 @@ export default function SpreadsheetPanel({
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >
                       빈 행 제거
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "appendSummaryRow" }, "자동 합계(SUM) 행 추가")}
+                      className="px-2 py-1 rounded border border-[#1b3c73]/30 bg-[#f0f4fa] text-[#1b3c73] font-semibold hover:bg-[#e5edf9]"
+                    >
+                      자동 합계 행
                     </button>
                   </div>
                 </div>

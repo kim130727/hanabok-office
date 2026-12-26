@@ -1,0 +1,29 @@
+{
+  "id": "PPTX-242",
+  "title": "선택 슬라이드 PDF",
+  "scope": "사용자 지정 슬라이드 범위(예: '1-3, 5')를 0-based 인덱스로 파싱해 지정 장만 순서대로 PDF 출력",
+  "out_of_scope": ["비순차 임의 역순 재배열 출력"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "Presentation Selective Slide PDF Export"
+    }
+  ],
+  "input": { "rangeText": "string (e.g. '1-3, 5' or '')", "totalSlides": "integer >= 1" },
+  "require": ["totalSlides >= 1"],
+  "behavior": ["parse comma-separated numbers and hyphen ranges", "clamp to 1..totalSlides and deduplicate in ascending order"],
+  "ensure": ["empty_range_returns_all_slides", "invalid_tokens_ignored_safely"],
+  "failures": { "no_valid_slide_in_range": "throw_friendly_validation_message" },
+  "io": { "formats": [".pptx", ".pdf"], "import": true, "export": true, "roundtrip": "export only" },
+  "tests": ["pptxOutline_parseSlideRange_handles_ranges_singles_and_bounds"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0 + pdf-lib@1.17.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts", "src/components/PptxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

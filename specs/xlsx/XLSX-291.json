@@ -1,0 +1,29 @@
+{
+  "id": "XLSX-291",
+  "title": "세로 막대 차트",
+  "scope": "워크시트 범주(A열)와 숫자 계열(첫 숫자 열)을 추출해 하나복 브랜드 컬러 막대 차트 미리보기 렌더링",
+  "out_of_scope": ["OOXML xl/charts/chart*.xml 바이너리 차트 편집기 직접 삽입"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML Data -> Bar Chart Visualization"
+    }
+  ],
+  "input": { "bytes": "Uint8Array XLSX", "sheetIndex": "0-based integer" },
+  "require": ["worksheet_has_labels_and_numeric_values"],
+  "behavior": ["extract non-summary category/value pairs", "render proportional bar chart popover"],
+  "ensure": ["chart_data_excludes_summary_row_and_preserves_numeric_order"],
+  "failures": { "no_numeric_data": "render_empty_guidance_message" },
+  "io": { "formats": [".xlsx"], "import": true, "export": false, "roundtrip": "read-only visualization" },
+  "tests": ["xlsxTransform_appends_auto_SUM_row_and_extracts_chart_preview_data"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

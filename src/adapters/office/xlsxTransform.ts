@@ -17,6 +17,7 @@ export type XlsxTransformAction =
   | { kind: "sheetProtection"; protected: boolean }
   | { kind: "trimWhitespace" }
   | { kind: "removeEmptyRows" }
+  | { kind: "appendSummaryRow" }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -237,6 +238,41 @@ export async function transformXlsxWorkbook(
     for (let i = emptyRows.length - 1; i >= 0; i--) {
       ws.spliceRows(emptyRows[i], 1);
     }
+  } else if (action.kind === "appendSummaryRow") {
+    const lastDataRow = ws.rowCount;
+    const colCount = Math.max(1, ws.columnCount);
+    if (lastDataRow >= 2) {
+      const summaryValues: unknown[] = [];
+      for (let c = 1; c <= colCount; c++) {
+        if (c === 1) {
+          summaryValues.push("합계");
+          continue;
+        }
+        let numericCount = 0;
+        let sum = 0;
+        for (let r = 2; r <= lastDataRow; r++) {
+          const val = comparableCellValue(ws.getRow(r).getCell(c).value);
+          if (typeof val === "number" && Number.isFinite(val)) {
+            numericCount++;
+            sum += val;
+          }
+        }
+        if (numericCount > 0) {
+          const colLetter = colIndexToLetter(c);
+          summaryValues.push({ formula: `SUM(${colLetter}2:${colLetter}${lastDataRow})`, result: sum });
+        } else {
+          summaryValues.push("");
+        }
+      }
+      const added = ws.addRow(summaryValues);
+      added.font = { name: "KimjungchulGothic", size: 11, bold: true };
+      for (let c = 2; c <= colCount; c++) {
+        const cell = added.getCell(c);
+        if (typeof cell.value === "object" && cell.value !== null) {
+          cell.numFmt = "#,##0";
+        }
+      }
+    }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,
@@ -370,4 +406,53 @@ export async function importCsvIntoXlsx(
   }
   const out = await wb.xlsx.writeBuffer();
   return new Uint8Array(out);
+}
+
+export interface XlsxChartDataPoint {
+  label: string;
+  value: number;
+}
+
+export interface XlsxChartPreviewData {
+  seriesName: string;
+  points: XlsxChartDataPoint[];
+}
+
+/**
+ * 활성 워크시트에서 첫 텍스트 열(범주)과 첫 숫자 열(값)을 추출해
+ * 막대/원형 차트 미리보기 데이터셋을 구성한다 (XLSX-291/294).
+ */
+export async function extractXlsxChartData(
+  bytes: Uint8Array,
+  sheetIndex = 0,
+): Promise<XlsxChartPreviewData> {
+  const ExcelJS = (await import("exceljs")).default;
+  const wb = new ExcelJS.Workbook();
+  const input = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  await wb.xlsx.load(input as ArrayBuffer);
+  const ws = wb.worksheets[sheetIndex] ?? wb.worksheets[0];
+  if (!ws || ws.rowCount < 2) return { seriesName: "값", points: [] };
+
+  const colCount = Math.max(2, ws.columnCount);
+  let valueCol = 2;
+  for (let c = 2; c <= colCount; c++) {
+    const v = comparableCellValue(ws.getRow(2).getCell(c).value);
+    if (typeof v === "number") {
+      valueCol = c;
+      break;
+    }
+  }
+
+  const seriesName = String(comparableCellValue(ws.getRow(1).getCell(valueCol).value) || "값");
+  const points: XlsxChartDataPoint[] = [];
+  for (let r = 2; r <= Math.min(ws.rowCount, 30); r++) {
+    const label = String(comparableCellValue(ws.getRow(r).getCell(1).value) || "").trim();
+    if (!label || label === "합계" || label.toLowerCase() === "total") continue;
+    const rawVal = comparableCellValue(ws.getRow(r).getCell(valueCol).value);
+    const num = typeof rawVal === "number" ? rawVal : Number(rawVal);
+    if (Number.isFinite(num)) {
+      points.push({ label, value: num });
+    }
+  }
+  return { seriesName, points };
 }

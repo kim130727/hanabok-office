@@ -1,0 +1,29 @@
+{
+  "id": "DOCX-250",
+  "title": "문서 비교",
+  "scope": "두 DOCX 버전의 추출 본문 텍스트를 LCS 기반으로 비파괴 줄 단위 비교(추가·삭제·유지 집계)",
+  "out_of_scope": ["Word 변경 추적(w:ins/w:del) 병합 문서 자동 생성"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "Non-destructive Document Comparison (DOCX-250 / CORE-054)"
+    }
+  ],
+  "input": { "beforeText": "string", "afterText": "string" },
+  "require": ["valid_string_inputs"],
+  "behavior": ["compute LCS diff across non-empty paragraphs", "classify unchanged/added/removed lines and counts"],
+  "ensure": ["original_documents_never_mutated", "counts_match_diff_lines"],
+  "failures": { "empty_inputs": "return_zero_counts_safely" },
+  "io": { "formats": [".docx"], "import": true, "export": false, "roundtrip": "read-only comparison" },
+  "tests": ["docxStats_diffDocxPlainText_identifies_added_and_removed_lines"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -476,3 +476,34 @@ test("Release gate passes all 7 required compatibility checks (CORE-100)", async
   assert.equal(gate.passed, true, gate.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`).join("\n"));
   assert.equal(gate.checks.length, 7);
 });
+
+test("XLSX transform appends auto SUM row and extracts chart preview data (XLSX-101/291)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook, extractXlsxChartData } =
+    await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const csv = "부서,예산\n선교부,300\n교육부,200\n봉사부,150";
+  const initial = await importCsvIntoXlsx(null, csv, "예산");
+  const withSum = await transformXlsxWorkbook(initial, { kind: "appendSummaryRow" });
+  const rep = inspectOoxmlPackage(withSum, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("xl/worksheets/sheet1.xml") ?? "", /SUM\(B2:B4\)/);
+
+  const chart = await extractXlsxChartData(withSum, 0);
+  assert.equal(chart.seriesName, "예산");
+  assert.equal(chart.points.length, 3, "Summary row '합계' should be excluded from chart bars");
+  assert.equal(chart.points[0].value, 300);
+});
+
+test("PPTX parseSlideRange parses single pages, ranges, and clamps bounds (PPTX-242)", async () => {
+  const { parseSlideRange } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  assert.deepEqual(parseSlideRange("", 4), [0, 1, 2, 3]);
+  assert.deepEqual(parseSlideRange("1-3, 5", 5), [0, 1, 2, 4]);
+  assert.deepEqual(parseSlideRange("3-1, 99, abc", 4), [0, 1, 2]);
+});
+
+test("DOCX diffDocxPlainText identifies added, removed, and unchanged lines (DOCX-250)", async () => {
+  const { diffDocxPlainText } = await importTsModule("src/adapters/office/docxStats.ts");
+  const diff = diffDocxPlainText("제목\n기존 본문\n마무리", "제목\n수정된 본문\n추가 항목\n마무리");
+  assert.equal(diff.unchangedCount, 2);
+  assert.equal(diff.removedCount, 1);
+  assert.equal(diff.addedCount, 2);
+});

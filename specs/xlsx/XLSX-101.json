@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-101",
+  "title": "SUM",
+  "scope": "숫자 열을 자동 탐지해 하단 합계 행(=SUM(B2:Bn))과 캐시 합계·#,##0 서식을 자동 삽입",
+  "out_of_scope": ["숨김 행 제외 SUBTOTAL 자동 전환(XLSX-109)"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7.309 SUM",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "action": "appendSummaryRow" },
+  "require": ["worksheet_has_at_least_2_rows", "edit_permission"],
+  "behavior": ["detect numeric columns", "append bold '합계' row with =SUM(col2:colN) formula and numeric cached result"],
+  "ensure": ["summary_row_contains_valid_SUM_formula_and_exact_integer_sum"],
+  "failures": { "single_row_sheet": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve SUM formula and cached value" },
+  "tests": ["xlsxTransform_appends_auto_SUM_row_and_extracts_chart_preview_data"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @betteroffice/xlsx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}
