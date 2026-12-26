@@ -25,6 +25,16 @@ export interface DocxEditorPanelProps {
   onClose: () => void;
 }
 
+const HANABOK_DOCX_FONTS = [
+  { name: "KimjungchulGothic", fontFamily: '"KimjungchulGothic", "김정철고딕", sans-serif', category: "sans-serif" as const },
+  { name: "KimjungchulMyungjo", fontFamily: '"KimjungchulMyungjo", "김정철명조", serif', category: "serif" as const },
+  { name: "KimjungchulScript", fontFamily: '"KimjungchulScript", "김정철손글씨", cursive', category: "other" as const },
+  { name: "Arial", fontFamily: "Arial, sans-serif", category: "sans-serif" as const },
+  { name: "Calibri", fontFamily: "Calibri, sans-serif", category: "sans-serif" as const },
+  { name: "Times New Roman", fontFamily: '"Times New Roman", serif', category: "serif" as const },
+  { name: "Georgia", fontFamily: "Georgia, serif", category: "serif" as const },
+  { name: "Courier New", fontFamily: '"Courier New", monospace', category: "monospace" as const },
+];
 /**
  * BetterOffice Rust/WASM DOCX 공식 React 에디터 (@betteroffice/docx-react@0.6.1, Apache-2.0).
  * 빈 신규 문서는 docx(MIT)로 유효한 초기 OOXML을 자동 생성해 즉시 편집할 수 있다.
@@ -75,14 +85,24 @@ export default function DocxEditorPanel({
         if (buffer.byteLength === 0) {
           const { Document, Packer, Paragraph, TextRun } = await import("docx");
           const blank = new Document({
+            styles: {
+              default: {
+                document: {
+                  run: {
+                    font: "KimjungchulGothic",
+                    size: 22,
+                  },
+                },
+              },
+            },
             sections: [
               {
                 children: [
                   new Paragraph({
-                    children: [new TextRun({ text: doc.title, bold: true, size: 28 })],
+                    children: [new TextRun({ text: doc.title, bold: true, size: 28, font: "KimjungchulGothic" })],
                   }),
                   new Paragraph({
-                    children: [new TextRun({ text: "" })],
+                    children: [new TextRun({ text: "", font: "KimjungchulGothic" })],
                   }),
                 ],
               },
@@ -150,12 +170,13 @@ export default function DocxEditorPanel({
           {message}
         </div>
       ) : (
-        <div className="flex-1 min-h-0 w-full overflow-hidden">
+        <div className="flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             documentBuffer={docBytes}
             fileName={`${doc.title}.docx`}
+            fontFamilies={HANABOK_DOCX_FONTS}
             i18n={ko}
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}

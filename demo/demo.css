@@ -2,13 +2,22 @@
 @source "../src";
 @import "../src/styles/office.css";
 
+@theme {
+  --font-sans: "KimjungchulGothic", "김정철고딕", "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "KimjungchulMyungjo", "김정철명조", "Batang", Georgia, serif;
+}
+
 html,
 body,
 #root {
   height: 100%;
   margin: 0;
+  font-family: var(--font-sans);
 }
 
-body {
-  font-family: "KimjungchulGothic", "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
 }

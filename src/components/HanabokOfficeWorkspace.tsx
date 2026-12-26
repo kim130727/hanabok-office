@@ -452,7 +452,13 @@ export function HanabokOfficeWorkspace({
         )}
 
         {/* 본문 영역 */}
-        <div className="flex-1 min-h-0 overflow-auto p-4">
+        <div
+          className={
+            openedDoc && section === "documents"
+              ? "flex-1 min-h-0 w-full overflow-hidden p-0 flex flex-col"
+              : "flex-1 min-h-0 overflow-auto p-4"
+          }
+        >
           {section === "templates" && templatesApi ? (
             <TemplatesWorkspace
               templatesApi={templatesApi}

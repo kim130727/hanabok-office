@@ -65,8 +65,10 @@ export default function SpreadsheetPanel({
           const ExcelJS = (await import("exceljs")).default;
           const wb = new ExcelJS.Workbook();
           const ws = wb.addWorksheet("Sheet1");
-          ws.addRow(["항목", "부서", "예산(원)", "지출(원)", "비고"]);
-          ws.addRow(["", "", 0, 0, ""]);
+          const headerRow = ws.addRow(["항목", "부서", "예산(원)", "지출(원)", "비고"]);
+          headerRow.font = { name: "KimjungchulGothic", size: 11, bold: true };
+          const bodyRow = ws.addRow(["", "", 0, 0, ""]);
+          bodyRow.font = { name: "KimjungchulGothic", size: 11 };
           const out = await wb.xlsx.writeBuffer();
           bytes = new Uint8Array(out);
         } else {
@@ -128,7 +130,7 @@ export default function SpreadsheetPanel({
           {message}
         </div>
       ) : (
-        <div className="flex-1 min-h-0 w-full overflow-hidden">
+        <div className="flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}

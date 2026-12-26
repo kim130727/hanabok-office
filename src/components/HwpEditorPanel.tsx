@@ -289,7 +289,7 @@ export default function HwpEditorPanel({
       {/* @rhwp/editor iframe 컨테이너 */}
       <div
         ref={containerRef}
-        className="flex-1 min-h-0 w-full bg-white [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:block"
+        className="flex-1 min-h-0 w-full h-full bg-white overflow-hidden [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:block [&>iframe]:border-0"
       />
 
       <OfficeStatusBar

@@ -85,8 +85,8 @@ export default function PptxEditorPanel({
           const pptx = new PptxGenJS();
           pptx.layout = "LAYOUT_WIDE";
           const slide = pptx.addSlide();
-          slide.addText(doc.title, { x: 0.8, y: 1.5, w: 11.5, h: 1.2, fontSize: 36, bold: true });
-          slide.addText("슬라이드 내용을 편집하세요.", { x: 0.8, y: 3.0, w: 11.5, h: 1.0, fontSize: 20 });
+          slide.addText(doc.title, { x: 0.8, y: 1.5, w: 11.5, h: 1.2, fontSize: 36, bold: true, fontFace: "KimjungchulGothic" });
+          slide.addText("슬라이드 내용을 편집하세요.", { x: 0.8, y: 3.0, w: 11.5, h: 1.0, fontSize: 20, fontFace: "KimjungchulGothic" });
           bytes = (await pptx.write({ outputType: "uint8array" })) as Uint8Array;
         } else {
           bytes = new Uint8Array(buffer);
@@ -148,7 +148,7 @@ export default function PptxEditorPanel({
           {message}
         </div>
       ) : (
-        <div className="flex-1 min-h-0 w-full overflow-hidden">
+        <div className="flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <PptxEditor
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
