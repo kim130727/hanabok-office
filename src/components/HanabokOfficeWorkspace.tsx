@@ -759,6 +759,15 @@ export function HanabokOfficeWorkspace({
                   </button>
                   <button
                     type="button"
+                    onClick={() => void handleOpenHistory(tab.doc)}
+                    title="버전 기록 조회 및 복원"
+                    aria-label="버전 기록"
+                    className="p-0.5 rounded hover:bg-slate-200 text-slate-500"
+                  >
+                    <History className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => void handleReloadLatest(tab.doc.id)}
                     title="최신 버전 다시 불러오기"
                     className="p-0.5 rounded hover:bg-slate-200 text-slate-400 hover:text-slate-700"

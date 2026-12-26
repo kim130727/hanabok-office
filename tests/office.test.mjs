@@ -124,3 +124,42 @@ test("templateBinder resolves default binding kinds and formats KRW currency val
   );
   assert.deepEqual(resolved, { 행사명: "여름 수련회", 예산: "1,500,000원" });
 });
+
+test("localWorkspaceMeta saves, lists, and deletes version snapshots and round-trips base64", async () => {
+  const {
+    encodeBytesToBase64,
+    decodeBase64ToBytes,
+    saveRevisionSnapshot,
+    listRevisionSnapshots,
+    deleteRevisionSnapshots,
+  } = await loadTs("../src/adapters/office/localWorkspaceMeta.ts");
+
+  const sample = Uint8Array.of(80, 75, 3, 4, 255, 0, 128);
+  assert.deepEqual(decodeBase64ToBytes(encodeBytesToBase64(sample)), sample);
+
+  await saveRevisionSnapshot({
+    docId: 9001,
+    version: 1,
+    fileSize: sample.byteLength,
+    note: "초안",
+    createdAt: "2026-12-26T00:00:00.000Z",
+    encoding: "base64",
+    content: encodeBytesToBase64(sample),
+  });
+  await saveRevisionSnapshot({
+    docId: 9001,
+    version: 2,
+    fileSize: sample.byteLength,
+    note: "수정본",
+    createdAt: "2026-12-26T01:00:00.000Z",
+    encoding: "base64",
+    content: encodeBytesToBase64(sample),
+  });
+  const list = await listRevisionSnapshots(9001);
+  assert.equal(list.length, 2);
+  assert.equal(list[0].version, 2);
+  assert.equal(list[1].version, 1);
+
+  await deleteRevisionSnapshots(9001);
+  assert.equal((await listRevisionSnapshots(9001)).length, 0);
+});

@@ -44,6 +44,12 @@ const docx = {
   ],
   삽입: [
     ["링크", "insertLink", null], ["그림", "insertImage", null],
+    ["그림 글자처럼 취급", "imageWrap", { wrap: "inline" }],
+    ["그림 어울림", "imageWrap", { wrap: "square" }],
+    ["그림 위/아래", "imageWrap", { wrap: "topAndBottom" }],
+    ["그림 글 뒤로", "imageWrap", { wrap: "behind" }],
+    ["그림 글 앞으로", "imageWrap", { wrap: "inFront" }],
+    ["그림 속성", "imageProperties", null],
     ["표 2×2", "insertTable", { rows: 2, columns: 2 }],
     ["표 3×3", "insertTable", { rows: 3, columns: 3 }],
     ["표 4×4", "insertTable", { rows: 4, columns: 4 }],

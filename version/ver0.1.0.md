@@ -18,6 +18,7 @@
 | 구분 | 내용 |
 |---|---|
 | Phase 1 (P0) 완료 (`9ae30af`) | `CORE-01/02` DOCX·XLSX·PPTX 8초 디바운스 자동 저장 및 `Ctrl/Cmd+S·P·F·H` 전역 단축키 통일, `DOCX-01~03` 제목 스타일·정렬·줄간격·색상·가변 표 삽입(`1×1`~`20×12`) 및 표 행/열/병합/테두리 명령, `XLSX-01~03` 정렬·행/열/시트 삭제 및 신규 시트 첫 행 틀 고정·자동 필터·가로 1페이지 맞춤 인쇄 기본값, `PPTX-01~02` Fullscreen API 전체 화면 슬라이드쇼(`F5`, `PptxSlideshowOverlay.tsx`) 및 `pdf-lib` 전체 슬라이드 PDF 내보내기 구현. |
+| Phase 2 (P1) 고도화 완료 (`DOCX-04`, `PPTX-01/02`) | `DOCX-04` 그림 텍스트 배치(글자처럼 취급·어울림·위/아래·글 뒤/앞·속성) 리본 명령 연결, `PPTX-01` 슬라이드쇼 발표자 도구(Presenter View: 다음 슬라이드·발표자 노트·타이머·숫자+Enter 이동), `PPTX-02` 유인물 1/2/4장 PDF 내보내기, 열린 탭 바 버전 기록 버튼 및 `localWorkspaceMeta` 단위 테스트 추가(총 11/11 통과). |
 | Phase 2 (P1) 잔여 완료 (`CORE-03/04`) | `CORE-03` 버전 히스토리 조회·복원 드로어(`VersionHistoryDrawer.tsx`, `localWorkspaceMeta.ts` IndexedDB 스냅샷 최대 15건 보관 및 `v(N+1)` 비파괴 복원), `CORE-04` 문서함 소프트 삭제(휴지통 이동·복원·영구 삭제·휴지통 비우기) 및 폴더 분류(기본 3종 + 사용자 폴더 생성·문서별 지정) 구현. |
 | Phase 2 (P1) 1차 완료 (`7e1259e`) | `CORE-04` 문서함 전체/최근/즐겨찾기 뷰 전환 및 문서 사본 복제, `DOCX-05` 한국 교회·실무용 워드 양식 프리셋 5종(`docxPresets.ts`: 빈 문서·공문서·회의록·주간 사역 보고서·주보 초안), `PPTX-03/04` 발표자 노트 편집 패널(`setSlideNotes`) 및 확장 도형(둥근 사각형·삼각형·마름모·오각형), `XLSX-04` 실무 핵심 11종 함수 도우미 팝오버 구현. |
 | 검증 완료 | `npm run typecheck`, `npm test` (10/10 통과), `npm run build`, `npm run build:demo`, `npm run build:desktop`, `npm pack --dry-run` 전 항목 통과. |

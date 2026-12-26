@@ -60,9 +60,11 @@ export default function PptxEditorPanel({
   // PPTX-01: 전체 화면 슬라이드쇼 상태 (열린 PresentationHandle 보관 후 종료 시 dispose)
   const [slideshowOpen, setSlideshowOpen] = useState(false);
   const [slideshowCount, setSlideshowCount] = useState(0);
+  const [slideshowNotes, setSlideshowNotes] = useState<string[]>([]);
   const slideshowHandleRef = useRef<PresentationHandle | null>(null);
-  // PPTX-02: 전체 슬라이드 PDF 내보내기 진행 상태
+  // PPTX-02: 전체 슬라이드 PDF 내보내기(1/2/4장 유인물 지원) 진행 상태
   const [exportingPdf, setExportingPdf] = useState(false);
+  const [pdfSlidesPerPage, setPdfSlidesPerPage] = useState<1 | 2 | 4>(1);
   // PPTX-03: 발표자 노트 패널 상태
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesSlides, setNotesSlides] = useState<Array<{ id: string; index: number }>>([]);
@@ -101,20 +103,60 @@ export default function PptxEditorPanel({
         throw new Error("내보낼 슬라이드가 없습니다.");
       }
       const pdfDoc = await PDFDocument.create();
-      const pageWidth = snap.widthEmu > 0 ? snap.widthEmu / 12700 : 720;
-      const pageHeight = snap.heightEmu > 0 ? snap.heightEmu / 12700 : 405;
+      const slideW = snap.widthEmu > 0 ? snap.widthEmu / 12700 : 720;
+      const slideH = snap.heightEmu > 0 ? snap.heightEmu / 12700 : 405;
+      const aspect = slideW / slideH;
 
+      const embedded: Awaited<ReturnType<typeof pdfDoc.embedPng>>[] = [];
       for (let i = 0; i < total; i++) {
         setMessage(`PDF 변환 중... (${i + 1} / ${total} 슬라이드)`);
         const pngBytes = await renderSlidePng(opened, i);
-        const pngImage = await pdfDoc.embedPng(pngBytes);
-        const page = pdfDoc.addPage([pageWidth, pageHeight]);
-        page.drawImage(pngImage, {
-          x: 0,
-          y: 0,
-          width: pageWidth,
-          height: pageHeight,
-        });
+        embedded.push(await pdfDoc.embedPng(pngBytes));
+      }
+
+      if (pdfSlidesPerPage === 1) {
+        for (const img of embedded) {
+          const page = pdfDoc.addPage([slideW, slideH]);
+          page.drawImage(img, { x: 0, y: 0, width: slideW, height: slideH });
+        }
+      } else if (pdfSlidesPerPage === 2) {
+        // A4 세로 유인물 (1페이지당 2슬라이드)
+        const a4W = 595.28;
+        const a4H = 841.89;
+        const margin = 36;
+        const gap = 24;
+        const slotW = a4W - margin * 2;
+        const slotH = (a4H - margin * 2 - gap) / 2;
+        for (let i = 0; i < embedded.length; i += 2) {
+          const page = pdfDoc.addPage([a4W, a4H]);
+          for (let j = 0; j < 2 && i + j < embedded.length; j++) {
+            const drawW = Math.min(slotW, slotH * aspect);
+            const drawH = drawW / aspect;
+            const x = margin + (slotW - drawW) / 2;
+            const y = a4H - margin - (j + 1) * slotH - j * gap + (slotH - drawH) / 2;
+            page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
+          }
+        }
+      } else {
+        // A4 가로 유인물 (1페이지당 4슬라이드 2×2)
+        const a4W = 841.89;
+        const a4H = 595.28;
+        const margin = 32;
+        const gap = 20;
+        const slotW = (a4W - margin * 2 - gap) / 2;
+        const slotH = (a4H - margin * 2 - gap) / 2;
+        for (let i = 0; i < embedded.length; i += 4) {
+          const page = pdfDoc.addPage([a4W, a4H]);
+          for (let j = 0; j < 4 && i + j < embedded.length; j++) {
+            const col = j % 2;
+            const row = Math.floor(j / 2);
+            const drawW = Math.min(slotW, slotH * aspect);
+            const drawH = drawW / aspect;
+            const x = margin + col * (slotW + gap) + (slotW - drawW) / 2;
+            const y = a4H - margin - (row + 1) * slotH - row * gap + (slotH - drawH) / 2;
+            page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
+          }
+        }
       }
 
       const pdfBytes = await pdfDoc.save();
@@ -123,17 +165,18 @@ export default function PptxEditorPanel({
       const url = URL.createObjectURL(new Blob([copy], { type: "application/pdf" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.pptx$/i, "")}.pdf`;
+      const suffix = pdfSlidesPerPage === 1 ? "" : `_유인물${pdfSlidesPerPage}장`;
+      link.download = `${doc.title.replace(/\.pptx$/i, "")}${suffix}.pdf`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      setMessage(`PDF 내보내기 완료 (${total}장)`);
+      setMessage(`PDF 내보내기 완료 (${total}장 · ${pdfSlidesPerPage}장/쪽)`);
     } catch (err) {
       reportError(err);
     } finally {
       pres?.dispose();
       setExportingPdf(false);
     }
-  }, [doc.title, exportingPdf]);
+  }, [doc.title, exportingPdf, pdfSlidesPerPage]);
 
   const {
     message,
@@ -168,6 +211,11 @@ export default function PptxEditorPanel({
       }
       slideshowHandleRef.current = opened;
       setSlideshowCount(snap.slides.length);
+      const notesArr = snap.slides.map((s) => {
+        const maybe = s as unknown as { notes?: string | null; notesText?: string | null };
+        return maybe.notesText ?? maybe.notes ?? "";
+      });
+      setSlideshowNotes(notesArr);
       setSlideshowOpen(true);
       setMessage("편집기 준비 완료");
     } catch (err) {
@@ -345,16 +393,28 @@ export default function PptxEditorPanel({
               <Play className="w-3.5 h-3.5" />
               슬라이드쇼
             </button>
-            <button
-              type="button"
-              disabled={!commands || exportingPdf}
-              onClick={() => void handleExportFullPdf()}
-              className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
-              title="전체 슬라이드를 PDF로 저장 (Ctrl+P)"
-            >
-              <FileDown className="w-3.5 h-3.5" />
-              전체 PDF
-            </button>
+            <div className="inline-flex items-center rounded border border-slate-200 bg-white overflow-hidden">
+              <button
+                type="button"
+                disabled={!commands || exportingPdf}
+                onClick={() => void handleExportFullPdf()}
+                className="px-2 py-1 hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+                title="전체 슬라이드를 PDF로 저장 (Ctrl+P)"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                PDF
+              </button>
+              <select
+                aria-label="PDF 유인물 배치"
+                value={pdfSlidesPerPage}
+                onChange={(e) => setPdfSlidesPerPage(Number(e.target.value) as 1 | 2 | 4)}
+                className="px-1.5 py-1 border-l border-slate-200 bg-slate-50 text-[11px] text-slate-600"
+              >
+                <option value={1}>1장/쪽</option>
+                <option value={2}>유인물 2장</option>
+                <option value={4}>유인물 4장</option>
+              </select>
+            </div>
             <button
               type="button"
               disabled={!commands}
@@ -469,6 +529,7 @@ export default function PptxEditorPanel({
         <PptxSlideshowOverlay
           title={doc.title}
           slideCount={slideshowCount}
+          slideNotes={slideshowNotes}
           renderSlidePng={renderSlidePngForShow}
           onClose={() => {
             setSlideshowOpen(false);
