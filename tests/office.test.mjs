@@ -88,6 +88,7 @@ test("state and execution use the same payload, subscriptions detach", async () 
 test("search results have distinct labels and only viewing commands are available to readers", () => {
   const safe = new Set([
     "copy",
+    "selectAll",
     "zoom",
     "find",
     "findReplace",

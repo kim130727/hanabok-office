@@ -16,7 +16,11 @@
   - [contract.schema.json](../specs/contract.schema.json): 명세서 4절 필수 필드·6단계 상태·5축(`read/edit/write/render/verified`) 스키마 정의.
   - [validate-contracts.mjs](../verification/validate-contracts.mjs): `capabilities.json` 100분류/1,000 ID 무결성 및 `specs/` 하위 계약 검증(`npm run verify:contracts`).
   - [ooxml-inspector.mjs](../verification/ooxml-inspector.mjs): Node.js 내장 `zlib` 기반 무의존 OOXML OPC 검증기(`[Content_Types].xml`, `_rels/.rels`, 내부 관계 참조 무결성, 경로 탈출·ZIP 폭탄·DOCTYPE/XXE·매크로/OLE 탐지).
-  - P0/핵심 계약 25건(`specs/docx/`, `specs/xlsx/`, `specs/pptx/`, `specs/core/`) 작성, 기준 픽스처 3종(`fixtures/docx/korean-official-doc.docx`, `fixtures/xlsx/budget-summary.xlsx`, `fixtures/pptx/worship-slides.pptx`) 생성, 보안 부정 테스트(XXE `DOCTYPE`, ZIP 경로 탈출, 끊긴 `.rels`, VBA/OLE 탐지)를 `tests/compatibility-verification.test.mjs`에 통합 및 [compatibility-summary.md](../reports/compatibility-summary.md) 자동 리포트 생성기 구축.
+  - P0/핵심 계약 25건(`specs/docx/`, `specs/xlsx/`, `specs/pptx/`, `specs/core/`) 작성, 기준 픽스처 3종(`fixtures/docx/korean-official-doc.docx`, `fixtures/xlsx/budget-summary.xlsx`, `fixtures/pptx/worship-slides.pptx`) 생성, 보안 부정 테스트(XXE `DOCTYPE`, ZIP 경로 탈출, 끊긴 `.rels`, VBA/OLE 탐지)를 `tests/compatibility-verification.test.mjs`에 통합 및 [compatibility-summary.md](../reports/compatibility-summary.md)·[compatibility.json](../reports/compatibility.json) 자동 리포트 생성기 구축.
+- **로드맵 3~4단계 확장 (`CORE-092/093/095` 검증기 + 미연결 SDK 리본 명령 연결)**:
+  - [roundtrip-comparator.mjs](../verification/roundtrip-comparator.mjs): OOXML 무편집/편집 라운드트립 파트 보존 및 조용한 파트 손실(`SILENT_PART_LOSS`) 탐지.
+  - [calculation-comparator.mjs](../verification/calculation-comparator.mjs): XLSX 수식 원문·정수 정확 일치·실수 허용 오차 차등 비교기 구축.
+  - [ribbonCommands.ts](../src/adapters/office/ribbonCommands.ts): BetterOffice `0.6.1` 네이티브 미연결 명령 17건 추가 연결(DOCX 서식 없이 붙여넣기·전체 선택·연속 구역 나누기, XLSX 값만 붙여넣기·글자 확대/축소·글자색/채우기색, PPTX 서식 없이 붙여넣기·글자색·도형 채우기/윤곽선).
 
 ### 미확인 사항 및 다음 작업
 

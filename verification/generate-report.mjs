@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generates `reports/compatibility-summary.md` from `compatibility/capabilities.json`
- * and all Contract-First JSON specs under `specs/`.
+ * Generates both `reports/compatibility-summary.md` and machine-readable
+ * `reports/compatibility.json` (Section 10 & 11 of v2.0 spec) from
+ * `compatibility/capabilities.json` and all Contract-First JSON specs under `specs/`.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,6 +29,51 @@ function collectContracts(dir) {
 const contracts = collectContracts(path.join(ROOT, "specs"));
 const { summary } = cap;
 
+const implementedStatuses = new Set(["implemented", "unit-tested", "roundtrip-tested", "compatibility-verified"]);
+const implementedFeatures = Object.entries(summary.byStatus)
+  .filter(([k]) => implementedStatuses.has(k))
+  .reduce((acc, [, v]) => acc + v, 0);
+const verifiedFeatures = summary.byStatus["compatibility-verified"] ?? 0;
+const unitTestedFeatures = summary.byStatus["unit-tested"] ?? 0;
+const unsupportedFeatures = summary.byCapability["unsupported"] ?? 0;
+const preserveOnlyFeatures = summary.byCapability["preserve-only"] ?? 0;
+const untestedFeatures = summary.totalFeatures - verifiedFeatures;
+
+const metrics = {
+  schemaVersion: "1.0.0",
+  specVersion: cap.specVersion,
+  auditedAt: cap.auditedAt,
+  totalGroups: summary.totalGroups,
+  totalFeatures: summary.totalFeatures,
+  contractCount: contracts.length,
+  implementationRate: Number(((implementedFeatures / summary.totalFeatures) * 100).toFixed(1)),
+  verificationRate: Number(((verifiedFeatures / summary.totalFeatures) * 100).toFixed(1)),
+  counts: {
+    implemented: implementedFeatures,
+    unitTested: unitTestedFeatures,
+    compatibilityVerified: verifiedFeatures,
+    untested: untestedFeatures,
+    unsupported: unsupportedFeatures,
+    preserveOnly: preserveOnlyFeatures,
+  },
+  byProduct: summary.byProduct,
+  byPriority: summary.byPriority,
+  byCapability: summary.byCapability,
+  byStatus: summary.byStatus,
+  contracts: contracts.map((c) => ({
+    id: c.id,
+    title: c.title,
+    priority: c.priority,
+    capability: c.capability,
+    status: c.status,
+    verified: Boolean(c.axes?.verified),
+  })),
+};
+
+const reportsDir = path.join(ROOT, "reports");
+fs.mkdirSync(reportsDir, { recursive: true });
+fs.writeFileSync(path.join(reportsDir, "compatibility.json"), JSON.stringify(metrics, null, 2) + "\n", "utf8");
+
 const lines = [
   "# 하나복오피스 호환성 현황 리포트 (자동 생성)",
   "",
@@ -35,6 +81,8 @@ const lines = [
   `- **실사 기준일**: ${cap.auditedAt}`,
   `- **총 분류 / 기능 수**: ${summary.totalGroups}개 분류 / ${summary.totalFeatures}개 기능`,
   `- **상세 계약(Contract) 작성 수**: ${contracts.length}건`,
+  `- **기능 구현률 (참고 지표)**: ${metrics.implementationRate}% (${implementedFeatures} / ${summary.totalFeatures})`,
+  `- **기준 Office 검증률**: ${metrics.verificationRate}% (${verifiedFeatures} / ${summary.totalFeatures}, 미시험 ${untestedFeatures} · 미지원 ${unsupportedFeatures} · 보존 전용 ${preserveOnlyFeatures})`,
   "",
   "## 1. 제품별 · 우선순위별 규모",
   "",
@@ -70,7 +118,5 @@ const lines = [
   "",
 ];
 
-const outPath = path.join(ROOT, "reports", "compatibility-summary.md");
-fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, lines.join("\n"), "utf8");
-console.log(`Generated ${path.relative(ROOT, outPath)} (${contracts.length} contracts).`);
+fs.writeFileSync(path.join(reportsDir, "compatibility-summary.md"), lines.join("\n"), "utf8");
+console.log(`Generated reports/compatibility.json and reports/compatibility-summary.md (${contracts.length} contracts).`);

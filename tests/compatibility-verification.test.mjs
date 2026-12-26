@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
 import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
+import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
+import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
+import ExcelJS from "exceljs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -185,4 +188,44 @@ test("OOXML security guards reject corrupt ZIP, path traversal, XXE DOCTYPE, dan
   const macroReport = inspectOoxmlPackage(macroZip, "docx");
   assert.equal(macroReport.securityFlags.hasVbaMacros, true);
   assert.equal(macroReport.securityFlags.hasOleObjects, true);
+});
+
+test("OOXML round-trip comparator verifies real XLSX load->save preservation and catches silent part loss (CORE-092/093)", async () => {
+  const original = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.load(original);
+  const resaved = Buffer.from(await wb.xlsx.writeBuffer());
+
+  const diff = compareOoxmlRoundTrip(original, resaved, { expectedFormat: "xlsx" });
+  assert.equal(diff.ok, true, diff.errors.join("\n"));
+  assert.equal(diff.removedParts.length, 0);
+
+  // Silent part loss detection
+  const beforeZip = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml": "<w:document/>",
+    "word/numbering.xml": "<w:numbering/>",
+  });
+  const afterZipDropped = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml": "<w:document/>",
+  });
+  const lossDiff = compareOoxmlRoundTrip(beforeZip, afterZipDropped, { expectedFormat: "docx" });
+  assert.equal(lossDiff.ok, false);
+  assert.ok(lossDiff.errors.some((e) => e.includes("SILENT_PART_LOSS")));
+});
+
+test("Excel calculation comparator matches integer exactness, float tolerance, and formulas on golden XLSX (CORE-095)", () => {
+  const xlsxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+  const result = compareXlsxCalculations(xlsxBuf, [
+    { cell: "B5", expectedFormula: "SUM(B2:B4)", expectedValue: 6500000 },
+    { cell: "C5", expectedFormula: "SUM(C2:C4)", expectedValue: 5850000 },
+    { cell: "D5", expectedFormula: "AVERAGE(B2:B4)", expectedValue: 2166666.67, tolerance: 0.01 },
+    { cell: "D2", expectedFormula: 'IF(C2<=B2,"정상","초과")', expectedValue: "정상" },
+    { cell: "D4", expectedFormula: 'IF(C4<=B4,"정상","초과")', expectedValue: "초과" },
+  ]);
+  assert.equal(result.ok, true, result.failures.join("\n"));
+  assert.equal(result.passed, 5);
 });

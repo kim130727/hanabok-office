@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "specVersion": "v2.0",
+  "auditedAt": "2026-12-26",
+  "totalGroups": 100,
+  "totalFeatures": 1000,
+  "contractCount": 25,
+  "implementationRate": 53,
+  "verificationRate": 0,
+  "counts": {
+    "implemented": 530,
+    "unitTested": 60,
+    "compatibilityVerified": 0,
+    "untested": 1000,
+    "unsupported": 30,
+    "preserveOnly": 50
+  },
+  "byProduct": {
+    "DOCX": 250,
+    "XLSX": 400,
+    "PPTX": 250,
+    "CORE": 100
+  },
+  "byPriority": {
+    "P0": 430,
+    "P1": 410,
+    "P2": 160
+  },
+  "byCapability": {
+    "native": 450,
+    "extend-engine": 70,
+    "preserve-only": 50,
+    "adapter": 160,
+    "unknown": 240,
+    "unsupported": 30
+  },
+  "byStatus": {
+    "implemented": 470,
+    "proposed": 470,
+    "unit-tested": 60
+  },
+  "contracts": [
+    {
+      "id": "CORE-001",
+      "title": "OPC 패키지 검증",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-021",
+      "title": "저장 단축키",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "implemented",
+      "verified": false
+    },
+    {
+      "id": "CORE-041",
+      "title": "dirty 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-061",
+      "title": "읽기 전용",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-066",
+      "title": "XML 안전 파싱",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-067",
+      "title": "ZIP 안전 처리",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-069",
+      "title": "매크로 및 OLE 차단",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-011",
+      "title": "글꼴 선택",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-031",
+      "title": "왼쪽 정렬",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-051",
+      "title": "기본 본문 스타일",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-061",
+      "title": "글머리 기호",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-101",
+      "title": "표 삽입",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-131",
+      "title": "그림 삽입",
+      "priority": "P0",
+      "capability": "native",
+      "status": "implemented",
+      "verified": false
+    },
+    {
+      "id": "PPTX-001",
+      "title": "새 슬라이드",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-011",
+      "title": "와이드 화면",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-051",
+      "title": "사각형",
+      "priority": "P1",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-091",
+      "title": "글꼴 지정",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-221",
+      "title": "첫 장부터 발표",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "implemented",
+      "verified": false
+    },
+    {
+      "id": "PPTX-241",
+      "title": "전체 슬라이드 PDF",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "implemented",
+      "verified": false
+    },
+    {
+      "id": "XLSX-021",
+      "title": "시트 추가",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-061",
+      "title": "일반 형식",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-071",
+      "title": "산술 연산",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-251",
+      "title": "오름차순 정렬",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-341",
+      "title": "첫 행 고정",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-351",
+      "title": "인쇄 영역",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    }
+  ]
+}
