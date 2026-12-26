@@ -33,6 +33,8 @@ export type XlsxTransformAction =
   | { kind: "createGroupSummarySheet"; groupCol?: number; valueCol?: number }
   | { kind: "defineNamedRange"; name: string; range?: string }
   | { kind: "setCellNote"; cellRef: string; note: string | null }
+  | { kind: "appendStatusFormulaColumn"; valueCol?: number; threshold?: number; headerTitle?: string }
+  | { kind: "appendLookupFormulaRow"; keyCol?: number; valueCol?: number; lookupKey?: string }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -450,6 +452,57 @@ export async function transformXlsxWorkbook(
     } else {
       delete (cell as { note?: unknown }).note;
     }
+  } else if (action.kind === "appendStatusFormulaColumn") {
+    const valueCol = Math.max(1, action.valueCol ?? 2);
+    const threshold = action.threshold ?? 100000;
+    const statusCol = Math.max(valueCol + 1, (ws.columnCount || valueCol) + 1);
+    const valLetter = colIndexToLetter(valueCol);
+    const headerCell = ws.getRow(1).getCell(statusCol);
+    headerCell.value = action.headerTitle ?? "판정";
+    headerCell.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    for (let r = 2; r <= lastRow; r++) {
+      const raw = comparableCellValue(ws.getRow(r).getCell(valueCol).value);
+      const num = typeof raw === "number" ? raw : Number(String(raw).replace(/,/g, ""));
+      const isOver = Number.isFinite(num) && num >= threshold;
+      const result = Number.isFinite(num) ? (isOver ? "기준초과" : "정상") : "확인";
+      const cell = ws.getRow(r).getCell(statusCol);
+      cell.value = {
+        formula: `IFERROR(IF(AND(ISNUMBER(${valLetter}${r}),${valLetter}${r}>=${threshold}),"기준초과","정상"),"확인")`,
+        result,
+      };
+      cell.font = { name: "KimjungchulGothic", size: 11 };
+    }
+  } else if (action.kind === "appendLookupFormulaRow") {
+    const keyCol = Math.max(1, action.keyCol ?? 1);
+    const valueCol = Math.max(keyCol + 1, action.valueCol ?? 2);
+    const lastDataRow = Math.max(2, ws.rowCount || 2);
+    const keyLetter = colIndexToLetter(keyCol);
+    const valLetter = colIndexToLetter(valueCol);
+    const firstKeyRaw = String(comparableCellValue(ws.getRow(2).getCell(keyCol).value) || "항목");
+    const targetKey = action.lookupKey ?? firstKeyRaw;
+    let matchedVal: number | string = 0;
+    for (let r = 2; r <= lastDataRow; r++) {
+      const k = String(comparableCellValue(ws.getRow(r).getCell(keyCol).value));
+      if (k === targetKey) {
+        matchedVal = comparableCellValue(ws.getRow(r).getCell(valueCol).value);
+        break;
+      }
+    }
+    const escapedKey = targetKey.replace(/"/g, '""');
+    const colOffset = valueCol - keyCol + 1;
+    const lookupRow = ws.addRow([
+      `조회(${targetKey})`,
+      {
+        formula: `IFERROR(VLOOKUP("${escapedKey}",${keyLetter}2:${valLetter}${lastDataRow},${colOffset},FALSE),0)`,
+        result: matchedVal,
+      },
+      {
+        formula: `IFERROR(INDEX(${valLetter}2:${valLetter}${lastDataRow},MATCH("${escapedKey}",${keyLetter}2:${keyLetter}${lastDataRow},0)),0)`,
+        result: matchedVal,
+      },
+    ]);
+    lookupRow.font = { name: "KimjungchulGothic", size: 11, bold: true };
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

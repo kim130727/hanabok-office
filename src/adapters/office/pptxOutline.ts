@@ -290,17 +290,79 @@ export async function auditPptxAltText(pptxBytes: Uint8Array): Promise<PptxAltTe
   return { totalImages, missingAltCount: issues.length, issues };
 }
 
+export interface PptxSlideDimensions {
+  widthEmu: number;
+  heightEmu: number;
+  aspectLabel: "16:9" | "4:3" | "사용자 지정";
+}
+
+/**
+ * `ppt/presentation.xml`의 `<p:sldSz cx="..." cy="..."/>`를 파싱해 슬라이드 비율을 판별한다 (PPTX-012/013).
+ */
+export async function extractPptxSlideDimensions(pptxBytes: Uint8Array): Promise<PptxSlideDimensions> {
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return { widthEmu: 12192000, heightEmu: 6858000, aspectLabel: "16:9" };
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+    const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    if (name === "ppt/presentation.xml") {
+      const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+      const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+      const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+      const raw = pptxBytes.subarray(dataStart, dataStart + compSize);
+      const xmlBytes = method === 0 ? raw : await inflateRawBytes(raw);
+      const xml = decoder.decode(xmlBytes);
+      const szMatch = xml.match(/<p:sldSz\b[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"/)
+        ?? xml.match(/<p:sldSz\b[^>]*\bcy="(\d+)"[^>]*\bcx="(\d+)"/);
+      if (szMatch) {
+        const isReversed = /<p:sldSz\b[^>]*\bcy=/.test(szMatch[0]) && szMatch[0].indexOf("cy=") < szMatch[0].indexOf("cx=");
+        const widthEmu = Number(isReversed ? szMatch[2] : szMatch[1]);
+        const heightEmu = Number(isReversed ? szMatch[1] : szMatch[2]);
+        const ratio = heightEmu > 0 ? widthEmu / heightEmu : 16 / 9;
+        const aspectLabel: PptxSlideDimensions["aspectLabel"] =
+          Math.abs(ratio - 16 / 9) < 0.08 ? "16:9" : Math.abs(ratio - 4 / 3) < 0.08 ? "4:3" : "사용자 지정";
+        return { widthEmu, heightEmu, aspectLabel };
+      }
+    }
+  }
+  return { widthEmu: 12192000, heightEmu: 6858000, aspectLabel: "16:9" };
+}
+
 export interface PptxDeckStats {
   slideCount: number;
   totalWords: number;
   estimatedMinutes: number;
+  aspectLabel: PptxSlideDimensions["aspectLabel"];
 }
 
 /**
- * 슬라이드 전체 단어 수 및 발표 예상 시간(분)을 계산한다.
+ * 슬라이드 전체 단어 수, 화면 비율(16:9/4:3) 및 발표 예상 시간(분)을 계산한다.
  */
 export async function computePptxDeckStats(pptxBytes: Uint8Array): Promise<PptxDeckStats> {
-  const outline = await extractPptxOutline(pptxBytes);
+  const [outline, dims] = await Promise.all([
+    extractPptxOutline(pptxBytes),
+    extractPptxSlideDimensions(pptxBytes),
+  ]);
   let totalWords = 0;
   for (const item of outline) {
     for (const t of item.texts) {
@@ -308,5 +370,5 @@ export async function computePptxDeckStats(pptxBytes: Uint8Array): Promise<PptxD
     }
   }
   const estimatedMinutes = outline.length === 0 ? 0 : Math.max(outline.length, Math.ceil(totalWords / 120));
-  return { slideCount: outline.length, totalWords, estimatedMinutes };
+  return { slideCount: outline.length, totalWords, estimatedMinutes, aspectLabel: dims.aspectLabel };
 }

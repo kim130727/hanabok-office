@@ -1,8 +1,26 @@
 # 하나복오피스 (`@hanabok/office`) v0.1.0 개발 내역
 
-- **작성일**: 2026-12-26
+- **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `7e1259e` (`main`)
+- **개발 기준 커밋**: `16a88db` (`main`)
+
+## 2026-12-27 진행 현황 (DOCX 책갈피·다단 감사, XLSX 논리/조회 수식, PPTX 비율 감지)
+
+### 완료한 변경
+
+- **DOCX 책갈피·다단 구조 감사 (`DOCX-087/151`)**:
+  - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): `<w:bookmarkStart>` 책갈피 수와 `<w:cols w:num="...">` 다단 구성을 추출해 `글자 수` 팝오버에 표시.
+- **XLSX 논리 함수 판정 열 및 조회 함수 요약 행 (`XLSX-111/131`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `IFERROR(IF(AND(ISNUMBER(...))))` 상태 판정 열 추가(`판정 열 추가`) 및 `VLOOKUP` / `INDEX-MATCH` 조회 수식 행 추가(`조회 수식 행`) 구현 및 계산 오라클 차등 검증 완료.
+- **PPTX 슬라이드 화면 비율(`16:9` / `4:3`) 자동 감지 (`PPTX-012/013`)**:
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): `ppt/presentation.xml` `<p:sldSz>` 파싱으로 화면 비율을 판별해 `개요` 팝오버 헤더에 표시.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 4건 추가(`DOCX-151`, `XLSX-111`, `XLSX-131`, `PPTX-013` → 총 **73건**), `DOCX-G09`, `DOCX-G16`, `XLSX-G12`, `XLSX-G14`, `PPTX-G02` 5개 분류를 `unit-tested`로 승격(구현률 **65.0%** · `unit-tested` **320**), 자동 테스트 **48건** 및 배포 게이트 **7/7** 통과.
+
+### 미확인 사항 및 다음 작업
+
+- **미확인 사항**: Windows 정식 Microsoft Office 기준 빌드와의 라운드트립·계산·렌더링 비교 검증(`compatibility-verified`)은 아직 미수행.
+- **다음 작업**: 잔여 `implemented`·`proposed` 분류(`DOCX-G01~08`, `XLSX-G01~07`, `PPTX-G01~15`)에 대한 단위 검증·오라클 테스트 및 기능 보강 지속.
 
 ## 2026-12-26 진행 현황 (v2.0 1,000기능 Contract-First 명세·엔진 실사·검증 인프라 구축)
 

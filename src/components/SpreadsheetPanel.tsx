@@ -529,6 +529,30 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendStatusFormulaColumn", valueCol: Math.max(2, sortColIndex), threshold: 100000 },
+                          "IF/AND/IFERROR 상태 판정 열 추가",
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      판정 열 추가
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendLookupFormulaRow", keyCol: 1, valueCol: Math.max(2, sortColIndex) },
+                          "VLOOKUP / INDEX-MATCH 조회 행 추가",
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      조회 수식 행
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void handleTransformSheet({ kind: "autoFitColumns" }, "열 너비 자동 맞춤")}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >

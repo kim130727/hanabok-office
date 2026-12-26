@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 69,
-  "implementationRate": 63,
+  "contractCount": 73,
+  "implementationRate": 65,
   "verificationRate": 0,
   "counts": {
-    "implemented": 630,
-    "unitTested": 270,
+    "implemented": 650,
+    "unitTested": 320,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -27,17 +27,17 @@
     "P2": 160
   },
   "byCapability": {
-    "native": 430,
+    "native": 410,
     "extend-engine": 50,
-    "adapter": 240,
+    "adapter": 260,
     "preserve-only": 50,
     "unknown": 200,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 360,
-    "proposed": 370,
-    "unit-tested": 270
+    "implemented": 330,
+    "proposed": 350,
+    "unit-tested": 320
   },
   "contracts": [
     {
@@ -209,6 +209,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-151",
+      "title": "하이퍼링크 및 책갈피 감사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-161",
       "title": "자동 목차 생성",
       "priority": "P1",
@@ -267,6 +275,14 @@
     {
       "id": "PPTX-012",
       "title": "표준 화면",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-013",
+      "title": "슬라이드 크기·화면 비율(16:9 / 4:3) 감지 및 표시",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
@@ -433,10 +449,26 @@
       "verified": false
     },
     {
+      "id": "XLSX-111",
+      "title": "논리 함수 (IF/AND/IFERROR) 상태 판정 열",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-121",
       "title": "SUMIF",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-131",
+      "title": "조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },

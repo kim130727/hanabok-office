@@ -649,4 +649,66 @@ test("PPTX deck stats computes slide count, words, and estimated minutes (PPTX-2
   assert.equal(stats.slideCount, 2);
   assert.ok(stats.totalWords >= 5);
   assert.ok(stats.estimatedMinutes >= 2);
+  assert.equal(stats.aspectLabel, "16:9");
+});
+
+test("DOCX structure auditor detects bookmarks and multi-column sections (DOCX-087/151)", async () => {
+  const { auditDocxStructure } = await importTsModule("src/adapters/office/docxStats.ts");
+  const syntheticDocx = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml":
+      '<w:document><w:body><w:p><w:bookmarkStart w:id="0" w:name="sec1"/><w:hyperlink r:id="rId1"/></w:p>' +
+      '<w:sectPr><w:cols w:num="2" w:space="720"/></w:sectPr></w:body></w:document>',
+  });
+  const audit = await auditDocxStructure(new Uint8Array(syntheticDocx));
+  assert.equal(audit.hyperlinkCount, 1);
+  assert.equal(audit.bookmarkCount, 1);
+  assert.equal(audit.columnCount, 2);
+});
+
+test("XLSX transform appends logical IF/AND/IFERROR status column and VLOOKUP/INDEX-MATCH lookup row matching oracle (XLSX-111/131)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const csv = "부서,지출\n선교부,150000\n교육부,80000";
+  const initial = await importCsvIntoXlsx(null, csv, "예산판정");
+  const withStatus = await transformXlsxWorkbook(initial, {
+    kind: "appendStatusFormulaColumn",
+    valueCol: 2,
+    threshold: 100000,
+  });
+  const withLookup = await transformXlsxWorkbook(withStatus, {
+    kind: "appendLookupFormulaRow",
+    keyCol: 1,
+    valueCol: 2,
+    lookupKey: "선교부",
+  });
+
+  const rep = inspectOoxmlPackage(withLookup, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  assert.match(xml, /IFERROR\(IF\(AND\(ISNUMBER\(B2\),B2&gt;=100000\)/);
+  assert.match(xml, /VLOOKUP\(&quot;선교부&quot;/);
+  assert.match(xml, /INDEX\(B2:B3,MATCH\(&quot;선교부&quot;/);
+
+  const calc = compareXlsxCalculations(withLookup, [
+    { cell: "C2", expectedValue: "기준초과" },
+    { cell: "C3", expectedValue: "정상" },
+    { cell: "B4", expectedValue: 150000 },
+    { cell: "C4", expectedValue: 150000 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
+
+test("PPTX dimension extractor distinguishes 16:9 and 4:3 decks (PPTX-012/013)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const { extractPptxSlideDimensions } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const deck43 = await buildPptxPresetBytes("standard-4x3", "교육 세미나");
+  const dims43 = await extractPptxSlideDimensions(deck43);
+  assert.equal(dims43.aspectLabel, "4:3");
+
+  const deck169 = await buildPptxPresetBytes("worship-sermon", "주일 예배");
+  const dims169 = await extractPptxSlideDimensions(deck169);
+  assert.equal(dims169.aspectLabel, "16:9");
 });

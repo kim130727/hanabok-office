@@ -294,18 +294,23 @@ export interface DocxStructureAudit {
   imageCount: number;
   missingAltTextCount: number;
   hyperlinkCount: number;
+  bookmarkCount: number;
+  columnCount: number;
 }
 
 /**
- * DOCX 본문의 표·그림·하이퍼링크 수 및 그림 대체 텍스트(wp:docPr descr) 누락 여부를 집계한다 (DOCX-147/151).
+ * DOCX 본문의 표·그림·하이퍼링크·책갈피·다단 수 및 그림 대체 텍스트(wp:docPr descr) 누락 여부를 집계한다 (DOCX-087/147/151).
  */
 export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStructureAudit> {
   const xml = await readDocumentXmlFromZip(docxBytes);
   if (!xml) {
-    return { tableCount: 0, imageCount: 0, missingAltTextCount: 0, hyperlinkCount: 0 };
+    return { tableCount: 0, imageCount: 0, missingAltTextCount: 0, hyperlinkCount: 0, bookmarkCount: 0, columnCount: 1 };
   }
   const tableCount = (xml.match(/<w:tbl\b/g) ?? []).length;
   const hyperlinkCount = (xml.match(/<w:hyperlink\b/g) ?? []).length;
+  const bookmarkCount = (xml.match(/<w:bookmarkStart\b/g) ?? []).length;
+  const colsMatch = xml.match(/<w:cols\b[^>]*\bw:num="(\d+)"/);
+  const columnCount = colsMatch ? Math.max(1, Number(colsMatch[1])) : 1;
 
   let imageCount = 0;
   let missingAltTextCount = 0;
@@ -318,5 +323,5 @@ export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStr
     if (!descr) missingAltTextCount++;
   }
 
-  return { tableCount, imageCount, missingAltTextCount, hyperlinkCount };
+  return { tableCount, imageCount, missingAltTextCount, hyperlinkCount, bookmarkCount, columnCount };
 }

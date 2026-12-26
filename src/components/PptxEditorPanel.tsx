@@ -560,7 +560,7 @@ export default function PptxEditorPanel({
                   <div className="flex items-center justify-between pb-1 border-b border-slate-100">
                     <span className="font-bold text-slate-800">
                       슬라이드 개요 ({outlineItems.length}장
-                      {deckStats ? ` · 약 ${deckStats.estimatedMinutes}분` : ""})
+                      {deckStats ? ` · ${deckStats.aspectLabel} · 약 ${deckStats.estimatedMinutes}분` : ""})
                     </span>
                     <div className="flex items-center gap-2">
                       <button

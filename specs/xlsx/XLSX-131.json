@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-131",
+  "title": "조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행",
+  "scope": "지정 키에 대해 IFERROR(VLOOKUP(...)) 및 IFERROR(INDEX(...,MATCH(...))) 수식과 캐시 결과를 직렬화하고 계산 차등 비교기로 검증",
+  "out_of_scope": ["XLOOKUP 동적 스필 배열"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Lookup Functions (VLOOKUP/INDEX/MATCH)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "keyCol": "number", "valueCol": "number", "lookupKey": "optional string" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["resolve lookupKey against keyCol", "append VLOOKUP and INDEX/MATCH formula cells with cached result"],
+  "ensure": ["vlookup_and_index_match_agree_with_oracle", "opc_integrity_passes"],
+  "failures": { "missing_key": "return_zero_via_iferror" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve lookup formulas" },
+  "tests": ["xlsxTransform_appends_logical_status_and_lookup_formulas_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

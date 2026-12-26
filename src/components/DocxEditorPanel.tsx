@@ -323,6 +323,8 @@ export default function DocxEditorPanel({
                       <div className="pt-1 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
                         <div>
                           표 {docAudit.tableCount} · 그림 {docAudit.imageCount} · 링크 {docAudit.hyperlinkCount}
+                          {docAudit.bookmarkCount > 0 ? ` · 책갈피 ${docAudit.bookmarkCount}` : ""}
+                          {docAudit.columnCount > 1 ? ` · ${docAudit.columnCount}단` : ""}
                         </div>
                         {docAudit.missingAltTextCount > 0 && (
                           <div className="text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 text-[10px]">

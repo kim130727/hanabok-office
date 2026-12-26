@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-151",
+  "title": "하이퍼링크 및 책갈피 감사",
+  "scope": "DOCX 본문(word/document.xml)의 하이퍼링크(<w:hyperlink>), 책갈피(<w:bookmarkStart>), 다단(<w:cols>) 구성을 추출해 문서 통계 팝오버에 표시",
+  "out_of_scope": ["상호참조 자동 갱신 엔진"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.16.22 hyperlink / §17.13.6.2 bookmarkStart",
+      "qnames": ["w:hyperlink", "w:bookmarkStart", "w:cols"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["extract word/document.xml", "count hyperlinks, bookmarks, and section columns"],
+  "ensure": ["accurate_counts_returned", "no_mutation_on_read"],
+  "failures": { "corrupt_zip": "return_zero_counts_safely" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "read-only audit" },
+  "tests": ["docxStats_audits_columns_hyperlinks_and_bookmarks"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/components/DocxEditorPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}
