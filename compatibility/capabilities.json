@@ -26,15 +26,15 @@
     "byCapability": {
       "native": 410,
       "extend-engine": 50,
-      "adapter": 370,
-      "preserve-only": 50,
-      "unknown": 90,
+      "adapter": 390,
+      "preserve-only": 40,
+      "unknown": 80,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 120,
-      "unit-tested": 640,
-      "proposed": 240
+      "unit-tested": 730,
+      "proposed": 220,
+      "implemented": 50
     }
   },
   "groups": [
@@ -52,7 +52,7 @@
       "ooxmlHints": "w:p,w:r,w:t",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -72,9 +72,10 @@
         ],
         "hanabokFiles": [
           "src/components/DocxEditorPanel.tsx",
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "기본 입력·선택·IME 조합(Kimjungchul 메트릭 보정 포함)"
+        "notes": "기본 입력·선택·IME 조합(Kimjungchul 메트릭 보정 포함) 및 UTF-8 한글 본문 직렬화(DOCX-001) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -900,8 +901,8 @@
       ],
       "ooxmlHints": "w:fldChar,w:instrText,w:fldSimple",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "preserve-only",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -911,8 +912,10 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "필드 코드(PAGE/NUMPAGES/DATE 등) 원본 보존 위주, 편집기 내 동적 필드 삽입 확장 필요"
+        "hanabokFiles": [
+          "src/adapters/office/docxPresets.ts"
+        ],
+        "notes": "바닥글 PAGE/NUMPAGES 동적 필드 코드(w:fldChar/w:instrText, DOCX-181) 생성 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -942,7 +945,7 @@
       "ooxmlHints": "word/comments.xml,w:commentRangeStart,w:commentReference",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -955,9 +958,11 @@
           "commentsSidebar"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxStats.ts",
+          "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "메모 사이드바 연결 완료"
+        "notes": "메모 사이드바 연결 및 본문 메모 범위(w:commentRangeStart, DOCX-191) 감사 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -987,7 +992,7 @@
       "ooxmlHints": "w:ins,w:del,w:moveFrom,w:moveTo,w:pPrChange",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1004,9 +1009,11 @@
           "reviewNext"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxStats.ts",
+          "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "변경 추적 탐색·승인·거부 리본 연결 완료"
+        "notes": "변경 추적 탐색·승인·거부 리본 연결 및 w:ins/w:del 마커 감사(DOCX-201) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1214,7 +1221,7 @@
       "ooxmlHints": "sheetData,c,v,f",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1233,9 +1240,10 @@
           "pastePlainText"
         ],
         "hanabokFiles": [
-          "src/components/SpreadsheetPanel.tsx"
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/ribbonCommands.ts"
         ],
-        "notes": "셀 입력·편집·지우기·클립보드 기본 동작 지원"
+        "notes": "셀 입력·편집·지우기·클립보드 기본 동작 및 왕복 직렬화(XLSX-001) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3253,7 +3261,7 @@
       "ooxmlHints": "p:sp,a:prstGeom,a:custGeom",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3267,9 +3275,10 @@
           "shapeAdjustment"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "사각형/둥근사각형/타원/삼각형/마름모/오각형 도형 삽입 지원"
+        "notes": "사각형/둥근사각형/타원/삼각형/마름모/오각형 도형 삽입 및 a:prstGeom prst=rect 직렬화(PPTX-051) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3340,7 +3349,7 @@
       "ooxmlHints": "a:solidFill,a:gradFill,a:pattFill,a:effectLst",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3355,9 +3364,10 @@
           "shapeStrokeWidth"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "도형 채우기·윤곽선 색/굵기 SDK 명령 지원"
+        "notes": "도형 채우기·윤곽선 색/굵기 SDK 명령 및 단색 채우기(a:solidFill, PPTX-071) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3664,7 +3674,7 @@
       "ooxmlHints": "a:tbl,a:tr,a:tc,a:tblPr",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3678,9 +3688,10 @@
           "tableDelete"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "표 행/열 삽입·삭제 리본 연결 완료"
+        "notes": "표 행/열 삽입·삭제 리본 연결 및 3×3 요약 표(a:tbl, PPTX-141) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3709,19 +3720,21 @@
       ],
       "ooxmlHints": "a:tcPr,a:tblStyleId,a:tblPr",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
-        "render": false,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/pptxPresets.ts"
+        ],
+        "notes": "슬라이드 표 헤더 네이비 채우기·줄무늬 음영·실선 테두리(a:tcPr, PPTX-151) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

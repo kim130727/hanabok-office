@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-071",
+  "title": "도형 채우기 및 윤곽선 스타일 (a:prstGeom / a:solidFill)",
+  "scope": "슬라이드 사각형 강조 바 도형(<a:prstGeom prst=\"rect\">)과 하나복 네이비 단색 채우기(<a:solidFill>) 직렬화 및 리본 도형 서식 명령 검증",
+  "out_of_scope": ["3D 베벨·조명 셰이더 효과"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §20.1.9.18 prstGeom / §20.1.8.54 solidFill",
+      "qnames": ["a:prstGeom", "a:solidFill", "a:srgbClr"],
+      "parts": ["ppt/slides/slide2.xml"]
+    }
+  ],
+  "input": { "preset": "hanabok-navy" },
+  "require": ["valid_pptx_preset"],
+  "behavior": ["emit rect preset geometry with solid #1B3C73 fill on slide 2"],
+  "ensure": ["slide2_contains_rect_shape_and_solidFill", "opc_integrity_passes"],
+  "failures": { "invalid_color": "fallback_to_navy" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve shape geometry and fill" },
+  "tests": ["pptx_hanabok_navy_slide2_serializes_rect_shape_and_styled_table"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -960,3 +960,58 @@ test("PPTX serializes text boxes (p:txBody) and paragraph alignment (a:pPr algn)
   assert.match(s1, /<p:txBody>/);
   assert.match(s1, /<a:pPr\b[^>]*\balgn="ctr"/);
 });
+
+test("DOCX audits comments, tracked changes, UTF-8 body text, and dynamic PAGE/NUMPAGES fields (DOCX-001/181/191/201)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const { auditDocxStructure, exportDocxToPlainText } = await importTsModule("src/adapters/office/docxStats.ts");
+
+  const official = await buildDocxPresetBytes("official", "정기 제직회 공문");
+  const rep = inspectOoxmlPackage(official, "docx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const footerXml = rep.readPartText("word/footer1.xml") ?? "";
+  assert.match(footerXml, /PAGE/);
+  assert.match(footerXml, /NUMPAGES/);
+  const plain = await exportDocxToPlainText(official);
+  assert.match(plain, /정기 제직회 공문/);
+
+  const syntheticReview = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml":
+      '<w:document><w:body><w:p><w:commentRangeStart w:id="1"/>' +
+      '<w:ins w:id="2"><w:r><w:t>추가 문구</w:t></w:r></w:ins>' +
+      '<w:del w:id="3"><w:r><w:delText>삭제 문구</w:delText></w:r></w:del>' +
+      "</w:p></w:body></w:document>",
+  });
+  const audit = await auditDocxStructure(new Uint8Array(syntheticReview));
+  assert.equal(audit.commentCount, 1);
+  assert.equal(audit.trackedChangeCount, 2);
+});
+
+test("XLSX cell input, update, and clear round-trip cleanly (XLSX-001)", async () => {
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("입력검증");
+  ws.getCell("A1").value = "초기값";
+  ws.getCell("B1").value = 12345;
+  ws.getCell("A1").value = "수정된 한글값";
+  ws.getCell("B1").value = null;
+  ws.getCell("C1").value = 99000;
+  const buf = new Uint8Array(await wb.xlsx.writeBuffer());
+  const rep = inspectOoxmlPackage(buf, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const calc = compareXlsxCalculations(buf, [{ cell: "C1", expectedValue: 99000 }]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+  assert.doesNotMatch(rep.readPartText("xl/worksheets/sheet1.xml") ?? "", /12345/);
+});
+
+test("PPTX hanabok-navy slide 2 serializes rect shape fill and styled 3x3 table (PPTX-051/071/141/151)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const deck = await buildPptxPresetBytes("hanabok-navy", "하나복 분기 보고");
+  const rep = inspectOoxmlPackage(deck, "pptx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const s2 = rep.readPartText("ppt/slides/slide2.xml") ?? "";
+  assert.match(s2, /prst="rect"/);
+  assert.match(s2, /<a:tbl>/);
+  assert.equal((s2.match(/<a:tr\b/g) ?? []).length, 3);
+  assert.match(s2, /1B3C73/);
+});

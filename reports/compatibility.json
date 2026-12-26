@@ -4,16 +4,16 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 94,
-  "implementationRate": 76,
+  "contractCount": 102,
+  "implementationRate": 78,
   "verificationRate": 0,
   "counts": {
-    "implemented": 760,
-    "unitTested": 640,
+    "implemented": 780,
+    "unitTested": 730,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
-    "preserveOnly": 50
+    "preserveOnly": 40
   },
   "byProduct": {
     "DOCX": 250,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 370,
-    "preserve-only": 50,
-    "unknown": 90,
+    "adapter": 390,
+    "preserve-only": 40,
+    "unknown": 80,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 120,
-    "unit-tested": 640,
-    "proposed": 240
+    "unit-tested": 730,
+    "proposed": 220,
+    "implemented": 50
   },
   "contracts": [
     {
@@ -133,6 +133,14 @@
       "title": "회귀 배포 게이트",
       "priority": "P0",
       "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-001",
+      "title": "한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행",
+      "priority": "P0",
+      "capability": "native",
       "status": "unit-tested",
       "verified": false
     },
@@ -265,6 +273,30 @@
       "verified": false
     },
     {
+      "id": "DOCX-181",
+      "title": "동적 필드 코드 (PAGE / NUMPAGES)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-191",
+      "title": "검토 메모 범위 감사 및 사이드바 연동 (w:commentRangeStart)",
+      "priority": "P1",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-201",
+      "title": "변경 추적 마커 감사 및 승인/거부 연동 (w:ins / w:del)",
+      "priority": "P1",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-246",
       "title": "단어 수",
       "priority": "P1",
@@ -329,6 +361,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-071",
+      "title": "도형 채우기 및 윤곽선 스타일 (a:prstGeom / a:solidFill)",
+      "priority": "P1",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-081",
       "title": "텍스트 상자 삽입 및 본문 직렬화 (p:sp / p:txBody)",
       "priority": "P0",
@@ -355,6 +395,22 @@
     {
       "id": "PPTX-111",
       "title": "테마 배경색 및 브랜드 글꼴 검증",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-141",
+      "title": "슬라이드 표 삽입 및 구조 (a:tbl / a:tr / a:tc)",
+      "priority": "P1",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-151",
+      "title": "슬라이드 표 디자인·헤더 채우기·테두리 (a:tcPr)",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
@@ -421,6 +477,14 @@
       "title": "전체 텍스트 찾기·바꾸기",
       "priority": "P1",
       "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-001",
+      "title": "셀 입력·편집·지우기 및 Undo/Redo 기본 동작",
+      "priority": "P0",
+      "capability": "native",
       "status": "unit-tested",
       "verified": false
     },

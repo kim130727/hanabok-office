@@ -34,6 +34,8 @@ export async function buildPptxPresetBytes(
       background?: { color: string };
       addText(text: string, opts: Record<string, unknown>): void;
       addNotes(notes: string): void;
+      addShape(shapeName: string, opts: Record<string, unknown>): void;
+      addTable(rows: Array<Array<string | { text: string; options?: Record<string, unknown> }>>, opts: Record<string, unknown>): void;
     };
     write(opts: { outputType: "uint8array" }): Promise<Uint8Array>;
   };
@@ -74,6 +76,14 @@ export async function buildPptxPresetBytes(
 
     const s2 = pptx.addSlide();
     s2.background = { color: "FFFFFF" };
+    s2.addShape("rect", {
+      x: 0.6,
+      y: 1.15,
+      w: 8.8,
+      h: 0.05,
+      fill: { color: "1B3C73" },
+      line: { color: "1B3C73", width: 0 },
+    });
     s2.addText("주요 안건 및 보고 내용", {
       x: 0.6,
       y: 0.5,
@@ -86,14 +96,41 @@ export async function buildPptxPresetBytes(
     });
     s2.addText("• 핵심 사항 1\n• 핵심 사항 2\n• 향후 일정 및 협조 요청", {
       x: 0.8,
-      y: 1.4,
+      y: 1.35,
       w: 8.4,
-      h: 3.4,
+      h: 1.5,
       fontFace: FONT,
-      fontSize: 18,
+      fontSize: 16,
       color: "334155",
       valign: "top",
     });
+    s2.addTable(
+      [
+        [
+          { text: "구분", options: { bold: true, color: "FFFFFF", fill: { color: "1B3C73" }, fontFace: FONT } },
+          { text: "주요 내용", options: { bold: true, color: "FFFFFF", fill: { color: "1B3C73" }, fontFace: FONT } },
+          { text: "담당", options: { bold: true, color: "FFFFFF", fill: { color: "1B3C73" }, fontFace: FONT } },
+        ],
+        [
+          { text: "사역 보고", options: { fontFace: FONT, fill: { color: "F8FAFC" } } },
+          { text: "금주 핵심 진행 현황", options: { fontFace: FONT, fill: { color: "F8FAFC" } } },
+          { text: "담당 부서", options: { fontFace: FONT, fill: { color: "F8FAFC" } } },
+        ],
+        [
+          { text: "차주 계획", options: { fontFace: FONT } },
+          { text: "예정 일정 및 협조 사항", options: { fontFace: FONT } },
+          { text: "기획팀", options: { fontFace: FONT } },
+        ],
+      ],
+      {
+        x: 0.8,
+        y: 3.0,
+        w: 8.4,
+        colW: [1.8, 4.8, 1.8],
+        fontSize: 13,
+        border: { type: "solid", color: "CBD5E1", pt: 1 },
+      },
+    );
 
     const s3 = pptx.addSlide();
     s3.background = { color: "F8FAFC" };

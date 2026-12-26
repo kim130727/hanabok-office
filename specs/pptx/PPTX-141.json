@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-141",
+  "title": "슬라이드 표 삽입 및 구조 (a:tbl / a:tr / a:tc)",
+  "scope": "하나복 네이비 프리셋 슬라이드 2에 3×3 요약 표(<a:tbl><a:tr><a:tc>)를 생성·직렬화하고 리본 표 행/열 편집 명령과 연동",
+  "out_of_scope": ["복합 대각선 셀 분할 편집기"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §21.1.3.13 tbl / §21.1.3.16 tr / §21.1.3.14 tc",
+      "qnames": ["a:tbl", "a:tr", "a:tc"],
+      "parts": ["ppt/slides/slide2.xml"]
+    }
+  ],
+  "input": { "preset": "hanabok-navy" },
+  "require": ["valid_pptx_preset"],
+  "behavior": ["emit 3x3 DrawingML table in slide2.xml"],
+  "ensure": ["slide2_contains_a_tbl_with_three_rows", "opc_integrity_passes"],
+  "failures": { "empty_table": "preserve_valid_table_structure" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve slide table structure" },
+  "tests": ["pptx_hanabok_navy_slide2_serializes_rect_shape_and_styled_table"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

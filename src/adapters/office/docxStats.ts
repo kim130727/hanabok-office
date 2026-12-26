@@ -296,19 +296,32 @@ export interface DocxStructureAudit {
   hyperlinkCount: number;
   bookmarkCount: number;
   columnCount: number;
+  commentCount: number;
+  trackedChangeCount: number;
 }
 
 /**
- * DOCX 본문의 표·그림·하이퍼링크·책갈피·다단 수 및 그림 대체 텍스트(wp:docPr descr) 누락 여부를 집계한다 (DOCX-087/147/151).
+ * DOCX 본문의 표·그림·하이퍼링크·책갈피·다단·메모·변경추적 수 및 그림 대체 텍스트(wp:docPr descr) 누락 여부를 집계한다 (DOCX-087/147/151/191/201).
  */
 export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStructureAudit> {
   const xml = await readDocumentXmlFromZip(docxBytes);
   if (!xml) {
-    return { tableCount: 0, imageCount: 0, missingAltTextCount: 0, hyperlinkCount: 0, bookmarkCount: 0, columnCount: 1 };
+    return {
+      tableCount: 0,
+      imageCount: 0,
+      missingAltTextCount: 0,
+      hyperlinkCount: 0,
+      bookmarkCount: 0,
+      columnCount: 1,
+      commentCount: 0,
+      trackedChangeCount: 0,
+    };
   }
   const tableCount = (xml.match(/<w:tbl\b/g) ?? []).length;
   const hyperlinkCount = (xml.match(/<w:hyperlink\b/g) ?? []).length;
   const bookmarkCount = (xml.match(/<w:bookmarkStart\b/g) ?? []).length;
+  const commentCount = (xml.match(/<w:commentRangeStart\b/g) ?? []).length;
+  const trackedChangeCount = (xml.match(/<w:(?:ins|del)\b/g) ?? []).length;
   const colsMatch = xml.match(/<w:cols\b[^>]*\bw:num="(\d+)"/);
   const columnCount = colsMatch ? Math.max(1, Number(colsMatch[1])) : 1;
 
@@ -323,5 +336,14 @@ export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStr
     if (!descr) missingAltTextCount++;
   }
 
-  return { tableCount, imageCount, missingAltTextCount, hyperlinkCount, bookmarkCount, columnCount };
+  return {
+    tableCount,
+    imageCount,
+    missingAltTextCount,
+    hyperlinkCount,
+    bookmarkCount,
+    columnCount,
+    commentCount,
+    trackedChangeCount,
+  };
 }

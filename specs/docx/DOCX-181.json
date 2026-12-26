@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-181",
+  "title": "동적 필드 코드 (PAGE / NUMPAGES)",
+  "scope": "바닥글(word/footer1.xml) 내 w:fldChar/w:instrText 기반 PAGE 및 NUMPAGES 동적 필드 코드 직렬화 검증",
+  "out_of_scope": ["복합 IF/INCLUDETEXT 중첩 필드 재계산 엔진"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.16.18 fldChar / §17.16.23 instrText",
+      "qnames": ["w:fldChar", "w:instrText"],
+      "parts": ["word/footer1.xml"]
+    }
+  ],
+  "input": { "includeHeaderFooter": true },
+  "require": ["valid_docx_preset"],
+  "behavior": ["emit PAGE and NUMPAGES field instructions in word/footer1.xml"],
+  "ensure": ["footer_xml_contains_page_and_numpages_fields", "opc_integrity_passes"],
+  "failures": { "disabled_footer": "omit_footer_part_cleanly" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve dynamic page fields" },
+  "tests": ["docx_audits_comments_tracked_changes_and_dynamic_page_fields"],
+  "evidence": {
+    "engineVersion": "docx@9.x + @betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

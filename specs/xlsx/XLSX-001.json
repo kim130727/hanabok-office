@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-001",
+  "title": "셀 입력·편집·지우기 및 Undo/Redo 기본 동작",
+  "scope": "워크시트 셀 값 입력·덮어쓰기·지우기(null)의 OOXML 직렬화 및 리본 Undo/Redo/클립보드 명령 검증",
+  "out_of_scope": ["모바일 터치 가상 키패드 제스처"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.4 c (Cell Value Input & Clear)",
+      "qnames": ["sheetData", "row", "c", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "cellRef": "A1", "value": "string | number | null" },
+  "require": ["valid_workbook"],
+  "behavior": ["write, update, and clear worksheet cell values cleanly"],
+  "ensure": ["updated_values_match_oracle_and_cleared_cells_empty", "opc_integrity_passes"],
+  "failures": { "null_value": "clear_cell_safely" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve edited cells" },
+  "tests": ["xlsx_cell_input_update_and_clear_roundtrip_cleanly"],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/SpreadsheetPanel.tsx", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

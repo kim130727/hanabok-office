@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-001",
+  "title": "한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행",
+  "scope": "DOCX 본문(w:p/w:r/w:t)의 한글 UTF-8 텍스트 생성·추출 및 Undo/Redo/클립보드 리본 명령 어댑터 검증",
+  "out_of_scope": ["OS별 IME 조합기 저수준 픽셀 비교"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.1.22 p / §17.3.2.25 r / §17.3.3.31 t",
+      "qnames": ["w:p", "w:r", "w:t"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "title": "UTF-8 Korean text" },
+  "require": ["valid_docx_preset"],
+  "behavior": ["serialize Korean UTF-8 paragraphs into word/document.xml", "extract plain text losslessly"],
+  "ensure": ["korean_text_preserved_losslessly", "opc_integrity_passes"],
+  "failures": { "empty_title": "fallback_to_default_document" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve UTF-8 body text" },
+  "tests": ["docx_audits_comments_tracked_changes_and_dynamic_page_fields"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/DocxEditorPanel.tsx", "src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

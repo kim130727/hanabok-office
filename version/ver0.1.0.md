@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `f351b12` (`main`)
+- **개발 기준 커밋**: `fae8981` (`main`)
+
+## 2026-12-27 진행 현황 (100+ 계약 돌파: PPTX 도형·표 디자인, DOCX 메모·변경추적·필드 감사, XLSX 기본 입력)
+
+### 완료한 변경
+
+- **PPTX 하나복 네이비 프리셋 도형·요약 표 디자인 (`PPTX-051/071/141/151`)**:
+  - [pptxPresets.ts](../src/adapters/office/pptxPresets.ts): 슬라이드 2에 네이비 강조 바 도형(`prst="rect"`, `#1B3C73`) 및 3×3 요약 표(`<a:tbl>`, 네이비 헤더·줄무늬 음영·실선 테두리) 추가 및 단위 검증 완료.
+- **DOCX 메모·변경추적 마커·동적 페이지 필드 감사 (`DOCX-001/181/191/201`)**:
+  - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): 본문 `<w:commentRangeStart>` 메모 수 및 `<w:ins>`/`<w:del>` 변경 추적 마커 개수를 `글자 수` 팝오버에 표시하고 `PAGE`/`NUMPAGES` 필드 코드 검증 완료.
+- **계약 100건 돌파 및 현황·테스트 갱신**:
+  - 신규 계약 8건 추가(`DOCX-001`, `DOCX-181`, `DOCX-191`, `DOCX-201`, `XLSX-001`, `PPTX-071`, `PPTX-141`, `PPTX-151` → 총 **102건**), `DOCX-G01`, `DOCX-G19`, `DOCX-G20`, `DOCX-G21`, `XLSX-G01`, `PPTX-G06`, `PPTX-G08`, `PPTX-G15`, `PPTX-G16` 9개 분류를 `unit-tested`로 승격(구현률 **78.0%** · `unit-tested` **730**), 자동 테스트 **65건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (DOCX 표 헤더·음영·분할방지, XLSX 편차 ABS·연쇄 수식, PPTX 텍스트상자·정렬)
 

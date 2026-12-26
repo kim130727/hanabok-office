@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-201",
+  "title": "변경 추적 마커 감사 및 승인/거부 연동 (w:ins / w:del)",
+  "scope": "DOCX 본문의 삽입(<w:ins>)·삭제(<w:del>) 변경 추적 마커 개수를 집계하고 리본 검토 승인/거부 명령을 연동",
+  "out_of_scope": ["다중 검토자별 서식 변경 색상 커스터마이징"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.13.5.18 ins / §17.13.5.14 del",
+      "qnames": ["w:ins", "w:del"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count w:ins and w:del tracked change markers in word/document.xml"],
+  "ensure": ["accurate_tracked_change_count_returned"],
+  "failures": { "no_revisions": "return_zero" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve tracked revisions" },
+  "tests": ["docx_audits_comments_tracked_changes_and_dynamic_page_fields"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

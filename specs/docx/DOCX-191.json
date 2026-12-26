@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-191",
+  "title": "검토 메모 범위 감사 및 사이드바 연동 (w:commentRangeStart)",
+  "scope": "DOCX 본문의 메모 범위(<w:commentRangeStart>) 개수를 집계해 문서 통계에 표시하고 리본 메모 사이드바 명령을 연동",
+  "out_of_scope": ["스레드형 멘션 알림 이메일 발송"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.13.4.4 commentRangeStart",
+      "qnames": ["w:commentRangeStart"],
+      "parts": ["word/document.xml", "word/comments.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count w:commentRangeStart markers in word/document.xml"],
+  "ensure": ["accurate_comment_count_returned"],
+  "failures": { "no_comments": "return_zero" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve comments" },
+  "tests": ["docx_audits_comments_tracked_changes_and_dynamic_page_fields"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}
