@@ -10,6 +10,8 @@ import {
   computeDocxTextStats,
   exportDocxToMarkdown,
   exportDocxToPlainText,
+  extractDocxHeadings,
+  type DocxHeadingItem,
   type DocxTextStats,
 } from "../adapters/office/docxStats";
 import {
@@ -72,9 +74,10 @@ export default function DocxEditorPanel({
   const [tablePopoverOpen, setTablePopoverOpen] = useState(false);
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(4);
-  // DOCX-246/247: 문서 통계(단어/문자 수) 팝오버
+  // DOCX-246/247/166: 문서 통계(단어/문자 수) 및 제목 개요 팝오버
   const [statsOpen, setStatsOpen] = useState(false);
   const [docStats, setDocStats] = useState<DocxTextStats | null>(null);
+  const [docHeadings, setDocHeadings] = useState<DocxHeadingItem[]>([]);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
   const {
@@ -189,7 +192,13 @@ export default function DocxEditorPanel({
     try {
       const bytes = await editorApiRef.current?.save();
       if (bytes) {
-        setDocStats(await computeDocxTextStats(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)));
+        const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+        const [stats, headings] = await Promise.all([
+          computeDocxTextStats(u8),
+          extractDocxHeadings(u8),
+        ]);
+        setDocStats(stats);
+        setDocHeadings(headings);
       }
     } catch {
       // ignore stats error
@@ -305,6 +314,25 @@ export default function DocxEditorPanel({
                       <dt className="text-slate-500">문자 수 (공백 제외)</dt>
                       <dd className="font-semibold">{docStats.charsWithoutSpaces.toLocaleString()}</dd>
                     </div>
+                    {docHeadings.length > 0 && (
+                      <div className="pt-1.5 border-t border-slate-100">
+                        <div className="text-[10px] font-semibold text-slate-400 mb-1">
+                          문서 개요 ({docHeadings.length})
+                        </div>
+                        <ul className="max-h-24 overflow-y-auto space-y-0.5 text-[11px] text-slate-600">
+                          {docHeadings.map((h, i) => (
+                            <li
+                              key={`${h.level}-${i}`}
+                              style={{ paddingLeft: `${(h.level - 1) * 8}px` }}
+                              className="truncate"
+                              title={h.text}
+                            >
+                              {h.text}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <div className="pt-2 border-t border-slate-100 flex gap-1.5">
                       <button
                         type="button"
@@ -447,6 +475,7 @@ export default function DocxEditorPanel({
         version={doc.version}
         canEdit={canEdit}
         extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
+        onZoom={(scale) => void commands?.execute("zoom", { scale })}
       />
     </section>
   );

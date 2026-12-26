@@ -9,6 +9,7 @@ import { validateCapabilities, validateContracts } from "../verification/validat
 import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
 import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
+import { runReleaseGate } from "../verification/release-gate.mjs";
 import ExcelJS from "exceljs";
 import ts from "typescript";
 
@@ -442,4 +443,36 @@ test("DOCX plain text exporter extracts clean Korean text", async () => {
   const txt = await exportDocxToPlainText(new Uint8Array(docxBuf));
   assert.match(txt, /하나복오피스 공문서 호환성 기준 문서/);
   assert.match(txt, /2페이지: 쪽 나누기 이후 본문/);
+});
+
+test("XLSX transform parses TSV, trims whitespace, and removes empty rows (XLSX-372/376/377)", async () => {
+  const { parseCsvRows, importCsvIntoXlsx, transformXlsxWorkbook, exportXlsxSheetToCsv } =
+    await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const tsv = "부서\t비고\n  선교부  \t  정기   보고  \n\t\n교육부\t정상";
+  const parsed = parseCsvRows(tsv);
+  assert.equal(parsed.length, 4);
+  assert.equal(parsed[0][0], "부서");
+
+  const wbBytes = await importCsvIntoXlsx(null, tsv, "TSV시트");
+  const trimmed = await transformXlsxWorkbook(wbBytes, { kind: "trimWhitespace" });
+  const cleaned = await transformXlsxWorkbook(trimmed, { kind: "removeEmptyRows" });
+  const finalRows = parseCsvRows(await exportXlsxSheetToCsv(cleaned, 0));
+  assert.equal(finalRows.length, 3, "Empty row should be removed");
+  assert.equal(finalRows[1][0], "선교부");
+  assert.equal(finalRows[1][1], "정기 보고");
+});
+
+test("DOCX heading outline extractor finds Heading1 titles (DOCX-166)", async () => {
+  const { extractDocxHeadings } = await importTsModule("src/adapters/office/docxStats.ts");
+  const docxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx"));
+  const headings = await extractDocxHeadings(new Uint8Array(docxBuf));
+  assert.ok(headings.length >= 1);
+  assert.equal(headings[0].level, 1);
+  assert.match(headings[0].text, /하나복오피스 공문서 호환성 기준 문서/);
+});
+
+test("Release gate passes all 7 required compatibility checks (CORE-100)", async () => {
+  const gate = await runReleaseGate(ROOT);
+  assert.equal(gate.passed, true, gate.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`).join("\n"));
+  assert.equal(gate.checks.length, 7);
 });

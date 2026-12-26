@@ -452,12 +452,14 @@ export function OfficeStatusBar({
   canEdit,
   storageLabel = "로컬 저장소",
   extraText,
+  onZoom,
 }: {
   engineLabel: string;
   version: number;
   canEdit: boolean;
   storageLabel?: string;
   extraText?: string;
+  onZoom?: (scale: number) => void;
 }) {
   return (
     <div className="px-3 py-1 bg-[#f3f5f8] border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0">
@@ -470,6 +472,21 @@ export function OfficeStatusBar({
       </div>
       <div className="flex items-center gap-3">
         {extraText && <span>{extraText}</span>}
+        {onZoom && (
+          <div className="inline-flex items-center gap-0.5 rounded border border-slate-200 bg-white px-1 py-0.5">
+            {[0.75, 1, 1.25, 1.5].map((scale) => (
+              <button
+                key={scale}
+                type="button"
+                onClick={() => onZoom(scale)}
+                className="px-1.5 py-0.5 rounded hover:bg-[#f0f4fa] hover:text-[#1b3c73] text-[10px] font-medium cursor-pointer"
+                title={`화면 배율 ${Math.round(scale * 100)}%`}
+              >
+                {Math.round(scale * 100)}%
+              </button>
+            ))}
+          </div>
+        )}
         <span className="text-emerald-700 font-medium">{storageLabel}</span>
       </div>
     </div>

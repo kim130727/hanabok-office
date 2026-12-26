@@ -46,6 +46,11 @@
 - **MS Office 스타일 통합 리본 개편 및 이중 툴바 제거**:
   - [OfficeRibbon.tsx](../src/components/OfficeRibbon.tsx): 중복 탭(`검토·서식`) 제거, 하나복 네이비(`#1b3c73`) 브랜드 시스템 통일, 2단 MS Office 스타일 그룹형 리본(문서·편집·빠른 서식·도구) + 접기/펼치기 토글 적용.
   - [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): `toolbar={<DocxEditor.Toolbar />}` 및 `showRuler={true}` 적용으로 중복되던 BetterOffice 상단 타이틀바·메뉴바(`파일 서식 삽입 레이아웃 도움말`)를 제거하고 가로 눈금자 표시.
+- **상태바 확대/축소, XLSX 데이터 정제·TSV, DOCX 제목 개요 및 회귀 배포 게이트 (`XLSX-372/376/377`, `DOCX-166`, `CORE-100`)**:
+  - [OfficeRibbon.tsx](../src/components/OfficeRibbon.tsx) & DOCX/XLSX/PPTX 3종 패널: 하단 `OfficeStatusBar`에 `75% / 100% / 125% / 150%` 빠른 확대/축소 컨트롤 통합.
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): TSV 자동 감지 가져오기(`XLSX-372`), 셀 공백 정리(`XLSX-376`), 빈 행 제거(`XLSX-377`) 추가.
+  - [docxStats.ts](../src/adapters/office/docxStats.ts) & [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): Heading1~3 문서 개요 탐색 목록(`DOCX-166`)을 `글자 수` 팝오버에 통합.
+  - [release-gate.mjs](../verification/release-gate.mjs) (`npm run verify:gate`, `CORE-100`): 7종 필수 호환성·보안·라운드트립·수식 게이트 자동 판정 구축, 계약 4건 추가(총 **49건**, `unit-tested` 180) 및 자동 테스트 **35건** 통과.
 
 ### 미확인 사항 및 다음 작업
 

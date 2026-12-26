@@ -1,0 +1,29 @@
+{
+  "id": "XLSX-376",
+  "title": "공백 정리",
+  "scope": "워크시트 문자열 셀의 앞뒤 공백 및 연속 공백 일괄 정리와 빈 행 제거(XLSX-377)",
+  "out_of_scope": ["비인쇄 제어 문자(CLEAN) 정규식 커스텀 필터"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML Data Cleaning (trimWhitespace / removeEmptyRows)"
+    }
+  ],
+  "input": { "action": "trimWhitespace | removeEmptyRows" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["trim string cells and collapse multiple spaces", "splice completely empty rows from bottom up"],
+  "ensure": ["numeric_and_formula_cells_untouched", "empty_rows_removed_cleanly"],
+  "failures": { "no_empty_rows": "no_mutation" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve non-empty rows" },
+  "tests": ["xlsxTransform_parses_tsv_trims_whitespace_and_removes_empty_rows"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

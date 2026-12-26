@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 45,
+  "contractCount": 49,
   "implementationRate": 59,
   "verificationRate": 0,
   "counts": {
     "implemented": 590,
-    "unitTested": 160,
+    "unitTested": 180,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -35,9 +35,9 @@
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 430,
+    "implemented": 410,
     "proposed": 410,
-    "unit-tested": 160
+    "unit-tested": 180
   },
   "contracts": [
     {
@@ -113,6 +113,14 @@
       "verified": false
     },
     {
+      "id": "CORE-100",
+      "title": "회귀 배포 게이트",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-011",
       "title": "글꼴 선택",
       "priority": "P0",
@@ -182,6 +190,14 @@
       "priority": "P0",
       "capability": "native",
       "status": "implemented",
+      "verified": false
+    },
+    {
+      "id": "DOCX-166",
+      "title": "개요 탐색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
       "verified": false
     },
     {
@@ -387,6 +403,22 @@
     {
       "id": "XLSX-371",
       "title": "CSV 열기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-372",
+      "title": "TSV 열기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-376",
+      "title": "공백 정리",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

@@ -1,0 +1,29 @@
+{
+  "id": "CORE-100",
+  "title": "회귀 배포 게이트",
+  "scope": "1,000기능 카탈로그·계약 스키마·3종 OPC 보안·XLSX 라운드트립 무손실·수식 차등 검증을 일괄 판정하는 배포 차단 게이트",
+  "out_of_scope": ["자동 npm/Cloudflare 배포 실행(사용자 명시 승인 필요)"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": false, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "v2.0 Section 4.3 & Section 11 Release Gate"
+    }
+  ],
+  "input": { "rootDir": "workspace root path" },
+  "require": ["capabilities_json_present", "golden_fixtures_present"],
+  "behavior": ["execute CATALOG_1000, CONTRACTS_SCHEMA, OPC_DOCX/XLSX/PPTX, ROUNDTRIP_XLSX, CALC_ORACLE_XLSX", "exit non-zero on any failure"],
+  "ensure": ["all_7_gate_checks_pass_with_zero_silent_part_loss"],
+  "failures": { "any_gate_failed": "exit_code_1_and_block_release" },
+  "io": { "formats": [".docx", ".xlsx", ".pptx", ".json"], "import": true, "export": false, "roundtrip": "validates round-trip invariant" },
+  "tests": ["release_gate_passes_all_7_required_checks"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["verification/release-gate.mjs"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

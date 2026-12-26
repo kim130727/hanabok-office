@@ -32,9 +32,9 @@
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 430,
+      "implemented": 410,
       "proposed": 410,
-      "unit-tested": 160
+      "unit-tested": 180
     }
   },
   "groups": [
@@ -800,7 +800,7 @@
       "ooxmlHints": "w:instrText,w:outlineLvl,w:fldChar",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -815,9 +815,11 @@
           "replace"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxStats.ts",
+          "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "목차 삽입 및 찾기/바꾸기 지원"
+        "notes": "목차 삽입, 찾기/바꾸기, Heading1~3 문서 개요 탐색(DOCX-166) 지원"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1152,7 +1154,7 @@
       "ooxmlHints": "WordprocessingML 레이아웃; OOXML 및 동작 비교",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1168,9 +1170,10 @@
           "replace"
         ],
         "hanabokFiles": [
-          "src/components/DocxEditorPanel.tsx"
+          "src/components/DocxEditorPanel.tsx",
+          "src/adapters/office/docxStats.ts"
         ],
-        "notes": "확대/축소, 전체 화면 캔버스, 인쇄/PDF, 찾기/바꾸기 지원"
+        "notes": "확대/축소(상태바 줌), 가로 눈금자(showRuler), 글자/단어 수 통계, 인쇄/PDF, 찾기/바꾸기 지원"
       },
       "featureCount": 10,
       "featureIds": [

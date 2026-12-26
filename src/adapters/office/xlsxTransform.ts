@@ -15,6 +15,8 @@ export type XlsxTransformAction =
   | { kind: "dataValidationList"; colIndex: number; options: string[]; hasHeader?: boolean }
   | { kind: "printTitleRows"; rows: string | null }
   | { kind: "sheetProtection"; protected: boolean }
+  | { kind: "trimWhitespace" }
+  | { kind: "removeEmptyRows" }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -210,6 +212,31 @@ export async function transformXlsxWorkbook(
     } else {
       ws.unprotect();
     }
+  } else if (action.kind === "trimWhitespace") {
+    ws.eachRow({ includeEmpty: false }, (row) => {
+      row.eachCell({ includeEmpty: false }, (cell) => {
+        if (typeof cell.value === "string") {
+          const cleaned = cell.value.trim().replace(/\s{2,}/g, " ");
+          if (cleaned !== cell.value) cell.value = cleaned;
+        }
+      });
+      row.commit();
+    });
+  } else if (action.kind === "removeEmptyRows") {
+    const emptyRows: number[] = [];
+    for (let r = 1; r <= ws.rowCount; r++) {
+      const row = ws.getRow(r);
+      let hasValue = false;
+      row.eachCell({ includeEmpty: false }, (cell) => {
+        if (cell.value !== null && cell.value !== undefined && String(cell.value).trim() !== "") {
+          hasValue = true;
+        }
+      });
+      if (!hasValue) emptyRows.push(r);
+    }
+    for (let i = emptyRows.length - 1; i >= 0; i--) {
+      ws.spliceRows(emptyRows[i], 1);
+    }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,
@@ -225,11 +252,15 @@ export async function transformXlsxWorkbook(
 }
 
 /**
- * RFC 4180 호환 CSV 파서 (XLSX-371).
- * UTF-8 BOM 제거, 따옴표 이스케이프("") 및 필드 내 쉼표·줄바꿈을 안전하게 처리한다.
+ * RFC 4180 호환 CSV/TSV 파서 (XLSX-371 / XLSX-372).
+ * delimiter를 생략하면 첫 줄에 탭(\t)이 쉼표(,)보다 많을 때 자동으로 TSV로 파싱한다.
  */
-export function parseCsvRows(csvText: string): string[][] {
+export function parseCsvRows(csvText: string, delimiter?: "," | "\t"): string[][] {
   const text = csvText.replace(/^\uFEFF/, "");
+  const firstLine = text.split(/\r?\n/, 1)[0] ?? "";
+  const sep =
+    delimiter ??
+    ((firstLine.match(/\t/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? "\t" : ",");
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
@@ -250,7 +281,7 @@ export function parseCsvRows(csvText: string): string[][] {
       }
     } else if (ch === '"') {
       inQuotes = true;
-    } else if (ch === ",") {
+    } else if (ch === sep) {
       row.push(field);
       field = "";
     } else if (ch === "\r" || ch === "\n") {

@@ -719,6 +719,7 @@ export default function PptxEditorPanel({
         version={doc.version}
         canEdit={canEdit}
         extraText={autoSaveEnabled ? "자동 저장 활성 · F5 슬라이드쇼 · Ctrl+S 저장" : "수동 저장 · F5 슬라이드쇼"}
+        onZoom={(scale) => void commands?.execute("zoom", { scale })}
       />
 
       {slideshowOpen && slideshowCount > 0 && (

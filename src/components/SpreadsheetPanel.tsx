@@ -380,6 +380,20 @@ export default function SpreadsheetPanel({
                     >
                       시트 복제
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "trimWhitespace" }, "셀 공백 정리")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      공백 정리
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "removeEmptyRows" }, "빈 행 제거")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      빈 행 제거
+                    </button>
                   </div>
                 </div>
                 <div className="space-y-1">
@@ -390,13 +404,13 @@ export default function SpreadsheetPanel({
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "printTitleRows", rows: "1:1" }, "1행 제목 반복 인쇄")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">1행 반복 인쇄</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "sheetProtection", protected: true }, "시트 보호 설정")} className="px-2 py-1 rounded border border-slate-200 hover:bg-amber-50 text-amber-800">시트 보호</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "sheetProtection", protected: false }, "시트 보호 해제")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">보호 해제</button>
-                    <button type="button" onClick={() => csvInputRef.current?.click()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV 가져오기</button>
+                    <button type="button" onClick={() => csvInputRef.current?.click()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV/TSV 가져오기</button>
                     <button type="button" onClick={() => void handleExportCsv()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV 내보내기</button>
                   </div>
                   <input
                     ref={csvInputRef}
                     type="file"
-                    accept=".csv,text/csv"
+                    accept=".csv,.tsv,text/csv,text/tab-separated-values"
                     className="hidden"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
@@ -505,6 +519,7 @@ export default function SpreadsheetPanel({
         version={doc.version}
         canEdit={canEdit}
         extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
+        onZoom={(scale) => void commands?.execute("zoom", { scale })}
       />
     </section>
   );

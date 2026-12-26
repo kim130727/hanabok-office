@@ -188,3 +188,39 @@ export async function exportDocxToPlainText(docxBytes: Uint8Array): Promise<stri
   }
   return lines.join("\n") + "\n";
 }
+
+export interface DocxHeadingItem {
+  level: 1 | 2 | 3;
+  text: string;
+}
+
+/**
+ * DOCX 본문에서 Heading1~3 제목 개요 트리를 추출한다 (DOCX-166).
+ */
+export async function extractDocxHeadings(docxBytes: Uint8Array): Promise<DocxHeadingItem[]> {
+  const xml = await readDocumentXmlFromZip(docxBytes);
+  if (!xml) return [];
+  const headings: DocxHeadingItem[] = [];
+  const pRegex = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
+  let pm: RegExpExecArray | null;
+  while ((pm = pRegex.exec(xml)) !== null) {
+    const body = pm[1];
+    const styleMatch = body.match(/w:pStyle\s+w:val="([^"]+)"/);
+    const style = styleMatch?.[1] ?? "";
+    let level: 1 | 2 | 3 | null = null;
+    if (/Heading1|Title/i.test(style)) level = 1;
+    else if (/Heading2|Subtitle/i.test(style)) level = 2;
+    else if (/Heading3/i.test(style)) level = 3;
+    if (!level) continue;
+
+    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
+    const runs: string[] = [];
+    let tm: RegExpExecArray | null;
+    while ((tm = tRegex.exec(body)) !== null) {
+      runs.push(decodeXmlEntities(tm[1]));
+    }
+    const text = runs.join("").trim();
+    if (text) headings.push({ level, text });
+  }
+  return headings;
+}

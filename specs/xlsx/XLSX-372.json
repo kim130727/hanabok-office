@@ -1,0 +1,29 @@
+{
+  "id": "XLSX-372",
+  "title": "TSV 열기",
+  "scope": "탭 구분자(\\t) TSV 파일 자동 감지 파싱 및 XLSX 워크시트 가져오기",
+  "out_of_scope": ["고정 폭 컬럼 수동 마법사(XLSX-374)"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "TSV Auto-Detect Import -> SpreadsheetML Worksheet"
+    }
+  ],
+  "input": { "tsvText": "Tab-separated UTF-8 string" },
+  "require": ["valid_tsv_text", "edit_permission"],
+  "behavior": ["detect tab delimiter automatically when tabs outnumber commas on header line", "import rows into new sheet"],
+  "ensure": ["tsv_columns_split_accurately", "opc_integrity_passes"],
+  "failures": { "empty_input": "produce_empty_rows_safely" },
+  "io": { "formats": [".tsv", ".xlsx"], "import": true, "export": false, "roundtrip": "import only" },
+  "tests": ["xlsxTransform_parses_tsv_trims_whitespace_and_removes_empty_rows"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

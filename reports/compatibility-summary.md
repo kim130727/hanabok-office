@@ -3,7 +3,7 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 45건
+- **상세 계약(Contract) 작성 수**: 49건
 - **기능 구현률 (참고 지표)**: 59% (590 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `implemented` | 430 | 43.0% |
+| `implemented` | 410 | 41.0% |
 | `proposed` | 410 | 41.0% |
-| `unit-tested` | 160 | 16.0% |
+| `unit-tested` | 180 | 18.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -48,6 +48,7 @@
 | `CORE-069` | 매크로 및 OLE 차단 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-094` | Office 재열기 | P0 | `adapter` | `specified` | No |
 | `CORE-098` | 성능 벤치마크 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-100` | 회귀 배포 게이트 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-031` | 왼쪽 정렬 | P0 | `native` | `unit-tested` | No |
 | `DOCX-051` | 기본 본문 스타일 | P0 | `native` | `unit-tested` | No |
@@ -57,6 +58,7 @@
 | `DOCX-097` | 페이지 번호 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-101` | 표 삽입 | P0 | `native` | `unit-tested` | No |
 | `DOCX-131` | 그림 삽입 | P0 | `native` | `implemented` | No |
+| `DOCX-166` | 개요 탐색 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
@@ -83,4 +85,6 @@
 | `XLSX-358` | 제목 행 반복 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-363` | 시트 보호 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-371` | CSV 열기 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-372` | TSV 열기 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-376` | 공백 정리 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-378` | CSV 내보내기 | P1 | `adapter` | `unit-tested` | No |
