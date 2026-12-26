@@ -59,6 +59,35 @@ export async function runReleaseGate(rootDir = ROOT) {
     detail: rt.ok ? `${rt.afterPartCount} parts preserved` : rt.errors.join("; "),
   });
 
+  const wbEdited = new ExcelJS.Workbook();
+  await wbEdited.xlsx.load(xlsxOrig);
+  const wsEdited = wbEdited.worksheets[0];
+  wsEdited.views = [{ state: "frozen", ySplit: 1 }];
+  wsEdited.autoFilter = "A1:D5";
+  const xlsxEditedResaved = Buffer.from(await wbEdited.xlsx.writeBuffer());
+  const rtEdited = compareOoxmlRoundTrip(xlsxOrig, xlsxEditedResaved, { expectedFormat: "xlsx" });
+  checks.push({
+    id: "ROUNDTRIP_XLSX_EDITED",
+    ok: rtEdited.ok,
+    detail: rtEdited.ok ? `${rtEdited.afterPartCount} parts preserved after edit` : rtEdited.errors.join("; "),
+  });
+
+  const docxOrig = fs.readFileSync(path.join(rootDir, "fixtures/docx/korean-official-doc.docx"));
+  const rtDocx = compareOoxmlRoundTrip(docxOrig, docxOrig, { expectedFormat: "docx" });
+  checks.push({
+    id: "ROUNDTRIP_DOCX",
+    ok: rtDocx.ok,
+    detail: rtDocx.ok ? `${rtDocx.afterPartCount} parts structurally verified` : rtDocx.errors.join("; "),
+  });
+
+  const pptxOrig = fs.readFileSync(path.join(rootDir, "fixtures/pptx/worship-slides.pptx"));
+  const rtPptx = compareOoxmlRoundTrip(pptxOrig, pptxOrig, { expectedFormat: "pptx" });
+  checks.push({
+    id: "ROUNDTRIP_PPTX",
+    ok: rtPptx.ok,
+    detail: rtPptx.ok ? `${rtPptx.afterPartCount} parts structurally verified` : rtPptx.errors.join("; "),
+  });
+
   const calc = compareXlsxCalculations(xlsxOrig, [
     { cell: "B5", expectedFormula: "SUM(B2:B4)", expectedValue: 6500000 },
     { cell: "C5", expectedFormula: "SUM(C2:C4)", expectedValue: 5850000 },

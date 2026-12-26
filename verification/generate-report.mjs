@@ -34,6 +34,7 @@ const implementedFeatures = Object.entries(summary.byStatus)
   .filter(([k]) => implementedStatuses.has(k))
   .reduce((acc, [, v]) => acc + v, 0);
 const verifiedFeatures = summary.byStatus["compatibility-verified"] ?? 0;
+const roundtripTestedFeatures = summary.byStatus["roundtrip-tested"] ?? 0;
 const unitTestedFeatures = summary.byStatus["unit-tested"] ?? 0;
 const unsupportedFeatures = summary.byCapability["unsupported"] ?? 0;
 const preserveOnlyFeatures = summary.byCapability["preserve-only"] ?? 0;
@@ -50,6 +51,7 @@ const metrics = {
   verificationRate: Number(((verifiedFeatures / summary.totalFeatures) * 100).toFixed(1)),
   counts: {
     implemented: implementedFeatures,
+    roundtripTested: roundtripTestedFeatures,
     unitTested: unitTestedFeatures,
     compatibilityVerified: verifiedFeatures,
     untested: untestedFeatures,

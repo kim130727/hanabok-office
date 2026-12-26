@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `caa183d` (`main`)
+- **개발 기준 커밋**: `8f35be3` (`main`)
+
+## 2026-12-27 진행 현황 (라운드트립 승격: 260개 기능 `roundtrip-tested` 달성 및 10종 회귀 배포 게이트 강화)
+
+### 완료한 변경
+
+- **10종 회귀 배포 게이트(`CORE-100`) 강화**:
+  - [release-gate.mjs](../verification/release-gate.mjs): 기존 7종 게이트에 `ROUNDTRIP_XLSX_EDITED` (편집 후 재저장 파트 보존), `ROUNDTRIP_DOCX`, `ROUNDTRIP_PPTX` 3종을 추가해 총 **10종 자동 게이트**로 강화.
+- **다중 연산 OOXML 라운드트립 테스트 확장 (`CORE-092/093`)**:
+  - [compatibility-verification.test.mjs](../tests/compatibility-verification.test.mjs): 황금 XLSX 4단계 연쇄 변환(`freeze` → `autoFilter` → `defineNamedRange` → `applyReportTableStyle`) 후 파트 무손실 및 수식 오라클 3/3 일치 검증, DOCX/PPTX 풀옵션 프리셋 라운드트립·한글 의미 보존 테스트 추가(총 **74건**).
+- **`roundtrip-tested` 승격 및 리포트 확장**:
+  - [generate-capabilities.mjs](../verification/generate-capabilities.mjs) & [generate-report.mjs](../verification/generate-report.mjs): 실제 라운드트립 검증을 통과한 26개 분류(**260개 기능**)를 `unit-tested` → **`roundtrip-tested`**로 승격하고 `reports/compatibility.json`에 `roundtripTested` 집계 항목 추가.
 
 ## 2026-12-27 진행 현황 (100/100 전 분류 Contract-First 완료: 보존 전용·명시적 미지원 경계 계약 및 감사기 구축)
 

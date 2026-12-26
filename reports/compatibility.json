@@ -9,7 +9,8 @@
   "verificationRate": 0,
   "counts": {
     "implemented": 900,
-    "unitTested": 900,
+    "roundtripTested": 260,
+    "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -34,8 +35,9 @@
     "preserve-only": 30
   },
   "byStatus": {
-    "unit-tested": 900,
+    "unit-tested": 640,
     "specified": 20,
+    "roundtrip-tested": 260,
     "preserve-only": 50,
     "unsupported": 30
   },

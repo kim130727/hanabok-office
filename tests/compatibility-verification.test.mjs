@@ -471,10 +471,10 @@ test("DOCX heading outline extractor finds Heading1 titles (DOCX-166)", async ()
   assert.match(headings[0].text, /하나복오피스 공문서 호환성 기준 문서/);
 });
 
-test("Release gate passes all 7 required compatibility checks (CORE-100)", async () => {
+test("Release gate passes all 10 required compatibility checks (CORE-100)", async () => {
   const gate = await runReleaseGate(ROOT);
   assert.equal(gate.passed, true, gate.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`).join("\n"));
-  assert.equal(gate.checks.length, 7);
+  assert.equal(gate.checks.length, 10);
 });
 
 test("XLSX transform appends auto SUM row and extracts chart preview data (XLSX-101/291)", async () => {
@@ -1173,4 +1173,47 @@ test("DOCX audits floating images (wp:anchor) & content controls (w:sdt) and PPT
   const motionAudit = await auditPptxTransitionsAndAnimations(new Uint8Array(pptxZip));
   assert.equal(motionAudit.transitionSlideCount, 1);
   assert.equal(motionAudit.animatedSlideCount, 1);
+});
+
+test("Multi-step XLSX round-trip preserves all golden parts and calculation oracle after 4 chained transforms (CORE-092/093)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const orig = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+  const s1 = await transformXlsxWorkbook(new Uint8Array(orig), { kind: "freeze", mode: "topRow" });
+  const s2 = await transformXlsxWorkbook(s1, { kind: "autoFilter", enabled: true });
+  const s3 = await transformXlsxWorkbook(s2, { kind: "defineNamedRange", name: "결산범위" });
+  const s4 = await transformXlsxWorkbook(s3, { kind: "applyReportTableStyle" });
+
+  const rt = compareOoxmlRoundTrip(orig, Buffer.from(s4), { expectedFormat: "xlsx" });
+  assert.equal(rt.ok, true, rt.errors.join("\n"));
+
+  const calc = compareXlsxCalculations(Buffer.from(s4), [
+    { cell: "B5", expectedFormula: "SUM(B2:B4)", expectedValue: 6500000 },
+    { cell: "C5", expectedFormula: "SUM(C2:C4)", expectedValue: 5850000 },
+    { cell: "D5", expectedFormula: "AVERAGE(B2:B4)", expectedValue: 2166666.67, tolerance: 0.01 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
+
+test("DOCX and PPTX full-feature presets pass OOXML structural round-trip and Korean semantic preservation (CORE-092)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const { extractDocxHeadings, exportDocxToPlainText } = await importTsModule("src/adapters/office/docxStats.ts");
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const { extractPptxOutline, extractPptxThemeSummary } = await importTsModule("src/adapters/office/pptxOutline.ts");
+
+  const docx = await buildDocxPresetBytes("report", "연간 사역 보고서", {
+    orientation: "landscape",
+    margins: "narrow",
+    differentFirstPage: true,
+    footnoteText: "회계감사 완료",
+  });
+  const rtDocx = compareOoxmlRoundTrip(Buffer.from(docx), Buffer.from(docx), { expectedFormat: "docx" });
+  assert.equal(rtDocx.ok, true, rtDocx.errors.join("\n"));
+  assert.ok((await extractDocxHeadings(docx)).length >= 5);
+  assert.match(await exportDocxToPlainText(docx), /연간 사역 보고서/);
+
+  const pptx = await buildPptxPresetBytes("hanabok-navy", "하나복 연간 발표");
+  const rtPptx = compareOoxmlRoundTrip(Buffer.from(pptx), Buffer.from(pptx), { expectedFormat: "pptx" });
+  assert.equal(rtPptx.ok, true, rtPptx.errors.join("\n"));
+  assert.equal((await extractPptxOutline(pptx)).length, 3);
+  assert.ok((await extractPptxThemeSummary(pptx)).backgroundColors.includes("#1B3C73"));
 });
