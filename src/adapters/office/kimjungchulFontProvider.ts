@@ -75,6 +75,20 @@ function fetchFontBytesCached(url: string): Promise<ArrayBuffer> {
   return pending.then((buf) => buf.slice(0));
 }
 
+export async function loadKimjungchulFontBytes(
+  familyKey: KimjungchulKey,
+  bold: boolean,
+): Promise<Uint8Array | null> {
+  const url = findFontFaceUrl(familyKey, bold);
+  if (!url) return null;
+  try {
+    const buf = await fetchFontBytesCached(url);
+    return new Uint8Array(buf);
+  } catch {
+    return null;
+  }
+}
+
 export async function createKimjungchulMeasurementProvider(): Promise<BundledFontProvider | undefined> {
   let base: BundledFontProvider | undefined;
   try {

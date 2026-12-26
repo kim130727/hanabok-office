@@ -11,6 +11,7 @@ import {
 } from "../adapters/office/commandAdapter";
 import { OfficeRibbon, OfficeStatusBar } from "./OfficeRibbon";
 import { PptxSlideshowOverlay } from "./PptxSlideshowOverlay";
+import { loadKimjungchulFontBytes } from "../adapters/office/kimjungchulFontProvider";
 import type { OfficeDocumentItem } from "../types/office";
 
 type PresentationHandle = ReturnType<typeof import("@betteroffice/pptx").openPresentation>;
@@ -18,6 +19,53 @@ type PresentationHandle = ReturnType<typeof import("@betteroffice/pptx").openPre
 // 화면에 표시할 때만 1을 더한다. renderPng는 첫 장부터 0으로 센다.
 function renderSlidePng(handle: PresentationHandle, index: number) {
   return handle.renderPng({ slide: index }, { scale: 2, background: "slide" });
+}
+
+interface PptxFontRegistrar {
+  registerFont(face: { family: string; bold?: boolean; italic?: boolean; bytes: Uint8Array }): unknown;
+  registerFallbackFont(face: { family: string; bold?: boolean; italic?: boolean; bytes: Uint8Array }): unknown;
+}
+
+/**
+ * BetterOffice PPTX WASM(@betteroffice/fonts-cjk 미설치 환경)에서 한글 폰트 로드 실패를 막기 위해
+ * 김정철고딕/명조 OTF 바이트를 기본·폴백 폰트로 등록한다.
+ */
+async function registerKimjungchulOnPptx(target: PptxFontRegistrar): Promise<void> {
+  const [gothicReg, gothicBold, myungjoReg] = await Promise.all([
+    loadKimjungchulFontBytes("gothic", false),
+    loadKimjungchulFontBytes("gothic", true),
+    loadKimjungchulFontBytes("myungjo", false),
+  ]);
+  const registerPair = async (family: string, reg: Uint8Array | null, bold: Uint8Array | null) => {
+    if (reg) {
+      await target.registerFont({ family, bold: false, italic: false, bytes: reg.slice() });
+    }
+    if (bold) {
+      await target.registerFont({ family, bold: true, italic: false, bytes: bold.slice() });
+    }
+  };
+  await registerPair("KimjungchulGothic", gothicReg, gothicBold);
+  await registerPair("김정철고딕", gothicReg, gothicBold);
+  if (myungjoReg) {
+    await registerPair("KimjungchulMyungjo", myungjoReg, null);
+    await registerPair("김정철명조", myungjoReg, null);
+  }
+  if (gothicReg) {
+    await target.registerFallbackFont({
+      family: "KimjungchulGothic",
+      bold: false,
+      italic: false,
+      bytes: gothicReg.slice(),
+    });
+  }
+  if (gothicBold) {
+    await target.registerFallbackFont({
+      family: "KimjungchulGothic",
+      bold: true,
+      italic: false,
+      bytes: gothicBold.slice(),
+    });
+  }
 }
 
 export interface PptxEditorPanelProps {
@@ -56,6 +104,7 @@ export default function PptxEditorPanel({
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
   const [loading, setLoading] = useState(true);
   const [onlyOfficeReady, setOnlyOfficeReady] = useState(false);
+  const [mountNonce, setMountNonce] = useState(0);
 
   // PPTX-01: 전체 화면 슬라이드쇼 상태 (열린 PresentationHandle 보관 후 종료 시 dispose)
   const [slideshowOpen, setSlideshowOpen] = useState(false);
@@ -97,6 +146,7 @@ export default function PptxEditorPanel({
       await pptxMod.initWasm();
       const opened = pptxMod.openPresentation(bytes);
       pres = opened;
+      await registerKimjungchulOnPptx(opened);
       const snap = opened.snapshot();
       const total = snap.slides.length;
       if (!total) {
@@ -203,6 +253,7 @@ export default function PptxEditorPanel({
       const [bytes, pptxMod] = await Promise.all([api.save(), import("@betteroffice/pptx")]);
       await pptxMod.initWasm();
       const opened = pptxMod.openPresentation(bytes);
+      await registerKimjungchulOnPptx(opened);
       const snap = opened.snapshot();
       if (!snap.slides.length) {
         opened.dispose();
@@ -453,9 +504,25 @@ export default function PptxEditorPanel({
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           {message}
         </div>
+      ) : failed && !commands ? (
+        <div className="flex-1 min-h-0 p-12 text-center text-sm text-slate-600 flex flex-col items-center justify-center gap-3">
+          <p className="text-rose-700 font-medium">{message}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setFailed(false);
+              setMessage("PPTX 편집기를 다시 초기화하는 중...");
+              setMountNonce((n) => n + 1);
+            }}
+            className="px-3.5 py-1.5 rounded bg-[#1b3c73] hover:bg-[#142d57] text-white text-xs font-semibold"
+          >
+            편집기 다시 불러오기
+          </button>
+        </div>
       ) : (
         <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <PptxEditor
+            key={`${doc.id}-${mountNonce}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             file={fileBytes}
@@ -469,6 +536,11 @@ export default function PptxEditorPanel({
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-pptx", api.commands));
+              void api
+                .handleAsync()
+                .then((handle) => registerKimjungchulOnPptx(handle))
+                .then(() => api.refresh())
+                .catch(() => {});
             }}
             onSave={(bytes) => void write("save", bytes)}
             onError={(err) => {
