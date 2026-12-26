@@ -2,7 +2,31 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `5add5b6` (`main`)
+- **개발 기준 커밋**: `37231ae` (`main`)
+
+## 2026-12-27 진행 현황 (Windows Office 실측과 호환성 집계 수정)
+
+### 완료한 변경
+
+- `npm run verify:office`로 Word·Excel·PowerPoint를 읽기 전용으로 열고 [실측 결과](../reports/office-capture.json)를 기록한다. Excel은 하나복에서 이름 범위를 추가해 저장한 파일을 사용한다.
+- 보존 전용 기능의 요약 집계를 기능 상태 기준 50개로 수정했다. 엔진 분류의 보존 전용 30개와 확장 필요 20개는 기존대로 구분한다.
+
+### 검증 결과
+
+- Office Home & Student 2019 빌드 16.0.19127.21032 (Production::CC)에서 Word 원본 2쪽·표 1개, PowerPoint 원본 16:9 슬라이드 2장, Excel 편집본 이름 범위 A1:D5·재계산 5셀·가로 1폭 설정을 확인했다.
+- 타입 검사, 자동 테스트 82/82, 계약 128건, 배포 게이트 11/11, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과.
+
+### 미확인 사항과 다음 작업
+
+- Microsoft 365 기준 빌드에서 편집본의 복구 경고, 한글 글꼴·줄바꿈, 인쇄 미리보기를 대조해야 한다. 기능별 상태는 roundtrip-tested 910개, compatibility-verified 0개로 유지했다.
+
+## 2026-12-27 진행 현황 (PPTX 도형·텍스트 상자 선택 해제 보강)
+
+### 완료한 변경
+
+- **PPTX 빈 영역·바깥 여백 클릭 및 `Esc` 키 선택 해제 (`PptxEditorPanel.tsx`)**:
+  - `@betteroffice/pptx-react@0.6.1`(`PeerlessPptxSurface`)에서 슬라이드 바깥 여백 클릭 또는 `Esc` 키 입력 시 `clearSelection()`이 호출되지 않는 동작을 보완.
+  - [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): `select` 도구 활성 상태에서 슬라이드 여백/빈 영역 클릭(`getPositionAtPoint === null`) 및 `Esc` 키 입력 시 `api.clearSelection()`을 호출하도록 추가(삽입 도구·리사이즈 핸들·툴바·썸네일 클릭은 제외).
 
 ## 2026-12-27 진행 현황 (DOCX · XLSX · PPTX 리본 UI MS Office 스타일 전면 개편)
 

@@ -36,8 +36,8 @@ const implementedFeatures = Object.entries(summary.byStatus)
 const verifiedFeatures = summary.byStatus["compatibility-verified"] ?? 0;
 const roundtripTestedFeatures = summary.byStatus["roundtrip-tested"] ?? 0;
 const unitTestedFeatures = summary.byStatus["unit-tested"] ?? 0;
-const unsupportedFeatures = summary.byCapability["unsupported"] ?? 0;
-const preserveOnlyFeatures = summary.byCapability["preserve-only"] ?? 0;
+const unsupportedFeatures = summary.byStatus["unsupported"] ?? 0;
+const preserveOnlyFeatures = summary.byStatus["preserve-only"] ?? 0;
 const untestedFeatures = summary.totalFeatures - verifiedFeatures;
 
 const metrics = {

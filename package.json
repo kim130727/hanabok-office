@@ -33,6 +33,7 @@
     "verify:bench": "node verification/benchmark-ooxml.mjs",
     "verify:gate": "node verification/release-gate.mjs",
     "verify:oracle": "node verification/office-oracle/run-oracle-check.mjs",
+    "verify:office": "npm run verify:oracle && node verification/office-oracle/prepare-xlsx.mjs && powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File verification/office-oracle/capture.ps1",
     "build:types": "tsc -p tsconfig.build.json",
     "build": "npm run build:types && vite build --config vite.config.ts",
     "build:demo": "tsc --noEmit && vite build --config vite.demo.config.ts",

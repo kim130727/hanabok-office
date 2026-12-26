@@ -22,6 +22,8 @@
       "minParts": 14,
       "minRelationships": 6,
       "oracleCells": [
+        { "cell": "D2", "expectedFormula": "IF(C2<=B2,\"정상\",\"초과\")", "expectedValue": "정상" },
+        { "cell": "D4", "expectedFormula": "IF(C4<=B4,\"정상\",\"초과\")", "expectedValue": "초과" },
         { "cell": "B5", "expectedFormula": "SUM(B2:B4)", "expectedValue": 6500000 },
         { "cell": "C5", "expectedFormula": "SUM(C2:C4)", "expectedValue": 5850000 },
         { "cell": "D5", "expectedFormula": "AVERAGE(B2:B4)", "expectedValue": 2166666.67, "tolerance": 0.01 }

@@ -1,0 +1,57 @@
+{
+    "capturedUtc":  "2026-12-26T23:19:02.6012438Z",
+    "product":  "HomeStudent2019Retail",
+    "build":  "16.0.19127.21032",
+    "channel":  "Production::CC",
+    "results":  [
+                    {
+                        "id":  "golden-docx",
+                        "sha256":  "CB7C2321F426F5A9FB174659799AF0E54BA009F0C9120CB14AA812F355DB55F2",
+                        "ok":  true,
+                        "pages":  2,
+                        "tables":  1
+                    },
+                    {
+                        "id":  "golden-xlsx",
+                        "sha256":  "58466B7F3CE781B8B68FDA7E818FB5AE6BB27C8BCFBBD13F0586099DAFF98BD6",
+                        "ok":  true,
+                        "cells":  [
+                                      {
+                                          "cell":  "D2",
+                                          "value":  "정상",
+                                          "ok":  true
+                                      },
+                                      {
+                                          "cell":  "D4",
+                                          "value":  "초과",
+                                          "ok":  true
+                                      },
+                                      {
+                                          "cell":  "B5",
+                                          "value":  6500000,
+                                          "ok":  true
+                                      },
+                                      {
+                                          "cell":  "C5",
+                                          "value":  5850000,
+                                          "ok":  true
+                                      },
+                                      {
+                                          "cell":  "D5",
+                                          "value":  2166666.6666666665,
+                                          "ok":  true
+                                      }
+                                  ],
+                        "namedRange":  "$A$1:$D$5",
+                        "fitWidth":  1,
+                        "landscape":  true
+                    },
+                    {
+                        "id":  "golden-pptx",
+                        "sha256":  "A97FAB691D52CDEE5EF8F532D84CC950FFB88307E0032525E9542100916A68A0",
+                        "ok":  true,
+                        "slides":  2,
+                        "ratio":  1.7777777777777777
+                    }
+                ]
+}

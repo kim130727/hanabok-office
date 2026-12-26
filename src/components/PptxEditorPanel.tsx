@@ -711,7 +711,52 @@ export default function PptxEditorPanel({
           </button>
         </div>
       ) : (
-        <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
+        <div
+          className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full"
+          onPointerDown={(e) => {
+            if (!e.isPrimary || e.button !== 0) return;
+            const api = editorApiRef.current;
+            if (!api) return;
+            const target = e.target as HTMLElement | null;
+            if (!target) return;
+            if (
+              target.closest(
+                'button, input, textarea, select, a, [role="menu"], [role="menuitem"], [role="toolbar"], [role="option"], [role="listbox"], [data-testid^="pptx-resize-"], [data-testid*="thumbnail"], [data-testid="pptx-slide-mirror"]',
+              )
+            ) {
+              return;
+            }
+            const toolState = api.commands.getState("tool");
+            if (toolState?.value && toolState.value !== "select") return;
+            const canvas = e.currentTarget.querySelector('canvas[data-testid="pptx-slide-canvas"]');
+            if (!canvas) return;
+            // 슬라이드 바깥 여백 또는 슬라이드 내 빈 영역 클릭 시 선택 해제
+            const inSlideStage = target === canvas || target.contains(canvas);
+            if (!inSlideStage) return;
+            const clientX = e.clientX;
+            const clientY = e.clientY;
+            void Promise.resolve(api.getPositionAtPoint(clientX, clientY))
+              .then((hit) => {
+                if (!hit) {
+                  return api.clearSelection();
+                }
+              })
+              .catch(() => {});
+          }}
+          onKeyDownCapture={(e) => {
+            if (e.key !== "Escape" || slideshowOpen) return;
+            const target = e.target as HTMLElement | null;
+            if (
+              target &&
+              (target.tagName === "INPUT" ||
+                target.tagName === "TEXTAREA" ||
+                target.tagName === "SELECT")
+            ) {
+              return;
+            }
+            void Promise.resolve(editorApiRef.current?.clearSelection()).catch(() => {});
+          }}
+        >
           <PptxEditor
             key={`${doc.id}-${mountNonce}`}
             className="w-full h-full"

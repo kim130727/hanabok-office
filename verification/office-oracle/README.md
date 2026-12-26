@@ -4,6 +4,16 @@
 
 > **주의**: 하나복오피스 실행 자체는 Microsoft Office에 의존하지 않는다. 본 절차는 승인된 로컬 Windows 검증 환경에서만 수동·자동 검증 증거를 수집하기 위해 사용한다.
 
+## Windows에서 다시 검사하기
+
+`npm run verify:oracle`은 Office 없이 OOXML 구조와 저장된 수식·값을 확인한다. 신뢰하는 저장소 샘플만 있는 Windows 테스트 환경에서는 Word, Excel, PowerPoint를 설치한 뒤 `npm run verify:office`를 실행한다. 설치 정보는 Click-to-Run 레지스트리에서 읽는다.
+
+1. 원본 3개에 대한 구조 검사를 통과하면 하나복 XLSX 어댑터로 예산표에 `OfficeBudget` 이름을 추가한다. 저장한 `node_modules/.cache/office-budget.xlsx`의 구조와 계산 캐시를 다시 검사한다.
+2. Word와 PowerPoint는 원본, Excel은 편집본을 읽기 전용으로 연다. Word 페이지·표 수, Excel 이름 범위·강제 재계산 5개 셀·인쇄 설정, PowerPoint 슬라이드 수·비율을 확인한다.
+3. [최근 실행 결과](../../reports/office-capture.json)에 제품·빌드·채널과 검사 파일 해시, 측정값을 기록한다. 명령이 실패하면 종료 코드와 기록 시각을 확인한다. 사전 검사에서 중단되면 이전 기록이 남는다.
+
+복구 대화상자, 글꼴 대체, 실제 인쇄 미리보기는 별도로 확인한다. 이 명령은 기준 빌드나 계약의 검증 상태를 변경하지 않는다.
+
 ## 1. 기준 검증 대상 파일 (`fixtures/`)
 
 1. `fixtures/docx/korean-official-doc.docx` — Word (김정철서체, `Heading1`, 가운데/양쪽 맞춤, 글머리 기호, 셀 병합 표, 쪽 나누기)

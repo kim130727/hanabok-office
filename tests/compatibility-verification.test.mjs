@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
@@ -11,28 +11,7 @@ import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs"
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
 import { runReleaseGate } from "../verification/release-gate.mjs";
 import ExcelJS from "exceljs";
-import ts from "typescript";
-
-async function importTsModule(relPath) {
-  const src = fs.readFileSync(path.join(ROOT, relPath), "utf8");
-  const out = ts.transpileModule(src, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  });
-  // pptxgenjs@4.0.1 ships an ESM entry without "type":"module"; load via CJS in Node tests
-  const code = out.outputText.replace(
-    /import\(["']pptxgenjs["']\)/g,
-    `Promise.resolve({ default: (await import("node:module")).createRequire(import.meta.url)("pptxgenjs") })`,
-  );
-  const cacheDir = path.join(ROOT, "node_modules", ".cache");
-  fs.mkdirSync(cacheDir, { recursive: true });
-  const tmpFile = path.join(cacheDir, `hanabok-test-${path.basename(relPath, ".ts")}-${Date.now()}.mjs`);
-  fs.writeFileSync(tmpFile, code, "utf8");
-  try {
-    return await import(pathToFileURL(tmpFile).href);
-  } finally {
-    fs.rmSync(tmpFile, { force: true });
-  }
-}
+import { importTsModule } from "../verification/import-ts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -1465,4 +1444,13 @@ test("MS Office-style RIBBON_TAB_LAYOUTS resolves 100% of labels to real officeC
       }
     }
   }
+});
+
+test("Compatibility totals use feature status and Excel oracle covers both IF branches", async () => {
+  const report = JSON.parse(fs.readFileSync(path.join(ROOT, "reports/compatibility.json"), "utf8"));
+  assert.equal(report.counts.preserveOnly, report.byStatus["preserve-only"]);
+  assert.equal(report.counts.unsupported, report.byStatus.unsupported);
+  const { runOracleBaselineCheck } = await import("../verification/office-oracle/run-oracle-check.mjs");
+  const xlsx = runOracleBaselineCheck().results.find(r => r.id === "golden-xlsx");
+  assert.equal(xlsx.calcDetail, "5/5 matched");
 });

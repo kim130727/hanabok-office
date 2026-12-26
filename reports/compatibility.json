@@ -14,7 +14,7 @@
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
-    "preserveOnly": 30
+    "preserveOnly": 50
   },
   "byProduct": {
     "DOCX": 250,
