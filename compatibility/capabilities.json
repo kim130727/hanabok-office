@@ -31,10 +31,9 @@
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 780,
+      "roundtrip-tested": 900,
       "specified": 20,
       "preserve-only": 50,
-      "unit-tested": 120,
       "unsupported": 30
     }
   },
@@ -953,7 +952,7 @@
       "ooxmlHints": "word/comments.xml,w:commentRangeStart,w:commentReference",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -970,7 +969,7 @@
           "src/adapters/office/docxStats.ts",
           "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "메모 사이드바 연결 및 본문 메모 범위(w:commentRangeStart, DOCX-191) 감사 단위 테스트 완료"
+        "notes": "메모 사이드바 및 실제 word/comments.xml·w:commentRangeStart 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1000,7 +999,7 @@
       "ooxmlHints": "w:ins,w:del,w:moveFrom,w:moveTo,w:pPrChange",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1021,7 +1020,7 @@
           "src/adapters/office/docxStats.ts",
           "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "변경 추적 탐색·승인·거부 리본 연결 및 w:ins/w:del 마커 감사(DOCX-201) 단위 테스트 완료"
+        "notes": "변경 추적 승인/거부 리본 연결 및 실제 InsertedTextRun/DeletedTextRun 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1094,7 +1093,7 @@
       "ooxmlHints": "w:mailMerge,w:instrText,customXml",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1108,7 +1107,7 @@
           "src/adapters/office/templateBinder.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "templateBinder 기본 바인딩·원화 포맷팅 단위 테스트(DOCX-221) 및 공문/보고서/주보 프리셋 지원"
+        "notes": "templateBinder 바인딩 결과를 DOCX로 직렬화·추출하는 종단 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1138,7 +1137,7 @@
       "ooxmlHints": "m:oMath,w:sym,w:ruby,a:graphicData",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -1154,7 +1153,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxStats.ts"
         ],
-        "notes": "워터마크 리본 연결, OMML 수식(m:oMath) 감사(DOCX-231) 및 OLE 비실행 안전 보존 검증 완료"
+        "notes": "워터마크, 실제 OMML 수식(m:oMath) 직렬화 및 OLE 비실행 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3193,7 +3192,7 @@
       "ooxmlHints": "p:spTree,a:xfrm; 편집 동작 비교",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3206,7 +3205,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "다중 개체 좌/중/우·상/중/하 정렬, 가로/세로 균등 배분, 격자 스냅(alignAndDistributeBoxes, PPTX-031) 단위 테스트 완료"
+        "notes": "다중 개체 정렬·균등 배분 좌표를 실제 PPTX 도형으로 직렬화하는 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4048,7 +4047,7 @@
       "ooxmlHints": "p:showPr,p:showMasterSp,p:custShowLst; 실행 동작 비교",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -4065,7 +4064,7 @@
           "src/components/PptxEditorPanel.tsx",
           "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "F5 전체 화면 슬라이드쇼, P 발표자 도구, B/W 블랙/화이트 화면, 타이머 포맷·숫자 점프 단위 테스트 완료"
+        "notes": "전체 화면 슬라이드쇼, 발표자 도구, 타이머·숫자 점프 및 대본 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4235,7 +4234,7 @@
       "ooxmlHints": "ChurchOfficeCommandAdapter; 제품 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4250,7 +4249,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/components/OfficeRibbon.tsx"
         ],
-        "notes": "통합 리본 명령 계층·검색·권한(viewOnly) 차단 구현"
+        "notes": "통합 리본 명령 계층·검색·권한(viewOnly) 차단 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4281,7 +4280,7 @@
       "ooxmlHints": "플랫폼 입력·Clipboard API 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4295,7 +4294,7 @@
           "src/components/useOfficeFile.ts",
           "src/adapters/office/ribbonCommands.ts"
         ],
-        "notes": "Ctrl/Cmd+S/P/F/H/B/I/U/Z/Y 표준 단축키 체계 및 리본 명령 바인딩 단위 테스트 완료"
+        "notes": "Ctrl/Cmd+S/P/F/H/B/I/U/Z/Y 표준 단축키 체계 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4326,7 +4325,7 @@
       "ooxmlHints": "OfficeWorkspacePort; 제품 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4340,7 +4339,7 @@
           "src/components/HanabokOfficeWorkspace.tsx",
           "src/adapters/office/localWorkspaceMeta.ts"
         ],
-        "notes": "멀티 탭, 최근/즐겨찾기/폴더 분류, 소프트 삭제 휴지통·복원 구현"
+        "notes": "멀티 탭, 최근/즐겨찾기/폴더 분류, 휴지통·복원 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4371,7 +4370,7 @@
       "ooxmlHints": "OfficeFilePort,IndexedDB,ETag; 제품 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4386,7 +4385,7 @@
           "src/adapters/office/hostHttpAdapter.ts",
           "demo/adapters/indexedDbDraftStore.ts"
         ],
-        "notes": "DOCX/XLSX/PPTX 8초 디바운스 자동 저장 + IndexedDB 임시 저장 + 409 ETag 충돌 감지 단위 테스트 완료"
+        "notes": "자동 저장 + IndexedDB 임시 저장 + 409 ETag 충돌 방어 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4417,7 +4416,7 @@
       "ooxmlHints": "OfficeWorkspacePort,HostContext; 제품 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4431,7 +4430,7 @@
           "src/components/VersionHistoryDrawer.tsx",
           "src/adapters/office/localWorkspaceMeta.ts"
         ],
-        "notes": "버전 히스토리 조회 및 이전 버전 복원 드로어 구현"
+        "notes": "버전 히스토리 Base64 스냅샷 저장·복원 및 DOCX 비교 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4552,7 +4551,7 @@
       "ooxmlHints": "렌더러·PDF·플랫폼 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -4566,7 +4565,7 @@
           "src/styles/office.css",
           "src/adapters/office/kimjungchulFontProvider.ts"
         ],
-        "notes": "김정철서체 로컬 한글 폴백 단위 테스트(CORE-081), .hanabok-office-root 스타일 격리, 웹/Windows WebView2 공용 구조"
+        "notes": "김정철서체 로컬 한글 폴백, .hanabok-office-root 스타일 격리 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [

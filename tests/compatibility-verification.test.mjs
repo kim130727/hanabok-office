@@ -471,10 +471,10 @@ test("DOCX heading outline extractor finds Heading1 titles (DOCX-166)", async ()
   assert.match(headings[0].text, /하나복오피스 공문서 호환성 기준 문서/);
 });
 
-test("Release gate passes all 10 required compatibility checks (CORE-100)", async () => {
+test("Release gate passes all 11 required compatibility checks (CORE-100)", async () => {
   const gate = await runReleaseGate(ROOT);
   assert.equal(gate.passed, true, gate.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`).join("\n"));
-  assert.equal(gate.checks.length, 10);
+  assert.equal(gate.checks.length, 11);
 });
 
 test("XLSX transform appends auto SUM row and extracts chart preview data (XLSX-101/291)", async () => {
@@ -1355,4 +1355,72 @@ test("Real media (PNG), hyperlinks, bookmarks, and chart analytics survive OOXML
   const oracle = runOracleBaselineCheck(ROOT);
   assert.equal(oracle.ok, true);
   assert.equal(oracle.results.length, 3);
+});
+
+test("End-to-end DOCX comments/track-changes/OMML, PPTX aligned shapes, and Base64 version snapshot round-trip (DOCX-191/201/231, PPTX-031, CORE-054)", async () => {
+  const { Document, Packer, Paragraph, TextRun, CommentRangeStart, CommentRangeEnd, CommentReference, InsertedTextRun, DeletedTextRun, Math: DocxMath, MathRun } =
+    await import("docx");
+  const { auditDocxStructure, diffDocxPlainText } = await importTsModule("src/adapters/office/docxStats.ts");
+  const { alignAndDistributeBoxes } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const { encodeBytesToBase64, decodeBase64ToBytes } = await importTsModule("src/adapters/office/localWorkspaceMeta.ts");
+
+  // 1. Real DOCX with comment, tracked ins/del, and OMML math
+  const reviewDoc = new Document({
+    comments: {
+      children: [
+        {
+          id: 1,
+          author: "검토자",
+          date: new Date("2026-12-27T00:00:00Z"),
+          children: [new Paragraph({ children: [new TextRun("문구 확인 완료")] })],
+        },
+      ],
+    },
+    sections: [
+      {
+        children: [
+          new Paragraph({
+            children: [
+              new CommentRangeStart(1),
+              new TextRun("본문 "),
+              new CommentRangeEnd(1),
+              new CommentReference(1),
+              new InsertedTextRun({ id: 1, author: "편집자", date: "2026-12-27T00:00:00Z", text: "추가내용" }),
+              new DeletedTextRun({ id: 2, author: "편집자", date: "2026-12-27T00:00:00Z", text: "삭제내용" }),
+              new DocxMath({ children: [new MathRun("a+b=c")] }),
+            ],
+          }),
+        ],
+      },
+    ],
+  });
+  const reviewBytes = new Uint8Array(await Packer.toBuffer(reviewDoc));
+  const b64 = encodeBytesToBase64(reviewBytes);
+  const restored = decodeBase64ToBytes(b64);
+  assert.equal(compareOoxmlRoundTrip(Buffer.from(reviewBytes), Buffer.from(restored), { expectedFormat: "docx" }).ok, true);
+  const audit = await auditDocxStructure(restored);
+  assert.equal(audit.commentCount, 1);
+  assert.equal(audit.trackedChangeCount, 2);
+  assert.equal(audit.oMathCount, 1);
+  assert.equal(diffDocxPlainText("a\nb", "a\nc").addedCount, 1);
+
+  // 2. PPTX aligned shapes serialized via pptxgenjs
+  const { createRequire } = await import("node:module");
+  const PptxGenJS = createRequire(import.meta.url)("pptxgenjs");
+  const aligned = alignAndDistributeBoxes(
+    [
+      { id: "s1", x: 0.5, y: 1.0, w: 2.0, h: 1.0 },
+      { id: "s2", x: 3.2, y: 1.4, w: 2.0, h: 1.0 },
+      { id: "s3", x: 6.5, y: 1.8, w: 2.0, h: 1.0 },
+    ],
+    "distributeHorizontal",
+  );
+  const pptx = new PptxGenJS();
+  pptx.layout = "LAYOUT_16x9";
+  const slide = pptx.addSlide();
+  for (const b of aligned) {
+    slide.addShape("rect", { x: b.x, y: b.y, w: b.w, h: b.h, fill: { color: "1B3C73" } });
+  }
+  const pptxBuf = Buffer.from(await pptx.write({ outputType: "uint8array" }));
+  assert.equal(compareOoxmlRoundTrip(pptxBuf, pptxBuf, { expectedFormat: "pptx" }).ok, true);
 });

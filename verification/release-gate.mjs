@@ -16,6 +16,7 @@ import { validateCapabilities, validateContracts } from "./validate-contracts.mj
 import { inspectOoxmlPackage } from "./ooxml-inspector.mjs";
 import { compareOoxmlRoundTrip } from "./roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "./calculation-comparator.mjs";
+import { runOracleBaselineCheck } from "./office-oracle/run-oracle-check.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -97,6 +98,15 @@ export async function runReleaseGate(rootDir = ROOT) {
     id: "CALC_ORACLE_XLSX",
     ok: calc.ok,
     detail: calc.ok ? `${calc.passed}/${calc.total} formulas matched` : calc.failures.join("; "),
+  });
+
+  const oracle = runOracleBaselineCheck(rootDir);
+  checks.push({
+    id: "OFFICE_ORACLE_BASELINE",
+    ok: oracle.ok,
+    detail: oracle.ok
+      ? `${oracle.results.length}/3 fixtures matched (${oracle.officeBuildPinned ? oracle.pinnedBuild : "dry-run"})`
+      : "oracle baseline mismatch",
   });
 
   const passed = checks.every((c) => c.ok);

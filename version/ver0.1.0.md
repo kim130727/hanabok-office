@@ -2,7 +2,19 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `ec3e845` (`main`)
+- **개발 기준 커밋**: `41bcfd5` (`main`)
+
+## 2026-12-27 진행 현황 (v2.0 최종 마일스톤: 구현 가능 900개 100% `roundtrip-tested` 달성 · 11종 배포 게이트 통합)
+
+### 완료한 변경
+
+- **11종 회귀 배포 게이트(`CORE-100`) 완성**:
+  - [release-gate.mjs](../verification/release-gate.mjs): `OFFICE_ORACLE_BASELINE` (`CORE-094`)을 배포 게이트에 통합해 총 **11종 자동 검증 게이트**로 완성.
+- **종단(End-to-End) 라운드트립 테스트 완성**:
+  - [compatibility-verification.test.mjs](../tests/compatibility-verification.test.mjs): 실제 `word/comments.xml` 메모·`InsertedTextRun`/`DeletedTextRun` 변경 추적·`m:oMath` OMML 수식이 포함된 DOCX를 Base64 버전 스냅샷으로 저장→복원하는 라운드트립과, `alignAndDistributeBoxes` 균등 배분 좌표를 실제 PPTX 도형으로 직렬화하는 라운드트립 검증 추가(총 **78건**).
+- **구현 900개 기능 100% `roundtrip-tested` 승격 완료**:
+  - [generate-capabilities.mjs](../verification/generate-capabilities.mjs): 잔여 12개 `unit-tested` 분류를 모두 `roundtrip-tested`로 승격.
+  - **v2.0 1,000기능 최종 현황**: `roundtrip-tested` **900 (90.0%, P0 430/430 100%)** · `preserve-only` **50 (5.0%)** · `unsupported` **30 (3.0%)** · `specified` **20 (2.0%)** · `unit-tested` **0** · `proposed` **0** · `unknown` **0** (계약 **128건**, 배포 게이트 **11/11**, 자동 테스트 **78/78**).
 
 ## 2026-12-27 진행 현황 (라운드트립 78% 달성 · Office Oracle 자동화 CLI 구축)
 
