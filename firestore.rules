@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// 하나복오피스 Firebase Spark(무료 요금제) 전용 Firestore 보안 규칙
+// - Firebase Storage를 사용하지 않으며, 문서 메타데이터 및 JSON 분할 청크를 Firestore에만 저장한다.
+// - 기본 컬렉션 접두사: hanabok_office (hanabok_office_documents)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(data) {
+      return isSignedIn() && data.owner_uid == request.auth.uid;
+    }
+
+    function canReadDoc(data) {
+      return isSignedIn() && (
+        data.visibility == 'OFFICIAL' ||
+        data.visibility == 'DEPARTMENT' ||
+        data.owner_uid == request.auth.uid
+      );
+    }
+
+    function isValidDocumentPayload() {
+      return request.resource.data.owner_uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 300
+        && request.resource.data.doc_type in ['DOCX', 'XLSX', 'PPTX', 'HWP', 'HWPX', 'PDF', 'HTML', 'MD', 'TXT']
+        && request.resource.data.visibility in ['PRIVATE', 'DEPARTMENT', 'OFFICIAL']
+        && request.resource.data.chunk_count is int
+        && request.resource.data.chunk_count >= 0;
+    }
+
+    // 문서 메타데이터 컬렉션 (기본 prefix: hanabok_office)
+    match /hanabok_office_documents/{docId} {
+      allow read: if canReadDoc(resource.data);
+      allow create: if isSignedIn() && isValidDocumentPayload();
+      allow update: if isOwner(resource.data) && isValidDocumentPayload();
+      allow delete: if isOwner(resource.data);
+
+      // 1 MiB 제한 대응 JSON 본문 분할 청크 하위 컬렉션
+      match /chunks/{chunkId} {
+        allow read: if isSignedIn() && (
+          !exists(/databases/$(database)/documents/hanabok_office_documents/$(docId))
+          || canReadDoc(get(/databases/$(database)/documents/hanabok_office_documents/$(docId)).data)
+        );
+        allow create, update: if isSignedIn()
+          && request.resource.data.owner_uid == request.auth.uid
+          && request.resource.data.index is int
+          && request.resource.data.index >= 0
+          && request.resource.data.data is string
+          && request.resource.data.data.size() <= 900000;
+        allow delete: if isOwner(resource.data);
+      }
+    }
+
+    // 명시적으로 허용되지 않은 모든 경로 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

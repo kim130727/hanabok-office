@@ -3,21 +3,49 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
-async function loadTs(relPath) {
-  const source = await readFile(new URL(relPath, import.meta.url), "utf8");
-  const { outputText } = ts.transpileModule(source, {
+const transpiledCache = new Map();
+
+async function transpileToDataUrl(fileUrl) {
+  const key = fileUrl.href;
+  if (transpiledCache.has(key)) return transpiledCache.get(key);
+
+  const source = await readFile(fileUrl, "utf8");
+  let { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   });
-  return import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
+
+  // 상대 경로 런타임 import를 재귀적으로 data URL로 변환한다.
+  const importRegex = /(from\s+["'])(\.\.?\/[^"']+)(["'])/g;
+  const matches = [...outputText.matchAll(importRegex)];
+  for (const m of matches) {
+    const relSpec = m[2];
+    const targetPath = relSpec.endsWith(".ts") ? relSpec : `${relSpec}.ts`;
+    const resolvedUrl = new URL(targetPath, fileUrl);
+    const depDataUrl = await transpileToDataUrl(resolvedUrl);
+    outputText = outputText.replace(m[0], `${m[1]}${depDataUrl}${m[3]}`);
+  }
+
+  const dataUrl = "data:text/javascript;base64," + Buffer.from(outputText).toString("base64");
+  transpiledCache.set(key, dataUrl);
+  return dataUrl;
+}
+
+async function loadTs(relPath) {
+  const dataUrl = await transpileToDataUrl(new URL(relPath, import.meta.url));
+  return import(dataUrl);
 }
 
 const { createOfficeDemo } = await loadTs("../demo/adapters/demo.ts");
 const { createHostOfficeAdapter, createHostOfficeFilePort, OfficeHttpError } = await loadTs(
   "../src/adapters/office/hostHttpAdapter.ts",
 );
-const { createFirebaseOfficeAdapter, readFirebaseConfigFromEnv } = await loadTs(
-  "../demo/adapters/firebaseOfficeAdapter.ts",
-);
+const {
+  createFirebaseOfficeAdapter,
+  readFirebaseConfigFromEnv,
+  splitUtf8ByMaxBytes,
+} = await loadTs("../demo/adapters/firebaseOfficeAdapter.ts");
+const { createMemoryDraftStore } = await loadTs("../demo/adapters/indexedDbDraftStore.ts");
+const { createFirebaseAuthClient } = await loadTs("../demo/adapters/firebaseAuth.ts");
 
 test("office demo keeps a private byte copy and rejects a stale save", async () => {
   const file = createOfficeDemo(Uint8Array.of(1));
@@ -64,68 +92,187 @@ test("hostHttpAdapter sends X-Expected-ETag and surfaces 409 CONFLICT as OfficeH
   assert.equal(captured[1].headers["X-CSRFToken"], "csrf-test");
 });
 
-test("firebaseOfficeAdapter reads env config and enforces ETag 409 CONFLICT on save", async () => {
+test("splitUtf8ByMaxBytes respects UTF-8 byte limits without splitting multibyte or surrogate chars", () => {
+  const sample = "하나복오피스🚀문서분할저장테스트🎉ABC";
+  const chunks = splitUtf8ByMaxBytes(sample, 10);
+  assert.ok(chunks.length > 1);
+  assert.equal(chunks.join(""), sample);
+  const enc = new TextEncoder();
+  for (const chunk of chunks) {
+    assert.ok(enc.encode(chunk).byteLength <= 10);
+  }
+});
+
+test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON in Firestore, and preserves IndexedDB drafts", async () => {
   assert.equal(readFirebaseConfigFromEnv({}), null);
+  // Storage 버킷 없이 projectId만으로 활성화되어야 한다.
   const cfg = readFirebaseConfigFromEnv({
-    VITE_FIREBASE_PROJECT_ID: "demo-proj",
-    VITE_FIREBASE_STORAGE_BUCKET: "demo-proj.firebasestorage.app",
+    VITE_FIREBASE_PROJECT_ID: "spark-proj",
     VITE_FIREBASE_API_KEY: "test-key",
   });
-  assert.equal(cfg?.projectId, "demo-proj");
+  assert.equal(cfg?.projectId, "spark-proj");
 
-  const docs = new Map();
-  const blobs = new Map();
+  const store = new Map(); // Firestore path -> document
+  const authHeadersSeen = [];
+
   const fakeFetch = async (url, init = {}) => {
     const u = String(url);
+    assert.ok(!u.includes("firebasestorage.googleapis.com"), "Firebase Storage must not be called");
+
     const method = init.method || "GET";
-    if (u.includes("firebasestorage.googleapis.com")) {
-      if (method === "POST") {
-        const name = new URL(u).searchParams.get("name");
-        blobs.set(name, new Uint8Array(init.body));
-        return new Response(JSON.stringify({ name }), { status: 200 });
-      }
-      if (method === "GET") {
-        const key = decodeURIComponent(u.split("/o/")[1].split("?")[0]);
-        const bytes = blobs.get(key);
-        if (!bytes) return new Response("not found", { status: 404 });
-        return new Response(bytes, { status: 200 });
-      }
-      return new Response(null, { status: 204 });
+    if (init.headers?.Authorization) {
+      authHeadersSeen.push(init.headers.Authorization);
     }
-    // Firestore REST
-    const pathPart = u.split("?")[0];
-    const id = pathPart.split("/").pop();
+
+    const pathPart = u.split("/documents/")[1].split("?")[0];
     if (method === "PATCH") {
       const body = JSON.parse(init.body);
-      docs.set(id, body);
+      store.set(pathPart, body);
       return new Response(JSON.stringify(body), { status: 200 });
     }
+    if (method === "DELETE") {
+      store.delete(pathPart);
+      return new Response(null, { status: 200 });
+    }
     if (method === "GET") {
-      if (docs.has(id)) {
-        return new Response(JSON.stringify(docs.get(id)), { status: 200 });
+      if (store.has(pathPart)) {
+        return new Response(JSON.stringify(store.get(pathPart)), { status: 200 });
       }
-      return new Response(JSON.stringify({ documents: Array.from(docs.values()) }), { status: 200 });
+      // 컬렉션 목록 조회
+      const prefix = `${pathPart}/`;
+      const docs = [];
+      for (const [k, v] of store.entries()) {
+        if (k.startsWith(prefix) && !k.slice(prefix.length).includes("/")) {
+          docs.push(v);
+        }
+      }
+      return new Response(JSON.stringify({ documents: docs }), { status: 200 });
     }
     return new Response(null, { status: 200 });
   };
 
-  const api = createFirebaseOfficeAdapter({ ...cfg, fetchImpl: fakeFetch });
+  const draftStore = createMemoryDraftStore();
+  const api = createFirebaseOfficeAdapter({
+    ...cfg,
+    maxChunkBytes: 64, // 강제로 여러 청크 분할 검증
+    draftStore,
+    ownerUid: "uid-123",
+    getIdToken: async () => "id-token-xyz",
+    fetchImpl: fakeFetch,
+  });
+
+  // 1) 텍스트 문서 생성 및 JSON 청크 분할 검증
+  const longMarkdown = "# 하나복오피스 주보\n" + "감사합니다. 은혜로운 주일 되세요. ".repeat(10);
   const { document: created } = await api.createDocument({
     title: "주보 초안",
-    doc_type: "DOCX",
+    doc_type: "MD",
     visibility: "OFFICIAL",
+    content: longMarkdown,
   });
   assert.equal(created.version, 1);
   assert.equal(created.remote_etag, "v1");
+  assert.equal(created.storage_provider, "FIRESTORE");
+  assert.ok(authHeadersSeen.includes("Bearer id-token-xyz"));
 
-  const { document: saved } = await api.saveDocumentBytes(created.id, Uint8Array.of(1, 2, 3), {
+  const metaDoc = store.get(`hanabok_office_documents/${created.id}`);
+  assert.equal(metaDoc.fields.owner_uid.stringValue, "uid-123");
+  const initialChunkCount = Number(metaDoc.fields.chunk_count.integerValue);
+  assert.ok(initialChunkCount > 2, `expected multiple chunks, got ${initialChunkCount}`);
+
+  // 불러오기 복원 검증
+  const detail = await api.getDocument(created.id);
+  assert.equal(detail.text_content, longMarkdown);
+
+  // IndexedDB 임시 저장 동기화 상태 검증
+  const syncedDraft = await draftStore.getDraft(created.id);
+  assert.equal(syncedDraft?.synced, true);
+  assert.equal(syncedDraft?.content, longMarkdown);
+
+  // 2) 짧은 내용으로 업데이트 시 남은 구 청크 정리 검증
+  const { document: shrunk } = await api.updateDocument(created.id, {
+    content: "짧은 본문",
+    expected_etag: "v1",
+  });
+  assert.equal(shrunk.version, 2);
+  const shrunkMeta = store.get(`hanabok_office_documents/${created.id}`);
+  const shrunkChunkCount = Number(shrunkMeta.fields.chunk_count.integerValue);
+  assert.ok(shrunkChunkCount < initialChunkCount);
+  assert.equal(store.has(`hanabok_office_documents/${created.id}/chunks/${initialChunkCount - 1}`), false);
+
+  // 3) 바이너리(DOCX) 저장 & 불러오기 + 409 CONFLICT 검증
+  const { document: docxDoc } = await api.createDocument({
+    title: "예산안",
+    doc_type: "DOCX",
+    visibility: "PRIVATE",
+  });
+  const payloadBytes = new Uint8Array(200);
+  for (let i = 0; i < payloadBytes.length; i++) payloadBytes[i] = i % 256;
+
+  const { document: savedBin } = await api.saveDocumentBytes(docxDoc.id, payloadBytes, {
     expectedEtag: "v1",
   });
-  assert.equal(saved.version, 2);
-  assert.equal(saved.remote_etag, "v2");
+  assert.equal(savedBin.version, 2);
+  const loaded = await api.getDocumentBytes(docxDoc.id);
+  assert.deepEqual(new Uint8Array(loaded.buffer), payloadBytes);
 
   await assert.rejects(
-    api.saveDocumentBytes(created.id, Uint8Array.of(9), { expectedEtag: "v1" }),
+    api.saveDocumentBytes(docxDoc.id, Uint8Array.of(9), { expectedEtag: "v1" }),
     (err) => err.status === 409 && err.code === "CONFLICT",
   );
+
+  // 4) 삭제 시 청크 및 임시 저장본 함께 제거 검증
+  await api.deleteDocument(created.id);
+  assert.equal(store.has(`hanabok_office_documents/${created.id}`), false);
+  assert.equal(store.has(`hanabok_office_documents/${created.id}/chunks/0`), false);
+  assert.equal(await draftStore.getDraft(created.id), null);
+});
+
+test("firebaseAuthClient signs in and automatically refreshes expired ID tokens", async () => {
+  const calls = [];
+  const fakeFetch = async (url) => {
+    const u = String(url);
+    calls.push(u);
+    if (u.includes("accounts:signInWithPassword")) {
+      return new Response(
+        JSON.stringify({
+          idToken: "tok-1",
+          refreshToken: "ref-1",
+          expiresIn: "0", // 즉시 만료로 설정해 refresh 경로 검증
+          localId: "user-abc",
+          email: "pastor@hanabok.org",
+        }),
+        { status: 200 },
+      );
+    }
+    if (u.includes("securetoken.googleapis.com/v1/token")) {
+      return new Response(
+        JSON.stringify({
+          id_token: "tok-2",
+          refresh_token: "ref-2",
+          expires_in: "3600",
+          user_id: "user-abc",
+        }),
+        { status: 200 },
+      );
+    }
+    return new Response("unexpected", { status: 400 });
+  };
+
+  const auth = createFirebaseAuthClient({
+    apiKey: "test-key",
+    projectId: "spark-proj",
+    fetchImpl: fakeFetch,
+    storage: null,
+  });
+
+  const user = await auth.signInWithEmail("pastor@hanabok.org", "secret123");
+  assert.equal(user.uid, "user-abc");
+  assert.equal(user.email, "pastor@hanabok.org");
+
+  const validToken = await auth.getValidIdToken();
+  assert.equal(validToken, "tok-2");
+  assert.equal(calls.length, 2);
+
+  auth.signOut();
+  assert.equal(auth.getCurrentUser(), null);
 });
