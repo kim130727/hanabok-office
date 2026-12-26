@@ -29,7 +29,7 @@
 - **CSV 입출력·열 선택 정렬·DOCX 다단·PPTX 테마 프리셋 확장 (`XLSX-371/378`, `DOCX-087`, `PPTX-012`)**:
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): RFC 4180 CSV 가져오기(UTF-8 BOM·따옴표 쉼표 처리), 한글 엑셀 호환 UTF-8 BOM CSV 내보내기, A~F열 선택 오름/내림차순 정렬 UI 추가.
   - [docxPresets.ts](../src/adapters/office/docxPresets.ts): 구역 다단 레이아웃(`columns: 1 | 2 | 3`, `w:cols`) 옵션 추가.
-  - [pptxPresets.ts](../src/adapters/office/pptxPresets.ts): 16:9/4:3 및 하나복 네이비·예배 설교 테마 프리셋 4종 생성기 추가, 계약 4건 추가(총 33건) 및 자동 테스트 24건 통과.
+  - [pptxPresets.ts](../src/adapters/office/pptxPresets.ts) & [HanabokOfficeWorkspace.tsx](../src/components/HanabokOfficeWorkspace.tsx): 신규 문서 모달에 PPTX 4종 테마·비율(`16:9`/`4:3`) 프리셋 및 DOCX 머리글·바닥글·쪽번호/1~3단 구성(주보 선택 시 자동 2단) 선택 UI 연결, 계약 4건 추가(총 33건) 및 자동 테스트 24건 통과.
 
 ### 미확인 사항 및 다음 작업
 

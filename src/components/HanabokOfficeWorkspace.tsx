@@ -40,6 +40,11 @@ import {
   type DocxPresetKey,
 } from "../adapters/office/docxPresets";
 import {
+  PPTX_PRESETS,
+  buildPptxPresetBytes,
+  type PptxPresetKey,
+} from "../adapters/office/pptxPresets";
+import {
   decodeBase64ToBytes,
   deleteRevisionSnapshots,
   encodeBytesToBase64,
@@ -163,6 +168,9 @@ export function HanabokOfficeWorkspace({
   const [newTitle, setNewTitle] = useState("");
   const [newDocType, setNewDocType] = useState<OfficeDocType>("DOCX");
   const [newDocxPreset, setNewDocxPreset] = useState<DocxPresetKey>("blank");
+  const [newDocxHeaderFooter, setNewDocxHeaderFooter] = useState(true);
+  const [newDocxColumns, setNewDocxColumns] = useState<1 | 2 | 3>(1);
+  const [newPptxPreset, setNewPptxPreset] = useState<PptxPresetKey>("blank-16x9");
   const [newVisibility, setNewVisibility] = useState<"PRIVATE" | "DEPARTMENT" | "OFFICIAL">("PRIVATE");
   const [newContent, setNewContent] = useState("");
 
@@ -298,17 +306,31 @@ export function HanabokOfficeWorkspace({
         department_id: deptId,
         content: newContent,
       });
-      if (newDocType === "DOCX" && newDocxPreset !== "blank") {
-        const presetBytes = await buildDocxPresetBytes(newDocxPreset, trimmedTitle);
+      if (
+        newDocType === "DOCX" &&
+        (newDocxPreset !== "blank" || newDocxHeaderFooter || newDocxColumns > 1)
+      ) {
+        const presetBytes = await buildDocxPresetBytes(newDocxPreset, trimmedTitle, {
+          includeHeaderFooter: newDocxHeaderFooter,
+          columns: newDocxColumns,
+        });
         await api.saveDocumentBytes(res.document.id, presetBytes, {
           expectedEtag: res.document.remote_etag,
-          note: `DOCX 양식 프리셋(${newDocxPreset}) 적용`,
+          note: `DOCX 양식 프리셋(${newDocxPreset}, ${newDocxColumns}단) 적용`,
+        });
+      } else if (newDocType === "PPTX" && newPptxPreset !== "blank-16x9") {
+        const presetBytes = await buildPptxPresetBytes(newPptxPreset, trimmedTitle);
+        await api.saveDocumentBytes(res.document.id, presetBytes, {
+          expectedEtag: res.document.remote_etag,
+          note: `PPTX 테마 프리셋(${newPptxPreset}) 적용`,
         });
       }
       setCreateOpen(false);
       setNewTitle("");
       setNewContent("");
       setNewDocxPreset("blank");
+      setNewDocxColumns(1);
+      setNewPptxPreset("blank-16x9");
       await refreshDocuments();
       await handleOpenDoc(res.document.id);
     } catch (err) {
@@ -1408,23 +1430,83 @@ export function HanabokOfficeWorkspace({
                   </div>
                 </div>
                 {newDocType === "DOCX" && (
+                  <div className="space-y-2.5">
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 mb-1">
+                        워드 양식 프리셋
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {DOCX_PRESETS.map((preset) => (
+                          <button
+                            key={preset.key}
+                            type="button"
+                            onClick={() => {
+                              setNewDocxPreset(preset.key);
+                              if (preset.key === "bulletin") setNewDocxColumns(2);
+                              else if (newDocxColumns === 2) setNewDocxColumns(1);
+                            }}
+                            className={`p-2 rounded-[4px] border text-left transition-colors ${
+                              newDocxPreset === preset.key
+                                ? "border-[#1b3c73] bg-[#f0f4fa] text-[#1b3c73]"
+                                : "border-slate-200 hover:border-slate-300 text-slate-700"
+                            }`}
+                          >
+                            <div className="text-xs font-bold">{preset.label}</div>
+                            <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
+                              {preset.description}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-600">
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={newDocxHeaderFooter}
+                          onChange={(e) => setNewDocxHeaderFooter(e.target.checked)}
+                          className="rounded border-slate-300"
+                        />
+                        머리글·바닥글 및 페이지 번호 포함
+                      </label>
+                      <label className="inline-flex items-center gap-1.5">
+                        <span>단 구성:</span>
+                        <select
+                          value={newDocxColumns}
+                          onChange={(e) => setNewDocxColumns(Number(e.target.value) as 1 | 2 | 3)}
+                          className="px-2 py-0.5 rounded border border-slate-300 bg-white text-xs"
+                        >
+                          <option value={1}>1단 (기본)</option>
+                          <option value={2}>2단 (주보·소식지)</option>
+                          <option value={3}>3단</option>
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                )}
+                {newDocType === "PPTX" && (
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">
-                      워드 양식 프리셋
+                      프레젠테이션 테마·비율 프리셋
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {DOCX_PRESETS.map((preset) => (
+                    <div className="grid grid-cols-2 gap-2">
+                      {PPTX_PRESETS.map((preset) => (
                         <button
                           key={preset.key}
                           type="button"
-                          onClick={() => setNewDocxPreset(preset.key)}
+                          onClick={() => setNewPptxPreset(preset.key)}
                           className={`p-2 rounded-[4px] border text-left transition-colors ${
-                            newDocxPreset === preset.key
+                            newPptxPreset === preset.key
                               ? "border-[#1b3c73] bg-[#f0f4fa] text-[#1b3c73]"
                               : "border-slate-200 hover:border-slate-300 text-slate-700"
                           }`}
                         >
-                          <div className="text-xs font-bold">{preset.label}</div>
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-xs font-bold">{preset.label}</span>
+                            <span className="text-[10px] px-1 py-0.5 rounded bg-slate-100 text-slate-600">
+                              {preset.aspect}
+                            </span>
+                          </div>
                           <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
                             {preset.description}
                           </div>
