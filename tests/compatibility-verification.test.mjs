@@ -1438,3 +1438,15 @@ test("DOCX serializes Korean characterSpacing (w:spacing) and horizontal scale (
   assert.match(xml, /<w:spacing\b[^>]*w:val="24"/);
   assert.match(xml, /<w:w\b[^>]*w:val="95"/);
 });
+
+test("PPTX chart-report preset generates valid native OOXML bar chart deck via buildPptxPresetBytes (PPTX-161)", async () => {
+  const { PPTX_PRESETS, buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  assert.ok(PPTX_PRESETS.some((p) => p.key === "chart-report"));
+  const deck = await buildPptxPresetBytes("chart-report", "연간 재정 보고");
+  const rt = compareOoxmlRoundTrip(Buffer.from(deck), Buffer.from(deck), { expectedFormat: "pptx" });
+  assert.equal(rt.ok, true, rt.errors.join("\n"));
+  const rep = inspectOoxmlPackage(Buffer.from(deck), "pptx");
+  const chartPart = rep.partNames.find((n) => /^ppt\/charts\/chart\d+\.xml$/i.test(n));
+  assert.ok(chartPart, `expected ppt/charts/chart*.xml in ${JSON.stringify(rep.partNames)}`);
+  assert.match(rep.readPartText(chartPart) ?? "", /<c:barChart>/);
+});

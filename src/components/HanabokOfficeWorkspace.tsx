@@ -172,6 +172,7 @@ export function HanabokOfficeWorkspace({
   const [newDocxColumns, setNewDocxColumns] = useState<1 | 2 | 3>(1);
   const [newDocxOrientation, setNewDocxOrientation] = useState<"portrait" | "landscape">("portrait");
   const [newDocxMargins, setNewDocxMargins] = useState<"normal" | "narrow" | "wide">("normal");
+  const [newDocxFootnote, setNewDocxFootnote] = useState("");
   const [newPptxPreset, setNewPptxPreset] = useState<PptxPresetKey>("blank-16x9");
   const [newVisibility, setNewVisibility] = useState<"PRIVATE" | "DEPARTMENT" | "OFFICIAL">("PRIVATE");
   const [newContent, setNewContent] = useState("");
@@ -314,13 +315,15 @@ export function HanabokOfficeWorkspace({
           newDocxHeaderFooter ||
           newDocxColumns > 1 ||
           newDocxOrientation !== "portrait" ||
-          newDocxMargins !== "normal")
+          newDocxMargins !== "normal" ||
+          newDocxFootnote.trim().length > 0)
       ) {
         const presetBytes = await buildDocxPresetBytes(newDocxPreset, trimmedTitle, {
           includeHeaderFooter: newDocxHeaderFooter,
           columns: newDocxColumns,
           orientation: newDocxOrientation,
           margins: newDocxMargins,
+          footnoteText: newDocxFootnote.trim() || undefined,
         });
         await api.saveDocumentBytes(res.document.id, presetBytes, {
           expectedEtag: res.document.remote_etag,
@@ -340,6 +343,7 @@ export function HanabokOfficeWorkspace({
       setNewDocxColumns(1);
       setNewDocxOrientation("portrait");
       setNewDocxMargins("normal");
+      setNewDocxFootnote("");
       setNewPptxPreset("blank-16x9");
       await refreshDocuments();
       await handleOpenDoc(res.document.id);
@@ -1514,6 +1518,15 @@ export function HanabokOfficeWorkspace({
                           <option value="wide">넓게</option>
                         </select>
                       </label>
+                    </div>
+                    <div>
+                      <input
+                        type="text"
+                        value={newDocxFootnote}
+                        onChange={(e) => setNewDocxFootnote(e.target.value)}
+                        placeholder="각주 내용 (선택 · 입력 시 word/footnotes.xml 자동 생성)"
+                        className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs"
+                      />
                     </div>
                   </div>
                 )}

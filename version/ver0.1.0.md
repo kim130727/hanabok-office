@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `06369db` (`main`)
+- **개발 기준 커밋**: `ae5b3b1` (`main`)
+
+## 2026-12-27 진행 현황 (신규 문서 모달 PPTX 차트 프리셋·DOCX 각주 입력·XLSX 근무일/PMT UI 통합)
+
+### 완료한 변경
+
+- **PPTX 네이티브 차트 보고서 프리셋 UI 통합 (`PPTX-161`)**:
+  - [pptxPresets.ts](../src/adapters/office/pptxPresets.ts): `PPTX_PRESETS`에 `chart-report` (`재정·통계 차트 보고`) 프리셋을 추가해 새 문서 모달에서 OOXML 네이티브 막대 차트(`ppt/charts/chart1.xml`) 덱을 즉시 생성 가능.
+- **DOCX 각주 입력 UI 및 XLSX 근무일정·월상환액(PMT) 버튼 통합 (`DOCX-171`, `XLSX-171/231`)**:
+  - [HanabokOfficeWorkspace.tsx](../src/components/HanabokOfficeWorkspace.tsx): 새 DOCX 생성 모달에 `각주 내용 (선택)` 입력란을 추가해 `word/footnotes.xml` 자동 생성 연결.
+  - [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `데이터·보기` 팝오버에 `근무일정 행(NETWORKDAYS/EDATE)` 및 `월상환액(PMT)` 버튼 추가.
+- **검증**: 자동 테스트 **80/80**, 11종 배포 게이트 **11/11**, 타입체크·빌드 3종·`npm pack --dry-run` 모두 통과.
 
 ## 2026-12-27 진행 현황 (91% 라운드트립 달성: DOCX 자간/장평·용지/여백 UI 및 XLSX 변환 버튼 통합)
 

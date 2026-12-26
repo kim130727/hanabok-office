@@ -3,7 +3,7 @@
  * 모든 텍스트에 김정철고딕(`KimjungchulGothic`)과 하나복 브랜드 팔레트를 기본 적용한다.
  */
 
-export type PptxPresetKey = "blank-16x9" | "hanabok-navy" | "worship-sermon" | "standard-4x3";
+export type PptxPresetKey = "blank-16x9" | "hanabok-navy" | "worship-sermon" | "standard-4x3" | "chart-report";
 
 export interface PptxPresetMeta {
   key: PptxPresetKey;
@@ -14,9 +14,10 @@ export interface PptxPresetMeta {
 
 export const PPTX_PRESETS: readonly PptxPresetMeta[] = [
   { key: "blank-16x9", label: "와이드 16:9 기본", aspect: "16:9", description: "제목 슬라이드 1장 (16:9)" },
-  { key: "hanabok-navy", label: "하나복 네이비 보고", aspect: "16:9", description: "표지·본문·마무리 3장 구성" },
+  { key: "hanabok-navy", label: "하나복 네이비 보고", aspect: "16:9", description: "표지·요약표·마무리 3장 구성" },
   { key: "worship-sermon", label: "예배·설교 발표", aspect: "16:9", description: "찬양·말씀 본문·기도 제목 3장" },
   { key: "standard-4x3", label: "표준 4:3 회의", aspect: "4:3", description: "4:3 비율 회의·교육 자료" },
+  { key: "chart-report", label: "재정·통계 차트 보고", aspect: "16:9", description: "OOXML 네이티브 막대 차트 슬라이드" },
 ];
 
 const FONT = "KimjungchulGothic";
@@ -46,6 +47,15 @@ export async function buildPptxPresetBytes(
   pptx.layout = preset === "standard-4x3" ? "LAYOUT_4x3" : "LAYOUT_16x9";
   pptx.author = "Hanabok Office";
   pptx.title = title;
+
+  if (preset === "chart-report") {
+    return buildPptxChartSlideBytes(
+      title || "부서별 현황 보고",
+      "집행액(만원)",
+      ["선교부", "교육부", "봉사부", "청년부"],
+      [520, 380, 290, 240],
+    );
+  }
 
   const is4x3 = preset === "standard-4x3";
   const slideW = is4x3 ? 10 : 10;
