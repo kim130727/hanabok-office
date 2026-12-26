@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 84,
-  "implementationRate": 74,
+  "contractCount": 87,
+  "implementationRate": 75,
   "verificationRate": 0,
   "counts": {
-    "implemented": 740,
-    "unitTested": 490,
+    "implemented": 750,
+    "unitTested": 570,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 350,
+    "adapter": 360,
     "preserve-only": 50,
-    "unknown": 110,
+    "unknown": 100,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 250,
-    "proposed": 260,
-    "unit-tested": 490
+    "implemented": 180,
+    "unit-tested": 570,
+    "proposed": 250
   },
   "contracts": [
     {
@@ -433,6 +433,22 @@
       "verified": false
     },
     {
+      "id": "XLSX-031",
+      "title": "셀 타입 및 왕복 직렬화 (문자/숫자/불리언/날짜/수식)",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-051",
+      "title": "셀 정렬·줄바꿈·테두리 및 보고서 표 서식",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-061",
       "title": "일반 형식",
       "priority": "P0",
@@ -692,6 +708,14 @@
       "id": "XLSX-378",
       "title": "CSV 내보내기",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-381",
+      "title": "행 그룹화 및 개요 수준 (outlineLevel)",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

@@ -584,6 +584,20 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
+                      onClick={() => void handleTransformSheet({ kind: "applyReportTableStyle" }, "하나복 보고서 표 서식 적용")}
+                      className="px-2 py-1 rounded border border-[#1b3c73]/30 bg-[#f0f4fa] text-[#1b3c73] font-semibold hover:bg-[#e5edf9]"
+                    >
+                      보고서 표 서식
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "groupDetailRows" }, "세부 행 그룹화(개요 수준 1)")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      행 그룹화
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void handleTransformSheet({ kind: "autoFitColumns" }, "열 너비 자동 맞춤")}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >

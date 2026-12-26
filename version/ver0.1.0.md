@@ -2,7 +2,19 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `4196c56` (`main`)
+- **개발 기준 커밋**: `af29150` (`main`)
+
+## 2026-12-27 진행 현황 (XLSX 보고서 표 서식·행 그룹화·5종 셀 타입, DOCX/PPTX 핵심 서식 단위 검증)
+
+### 완료한 변경
+
+- **XLSX 보고서 표 서식·행 그룹화 및 5종 셀 타입 왕복 검증 (`XLSX-031/051/061/381`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 하나복 네이비(`#1B3C73`) 헤더·격자 테두리·줄바꿈·천단위 통화(`#,##0`) 일괄 적용(`보고서 표 서식`) 및 세부 행 접기/펼치기 개요 그룹화(`행 그룹화`, `outlineLevel="1"`) 추가.
+  - 문자열·숫자·불리언·날짜·수식 5종 셀 타입 왕복 직렬화 오라클 검증 완료.
+- **DOCX/PPTX 핵심 서식·다중 슬라이드 단위 검증 (`DOCX-011/031`, `PPTX-001/091`)**:
+  - 공문서 프리셋의 `KimjungchulGothic`·굵게·가운데 맞춤·단락 간격 직렬화 및 하나복 네이비 3슬라이드 덱의 런 서식(`b="1"`, `KimjungchulGothic`) 단위 검증 완료.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 3건 추가(`XLSX-031`, `XLSX-051`, `XLSX-381` → 총 **87건**), `DOCX-G02`, `DOCX-G04`, `XLSX-G04`, `XLSX-G06`, `XLSX-G07`, `XLSX-G39`, `PPTX-G01`, `PPTX-G10` 8개 분류를 `unit-tested`로 승격(구현률 **75.0%** · `unit-tested` **570**), 자동 테스트 **59건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (DOCX 글머리 목록, XLSX TEXTJOIN·NETWORKDAYS·PMT, PPTX 슬라이드쇼 유틸)
 

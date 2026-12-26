@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-051",
+  "title": "셀 정렬·줄바꿈·테두리 및 보고서 표 서식",
+  "scope": "하나복 네이비 헤더 채우기, 가로/세로 정렬, 줄바꿈(wrapText), 얇은 격자 테두리 및 숫자 천단위 서식을 일괄 적용",
+  "out_of_scope": ["대각선 이중 테두리 커스텀 드로잉"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.8.1 alignment / §18.8.4 border / §18.8.20 fill",
+      "qnames": ["alignment", "border", "fill", "numFmt"],
+      "parts": ["xl/styles.xml", "xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "action": "applyReportTableStyle" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["style header row with #1B3C73 fill and centered bold text", "apply thin borders, wrapText, and #,##0 to numeric data cells"],
+  "ensure": ["styles_xml_contains_alignment_border_fill_and_numFmt", "opc_integrity_passes"],
+  "failures": { "empty_sheet": "style_header_safely" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve cell styles" },
+  "tests": ["xlsx_roundtrips_all_five_cell_data_types_and_report_table_style"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

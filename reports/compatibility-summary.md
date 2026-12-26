@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 84건
-- **기능 구현률 (참고 지표)**: 74% (740 / 1000)
+- **상세 계약(Contract) 작성 수**: 87건
+- **기능 구현률 (참고 지표)**: 75% (750 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `native` | 410 | 41.0% |
-| `adapter` | 350 | 35.0% |
-| `unknown` | 110 | 11.0% |
+| `adapter` | 360 | 36.0% |
+| `unknown` | 100 | 10.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 50 | 5.0% |
 | `unsupported` | 30 | 3.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `unit-tested` | 490 | 49.0% |
-| `proposed` | 260 | 26.0% |
-| `implemented` | 250 | 25.0% |
+| `unit-tested` | 570 | 57.0% |
+| `proposed` | 250 | 25.0% |
+| `implemented` | 180 | 18.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -88,6 +88,8 @@
 | `XLSX-021` | 시트 추가 | P0 | `native` | `unit-tested` | No |
 | `XLSX-025` | 시트 복제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-029` | 탭 색 지정 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-031` | 셀 타입 및 왕복 직렬화 (문자/숫자/불리언/날짜/수식) | P0 | `native` | `unit-tested` | No |
+| `XLSX-051` | 셀 정렬·줄바꿈·테두리 및 보고서 표 서식 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-061` | 일반 형식 | P0 | `native` | `unit-tested` | No |
 | `XLSX-071` | 산술 연산 | P0 | `native` | `unit-tested` | No |
 | `XLSX-080` | 이름 정의 참조 | P0 | `adapter` | `unit-tested` | No |
@@ -121,5 +123,6 @@
 | `XLSX-372` | TSV 열기 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-376` | 공백 정리 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-378` | CSV 내보내기 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-381` | 행 그룹화 및 개요 수준 (outlineLevel) | P2 | `adapter` | `unit-tested` | No |
 | `XLSX-386` | 부분합 생성 | P2 | `adapter` | `unit-tested` | No |
 | `XLSX-391` | 셀 메모 삽입 | P1 | `adapter` | `unit-tested` | No |

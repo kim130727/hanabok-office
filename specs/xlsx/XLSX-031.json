@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-031",
+  "title": "셀 타입 및 왕복 직렬화 (문자/숫자/불리언/날짜/수식)",
+  "scope": "SpreadsheetML의 5종 기본 셀 데이터 타입(문자열, 숫자, 불리언, 날짜, 수식)의 생성·직렬화 및 계산 비교기 검증",
+  "out_of_scope": ["리치 텍스트 인라인 런 단위 혼합 편집"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.4 c (Cell Type t=s/n/b/str)",
+      "qnames": ["c", "v", "f"],
+      "parts": ["xl/worksheets/sheet1.xml", "xl/sharedStrings.xml"]
+    }
+  ],
+  "input": { "cells": "string | number | boolean | Date | formula" },
+  "require": ["valid_workbook"],
+  "behavior": ["serialize each cell type with proper OOXML t attribute and cached value"],
+  "ensure": ["all_five_cell_types_roundtrip_without_coercion_loss", "opc_integrity_passes"],
+  "failures": { "invalid_value": "serialize_safely_without_corruption" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve cell data types" },
+  "tests": ["xlsx_roundtrips_all_five_cell_data_types_and_report_table_style"],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/SpreadsheetPanel.tsx", "src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

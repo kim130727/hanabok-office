@@ -41,6 +41,8 @@ export type XlsxTransformAction =
   | { kind: "appendJoinedTagColumn"; colA?: number; colB?: number; delimiter?: string }
   | { kind: "appendWorkdayScheduleRow"; startIso?: string; endIso?: string }
   | { kind: "appendLoanPmtSummary"; principal?: number; annualRate?: number; months?: number }
+  | { kind: "applyReportTableStyle" }
+  | { kind: "groupDetailRows"; startRow?: number; endRow?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -641,6 +643,44 @@ export async function transformXlsxWorkbook(
     ]);
     row.font = { name: "KimjungchulGothic", size: 11, bold: true };
     row.getCell(2).numFmt = "#,##0";
+  } else if (action.kind === "applyReportTableStyle") {
+    const colCount = Math.max(1, ws.columnCount || 4);
+    const rowCount = Math.max(1, ws.rowCount || 1);
+    const thinBorder = {
+      top: { style: "thin" as const, color: { argb: "FFCBD5E1" } },
+      bottom: { style: "thin" as const, color: { argb: "FFCBD5E1" } },
+      left: { style: "thin" as const, color: { argb: "FFCBD5E1" } },
+      right: { style: "thin" as const, color: { argb: "FFCBD5E1" } },
+    };
+    const headerRow = ws.getRow(1);
+    headerRow.height = 24;
+    for (let c = 1; c <= colCount; c++) {
+      const cell = headerRow.getCell(c);
+      cell.font = { name: "KimjungchulGothic", size: 11, bold: true, color: { argb: "FFFFFFFF" } };
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1B3C73" } };
+      cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+      cell.border = thinBorder;
+    }
+    for (let r = 2; r <= rowCount; r++) {
+      const row = ws.getRow(r);
+      for (let c = 1; c <= colCount; c++) {
+        const cell = row.getCell(c);
+        const val = comparableCellValue(cell.value);
+        const isNum = typeof val === "number";
+        cell.font = { name: "KimjungchulGothic", size: 10.5 };
+        cell.alignment = { horizontal: isNum ? "right" : "left", vertical: "middle", wrapText: true };
+        cell.border = thinBorder;
+        if (isNum && !cell.numFmt) {
+          cell.numFmt = "#,##0";
+        }
+      }
+    }
+  } else if (action.kind === "groupDetailRows") {
+    const startRow = Math.max(2, action.startRow ?? 2);
+    const endRow = Math.max(startRow, action.endRow ?? Math.max(startRow, (ws.rowCount || startRow) - 1));
+    for (let r = startRow; r <= endRow; r++) {
+      ws.getRow(r).outlineLevel = 1;
+    }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

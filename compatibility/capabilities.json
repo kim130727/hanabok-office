@@ -26,15 +26,15 @@
     "byCapability": {
       "native": 410,
       "extend-engine": 50,
-      "adapter": 350,
+      "adapter": 360,
       "preserve-only": 50,
-      "unknown": 110,
+      "unknown": 100,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 250,
-      "proposed": 260,
-      "unit-tested": 490
+      "implemented": 180,
+      "unit-tested": 570,
+      "proposed": 250
     }
   },
   "groups": [
@@ -104,7 +104,7 @@
       "ooxmlHints": "w:rPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -128,9 +128,10 @@
         ],
         "hanabokFiles": [
           "src/adapters/office/ribbonCommands.ts",
-          "src/adapters/office/kimjungchulFontProvider.ts"
+          "src/adapters/office/kimjungchulFontProvider.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "인라인 서식 및 김정철서체 기본 폰트·한글 폴백 적용"
+        "notes": "인라인 서식, 김정철서체 기본 폰트·한글 폴백 및 w:rFonts/w:b 직렬화 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -206,7 +207,7 @@
       "ooxmlHints": "w:pPr,w:jc,w:spacing,w:ind",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -224,9 +225,10 @@
           "outdent"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "좌/중/우/양쪽 맞춤, 줄간격, 들여쓰기·단락 간격 리본 연결"
+        "notes": "좌/중/우/양쪽 맞춤(w:jc), 줄간격, 들여쓰기·단락 간격(w:spacing) 리본 연결 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1361,7 +1363,7 @@
       "ooxmlHints": "c",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1372,9 +1374,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "src/components/SpreadsheetPanel.tsx"
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "문자/숫자/불리언/날짜/수식 셀 직렬화(BetterOffice + exceljs)"
+        "notes": "문자/숫자/불리언/날짜/수식 5종 셀 타입 왕복 직렬화(XLSX-031) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1457,7 +1460,7 @@
       "ooxmlHints": "alignment,borders,mergeCells",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1476,9 +1479,11 @@
           "merge"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "가로/세로 정렬, 줄바꿈, 테두리, 셀 병합 리본 연결 완료"
+        "notes": "가로/세로 정렬, 줄바꿈, 테두리, 셀 병합 및 하나복 보고서 표 서식(XLSX-051) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1508,7 +1513,7 @@
       "ooxmlHints": "numFmts,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1522,9 +1527,10 @@
           "decimalPlaces"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "숫자/통화/백분율/날짜 및 소수점 자릿수 증감 연결 완료"
+        "notes": "숫자/통화(#,##0)/백분율/날짜(yyyy-mm-dd) 표시 형식 직렬화 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2925,19 +2931,22 @@
       ],
       "ooxmlHints": "row outlineLevel,col outlineLevel; 계산 동작 비교",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "세부 행 개요 그룹화(outlineLevel=1, XLSX-381) 구현 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3010,7 +3019,7 @@
       "ooxmlHints": "p:presentation,p:sldIdLst,p:sld",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3025,9 +3034,10 @@
           "deleteSlide"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "슬라이드 추가/복제/삭제 리본 연결 완료"
+        "notes": "슬라이드 추가/복제/삭제 리본 연결 및 다중 슬라이드 생성(slide1~3.xml, PPTX-001) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3417,7 +3427,7 @@
       "ooxmlHints": "a:rPr,a:defRPr,a:latin,a:ea",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3438,9 +3448,10 @@
         ],
         "hanabokFiles": [
           "src/adapters/office/ribbonCommands.ts",
-          "src/adapters/office/kimjungchulFontProvider.ts"
+          "src/adapters/office/kimjungchulFontProvider.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "글자 서식 및 김정철서체 OTF 런타임 등록(registerFont/registerFallbackFont)"
+        "notes": "글자 서식, 김정철서체 OTF 런타임 등록 및 슬라이드 런 서식(b/sz/typeface, PPTX-091) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

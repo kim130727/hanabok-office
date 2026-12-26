@@ -849,3 +849,60 @@ test("PPTX slideshow timer formatter and jump-target resolver handle boundaries 
   assert.equal(resolveSlideshowTargetIndex("99", 10, 0), 9);
   assert.equal(resolveSlideshowTargetIndex("abc", 10, 4), 4);
 });
+
+test("DOCX official preset serializes KimjungchulGothic run font, bold, center alignment, and paragraph spacing (DOCX-011/031)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("official", "정기 제직회 공문");
+  const rep = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("word/document.xml") ?? "";
+  assert.match(xml, /KimjungchulGothic/);
+  assert.match(xml, /<w:b\b/);
+  assert.match(xml, /<w:jc\s+w:val="center"/);
+  assert.match(xml, /<w:spacing\b/);
+});
+
+test("XLSX round-trips 5 cell data types, applies report table style, and sets row outlineLevel (XLSX-031/051/061/381)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("타입검증");
+  ws.addRow(["항목", "금액", "승인", "기준일", "비고"]);
+  ws.addRow(["선교부", 500000, true, new Date(Date.UTC(2026, 11, 27)), { formula: "B2*2", result: 1000000 }]);
+  ws.addRow(["교육부", 300000, false, new Date(Date.UTC(2026, 11, 28)), { formula: "B3*2", result: 600000 }]);
+  ws.getRow(2).getCell(4).numFmt = "yyyy-mm-dd";
+  const base = new Uint8Array(await wb.xlsx.writeBuffer());
+
+  const styled = await transformXlsxWorkbook(base, { kind: "applyReportTableStyle" });
+  const grouped = await transformXlsxWorkbook(styled, { kind: "groupDetailRows", startRow: 2, endRow: 3 });
+
+  const rep = inspectOoxmlPackage(grouped, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const sheetXml = rep.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  const stylesXml = rep.readPartText("xl/styles.xml") ?? "";
+  assert.match(sheetXml, /outlineLevel="1"/);
+  assert.match(stylesXml, /FF1B3C73/);
+  assert.match(stylesXml, /wrapText="1"/);
+  assert.match(stylesXml, /yyyy-mm-dd/);
+
+  const calc = compareXlsxCalculations(grouped, [
+    { cell: "B2", expectedValue: 500000 },
+    { cell: "C2", expectedValue: true },
+    { cell: "E2", expectedValue: 1000000 },
+    { cell: "C3", expectedValue: false },
+    { cell: "E3", expectedValue: 600000 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
+
+test("PPTX multi-slide preset emits 3 slides with bold KimjungchulGothic run formatting (PPTX-001/091)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const deck = await buildPptxPresetBytes("hanabok-navy", "2027 사역 계획");
+  const rep = inspectOoxmlPackage(deck, "pptx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.ok(rep.partNames.includes("ppt/slides/slide1.xml"));
+  assert.ok(rep.partNames.includes("ppt/slides/slide2.xml"));
+  assert.ok(rep.partNames.includes("ppt/slides/slide3.xml"));
+  const s1 = rep.readPartText("ppt/slides/slide1.xml") ?? "";
+  assert.match(s1, /KimjungchulGothic/);
+  assert.match(s1, /\bb="1"/);
+});
