@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-071",
+  "title": "페이지 기본 설정 (용지 방향 및 여백 프리셋)",
+  "scope": "DOCX 섹션 속성(<w:pgSz w:orient=\"landscape\"/> 및 <w:pgMar>)으로 세로/가로 용지 방향과 보통/좁게/넓게 여백 프리셋 직렬화",
+  "out_of_scope": ["복합 구역별 서로 다른 용지 크기 혼합 UI"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.6.13 pgSz / §17.6.11 pgMar",
+      "qnames": ["w:pgSz", "w:pgMar"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "orientation": "portrait | landscape", "margins": "normal | narrow | wide" },
+  "require": ["valid_preset_key"],
+  "behavior": ["set section page orientation and margin twips in w:sectPr"],
+  "ensure": ["document_xml_contains_pgSz_and_pgMar", "opc_integrity_passes"],
+  "failures": { "omitted_options": "default_portrait_normal_margins" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve section page setup" },
+  "tests": ["docxPresets_serializes_landscape_orientation_and_narrow_margins"],
+  "evidence": {
+    "engineVersion": "docx@9.x + @betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

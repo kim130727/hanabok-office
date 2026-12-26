@@ -35,6 +35,7 @@ export type XlsxTransformAction =
   | { kind: "setCellNote"; cellRef: string; note: string | null }
   | { kind: "appendStatusFormulaColumn"; valueCol?: number; threshold?: number; headerTitle?: string }
   | { kind: "appendLookupFormulaRow"; keyCol?: number; valueCol?: number; lookupKey?: string }
+  | { kind: "appendStatsSummaryBlock"; valueCol?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -503,6 +504,41 @@ export async function transformXlsxWorkbook(
       },
     ]);
     lookupRow.font = { name: "KimjungchulGothic", size: 11, bold: true };
+  } else if (action.kind === "appendStatsSummaryBlock") {
+    const valueCol = Math.max(1, action.valueCol ?? 2);
+    const valLetter = colIndexToLetter(valueCol);
+    const lastDataRow = Math.max(2, ws.rowCount || 2);
+    const nums: number[] = [];
+    for (let r = 2; r <= lastDataRow; r++) {
+      const raw = comparableCellValue(ws.getRow(r).getCell(valueCol).value);
+      const n = typeof raw === "number" ? raw : Number(String(raw).replace(/,/g, ""));
+      if (Number.isFinite(n) && String(raw).trim() !== "") nums.push(n);
+    }
+    const sorted = [...nums].sort((a, b) => a - b);
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const avg = nums.length > 0 ? Math.round((sum / nums.length) * 10) / 10 : 0;
+    const median =
+      sorted.length === 0
+        ? 0
+        : sorted.length % 2 === 1
+          ? sorted[Math.floor(sorted.length / 2)]
+          : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+    const min = sorted.length > 0 ? sorted[0] : 0;
+    const max = sorted.length > 0 ? sorted[sorted.length - 1] : 0;
+    const range = `${valLetter}2:${valLetter}${lastDataRow}`;
+
+    const statDefs: Array<[string, string, number]> = [
+      ["통계-합계", `SUM(${range})`, sum],
+      ["통계-평균(소수1)", `ROUND(AVERAGE(${range}),1)`, avg],
+      ["통계-중앙값", `MEDIAN(${range})`, median],
+      ["통계-최솟값", `MIN(${range})`, min],
+      ["통계-최댓값", `MAX(${range})`, max],
+    ];
+    for (const [label, formula, result] of statDefs) {
+      const row = ws.addRow([label, { formula, result }]);
+      row.font = { name: "KimjungchulGothic", size: 11, bold: true };
+      row.getCell(2).numFmt = "#,##0.##";
+    }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

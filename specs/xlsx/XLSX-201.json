@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-201",
+  "title": "통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX)",
+  "scope": "선택 숫자 열에 대한 합계·평균·중앙값·최솟값·최댓값 통계 요약 블록을 수식 및 캐시 값과 함께 추가",
+  "out_of_scope": ["회귀분석·ANOVA 추가 기능"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Statistical Functions (AVERAGE/MEDIAN/MIN/MAX)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "valueCol": "number (1-based)" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["compute SUM/ROUND(AVERAGE)/MEDIAN/MIN/MAX", "append 5 summary rows with formulas and cached results"],
+  "ensure": ["all_five_statistics_match_oracle", "opc_integrity_passes"],
+  "failures": { "non_numeric_rows": "skip_non_numeric_values" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve statistical formulas" },
+  "tests": ["xlsxTransform_appends_stats_summary_block_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 73건
-- **기능 구현률 (참고 지표)**: 65% (650 / 1000)
+- **상세 계약(Contract) 작성 수**: 77건
+- **기능 구현률 (참고 지표)**: 68% (680 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `native` | 410 | 41.0% |
-| `adapter` | 260 | 26.0% |
-| `unknown` | 200 | 20.0% |
+| `adapter` | 290 | 29.0% |
+| `unknown` | 170 | 17.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 50 | 5.0% |
 | `unsupported` | 30 | 3.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 350 | 35.0% |
-| `implemented` | 330 | 33.0% |
-| `unit-tested` | 320 | 32.0% |
+| `unit-tested` | 370 | 37.0% |
+| `proposed` | 320 | 32.0% |
+| `implemented` | 310 | 31.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -54,6 +54,7 @@
 | `DOCX-031` | 왼쪽 정렬 | P0 | `native` | `unit-tested` | No |
 | `DOCX-051` | 기본 본문 스타일 | P0 | `native` | `unit-tested` | No |
 | `DOCX-061` | 글머리 기호 | P0 | `native` | `unit-tested` | No |
+| `DOCX-071` | 페이지 기본 설정 (용지 방향 및 여백 프리셋) | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-087` | 다단 설정 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-091` | 머리글 삽입 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-097` | 페이지 번호 | P0 | `adapter` | `unit-tested` | No |
@@ -72,6 +73,7 @@
 | `PPTX-013` | 슬라이드 크기·화면 비율(16:9 / 4:3) 감지 및 표시 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-051` | 사각형 | P1 | `native` | `unit-tested` | No |
 | `PPTX-091` | 글꼴 지정 | P0 | `native` | `unit-tested` | No |
+| `PPTX-111` | 테마 배경색 및 브랜드 글꼴 검증 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
 | `PPTX-231` | 발표자 노트 생성 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-235` | 노트 인쇄 | P1 | `adapter` | `unit-tested` | No |
@@ -93,6 +95,8 @@
 | `XLSX-111` | 논리 함수 (IF/AND/IFERROR) 상태 판정 열 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-131` | 조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-181` | 수학·반올림 함수 (ROUND) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-201` | 통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-253` | 다중 키 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |

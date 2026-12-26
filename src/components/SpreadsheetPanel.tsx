@@ -553,6 +553,18 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "appendStatsSummaryBlock", valueCol: Math.max(2, sortColIndex) },
+                          "합계·평균·중앙값·최소/최대 통계 블록 추가",
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      통계 요약 블록
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void handleTransformSheet({ kind: "autoFitColumns" }, "열 너비 자동 맞춤")}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >

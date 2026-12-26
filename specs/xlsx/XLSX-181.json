@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-181",
+  "title": "수학·반올림 함수 (ROUND)",
+  "scope": "통계 요약 블록 내 ROUND(AVERAGE(...),1) 수식과 반올림 캐시 결과를 직렬화하고 계산 오라클과 대조",
+  "out_of_scope": ["복소수·행렬 수학 함수"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Math and Rounding Functions (ROUND)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "valueCol": "number (1-based)" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["append ROUND(AVERAGE(range),1) formula and 1-decimal cached result"],
+  "ensure": ["rounded_average_matches_oracle", "opc_integrity_passes"],
+  "failures": { "empty_numeric_column": "emit_zero_safely" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve ROUND formula" },
+  "tests": ["xlsxTransform_appends_stats_summary_block_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

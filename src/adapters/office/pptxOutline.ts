@@ -372,3 +372,64 @@ export async function computePptxDeckStats(pptxBytes: Uint8Array): Promise<PptxD
   const estimatedMinutes = outline.length === 0 ? 0 : Math.max(outline.length, Math.ceil(totalWords / 120));
   return { slideCount: outline.length, totalWords, estimatedMinutes, aspectLabel: dims.aspectLabel };
 }
+
+export interface PptxThemeSummary {
+  backgroundColors: string[];
+  fonts: string[];
+}
+
+/**
+ * 슬라이드 XML에서 배경색(`<p:bg>...<a:srgbClr val="..."/>`)과 사용 글꼴(`typeface="..."`)을 추출한다 (PPTX-111).
+ */
+export async function extractPptxThemeSummary(pptxBytes: Uint8Array): Promise<PptxThemeSummary> {
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return { backgroundColors: [], fonts: [] };
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  const bgSet = new Set<string>();
+  const fontSet = new Set<string>();
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+    const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    if (!/^ppt\/slides\/slide\d+\.xml$/i.test(name)) continue;
+    const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+    const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+    const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+    const raw = pptxBytes.subarray(dataStart, dataStart + compSize);
+    const xmlBytes = method === 0 ? raw : await inflateRawBytes(raw);
+    const xml = decoder.decode(xmlBytes);
+
+    const bgBlock = xml.match(/<p:bg\b[^>]*>([\s\S]*?)<\/p:bg>/)?.[1];
+    if (bgBlock) {
+      const clr = bgBlock.match(/<a:srgbClr\b[^>]*\bval="([0-9A-Fa-f]{6})"/)?.[1];
+      if (clr) bgSet.add(`#${clr.toUpperCase()}`);
+    }
+    const fontRegex = /\btypeface="([^"]+)"/g;
+    let fm: RegExpExecArray | null;
+    while ((fm = fontRegex.exec(xml)) !== null) {
+      const f = fm[1].trim();
+      if (f && !f.startsWith("+")) fontSet.add(f);
+    }
+  }
+
+  return { backgroundColors: [...bgSet], fonts: [...fontSet] };
+}

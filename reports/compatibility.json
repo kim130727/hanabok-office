@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 73,
-  "implementationRate": 65,
+  "contractCount": 77,
+  "implementationRate": 68,
   "verificationRate": 0,
   "counts": {
-    "implemented": 650,
-    "unitTested": 320,
+    "implemented": 680,
+    "unitTested": 370,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 260,
+    "adapter": 290,
     "preserve-only": 50,
-    "unknown": 200,
+    "unknown": 170,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 330,
-    "proposed": 350,
-    "unit-tested": 320
+    "implemented": 310,
+    "proposed": 320,
+    "unit-tested": 370
   },
   "contracts": [
     {
@@ -157,6 +157,14 @@
       "title": "글머리 기호",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-071",
+      "title": "페이지 기본 설정 (용지 방향 및 여백 프리셋)",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
@@ -301,6 +309,14 @@
       "title": "글꼴 지정",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-111",
+      "title": "테마 배경색 및 브랜드 글꼴 검증",
+      "priority": "P1",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
@@ -468,6 +484,22 @@
       "id": "XLSX-131",
       "title": "조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-181",
+      "title": "수학·반올림 함수 (ROUND)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-201",
+      "title": "통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX)",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

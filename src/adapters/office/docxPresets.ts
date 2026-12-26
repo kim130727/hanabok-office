@@ -31,6 +31,10 @@ export interface DocxPresetOptions {
   differentFirstPage?: boolean;
   /** 다단 레이아웃 단 수 (1~3단, DOCX-087) */
   columns?: 1 | 2 | 3;
+  /** 용지 방향 (세로/가로, DOCX-071) */
+  orientation?: "portrait" | "landscape";
+  /** 용지 여백 프리셋 (보통/좁게/넓게, DOCX-072) */
+  margins?: "normal" | "narrow" | "wide";
 }
 
 export async function buildDocxPresetBytes(
@@ -44,6 +48,7 @@ export async function buildDocxPresetBytes(
     Header,
     Packer,
     PageNumber,
+    PageOrientation,
     Paragraph,
     TextRun,
     Table,
@@ -194,10 +199,41 @@ export async function buildDocxPresetBytes(
   const sectionProps: {
     titlePage?: boolean;
     column?: { count: number; space: number; separate?: boolean };
+    page?: {
+      size?: { orientation: (typeof PageOrientation)[keyof typeof PageOrientation] };
+      margin?: { top: number; right: number; bottom: number; left: number };
+    };
   } = {};
 
   if (options.columns && options.columns > 1) {
     sectionProps.column = { count: options.columns, space: 708, separate: true };
+  }
+
+  if (options.orientation || options.margins) {
+    const marginTwips =
+      options.margins === "narrow" ? 720 : options.margins === "wide" ? 1800 : 1440;
+    sectionProps.page = {
+      ...(options.orientation
+        ? {
+            size: {
+              orientation:
+                options.orientation === "landscape"
+                  ? PageOrientation.LANDSCAPE
+                  : PageOrientation.PORTRAIT,
+            },
+          }
+        : {}),
+      ...(options.margins
+        ? {
+            margin: {
+              top: marginTwips,
+              right: marginTwips,
+              bottom: marginTwips,
+              left: marginTwips,
+            },
+          }
+        : {}),
+    };
   }
 
   if (includeHeaderFooter) {

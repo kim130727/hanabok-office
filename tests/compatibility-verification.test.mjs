@@ -712,3 +712,48 @@ test("PPTX dimension extractor distinguishes 16:9 and 4:3 decks (PPTX-012/013)",
   const dims169 = await extractPptxSlideDimensions(deck169);
   assert.equal(dims169.aspectLabel, "16:9");
 });
+
+test("DOCX presets serialize landscape orientation and narrow page margins (DOCX-071)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("report", "가로 보고서", {
+    orientation: "landscape",
+    margins: "narrow",
+  });
+  const rep = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("word/document.xml") ?? "";
+  assert.match(xml, /w:orient="landscape"/);
+  assert.match(xml, /w:pgMar[^>]*w:top="720"/);
+});
+
+test("XLSX transform appends ROUND/AVERAGE/MEDIAN/MIN/MAX stats summary block matching oracle (XLSX-181/201)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const csv = "항목,금액\nA,10\nB,20\nC,35\nD,40";
+  const initial = await importCsvIntoXlsx(null, csv, "통계");
+  const withStats = await transformXlsxWorkbook(initial, { kind: "appendStatsSummaryBlock", valueCol: 2 });
+  const rep = inspectOoxmlPackage(withStats, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  assert.match(xml, /ROUND\(AVERAGE\(B2:B5\),1\)/);
+  assert.match(xml, /MEDIAN\(B2:B5\)/);
+
+  const calc = compareXlsxCalculations(withStats, [
+    { cell: "B6", expectedValue: 105 },
+    { cell: "B7", expectedValue: 26.3, tolerance: 0.01 },
+    { cell: "B8", expectedValue: 27.5, tolerance: 0.01 },
+    { cell: "B9", expectedValue: 10 },
+    { cell: "B10", expectedValue: 40 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
+
+test("PPTX theme summary extracts Hanabok Navy background and KimjungchulGothic font (PPTX-111)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const { extractPptxThemeSummary } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const deck = await buildPptxPresetBytes("hanabok-navy", "하나복 보고서");
+  const theme = await extractPptxThemeSummary(deck);
+  assert.ok(theme.backgroundColors.includes("#1B3C73"), `expected #1B3C73 in ${JSON.stringify(theme.backgroundColors)}`);
+  assert.ok(theme.fonts.includes("KimjungchulGothic"), `expected KimjungchulGothic in ${JSON.stringify(theme.fonts)}`);
+});

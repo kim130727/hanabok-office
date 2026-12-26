@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-111",
+  "title": "테마 배경색 및 브랜드 글꼴 검증",
+  "scope": "하나복 네이비·예배 프리셋의 슬라이드 배경색(<p:bg><a:srgbClr>) 및 김정철고딕 글꼴 적용을 생성·추출 검증",
+  "out_of_scope": ["런타임 커스텀 XML 테마 팔레트 편집기"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.2 bg / §20.1.2.3.32 srgbClr",
+      "qnames": ["p:bg", "a:srgbClr"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["scan slide XMLs for p:bg srgbClr and typeface attributes"],
+  "ensure": ["brand_colors_and_kimjungchul_font_detected"],
+  "failures": { "missing_bg": "return_empty_color_list" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve slide background and font" },
+  "tests": ["pptxOutline_extracts_theme_colors_and_kimjungchul_font"],
+  "evidence": {
+    "engineVersion": "pptxgenjs@4.x + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts", "src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `16a88db` (`main`)
+- **개발 기준 커밋**: `4b6536a` (`main`)
+
+## 2026-12-27 진행 현황 (DOCX 용지 방향·여백, XLSX 통계 요약 블록, PPTX 테마 추출)
+
+### 완료한 변경
+
+- **DOCX 용지 방향·여백 프리셋 (`DOCX-071`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): `orientation` (`portrait`/`landscape`, `<w:pgSz w:orient="landscape"/>`) 및 `margins` (`normal`/`narrow`/`wide`, `<w:pgMar>`) 직렬화 옵션 추가.
+- **XLSX 수학·통계 요약 블록 (`XLSX-181/201`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `SUM`, `ROUND(AVERAGE(...),1)`, `MEDIAN`, `MIN`, `MAX` 5종 통계 요약 블록(`통계 요약 블록` 버튼) 추가 및 계산 오라클 검증 완료.
+- **PPTX 테마 배경색·브랜드 글꼴 추출 (`PPTX-111`)**:
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts): `extractPptxThemeSummary`로 `<p:bg><a:srgbClr>` 배경색 및 `KimjungchulGothic` 글꼴 사용 여부 검증.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 4건 추가(`DOCX-071`, `XLSX-181`, `XLSX-201`, `PPTX-111` → 총 **77건**), `DOCX-G08`, `XLSX-G19`, `XLSX-G21`, `PPTX-G12`, `CORE-G05` 5개 분류를 `unit-tested`로 승격(구현률 **68.0%** · `unit-tested` **370**), 자동 테스트 **51건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (DOCX 책갈피·다단 감사, XLSX 논리/조회 수식, PPTX 비율 감지)
 
