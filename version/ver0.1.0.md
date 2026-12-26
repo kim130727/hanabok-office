@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `f9c118c` (`main`)
+- **개발 기준 커밋**: `caa183d` (`main`)
+
+## 2026-12-27 진행 현황 (100/100 전 분류 Contract-First 완료: 보존 전용·명시적 미지원 경계 계약 및 감사기 구축)
+
+### 완료한 변경
+
+- **전 100개 분류 Contract-First 계약 100% 완성 (`proposed` 0건)**:
+  - 잔여 10개 엔진 확장·보존 전용·미지원 경계 분류에 대해 §4.3 원칙에 따라 허위 완료 없이 정직한 상태(`preserve-only` 50 · `unsupported` 30 · `specified` 20)와 공식 JSON 계약 10건(`DOCX-021/141/211`, `XLSX-313/321/331`, `PPTX-191/201/211`, `CORE-071`) 작성 완료 (총 **128건**).
+- **보존 전용(Preserve-Only) 자동 감사기 추가**:
+  - [docxStats.ts](../src/adapters/office/docxStats.ts): 부동 그림(`<wp:anchor>`) 및 콘텐츠 컨트롤(`<w:sdt>`) 감사(`floatingImageCount`, `contentControlCount`) 추가.
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts): 슬라이드 화면 전환(`<p:transition>`) 및 애니메이션(`<p:timing>`) 보존 감사(`auditPptxTransitionsAndAnimations`) 추가.
+- **최종 현황 및 검증 결과**:
+  - 1,000개 기능 전체 분류 완료: `unit-tested` **900 (90.0%)** · `preserve-only` **50** · `unsupported` **30** · `specified` **20** (`proposed` **0** / `unknown` **0**).
+  - 계약 **128건** 스키마 검증, 배포 게이트 **7/7**, 자동 테스트 **72건**, 빌드 3종 및 `npm pack --dry-run` 모두 통과.
 
 ## 2026-12-27 진행 현황 (90% 돌파 · P0 100% 단위 검증 달성: PPTX 정렬/배분·슬라이드 번호, XLSX UNIQUE, DOCX OMML 감사)
 

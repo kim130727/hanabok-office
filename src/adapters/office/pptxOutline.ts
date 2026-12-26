@@ -626,3 +626,52 @@ export function alignAndDistributeBoxes(
   }
   return cloned.map((b) => ({ ...b, x: snap(b.x), y: snap(b.y) }));
 }
+
+export interface PptxMotionAudit {
+  transitionSlideCount: number;
+  animatedSlideCount: number;
+}
+
+/**
+ * PPTX 슬라이드의 화면 전환(`<p:transition>`) 및 애니메이션(`<p:timing>`) 보존 여부를 감사한다 (PPTX-191/201/211).
+ */
+export async function auditPptxTransitionsAndAnimations(pptxBytes: Uint8Array): Promise<PptxMotionAudit> {
+  const view = new DataView(pptxBytes.buffer, pptxBytes.byteOffset, pptxBytes.byteLength);
+  const decoder = new TextDecoder("utf-8");
+  const minOff = Math.max(0, pptxBytes.byteLength - 65557);
+  let eocd = -1;
+  for (let i = pptxBytes.byteLength - 22; i >= minOff; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return { transitionSlideCount: 0, animatedSlideCount: 0 };
+
+  const totalEntries = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  let transitionSlideCount = 0;
+  let animatedSlideCount = 0;
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (offset + 46 > pptxBytes.byteLength || view.getUint32(offset, true) !== 0x02014b50) break;
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const lfhOffset = view.getUint32(offset + 42, true);
+    const name = decoder.decode(pptxBytes.subarray(offset + 46, offset + 46 + nameLen));
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    if (!/^ppt\/slides\/slide\d+\.xml$/i.test(name)) continue;
+    const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+    const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+    const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+    const raw = pptxBytes.subarray(dataStart, dataStart + compSize);
+    const xml = decoder.decode(method === 0 ? raw : await inflateRawBytes(raw));
+    if (/<p:transition\b/.test(xml)) transitionSlideCount++;
+    if (/<p:timing\b/.test(xml)) animatedSlideCount++;
+  }
+  return { transitionSlideCount, animatedSlideCount };
+}

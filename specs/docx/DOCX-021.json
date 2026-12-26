@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-021",
+  "title": "고급 문자 및 한글 조판 (자간·장평·루비·금칙)",
+  "scope": "BetterOffice DOCX Rust/WASM 조판 엔진 확장 대상 계약 정의 (자간 w:spacing, 장평 w:w, 루비 w:ruby)",
+  "out_of_scope": ["v0.1.0 어댑터 단계 편집 UI"],
+  "priority": "P1",
+  "status": "specified",
+  "capability": "extend-engine",
+  "axes": { "read": true, "edit": false, "write": false, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.2.35 spacing / §17.3.2.43 w / §17.3.3.25 ruby",
+      "qnames": ["w:spacing", "w:w", "w:ruby"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "run": "selection", "kerning": "twips" },
+  "require": ["engine_support_confirmed"],
+  "behavior": ["preserve existing typography attributes on load/save until engine extension lands"],
+  "ensure": ["no_silent_drop_of_typography_nodes"],
+  "failures": { "unsupported_engine": "explicit_unsupported" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve-only until engine extension" },
+  "tests": ["contract_schema_validation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/kimjungchulFontProvider.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

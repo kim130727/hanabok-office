@@ -1148,3 +1148,29 @@ test("XLSX appends dynamic array _xlfn.UNIQUE column and DOCX audits OMML math e
   const audit = await auditDocxStructure(new Uint8Array(mathDocx));
   assert.equal(audit.oMathCount, 1);
 });
+
+test("DOCX audits floating images (wp:anchor) & content controls (w:sdt) and PPTX audits transition/timing preservation (DOCX-141/211, PPTX-191/201/211)", async () => {
+  const { auditDocxStructure } = await importTsModule("src/adapters/office/docxStats.ts");
+  const { auditPptxTransitionsAndAnimations } = await importTsModule("src/adapters/office/pptxOutline.ts");
+
+  const docxZip = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "word/document.xml":
+      '<w:document><w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>양식필드</w:t></w:r></w:p></w:sdtContent></w:sdt>' +
+      '<w:p><w:r><w:drawing><wp:anchor><wp:docPr id="5" name="float1" descr="부동 그림"/></wp:anchor></w:drawing></w:r></w:p></w:body></w:document>',
+  });
+  const docAudit = await auditDocxStructure(new Uint8Array(docxZip));
+  assert.equal(docAudit.contentControlCount, 1);
+  assert.equal(docAudit.floatingImageCount, 1);
+
+  const pptxZip = buildStoredZip({
+    "[Content_Types].xml": "<Types/>",
+    "_rels/.rels": "<Relationships/>",
+    "ppt/slides/slide1.xml":
+      '<p:sld><p:cSld><p:spTree/></p:cSld><p:transition spd="med"><p:fade/></p:transition><p:timing><p:tnLst><p:par><p:cTn id="1"/></p:par></p:tnLst></p:timing></p:sld>',
+  });
+  const motionAudit = await auditPptxTransitionsAndAnimations(new Uint8Array(pptxZip));
+  assert.equal(motionAudit.transitionSlideCount, 1);
+  assert.equal(motionAudit.animatedSlideCount, 1);
+});

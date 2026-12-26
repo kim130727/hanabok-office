@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-321",
+  "title": "피벗 테이블 집계·표시 (명시적 미지원 경계)",
+  "scope": "피벗 값 필드 집계(합계/개수/비율) 및 부분합 표시의 명시적 미지원 선언",
+  "out_of_scope": ["v0.1.0 피벗 집계 엔진"],
+  "priority": "P2",
+  "status": "unsupported",
+  "capability": "unsupported",
+  "axes": { "read": false, "edit": false, "write": false, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-pivottables",
+      "clause": "ECMA-376 Part 1 §18.10.1.22 dataField",
+      "qnames": ["dataField", "pivotField"],
+      "parts": ["xl/pivotTables/pivotTable1.xml"]
+    }
+  ],
+  "input": { "pivotId": "string" },
+  "require": ["engine_support_confirmed"],
+  "behavior": ["return explicit_unsupported"],
+  "ensure": ["no_mutation"],
+  "failures": { "unsupported_engine": "explicit_unsupported" },
+  "io": { "formats": [".xlsx"], "import": false, "export": false, "roundtrip": "unsupported" },
+  "tests": ["contract_schema_validation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["compatibility/capabilities.json"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

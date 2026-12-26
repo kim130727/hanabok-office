@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-211",
+  "title": "애니메이션 세부 타임라인 보존 (p:cTn / p:par)",
+  "scope": "슬라이드 애니메이션 트리거·지속시간·반복 설정(p:timing/p:cTn)을 보존 전용 정책으로 유지",
+  "out_of_scope": ["v0.1.0 타임라인 드래그 편집 UI"],
+  "priority": "P2",
+  "status": "preserve-only",
+  "capability": "preserve-only",
+  "axes": { "read": true, "edit": false, "write": true, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.5.33 cTn / §19.5.53 par",
+      "qnames": ["p:cTn", "p:par"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["preserve timing hierarchy intact"],
+  "ensure": ["no_silent_animation_loss"],
+  "failures": { "no_timing": "return_zero" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve-only" },
+  "tests": ["docx_audits_floating_images_and_sdt_and_pptx_audits_motion_preservation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

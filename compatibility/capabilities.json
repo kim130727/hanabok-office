@@ -32,7 +32,9 @@
     },
     "byStatus": {
       "unit-tested": 900,
-      "proposed": 100
+      "specified": 20,
+      "preserve-only": 50,
+      "unsupported": 30
     }
   },
   "groups": [
@@ -160,7 +162,7 @@
       "ooxmlHints": "w:rPr,w:lang,w:themeFontLang",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "extend-engine",
-      "status": "proposed",
+      "status": "specified",
       "axes": {
         "read": true,
         "edit": false,
@@ -176,7 +178,7 @@
         "hanabokFiles": [
           "src/adapters/office/kimjungchulFontProvider.ts"
         ],
-        "notes": "고급 한글 조판(자간/장평/금칙/루비 등)은 BetterOffice 엔진 확장 필요"
+        "notes": "고급 한글 조판(자간/장평/금칙/루비 등) 엔진 확장 계약(DOCX-021) 명시 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -723,11 +725,11 @@
       "ooxmlHints": "wp:anchor,a:xfrm,a:ln,a:effectLst",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "extend-engine",
-      "status": "proposed",
+      "status": "preserve-only",
       "axes": {
         "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": true,
         "verified": false
       },
@@ -735,8 +737,10 @@
         "sdkCommands": [
           "imageTransform"
         ],
-        "hanabokFiles": [],
-        "notes": "자르기·테두리·그림자 등 부동 그림 고급 서식은 엔진 확장 필요"
+        "hanabokFiles": [
+          "src/adapters/office/docxStats.ts"
+        ],
+        "notes": "부동 그림(wp:anchor) 감사 및 안전 보존 계약(DOCX-141) 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1046,18 +1050,20 @@
       "ooxmlHints": "w:sdt,w:sdtPr,w:dataBinding",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "proposed",
+      "status": "preserve-only",
       "axes": {
         "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "@betteroffice/docx/yrs에 DocxContentControls API 존재, UI 어댑터 미연결"
+        "hanabokFiles": [
+          "src/adapters/office/docxStats.ts"
+        ],
+        "notes": "콘텐츠 컨트롤(<w:sdt>) 감사 및 안전 보존 계약(DOCX-211) 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2645,7 +2651,7 @@
       "ooxmlHints": "pivotTableDefinition,pivotCacheDefinition,pivotCacheRecords",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "unsupported",
-      "status": "proposed",
+      "status": "unsupported",
       "axes": {
         "read": false,
         "edit": false,
@@ -2656,7 +2662,7 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [],
-        "notes": "@betteroffice/xlsx 0.6.1에 PivotTable 미지원 (P2 장기 엔진 확장 대상)"
+        "notes": "@betteroffice/xlsx 0.6.1에 PivotTable 미지원 — 명시적 거부 계약(XLSX-313) 확정"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2688,7 +2694,7 @@
       "ooxmlHints": "dataField,rowFields,colFields,pivotTableStyleInfo",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "unsupported",
-      "status": "proposed",
+      "status": "unsupported",
       "axes": {
         "read": false,
         "edit": false,
@@ -2699,7 +2705,7 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [],
-        "notes": "PivotTable 집계/표시 미지원 (P2)"
+        "notes": "PivotTable 집계/표시 미지원 — 명시적 거부 계약(XLSX-321) 확정"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2731,7 +2737,7 @@
       "ooxmlHints": "pivotCacheDefinition,pivotTableDefinition, 확장 slicer 및 chart",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "unsupported",
-      "status": "proposed",
+      "status": "unsupported",
       "axes": {
         "read": false,
         "edit": false,
@@ -2742,7 +2748,7 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [],
-        "notes": "PivotTable 슬라이서/그룹/새로고침 미지원 (P2)"
+        "notes": "PivotTable 슬라이서/그룹/새로고침 미지원 — 명시적 거부 계약(XLSX-331) 확정"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3912,7 +3918,7 @@
       "ooxmlHints": "p:transition, 확장 transition 요소",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "preserve-only",
-      "status": "proposed",
+      "status": "preserve-only",
       "axes": {
         "read": true,
         "edit": false,
@@ -3922,8 +3928,10 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "화면 전환 편집·재생은 P2 범위"
+        "hanabokFiles": [
+          "src/adapters/office/pptxOutline.ts"
+        ],
+        "notes": "슬라이드 화면 전환(<p:transition>) 보존 감사(PPTX-191) 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3953,7 +3961,7 @@
       "ooxmlHints": "p:timing,p:anim,p:animEffect,p:cTn",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "preserve-only",
-      "status": "proposed",
+      "status": "preserve-only",
       "axes": {
         "read": true,
         "edit": false,
@@ -3963,8 +3971,10 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "개체 애니메이션은 P2 범위"
+        "hanabokFiles": [
+          "src/adapters/office/pptxOutline.ts"
+        ],
+        "notes": "개체 애니메이션(<p:timing>) 보존 감사(PPTX-201) 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3994,7 +4004,7 @@
       "ooxmlHints": "p:timing,p:cTn,p:condLst,p:iterate",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "preserve-only",
-      "status": "proposed",
+      "status": "preserve-only",
       "axes": {
         "read": true,
         "edit": false,
@@ -4004,8 +4014,10 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "애니메이션 세부 제어는 P2 범위"
+        "hanabokFiles": [
+          "src/adapters/office/pptxOutline.ts"
+        ],
+        "notes": "애니메이션 타임라인(<p:cTn>) 보존 계약(PPTX-211) 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4493,7 +4505,7 @@
       "ooxmlHints": "협업 포트; CRDT/OT는 엔진 능력 확인 후 선택",
       "engine": "@hanabok/office@0.1.0",
       "capability": "extend-engine",
-      "status": "proposed",
+      "status": "specified",
       "axes": {
         "read": false,
         "edit": false,
@@ -4503,8 +4515,10 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "실시간 공동편집(Yjs/Yrs)은 P2 범위"
+        "hanabokFiles": [
+          "src/adapters/office/hostHttpAdapter.ts"
+        ],
+        "notes": "실시간 공동편집(Yjs/Yrs) P2 계약(CORE-071) 확정, v0.1.0은 ETag 409 동시성 방어"
       },
       "featureCount": 10,
       "featureIds": [

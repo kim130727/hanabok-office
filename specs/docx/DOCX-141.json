@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-141",
+  "title": "부동 그림(wp:anchor) 보존 및 감사",
+  "scope": "부동 배치 그림(<wp:anchor>) 개수를 감사하고 자르기/그림자 등 고급 부동 서식은 엔진 확장 전까지 안전 보존",
+  "out_of_scope": ["3D 그림 회전·예술 효과 필터 편집기"],
+  "priority": "P1",
+  "status": "preserve-only",
+  "capability": "extend-engine",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §20.4.2.3 anchor",
+      "qnames": ["wp:anchor", "a:srcRect"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count wp:anchor floating images without mutating anchor geometry"],
+  "ensure": ["floating_images_detected_and_preserved"],
+  "failures": { "no_floating_images": "return_zero" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve-only" },
+  "tests": ["docx_audits_floating_images_and_sdt_and_pptx_audits_motion_preservation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

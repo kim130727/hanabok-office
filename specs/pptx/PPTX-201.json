@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-201",
+  "title": "개체 애니메이션 보존 감사 (p:timing)",
+  "scope": "슬라이드 XML의 <p:timing> 애니메이션 노드 존재 여부를 감사하고 P2 애니메이션 재생 전까지 원본을 안전 보존",
+  "out_of_scope": ["v0.1.0 개체 애니메이션 실시간 재생"],
+  "priority": "P2",
+  "status": "preserve-only",
+  "capability": "preserve-only",
+  "axes": { "read": true, "edit": false, "write": true, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.48 timing",
+      "qnames": ["p:timing", "p:tnLst"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["detect p:timing animation trees without mutating them"],
+  "ensure": ["animated_slide_count_detected"],
+  "failures": { "no_animations": "return_zero" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve-only" },
+  "tests": ["docx_audits_floating_images_and_sdt_and_pptx_audits_motion_preservation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

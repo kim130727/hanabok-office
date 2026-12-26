@@ -4,7 +4,7 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 118,
+  "contractCount": 128,
   "implementationRate": 90,
   "verificationRate": 0,
   "counts": {
@@ -35,7 +35,9 @@
   },
   "byStatus": {
     "unit-tested": 900,
-    "proposed": 100
+    "specified": 20,
+    "preserve-only": 50,
+    "unsupported": 30
   },
   "contracts": [
     {
@@ -103,6 +105,14 @@
       "verified": false
     },
     {
+      "id": "CORE-071",
+      "title": "실시간 공동편집 및 CRDT 동기화 (Yjs / Yrs P2 설계)",
+      "priority": "P2",
+      "capability": "extend-engine",
+      "status": "specified",
+      "verified": false
+    },
+    {
       "id": "CORE-081",
       "title": "김정철서체 한국어 폰트 폴백 및 스타일 격리 환경",
       "priority": "P1",
@@ -148,6 +158,14 @@
       "priority": "P0",
       "capability": "native",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-021",
+      "title": "고급 문자 및 한글 조판 (자간·장평·루비·금칙)",
+      "priority": "P1",
+      "capability": "extend-engine",
+      "status": "specified",
       "verified": false
     },
     {
@@ -247,6 +265,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-141",
+      "title": "부동 그림(wp:anchor) 보존 및 감사",
+      "priority": "P1",
+      "capability": "extend-engine",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
       "id": "DOCX-147",
       "title": "개체 대체 텍스트",
       "priority": "P1",
@@ -308,6 +334,14 @@
       "priority": "P1",
       "capability": "native",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-211",
+      "title": "콘텐츠 컨트롤(<w:sdt>) 보존 및 감사",
+      "priority": "P1",
+      "capability": "native",
+      "status": "preserve-only",
       "verified": false
     },
     {
@@ -516,6 +550,30 @@
       "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-191",
+      "title": "슬라이드 화면 전환 보존 감사 (p:transition)",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "PPTX-201",
+      "title": "개체 애니메이션 보존 감사 (p:timing)",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "PPTX-211",
+      "title": "애니메이션 세부 타임라인 보존 (p:cTn / p:par)",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
       "verified": false
     },
     {
@@ -876,6 +934,30 @@
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-313",
+      "title": "피벗 테이블 생성 (명시적 미지원 경계)",
+      "priority": "P2",
+      "capability": "unsupported",
+      "status": "unsupported",
+      "verified": false
+    },
+    {
+      "id": "XLSX-321",
+      "title": "피벗 테이블 집계·표시 (명시적 미지원 경계)",
+      "priority": "P2",
+      "capability": "unsupported",
+      "status": "unsupported",
+      "verified": false
+    },
+    {
+      "id": "XLSX-331",
+      "title": "피벗 슬라이서·새로고침 (명시적 미지원 경계)",
+      "priority": "P2",
+      "capability": "unsupported",
+      "status": "unsupported",
       "verified": false
     },
     {

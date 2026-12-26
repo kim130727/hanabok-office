@@ -292,17 +292,19 @@ export function diffDocxPlainText(beforeText: string, afterText: string): DocxDi
 export interface DocxStructureAudit {
   tableCount: number;
   imageCount: number;
+  floatingImageCount: number;
   missingAltTextCount: number;
   hyperlinkCount: number;
   bookmarkCount: number;
   columnCount: number;
   commentCount: number;
   trackedChangeCount: number;
+  contentControlCount: number;
   oMathCount: number;
 }
 
 /**
- * DOCX 본문의 표·그림·하이퍼링크·책갈피·다단·메모·변경추적·수식(OMML) 수 및 그림 대체 텍스트 누락 여부를 집계한다 (DOCX-087/147/151/191/201/231).
+ * DOCX 본문의 표·그림(인라인/부동)·하이퍼링크·책갈피·다단·메모·변경추적·콘텐츠 컨트롤·수식(OMML) 수 및 그림 대체 텍스트 누락 여부를 집계한다.
  */
 export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStructureAudit> {
   const xml = await readDocumentXmlFromZip(docxBytes);
@@ -310,12 +312,14 @@ export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStr
     return {
       tableCount: 0,
       imageCount: 0,
+      floatingImageCount: 0,
       missingAltTextCount: 0,
       hyperlinkCount: 0,
       bookmarkCount: 0,
       columnCount: 1,
       commentCount: 0,
       trackedChangeCount: 0,
+      contentControlCount: 0,
       oMathCount: 0,
     };
   }
@@ -324,7 +328,9 @@ export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStr
   const bookmarkCount = (xml.match(/<w:bookmarkStart\b/g) ?? []).length;
   const commentCount = (xml.match(/<w:commentRangeStart\b/g) ?? []).length;
   const trackedChangeCount = (xml.match(/<w:(?:ins|del)\b/g) ?? []).length;
+  const contentControlCount = (xml.match(/<w:sdt\b/g) ?? []).length;
   const oMathCount = (xml.match(/<m:oMath\b/g) ?? []).length;
+  const floatingImageCount = (xml.match(/<wp:anchor\b/g) ?? []).length;
   const colsMatch = xml.match(/<w:cols\b[^>]*\bw:num="(\d+)"/);
   const columnCount = colsMatch ? Math.max(1, Number(colsMatch[1])) : 1;
 
@@ -342,12 +348,14 @@ export async function auditDocxStructure(docxBytes: Uint8Array): Promise<DocxStr
   return {
     tableCount,
     imageCount,
+    floatingImageCount,
     missingAltTextCount,
     hyperlinkCount,
     bookmarkCount,
     columnCount,
     commentCount,
     trackedChangeCount,
+    contentControlCount,
     oMathCount,
   };
 }

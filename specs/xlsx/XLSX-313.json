@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-313",
+  "title": "피벗 테이블 생성 (명시적 미지원 경계)",
+  "scope": "@betteroffice/xlsx@0.6.1 미지원 기능에 대한 Contract-First 명시적 거부 계약 (§4.1 기준)",
+  "out_of_scope": ["v0.1.0 피벗 캐시 생성 및 새로고침"],
+  "priority": "P2",
+  "status": "unsupported",
+  "capability": "unsupported",
+  "axes": { "read": false, "edit": false, "write": false, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-pivottables",
+      "clause": "ECMA-376 Part 1 §18.10 PivotTables",
+      "qnames": ["pivotTableDefinition", "pivotCacheDefinition"],
+      "parts": ["xl/pivotTables/pivotTable1.xml", "xl/pivotCache/pivotCacheDefinition1.xml"]
+    }
+  ],
+  "input": { "source": "worksheet range", "target": "worksheet cell" },
+  "require": ["engine_support_confirmed"],
+  "behavior": ["return explicit_unsupported without mutating source workbook"],
+  "ensure": ["original_source_unchanged", "no_fake_pivot_claimed"],
+  "failures": { "unsupported_engine": "explicit_unsupported" },
+  "io": { "formats": [".xlsx"], "import": false, "export": false, "roundtrip": "unsupported in BetterOffice 0.6.1" },
+  "tests": ["contract_schema_validation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["compatibility/capabilities.json"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

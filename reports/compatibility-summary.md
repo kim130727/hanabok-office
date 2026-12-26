@@ -3,7 +3,7 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 118건
+- **상세 계약(Contract) 작성 수**: 128건
 - **기능 구현률 (참고 지표)**: 90% (900 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 30)
 
@@ -31,7 +31,9 @@
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
 | `unit-tested` | 900 | 90.0% |
-| `proposed` | 100 | 10.0% |
+| `preserve-only` | 50 | 5.0% |
+| `unsupported` | 30 | 3.0% |
+| `specified` | 20 | 2.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -45,12 +47,14 @@
 | `CORE-066` | XML 안전 파싱 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-067` | ZIP 안전 처리 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-069` | 매크로 및 OLE 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-071` | 실시간 공동편집 및 CRDT 동기화 (Yjs / Yrs P2 설계) | P2 | `extend-engine` | `specified` | No |
 | `CORE-081` | 김정철서체 한국어 폰트 폴백 및 스타일 격리 환경 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-094` | Office 재열기 | P0 | `adapter` | `specified` | No |
 | `CORE-098` | 성능 벤치마크 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-100` | 회귀 배포 게이트 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
+| `DOCX-021` | 고급 문자 및 한글 조판 (자간·장평·루비·금칙) | P1 | `extend-engine` | `specified` | No |
 | `DOCX-031` | 왼쪽 정렬 | P0 | `native` | `unit-tested` | No |
 | `DOCX-041` | 문단 흐름 제어 (w:keepNext / w:widowControl) | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-051` | 기본 본문 스타일 | P0 | `native` | `unit-tested` | No |
@@ -63,6 +67,7 @@
 | `DOCX-111` | 표 열 너비 및 셀 레이아웃 (w:tcW) | P0 | `native` | `unit-tested` | No |
 | `DOCX-121` | 표 서식·셀 음영·머리글 행 반복 (w:shd / w:tblHeader / w:cantSplit) | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-131` | 그림 삽입 | P0 | `native` | `implemented` | No |
+| `DOCX-141` | 부동 그림(wp:anchor) 보존 및 감사 | P1 | `extend-engine` | `preserve-only` | No |
 | `DOCX-147` | 개체 대체 텍스트 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-151` | 하이퍼링크 및 책갈피 감사 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-161` | 자동 목차 생성 | P1 | `native` | `implemented` | No |
@@ -71,6 +76,7 @@
 | `DOCX-181` | 동적 필드 코드 (PAGE / NUMPAGES) | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-191` | 검토 메모 범위 감사 및 사이드바 연동 (w:commentRangeStart) | P1 | `native` | `unit-tested` | No |
 | `DOCX-201` | 변경 추적 마커 감사 및 승인/거부 연동 (w:ins / w:del) | P1 | `native` | `unit-tested` | No |
+| `DOCX-211` | 콘텐츠 컨트롤(<w:sdt>) 보존 및 감사 | P1 | `native` | `preserve-only` | No |
 | `DOCX-221` | 템플릿 바인딩 및 교적·통화 데이터 병합 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-231` | 특수 문서 요소(OMML 수식·워터마크) 감사 및 안전 보존 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
@@ -97,6 +103,9 @@
 | `PPTX-161` | 슬라이드 네이티브 OOXML 차트 삽입 (ppt/charts/chart1.xml) | P2 | `adapter` | `unit-tested` | No |
 | `PPTX-171` | 슬라이드 번호 필드 삽입 (a:fld type="slidenum") | P2 | `adapter` | `unit-tested` | No |
 | `PPTX-181` | 슬라이드 하이퍼링크 추출 및 관계 매칭 (a:hlinkClick) | P2 | `adapter` | `unit-tested` | No |
+| `PPTX-191` | 슬라이드 화면 전환 보존 감사 (p:transition) | P2 | `preserve-only` | `preserve-only` | No |
+| `PPTX-201` | 개체 애니메이션 보존 감사 (p:timing) | P2 | `preserve-only` | `preserve-only` | No |
+| `PPTX-211` | 애니메이션 세부 타임라인 보존 (p:cTn / p:par) | P2 | `preserve-only` | `preserve-only` | No |
 | `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
 | `PPTX-231` | 발표자 노트 생성 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-235` | 노트 인쇄 | P1 | `adapter` | `unit-tested` | No |
@@ -142,6 +151,9 @@
 | `XLSX-291` | 세로 막대 차트 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-294` | 원형 차트 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-301` | 차트 데이터 분석 요약 (합계·평균·최대 점유율) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-313` | 피벗 테이블 생성 (명시적 미지원 경계) | P2 | `unsupported` | `unsupported` | No |
+| `XLSX-321` | 피벗 테이블 집계·표시 (명시적 미지원 경계) | P2 | `unsupported` | `unsupported` | No |
+| `XLSX-331` | 피벗 슬라이서·새로고침 (명시적 미지원 경계) | P2 | `unsupported` | `unsupported` | No |
 | `XLSX-341` | 첫 행 고정 | P0 | `native` | `unit-tested` | No |
 | `XLSX-344` | 틀 고정 해제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-347` | 눈금선 표시 | P0 | `adapter` | `unit-tested` | No |

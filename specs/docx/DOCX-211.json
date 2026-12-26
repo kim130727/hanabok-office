@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-211",
+  "title": "콘텐츠 컨트롤(<w:sdt>) 보존 및 감사",
+  "scope": "DOCX 본문의 구조화 문서 태그(<w:sdt>) 개수를 감사하고 UI 어댑터 연결 전까지 원본 XML을 안전 보존",
+  "out_of_scope": ["ActiveX 레거시 양식 컨트롤 실행"],
+  "priority": "P1",
+  "status": "preserve-only",
+  "capability": "native",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.5.2.30 sdt",
+      "qnames": ["w:sdt", "w:sdtPr"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "docxBytes": "Uint8Array" },
+  "require": ["valid_docx_zip"],
+  "behavior": ["count w:sdt content controls without dropping sdtPr metadata"],
+  "ensure": ["sdt_controls_counted_accurately"],
+  "failures": { "no_controls": "return_zero" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve-only" },
+  "tests": ["docx_audits_floating_images_and_sdt_and_pptx_audits_motion_preservation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxStats.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

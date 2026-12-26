@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-191",
+  "title": "슬라이드 화면 전환 보존 감사 (p:transition)",
+  "scope": "슬라이드 XML의 <p:transition> 존재 여부를 감사하고 P2 전환 재생 엔진 도입 전까지 원본 전환 정의를 안전 보존",
+  "out_of_scope": ["WebGL 3D 모핑 전환 렌더링"],
+  "priority": "P2",
+  "status": "preserve-only",
+  "capability": "preserve-only",
+  "axes": { "read": true, "edit": false, "write": true, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.50 transition",
+      "qnames": ["p:transition"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "pptxBytes": "Uint8Array" },
+  "require": ["valid_pptx_zip"],
+  "behavior": ["detect p:transition elements across slides without dropping them"],
+  "ensure": ["transition_slide_count_detected"],
+  "failures": { "no_transitions": "return_zero" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve-only" },
+  "tests": ["docx_audits_floating_images_and_sdt_and_pptx_audits_motion_preservation"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

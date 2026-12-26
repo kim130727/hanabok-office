@@ -1,0 +1,31 @@
+{
+  "id": "CORE-071",
+  "title": "실시간 공동편집 및 CRDT 동기화 (Yjs / Yrs P2 설계)",
+  "scope": "향후 v1.1.0 실시간 다중 사용자 공동편집(Yjs/Yrs 프로토콜·커서 프레즌스·오프라인 병합) 확장 경계 계약",
+  "out_of_scope": ["v0.1.0 자체 WebSocket 서버 구축"],
+  "priority": "P2",
+  "status": "specified",
+  "capability": "extend-engine",
+  "axes": { "read": false, "edit": false, "write": false, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://github.com/kim130727/hanabok-office",
+      "clause": "AGENTS.md §1 Host Boundary & Future Yjs/Yrs Collaboration",
+      "qnames": [],
+      "parts": ["src/contracts/ports.ts"]
+    }
+  ],
+  "input": { "roomId": "string", "clientId": "string" },
+  "require": ["host_collab_provider_configured"],
+  "behavior": ["fall back to ETag optimistic concurrency (409 CONFLICT) when collab provider is absent"],
+  "ensure": ["no_silent_overwrite_without_collab"],
+  "failures": { "no_collab_server": "fallback_to_etag_concurrency" },
+  "io": { "formats": [".docx", ".xlsx", ".pptx"], "import": false, "export": false, "roundtrip": "ETag concurrency in v0.1.0" },
+  "tests": ["hostHttpAdapter sends X-Expected-ETag and surfaces 409 CONFLICT as OfficeHttpError"],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/hostHttpAdapter.ts"],
+    "testFiles": ["tests/office.test.mjs"]
+  }
+}
