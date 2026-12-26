@@ -97,7 +97,7 @@ export function OfficeRibbon({
     { key: "home", label: "홈" },
     ...(Object.keys(groups ?? {}) as CommandGroup[]).map(key => ({ key, label: key })),
     ...(onVerify || onPrint ? [{ key: "review" as const, label: "검토·서식" }] : []),
-    { key: "file", label: "파일·결재" },
+    { key: "file", label: onSubmitApproval ? "파일·결재" : "파일" },
   ];
   const busy = loading || saving;
   const canUndo = canEdit && !busy && commandAdapter?.canExecute("undo");

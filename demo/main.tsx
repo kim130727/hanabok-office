@@ -139,7 +139,7 @@ function DemoApp() {
   const handleReset = () => {
     setInstance(createMockOfficeInstance());
     setInstanceKey((k) => k + 1);
-    setNotice("가상 문서와 템플릿 데이터를 초기 상태로 되돌렸습니다.");
+    setNotice("가상 문서 데이터를 초기 상태로 되돌렸습니다.");
   };
 
   const handleTriggerConflict = async () => {
@@ -357,7 +357,6 @@ function DemoApp() {
         <HanabokOfficeWorkspace
           key={instanceKey}
           api={api}
-          templatesApi={mockApi}
           fullScreen
           host={{
             church: {
@@ -368,16 +367,6 @@ function DemoApp() {
             user: { id: activeActor.id, display_name: activeActor.display_name },
           }}
           departments={DEMO_DEPARTMENTS}
-          onSubmitApproval={(doc) =>
-            setNotice(
-              `[프리뷰] "${doc.title}" 전자결재 상신은 호스트(saenuree3) 연동 환경에서 수행됩니다.`,
-            )
-          }
-          onSubmitTemplateApproval={(sub) =>
-            setNotice(
-              `[프리뷰] "${sub.title}" 템플릿 제출물 결재 상신은 호스트(saenuree3) 연동 환경에서 수행됩니다.`,
-            )
-          }
         />
       </main>
 
