@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-151",
+  "title": "문자열 함수 확장 (TEXTJOIN / SUBSTITUTE)",
+  "scope": "두 열을 구분자로 결합하고 중복 공백을 정리하는 SUBSTITUTE(TEXTJOIN(...)) 수식 및 캐시 결과를 직렬화·검증",
+  "out_of_scope": ["정규식 치환 함수"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 / MS-XLSX Extended Text Functions (TEXTJOIN/SUBSTITUTE)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "colA": "number", "colB": "number", "delimiter": "optional string" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["append combined label column using SUBSTITUTE(TEXTJOIN(...)) and cached value"],
+  "ensure": ["joined_string_matches_oracle", "opc_integrity_passes"],
+  "failures": { "empty_cell": "ignore_empty_via_textjoin_true" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve TEXTJOIN/SUBSTITUTE formula" },
+  "tests": ["xlsxTransform_appends_textjoin_workdays_and_pmt_formulas_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

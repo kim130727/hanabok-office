@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `8e181ff` (`main`)
+- **개발 기준 커밋**: `4196c56` (`main`)
+
+## 2026-12-27 진행 현황 (DOCX 글머리 목록, XLSX TEXTJOIN·NETWORKDAYS·PMT, PPTX 슬라이드쇼 유틸)
+
+### 완료한 변경
+
+- **DOCX 주보 프리셋 OOXML 글머리 목록 (`DOCX-061`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): 주보 프리셋의 `교회 소식 및 광고` 항목에 `bullet: { level: 0 }` (`<w:numPr>`)을 적용해 실제 OOXML 목록 직렬화 및 Markdown 목록 변환 검증.
+- **XLSX 문자열 확장·근무일·금융 수식 (`XLSX-151/171/231`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts): `SUBSTITUTE(TEXTJOIN(...))` 통합 라벨 열(`appendJoinedTagColumn`), `NETWORKDAYS`/`EDATE` 근무일정 행(`appendWorkdayScheduleRow`), `ROUND(PMT(...),0)` 월 상환액 계산 행(`appendLoanPmtSummary`) 구현 및 오라클 검증 완료.
+- **PPTX 슬라이드쇼 타이머·숫자 이동 헬퍼 (`PPTX-221`, `CORE-021`)**:
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxSlideshowOverlay.tsx](../src/components/PptxSlideshowOverlay.tsx): `formatSlideshowTimer` (`MM:SS` / `H:MM:SS`) 및 `resolveSlideshowTargetIndex` 공용화 및 경계값 단위 테스트 완료.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 3건 추가(`XLSX-151`, `XLSX-171`, `XLSX-231` → 총 **84건**), `DOCX-G07`, `XLSX-G16`, `XLSX-G18`, `XLSX-G24`, `PPTX-G23`, `CORE-G03` 6개 분류를 `unit-tested`로 승격(구현률 **74.0%** · `unit-tested` **490**), 자동 테스트 **56건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (DOCX 제목 스타일·표 구조, XLSX 텍스트·날짜·정보 함수, CORE 폰트 폴백)
 

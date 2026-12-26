@@ -433,3 +433,33 @@ export async function extractPptxThemeSummary(pptxBytes: Uint8Array): Promise<Pp
 
   return { backgroundColors: [...bgSet], fonts: [...fontSet] };
 }
+
+/**
+ * 슬라이드쇼 발표자 도구 경과 시간을 `MM:SS` 또는 `H:MM:SS` 형식으로 포맷한다 (PPTX-221).
+ */
+export function formatSlideshowTimer(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+/**
+ * 슬라이드쇼 숫자 점프 입력(1-based 문자열)을 안전한 0-based 슬라이드 인덱스로 해석한다 (PPTX-221).
+ */
+export function resolveSlideshowTargetIndex(
+  input: string,
+  totalSlides: number,
+  currentIndex: number,
+): number {
+  if (totalSlides <= 0) return 0;
+  const parsed = Number.parseInt(input.trim(), 10);
+  if (!Number.isFinite(parsed) || parsed < 1) {
+    return Math.max(0, Math.min(totalSlides - 1, currentIndex));
+  }
+  return Math.max(0, Math.min(totalSlides - 1, parsed - 1));
+}

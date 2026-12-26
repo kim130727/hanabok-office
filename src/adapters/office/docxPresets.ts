@@ -69,11 +69,13 @@ export async function buildDocxPresetBytes(
       align?: (typeof AlignmentType)[keyof typeof AlignmentType];
       spaceAfter?: number;
       heading?: (typeof HeadingLevel)[keyof typeof HeadingLevel];
+      bulletLevel?: number;
     } = {},
   ) =>
     new Paragraph({
       alignment: opts.align,
       heading: opts.heading,
+      ...(opts.bulletLevel !== undefined ? { bullet: { level: opts.bulletLevel } } : {}),
       spacing: { after: opts.spaceAfter ?? 120 },
       children: [
         new TextRun({
@@ -182,10 +184,10 @@ export async function buildDocxPresetBytes(
         ],
       }),
       p("", { spaceAfter: 160 }),
-      p("■ 교회 소식 및 광고", { bold: true, size: 24 }),
-      p("1. "),
-      p("2. "),
-      p("3. "),
+      p("■ 교회 소식 및 광고", { bold: true, size: 24, heading: HeadingLevel.HEADING_2 }),
+      p("주일 오후 모임 및 부서 안내", { bulletLevel: 0 }),
+      p("금주 기도 제목 및 심방 일정", { bulletLevel: 0 }),
+      p("다음 주 봉사 위원 안내", { bulletLevel: 0 }),
     ];
   } else {
     children = [

@@ -791,3 +791,61 @@ test("XLSX transform appends text-normalized (LEFT/TRIM/LEN/ISBLANK) and DATE/YE
   ]);
   assert.equal(calc.ok, true, calc.failures.join("\n"));
 });
+
+test("DOCX bulletin preset emits OOXML bullet list (<w:numPr>) and Markdown list items (DOCX-061)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const { exportDocxToMarkdown } = await importTsModule("src/adapters/office/docxStats.ts");
+  const bytes = await buildDocxPresetBytes("bulletin", "주일 예배 주보");
+  const rep = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("word/document.xml") ?? "", /<w:numPr>/);
+  const md = await exportDocxToMarkdown(bytes);
+  assert.match(md, /^- 주일 오후 모임 및 부서 안내$/m);
+});
+
+test("XLSX transform appends TEXTJOIN/SUBSTITUTE, NETWORKDAYS/EDATE, and PMT formulas matching oracle (XLSX-151/171/231)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const csv = "부서,담당자\n선교부,김은혜";
+  const initial = await importCsvIntoXlsx(null, csv, "확장수식");
+  const withJoin = await transformXlsxWorkbook(initial, { kind: "appendJoinedTagColumn", colA: 1, colB: 2 });
+  const withWork = await transformXlsxWorkbook(withJoin, {
+    kind: "appendWorkdayScheduleRow",
+    startIso: "2026-12-01",
+    endIso: "2026-12-11",
+  });
+  const withPmt = await transformXlsxWorkbook(withWork, {
+    kind: "appendLoanPmtSummary",
+    principal: 12000000,
+    annualRate: 0.06,
+    months: 12,
+  });
+
+  const rep = inspectOoxmlPackage(withPmt, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("xl/worksheets/sheet1.xml") ?? "";
+  assert.match(xml, /SUBSTITUTE\(TEXTJOIN\(/);
+  assert.match(xml, /NETWORKDAYS\(DATE\(2026,12,1\),DATE\(2026,12,11\)\)/);
+  assert.match(xml, /ROUND\(PMT\(0\.06\/12,12,-12000000\),0\)/);
+
+  const calc = compareXlsxCalculations(withPmt, [
+    { cell: "C2", expectedValue: "선교부 · 김은혜" },
+    { cell: "C3", expectedValue: 9 },
+    { cell: "B4", expectedValue: 1032797 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
+
+test("PPTX slideshow timer formatter and jump-target resolver handle boundaries (PPTX-221/CORE-021)", async () => {
+  const { formatSlideshowTimer, resolveSlideshowTargetIndex } = await importTsModule(
+    "src/adapters/office/pptxOutline.ts",
+  );
+  assert.equal(formatSlideshowTimer(0), "00:00");
+  assert.equal(formatSlideshowTimer(125), "02:05");
+  assert.equal(formatSlideshowTimer(3661), "1:01:01");
+
+  assert.equal(resolveSlideshowTargetIndex("3", 10, 0), 2);
+  assert.equal(resolveSlideshowTargetIndex("99", 10, 0), 9);
+  assert.equal(resolveSlideshowTargetIndex("abc", 10, 4), 4);
+});

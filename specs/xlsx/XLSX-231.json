@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-231",
+  "title": "금융 수식 (PMT 월 상환액 계산)",
+  "scope": "원금·연이율·상환개월 수 기반 ROUND(PMT(rate/12, months, -principal), 0) 수식과 캐시 원화 금액을 직렬화·검증",
+  "out_of_scope": ["복합 채권 수익률(YIELD/DURATION) 시뮬레이션"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Financial Functions (PMT)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "principal": "number", "annualRate": "number", "months": "number" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["compute fixed monthly payment", "append ROUND(PMT(...),0) formula and integer cached result"],
+  "ensure": ["monthly_pmt_matches_oracle", "opc_integrity_passes"],
+  "failures": { "zero_rate": "divide_principal_by_months" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve financial formula" },
+  "tests": ["xlsxTransform_appends_textjoin_workdays_and_pmt_formulas_matching_oracle"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

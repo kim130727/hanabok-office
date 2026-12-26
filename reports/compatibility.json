@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 81,
-  "implementationRate": 71,
+  "contractCount": 84,
+  "implementationRate": 74,
   "verificationRate": 0,
   "counts": {
-    "implemented": 710,
-    "unitTested": 430,
+    "implemented": 740,
+    "unitTested": 490,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 320,
+    "adapter": 350,
     "preserve-only": 50,
-    "unknown": 140,
+    "unknown": 110,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 280,
-    "proposed": 290,
-    "unit-tested": 430
+    "implemented": 250,
+    "proposed": 260,
+    "unit-tested": 490
   },
   "contracts": [
     {
@@ -505,8 +505,24 @@
       "verified": false
     },
     {
+      "id": "XLSX-151",
+      "title": "문자열 함수 확장 (TEXTJOIN / SUBSTITUTE)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-161",
       "title": "날짜·시간 함수 (DATE / YEAR / MONTH)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-171",
+      "title": "달력 및 근무일 함수 (NETWORKDAYS / EDATE)",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
@@ -532,6 +548,14 @@
       "id": "XLSX-211",
       "title": "정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR)",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-231",
+      "title": "금융 수식 (PMT 월 상환액 계산)",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

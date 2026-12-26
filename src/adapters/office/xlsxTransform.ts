@@ -38,6 +38,9 @@ export type XlsxTransformAction =
   | { kind: "appendStatsSummaryBlock"; valueCol?: number }
   | { kind: "appendTextNormalizedColumn"; sourceCol?: number; headerTitle?: string }
   | { kind: "appendDateAuditRow"; dateIso?: string }
+  | { kind: "appendJoinedTagColumn"; colA?: number; colB?: number; delimiter?: string }
+  | { kind: "appendWorkdayScheduleRow"; startIso?: string; endIso?: string }
+  | { kind: "appendLoanPmtSummary"; principal?: number; annualRate?: number; months?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -574,6 +577,70 @@ export async function transformXlsxWorkbook(
     ]);
     row.font = { name: "KimjungchulGothic", size: 11, bold: true };
     row.getCell(2).numFmt = "yyyy-mm-dd";
+  } else if (action.kind === "appendJoinedTagColumn") {
+    const colA = Math.max(1, action.colA ?? 1);
+    const colB = Math.max(1, action.colB ?? 2);
+    const delim = action.delimiter ?? " · ";
+    const targetCol = Math.max(colA, colB, ws.columnCount || 2) + 1;
+    const aLetter = colIndexToLetter(colA);
+    const bLetter = colIndexToLetter(colB);
+    const hdr = ws.getRow(1).getCell(targetCol);
+    hdr.value = "통합라벨";
+    hdr.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    const escapedDelim = delim.replace(/"/g, '""');
+    for (let r = 2; r <= lastRow; r++) {
+      const aVal = String(comparableCellValue(ws.getRow(r).getCell(colA).value)).trim();
+      const bVal = String(comparableCellValue(ws.getRow(r).getCell(colB).value)).trim();
+      const joined = [aVal, bVal].filter(Boolean).join(delim).replace(/\s{2,}/g, " ");
+      const cell = ws.getRow(r).getCell(targetCol);
+      cell.value = {
+        formula: `SUBSTITUTE(TEXTJOIN("${escapedDelim}",TRUE,${aLetter}${r},${bLetter}${r}),"  "," ")`,
+        result: joined,
+      };
+      cell.font = { name: "KimjungchulGothic", size: 11 };
+    }
+  } else if (action.kind === "appendWorkdayScheduleRow") {
+    const startIso = action.startIso ?? "2026-12-01";
+    const endIso = action.endIso ?? "2026-12-31";
+    const [sy, sm, sd] = startIso.split("-").map(Number);
+    const [ey, em, ed] = endIso.split("-").map(Number);
+    const startDt = new Date(Date.UTC(sy, sm - 1, sd));
+    const endDt = new Date(Date.UTC(ey, em - 1, ed));
+    let workdays = 0;
+    for (let t = startDt.getTime(); t <= endDt.getTime(); t += 86400000) {
+      const dow = new Date(t).getUTCDay();
+      if (dow !== 0 && dow !== 6) workdays++;
+    }
+    const nextMonth = new Date(Date.UTC(sy, sm, sd));
+    const nextRowIdx = (ws.rowCount || 1) + 1;
+    const row = ws.addRow([
+      "근무일정",
+      { formula: `DATE(${sy},${sm},${sd})`, result: startDt },
+      { formula: `NETWORKDAYS(DATE(${sy},${sm},${sd}),DATE(${ey},${em},${ed}))`, result: workdays },
+      { formula: `EDATE(B${nextRowIdx},1)`, result: nextMonth },
+    ]);
+    row.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    row.getCell(2).numFmt = "yyyy-mm-dd";
+    row.getCell(4).numFmt = "yyyy-mm-dd";
+  } else if (action.kind === "appendLoanPmtSummary") {
+    const principal = Math.max(1, action.principal ?? 10000000);
+    const annualRate = Math.max(0, action.annualRate ?? 0.048);
+    const months = Math.max(1, action.months ?? 12);
+    const r = annualRate / 12;
+    const monthlyPmt =
+      r === 0
+        ? Math.round(principal / months)
+        : Math.round((principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1));
+    const row = ws.addRow([
+      "월상환액(PMT)",
+      {
+        formula: `ROUND(PMT(${annualRate}/12,${months},-${principal}),0)`,
+        result: monthlyPmt,
+      },
+    ]);
+    row.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    row.getCell(2).numFmt = "#,##0";
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

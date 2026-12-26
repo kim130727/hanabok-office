@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 81건
-- **기능 구현률 (참고 지표)**: 71% (710 / 1000)
+- **상세 계약(Contract) 작성 수**: 84건
+- **기능 구현률 (참고 지표)**: 74% (740 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `native` | 410 | 41.0% |
-| `adapter` | 320 | 32.0% |
-| `unknown` | 140 | 14.0% |
+| `adapter` | 350 | 35.0% |
+| `unknown` | 110 | 11.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 50 | 5.0% |
 | `unsupported` | 30 | 3.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `unit-tested` | 430 | 43.0% |
-| `proposed` | 290 | 29.0% |
-| `implemented` | 280 | 28.0% |
+| `unit-tested` | 490 | 49.0% |
+| `proposed` | 260 | 26.0% |
+| `implemented` | 250 | 25.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -97,10 +97,13 @@
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-131` | 조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-141` | 문자열 함수 기초 (LEFT / LEN / TRIM) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-151` | 문자열 함수 확장 (TEXTJOIN / SUBSTITUTE) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-161` | 날짜·시간 함수 (DATE / YEAR / MONTH) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-171` | 달력 및 근무일 함수 (NETWORKDAYS / EDATE) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-181` | 수학·반올림 함수 (ROUND) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-201` | 통계 함수 (SUM / AVERAGE / MEDIAN / MIN / MAX) | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-211` | 정보 및 오류 함수 (ISBLANK / ISNUMBER / IFERROR) | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-231` | 금융 수식 (PMT 월 상환액 계산) | P2 | `adapter` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-253` | 다중 키 정렬 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-270` | 중복 제거 | P1 | `adapter` | `unit-tested` | No |

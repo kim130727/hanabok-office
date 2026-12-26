@@ -26,15 +26,15 @@
     "byCapability": {
       "native": 410,
       "extend-engine": 50,
-      "adapter": 320,
+      "adapter": 350,
       "preserve-only": 50,
-      "unknown": 140,
+      "unknown": 110,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 280,
-      "proposed": 290,
-      "unit-tested": 430
+      "implemented": 250,
+      "proposed": 260,
+      "unit-tested": 490
     }
   },
   "groups": [
@@ -343,7 +343,7 @@
       "ooxmlHints": "word/numbering.xml,w:numPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -359,9 +359,10 @@
           "outdent"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "글머리 기호·번호 매기기 및 수준 증감 지원"
+        "notes": "글머리 기호·번호 매기기·수준 증감 및 주보 프리셋 OOXML 글머리 목록(<w:numPr>) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1909,19 +1910,21 @@
       ],
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "SUBSTITUTE(TEXTJOIN(...)) 통합 라벨 열 생성(XLSX-151) 및 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1996,19 +1999,21 @@
       ],
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "NETWORKDAYS/EDATE 근무일정 행 생성(XLSX-171) 및 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2255,19 +2260,21 @@
       ],
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "ROUND(PMT(...),0) 월 상환액 금융 수식 생성(XLSX-231) 및 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3971,7 +3978,7 @@
       "ooxmlHints": "p:showPr,p:showMasterSp,p:custShowLst; 실행 동작 비교",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3985,9 +3992,10 @@
         ],
         "hanabokFiles": [
           "src/components/PptxSlideshowOverlay.tsx",
-          "src/components/PptxEditorPanel.tsx"
+          "src/components/PptxEditorPanel.tsx",
+          "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "F5 전체 화면 슬라이드쇼, P 발표자 도구(다음 슬라이드·노트·타이머), B/W 블랙/화이트 화면, 숫자 이동 구현"
+        "notes": "F5 전체 화면 슬라이드쇼, P 발표자 도구, B/W 블랙/화이트 화면, 타이머 포맷·숫자 점프 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4202,7 +4210,7 @@
       "ooxmlHints": "플랫폼 입력·Clipboard API 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4213,9 +4221,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "src/components/useOfficeFile.ts"
+          "src/components/useOfficeFile.ts",
+          "src/adapters/office/ribbonCommands.ts"
         ],
-        "notes": "Ctrl/Cmd+S/P/F/H 공통 단축키 통일 구현"
+        "notes": "Ctrl/Cmd+S/P/F/H/B/I/U/Z/Y 표준 단축키 체계 및 리본 명령 바인딩 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

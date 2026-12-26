@@ -9,6 +9,7 @@ import {
   MonitorOff,
   X,
 } from "lucide-react";
+import { formatSlideshowTimer } from "../adapters/office/pptxOutline";
 
 export interface PptxSlideshowOverlayProps {
   title: string;
@@ -20,11 +21,7 @@ export interface PptxSlideshowOverlayProps {
   onClose: () => void;
 }
 
-function formatElapsed(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
+const formatElapsed = formatSlideshowTimer;
 
 /**
  * PPTX-01: 전체 화면 슬라이드쇼 + 발표자 도구(Presenter View) 오버레이.
