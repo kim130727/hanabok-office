@@ -7,10 +7,12 @@ import { FileDown, ListTree, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   auditPptxAltText,
+  computePptxDeckStats,
   exportPptxOutlineScript,
   extractPptxOutline,
   parseSlideRange,
   type PptxAltTextAudit,
+  type PptxDeckStats,
   type PptxSlideOutlineItem,
 } from "../adapters/office/pptxOutline";
 import {
@@ -132,6 +134,7 @@ export default function PptxEditorPanel({
   const [outlineItems, setOutlineItems] = useState<PptxSlideOutlineItem[]>([]);
   const [outlineQuery, setOutlineQuery] = useState("");
   const [altAudit, setAltAudit] = useState<PptxAltTextAudit | null>(null);
+  const [deckStats, setDeckStats] = useState<PptxDeckStats | null>(null);
   const [noteText, setNoteText] = useState("");
   const [savingNote, setSavingNote] = useState(false);
 
@@ -528,12 +531,14 @@ export default function PptxEditorPanel({
                       const bytes = await editorApiRef.current?.save();
                       if (bytes) {
                         const u8 = new Uint8Array(bytes);
-                        const [items, audit] = await Promise.all([
+                        const [items, audit, stats] = await Promise.all([
                           extractPptxOutline(u8),
                           auditPptxAltText(u8),
+                          computePptxDeckStats(u8),
                         ]);
                         setOutlineItems(items);
                         setAltAudit(audit);
+                        setDeckStats(stats);
                       }
                     } catch {
                       // ignore
@@ -553,7 +558,10 @@ export default function PptxEditorPanel({
               {outlineOpen && (
                 <div className="absolute right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-xl p-3 w-80 max-h-80 overflow-y-auto text-xs space-y-2">
                   <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                    <span className="font-bold text-slate-800">슬라이드 개요 ({outlineItems.length}장)</span>
+                    <span className="font-bold text-slate-800">
+                      슬라이드 개요 ({outlineItems.length}장
+                      {deckStats ? ` · 약 ${deckStats.estimatedMinutes}분` : ""})
+                    </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"

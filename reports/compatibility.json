@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 65,
-  "implementationRate": 62,
+  "contractCount": 69,
+  "implementationRate": 63,
   "verificationRate": 0,
   "counts": {
-    "implemented": 620,
-    "unitTested": 240,
+    "implemented": 630,
+    "unitTested": 270,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 430,
     "extend-engine": 50,
-    "adapter": 230,
+    "adapter": 240,
     "preserve-only": 50,
-    "unknown": 210,
+    "unknown": 200,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 380,
-    "proposed": 380,
-    "unit-tested": 240
+    "implemented": 360,
+    "proposed": 370,
+    "unit-tested": 270
   },
   "contracts": [
     {
@@ -297,6 +297,14 @@
       "verified": false
     },
     {
+      "id": "PPTX-231",
+      "title": "발표자 노트 생성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-235",
       "title": "노트 인쇄",
       "priority": "P1",
@@ -397,6 +405,22 @@
       "title": "산술 연산",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-080",
+      "title": "이름 정의 참조",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-100",
+      "title": "이름 관리자",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
@@ -556,6 +580,14 @@
       "id": "XLSX-386",
       "title": "부분합 생성",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-391",
+      "title": "셀 메모 삽입",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

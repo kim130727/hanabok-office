@@ -1,0 +1,29 @@
+{
+  "id": "XLSX-100",
+  "title": "이름 관리자",
+  "scope": "데이터·보기 도구에서 활성 시트 데이터 범위를 이름 정의(데이터범위)로 원클릭 등록",
+  "out_of_scope": ["전체 이름 목록 일괄 수정/삭제 대화상자"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML Defined Name Management"
+    }
+  ],
+  "input": { "name": "string" },
+  "require": ["valid_worksheet", "edit_permission"],
+  "behavior": ["compute active sheet bounds $A$1:$<lastCol>$<lastRow> and add definedName"],
+  "ensure": ["definedName_references_active_sheet_bounds"],
+  "failures": { "invalid_chars_in_name": "replace_with_underscore" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve definedNames" },
+  "tests": ["xlsxTransform_defines_named_range_and_sets_cell_note"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

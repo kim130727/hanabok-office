@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-080",
+  "title": "이름 정의 참조",
+  "scope": "워크북 수준 이름 정의(<definedNames>/<definedName>)를 생성·직렬화해 수식에서 이름 참조 지원",
+  "out_of_scope": ["시트 로컬 스코프 이름 충돌 편집 UI"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.2.5 definedName",
+      "qnames": ["definedNames", "definedName"],
+      "parts": ["xl/workbook.xml"]
+    }
+  ],
+  "input": { "name": "string", "range": "optional absolute A1 range" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["sanitize identifier", "register definedName in xl/workbook.xml"],
+  "ensure": ["workbook_xml_contains_definedName", "opc_integrity_passes"],
+  "failures": { "empty_name": "fallback_to_default_name" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve definedNames" },
+  "tests": ["xlsxTransform_defines_named_range_and_sets_cell_note"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

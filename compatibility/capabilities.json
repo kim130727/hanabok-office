@@ -26,15 +26,15 @@
     "byCapability": {
       "native": 430,
       "extend-engine": 50,
-      "adapter": 230,
+      "adapter": 240,
       "preserve-only": 50,
-      "unknown": 210,
+      "unknown": 200,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 380,
-      "proposed": 380,
-      "unit-tested": 240
+      "implemented": 360,
+      "proposed": 370,
+      "unit-tested": 270
     }
   },
   "groups": [
@@ -1547,7 +1547,7 @@
       "ooxmlHints": "f,definedNames,calcPr",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1558,9 +1558,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "src/components/SpreadsheetPanel.tsx"
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "기본 수식 문법·셀/범위 참조 지원, 함수별 정확도는 차등 테스트 필요"
+        "notes": "기본 수식 문법·셀/범위 참조 및 이름 정의(<definedNames>, XLSX-080) 지원"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1633,7 +1634,7 @@
       "ooxmlHints": "f,definedNames; 편집 동작 비교",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1644,9 +1645,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "src/components/SpreadsheetPanel.tsx"
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "11종 한국어 수식 도우미 팝오버 제공, 인라인 자동완성은 추가 확장 대상"
+        "notes": "11종 한국어 수식 도우미 팝오버 및 이름 정의(데이터범위, XLSX-100) 지원"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2861,7 +2863,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "RFC 4180 CSV 가져오기 및 한글 Excel 호환 UTF-8 BOM CSV 내보내기 구현"
+        "notes": "RFC 4180 CSV/TSV 가져오기, 공백 정리·빈 행 제거 및 한글 Excel 호환 UTF-8 BOM CSV 내보내기 구현"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2931,19 +2933,21 @@
       ],
       "ooxmlHints": "drawing,comments,threadedComments,hyperlinks",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "셀 메모 삽입/삭제(xl/comments1.xml, XLSX-391) 구현 및 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

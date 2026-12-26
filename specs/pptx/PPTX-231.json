@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-231",
+  "title": "발표자 노트 생성",
+  "scope": "BetterOffice setSlideNotes 기반 슬라이드별 발표자 노트 작성·저장 및 발표 대본/예상 시간 집계",
+  "out_of_scope": ["노트 마스터 배경 그래픽 편집(PPTX-234)"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.26 notes",
+      "qnames": ["p:notes", "a:p", "a:t"],
+      "parts": ["ppt/notesSlides/notesSlide*.xml"]
+    }
+  ],
+  "input": { "slideId": "string", "noteText": "string" },
+  "require": ["valid_slide_selected", "edit_permission"],
+  "behavior": ["persist note via handle.setSlideNotes", "display in Presenter View and export in speaker script"],
+  "ensure": ["notes_preserved_in_notesSlide_xml", "deck_stats_estimates_presentation_minutes"],
+  "failures": { "readonly_mode": "notes_panel_readonly" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve ppt/notesSlides/*" },
+  "tests": ["pptxOutline_computePptxDeckStats_estimates_words_and_minutes"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/PptxEditorPanel.tsx", "src/adapters/office/pptxOutline.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

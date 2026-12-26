@@ -65,6 +65,9 @@
 - **XLSX 그룹별 SUMIF/COUNTIF 요약 시트 및 시트 탭 색상 (`XLSX-029/121/386`, `DOCX-161`)**:
   - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 선택 열 기준으로 `건수(COUNTIF)`·`합계(SUMIF)`·`평균(AVERAGEIF)`·`총합계(SUM)`를 자동 집계하는 **`그룹 요약 시트`** 생성 및 **`네이비 탭 색`**(`tabColor`) 지정 추가.
   - 계약 4건 추가(총 **65건**, 구현률 **62.0%** · `unit-tested` **240**) 및 자동 테스트 **43건** 통과.
+- **XLSX 이름 정의·셀 메모·강조 해제 및 PPTX 발표 예상 시간 (`XLSX-080/100/391`, `PPTX-231`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts) & [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): 워크북 이름 정의(`definedNames`), 셀 메모 삽입(`xl/comments1.xml`), 조건부 서식 `강조 해제` 버튼 추가.
+  - [pptxOutline.ts](../src/adapters/office/pptxOutline.ts) & [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): 슬라이드 전체 단어 수 및 발표 예상 시간(분)을 `개요` 팝오버 헤더에 표시, 계약 4건 추가(총 **69건**, 구현률 **63.0%** · `unit-tested` **270**) 및 자동 테스트 **45건** 통과.
 
 ### 미확인 사항 및 다음 작업
 

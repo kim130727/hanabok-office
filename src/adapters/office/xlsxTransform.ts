@@ -31,6 +31,8 @@ export type XlsxTransformAction =
   | { kind: "unhideAllRowsAndColumns" }
   | { kind: "sheetTabColor"; argb: string | null }
   | { kind: "createGroupSummarySheet"; groupCol?: number; valueCol?: number }
+  | { kind: "defineNamedRange"; name: string; range?: string }
+  | { kind: "setCellNote"; cellRef: string; note: string | null }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -435,6 +437,19 @@ export async function transformXlsxWorkbook(
       tot.getCell(4).numFmt = "#,##0";
     }
     summaryWs.columns = [{ width: 20 }, { width: 12 }, { width: 18 }, { width: 18 }];
+  } else if (action.kind === "defineNamedRange") {
+    const safeName = action.name.replace(/[^0-9A-Za-z가-힣_]/g, "_") || "데이터범위";
+    const lastCol = colIndexToLetter(Math.max(1, ws.columnCount || 5));
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    const ref = action.range ?? `'${ws.name.replace(/'/g, "''")}'!$A$1:$${lastCol}$${lastRow}`;
+    wb.definedNames.add(ref, safeName);
+  } else if (action.kind === "setCellNote") {
+    const cell = ws.getCell(action.cellRef);
+    if (action.note && action.note.trim().length > 0) {
+      cell.note = action.note;
+    } else {
+      delete (cell as { note?: unknown }).note;
+    }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {
       ...ws.pageSetup,

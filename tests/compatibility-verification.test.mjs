@@ -624,3 +624,29 @@ test("XLSX transform creates group summary sheet with SUMIF/COUNTIF/AVERAGEIF an
   );
   assert.equal(calc.ok, true, calc.failures.join("\n"));
 });
+
+test("XLSX transform defines named range and attaches cell comment note (XLSX-080/100/391)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const base = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+  const named = await transformXlsxWorkbook(base, { kind: "defineNamedRange", name: "총예산범위" });
+  const noted = await transformXlsxWorkbook(named, {
+    kind: "setCellNote",
+    cellRef: "B2",
+    note: "제직회 승인 예산 기준",
+  });
+  const rep = inspectOoxmlPackage(noted, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("xl/workbook.xml") ?? "", /definedName[^>]*name="총예산범위"/);
+  const commentPart = rep.partNames.find((n) => /^xl\/comments\d+\.xml$/i.test(n));
+  assert.ok(commentPart, "XLSX-391: expected xl/comments*.xml part");
+  assert.match(rep.readPartText(commentPart) ?? "", /제직회 승인 예산 기준/);
+});
+
+test("PPTX deck stats computes slide count, words, and estimated minutes (PPTX-231)", async () => {
+  const { computePptxDeckStats } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const pptxBuf = fs.readFileSync(path.join(ROOT, "fixtures", "pptx", "worship-slides.pptx"));
+  const stats = await computePptxDeckStats(new Uint8Array(pptxBuf));
+  assert.equal(stats.slideCount, 2);
+  assert.ok(stats.totalWords >= 5);
+  assert.ok(stats.estimatedMinutes >= 2);
+});

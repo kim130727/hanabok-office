@@ -289,3 +289,24 @@ export async function auditPptxAltText(pptxBytes: Uint8Array): Promise<PptxAltTe
   issues.sort((a, b) => a.slideNumber - b.slideNumber);
   return { totalImages, missingAltCount: issues.length, issues };
 }
+
+export interface PptxDeckStats {
+  slideCount: number;
+  totalWords: number;
+  estimatedMinutes: number;
+}
+
+/**
+ * 슬라이드 전체 단어 수 및 발표 예상 시간(분)을 계산한다.
+ */
+export async function computePptxDeckStats(pptxBytes: Uint8Array): Promise<PptxDeckStats> {
+  const outline = await extractPptxOutline(pptxBytes);
+  let totalWords = 0;
+  for (const item of outline) {
+    for (const t of item.texts) {
+      totalWords += t.trim().split(/\s+/).filter(Boolean).length;
+    }
+  }
+  const estimatedMinutes = outline.length === 0 ? 0 : Math.max(outline.length, Math.ceil(totalWords / 120));
+  return { slideCount: outline.length, totalWords, estimatedMinutes };
+}

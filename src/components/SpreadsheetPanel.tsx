@@ -560,6 +560,20 @@ export default function SpreadsheetPanel({
                     >
                       네이비 탭 색
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "defineNamedRange", name: "데이터범위" }, "이름 정의(데이터범위)")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      이름 정의
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleTransformSheet({ kind: "conditionalHighlight", rule: "clear" }, "조건부 서식 해제")}
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100"
+                    >
+                      강조 해제
+                    </button>
                   </div>
                 </div>
                 <div className="space-y-1">

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 65건
-- **기능 구현률 (참고 지표)**: 62% (620 / 1000)
+- **상세 계약(Contract) 작성 수**: 69건
+- **기능 구현률 (참고 지표)**: 63% (630 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `native` | 430 | 43.0% |
-| `adapter` | 230 | 23.0% |
-| `unknown` | 210 | 21.0% |
+| `adapter` | 240 | 24.0% |
+| `unknown` | 200 | 20.0% |
 | `extend-engine` | 50 | 5.0% |
 | `preserve-only` | 50 | 5.0% |
 | `unsupported` | 30 | 3.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `implemented` | 380 | 38.0% |
-| `proposed` | 380 | 38.0% |
-| `unit-tested` | 240 | 24.0% |
+| `proposed` | 370 | 37.0% |
+| `implemented` | 360 | 36.0% |
+| `unit-tested` | 270 | 27.0% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -71,6 +71,7 @@
 | `PPTX-051` | 사각형 | P1 | `native` | `unit-tested` | No |
 | `PPTX-091` | 글꼴 지정 | P0 | `native` | `unit-tested` | No |
 | `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
+| `PPTX-231` | 발표자 노트 생성 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-235` | 노트 인쇄 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-241` | 전체 슬라이드 PDF | P1 | `adapter` | `implemented` | No |
 | `PPTX-242` | 선택 슬라이드 PDF | P1 | `adapter` | `unit-tested` | No |
@@ -84,6 +85,8 @@
 | `XLSX-029` | 탭 색 지정 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-061` | 일반 형식 | P0 | `native` | `unit-tested` | No |
 | `XLSX-071` | 산술 연산 | P0 | `native` | `unit-tested` | No |
+| `XLSX-080` | 이름 정의 참조 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-100` | 이름 관리자 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-251` | 오름차순 정렬 | P0 | `adapter` | `unit-tested` | No |
@@ -104,3 +107,4 @@
 | `XLSX-376` | 공백 정리 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-378` | CSV 내보내기 | P1 | `adapter` | `unit-tested` | No |
 | `XLSX-386` | 부분합 생성 | P2 | `adapter` | `unit-tested` | No |
+| `XLSX-391` | 셀 메모 삽입 | P1 | `adapter` | `unit-tested` | No |
