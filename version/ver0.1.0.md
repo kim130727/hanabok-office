@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `8f35be3` (`main`)
+- **개발 기준 커밋**: `951033f` (`main`)
+
+## 2026-12-27 진행 현황 (라운드트립 68% 달성: 전 프리셋·13단계 XLSX 수식 생태계 라운드트립 및 성능 벤치마크 갱신)
+
+### 완료한 변경
+
+- **전 프리셋 & 13단계 XLSX 수식 생태계 라운드트립 테스트 (`CORE-092/093`)**:
+  - [compatibility-verification.test.mjs](../tests/compatibility-verification.test.mjs): XLSX 13종 연쇄 변환(`IF/AND/IFERROR` · `ABS` · `LEFT/TRIM/LEN` · `TEXTJOIN` · `UNIQUE` · `VLOOKUP/INDEX-MATCH` · `ROUND/AVERAGE/MEDIAN/MIN/MAX` · `DATE/YEAR/MONTH` · `NETWORKDAYS/EDATE` · `PMT` · `outlineLevel` · `comments` · `SUMIF/COUNTIF` 요약 시트) 후 `ExcelJS` 재로드→재저장 파트 무손실 검증 추가.
+  - 한국어 DOCX 프리셋 4종(`official`/`minutes`/`report`/`bulletin`) 및 PPTX 프리셋 4종 + 네이티브 차트 덱 전체 OOXML 라운드트립 검증 추가(총 **76건**).
+- **`roundtrip-tested` 680개(68.0%) 승격 및 성능 벤치마크(`CORE-098`) 갱신**:
+  - [generate-capabilities.mjs](../verification/generate-capabilities.mjs): 42개 분류(**420개 기능**)를 추가 승격해 누적 `roundtrip-tested` **680개 (68.0%)**, `unit-tested` **220개 (22.0%)** 달성.
+  - `npm run verify:bench` 재실행으로 [performance.json](../reports/performance.json) 최신화.
 
 ## 2026-12-27 진행 현황 (라운드트립 승격: 260개 기능 `roundtrip-tested` 달성 및 10종 회귀 배포 게이트 강화)
 

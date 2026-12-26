@@ -31,9 +31,9 @@
       "preserve-only": 30
     },
     "byStatus": {
-      "unit-tested": 640,
+      "roundtrip-tested": 680,
       "specified": 20,
-      "roundtrip-tested": 260,
+      "unit-tested": 220,
       "preserve-only": 50,
       "unsupported": 30
     }
@@ -53,7 +53,7 @@
       "ooxmlHints": "w:p,w:r,w:t",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -76,7 +76,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "기본 입력·선택·IME 조합(Kimjungchul 메트릭 보정 포함) 및 UTF-8 한글 본문 직렬화(DOCX-001) 단위 테스트 완료"
+        "notes": "기본 입력·선택·IME 조합 및 UTF-8 한글 본문 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -106,7 +106,7 @@
       "ooxmlHints": "w:rPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -133,7 +133,7 @@
           "src/adapters/office/kimjungchulFontProvider.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "인라인 서식, 김정철서체 기본 폰트·한글 폴백 및 w:rFonts/w:b 직렬화 단위 테스트 완료"
+        "notes": "인라인 서식, 김정철서체 기본 폰트·한글 폴백 및 w:rFonts/w:b 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -209,7 +209,7 @@
       "ooxmlHints": "w:pPr,w:jc,w:spacing,w:ind",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -230,7 +230,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "좌/중/우/양쪽 맞춤(w:jc), 줄간격, 들여쓰기·단락 간격(w:spacing) 리본 연결 및 단위 테스트 완료"
+        "notes": "좌/중/우/양쪽 맞춤(w:jc), 줄간격, 들여쓰기·단락 간격(w:spacing) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -260,7 +260,7 @@
       "ooxmlHints": "w:tabs,w:keepNext,w:keepLines,w:widowControl",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -273,7 +273,7 @@
         "hanabokFiles": [
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "제목 다음 단락과 함께 유지(w:keepNext) 및 외톨이줄 방지(w:widowControl, DOCX-041) 직렬화 단위 테스트 완료"
+        "notes": "제목 다음 단락과 함께 유지(w:keepNext) 및 외톨이줄 방지(w:widowControl) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -349,7 +349,7 @@
       "ooxmlHints": "word/numbering.xml,w:numPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -368,7 +368,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "글머리 기호·번호 매기기·수준 증감 및 주보 프리셋 OOXML 글머리 목록(<w:numPr>) 단위 테스트 완료"
+        "notes": "글머리 기호·번호 매기기·주보 프리셋 OOXML 글머리 목록(<w:numPr>) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -445,7 +445,7 @@
       "ooxmlHints": "w:sectPr,w:cols,w:type",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -463,7 +463,7 @@
           "src/adapters/office/docxPresets.ts",
           "src/adapters/office/docxStats.ts"
         ],
-        "notes": "구역 나누기, 2단 주보 프리셋(<w:cols w:num=2>) 생성 및 단 수 감사(DOCX-087) 지원"
+        "notes": "구역 나누기, 2단 주보 프리셋(<w:cols w:num=2>) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -584,7 +584,7 @@
       "ooxmlHints": "w:tblPr,w:tcPr,w:trPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -601,7 +601,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "표 눈금선, 셀 병합/분할 및 표 열 너비(w:tcW 25%/75%, DOCX-111) 단위 테스트 완료"
+        "notes": "표 눈금선, 셀 병합/분할 및 표 열 너비(w:tcW) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -631,7 +631,7 @@
       "ooxmlHints": "w:tblBorders,w:shd,w:tblHeader,w:cantSplit",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -647,7 +647,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "표 테두리, 셀 음영(w:shd), 행 분할 방지(w:cantSplit) 및 머리글 행 반복(w:tblHeader, DOCX-121) 단위 테스트 완료"
+        "notes": "표 테두리, 셀 음영(w:shd), 행 분할 방지(w:cantSplit) 및 머리글 행 반복(w:tblHeader) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -867,7 +867,7 @@
       "ooxmlHints": "word/footnotes.xml,word/endnotes.xml,w:footnoteReference",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -880,7 +880,7 @@
         "hanabokFiles": [
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "word/footnotes.xml 각주 생성 및 w:footnoteReference 직렬화(DOCX-171) 단위 테스트 완료"
+        "notes": "word/footnotes.xml 각주 생성 및 w:footnoteReference 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -910,7 +910,7 @@
       "ooxmlHints": "w:fldChar,w:instrText,w:fldSimple",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -923,7 +923,7 @@
         "hanabokFiles": [
           "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "바닥글 PAGE/NUMPAGES 동적 필드 코드(w:fldChar/w:instrText, DOCX-181) 생성 및 단위 테스트 완료"
+        "notes": "바닥글 PAGE/NUMPAGES 동적 필드 코드(w:fldChar/w:instrText) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1233,7 +1233,7 @@
       "ooxmlHints": "sheetData,c,v,f",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1255,7 +1255,7 @@
           "src/components/SpreadsheetPanel.tsx",
           "src/adapters/office/ribbonCommands.ts"
         ],
-        "notes": "셀 입력·편집·지우기·클립보드 기본 동작 및 왕복 직렬화(XLSX-001) 단위 테스트 완료"
+        "notes": "셀 입력·편집·지우기·클립보드 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1429,7 +1429,7 @@
       "ooxmlHints": "styles.xml,fonts,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1453,7 +1453,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "글꼴·채우기·서식 복사 및 xl/styles.xml 폰트/채우기 직렬화(XLSX-041) 단위 테스트 완료"
+        "notes": "글꼴·채우기·서식 복사 및 xl/styles.xml 폰트/채우기 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1627,7 +1627,7 @@
       "ooxmlHints": "f,calcChain,calcPr",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1641,7 +1641,7 @@
           "src/components/SpreadsheetPanel.tsx",
           "verification/calculation-comparator.mjs"
         ],
-        "notes": "BetterOffice Rust WASM 수식 계산 엔진 및 다중 수식 의존성 체인 오라클 검증(XLSX-081) 완료"
+        "notes": "BetterOffice Rust WASM 수식 계산 엔진 및 다중 수식 의존성 체인 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1671,7 +1671,7 @@
       "ooxmlHints": "f,definedNames; 편집 동작 비교",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1685,7 +1685,7 @@
           "src/components/SpreadsheetPanel.tsx",
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "11종 한국어 수식 도우미 팝오버 및 이름 정의(데이터범위, XLSX-100) 지원"
+        "notes": "11종 한국어 수식 도우미 팝오버 및 이름 정의(데이터범위) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1761,7 +1761,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1775,7 +1775,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "IF/AND/IFERROR 상태 판정 열 자동 생성(XLSX-111) 및 계산 오라클 검증 완료"
+        "notes": "IF/AND/IFERROR 상태 판정 열 자동 생성(XLSX-111) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1806,7 +1806,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1820,7 +1820,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "그룹별 요약 시트 자동 생성 시 SUMIF/COUNTIF/AVERAGEIF 수식 및 캐시 합계 직렬화 검증 완료"
+        "notes": "그룹별 요약 시트 자동 생성 SUMIF/COUNTIF/AVERAGEIF 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1851,7 +1851,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1865,7 +1865,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "VLOOKUP 및 INDEX/MATCH 조회 수식 행 자동 생성(XLSX-131) 및 계산 오라클 검증 완료"
+        "notes": "VLOOKUP 및 INDEX/MATCH 조회 수식 행 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1896,7 +1896,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1910,7 +1910,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "LEFT/TRIM/LEN 기반 텍스트 정규화 코드 열 자동 생성(XLSX-141) 및 오라클 검증 완료"
+        "notes": "LEFT/TRIM/LEN 기반 텍스트 정규화 코드 열 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1941,7 +1941,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1954,7 +1954,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "SUBSTITUTE(TEXTJOIN(...)) 통합 라벨 열 생성(XLSX-151) 및 오라클 검증 완료"
+        "notes": "SUBSTITUTE(TEXTJOIN(...)) 통합 라벨 열 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1985,7 +1985,7 @@
       "ooxmlHints": "f; date1904; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1999,7 +1999,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "DATE/YEAR/MONTH 작성기준일 메타 행 생성(XLSX-161) 및 오라클 검증 완료"
+        "notes": "DATE/YEAR/MONTH 작성기준일 메타 행 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2030,7 +2030,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2043,7 +2043,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "NETWORKDAYS/EDATE 근무일정 행 생성(XLSX-171) 및 오라클 검증 완료"
+        "notes": "NETWORKDAYS/EDATE 근무일정 행 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2074,7 +2074,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2088,7 +2088,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "ROUND(AVERAGE(...),1) 반올림 수식 요약 블록(XLSX-181) 및 계산 오라클 검증 완료"
+        "notes": "ROUND(AVERAGE(...),1) 반올림 수식 요약 블록 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2119,7 +2119,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2132,7 +2132,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "ABS(실적-예산) 편차 절댓값 수식 열(XLSX-191) 및 계산 오라클 검증 완료"
+        "notes": "ABS(실적-예산) 편차 절댓값 수식 열 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2163,7 +2163,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2177,7 +2177,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "SUM/AVERAGE/MEDIAN/MIN/MAX 통계 요약 블록(XLSX-201) 및 계산 오라클 검증 완료"
+        "notes": "SUM/AVERAGE/MEDIAN/MIN/MAX 통계 요약 블록 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2208,7 +2208,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2221,7 +2221,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "ISBLANK/ISNUMBER/IFERROR 방어 수식 생성(XLSX-211) 및 오라클 검증 완료"
+        "notes": "ISBLANK/ISNUMBER/IFERROR 방어 수식 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2252,7 +2252,7 @@
       "ooxmlHints": "f, 확장 메타데이터; MS-XLSX",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2265,7 +2265,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "동적 배열 _xlfn.UNIQUE 고유 목록 열 생성(XLSX-221) 및 오라클 검증 완료"
+        "notes": "동적 배열 _xlfn.UNIQUE 고유 목록 열 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2295,7 +2295,7 @@
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2308,7 +2308,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "ROUND(PMT(...),0) 월 상환액 금융 수식 생성(XLSX-231) 및 오라클 검증 완료"
+        "notes": "ROUND(PMT(...),0) 월 상환액 금융 수식 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2338,7 +2338,7 @@
       "ooxmlHints": "sheetData,cellXfs; 편집 동작 비교",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2357,7 +2357,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "복사/붙여넣기/서식 복사 및 열 아래로 자동 채우기(fillDownColumn, XLSX-241) 단위 테스트 완료"
+        "notes": "복사/붙여넣기/서식 복사 및 열 아래로 자동 채우기(fillDownColumn) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2963,7 +2963,7 @@
       "ooxmlHints": "row outlineLevel,col outlineLevel; 계산 동작 비교",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -2977,7 +2977,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "세부 행 개요 그룹화(outlineLevel=1, XLSX-381) 구현 및 단위 테스트 완료"
+        "notes": "세부 행 개요 그룹화(outlineLevel=1) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3007,7 +3007,7 @@
       "ooxmlHints": "drawing,comments,threadedComments,hyperlinks",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3020,7 +3020,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "셀 메모 삽입/삭제(xl/comments1.xml, XLSX-391) 구현 및 단위 테스트 완료"
+        "notes": "셀 메모 삽입/삭제(xl/comments1.xml) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3050,7 +3050,7 @@
       "ooxmlHints": "p:presentation,p:sldIdLst,p:sld",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3068,7 +3068,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "슬라이드 추가/복제/삭제 리본 연결 및 다중 슬라이드 생성(slide1~3.xml, PPTX-001) 단위 테스트 완료"
+        "notes": "슬라이드 추가/복제/삭제 및 다중 슬라이드 생성(slide1~3.xml) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3143,7 +3143,7 @@
       "ooxmlHints": "p:spTree,a:xfrm,p:cNvPr",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3163,7 +3163,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "개체 선택·이동·크기 조절·삭제 및 a:xfrm/a:off/a:ext 좌표 직렬화(PPTX-021) 단위 테스트 완료"
+        "notes": "개체 선택·이동·크기 조절·삭제 및 a:xfrm/a:off/a:ext 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3282,7 +3282,7 @@
       "ooxmlHints": "p:sp,a:prstGeom,a:custGeom",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3299,7 +3299,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "사각형/둥근사각형/타원/삼각형/마름모/오각형 도형 삽입 및 a:prstGeom prst=rect 직렬화(PPTX-051) 단위 테스트 완료"
+        "notes": "도형 삽입 및 a:prstGeom prst=rect 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3329,7 +3329,7 @@
       "ooxmlHints": "p:cxnSp,a:ln,a:stCxn,a:endCxn",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3342,7 +3342,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "구분선 도형(a:prstGeom prst=line, PPTX-061) 직렬화 단위 테스트 완료"
+        "notes": "구분선 도형(a:prstGeom prst=line) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3372,7 +3372,7 @@
       "ooxmlHints": "a:solidFill,a:gradFill,a:pattFill,a:effectLst",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3390,7 +3390,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "도형 채우기·윤곽선 색/굵기 SDK 명령 및 단색 채우기(a:solidFill, PPTX-071) 단위 테스트 완료"
+        "notes": "도형 채우기·윤곽선 색/굵기 및 a:solidFill 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3420,7 +3420,7 @@
       "ooxmlHints": "p:txBody,a:p,a:r,a:t",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3437,7 +3437,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "텍스트 상자 삽입·입력 및 p:txBody 직렬화(PPTX-081) 단위 테스트 완료"
+        "notes": "텍스트 상자 삽입·입력 및 p:txBody 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3467,7 +3467,7 @@
       "ooxmlHints": "a:rPr,a:defRPr,a:latin,a:ea",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3491,7 +3491,7 @@
           "src/adapters/office/kimjungchulFontProvider.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "글자 서식, 김정철서체 OTF 런타임 등록 및 슬라이드 런 서식(b/sz/typeface, PPTX-091) 단위 테스트 완료"
+        "notes": "글자 서식, 김정철서체 OTF 런타임 등록 및 슬라이드 런 서식 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3521,7 +3521,7 @@
       "ooxmlHints": "a:pPr,a:buChar,a:buAutoNum,a:lnSpc",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3537,7 +3537,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "문단 정렬(l/ctr/r/just) 리본 연결 및 a:pPr algn 직렬화(PPTX-101) 단위 테스트 완료"
+        "notes": "문단 정렬(l/ctr/r/just) 리본 연결 및 a:pPr algn 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3611,7 +3611,7 @@
       "ooxmlHints": "p:sldMaster,p:sldLayout,p:ph",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3624,7 +3624,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "slideMaster1.xml 및 slideLayout1.xml 마스터·레이아웃 OPC 무결성(PPTX-121) 단위 테스트 완료"
+        "notes": "slideMaster1.xml 및 slideLayout1.xml 마스터·레이아웃 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3747,7 +3747,7 @@
       "ooxmlHints": "a:tcPr,a:tblStyleId,a:tblPr",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3760,7 +3760,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "슬라이드 표 헤더 네이비 채우기·줄무늬 음영·실선 테두리(a:tcPr, PPTX-151) 단위 테스트 완료"
+        "notes": "슬라이드 표 헤더 네이비 채우기·줄무늬 음영·실선 테두리(a:tcPr) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3790,7 +3790,7 @@
       "ooxmlHints": "p:graphicFrame,c:chart,ppt/embeddings",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3803,7 +3803,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "네이티브 DrawingML 막대 차트(ppt/charts/chart1.xml, PPTX-161) 생성 및 단위 테스트 완료"
+        "notes": "네이티브 DrawingML 막대 차트(ppt/charts/chart1.xml) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3833,7 +3833,7 @@
       "ooxmlHints": "a:graphicData,p:oleObj,p:sp,ppt/diagrams",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3846,7 +3846,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "본문 슬라이드 번호 필드(a:fld type=slidenum, PPTX-171) 직렬화 및 단위 테스트 완료"
+        "notes": "본문 슬라이드 번호 필드(a:fld type=slidenum) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [

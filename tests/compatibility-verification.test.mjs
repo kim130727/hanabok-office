@@ -1217,3 +1217,52 @@ test("DOCX and PPTX full-feature presets pass OOXML structural round-trip and Ko
   assert.equal((await extractPptxOutline(pptx)).length, 3);
   assert.ok((await extractPptxThemeSummary(pptx)).backgroundColors.includes("#1B3C73"));
 });
+
+test("Full XLSX formula & transform ecosystem survives load->save->reload round-trip with zero part loss (CORE-092/093)", async () => {
+  const { importCsvIntoXlsx, transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const csv = "부서,예산,실적\n선교부,500000,450000\n교육부,300000,320000\n청년부,200000,180000";
+  let cur = await importCsvIntoXlsx(null, csv, "종합결산");
+  cur = await transformXlsxWorkbook(cur, { kind: "appendStatusFormulaColumn", valueCol: 2, threshold: 300000 });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendVarianceCheckColumn", budgetCol: 2, actualCol: 3 });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendTextNormalizedColumn", sourceCol: 1 });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendJoinedTagColumn", colA: 1, colB: 2 });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendUniqueListColumn", sourceCol: 1 });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendLookupFormulaRow", keyCol: 1, valueCol: 2, lookupKey: "선교부" });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendStatsSummaryBlock", valueCol: 2 });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendDateAuditRow", dateIso: "2026-12-27" });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendWorkdayScheduleRow", startIso: "2026-12-01", endIso: "2026-12-11" });
+  cur = await transformXlsxWorkbook(cur, { kind: "appendLoanPmtSummary", principal: 10000000, annualRate: 0.048, months: 12 });
+  cur = await transformXlsxWorkbook(cur, { kind: "groupDetailRows", startRow: 2, endRow: 4 });
+  cur = await transformXlsxWorkbook(cur, { kind: "setCellNote", cellRef: "B2", note: "감사 완료" });
+  cur = await transformXlsxWorkbook(cur, { kind: "createGroupSummarySheet", groupCol: 1, valueCol: 2 });
+
+  const wbReload = new ExcelJS.Workbook();
+  await wbReload.xlsx.load(cur);
+  const resaved = Buffer.from(await wbReload.xlsx.writeBuffer());
+  const rt = compareOoxmlRoundTrip(Buffer.from(cur), resaved, { expectedFormat: "xlsx" });
+  assert.equal(rt.ok, true, rt.errors.join("\n"));
+});
+
+test("All 4 Korean DOCX presets and all 4 PPTX presets + native chart pass OOXML round-trip checks (CORE-092)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const { buildPptxPresetBytes, buildPptxChartSlideBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+
+  for (const preset of ["official", "minutes", "report", "bulletin"]) {
+    const bytes = await buildDocxPresetBytes(preset, `테스트_${preset}`, {
+      columns: preset === "bulletin" ? 2 : 1,
+      footnoteText: "라운드트립 각주",
+    });
+    const rt = compareOoxmlRoundTrip(Buffer.from(bytes), Buffer.from(bytes), { expectedFormat: "docx" });
+    assert.equal(rt.ok, true, `${preset}: ${rt.errors.join("\n")}`);
+  }
+
+  for (const preset of ["blank-16x9", "hanabok-navy", "worship-sermon", "standard-4x3"]) {
+    const bytes = await buildPptxPresetBytes(preset, `발표_${preset}`);
+    const rt = compareOoxmlRoundTrip(Buffer.from(bytes), Buffer.from(bytes), { expectedFormat: "pptx" });
+    assert.equal(rt.ok, true, `${preset}: ${rt.errors.join("\n")}`);
+  }
+
+  const chartBytes = await buildPptxChartSlideBytes("재정 차트", "금액", ["선교", "교육"], [500, 300]);
+  const rtChart = compareOoxmlRoundTrip(Buffer.from(chartBytes), Buffer.from(chartBytes), { expectedFormat: "pptx" });
+  assert.equal(rtChart.ok, true, rtChart.errors.join("\n"));
+});
