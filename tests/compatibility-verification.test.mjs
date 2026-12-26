@@ -1450,3 +1450,19 @@ test("PPTX chart-report preset generates valid native OOXML bar chart deck via b
   assert.ok(chartPart, `expected ppt/charts/chart*.xml in ${JSON.stringify(rep.partNames)}`);
   assert.match(rep.readPartText(chartPart) ?? "", /<c:barChart>/);
 });
+
+test("MS Office-style RIBBON_TAB_LAYOUTS resolves 100% of labels to real officeCommands across DOCX/XLSX/PPTX", async () => {
+  const { officeCommands } = await importTsModule("src/adapters/office/ribbonCommands.ts");
+  const { RIBBON_TAB_LAYOUTS, buildActionLookup } = await importTsModule("src/adapters/office/ribbonLayouts.ts");
+  for (const [engine, tabs] of Object.entries(RIBBON_TAB_LAYOUTS)) {
+    const lookup = buildActionLookup(officeCommands[engine]);
+    assert.ok(tabs.length >= 4, `${engine}: expected at least 4 ribbon tabs`);
+    for (const tab of tabs) {
+      for (const grp of tab.groups) {
+        for (const label of grp.actionLabels) {
+          assert.ok(lookup.has(label), `${engine} > ${tab.label} > ${grp.title}: missing command "${label}"`);
+        }
+      }
+    }
+  }
+});
