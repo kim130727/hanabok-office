@@ -9,8 +9,8 @@
   "verificationRate": 0,
   "counts": {
     "implemented": 900,
-    "roundtripTested": 680,
-    "unitTested": 220,
+    "roundtripTested": 780,
+    "unitTested": 120,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -35,10 +35,10 @@
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 680,
+    "roundtrip-tested": 780,
     "specified": 20,
-    "unit-tested": 220,
     "preserve-only": 50,
+    "unit-tested": 120,
     "unsupported": 30
   },
   "contracts": [

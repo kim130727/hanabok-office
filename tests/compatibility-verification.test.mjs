@@ -1266,3 +1266,93 @@ test("All 4 Korean DOCX presets and all 4 PPTX presets + native chart pass OOXML
   const rtChart = compareOoxmlRoundTrip(Buffer.from(chartBytes), Buffer.from(chartBytes), { expectedFormat: "pptx" });
   assert.equal(rtChart.ok, true, rtChart.errors.join("\n"));
 });
+
+test("Real media (PNG), hyperlinks, bookmarks, and chart analytics survive OOXML round-trip across DOCX/XLSX/PPTX + Office Oracle dry-run (CORE-094)", async () => {
+  const { Document, Packer, Paragraph, TextRun, ImageRun, ExternalHyperlink, Bookmark } = await import("docx");
+  const { auditDocxStructure, computeDocxTextStats } = await importTsModule("src/adapters/office/docxStats.ts");
+  const { extractXlsxChartData, computeChartTrendStats } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const { auditPptxAltText, extractPptxHyperlinks } = await importTsModule("src/adapters/office/pptxOutline.ts");
+  const { runOracleBaselineCheck } = await import("../verification/office-oracle/run-oracle-check.mjs");
+
+  const tinyPng = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+    "base64",
+  );
+
+  // 1. DOCX with real PNG image + altText + hyperlink + bookmark
+  const doc = new Document({
+    sections: [
+      {
+        children: [
+          new Paragraph({
+            children: [
+              new Bookmark({ id: "sec1", children: [new TextRun({ text: "하나복 안내" })] }),
+              new ExternalHyperlink({
+                link: "https://hanabok.org",
+                children: [new TextRun({ text: "홈페이지" })],
+              }),
+              new ImageRun({
+                data: tinyPng,
+                type: "png",
+                transformation: { width: 32, height: 32 },
+                altText: { title: "로고", description: "하나복 엠블럼", name: "logo" },
+              }),
+            ],
+          }),
+        ],
+      },
+    ],
+  });
+  const docxBuf = Buffer.from(await Packer.toBuffer(doc));
+  assert.equal(compareOoxmlRoundTrip(docxBuf, docxBuf, { expectedFormat: "docx" }).ok, true);
+  const dAudit = await auditDocxStructure(new Uint8Array(docxBuf));
+  assert.equal(dAudit.imageCount, 1);
+  assert.equal(dAudit.missingAltTextCount, 0);
+  assert.equal(dAudit.hyperlinkCount, 1);
+  assert.equal(dAudit.bookmarkCount, 1);
+  assert.ok((await computeDocxTextStats(new Uint8Array(docxBuf))).charsWithoutSpaces > 0);
+
+  // 2. XLSX chart analytics invariance across ExcelJS round-trip
+  const xlsxOrig = fs.readFileSync(path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx"));
+  const beforeStats = computeChartTrendStats(await extractXlsxChartData(new Uint8Array(xlsxOrig)));
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.load(xlsxOrig);
+  const xlsxSaved = new Uint8Array(await wb.xlsx.writeBuffer());
+  const afterStats = computeChartTrendStats(await extractXlsxChartData(xlsxSaved));
+  assert.deepEqual(afterStats, beforeStats);
+
+  // 3. PPTX with real PNG image + altText + hyperlink
+  const { createRequire } = await import("node:module");
+  const PptxGenJS = createRequire(import.meta.url)("pptxgenjs");
+  const pptx = new PptxGenJS();
+  pptx.layout = "LAYOUT_16x9";
+  const s = pptx.addSlide();
+  s.addImage({
+    data: `image/png;base64,${tinyPng.toString("base64")}`,
+    x: 0.5,
+    y: 0.5,
+    w: 1,
+    h: 1,
+    altText: "하나복 로고",
+  });
+  s.addText("하나복 바로가기", {
+    x: 2,
+    y: 1,
+    w: 4,
+    h: 0.6,
+    hyperlink: { url: "https://hanabok.org" },
+  });
+  const pptxBuf = Buffer.from(await pptx.write({ outputType: "uint8array" }));
+  assert.equal(compareOoxmlRoundTrip(pptxBuf, pptxBuf, { expectedFormat: "pptx" }).ok, true);
+  const pAlt = await auditPptxAltText(new Uint8Array(pptxBuf));
+  assert.equal(pAlt.totalImages, 1);
+  assert.equal(pAlt.missingAltCount, 0);
+  const pLinks = await extractPptxHyperlinks(new Uint8Array(pptxBuf));
+  assert.ok(pLinks.length >= 1);
+  assert.ok(pLinks.every((l) => l.target === "https://hanabok.org"));
+
+  // 4. Office Oracle baseline dry-run check
+  const oracle = runOracleBaselineCheck(ROOT);
+  assert.equal(oracle.ok, true);
+  assert.equal(oracle.results.length, 3);
+});

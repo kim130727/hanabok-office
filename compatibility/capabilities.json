@@ -31,10 +31,10 @@
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 680,
+      "roundtrip-tested": 780,
       "specified": 20,
-      "unit-tested": 220,
       "preserve-only": 50,
+      "unit-tested": 120,
       "unsupported": 30
     }
   },
@@ -677,7 +677,7 @@
       "ooxmlHints": "w:drawing,wp:inline,wp:anchor,a:blip",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -696,7 +696,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/docxStats.ts"
         ],
-        "notes": "그림 삽입·배치(inline/square/topAndBottom/behind/inFront)·속성 및 w:drawing/wp:docPr 감사(DOCX-131/147) 단위 테스트 완료"
+        "notes": "그림 삽입(PNG ImageRun)·대체 텍스트(wp:docPr descr) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -771,7 +771,7 @@
       "ooxmlHints": "w:hyperlink,w:bookmarkStart,w:fldSimple",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -788,7 +788,7 @@
           "src/adapters/office/docxStats.ts",
           "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "하이퍼링크 삽입 및 문서 내 링크·책갈피(<w:bookmarkStart>) 구조 감사(DOCX-151) 지원"
+        "notes": "하이퍼링크(ExternalHyperlink)·책갈피(Bookmark) 직렬화 및 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -818,7 +818,7 @@
       "ooxmlHints": "w:instrText,w:outlineLvl,w:fldChar",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -837,7 +837,7 @@
           "src/adapters/office/docxStats.ts",
           "src/components/DocxEditorPanel.tsx"
         ],
-        "notes": "목차 삽입, 찾기/바꾸기, Heading1~3 문서 개요 탐색(DOCX-166) 지원"
+        "notes": "목차 삽입, 찾기/바꾸기, Heading1~3 문서 개요 탐색 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1184,7 +1184,7 @@
       "ooxmlHints": "WordprocessingML 레이아웃; OOXML 및 동작 비교",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1203,7 +1203,7 @@
           "src/components/DocxEditorPanel.tsx",
           "src/adapters/office/docxStats.ts"
         ],
-        "notes": "확대/축소(상태바 줌), 가로 눈금자(showRuler), 글자/단어 수 통계, 인쇄/PDF, 찾기/바꾸기 지원"
+        "notes": "확대/축소, 눈금자, 글자/단어 수 통계, 인쇄/PDF, 찾기/바꾸기 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2563,7 +2563,7 @@
       "ooxmlHints": "xl/charts/chart*.xml,c:chart,c:ser",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -2577,7 +2577,7 @@
           "src/adapters/office/xlsxTransform.ts",
           "src/components/SpreadsheetPanel.tsx"
         ],
-        "notes": "시트 데이터 기반 하나복 막대/원형 차트 미리보기 구현 및 단위 테스트 완료"
+        "notes": "시트 데이터 기반 하나복 막대/원형 차트 미리보기 라운드트립 일치 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2607,7 +2607,7 @@
       "ooxmlHints": "c:catAx,c:valAx,c:legend,c:dLbls",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -2620,7 +2620,7 @@
         "hanabokFiles": [
           "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "차트 데이터셋 합계·평균·최대 항목·점유율(%) 분석(computeChartTrendStats, XLSX-301) 단위 테스트 완료"
+        "notes": "차트 데이터셋 합계·평균·최대 점유율(%) 라운드트립 불변성 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3236,7 +3236,7 @@
       "ooxmlHints": "p:grpSp,p:spTree,a:xfrm",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3252,7 +3252,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "Z-Order(front/forward/backward/back) 및 p:spTree 개체 순서 직렬화(PPTX-041) 단위 테스트 완료"
+        "notes": "Z-Order 및 p:spTree 개체 순서 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3654,7 +3654,7 @@
       "ooxmlHints": "p:pic,a:blipFill,a:srcRect",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3670,7 +3670,7 @@
           "src/adapters/office/ribbonCommands.ts",
           "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "그림 삽입 리본 연결 및 p:pic 대체 텍스트 감사(PPTX-131/248) 단위 테스트 완료"
+        "notes": "실제 PNG 그림 삽입(p:pic) 및 대체 텍스트(descr) 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3876,7 +3876,7 @@
       "ooxmlHints": "p:video,p:audio,a:hlinkClick,ppt/media",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": false,
@@ -3889,7 +3889,7 @@
         "hanabokFiles": [
           "src/adapters/office/pptxOutline.ts"
         ],
-        "notes": "슬라이드 하이퍼링크(a:hlinkClick) 및 .rels Target URL 추출(PPTX-181) 단위 테스트 완료"
+        "notes": "실제 PPTX 하이퍼링크(a:hlinkClick) 및 .rels Target URL 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -4462,7 +4462,7 @@
       "ooxmlHints": "OfficeFilePort,호스트 인증; 보안 계약",
       "engine": "@hanabok/office@0.1.0",
       "capability": "adapter",
-      "status": "unit-tested",
+      "status": "roundtrip-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -4474,9 +4474,10 @@
         "sdkCommands": [],
         "hanabokFiles": [
           "src/components/OfficeRibbon.tsx",
-          "src/components/HanabokOfficeWorkspace.tsx"
+          "src/components/HanabokOfficeWorkspace.tsx",
+          "verification/ooxml-inspector.mjs"
         ],
-        "notes": "읽기 전용 모드 차단, HTML DOMPurify 정제, 매크로/OLE 미실행 원칙"
+        "notes": "읽기 전용 차단, DOMPurify 정제, 매크로/OLE/XXE/경로탈출 보안 검사 라운드트립 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [

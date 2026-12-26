@@ -30,8 +30,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 680 | 68.0% |
-| `unit-tested` | 220 | 22.0% |
+| `roundtrip-tested` | 780 | 78.0% |
+| `unit-tested` | 120 | 12.0% |
 | `preserve-only` | 50 | 5.0% |
 | `unsupported` | 30 | 3.0% |
 | `specified` | 20 | 2.0% |

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "specVersion": "v2.0",
+  "referenceOffice": {
+    "product": "Microsoft 365 Apps for Enterprise (Windows)",
+    "channel": "Current Channel",
+    "pinnedBuild": null,
+    "status": "pending-local-office-capture"
+  },
+  "fixtures": [
+    {
+      "id": "golden-docx",
+      "path": "fixtures/docx/korean-official-doc.docx",
+      "format": "docx",
+      "minParts": 15,
+      "minRelationships": 8
+    },
+    {
+      "id": "golden-xlsx",
+      "path": "fixtures/xlsx/budget-summary.xlsx",
+      "format": "xlsx",
+      "minParts": 14,
+      "minRelationships": 6,
+      "oracleCells": [
+        { "cell": "B5", "expectedFormula": "SUM(B2:B4)", "expectedValue": 6500000 },
+        { "cell": "C5", "expectedFormula": "SUM(C2:C4)", "expectedValue": 5850000 },
+        { "cell": "D5", "expectedFormula": "AVERAGE(B2:B4)", "expectedValue": 2166666.67, "tolerance": 0.01 }
+      ]
+    },
+    {
+      "id": "golden-pptx",
+      "path": "fixtures/pptx/worship-slides.pptx",
+      "format": "pptx",
+      "minParts": 35,
+      "minRelationships": 18
+    }
+  ]
+}

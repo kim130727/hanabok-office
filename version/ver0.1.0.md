@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `951033f` (`main`)
+- **개발 기준 커밋**: `ec3e845` (`main`)
+
+## 2026-12-27 진행 현황 (라운드트립 78% 달성 · Office Oracle 자동화 CLI 구축)
+
+### 완료한 변경
+
+- **Office Oracle 기준 검증 CLI (`CORE-094`) 구축**:
+  - [oracle-baseline.json](../verification/office-oracle/oracle-baseline.json) & [run-oracle-check.mjs](../verification/office-oracle/run-oracle-check.mjs) (`npm run verify:oracle`): MS Office 미설치 환경에서도 3종 황금 픽스처의 구조·보안·수식 오라클을 자동 검증하고 Windows Office 빌드 고정 시 `compatibility-verified` 승격 경로를 제공.
+- **실제 미디어(PNG)·하이퍼링크·책갈피·차트 불변성 라운드트립 테스트**:
+  - [compatibility-verification.test.mjs](../tests/compatibility-verification.test.mjs): 실제 PNG `ImageRun`·`ExternalHyperlink`·`Bookmark`가 포함된 DOCX, ExcelJS 재저장 전후 차트 추세 통계 불변성, 실제 PNG `addImage`+`altText`+`hyperlink`가 포함된 PPTX 라운드트립 검증 추가(총 **77건**).
+- **`roundtrip-tested` 780개(78.0%) 승격**:
+  - [generate-capabilities.mjs](../verification/generate-capabilities.mjs): 10개 분류(100개 기능: `DOCX-G14/16/17/25`, `XLSX-G30/31`, `PPTX-G05/14/19`, `CORE-G07`)를 `roundtrip-tested`로 추가 승격 (`roundtrip-tested` **780** · `unit-tested` **120**).
 
 ## 2026-12-27 진행 현황 (라운드트립 68% 달성: 전 프리셋·13단계 XLSX 수식 생태계 라운드트립 및 성능 벤치마크 갱신)
 
