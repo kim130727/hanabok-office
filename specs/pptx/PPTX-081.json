@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-081",
+  "title": "텍스트 상자 삽입 및 본문 직렬화 (p:sp / p:txBody)",
+  "scope": "슬라이드 내 텍스트 상자(<p:sp><p:txBody><a:p><a:r><a:t>) 생성·편집 리본 명령 및 OOXML 직렬화 검증",
+  "out_of_scope": ["3D 워드아트 텍스트 경로 변형"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §19.3.1.43 sp / §19.3.1.51 txBody",
+      "qnames": ["p:sp", "p:txBody", "a:t"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "preset": "worship-sermon" },
+  "require": ["valid_pptx_bytes"],
+  "behavior": ["serialize text shape with p:txBody and Korean UTF-8 runs"],
+  "ensure": ["slide_xml_contains_txBody_and_text", "opc_integrity_passes"],
+  "failures": { "empty_text": "preserve_valid_txBody" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve slide text boxes" },
+  "tests": ["pptx_serializes_txBody_and_paragraph_alignment"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

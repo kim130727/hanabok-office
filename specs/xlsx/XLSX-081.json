@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-081",
+  "title": "다중 수식 의존성 체인 계산 검증",
+  "scope": "선행 셀을 참조하는 연쇄 수식(C2=B2*0.1, D2=B2+C2)의 직렬화 및 계산 오라클 일치 검증",
+  "out_of_scope": ["순환 참조 반복 계산 설정 UI"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.3.1.40 f (Formula Dependency Chain)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "workbook": "chained formula cells" },
+  "require": ["valid_xlsx_bytes"],
+  "behavior": ["serialize multi-step dependent formulas and verify results via calculation comparator"],
+  "ensure": ["all_dependent_cells_match_oracle", "opc_integrity_passes"],
+  "failures": { "broken_formula": "reported_by_oracle_comparator" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve formula chain" },
+  "tests": ["xlsx_verifies_chained_formulas_variance_abs_and_font_styles"],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/components/SpreadsheetPanel.tsx", "verification/calculation-comparator.mjs"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

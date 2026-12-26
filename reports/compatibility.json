@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 87,
-  "implementationRate": 75,
+  "contractCount": 94,
+  "implementationRate": 76,
   "verificationRate": 0,
   "counts": {
-    "implemented": 750,
-    "unitTested": 570,
+    "implemented": 760,
+    "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 1000,
     "unsupported": 30,
@@ -29,15 +29,15 @@
   "byCapability": {
     "native": 410,
     "extend-engine": 50,
-    "adapter": 360,
+    "adapter": 370,
     "preserve-only": 50,
-    "unknown": 100,
+    "unknown": 90,
     "unsupported": 30
   },
   "byStatus": {
-    "implemented": 180,
-    "unit-tested": 570,
-    "proposed": 250
+    "implemented": 120,
+    "unit-tested": 640,
+    "proposed": 240
   },
   "contracts": [
     {
@@ -209,6 +209,22 @@
       "verified": false
     },
     {
+      "id": "DOCX-111",
+      "title": "표 열 너비 및 셀 레이아웃 (w:tcW)",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-121",
+      "title": "표 서식·셀 음영·머리글 행 반복 (w:shd / w:tblHeader / w:cantSplit)",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-131",
       "title": "그림 삽입",
       "priority": "P0",
@@ -313,8 +329,24 @@
       "verified": false
     },
     {
+      "id": "PPTX-081",
+      "title": "텍스트 상자 삽입 및 본문 직렬화 (p:sp / p:txBody)",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "PPTX-091",
       "title": "글꼴 지정",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-101",
+      "title": "슬라이드 문단 정렬 (a:pPr algn)",
       "priority": "P0",
       "capability": "native",
       "status": "unit-tested",
@@ -441,6 +473,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-041",
+      "title": "셀 글꼴 및 채우기 스타일 (xl/styles.xml)",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-051",
       "title": "셀 정렬·줄바꿈·테두리 및 보고서 표 서식",
       "priority": "P0",
@@ -469,6 +509,14 @@
       "title": "이름 정의 참조",
       "priority": "P0",
       "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-081",
+      "title": "다중 수식 의존성 체인 계산 검증",
+      "priority": "P0",
+      "capability": "native",
       "status": "unit-tested",
       "verified": false
     },
@@ -548,6 +596,14 @@
       "id": "XLSX-181",
       "title": "수학·반올림 함수 (ROUND)",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-191",
+      "title": "수학 함수 (ABS 예산·실적 편차 절댓값)",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

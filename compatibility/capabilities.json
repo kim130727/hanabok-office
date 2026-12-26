@@ -26,15 +26,15 @@
     "byCapability": {
       "native": 410,
       "extend-engine": 50,
-      "adapter": 360,
+      "adapter": 370,
       "preserve-only": 50,
-      "unknown": 100,
+      "unknown": 90,
       "unsupported": 30
     },
     "byStatus": {
-      "implemented": 180,
-      "unit-tested": 570,
-      "proposed": 250
+      "implemented": 120,
+      "unit-tested": 640,
+      "proposed": 240
     }
   },
   "groups": [
@@ -580,7 +580,7 @@
       "ooxmlHints": "w:tblPr,w:tcPr,w:trPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -594,9 +594,10 @@
           "tableGridlines"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "표 눈금선 및 셀 병합/분할 지원, 열 너비 수치 입력은 확장 필요"
+        "notes": "표 눈금선, 셀 병합/분할 및 표 열 너비(w:tcW 25%/75%, DOCX-111) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -626,7 +627,7 @@
       "ooxmlHints": "w:tblBorders,w:shd,w:tblHeader,w:cantSplit",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -639,9 +640,10 @@
           "tableAction"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/docxPresets.ts"
         ],
-        "notes": "표 테두리(borderAll/borderNone) 지원, 머리글 행 반복·음영 확장은 보강 필요"
+        "notes": "표 테두리, 셀 음영(w:shd), 행 분할 방지(w:cantSplit) 및 머리글 행 반복(w:tblHeader, DOCX-121) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1407,7 +1409,7 @@
       "ooxmlHints": "styles.xml,fonts,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1428,9 +1430,10 @@
           "paintFormat"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/xlsxTransform.ts"
         ],
-        "notes": "글꼴·채우기·서식 복사 지원"
+        "notes": "글꼴·채우기·서식 복사 및 xl/styles.xml 폰트/채우기 직렬화(XLSX-041) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -1604,7 +1607,7 @@
       "ooxmlHints": "f,calcChain,calcPr",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -1615,9 +1618,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "src/components/SpreadsheetPanel.tsx"
+          "src/components/SpreadsheetPanel.tsx",
+          "verification/calculation-comparator.mjs"
         ],
-        "notes": "BetterOffice Rust WASM 수식 계산 엔진 내장"
+        "notes": "BetterOffice Rust WASM 수식 계산 엔진 및 다중 수식 의존성 체인 오라클 검증(XLSX-081) 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -2094,19 +2098,21 @@
       ],
       "ooxmlHints": "f; Microsoft 함수 설명",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxTransform.ts"
+        ],
+        "notes": "ABS(실적-예산) 편차 절댓값 수식 열(XLSX-191) 및 계산 오라클 검증 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3381,7 +3387,7 @@
       "ooxmlHints": "p:txBody,a:p,a:r,a:t",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3395,9 +3401,10 @@
           "pasteAsPlainText"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "텍스트 상자 삽입 및 입력 지원"
+        "notes": "텍스트 상자 삽입·입력 및 p:txBody 직렬화(PPTX-081) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [
@@ -3481,7 +3488,7 @@
       "ooxmlHints": "a:pPr,a:buChar,a:buAutoNum,a:lnSpc",
       "engine": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x",
       "capability": "native",
-      "status": "implemented",
+      "status": "unit-tested",
       "axes": {
         "read": true,
         "edit": true,
@@ -3494,9 +3501,10 @@
           "alignment"
         ],
         "hanabokFiles": [
-          "src/adapters/office/ribbonCommands.ts"
+          "src/adapters/office/ribbonCommands.ts",
+          "src/adapters/office/pptxPresets.ts"
         ],
-        "notes": "문단 정렬(l/ctr/r/just) 리본 연결 완료"
+        "notes": "문단 정렬(l/ctr/r/just) 리본 연결 및 a:pPr algn 직렬화(PPTX-101) 단위 테스트 완료"
       },
       "featureCount": 10,
       "featureIds": [

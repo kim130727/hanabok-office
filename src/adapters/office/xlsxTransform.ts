@@ -43,6 +43,7 @@ export type XlsxTransformAction =
   | { kind: "appendLoanPmtSummary"; principal?: number; annualRate?: number; months?: number }
   | { kind: "applyReportTableStyle" }
   | { kind: "groupDetailRows"; startRow?: number; endRow?: number }
+  | { kind: "appendVarianceCheckColumn"; actualCol?: number; budgetCol?: number }
   | { kind: "pageSetup"; orientation: "landscape" | "portrait"; fitToWidth: 0 | 1 };
 
 function colIndexToLetter(index: number): string {
@@ -680,6 +681,28 @@ export async function transformXlsxWorkbook(
     const endRow = Math.max(startRow, action.endRow ?? Math.max(startRow, (ws.rowCount || startRow) - 1));
     for (let r = startRow; r <= endRow; r++) {
       ws.getRow(r).outlineLevel = 1;
+    }
+  } else if (action.kind === "appendVarianceCheckColumn") {
+    const budgetCol = Math.max(1, action.budgetCol ?? 2);
+    const actualCol = Math.max(1, action.actualCol ?? 3);
+    const targetCol = Math.max(budgetCol, actualCol, ws.columnCount || 3) + 1;
+    const bLetter = colIndexToLetter(budgetCol);
+    const aLetter = colIndexToLetter(actualCol);
+    const hdr = ws.getRow(1).getCell(targetCol);
+    hdr.value = "편차(절댓값)";
+    hdr.font = { name: "KimjungchulGothic", size: 11, bold: true };
+    const lastRow = Math.max(2, ws.rowCount || 2);
+    for (let r = 2; r <= lastRow; r++) {
+      const bVal = Number(comparableCellValue(ws.getRow(r).getCell(budgetCol).value)) || 0;
+      const aVal = Number(comparableCellValue(ws.getRow(r).getCell(actualCol).value)) || 0;
+      const diffAbs = Math.abs(aVal - bVal);
+      const cell = ws.getRow(r).getCell(targetCol);
+      cell.value = {
+        formula: `ABS(${aLetter}${r}-${bLetter}${r})`,
+        result: diffAbs,
+      };
+      cell.font = { name: "KimjungchulGothic", size: 11 };
+      cell.numFmt = "#,##0";
     }
   } else if (action.kind === "pageSetup") {
     ws.pageSetup = {

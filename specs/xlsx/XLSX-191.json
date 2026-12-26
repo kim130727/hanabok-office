@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-191",
+  "title": "수학 함수 (ABS 예산·실적 편차 절댓값)",
+  "scope": "예산 열과 실적 열의 차이 절댓값(ABS(C2-B2)) 수식 및 캐시 결과를 직렬화하고 계산 오라클로 검증",
+  "out_of_scope": ["삼각·쌍곡선 공학 함수 전체"],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/ko-kr/excel/excel-functions-by-category",
+      "clause": "ECMA-376 Part 1 §18.17.7 Math Functions (ABS)",
+      "qnames": ["c", "f", "v"],
+      "parts": ["xl/worksheets/sheet1.xml"]
+    }
+  ],
+  "input": { "budgetCol": "number", "actualCol": "number" },
+  "require": ["valid_xlsx_bytes", "edit_permission"],
+  "behavior": ["append ABS(actual-budget) formula and cached non-negative difference"],
+  "ensure": ["abs_variance_matches_oracle", "opc_integrity_passes"],
+  "failures": { "missing_number": "treat_as_zero" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve ABS formula" },
+  "tests": ["xlsx_verifies_chained_formulas_variance_abs_and_font_styles"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

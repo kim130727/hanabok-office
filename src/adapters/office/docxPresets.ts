@@ -55,6 +55,7 @@ export async function buildDocxPresetBytes(
     Table,
     TableRow,
     TableCell,
+    ShadingType,
     WidthType,
     AlignmentType,
   } = await import("docx");
@@ -87,16 +88,20 @@ export async function buildDocxPresetBytes(
       ],
     });
 
-  const kvRow = (label: string, value: string) =>
+  const kvRow = (label: string, value: string, isHeader = false) =>
     new TableRow({
+      cantSplit: true,
+      tableHeader: isHeader,
       children: [
         new TableCell({
           width: { size: 25, type: WidthType.PERCENTAGE },
+          shading: { type: ShadingType.CLEAR, fill: isHeader ? "1B3C73" : "F1F5F9" },
           children: [p(label, { bold: true, size: 20, spaceAfter: 40 })],
         }),
         new TableCell({
           width: { size: 75, type: WidthType.PERCENTAGE },
-          children: [p(value, { size: 20, spaceAfter: 40 })],
+          shading: isHeader ? { type: ShadingType.CLEAR, fill: "1B3C73" } : undefined,
+          children: [p(value, { bold: isHeader, size: 20, spaceAfter: 40 })],
         }),
       ],
     });
@@ -176,6 +181,7 @@ export async function buildDocxPresetBytes(
       new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         rows: [
+          kvRow("순서", "담당", true),
           kvRow("경배와 찬양", "찬양팀"),
           kvRow("대표 기도", ""),
           kvRow("성경 봉독", ""),

@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `af29150` (`main`)
+- **개발 기준 커밋**: `f351b12` (`main`)
+
+## 2026-12-27 진행 현황 (DOCX 표 헤더·음영·분할방지, XLSX 편차 ABS·연쇄 수식, PPTX 텍스트상자·정렬)
+
+### 완료한 변경
+
+- **DOCX 표 레이아웃·음영·머리글 행 반복 (`DOCX-111/121`)**:
+  - [docxPresets.ts](../src/adapters/office/docxPresets.ts): 프리셋 표에 `cantSplit: true` (페이지 분할 방지), `tableHeader: true` (`<w:tblHeader/>` 머리글 행 반복), 하나복 네이비(`#1B3C73`)·슬레이트(`#F1F5F9`) 셀 음영(`<w:shd>`) 및 열 너비(`w:tcW`) 직렬화 적용 및 단위 검증.
+- **XLSX 예산-실적 편차 절댓값(`ABS`)·연쇄 수식·스타일 검증 (`XLSX-041/081/191`)**:
+  - [xlsxTransform.ts](../src/adapters/office/xlsxTransform.ts): `appendVarianceCheckColumn` (`ABS(실적-예산)`) 구현 및 연쇄 수식 의존성 체인·`xl/styles.xml` 글꼴/채우기 오라클 검증 완료.
+- **PPTX 텍스트 상자(`p:txBody`)·문단 정렬(`a:pPr algn`) 검증 (`PPTX-081/101`)**:
+  - 예배 프리셋 슬라이드의 `<p:txBody>` 및 `<a:pPr algn="ctr">` 직렬화 단위 검증 완료.
+- **계약·현황·테스트 갱신**:
+  - 신규 계약 7건 추가(`DOCX-111`, `DOCX-121`, `XLSX-041`, `XLSX-081`, `XLSX-191`, `PPTX-081`, `PPTX-101` → 총 **94건**), `DOCX-G12`, `DOCX-G13`, `XLSX-G05`, `XLSX-G09`, `XLSX-G20`, `PPTX-G09`, `PPTX-G11` 7개 분류를 `unit-tested`로 승격(구현률 **76.0%** · `unit-tested` **640**), 자동 테스트 **62건** 및 배포 게이트 **7/7** 통과.
 
 ## 2026-12-27 진행 현황 (XLSX 보고서 표 서식·행 그룹화·5종 셀 타입, DOCX/PPTX 핵심 서식 단위 검증)
 

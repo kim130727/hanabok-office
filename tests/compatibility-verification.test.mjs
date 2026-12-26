@@ -906,3 +906,57 @@ test("PPTX multi-slide preset emits 3 slides with bold KimjungchulGothic run for
   assert.match(s1, /KimjungchulGothic/);
   assert.match(s1, /\bb="1"/);
 });
+
+test("DOCX bulletin table serializes cell widths, shading, cantSplit, and tblHeader (DOCX-111/121)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("bulletin", "주일 예배 주보");
+  const rep = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const xml = rep.readPartText("word/document.xml") ?? "";
+  assert.match(xml, /<w:tcW\b/);
+  assert.match(xml, /<w:cantSplit\b/);
+  assert.match(xml, /<w:tblHeader\b/);
+  assert.match(xml, /<w:shd\b[^>]*w:fill="1B3C73"/);
+});
+
+test("XLSX verifies chained formulas, ABS variance check column, and font/fill styles (XLSX-041/081/191)", async () => {
+  const { transformXlsxWorkbook } = await importTsModule("src/adapters/office/xlsxTransform.ts");
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("예산대비실적");
+  ws.addRow(["부서", "예산", "실적", "부가세", "총계"]);
+  ws.addRow([
+    "선교부",
+    500000,
+    420000,
+    { formula: "C2*0.1", result: 42000 },
+    { formula: "C2+D2", result: 462000 },
+  ]);
+  const base = new Uint8Array(await wb.xlsx.writeBuffer());
+  const withVar = await transformXlsxWorkbook(base, {
+    kind: "appendVarianceCheckColumn",
+    budgetCol: 2,
+    actualCol: 3,
+  });
+  const styled = await transformXlsxWorkbook(withVar, { kind: "applyReportTableStyle" });
+  const rep = inspectOoxmlPackage(styled, "xlsx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  assert.match(rep.readPartText("xl/worksheets/sheet1.xml") ?? "", /ABS\(C2-B2\)/);
+  assert.match(rep.readPartText("xl/styles.xml") ?? "", /KimjungchulGothic/);
+
+  const calc = compareXlsxCalculations(styled, [
+    { cell: "D2", expectedValue: 42000 },
+    { cell: "E2", expectedValue: 462000 },
+    { cell: "F2", expectedValue: 80000 },
+  ]);
+  assert.equal(calc.ok, true, calc.failures.join("\n"));
+});
+
+test("PPTX serializes text boxes (p:txBody) and paragraph alignment (a:pPr algn) (PPTX-081/101)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const deck = await buildPptxPresetBytes("worship-sermon", "주일 예배");
+  const rep = inspectOoxmlPackage(deck, "pptx");
+  assert.equal(rep.ok, true, rep.errors.join("\n"));
+  const s1 = rep.readPartText("ppt/slides/slide1.xml") ?? "";
+  assert.match(s1, /<p:txBody>/);
+  assert.match(s1, /<a:pPr\b[^>]*\balgn="ctr"/);
+});

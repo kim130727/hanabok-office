@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-041",
+  "title": "셀 글꼴 및 채우기 스타일 (xl/styles.xml)",
+  "scope": "김정철고딕 글꼴, 굵게, 글자색 및 하나복 네이비 채우기 색상을 xl/styles.xml에 직렬화하고 리본 명령과 연동",
+  "out_of_scope": ["그라데이션 2색 패턴 채우기 편집기"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "ECMA-376 Part 1 §18.8.22 font / §18.8.20 fill",
+      "qnames": ["font", "fill", "patternFill"],
+      "parts": ["xl/styles.xml"]
+    }
+  ],
+  "input": { "action": "applyReportTableStyle" },
+  "require": ["valid_xlsx_bytes"],
+  "behavior": ["serialize KimjungchulGothic font, bold flag, and solid patternFill in xl/styles.xml"],
+  "ensure": ["styles_xml_contains_font_and_fill", "opc_integrity_passes"],
+  "failures": { "unknown_font": "fallback_to_kimjungchul_gothic" },
+  "io": { "formats": [".xlsx"], "import": true, "export": true, "roundtrip": "preserve cell font and fill" },
+  "tests": ["xlsx_verifies_chained_formulas_variance_abs_and_font_styles"],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.4.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

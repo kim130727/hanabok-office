@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-121",
+  "title": "표 서식·셀 음영·머리글 행 반복 (w:shd / w:tblHeader / w:cantSplit)",
+  "scope": "표 헤더 행 반복(w:tblHeader), 페이지 분할 방지(w:cantSplit), 하나복 네이비·슬레이트 셀 음영(w:shd)을 OOXML에 직렬화",
+  "out_of_scope": ["Word 내장 표 스타일 갤러리 전체 60종"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.4.50 tblHeader / §17.4.6 cantSplit / §17.4.32 shd",
+      "qnames": ["w:tblHeader", "w:cantSplit", "w:shd"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "preset": "bulletin" },
+  "require": ["valid_docx_preset"],
+  "behavior": ["emit w:tblHeader on header row", "emit w:cantSplit on rows", "emit w:shd fill colors"],
+  "ensure": ["header_repeat_and_shading_present_in_xml", "opc_integrity_passes"],
+  "failures": { "missing_shading": "default_transparent_cell" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve table formatting and flow" },
+  "tests": ["docx_bulletin_table_serializes_widths_shading_cantSplit_and_tblHeader"],
+  "evidence": {
+    "engineVersion": "docx@9.x + @betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

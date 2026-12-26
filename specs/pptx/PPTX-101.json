@@ -1,0 +1,31 @@
+{
+  "id": "PPTX-101",
+  "title": "슬라이드 문단 정렬 (a:pPr algn)",
+  "scope": "슬라이드 텍스트 문단의 정렬 속성(<a:pPr algn=\"ctr\"|\"l\"|\"r\">) 직렬화 및 리본 정렬 명령 연동 검증",
+  "out_of_scope": ["다단계 커스텀 그림 글머리 기호"],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/presentation/overview",
+      "clause": "ECMA-376 Part 1 §21.1.2.2.7 pPr (algn)",
+      "qnames": ["a:pPr"],
+      "parts": ["ppt/slides/slide1.xml"]
+    }
+  ],
+  "input": { "preset": "worship-sermon" },
+  "require": ["valid_pptx_bytes"],
+  "behavior": ["serialize paragraph alignment attributes on slide text runs"],
+  "ensure": ["slide_xml_contains_pPr_alignment", "opc_integrity_passes"],
+  "failures": { "omitted_align": "default_left_alignment" },
+  "io": { "formats": [".pptx"], "import": true, "export": true, "roundtrip": "preserve paragraph alignment" },
+  "tests": ["pptx_serializes_txBody_and_paragraph_alignment"],
+  "evidence": {
+    "engineVersion": "@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/pptxPresets.ts", "src/adapters/office/ribbonCommands.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}
