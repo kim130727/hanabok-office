@@ -117,3 +117,120 @@ export async function transformXlsxWorkbook(
   const out = await wb.xlsx.writeBuffer();
   return new Uint8Array(out);
 }
+
+/**
+ * RFC 4180 호환 CSV 파서 (XLSX-371).
+ * UTF-8 BOM 제거, 따옴표 이스케이프("") 및 필드 내 쉼표·줄바꿈을 안전하게 처리한다.
+ */
+export function parseCsvRows(csvText: string): string[][] {
+  const text = csvText.replace(/^\uFEFF/, "");
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\r" || ch === "\n") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function escapeCsvField(value: unknown): string {
+  const str = comparableCellValue(value);
+  const text = String(str);
+  if (/[",\r\n]/.test(text)) {
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+  return text;
+}
+
+/**
+ * XLSX 워크북의 지정 시트를 UTF-8 BOM 포함 CSV 문자열로 내보낸다 (XLSX-378).
+ */
+export async function exportXlsxSheetToCsv(bytes: Uint8Array, sheetIndex = 0): Promise<string> {
+  const ExcelJS = (await import("exceljs")).default;
+  const wb = new ExcelJS.Workbook();
+  const input = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  await wb.xlsx.load(input as ArrayBuffer);
+  const ws = wb.worksheets[sheetIndex] ?? wb.worksheets[0];
+  if (!ws) return "\uFEFF";
+
+  const lines: string[] = [];
+  const colCount = Math.max(1, ws.columnCount);
+  for (let r = 1; r <= ws.rowCount; r++) {
+    const row = ws.getRow(r);
+    const cells: string[] = [];
+    for (let c = 1; c <= colCount; c++) {
+      cells.push(escapeCsvField(row.getCell(c).value));
+    }
+    lines.push(cells.join(","));
+  }
+  return "\uFEFF" + lines.join("\r\n");
+}
+
+/**
+ * CSV 텍스트를 신규 시트로 추가하거나 새 XLSX 워크북으로 변환한다 (XLSX-371).
+ */
+export async function importCsvIntoXlsx(
+  existingBytes: Uint8Array | null,
+  csvText: string,
+  sheetName = "CSV_가져오기",
+): Promise<Uint8Array> {
+  const ExcelJS = (await import("exceljs")).default;
+  const wb = new ExcelJS.Workbook();
+  if (existingBytes && existingBytes.byteLength > 0) {
+    const input = existingBytes.buffer.slice(existingBytes.byteOffset, existingBytes.byteOffset + existingBytes.byteLength);
+    await wb.xlsx.load(input as ArrayBuffer);
+  }
+
+  let safeName = sheetName.replace(/[:\\/?*[\]]/g, "_").slice(0, 28) || "CSV";
+  let suffix = 1;
+  while (wb.getWorksheet(safeName)) {
+    safeName = `${sheetName.slice(0, 24)}_${suffix++}`;
+  }
+
+  const ws = wb.addWorksheet(safeName, {
+    views: [{ state: "frozen", ySplit: 1 }],
+  });
+  const rows = parseCsvRows(csvText);
+  for (let i = 0; i < rows.length; i++) {
+    const parsed = rows[i].map((cell) => {
+      const trimmed = cell.trim();
+      if (trimmed !== "" && /^-?\d+(?:\.\d+)?$/.test(trimmed)) return Number(trimmed);
+      return cell;
+    });
+    const added = ws.addRow(parsed);
+    added.font = { name: "KimjungchulGothic", size: 11, bold: i === 0 };
+  }
+  const out = await wb.xlsx.writeBuffer();
+  return new Uint8Array(out);
+}

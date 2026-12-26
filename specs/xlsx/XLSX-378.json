@@ -1,0 +1,29 @@
+{
+  "id": "XLSX-378",
+  "title": "CSV 내보내기",
+  "scope": "XLSX 워크시트를 Microsoft Excel 한글 호환 UTF-8 BOM CSV 파일로 내보내기",
+  "out_of_scope": ["다중 시트 ZIP 일괄 CSV 내보내기"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": false, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "SpreadsheetML -> RFC 4180 UTF-8 BOM CSV"
+    }
+  ],
+  "input": { "bytes": "Uint8Array XLSX", "sheetIndex": "0-based integer" },
+  "require": ["valid_xlsx_bytes"],
+  "behavior": ["prefix UTF-8 BOM", "quote fields containing comma, quote, or newline", "use CRLF line endings"],
+  "ensure": ["output_starts_with_utf8_bom", "reparse_matches_original_cell_values"],
+  "failures": { "empty_workbook": "return_bom_only" },
+  "io": { "formats": [".xlsx", ".csv"], "import": false, "export": true, "roundtrip": "export only" },
+  "tests": ["xlsx_csv_import_and_export_roundtrip_with_korean_and_quoted_commas"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

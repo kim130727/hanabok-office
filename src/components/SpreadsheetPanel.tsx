@@ -4,7 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
 import { BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
-import { transformXlsxWorkbook, type XlsxTransformAction } from "../adapters/office/xlsxTransform";
+import {
+  exportXlsxSheetToCsv,
+  importCsvIntoXlsx,
+  transformXlsxWorkbook,
+  type XlsxTransformAction,
+} from "../adapters/office/xlsxTransform";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
@@ -62,7 +67,9 @@ export default function SpreadsheetPanel({
   const [loading, setLoading] = useState(true);
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [dataToolsOpen, setDataToolsOpen] = useState(false);
+  const [sortColIndex, setSortColIndex] = useState(1);
   const [transforming, setTransforming] = useState(false);
+  const csvInputRef = useRef<HTMLInputElement | null>(null);
   const [copiedFormula, setCopiedFormula] = useState<string | null>(null);
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
@@ -101,6 +108,52 @@ export default function SpreadsheetPanel({
         setSheetNonce((n) => n + 1);
         markDirty();
         setMessage(`${label} 적용 완료`);
+      } catch (err) {
+        reportError(err);
+      } finally {
+        setTransforming(false);
+      }
+    },
+    [canEdit, markDirty, reportError, setMessage, transforming],
+  );
+
+  const handleExportCsv = useCallback(async () => {
+    const api = editorApiRef.current;
+    if (!api) return;
+    setDataToolsOpen(false);
+    try {
+      const currentBytes = await api.save();
+      const csv = await exportXlsxSheetToCsv(currentBytes, 0);
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${doc.title.replace(/\.xlsx$/i, "")}.csv`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+      setMessage("CSV 내보내기 완료 (UTF-8 BOM)");
+    } catch (err) {
+      reportError(err);
+    }
+  }, [doc.title, reportError, setMessage]);
+
+  const handleImportCsvFile = useCallback(
+    async (file: File) => {
+      if (!canEdit || transforming) return;
+      const api = editorApiRef.current;
+      if (!api) return;
+      setTransforming(true);
+      setDataToolsOpen(false);
+      setMessage(`CSV 가져오는 중: ${file.name}...`);
+      try {
+        const [currentBytes, csvText] = await Promise.all([api.save(), file.text()]);
+        const sheetName = file.name.replace(/\.csv$/i, "") || "CSV";
+        const nextBytes = await importCsvIntoXlsx(currentBytes, csvText, sheetName);
+        setCommands(null);
+        editorApiRef.current = null;
+        setFileBytes(nextBytes);
+        setSheetNonce((n) => n + 1);
+        markDirty();
+        setMessage(`CSV 시트 추가 완료: ${sheetName}`);
       } catch (err) {
         reportError(err);
       } finally {
@@ -240,20 +293,69 @@ export default function SpreadsheetPanel({
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[11px] font-semibold text-slate-500">자동 필터 · 정렬 (XLSX-251~260)</div>
-                  <div className="flex flex-wrap gap-1">
+                  <div className="text-[11px] font-semibold text-slate-500">자동 필터 · 열 정렬 (XLSX-251~260)</div>
+                  <div className="flex flex-wrap items-center gap-1">
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "autoFilter", enabled: true }, "자동 필터 켜기")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">필터 켜기</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "autoFilter", enabled: false }, "자동 필터 해제")} className="px-2 py-1 rounded border border-slate-200 hover:bg-slate-100">필터 해제</button>
-                    <button type="button" onClick={() => void handleTransformSheet({ kind: "sortColumn", colIndex: 1, direction: "asc", hasHeader: true }, "A열 오름차순 정렬")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">A열 오름차순</button>
-                    <button type="button" onClick={() => void handleTransformSheet({ kind: "sortColumn", colIndex: 1, direction: "desc", hasHeader: true }, "A열 내림차순 정렬")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">A열 내림차순</button>
+                  </div>
+                  <div className="flex items-center gap-1 pt-0.5">
+                    <select
+                      aria-label="정렬 기준 열"
+                      value={sortColIndex}
+                      onChange={(e) => setSortColIndex(Number(e.target.value))}
+                      className="px-1.5 py-1 rounded border border-slate-200 bg-slate-50 text-[11px]"
+                    >
+                      {[1, 2, 3, 4, 5, 6].map((idx) => (
+                        <option key={idx} value={idx}>
+                          {String.fromCharCode(64 + idx)}열 기준
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "sortColumn", colIndex: sortColIndex, direction: "asc", hasHeader: true },
+                          `${String.fromCharCode(64 + sortColIndex)}열 오름차순 정렬`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      오름차순
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleTransformSheet(
+                          { kind: "sortColumn", colIndex: sortColIndex, direction: "desc", hasHeader: true },
+                          `${String.fromCharCode(64 + sortColIndex)}열 내림차순 정렬`,
+                        )
+                      }
+                      className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
+                    >
+                      내림차순
+                    </button>
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-[11px] font-semibold text-slate-500">인쇄 설정 (XLSX-353/356)</div>
+                  <div className="text-[11px] font-semibold text-slate-500">인쇄 · CSV 데이터 (XLSX-353/371/378)</div>
                   <div className="flex flex-wrap gap-1">
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "pageSetup", orientation: "landscape", fitToWidth: 1 }, "가로 · 1페이지 폭 맞춤")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">가로 1폭 맞춤</button>
                     <button type="button" onClick={() => void handleTransformSheet({ kind: "pageSetup", orientation: "portrait", fitToWidth: 1 }, "세로 · 1페이지 폭 맞춤")} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">세로 1폭 맞춤</button>
+                    <button type="button" onClick={() => csvInputRef.current?.click()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV 가져오기</button>
+                    <button type="button" onClick={() => void handleExportCsv()} className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50">CSV 내보내기</button>
                   </div>
+                  <input
+                    ref={csvInputRef}
+                    type="file"
+                    accept=".csv,text/csv"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) void handleImportCsvFile(f);
+                      e.currentTarget.value = "";
+                    }}
+                  />
                 </div>
               </div>
             )}

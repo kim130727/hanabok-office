@@ -3,7 +3,7 @@
 - **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
 - **실사 기준일**: 2026-12-26
 - **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 29건
+- **상세 계약(Contract) 작성 수**: 33건
 - **기능 구현률 (참고 지표)**: 53% (530 / 1000)
 - **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
 
@@ -51,12 +51,14 @@
 | `DOCX-031` | 왼쪽 정렬 | P0 | `native` | `unit-tested` | No |
 | `DOCX-051` | 기본 본문 스타일 | P0 | `native` | `unit-tested` | No |
 | `DOCX-061` | 글머리 기호 | P0 | `native` | `unit-tested` | No |
+| `DOCX-087` | 다단 설정 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-091` | 머리글 삽입 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-097` | 페이지 번호 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-101` | 표 삽입 | P0 | `native` | `unit-tested` | No |
 | `DOCX-131` | 그림 삽입 | P0 | `native` | `implemented` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
+| `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-051` | 사각형 | P1 | `native` | `unit-tested` | No |
 | `PPTX-091` | 글꼴 지정 | P0 | `native` | `unit-tested` | No |
 | `PPTX-221` | 첫 장부터 발표 | P1 | `adapter` | `implemented` | No |
@@ -68,3 +70,5 @@
 | `XLSX-341` | 첫 행 고정 | P0 | `native` | `unit-tested` | No |
 | `XLSX-344` | 틀 고정 해제 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-351` | 인쇄 영역 | P0 | `native` | `unit-tested` | No |
+| `XLSX-371` | CSV 열기 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-378` | CSV 내보내기 | P1 | `adapter` | `unit-tested` | No |

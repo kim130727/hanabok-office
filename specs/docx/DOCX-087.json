@@ -1,0 +1,31 @@
+{
+  "id": "DOCX-087",
+  "title": "다단 설정",
+  "scope": "DOCX 구역 속성(w:cols)에 1~3단 다단 레이아웃 및 단 구분선 생성(주보·소식지용)",
+  "out_of_scope": ["비균등 개별 단 너비 수동 드래그(DOCX-088)"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": false, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.6.4 cols",
+      "qnames": ["w:sectPr", "w:cols"],
+      "parts": ["word/document.xml"]
+    }
+  ],
+  "input": { "columns": "1 | 2 | 3" },
+  "require": ["columns in [1, 2, 3]"],
+  "behavior": ["write w:cols with w:num and w:sep inside w:sectPr"],
+  "ensure": ["document_xml_contains_w_cols_num_2", "opc_integrity_check_passes"],
+  "failures": { "columns_1": "omit_w_cols_default_single_column" },
+  "io": { "formats": [".docx"], "import": true, "export": true, "roundtrip": "preserve w:cols in w:sectPr" },
+  "tests": ["docxPresets_bulletin_supports_2_column_layout"],
+  "evidence": {
+    "engineVersion": "docx@9.16.2 + @betteroffice/docx-react@0.6.1",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/docxPresets.ts"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

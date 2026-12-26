@@ -4,7 +4,7 @@
   "auditedAt": "2026-12-26",
   "totalGroups": 100,
   "totalFeatures": 1000,
-  "contractCount": 29,
+  "contractCount": 33,
   "implementationRate": 53,
   "verificationRate": 0,
   "counts": {
@@ -137,6 +137,14 @@
       "verified": false
     },
     {
+      "id": "DOCX-087",
+      "title": "다단 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
       "id": "DOCX-091",
       "title": "머리글 삽입",
       "priority": "P0",
@@ -179,6 +187,14 @@
     {
       "id": "PPTX-011",
       "title": "와이드 화면",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "PPTX-012",
+      "title": "표준 화면",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
@@ -269,6 +285,22 @@
       "title": "인쇄 영역",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-371",
+      "title": "CSV 열기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-378",
+      "title": "CSV 내보내기",
+      "priority": "P1",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     }

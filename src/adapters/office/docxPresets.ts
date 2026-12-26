@@ -29,6 +29,8 @@ export interface DocxPresetOptions {
   headerText?: string;
   /** 첫 페이지 다르게 지정 (표지 페이지 번호 숨김, DOCX-093) */
   differentFirstPage?: boolean;
+  /** 다단 레이아웃 단 수 (1~3단, DOCX-087) */
+  columns?: 1 | 2 | 3;
 }
 
 export async function buildDocxPresetBytes(
@@ -180,15 +182,27 @@ export async function buildDocxPresetBytes(
   const headerLabel = (options.headerText ?? title).trim() || "하나복오피스 문서";
 
   const sectionConfig: {
-    properties?: { titlePage?: boolean };
+    properties?: {
+      titlePage?: boolean;
+      column?: { count: number; space: number; separate?: boolean };
+    };
     headers?: { default: InstanceType<typeof Header> };
     footers?: { default: InstanceType<typeof Footer> };
     children: typeof children;
   } = { children };
 
+  const sectionProps: {
+    titlePage?: boolean;
+    column?: { count: number; space: number; separate?: boolean };
+  } = {};
+
+  if (options.columns && options.columns > 1) {
+    sectionProps.column = { count: options.columns, space: 708, separate: true };
+  }
+
   if (includeHeaderFooter) {
     if (options.differentFirstPage) {
-      sectionConfig.properties = { titlePage: true };
+      sectionProps.titlePage = true;
     }
     sectionConfig.headers = {
       default: new Header({
@@ -223,6 +237,10 @@ export async function buildDocxPresetBytes(
         ],
       }),
     };
+  }
+
+  if (Object.keys(sectionProps).length > 0) {
+    sectionConfig.properties = sectionProps;
   }
 
   const doc = new Document({

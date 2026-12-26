@@ -1,0 +1,31 @@
+{
+  "id": "XLSX-371",
+  "title": "CSV 열기",
+  "scope": "RFC 4180 CSV 파일(UTF-8 BOM·따옴표 쉼표·숫자 자동 변환)을 XLSX 워크시트로 가져오기",
+  "out_of_scope": ["EUC-KR/CP949 레거시 인코딩 자동 감지"],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": { "read": true, "edit": true, "write": true, "render": true, "verified": false },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview",
+      "clause": "RFC 4180 CSV Import -> SpreadsheetML Worksheet",
+      "qnames": ["worksheet", "sheetData", "row", "c"],
+      "parts": ["xl/workbook.xml", "xl/worksheets/sheet*.xml"]
+    }
+  ],
+  "input": { "csvText": "UTF-8 CSV string", "sheetName": "string" },
+  "require": ["valid_csv_text", "edit_permission"],
+  "behavior": ["strip UTF-8 BOM", "parse RFC 4180 quoted fields", "append sanitized worksheet and serialize XLSX"],
+  "ensure": ["imported_xlsx_passes_opc_integrity", "quoted_commas_preserved_in_single_cell"],
+  "failures": { "duplicate_sheet_name": "append_numeric_suffix" },
+  "io": { "formats": [".csv", ".xlsx"], "import": true, "export": true, "roundtrip": "CSV -> XLSX -> CSV preserves cell text" },
+  "tests": ["xlsx_csv_import_and_export_roundtrip_with_korean_and_quoted_commas"],
+  "evidence": {
+    "engineVersion": "exceljs@4.4.0 + @hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": ["src/adapters/office/xlsxTransform.ts", "src/components/SpreadsheetPanel.tsx"],
+    "testFiles": ["tests/compatibility-verification.test.mjs"]
+  }
+}

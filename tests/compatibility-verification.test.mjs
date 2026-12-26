@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
 import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
@@ -16,10 +17,15 @@ async function importTsModule(relPath) {
   const out = ts.transpileModule(src, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   });
+  // pptxgenjs@4.0.1 ships an ESM entry without "type":"module"; load via CJS in Node tests
+  const code = out.outputText.replace(
+    /import\(["']pptxgenjs["']\)/g,
+    `Promise.resolve({ default: (await import("node:module")).createRequire(import.meta.url)("pptxgenjs") })`,
+  );
   const cacheDir = path.join(ROOT, "node_modules", ".cache");
   fs.mkdirSync(cacheDir, { recursive: true });
   const tmpFile = path.join(cacheDir, `hanabok-test-${path.basename(relPath, ".ts")}-${Date.now()}.mjs`);
-  fs.writeFileSync(tmpFile, out.outputText, "utf8");
+  fs.writeFileSync(tmpFile, code, "utf8");
   try {
     return await import(pathToFileURL(tmpFile).href);
   } finally {
@@ -285,4 +291,47 @@ test("XLSX transform adapter supports freeze/unfreeze, autoFilter toggle, column
   const portraitReport = inspectOoxmlPackage(portrait, "xlsx");
   assert.equal(portraitReport.ok, true, portraitReport.errors.join("\n"));
   assert.match(portraitReport.readPartText("xl/worksheets/sheet1.xml") ?? "", /orientation="portrait"/);
+});
+
+test("XLSX CSV import/export handles UTF-8 BOM, Korean text, and quoted commas (XLSX-371/378)", async () => {
+  const { parseCsvRows, importCsvIntoXlsx, exportXlsxSheetToCsv } = await importTsModule(
+    "src/adapters/office/xlsxTransform.ts",
+  );
+  const sampleCsv = '\uFEFF부서,메모,금액\r\n"청년부","수련회, 식비",1200000\r\n"교육부","교재비",450000';
+  const rows = parseCsvRows(sampleCsv);
+  assert.equal(rows.length, 3);
+  assert.equal(rows[1][1], "수련회, 식비");
+
+  const xlsxBytes = await importCsvIntoXlsx(null, sampleCsv, "결산");
+  const report = inspectOoxmlPackage(xlsxBytes, "xlsx");
+  assert.equal(report.ok, true, report.errors.join("\n"));
+
+  const exportedCsv = await exportXlsxSheetToCsv(xlsxBytes, 0);
+  assert.ok(exportedCsv.startsWith("\uFEFF"), "XLSX-378: UTF-8 BOM required for Korean Excel");
+  const reparsed = parseCsvRows(exportedCsv);
+  assert.equal(reparsed[1][1], "수련회, 식비");
+  assert.equal(reparsed[1][2], "1200000");
+});
+
+test("DOCX bulletin preset supports 2-column layout (DOCX-087)", async () => {
+  const { buildDocxPresetBytes } = await importTsModule("src/adapters/office/docxPresets.ts");
+  const bytes = await buildDocxPresetBytes("bulletin", "주일 예배 주보", { columns: 2 });
+  const report = inspectOoxmlPackage(bytes, "docx");
+  assert.equal(report.ok, true, report.errors.join("\n"));
+  const docXml = report.readPartText("word/document.xml") ?? "";
+  assert.match(docXml, /w:cols[^>]*w:num="2"/, "DOCX-087: expected 2-column w:cols");
+});
+
+test("PPTX presets generate valid 4:3 standard and Hanabok Navy 3-slide decks (PPTX-012)", async () => {
+  const { buildPptxPresetBytes } = await importTsModule("src/adapters/office/pptxPresets.ts");
+  const bytes4x3 = await buildPptxPresetBytes("standard-4x3", "표준 4:3 회의 자료");
+  const report4x3 = inspectOoxmlPackage(bytes4x3, "pptx");
+  assert.equal(report4x3.ok, true, report4x3.errors.join("\n"));
+  assert.match(report4x3.readPartText("ppt/presentation.xml") ?? "", /p:sldSz\s+cx="9144000"\s+cy="6858000"/);
+
+  const bytesNavy = await buildPptxPresetBytes("hanabok-navy", "하나복 보고서");
+  const reportNavy = inspectOoxmlPackage(bytesNavy, "pptx");
+  assert.equal(reportNavy.ok, true, reportNavy.errors.join("\n"));
+  const slideParts = reportNavy.partNames.filter((n) => /^ppt\/slides\/slide\d+\.xml$/i.test(n));
+  assert.equal(slideParts.length, 3);
 });
