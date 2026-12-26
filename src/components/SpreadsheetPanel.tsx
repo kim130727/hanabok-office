@@ -5,6 +5,7 @@ import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
 import { BarChart3, BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
+  computeChartTrendStats,
   exportXlsxSheetToCsv,
   extractXlsxChartData,
   importCsvIntoXlsx,
@@ -366,6 +367,20 @@ export default function SpreadsheetPanel({
                     A열(항목명)과 B열(숫자)에 데이터를 입력하면 차트가 표시됩니다.
                   </div>
                 )}
+                {chartData && chartData.points.length > 0 && (() => {
+                  const trend = computeChartTrendStats(chartData);
+                  return (
+                    <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-600">
+                      <span>합계 {trend.total.toLocaleString()}</span>
+                      <span>평균 {trend.average.toLocaleString()}</span>
+                      {trend.topLabel && (
+                        <span className="font-semibold text-[#1b3c73] truncate max-w-[110px]" title={trend.topLabel}>
+                          최대: {trend.topLabel} ({trend.topSharePercent}%)
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
             <button

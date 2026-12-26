@@ -7,12 +7,15 @@ import { FileDown, ListTree, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   auditPptxAltText,
+  auditPptxTransitionsAndAnimations,
   computePptxDeckStats,
   exportPptxOutlineScript,
+  extractPptxHyperlinks,
   extractPptxOutline,
   parseSlideRange,
   type PptxAltTextAudit,
   type PptxDeckStats,
+  type PptxMotionAudit,
   type PptxSlideOutlineItem,
 } from "../adapters/office/pptxOutline";
 import {
@@ -133,6 +136,8 @@ export default function PptxEditorPanel({
   const [outlineOpen, setOutlineOpen] = useState(false);
   const [outlineItems, setOutlineItems] = useState<PptxSlideOutlineItem[]>([]);
   const [outlineQuery, setOutlineQuery] = useState("");
+  const [motionAudit, setMotionAudit] = useState<PptxMotionAudit | null>(null);
+  const [linkCount, setLinkCount] = useState(0);
   const [altAudit, setAltAudit] = useState<PptxAltTextAudit | null>(null);
   const [deckStats, setDeckStats] = useState<PptxDeckStats | null>(null);
   const [noteText, setNoteText] = useState("");
@@ -531,14 +536,18 @@ export default function PptxEditorPanel({
                       const bytes = await editorApiRef.current?.save();
                       if (bytes) {
                         const u8 = new Uint8Array(bytes);
-                        const [items, audit, stats] = await Promise.all([
+                        const [items, audit, stats, motion, links] = await Promise.all([
                           extractPptxOutline(u8),
                           auditPptxAltText(u8),
                           computePptxDeckStats(u8),
+                          auditPptxTransitionsAndAnimations(u8),
+                          extractPptxHyperlinks(u8),
                         ]);
                         setOutlineItems(items);
                         setAltAudit(audit);
                         setDeckStats(stats);
+                        setMotionAudit(motion);
+                        setLinkCount(links.length);
                       }
                     } catch {
                       // ignore
@@ -612,6 +621,17 @@ export default function PptxEditorPanel({
                       {altAudit.missingAltCount > 0
                         ? `접근성 안내: 그림 ${altAudit.totalImages}개 중 ${altAudit.missingAltCount}개에 대체 텍스트 누락`
                         : `접근성 양호: 그림 ${altAudit.totalImages}개 모두 대체 텍스트 포함`}
+                    </div>
+                  )}
+                  {(linkCount > 0 || (motionAudit && (motionAudit.transitionSlideCount > 0 || motionAudit.animatedSlideCount > 0))) && (
+                    <div className="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-[10px] text-slate-600 flex flex-wrap gap-2">
+                      {linkCount > 0 && <span>링크 {linkCount}건</span>}
+                      {motionAudit && motionAudit.transitionSlideCount > 0 && (
+                        <span>전환 보존 {motionAudit.transitionSlideCount}장</span>
+                      )}
+                      {motionAudit && motionAudit.animatedSlideCount > 0 && (
+                        <span>애니메이션 보존 {motionAudit.animatedSlideCount}장</span>
+                      )}
                     </div>
                   )}
                   <div className="space-y-1.5">

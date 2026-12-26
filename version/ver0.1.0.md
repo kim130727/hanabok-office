@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `ae5b3b1` (`main`)
+- **개발 기준 커밋**: `517aa39` (`main`)
+
+## 2026-12-27 진행 현황 (3종 편집기 진단 UI 완성: XLSX 차트 추세 요약, PPTX 링크·전환 보존 배지, DOCX 수식·양식 감사)
+
+### 완료한 변경
+
+- **XLSX 차트 추세 통계 요약 스트립 (`XLSX-301`)**:
+  - [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx): `차트` 팝오버 하단에 `computeChartTrendStats` 기반 `합계 · 평균 · 최대 항목(점유율%)` 요약 스트립 표시.
+- **PPTX 개요 팝오버 링크·전환·애니메이션 보존 배지 (`PPTX-181/191/201`)**:
+  - [PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx): `개요` 팝오버에 하이퍼링크 건수 및 화면 전환(`<p:transition>`)·애니메이션(`<p:timing>`) 보존 슬라이드 수 표시.
+- **DOCX 문서 통계 수식·양식·부동그림 진단 (`DOCX-141/211/231`)**:
+  - [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx): `글자 수` 팝오버에 OMML 수식, 콘텐츠 컨트롤, 부동 그림 감지 건수 조건부 표시.
 
 ## 2026-12-27 진행 현황 (신규 문서 모달 PPTX 차트 프리셋·DOCX 각주 입력·XLSX 근무일/PMT UI 통합)
 
