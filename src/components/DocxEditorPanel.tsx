@@ -1,10 +1,10 @@
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/docx-i18n/ko";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
-import { Loader2 } from "lucide-react";
+import { Loader2, Table2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   createBetterOfficeCommandAdapter,
@@ -36,6 +36,7 @@ const HANABOK_DOCX_FONTS = [
   { name: "Georgia", fontFamily: "Georgia, serif", category: "serif" as const },
   { name: "Courier New", fontFamily: '"Courier New", monospace', category: "monospace" as const },
 ];
+
 /**
  * BetterOffice Rust/WASM DOCX 공식 React 에디터 (@betteroffice/docx-react@0.6.1, Apache-2.0).
  * 빈 신규 문서는 docx(MIT)로 유효한 초기 OOXML을 자동 생성해 즉시 편집할 수 있다.
@@ -59,9 +60,33 @@ export default function DocxEditorPanel({
   const [docBytes, setDocBytes] = useState<Uint8Array | null>(null);
   const [fontProvider, setFontProvider] = useState<BundledFontProvider | undefined>(undefined);
   const [loading, setLoading] = useState(true);
-  const { message, setMessage, failed, setFailed, saving, savedVersion, write, reportError } =
-    useOfficeFile(doc, "DOCX", canEdit, async () => editorApiRef.current?.save(), onUpdated);
   const [onlyOfficeReady, setOnlyOfficeReady] = useState(false);
+
+  // DOCX-02: 가변 표 삽입(행×열) 팝오버
+  const [tablePopoverOpen, setTablePopoverOpen] = useState(false);
+  const [tableRows, setTableRows] = useState(3);
+  const [tableCols, setTableCols] = useState(4);
+
+  const serialize = useCallback(async () => editorApiRef.current?.save(), []);
+  const {
+    message,
+    setMessage,
+    failed,
+    setFailed,
+    saving,
+    markDirty,
+    autoSaveEnabled,
+    setAutoSaveEnabled,
+    savedVersion,
+    write,
+    reportError,
+  } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
+    onPrint: () => void commands?.execute("print", null),
+    onFind: () => void commands?.execute("find", null),
+    onReplace: () => {
+      if (canEdit) void commands?.execute("replace", null);
+    },
+  });
 
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
@@ -138,6 +163,13 @@ export default function DocxEditorPanel({
     };
   }, [doc.id, doc.version]);
 
+  const handleInsertCustomTable = async () => {
+    const r = Math.max(1, Math.min(20, Math.round(tableRows)));
+    const c = Math.max(1, Math.min(12, Math.round(tableCols)));
+    setTablePopoverOpen(false);
+    await commands?.execute("insertTable", { rows: r, columns: c });
+  };
+
   return (
     <section
       className={
@@ -161,6 +193,7 @@ export default function DocxEditorPanel({
         onDownload={() => void write("original")}
         onCopy={() => void write("copy")}
         onSave={() => void write("save")}
+        onPrint={() => void commands?.execute("print", null)}
         onSubmitApproval={onSubmitApproval}
         onSwitchOnlyOffice={onlyOfficeReady ? onSwitchOnlyOffice : undefined}
         onCreateNew={onCreateNew}
@@ -168,6 +201,77 @@ export default function DocxEditorPanel({
         onDelete={onDelete}
         onClose={onClose}
         compact={fullScreen}
+        extraControls={
+          canEdit ? (
+            <div className="inline-flex items-center gap-2 ml-2 relative">
+              <button
+                type="button"
+                disabled={!commands}
+                onClick={() => setTablePopoverOpen((v) => !v)}
+                className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+                title="원하는 행·열 크기로 표 삽입"
+              >
+                <Table2 className="w-3.5 h-3.5" />
+                표 삽입
+              </button>
+              {tablePopoverOpen && (
+                <div className="absolute left-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-3 w-52 text-xs space-y-2">
+                  <div className="font-semibold text-slate-800">표 크기 선택 (행 × 열)</div>
+                  <div className="flex items-center gap-2">
+                    <label className="flex items-center gap-1 text-slate-600">
+                      행
+                      <input
+                        type="number"
+                        min={1}
+                        max={20}
+                        value={tableRows}
+                        onChange={(e) => setTableRows(Number(e.target.value) || 1)}
+                        className="w-12 px-1.5 py-1 border border-slate-300 rounded text-center"
+                      />
+                    </label>
+                    <span className="text-slate-400">×</span>
+                    <label className="flex items-center gap-1 text-slate-600">
+                      열
+                      <input
+                        type="number"
+                        min={1}
+                        max={12}
+                        value={tableCols}
+                        onChange={(e) => setTableCols(Number(e.target.value) || 1)}
+                        className="w-12 px-1.5 py-1 border border-slate-300 rounded text-center"
+                      />
+                    </label>
+                  </div>
+                  <div className="flex justify-end gap-1.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setTablePopoverOpen(false)}
+                      className="px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50"
+                    >
+                      취소
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleInsertCustomTable()}
+                      className="px-2.5 py-1 rounded bg-[#1b3c73] text-white font-semibold hover:bg-[#142d57]"
+                    >
+                      삽입
+                    </button>
+                  </div>
+                </div>
+              )}
+              <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSaveEnabled}
+                  onChange={(e) => setAutoSaveEnabled(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                자동 저장
+              </label>
+            </div>
+          ) : null
+        }
       />
 
       {loading || !docBytes ? (
@@ -188,13 +292,11 @@ export default function DocxEditorPanel({
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}
             downloadOnSave={false}
+            onDocumentChange={() => markDirty()}
             onReady={(api) => {
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
-              setCommands(createBetterOfficeCommandAdapter(
-                "betteroffice-docx",
-                api.commands
-              ));
+              setCommands(createBetterOfficeCommandAdapter("betteroffice-docx", api.commands));
             }}
             onSave={(buf) => void write("save", buf)}
             onError={(err) => {
@@ -205,10 +307,11 @@ export default function DocxEditorPanel({
       )}
 
       <OfficeStatusBar
-        storageLabel={"워크스페이스"}
+        storageLabel="워크스페이스"
         engineLabel="BetterOffice DOCX WASM (Apache-2.0)"
         version={doc.version}
         canEdit={canEdit}
+        extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
       />
     </section>
   );

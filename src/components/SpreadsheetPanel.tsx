@@ -1,6 +1,6 @@
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
 import { Loader2 } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
@@ -44,8 +44,25 @@ export default function SpreadsheetPanel({
 
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
   const [loading, setLoading] = useState(true);
-  const { message, setMessage, failed, setFailed, saving, savedVersion, write, reportError } =
-    useOfficeFile(doc, "XLSX", canEdit, async () => editorApiRef.current?.save(), onUpdated);
+
+  const serialize = useCallback(async () => editorApiRef.current?.save(), []);
+  const {
+    message,
+    setMessage,
+    failed,
+    setFailed,
+    saving,
+    markDirty,
+    autoSaveEnabled,
+    setAutoSaveEnabled,
+    savedVersion,
+    write,
+    reportError,
+  } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
+    onPrint: () => void commands?.execute("print", null),
+    onFind: () => void commands?.execute("findReplace", null),
+    onReplace: () => void commands?.execute("findReplace", null),
+  });
 
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
@@ -64,11 +81,15 @@ export default function SpreadsheetPanel({
         if (buffer.byteLength === 0) {
           const ExcelJS = (await import("exceljs")).default;
           const wb = new ExcelJS.Workbook();
-          const ws = wb.addWorksheet("Sheet1");
+          const ws = wb.addWorksheet("Sheet1", {
+            views: [{ state: "frozen", ySplit: 1 }],
+            pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 },
+          });
           const headerRow = ws.addRow(["항목", "부서", "예산(원)", "지출(원)", "비고"]);
           headerRow.font = { name: "KimjungchulGothic", size: 11, bold: true };
           const bodyRow = ws.addRow(["", "", 0, 0, ""]);
           bodyRow.font = { name: "KimjungchulGothic", size: 11 };
+          ws.autoFilter = "A1:E1";
           const out = await wb.xlsx.writeBuffer();
           bytes = new Uint8Array(out);
         } else {
@@ -116,12 +137,26 @@ export default function SpreadsheetPanel({
         onDownload={() => void write("original")}
         onCopy={() => void write("copy")}
         onSave={() => void write("save")}
+        onPrint={() => void commands?.execute("print", null)}
         onSubmitApproval={onSubmitApproval}
         onCreateNew={onCreateNew}
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
         compact={fullScreen}
+        extraControls={
+          canEdit ? (
+            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 ml-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={autoSaveEnabled}
+                onChange={(e) => setAutoSaveEnabled(e.target.checked)}
+                className="rounded border-slate-300"
+              />
+              자동 저장
+            </label>
+          ) : null
+        }
       />
 
       {loading || !fileBytes ? (
@@ -139,13 +174,11 @@ export default function SpreadsheetPanel({
             i18n={ko}
             readOnly={!canEdit}
             downloadOnSave={false}
+            onDocumentChange={() => markDirty()}
             onReady={(api) => {
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
-              setCommands(createBetterOfficeCommandAdapter(
-                "betteroffice-xlsx",
-                api.commands
-              ));
+              setCommands(createBetterOfficeCommandAdapter("betteroffice-xlsx", api.commands));
             }}
             onSave={(bytes) => void write("save", bytes)}
             onError={(err) => {
@@ -156,10 +189,11 @@ export default function SpreadsheetPanel({
       )}
 
       <OfficeStatusBar
-        storageLabel={"워크스페이스"}
+        storageLabel="워크스페이스"
         engineLabel="BetterOffice XLSX WASM (Apache-2.0)"
         version={doc.version}
         canEdit={canEdit}
+        extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
       />
     </section>
   );

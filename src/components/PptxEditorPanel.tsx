@@ -1,15 +1,16 @@
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/pptx-i18n/ko";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PptxEditor, type PptxAsyncEditorApi } from "@betteroffice/pptx-react";
 import { resolveMetricCompatFace } from "@betteroffice/fonts";
-import { Loader2 } from "lucide-react";
+import { FileDown, Loader2, Play } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   createBetterOfficeCommandAdapter,
   type ChurchOfficeCommandAdapter,
 } from "../adapters/office/commandAdapter";
 import { OfficeRibbon, OfficeStatusBar } from "./OfficeRibbon";
+import { PptxSlideshowOverlay } from "./PptxSlideshowOverlay";
 import type { OfficeDocumentItem } from "../types/office";
 
 export interface PptxEditorPanelProps {
@@ -47,9 +48,143 @@ export default function PptxEditorPanel({
 
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
   const [loading, setLoading] = useState(true);
-  const { message, setMessage, failed, setFailed, saving, savedVersion, write, reportError } =
-    useOfficeFile(doc, "PPTX", canEdit, async () => editorApiRef.current?.save(), onUpdated);
   const [onlyOfficeReady, setOnlyOfficeReady] = useState(false);
+
+  // PPTX-01: 전체 화면 슬라이드쇼 상태 (열린 PresentationHandle 보관 후 종료 시 dispose)
+  const [slideshowOpen, setSlideshowOpen] = useState(false);
+  const [slideshowCount, setSlideshowCount] = useState(0);
+  const slideshowHandleRef = useRef<{
+    renderPng: (target: { slide: number }, options?: { scale?: number; background?: "slide" }) => Promise<Uint8Array>;
+    dispose?: () => void;
+  } | null>(null);
+  // PPTX-02: 전체 슬라이드 PDF 내보내기 진행 상태
+  const [exportingPdf, setExportingPdf] = useState(false);
+
+  const serialize = useCallback(async () => editorApiRef.current?.save(), []);
+
+  const disposeSlideshowHandle = useCallback(() => {
+    slideshowHandleRef.current?.dispose?.();
+    slideshowHandleRef.current = null;
+  }, []);
+
+  useEffect(() => disposeSlideshowHandle, [disposeSlideshowHandle]);
+
+  // PPTX-02: 전체 슬라이드를 PNG(2x)로 렌더링해 pdf-lib로 PDF 생성·다운로드
+  const handleExportFullPdf = useCallback(async () => {
+    const api = editorApiRef.current;
+    if (!api || exportingPdf) return;
+    setExportingPdf(true);
+    setMessage("전체 슬라이드를 PDF로 변환하는 중...");
+    let pres: { dispose?: () => void } | null = null;
+    try {
+      const [bytes, pptxMod, { PDFDocument }] = await Promise.all([
+        api.save(),
+        import("@betteroffice/pptx"),
+        import("pdf-lib"),
+      ]);
+      await pptxMod.initWasm();
+      const opened = pptxMod.openPresentation(bytes);
+      pres = opened as unknown as { dispose?: () => void };
+      const snap = opened.snapshot();
+      const total = snap.slides.length;
+      if (!total) {
+        throw new Error("내보낼 슬라이드가 없습니다.");
+      }
+      const pdfDoc = await PDFDocument.create();
+      const pageWidth = snap.widthEmu > 0 ? snap.widthEmu / 12700 : 720;
+      const pageHeight = snap.heightEmu > 0 ? snap.heightEmu / 12700 : 405;
+
+      for (let i = 0; i < total; i++) {
+        setMessage(`PDF 변환 중... (${i + 1} / ${total} 슬라이드)`);
+        const pngBytes = await opened.renderPng(
+          { slide: i + 1 },
+          { scale: 2, background: "slide" },
+        );
+        const pngImage = await pdfDoc.embedPng(pngBytes);
+        const page = pdfDoc.addPage([pageWidth, pageHeight]);
+        page.drawImage(pngImage, {
+          x: 0,
+          y: 0,
+          width: pageWidth,
+          height: pageHeight,
+        });
+      }
+
+      const pdfBytes = await pdfDoc.save();
+      const copy = new Uint8Array(pdfBytes.byteLength);
+      copy.set(pdfBytes);
+      const url = URL.createObjectURL(new Blob([copy], { type: "application/pdf" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${doc.title.replace(/\.pptx$/i, "")}.pdf`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      setMessage(`PDF 내보내기 완료 (${total}장)`);
+    } catch (err) {
+      reportError(err);
+    } finally {
+      pres?.dispose?.();
+      setExportingPdf(false);
+    }
+  }, [doc.title, exportingPdf]);
+
+  const {
+    message,
+    setMessage,
+    failed,
+    setFailed,
+    saving,
+    markDirty,
+    autoSaveEnabled,
+    setAutoSaveEnabled,
+    savedVersion,
+    write,
+    reportError,
+  } = useOfficeFile(doc, "PPTX", canEdit, serialize, onUpdated, {
+    onPrint: () => void handleExportFullPdf(),
+  });
+
+  const handleStartSlideshow = useCallback(async () => {
+    const api = editorApiRef.current;
+    if (!api) return;
+    setMessage("슬라이드쇼 준비 중...");
+    try {
+      disposeSlideshowHandle();
+      const [bytes, pptxMod] = await Promise.all([api.save(), import("@betteroffice/pptx")]);
+      await pptxMod.initWasm();
+      const opened = pptxMod.openPresentation(bytes);
+      const snap = opened.snapshot();
+      if (!snap.slides.length) {
+        (opened as unknown as { dispose?: () => void }).dispose?.();
+        setMessage("재생할 슬라이드가 없습니다.");
+        return;
+      }
+      slideshowHandleRef.current = opened as unknown as typeof slideshowHandleRef.current;
+      setSlideshowCount(snap.slides.length);
+      setSlideshowOpen(true);
+      setMessage("편집기 준비 완료");
+    } catch (err) {
+      reportError(err);
+    }
+  }, [disposeSlideshowHandle, reportError, setMessage]);
+
+  const renderSlidePngForShow = useCallback(async (zeroBasedIndex: number) => {
+    const handle = slideshowHandleRef.current;
+    if (!handle) throw new Error("슬라이드쇼 세션이 닫혔습니다.");
+    return handle.renderPng({ slide: zeroBasedIndex + 1 }, { scale: 2, background: "slide" });
+  }, []);
+
+  // F5 단축키로 슬라이드쇼 시작
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "F5" && !slideshowOpen && commands) {
+        e.preventDefault();
+        void handleStartSlideshow();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [commands, handleStartSlideshow, slideshowOpen]);
 
   const bundledFonts = useMemo(() => {
     const arial = resolveMetricCompatFace("Arial", false, false);
@@ -85,8 +220,23 @@ export default function PptxEditorPanel({
           const pptx = new PptxGenJS();
           pptx.layout = "LAYOUT_WIDE";
           const slide = pptx.addSlide();
-          slide.addText(doc.title, { x: 0.8, y: 1.5, w: 11.5, h: 1.2, fontSize: 36, bold: true, fontFace: "KimjungchulGothic" });
-          slide.addText("슬라이드 내용을 편집하세요.", { x: 0.8, y: 3.0, w: 11.5, h: 1.0, fontSize: 20, fontFace: "KimjungchulGothic" });
+          slide.addText(doc.title, {
+            x: 0.8,
+            y: 1.5,
+            w: 11.5,
+            h: 1.2,
+            fontSize: 36,
+            bold: true,
+            fontFace: "KimjungchulGothic",
+          });
+          slide.addText("슬라이드 내용을 편집하세요.", {
+            x: 0.8,
+            y: 3.0,
+            w: 11.5,
+            h: 1.0,
+            fontSize: 20,
+            fontFace: "KimjungchulGothic",
+          });
           bytes = (await pptx.write({ outputType: "uint8array" })) as Uint8Array;
         } else {
           bytes = new Uint8Array(buffer);
@@ -125,14 +275,15 @@ export default function PptxEditorPanel({
         version={doc.version}
         engineLabel="BetterOffice PPTX WASM (0.6.1)"
         canEdit={canEdit}
-        saving={saving}
+        saving={saving || exportingPdf}
         loading={loading || !commands}
-        statusTone={failed ? "error" : loading || saving || !commands ? "working" : "ok"}
+        statusTone={failed ? "error" : loading || saving || exportingPdf || !commands ? "working" : "ok"}
         statusMessage={message}
         commandAdapter={commands}
         onDownload={() => void write("original")}
         onCopy={() => void write("copy")}
         onSave={() => void write("save")}
+        onPrint={() => void handleExportFullPdf()}
         onSubmitApproval={onSubmitApproval}
         onSwitchOnlyOffice={onlyOfficeReady ? onSwitchOnlyOffice : undefined}
         onCreateNew={onCreateNew}
@@ -140,6 +291,41 @@ export default function PptxEditorPanel({
         onDelete={onDelete}
         onClose={onClose}
         compact={fullScreen}
+        extraControls={
+          <div className="inline-flex items-center gap-2 ml-2">
+            <button
+              type="button"
+              disabled={!commands}
+              onClick={() => void handleStartSlideshow()}
+              className="px-2.5 py-1 rounded bg-[#1b3c73] hover:bg-[#142d57] text-white text-xs font-semibold inline-flex items-center gap-1 disabled:opacity-40"
+              title="전체 화면 슬라이드쇼 시작 (F5)"
+            >
+              <Play className="w-3.5 h-3.5" />
+              슬라이드쇼
+            </button>
+            <button
+              type="button"
+              disabled={!commands || exportingPdf}
+              onClick={() => void handleExportFullPdf()}
+              className="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
+              title="전체 슬라이드를 PDF로 저장 (Ctrl+P)"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              전체 PDF
+            </button>
+            {canEdit && (
+              <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSaveEnabled}
+                  onChange={(e) => setAutoSaveEnabled(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                자동 저장
+              </label>
+            )}
+          </div>
+        }
       />
 
       {loading || !fileBytes ? (
@@ -158,13 +344,11 @@ export default function PptxEditorPanel({
             i18n={ko}
             readOnly={!canEdit}
             downloadOnSave={false}
+            onDocumentChange={() => markDirty()}
             onReady={(api) => {
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
-              setCommands(createBetterOfficeCommandAdapter(
-                "betteroffice-pptx",
-                api.commands
-              ));
+              setCommands(createBetterOfficeCommandAdapter("betteroffice-pptx", api.commands));
             }}
             onSave={(bytes) => void write("save", bytes)}
             onError={(err) => {
@@ -175,11 +359,24 @@ export default function PptxEditorPanel({
       )}
 
       <OfficeStatusBar
-        storageLabel={"워크스페이스"}
+        storageLabel="워크스페이스"
         engineLabel="BetterOffice PPTX WASM (Apache-2.0)"
         version={doc.version}
         canEdit={canEdit}
+        extraText={autoSaveEnabled ? "자동 저장 활성 · F5 슬라이드쇼 · Ctrl+S 저장" : "수동 저장 · F5 슬라이드쇼"}
       />
+
+      {slideshowOpen && slideshowCount > 0 && (
+        <PptxSlideshowOverlay
+          title={doc.title}
+          slideCount={slideshowCount}
+          renderSlidePng={renderSlidePngForShow}
+          onClose={() => {
+            setSlideshowOpen(false);
+            disposeSlideshowHandle();
+          }}
+        />
+      )}
     </section>
   );
 }
