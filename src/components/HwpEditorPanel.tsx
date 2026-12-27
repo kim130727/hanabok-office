@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import { RhwpOfficeAdapter } from "../adapters/office/rhwpAdapter";
 import { OfficeRibbon, OfficeStatusBar } from "./OfficeRibbon";
+import { BiblicalLanguagePopover } from "./BiblicalLanguagePopover";
 import type { OfficeDocumentItem } from "../types/office";
 
 export interface HwpEditorPanelProps {
@@ -260,17 +261,25 @@ export default function HwpEditorPanel({
         onClose={onClose}
         compact={fullScreen}
         extraControls={
-          canEdit ? (
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 ml-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={autoSaveEnabled}
-                onChange={(e) => setAutoSaveEnabled(e.target.checked)}
-                className="rounded border-slate-300"
-              />
-              자동 저장
-            </label>
-          ) : null
+          <div className="inline-flex items-center gap-2 ml-2">
+            <BiblicalLanguagePopover
+              disabled={!canEdit || status !== "ready"}
+              onInsert={(text) =>
+                adapterRef.current ? adapterRef.current.insertTextAtCaret(text) : false
+              }
+            />
+            {canEdit && (
+              <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSaveEnabled}
+                  onChange={(e) => setAutoSaveEnabled(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                자동 저장
+              </label>
+            )}
+          </div>
         }
       />
 

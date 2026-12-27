@@ -219,3 +219,32 @@ test("PPTX non-home ribbon commands resolve by SDK id independent of Korean labe
   assert.ok(byId("tool").some(a => a[2].value === "textBox"));
   assert.ok(byId("zoom").some(a => a[2].scale === "fit"));
 });
+
+test("biblicalLanguages converts Koine Greek, Biblical Hebrew/Aramaic, and Akkadian transliteration cleanly", async () => {
+  const {
+    transliterateGreek,
+    transliterateHebrew,
+    transliterateAkkadian,
+    formatBiblicalInsert,
+    BIBLICAL_PRESETS,
+  } = await loadTs("../src/adapters/office/biblicalLanguages.ts");
+
+  assert.equal(transliterateGreek("lo/gos"), "λόγος");
+  assert.equal(transliterateGreek("a)ga/pee"), "ἀγάπη");
+  assert.equal(transliterateGreek("e(brai=os"), "ἑβραῖος");
+
+  const hebrew = transliterateHebrew("shalom");
+  assert.ok(hebrew.startsWith("ש"));
+  assert.ok(hebrew.includes("\u05C1"));
+  assert.ok(hebrew.endsWith("ם"));
+  assert.equal(formatBiblicalInsert("חֶסֶד", "hebrew"), "\u2067חֶסֶד\u2069");
+  assert.equal(formatBiblicalInsert("חֶסֶד", "hebrew", { isolateRtl: false }), "חֶסֶד");
+
+  assert.equal(transliterateAkkadian("shulmu"), "šulmu");
+  assert.equal(transliterateAkkadian("mi-sharu"), "mīšaru");
+  assert.equal(transliterateAkkadian("s.t.h.'`"), "ṣṭḫʾʿ");
+
+  assert.ok(BIBLICAL_PRESETS.greek.some(p => p.text === "λόγος"));
+  assert.ok(BIBLICAL_PRESETS.hebrew.some(p => p.text === "חֶסֶד"));
+  assert.ok(BIBLICAL_PRESETS.akkadian.some(p => p.text === "𒀭"));
+});

@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { OfficeStatusBar } from "./OfficeRibbon";
+import { BiblicalLanguagePopover } from "./BiblicalLanguagePopover";
 import type { OfficeDocumentItem } from "../types/office";
 
 export interface HtmlMarkdownEditorPanelProps {
@@ -266,6 +267,14 @@ export function HtmlMarkdownEditorPanel({
               </button>
             </div>
           )}
+
+          <BiblicalLanguagePopover
+            disabled={!canEdit}
+            onInsert={(text) => {
+              insertSnippet(text);
+              return true;
+            }}
+          />
 
           {onSubmitApproval && (
             <button

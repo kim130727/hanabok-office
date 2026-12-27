@@ -2,7 +2,18 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `114d70c` (`main`)
+- **개발 기준 커밋**: `4c7faa1` (`main`)
+
+## 2026-12-27 진행 현황 (성서 원어 입력기 1단계 구현 — 헬라어·히브리어/아람어·아카드어 전 편집기 통합)
+
+- **완료**
+  - [biblicalLanguages.ts](../src/adapters/office/biblicalLanguages.ts): 코이네 헬라어(기식·강세·이오타 하기·어말 시그마·NFC 정규화), 성서 히브리어·아람어(자음·어말형·니쿠드·인라인 RTL 격리 `RLI/PDI`), 아카드어·셈어 학술 음역(`š, ṣ, ṭ, ḫ, ā~û, ʾ, ʿ`) 및 대표 쐐기문자(`𒀭, 𒈗, 𒂍` 등) 변환 엔진과 빈출 성경 원어 프리셋을 구현했다.
+  - [BiblicalLanguagePopover.tsx](../src/components/BiblicalLanguagePopover.tsx): 공통 `성서 원어 입력기` 팝오버 UI(언어 3탭, 실시간 로마자 음가 변환, 가상 문자·발음 부호 패드, 빈출 원어 원클릭 삽입·클립보드 복사 폴백)를 구현했다.
+  - [rhwpAdapter.ts](../src/adapters/office/rhwpAdapter.ts): HWPX/HWP용 `insertTextAtCaret()`(`syncCursorFromCaret()` + `hwpctrl` `InsertText`, 미지원 위치 자동 폴백)을 추가하고, [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx)·[HwpEditorPanel.tsx](../src/components/HwpEditorPanel.tsx)·[PptxEditorPanel.tsx](../src/components/PptxEditorPanel.tsx)·[SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx)·[HtmlMarkdownEditorPanel.tsx](../src/components/HtmlMarkdownEditorPanel.tsx) 5종 편집기에 공통 연결했다.
+  - [office.test.mjs](../tests/office.test.mjs)에 헬라어·히브리어·아카드어 음가 변환 및 RTL 격리 단위 테스트를 추가했다.
+- **검증** — UI 매핑 검증(`generate-ui-mappings.mjs --check`), 타입 검사(`tsc --noEmit`), 자동 테스트 88/88, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`, Playwright 시각 회귀·문맥 탭·읽기 전용·스크롤 테스트 12/12(웹·데스크톱 번들) 통과.
+- **미확인** — 실제 `@rhwp/editor` 런타임에서 히브리어 니쿠드·RTL 조판 및 한컴오피스 재열기 표시 품질, 아카드어 쐐기문자 글꼴 대체 렌더링은 실문서 확인이 필요하다.
+- **다음 작업** — HWPX/DOCX 원어 샘플 문서의 실기 렌더링·폰트 대체(SIL OFL 오픈소스 폰트) 및 사용자 즐겨찾기 저장 기능을 확장한다.
 
 ## 2026-12-27 진행 현황 (DOCX 표 문맥 탭 전환 및 CORE 읽기 전용 권한 자동 검증)
 

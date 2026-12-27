@@ -18,6 +18,7 @@ import {
   type ChurchOfficeCommandAdapter,
 } from "../adapters/office/commandAdapter";
 import { OfficeRibbon, OfficeStatusBar } from "./OfficeRibbon";
+import { BiblicalLanguagePopover } from "./BiblicalLanguagePopover";
 import type { OfficeDocumentItem } from "../types/office";
 
 export interface SpreadsheetPanelProps {
@@ -251,6 +252,18 @@ export default function SpreadsheetPanel({
         compact={fullScreen}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
+            <BiblicalLanguagePopover
+              disabled={!canEdit || !commands}
+              onInsert={async (text) => {
+                if (!commands) return false;
+                try {
+                  await navigator.clipboard.writeText(text);
+                  return await commands.execute("pastePlainText", null);
+                } catch {
+                  return false;
+                }
+              }}
+            />
             <button
               type="button"
               disabled={!commands}

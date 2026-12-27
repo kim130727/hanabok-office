@@ -23,6 +23,7 @@ import {
   type ChurchOfficeCommandAdapter,
 } from "../adapters/office/commandAdapter";
 import { OfficeRibbon, OfficeStatusBar } from "./OfficeRibbon";
+import { BiblicalLanguagePopover } from "./BiblicalLanguagePopover";
 import { PptxSlideshowOverlay } from "./PptxSlideshowOverlay";
 import { loadKimjungchulFontBytes } from "../adapters/office/kimjungchulFontProvider";
 import type { OfficeDocumentItem } from "../types/office";
@@ -482,6 +483,18 @@ export default function PptxEditorPanel({
         compact={fullScreen}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2">
+            <BiblicalLanguagePopover
+              disabled={!canEdit || !commands}
+              onInsert={async (text) => {
+                if (!commands) return false;
+                try {
+                  await navigator.clipboard.writeText(text);
+                  return await commands.execute("pasteAsPlainText", null);
+                } catch {
+                  return false;
+                }
+              }}
+            />
             <button
               type="button"
               disabled={!commands}

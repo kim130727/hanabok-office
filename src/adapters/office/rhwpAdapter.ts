@@ -217,6 +217,22 @@ export class RhwpOfficeAdapter implements OfficeAdapter {
     }
   }
 
+  /**
+   * 현재 사용자 커서(본문 캐럿) 위치에 유니코드 텍스트를 직접 삽입한다.
+   * 커서가 머리말·각주·글상자 등 직접 삽입 불가 위치이면 false를 반환한다(호출부에서 클립보드 폴백).
+   */
+  async insertTextAtCaret(text: string): Promise<boolean> {
+    if (!this.editor || !this.hwpctrlReady || !text) return false;
+    try {
+      const pos = await this.editor.hwpctrl.syncCursorFromCaret();
+      if (!pos) return false;
+      await this.editor.hwpctrl.call("InsertText", [text]);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   dispose(): void {
     if (this.editor) {
       this.editor.destroy();
