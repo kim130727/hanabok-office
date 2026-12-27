@@ -164,3 +164,29 @@ test("localWorkspaceMeta saves, lists, and deletes version snapshots and round-t
   await deleteRevisionSnapshots(9001);
   assert.equal((await listRevisionSnapshots(9001)).length, 0);
 });
+
+test("ribbon preserves mixed selections and current field values", () => {
+  const store = adapter("betteroffice-docx", {
+    getState: id => ({ enabled: true, active: "mixed", value: id === "fontSize" ? 10.5 : null }),
+  });
+  assert.equal(store.getCommandState("bold").mixed, true);
+  assert.equal(store.getCommandState("bold").active, false);
+  assert.equal(store.getCommandState("fontSize").value, 10.5);
+});
+
+test("ribbon expansion exposes XLSX line styles and PPTX shape tools", () => {
+  const choices = (engine, name) => Object.values(officeCommands[engine]).flat()
+    .filter(([,id]) => id === name).map(([, ,args]) => args.value);
+  assert.deepEqual(choices("betteroffice-xlsx", "borderStyle"), ["solid","double","dotted","dashed"]);
+  const tools = choices("betteroffice-pptx", "tool");
+  for (const shape of ["parallelogram","trapezoid","rtTriangle","hexagon","octagon",
+    "rightArrow","leftArrow","upArrow","downArrow"]) assert.ok(tools.includes("shape:" + shape));
+});
+
+test("DOCX contextual editing uses the SDK selection and transform identifiers", () => {
+  const actions = Object.values(officeCommands["betteroffice-docx"]).flat();
+  const args = id => actions.filter(a => a[1] === id).map(a => a[2]);
+  assert.deepEqual(args("tableAction").filter(a => a.startsWith("select")), ["selectRow","selectColumn","selectTable"]);
+  assert.deepEqual(args("imageTransform").map(a => a.action), ["flipH","flipV","rotateCW","rotateCCW"]);
+  assert.deepEqual(args("setRtl"), [null]);
+});

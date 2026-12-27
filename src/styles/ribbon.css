@@ -1,0 +1,137 @@
+/* Shared Office ribbon tokens. Popovers remain descendants of the host scope. */
+.hanabok-office-root {
+  --hb-ink: #172334;
+  --hb-accent: #1b3c73;
+  --hb-selected: #e8f0fe;
+  --hb-edge: #d8e0ec;
+  --hb-unit: 4px;
+  --hb-key: 28px;
+}
+.hanabok-office-root .hb-home {
+  container: ribbon / inline-size;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: var(--hb-ink);
+  background: linear-gradient(white,#f7f9fd);
+  padding: 7px 4px 4px;
+  border-top: 1px solid var(--hb-edge);
+  font-size: 13px;
+  line-height: 1.2;
+}
+.hanabok-office-root .hb-group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 9px;
+  border-right: 1px solid var(--hb-edge);
+}
+.hanabok-office-root .hb-group:last-child { border: 0; }
+.hanabok-office-root .hb-group > span { color: #52647e; font-size: 12px; margin-top: 5px; }
+.hanabok-office-root :is(.hb-tools,.hb-stack) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--hb-unit);
+}
+.hanabok-office-root .hb-tools { min-height: 60px; flex: 1; }
+.hanabok-office-root :is(.hb-row,.hb-previews,.hb-split,.hb-field) {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.hanabok-office-root .hb-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  min-width: var(--hb-key);
+  min-height: var(--hb-key);
+  padding: 4px 6px;
+  font-size: 13px;
+  line-height: 1.15;
+  color: var(--hb-ink);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.hanabok-office-root .hb-key svg:not([width="12"]) { width: 16px; height: 16px; stroke-width: 1.8; }
+.hanabok-office-root .hb-key:disabled { opacity: .45; }
+.hanabok-office-root .hb-key:is(:hover:enabled,[aria-pressed=true],[aria-expanded=true]) {
+  background: var(--hb-selected);
+  color: var(--hb-accent);
+  box-shadow: inset 0 0 0 1px #b9cce6;
+}
+.hanabok-office-root .hb-key[aria-pressed=mixed] { background: linear-gradient(135deg,#d4e6ff 50%,white 50%); }
+.hanabok-office-root .hb-key:is(.hb-large,.hb-paste) { flex-direction: column; min-height: 60px; }
+.hanabok-office-root .hb-key.hb-paste { min-height: 42px; padding: 0 3px; }
+.hanabok-office-root .hb-key:is(.hb-large,.hb-paste) svg[width] { width: 24px; height: 24px; color: var(--hb-accent); }
+.hanabok-office-root .hb-paste + button { min-height: 14px; padding: 0; }
+.hanabok-office-root .hb-field {
+  background: white;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #bbc7d6;
+  height: var(--hb-key);
+  flex: 1;
+}
+.hanabok-office-root .hb-field input[aria-invalid=true] { outline: 2px solid #b91c1c; }
+.hanabok-office-root .hb-field input { width: 135px; padding: 3px 6px; font-size: 13px; }
+.hanabok-office-root .hb-field.hb-size { flex: none; }
+.hanabok-office-root .hb-size input { width: 48px; }
+.hanabok-office-root :is(.hb-field button,.hb-arrow) { min-width: 16px; padding: 2px; }
+.hanabok-office-root .hb-split { gap: 0; }
+.hanabok-office-root .hb-split i { position: absolute; width: 18px; height: 3px; bottom: 2px; }
+.hanabok-office-root .hb-preview {
+  background: white;
+  min-width: 58px;
+  height: 52px;
+  box-shadow: inset 0 0 0 1px var(--hb-edge);
+}
+.hanabok-office-root .hb-level1 { font-size: 18px; font-weight: 700; color: var(--hb-accent); }
+.hanabok-office-root .hb-level2 { font-size: 15px; font-weight: 600; color: #385e99; }
+.hanabok-office-root .hb-small { display: none; }
+.hanabok-office-root .hb-flyout {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  background: white;
+  border-radius: 8px;
+  color: var(--hb-ink);
+  box-shadow: 0 8px 28px #142d5326;
+  border: 1px solid var(--hb-edge);
+  max-height: min(60vh,420px);
+  max-width: calc(100vw - 12px);
+  font-size: 13px;
+  overflow: auto;
+}
+.hanabok-office-root .hb-flyout:popover-open { display: flex; flex-direction: column; gap: 3px; }
+.hanabok-office-root .hb-flyout > .hb-key { justify-content: flex-start; min-width: 108px; }
+.hanabok-office-root .hb-flyout :is(strong,label) { padding: 4px 6px; }
+.hanabok-office-root .hb-colors { display: grid; grid-template-columns: repeat(8,24px); gap: 4px; padding: 4px; }
+.hanabok-office-root .hb-colors button { width: 24px; height: 24px; border: 1px solid #142d5326; border-radius: 3px; }
+.hanabok-office-root .hb-colors button:is(:hover,[aria-pressed=true]) { outline: 2px solid var(--hb-accent); outline-offset: 1px; }
+.hanabok-office-root .hb-shapes { display: grid; grid-template-columns: repeat(3,1fr); }
+.hanabok-office-root .hb-extras > div { flex-wrap: wrap; max-width: 360px; }
+@container ribbon (max-width: 1120px) {
+  .hanabok-office-root .hb-level2 { display: none; }
+  .hanabok-office-root .hb-group { padding: 0 5px; }
+}
+@container ribbon (max-width: 1000px) {
+  .hanabok-office-root .hb-previews { display: none; }
+  .hanabok-office-root .hb-small { display: inline; }
+}
+
+.hanabok-office-root .hb-extras .absolute.top-full { position: static; order: 10; flex-basis: 100%; }
+.hanabok-office-root .hb-flyout:has(.hb-extras) { width: min(380px, 95vw); }
+.hanabok-office-root .hb-extras button { white-space: nowrap; }
+@container ribbon (max-width: 840px) {
+  .hanabok-office-root .hb-group { padding: 0 3px; }
+  .hanabok-office-root .hb-field input { width: 102px; }
+  .hanabok-office-root .hb-size input { width: 44px; }
+  .hanabok-office-root .hb-row { gap: 0; }
+}
+
+.hanabok-office-root .hb-shapes .hb-key { flex-direction: column; min-width: 80px; min-height: 56px; }
+.hanabok-office-root .hb-shapes .hb-key svg { width: 24px; height: 24px; }

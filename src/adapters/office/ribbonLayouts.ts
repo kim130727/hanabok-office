@@ -4,6 +4,8 @@ export type RibbonEngineKey = keyof typeof officeCommands;
 
 export interface RibbonLayoutGroup {
   title: string;
+  gallery?: "shapes";
+  menu?: "direction" | "selection" | "transform";
   /** Visual style for rendering buttons in this group */
   layout?: "compact-rows" | "style-gallery" | "large-buttons";
   /** Labels referencing actions in `officeCommands[engine]` */
@@ -26,59 +28,7 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
     {
       key: "home",
       label: "홈",
-      groups: [
-        {
-          title: "클립보드",
-          layout: "compact-rows",
-          actionLabels: ["붙여넣기", "서식 없이 붙여넣기", "잘라내기", "복사"],
-        },
-        {
-          title: "글꼴",
-          layout: "compact-rows",
-          actionLabels: [
-            "굵게",
-            "기울임",
-            "밑줄",
-            "취소선",
-            "위 첨자",
-            "아래 첨자",
-            "네이비 글자",
-            "빨강 글자",
-            "노랑 형광펜",
-            "형광펜 제거",
-            "서식 지우기",
-          ],
-        },
-        {
-          title: "단락",
-          layout: "compact-rows",
-          actionLabels: [
-            "글머리 기호",
-            "번호 매기기",
-            "내어쓰기",
-            "들여쓰기",
-            "왼쪽 맞춤",
-            "가운데 맞춤",
-            "오른쪽 맞춤",
-            "양쪽 맞춤",
-            "줄간격 1.0",
-            "줄간격 1.15",
-            "줄간격 1.5",
-            "줄간격 2.0",
-            "단락 간격",
-          ],
-        },
-        {
-          title: "스타일",
-          layout: "style-gallery",
-          actionLabels: ["본문", "제목 1", "제목 2", "제목 3"],
-        },
-        {
-          title: "편집",
-          layout: "compact-rows",
-          actionLabels: ["찾기", "바꾸기", "전체 선택"],
-        },
-      ],
+      groups: [], // HomeRibbon uses SDK ids and arguments.
     },
     {
       key: "insert",
@@ -129,6 +79,25 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
       ],
     },
     {
+      key: "table",
+      label: "표",
+      groups: [
+        { title: "구조", menu: "selection", actionLabels: [] },
+        { title: "셀", actionLabels: ["셀 병합", "셀 분할"] },
+        { title: "행·열", actionLabels: ["표 위에 행 추가", "표 아래 행 추가", "표 왼쪽 열 추가", "표 오른쪽 열 추가", "표 행 삭제", "표 열 삭제"] },
+        { title: "테두리", actionLabels: ["표 전체 테두리", "표 테두리 없음"] },
+      ],
+    },
+    {
+      key: "picture",
+      label: "그림",
+      groups: [
+        { title: "서식", menu: "transform", actionLabels: [] },
+        { title: "배치", actionLabels: ["그림 글자처럼 취급", "그림 어울림", "그림 위/아래", "그림 글 뒤로", "그림 글 앞으로"] },
+        { title: "속성", actionLabels: ["그림 속성"] },
+      ],
+    },
+    {
       key: "design",
       label: "디자인",
       groups: [
@@ -162,6 +131,9 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
           title: "단락",
           layout: "compact-rows",
           actionLabels: ["들여쓰기", "내어쓰기", "단락 간격"],
+        },
+        {
+          title: "방향", menu: "direction", actionLabels: [],
         },
         {
           title: "정렬·배치",
@@ -219,56 +191,7 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
     {
       key: "home",
       label: "홈",
-      groups: [
-        {
-          title: "클립보드",
-          layout: "compact-rows",
-          actionLabels: ["붙여넣기", "값만 붙여넣기", "잘라내기", "복사", "서식 복사"],
-        },
-        {
-          title: "글꼴",
-          layout: "compact-rows",
-          actionLabels: [
-            "굵게",
-            "기울임",
-            "취소선",
-            "글자 확대",
-            "글자 축소",
-            "네이비 글자",
-            "빨강 글자",
-            "하늘 채우기",
-            "노랑 채우기",
-            "모든 테두리",
-            "외곽 테두리",
-            "테두리 없음",
-          ],
-        },
-        {
-          title: "맞춤",
-          layout: "compact-rows",
-          actionLabels: [
-            "왼쪽 정렬",
-            "가운데 정렬",
-            "오른쪽 정렬",
-            "위쪽 정렬",
-            "중간 정렬",
-            "아래쪽 정렬",
-            "자동 줄 바꿈",
-            "병합",
-            "병합 해제",
-          ],
-        },
-        {
-          title: "표시 형식",
-          layout: "compact-rows",
-          actionLabels: ["숫자", "통화", "백분율", "날짜", "소수점 늘리기", "소수점 줄이기"],
-        },
-        {
-          title: "편집",
-          layout: "compact-rows",
-          actionLabels: ["내용 지우기", "찾기 및 바꾸기"],
-        },
-      ],
+      groups: [], // HomeRibbon uses SDK ids and arguments.
     },
     {
       key: "insert",
@@ -319,58 +242,7 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
     {
       key: "home",
       label: "홈",
-      groups: [
-        {
-          title: "클립보드",
-          layout: "compact-rows",
-          actionLabels: ["붙여넣기", "서식 없이 붙여넣기", "잘라내기", "복사"],
-        },
-        {
-          title: "슬라이드",
-          layout: "large-buttons",
-          actionLabels: ["새 슬라이드", "슬라이드 복제", "슬라이드 삭제"],
-        },
-        {
-          title: "글꼴",
-          layout: "compact-rows",
-          actionLabels: [
-            "굵게",
-            "기울임",
-            "밑줄",
-            "취소선",
-            "글자 확대",
-            "글자 축소",
-            "네이비 글자",
-            "흰색 글자",
-          ],
-        },
-        {
-          title: "단락",
-          layout: "compact-rows",
-          actionLabels: ["왼쪽 맞춤", "가운데 맞춤", "오른쪽 맞춤", "양쪽 맞춤"],
-        },
-        {
-          title: "그리기·정렬",
-          layout: "compact-rows",
-          actionLabels: [
-            "선택",
-            "텍스트 상자",
-            "사각형",
-            "타원",
-            "삼각형",
-            "네이비 채우기",
-            "민트 채우기",
-            "채우기 없음",
-            "네이비 윤곽선",
-            "윤곽선 없음",
-            "맨 앞으로",
-            "앞으로",
-            "뒤로",
-            "맨 뒤로",
-            "개체 삭제",
-          ],
-        },
-      ],
+      groups: [], // HomeRibbon uses SDK ids and arguments.
     },
     {
       key: "insert",
@@ -388,6 +260,7 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
         },
         {
           title: "도형",
+          gallery: "shapes",
           layout: "compact-rows",
           actionLabels: ["사각형", "둥근 사각형", "타원", "삼각형", "마름모", "오각형"],
         },

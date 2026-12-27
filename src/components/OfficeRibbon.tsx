@@ -1,3 +1,4 @@
+import { HomeRibbon, RibbonMenu, ShapeGallery } from "./HomeRibbon";
 import { useEffect, useMemo, useReducer, useState } from "react";
 import {
   AlignCenter,
@@ -295,7 +296,14 @@ export function OfficeRibbon({
       ? (rawEngine as RibbonEngineKey)
       : null;
 
-  const layoutTabs = engineKey ? RIBBON_TAB_LAYOUTS[engineKey] : null;
+  const layoutTabs = engineKey ? RIBBON_TAB_LAYOUTS[engineKey].filter(tab => {
+    if (tab.key === "picture") return commandAdapter?.canExecute("imageTransform", { action: "flipH" });
+    if (tab.key === "table") return commandAdapter?.canExecute("tableAction", "selectTable");
+    return true;
+  }) : null;
+  const lostContext = (activeTab === "table" || activeTab === "picture")
+    && !layoutTabs?.some(tab => tab.key === activeTab);
+  useEffect(() => { if (lostContext) setActiveTab("home"); }, [lostContext]);
   const actionLookup = useMemo(
     () => (engineKey ? buildActionLookup(officeCommands[engineKey]) : new Map<string, RibbonAction>()),
     [engineKey],
@@ -425,6 +433,26 @@ export function OfficeRibbon({
   };
 
   const renderLayoutGroup = (grp: RibbonLayoutGroup) => {
+    if (grp.menu && commandAdapter) {
+      const choices = allActions.filter(([,id,args]) => {
+        if (grp.menu === "selection") return id === "tableAction" && String(args).startsWith("select");
+        if (grp.menu === "transform") return id === "imageTransform";
+        return id === "setLtr" || id === "setRtl";
+      });
+      const label = { selection: "선택", transform: "회전·반전", direction: "문단 방향" }[grp.menu];
+      return <RibbonSection key={grp.menu} label={grp.title}>
+        <RibbonMenu label={label} face={label} disabled={busy || !canEdit}>
+          {choices.map(([name,id,args]) =>
+            <button type="button" className="hb-key" key={name} disabled={!commandAdapter.canExecute(id,args)}
+              onMouseDown={event => event.preventDefault()} onClick={() => void run(name,id,args)}>{name}</button>)}
+        </RibbonMenu>
+      </RibbonSection>;
+    }
+    if (engineKey === "betteroffice-pptx" && grp.gallery === "shapes" && commandAdapter) {
+      return <RibbonSection key="shapes" label={grp.title}>
+        <ShapeGallery actions={allActions} adapter={commandAdapter} locked={busy || !canEdit} run={run} />
+      </RibbonSection>;
+    }
     const resolved = grp.actionLabels
       .map((lbl) => actionLookup.get(lbl))
       .filter((a): a is RibbonAction => Boolean(a));
@@ -452,7 +480,10 @@ export function OfficeRibbon({
     );
   };
 
-  const ribbonPanel = (
+  const ribbonPanel = !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
+    <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
+      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} />
+  ) : (
     <div className="px-3 py-1.5 bg-[#f8fafc] border-t border-slate-200 flex items-stretch gap-2 overflow-x-auto min-h-[66px]">
       {term ? (
         <RibbonSection label={`"${query.trim()}" 검색 결과`}>
@@ -543,11 +574,6 @@ export function OfficeRibbon({
       ) : activeLayoutTab ? (
         <div className="flex items-stretch gap-2">
           {activeLayoutTab.groups.map((grp) => renderLayoutGroup(grp))}
-          {activeLayoutTab.key === "home" && extraControls && (
-            <RibbonSection label="하나복 도구">
-              <div className="flex items-center gap-1.5">{extraControls}</div>
-            </RibbonSection>
-          )}
         </div>
       ) : activeTab === "review" ? (
         <RibbonSection label="검토·서식">

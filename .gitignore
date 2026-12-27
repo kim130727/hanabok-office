@@ -10,3 +10,6 @@ desktop/obj/
 .env.*
 .wrangler/
 *.log
+
+test-results/
+playwright-report/

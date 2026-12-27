@@ -1,0 +1,18 @@
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./verification",
+  testMatch: "ribbon.visual.spec.mjs",
+  workers: 1,
+  timeout: 60000,
+  expect: { timeout: 20000, toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled" } },
+  snapshotPathTemplate: "{testDir}/ribbon-snapshots/{projectName}/{arg}{ext}",
+  use: { channel: "msedge", locale: "ko-KR", viewport: { width: 1440, height: 900 } },
+  projects: ["demo", "desktop"].map((name,i) => ({
+    name, use: { baseURL: "http://127.0.0.1:" + (4581+i) }
+  })),
+  webServer: ["demo", "desktop"].map((name,i) => ({
+    command: "npx vite preview --config vite." + name + ".config.ts --host 127.0.0.1 --strictPort --port " + (4581+i),
+    port: 4581+i,
+  })),
+});
