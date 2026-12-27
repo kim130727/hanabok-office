@@ -57,81 +57,11 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
       label: "홈",
       groups: [], // HomeRibbon uses SDK ids and arguments.
     },
-    {
-      key: "insert",
-      label: "삽입",
-      groups: [
-        {
-          title: "슬라이드",
-          layout: "large-buttons",
-          actionLabels: ["새 슬라이드", "슬라이드 복제", "슬라이드 삭제"],
-        },
-        {
-          title: "텍스트·그림",
-          layout: "large-buttons",
-          actionLabels: ["텍스트 상자", "그림"],
-        },
-        {
-          title: "도형",
-          gallery: "shapes",
-          layout: "compact-rows",
-          actionLabels: ["사각형", "둥근 사각형", "타원", "삼각형", "마름모", "오각형"],
-        },
-        {
-          title: "표",
-          layout: "compact-rows",
-          actionLabels: ["표 아래 행", "표 오른쪽 열", "표 행 삭제", "표 열 삭제"],
-        },
-      ],
-    },
-    {
-      key: "design",
-      label: "디자인",
-      groups: [
-        {
-          title: "도형 채우기",
-          layout: "compact-rows",
-          actionLabels: ["네이비 채우기", "민트 채우기", "채우기 없음"],
-        },
-        {
-          title: "윤곽선",
-          layout: "compact-rows",
-          actionLabels: ["네이비 윤곽선", "윤곽선 없음"],
-        },
-        {
-          title: "배치 순서",
-          layout: "compact-rows",
-          actionLabels: ["맨 앞으로", "앞으로", "뒤로", "맨 뒤로"],
-        },
-      ],
-    },
-    {
-      key: "review",
-      label: "검토",
-      groups: [
-        {
-          title: "검토",
-          layout: "large-buttons",
-          actionLabels: ["변경 제안"],
-        },
-      ],
-    },
-    {
-      key: "view",
-      label: "보기",
-      groups: [
-        {
-          title: "확대/축소",
-          layout: "compact-rows",
-          actionLabels: ["화면 맞춤", "75%", "100%", "125%", "150%"],
-        },
-        {
-          title: "내보내기",
-          layout: "large-buttons",
-          actionLabels: ["PNG 내보내기"],
-        },
-      ],
-    },
+    // PptxRibbon groups actions by SDK id and payload, independent of translations.
+    { key: "insert", label: "삽입", groups: [] },
+    { key: "design", label: "디자인", groups: [] },
+    { key: "review", label: "검토", groups: [] },
+    { key: "view", label: "보기", groups: [] },
   ],
 };
 

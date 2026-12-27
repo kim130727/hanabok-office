@@ -205,3 +205,17 @@ test("XLSX non-home ribbon commands resolve by SDK id independent of Korean labe
   assert.deepEqual(byId("insertColumns").map(a => a[2].position), ["left", "right"]);
   assert.deepEqual(byId("moveSheet").map(a => a[2].direction), ["left", "right"]);
 });
+
+test("PPTX non-home ribbon commands resolve by SDK id independent of Korean labels", () => {
+  const actions = Object.values(officeCommands["betteroffice-pptx"]).flat();
+  const byId = id => actions.filter(a => a[1] === id);
+  for (const id of [
+    "insertSlide", "duplicateSlide", "deleteSlide", "tool", "insertImage",
+    "tableInsert", "tableDelete", "shapeFill", "shapeStrokeColor", "zOrder",
+    "deleteObject", "proposalsPanel", "zoom", "exportPng",
+  ]) {
+    assert.ok(byId(id).length >= 1, `missing PPTX SDK command: ${id}`);
+  }
+  assert.ok(byId("tool").some(a => a[2].value === "textBox"));
+  assert.ok(byId("zoom").some(a => a[2].scale === "fit"));
+});

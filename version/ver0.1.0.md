@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `da74341` (`main`)
+- **개발 기준 커밋**: `083e230` (`main`)
+
+## 2026-12-27 진행 현황 (PPTX 비-홈 탭 commandId 리본 전환 및 슬라이드·도형 저장·재열기 검증)
+
+- **완료** — PPTX 홈 외 탭(삽입·디자인·검토·보기)의 한국어 레이블 의존 구성을 제거하고 SDK `commandId`·인수 기반 컴포넌트([PptxRibbon.tsx](../src/components/PptxRibbon.tsx))로 전환해 [OfficeRibbon.tsx](../src/components/OfficeRibbon.tsx)·[ribbonLayouts.ts](../src/adapters/office/ribbonLayouts.ts)·[ribbon.css](../src/styles/ribbon.css)에 연결했다. 이로써 DOCX·XLSX·PPTX 3종 편집기의 모든 리본 탭이 한국어 레이블과 독립적인 SDK `commandId` 기반으로 통일됐다. [ribbon.visual.spec.mjs](../verification/ribbon.visual.spec.mjs)에 PPTX 4개 탭 높이·오버플로·키보드(`ArrowDown`/`Esc`) 검증과 새 슬라이드 추가·육각형 도형 그리기 → `편집본 저장` → `slide3.xml` 및 `prst="hexagon"` 확인 → 초기 화면 재열기 시나리오를 추가하고, [리본 시각 회귀 검증](../docs/리본_시각_회귀_검증.md)에 웹·데스크톱 기준 이미지 8종을 기록했다. [office.test.mjs](../tests/office.test.mjs)에 PPTX 비-홈 탭 SDK `commandId` 무결성 단위 테스트를 추가했다.
+- **검증** — UI 매핑 검증(`generate-ui-mappings.mjs --check`), 타입 검사(`tsc --noEmit`), 자동 테스트 87/87, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`(50개 파일), Playwright 시각 회귀·스크롤 테스트 10/10(웹·데스크톱 번들) 통과. 데모와 데스크톱 빌드의 기존 청크 크기 경고는 유지된다.
+- **미확인** — 설치형 Windows WebView2 호스트 실행, Windows 배율·고대비·IME 조합, DOCX 표·그림 선택 문맥 탭 전환 자동 검증, `CORE-061~064` 읽기 전용 권한 자동 검증은 아직 미완료다.
+- **다음 작업** — DOCX 표·그림 선택 문맥 탭 전환 검증과 `CORE-061~064` 읽기 전용 열기(복사 허용 / 편집·저장 차단) 자동 검증을 추가한다.
+
+## 2026-12-27 진행 현황 (XLSX·PPTX 중복 도구 모음 제거)
+
+- **완료** — XLSX 기본 도구 모음에서 셀 주소창과 수식 입력줄만 남겼다. PPTX 기본 서식 도구 모음을 끄고 슬라이드 탐색과 발표자 노트를 유지했다. [960px 화면 증거](../docs/리본_시각_회귀_검증.md)를 추가했다.
+- **검증** — 타입 검사, 단위 테스트 86건, 패키지·데모·데스크톱 빌드, npm pack --dry-run, 매핑 검사를 통과했다. 최신 소스의 별도 빌드에서 Edge 리본·스크롤 검사 10건을 통과했다. 데스크톱 번들에서 B5로 이동해 수식 표시를 확인하고 두 번째 슬라이드를 키보드로 열어 노트 전환을 확인했다.
+- **미확인 및 다음 작업** — 설치형 Windows WebView2에서 키보드 포커스와 화면 배율별 배치를 대조해야 한다.
 
 ## 2026-12-27 진행 현황 (XLSX 비-홈 탭 commandId 리본 전환 및 편집·저장·재열기 검증)
 

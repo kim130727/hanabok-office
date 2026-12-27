@@ -1,7 +1,7 @@
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
+import { EditorToolbar, XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
 import { BarChart3, BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
@@ -817,7 +817,7 @@ export default function SpreadsheetPanel({
       ) : (
         <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
-            showToolbar={false}
+            toolbar={<EditorToolbar.FormulaBar />}
             key={`${doc.id}-${doc.version}-${sheetNonce}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}

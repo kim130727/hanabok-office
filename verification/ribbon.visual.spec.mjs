@@ -18,6 +18,19 @@ for (const [engine, file] of Object.entries({
     await page.locator('input[type=file]').first().setInputFiles("fixtures/" + engine + "/" + file);
     const home = page.locator('.hb-home[data-engine="betteroffice-' + engine + '"]');
     await expect(home).toBeVisible();
+    if (engine === "xlsx" || engine === "pptx") {
+      await expect(home.locator('[data-command="bold"]')).toHaveCount(1);
+      await expect(page.getByTestId(engine + "-formatting-toolbar")).toHaveCount(0);
+      if (engine === "xlsx") {
+        await expect(page.getByTestId("xlsx-name-box")).toBeVisible();
+        await expect(page.getByTestId("xlsx-formula-input")).toBeVisible();
+        await expect(page.getByTestId("xlsx-sheet-tabs")).toBeVisible();
+      } else {
+        await expect(page.getByTestId("pptx-editor-toolbar")).toHaveCount(0);
+        await expect(page.getByTestId("pptx-slide-canvas")).toBeVisible();
+        await expect(page.getByRole("button", { name: /2개 중 2번째 슬라이드/ })).toBeVisible();
+      }
+    }
     const button = name => home.getByRole("button", {name, exact:true});
     await page.evaluate(() => document.fonts.ready);
     await expect(home).toHaveScreenshot(engine + "-wide.png");
@@ -185,6 +198,54 @@ for (const [engine, file] of Object.entries({
       await page.locator("input[type=file]").first().setInputFiles({
         name: "reopened-budget.xlsx",
         mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        buffer: bytes,
+      });
+      await expect(home).toBeVisible();
+    } else if (engine === "pptx") {
+      const height = (await home.boundingBox()).height;
+      for (const [tab, label] of Object.entries({
+        insert: "삽입", design: "디자인", review: "검토", view: "보기",
+      })) {
+        await page.getByRole("button", { name: label, exact: true }).click();
+        const panel = page.locator('.hb-pptx-tab[data-tab="' + tab + '"]');
+        await expect(panel).toBeVisible();
+        expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await panel.boundingBox()).height - height)).toBeLessThan(2);
+        await expect(panel).toHaveScreenshot("pptx-" + tab + ".png");
+        if (tab === "insert") {
+          await panel.getByRole("button", { name: "도형 선택", exact: true }).press("ArrowDown");
+          await expect(panel.getByRole("button", { name: "사각형", exact: true })).toBeFocused();
+          await page.keyboard.press("Escape");
+          await expect(panel.getByRole("button", { name: "도형 선택", exact: true })).toBeFocused();
+        }
+      }
+      await page.getByRole("button", { name: "삽입", exact: true }).click();
+      const insertPanel = page.locator('.hb-pptx-tab[data-tab="insert"]');
+      await insertPanel.getByRole("button", { name: "새 슬라이드", exact: true }).click();
+      await insertPanel.getByRole("button", { name: "도형 선택", exact: true }).click();
+      await insertPanel.getByRole("button", { name: "육각형", exact: true }).click();
+      const canvas = page.locator("canvas").last();
+      const cbox = await canvas.boundingBox();
+      expect(cbox).toBeTruthy();
+      await page.mouse.move(cbox.x + cbox.width * 0.35, cbox.y + cbox.height * 0.35);
+      await page.mouse.down();
+      await page.mouse.move(cbox.x + cbox.width * 0.65, cbox.y + cbox.height * 0.65, { steps: 6 });
+      await page.mouse.up();
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "파일", exact: true }).click();
+      const download = page.waitForEvent("download");
+      await page.getByRole("button", { name: "편집본 저장", exact: true }).click();
+      const bytes = await readFile(await (await download).path());
+      const zip = readZipEntries(bytes);
+      const slideNames = [...zip.entries.keys()].filter(k => /^ppt\/slides\/slide\d+\.xml$/.test(k));
+      expect(slideNames.length).toBeGreaterThanOrEqual(3);
+      const allSlidesXml = slideNames.map(k => zip.readEntryBytes(k).toString("utf8")).join("\n");
+      expect(allSlidesXml).toContain('prst="hexagon"');
+      // Cold-reopen the saved presentation and verify it loads cleanly without errors.
+      await page.goto("/");
+      await page.locator("input[type=file]").first().setInputFiles({
+        name: "reopened-slides.pptx",
+        mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
         buffer: bytes,
       });
       await expect(home).toBeVisible();

@@ -1,5 +1,6 @@
 import { DocxRibbon } from "./DocxRibbon";
 import { XlsxRibbon } from "./XlsxRibbon";
+import { PptxRibbon } from "./PptxRibbon";
 import { HomeRibbon, ShapeGallery } from "./HomeRibbon";
 import { useEffect, useMemo, useReducer, useState } from "react";
 import {
@@ -474,6 +475,10 @@ export function OfficeRibbon({
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
     <XlsxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+      actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
+  ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
+    engineKey === "betteroffice-pptx" && commandAdapter ? (
+    <PptxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}

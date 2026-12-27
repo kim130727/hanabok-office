@@ -218,9 +218,9 @@ const outlines: Record<string, string> = {
   chevron: "M2 4H15L22 12L15 20H2L9 12Z",
 };
 
-export function ShapeGallery({ actions, adapter, locked, run }: Tools) {
+export function ShapeGallery({ actions, adapter, locked, run, className }: Tools & { className?: string }) {
   const shapes = actions.filter(([,id,args]) => id === "tool" && String((args as {value:string}).value).startsWith("shape:"));
-  return <RibbonMenu label="도형 선택" face={<><Shapes />도형</>} disabled={locked}>
+  return <RibbonMenu label="도형 선택" face={<><Shapes />도형</>} disabled={locked} className={className}>
     <div className="hb-shapes">{shapes.map(([label,id,args]) =>
       <button type="button" className="hb-key" key={label} disabled={!adapter.canExecute(id,args)}
         onClick={() => void run(label,id,args)}>
