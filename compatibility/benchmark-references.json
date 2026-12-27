@@ -1,0 +1,22 @@
+{
+  "W": {
+    "url": "https://github.com/LibreOffice/core/blob/cc957e7c78a1099fb194ec3b5b47f95b854fbe14/sw/uiconfig/swriter/ui/notebookbar.ui",
+    "observe": "Writer · 문자와 문단, 표 선택 전후의 그룹 위치"
+  },
+  "C": {
+    "url": "https://github.com/LibreOffice/core/blob/cc957e7c78a1099fb194ec3b5b47f95b854fbe14/sc/uiconfig/scalc/ui/notebookbar.ui",
+    "observe": "Calc · DataSort와 DataFilterAutoFilter의 구분"
+  },
+  "I": {
+    "url": "https://github.com/LibreOffice/core/blob/cc957e7c78a1099fb194ec3b5b47f95b854fbe14/sd/uiconfig/simpress/ui/notebookbar.ui",
+    "observe": "Impress · 도형 편집과 배열 명령의 노출 시점"
+  },
+  "U": {
+    "url": "https://github.com/dream-num/univer/blob/81f3f67397f57fd111f352e34d1bfd4edd047260/packages/sheets-ui/src/menu/schema.ts",
+    "observe": "Univer · 셀 병합, 열 삽입과 복사 명령의 메뉴 연결"
+  },
+  "F": {
+    "url": "https://github.com/microsoft/fluentui/blob/2a7b620d972da33efc97f8f19030cb7d6e41910b/packages/react-components/react-toolbar/library/src/components/Toolbar/Toolbar.tsx",
+    "observe": "Fluent UI · Toolbar의 상태 처리와 렌더링 분리"
+  }
+}

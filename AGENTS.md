@@ -27,6 +27,12 @@
    - `.env`, 인증정보, 운영 쿠키, 실제 교회 데이터·개인정보, Cloudflare 계정 설정을 저장소에 커밋하지 않는다.
    - 원격 저장소 생성, `git push`, npm 배포, Cloudflare 배포는 사용자의 명시적 승인 전까지 수행하지 않는다.
 
+### UI와 리본 기능 개발
+
+- 기능 개발 전에 `compatibility/ui-mappings.json`에서 기능 ID와 그룹 참조를 찾아 `compatibility/benchmark-references.json`의 비교 항목을 확인한다. 매핑이 없으면 먼저 설계하고 직접 입력·상태·내부 기능에는 리본 버튼을 추가하지 않는다.
+- [1,000기능 현행 진단과 공통 UI 규격](docs/하나복오피스_UIUX_벤치마킹_및_1000기능_리본_매핑_통합설계서_v1.0.md)과 [3,000기능 확장 설계](docs/하나복오피스_UIUX_벤치마킹_및_3000기능_리본_매핑_통합설계서_v1.0.md)를 따른다. 새 명령은 표시 문구와 독립적인 commandId로 연결하고, 관련 옵션은 기존 컨트롤에 통합한다.
+- 매핑 변경 후 `node verification/generate-ui-mappings.mjs`로 두 부록을 갱신하고 `node verification/generate-ui-mappings.mjs --check`로 일치 여부를 검증한다. 실제 UI 변경은 웹과 Windows 데스크톱에서 선택 상태·키보드·좁은 폭을 확인하고 화면 증거와 미확인 사항을 기록한다.
+
 ## 3. 검증 명령
 
 변경 후 아래 명령을 실행해 모두 통과함을 확인한다.
