@@ -136,7 +136,7 @@
 .hanabok-office-root .hb-shapes .hb-key { flex-direction: column; min-width: 80px; min-height: 56px; }
 .hanabok-office-root .hb-shapes .hb-key svg { width: 24px; height: 24px; }
 
-.hanabok-office-root .hb-docx-tab .hb-large { min-width: 60px; gap: 6px; }
+.hanabok-office-root :is(.hb-docx-tab, .hb-xlsx-tab) .hb-large { min-width: 60px; gap: 6px; }
 .hanabok-office-root .hb-docx-menu {
   display: grid;
   grid-template-columns: auto 12px;
@@ -152,7 +152,7 @@
   height: 24px;
   color: var(--hb-accent);
 }
-.hanabok-office-root .hb-docx-tab .hb-choice {
+.hanabok-office-root :is(.hb-docx-tab, .hb-xlsx-tab) .hb-choice {
   background-color: white;
   min-width: 42px;
   box-shadow: inset 0 0 0 1px var(--hb-edge);

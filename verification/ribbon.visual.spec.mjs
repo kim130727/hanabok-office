@@ -137,6 +137,57 @@ for (const [engine, file] of Object.entries({
       await page.getByRole("button",{name:"레이아웃",exact:true}).click();
       await page.getByRole("button",{name:"문단 방향",exact:true}).click();
       await expect(page.getByRole("button",{name:"문단 오른쪽에서 왼쪽"})).toBeVisible();
+    } else if (engine === "xlsx") {
+      const height = (await home.boundingBox()).height;
+      for (const [tab, label] of Object.entries({
+        insert: "삽입", review: "검토", view: "보기",
+      })) {
+        await page.getByRole("button", { name: label, exact: true }).click();
+        const panel = page.locator('.hb-xlsx-tab[data-tab="' + tab + '"]');
+        await expect(panel).toBeVisible();
+        expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await panel.boundingBox()).height - height)).toBeLessThan(2);
+        await expect(panel).toHaveScreenshot("xlsx-" + tab + ".png");
+        if (tab === "insert") {
+          await panel.getByRole("button", { name: "행", exact: true }).press("ArrowDown");
+          await expect(panel.getByRole("button", { name: "위에 행", exact: true })).toBeFocused();
+          await page.keyboard.press("Escape");
+          await expect(panel.getByRole("button", { name: "행", exact: true })).toBeFocused();
+        }
+      }
+      await page.getByRole("button", { name: "홈", exact: true }).click();
+      const bold = button("굵게");
+      const initialBold = await bold.getAttribute("aria-pressed");
+      await bold.click();
+      await expect(bold).not.toHaveAttribute("aria-pressed", initialBold);
+      if (initialBold === "true") {
+        await bold.click();
+        await expect(bold).toHaveAttribute("aria-pressed", "true");
+      }
+      await button("채우기 색 선택").click();
+      await button("채우기 색 #fef3c7").click();
+      await expect(button("채우기 색")).toHaveAttribute("title", /fef3c7/i);
+      await button("테두리").click();
+      await button("이중선").click();
+      await button("테두리").click();
+      await button("모든 테두리").click();
+      await page.getByRole("button", { name: "파일", exact: true }).click();
+      const download = page.waitForEvent("download");
+      await page.getByRole("button", { name: "편집본 저장", exact: true }).click();
+      const savedPath = await (await download).path();
+      const bytes = await readFile(savedPath);
+      const stylesXml = readZipEntries(bytes).readEntryBytes("xl/styles.xml").toString("utf8");
+      expect(stylesXml).toMatch(/<b\s*\/?>/i);
+      expect(stylesXml.toUpperCase()).toContain("FEF3C7");
+      expect(stylesXml).toContain('style="double"');
+      // Cold-reopen the saved workbook and verify it loads cleanly without errors.
+      await page.goto("/");
+      await page.locator("input[type=file]").first().setInputFiles({
+        name: "reopened-budget.xlsx",
+        mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        buffer: bytes,
+      });
+      await expect(home).toBeVisible();
     }
     expect(errors).toEqual([]);
   });

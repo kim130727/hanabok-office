@@ -758,6 +758,7 @@ export default function PptxEditorPanel({
           }}
         >
           <PptxEditor
+            showToolbar={false}
             key={`${doc.id}-${mountNonce}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}

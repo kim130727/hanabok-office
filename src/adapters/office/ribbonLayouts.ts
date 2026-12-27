@@ -45,49 +45,10 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
       label: "홈",
       groups: [], // HomeRibbon uses SDK ids and arguments.
     },
-    {
-      key: "insert",
-      label: "삽입",
-      groups: [
-        {
-          title: "행·열",
-          layout: "compact-rows",
-          actionLabels: ["위에 행", "아래에 행", "행 삭제", "왼쪽에 열", "오른쪽에 열", "열 삭제"],
-        },
-        {
-          title: "시트 관리",
-          layout: "compact-rows",
-          actionLabels: ["시트 추가", "시트 이름 변경", "시트 삭제", "시트 왼쪽 이동", "시트 오른쪽 이동"],
-        },
-      ],
-    },
-    {
-      key: "review",
-      label: "검토",
-      groups: [
-        {
-          title: "검색·검토",
-          layout: "large-buttons",
-          actionLabels: ["찾기 및 바꾸기", "변경 제안"],
-        },
-      ],
-    },
-    {
-      key: "view",
-      label: "보기",
-      groups: [
-        {
-          title: "확대/축소",
-          layout: "compact-rows",
-          actionLabels: ["75%", "100%", "125%", "150%"],
-        },
-        {
-          title: "내보내기·인쇄",
-          layout: "large-buttons",
-          actionLabels: ["PNG 내보내기", "PDF / 인쇄"],
-        },
-      ],
-    },
+    // XlsxRibbon groups actions by SDK id and payload, independent of translations.
+    { key: "insert", label: "삽입", groups: [] },
+    { key: "review", label: "검토", groups: [] },
+    { key: "view", label: "보기", groups: [] },
   ],
 
   "betteroffice-pptx": [

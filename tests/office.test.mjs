@@ -190,3 +190,18 @@ test("DOCX contextual editing uses the SDK selection and transform identifiers",
   assert.deepEqual(args("imageTransform").map(a => a.action), ["flipH","flipV","rotateCW","rotateCCW"]);
   assert.deepEqual(args("setRtl"), [null]);
 });
+
+test("XLSX non-home ribbon commands resolve by SDK id independent of Korean labels", () => {
+  const actions = Object.values(officeCommands["betteroffice-xlsx"]).flat();
+  const byId = id => actions.filter(a => a[1] === id);
+  for (const id of [
+    "insertRows", "deleteRows", "insertColumns", "deleteColumns",
+    "insertSheet", "renameSheet", "deleteSheet", "moveSheet",
+    "findReplace", "proposalsPanel", "zoom", "exportPng", "print",
+  ]) {
+    assert.ok(byId(id).length >= 1, `missing XLSX SDK command: ${id}`);
+  }
+  assert.deepEqual(byId("insertRows").map(a => a[2].position), ["above", "below"]);
+  assert.deepEqual(byId("insertColumns").map(a => a[2].position), ["left", "right"]);
+  assert.deepEqual(byId("moveSheet").map(a => a[2].direction), ["left", "right"]);
+});

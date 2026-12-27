@@ -1,4 +1,5 @@
 import { DocxRibbon } from "./DocxRibbon";
+import { XlsxRibbon } from "./XlsxRibbon";
 import { HomeRibbon, ShapeGallery } from "./HomeRibbon";
 import { useEffect, useMemo, useReducer, useState } from "react";
 import {
@@ -469,6 +470,10 @@ export function OfficeRibbon({
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
     <DocxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+      actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
+  ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
+    engineKey === "betteroffice-xlsx" && commandAdapter ? (
+    <XlsxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}

@@ -817,6 +817,7 @@ export default function SpreadsheetPanel({
       ) : (
         <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
+            showToolbar={false}
             key={`${doc.id}-${doc.version}-${sheetNonce}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}

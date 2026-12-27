@@ -2,7 +2,20 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `37231ae` (`main`)
+- **개발 기준 커밋**: `da74341` (`main`)
+
+## 2026-12-27 진행 현황 (XLSX 비-홈 탭 commandId 리본 전환 및 편집·저장·재열기 검증)
+
+- **완료** — XLSX 홈 외 탭(삽입·검토·보기)의 한국어 레이블 의존 구성을 제거하고 SDK `commandId`·인수 기반 컴포넌트([XlsxRibbon.tsx](../src/components/XlsxRibbon.tsx))로 전환해 [OfficeRibbon.tsx](../src/components/OfficeRibbon.tsx)·[ribbonLayouts.ts](../src/adapters/office/ribbonLayouts.ts)·[ribbon.css](../src/styles/ribbon.css)에 연결했다. [ribbon.visual.spec.mjs](../verification/ribbon.visual.spec.mjs)에 XLSX 3개 탭 높이·오버플로·키보드(`ArrowDown`/`Esc`) 검증과 굵게·채우기 색(`#fef3c7`)·이중선 모든 테두리 편집 → `편집본 저장` → `xl/styles.xml` 검증 → 초기 화면 재열기 시나리오를 추가하고, [리본 시각 회귀 검증](../docs/리본_시각_회귀_검증.md)에 웹·데스크톱 기준 이미지 6종을 기록했다. [office.test.mjs](../tests/office.test.mjs)에 XLSX 비-홈 탭 SDK `commandId` 무결성 단위 테스트를 추가했다.
+- **검증** — UI 매핑 검증(`generate-ui-mappings.mjs --check`), 타입 검사(`tsc --noEmit`), 자동 테스트 86/86, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`, Playwright 시각 회귀·스크롤 테스트 10/10(웹·데스크톱 번들) 통과. 데모와 데스크톱 빌드의 기존 청크 크기 경고는 유지된다.
+- **미확인** — 설치형 Windows WebView2 호스트 실행, Windows 배율·고대비·IME 조합, PPTX 비-홈 탭(`삽입·디자인·검토·보기`)의 `commandId` 전환 및 편집·저장·재열기 자동 검증, `CORE-061~064` 읽기 전용 권한 자동 검증은 아직 미완료다.
+- **다음 작업** — PPTX 홈 외 탭을 `PptxRibbon`으로 전환하고 도형·텍스트 편집→저장→재열기 검증을 추가한 뒤, DOCX 표·그림 문맥 탭과 `CORE` 읽기 전용 권한 시나리오를 자동화한다.
+
+## 2026-12-27 진행 현황 (XLSX 검토 탭 스크롤 떨림 수정)
+
+- **완료** — 소수점 크기를 캔버스가 반올림하면서 양쪽 스크롤바가 반복해서 생기고 사라지는 현상을 재현했다. 캔버스의 표시 크기만 시트 표시 영역으로 제한하고 실제 데이터의 스크롤 범위는 유지했다.
+- **검증** — Edge에서 기기 배율 1.5와 CSS 확대 150%를 조합하고 높이 749~752px로 검사했다. 수정 전 749px에서 폭이 1200px과 1190px을 오갔고 수정 후 1200px로 유지됐다. 작은 시트와 160행 48열 시트의 선택·스크롤 검사 4건, 단위 테스트 86건, 타입 검사, 빌드 3종, npm pack --dry-run, UI 매핑 검사를 통과했다. 960px에서 방향키와 셀 드래그도 확인했다. [웹 화면](../verification/ribbon-snapshots/demo/xlsx-review-scroll.png) · [데스크톱 번들 화면](../verification/ribbon-snapshots/desktop/xlsx-review-scroll.png)
+- **미확인 및 다음 작업** — 설치형 WebView2와 사용자 원본 파일은 별도 확인이 필요하다. 엔진 갱신 시 스크롤 영역과 캔버스 선택자를 다시 확인한다.
 
 ## 2026-12-27 진행 현황 (DOCX 리본 통합과 한글 서식 확인)
 
