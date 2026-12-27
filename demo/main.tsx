@@ -25,8 +25,9 @@ function DemoApp() {
     [firebaseConfig],
   );
 
-  const actor = DEMO_USERS.editor;
-  const mockApi = useMemo(() => createMockOfficeInstance().getPort("editor"), []);
+  const role = new URLSearchParams(window.location.search).get("readonly") === "1" ? "viewer" : "editor";
+  const actor = DEMO_USERS[role];
+  const mockApi = useMemo(() => createMockOfficeInstance().getPort(role), [role]);
   const api = useMemo(() => {
     if (!firebaseConfig) return mockApi;
     return createFirebaseOfficeAdapter({

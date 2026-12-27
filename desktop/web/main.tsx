@@ -164,6 +164,7 @@ function DesktopApp() {
   }
 
   const close = () => setSession(null);
+  const canEdit = new URLSearchParams(window.location.search).get("readonly") !== "1";
 
   return (
     <OfficeStorage.Provider value={session.storage}>
@@ -178,7 +179,7 @@ function DesktopApp() {
           {session.doc.doc_type === "DOCX" && (
             <DocxEditorPanel
               document={session.doc}
-              canEdit
+              canEdit={canEdit}
               fullScreen
               onUpdated={(updated) => setSession((s) => (s ? { ...s, doc: updated } : s))}
               onClose={close}
@@ -187,7 +188,7 @@ function DesktopApp() {
           {session.doc.doc_type === "XLSX" && (
             <SpreadsheetPanel
               document={session.doc}
-              canEdit
+              canEdit={canEdit}
               fullScreen
               onUpdated={(updated) => setSession((s) => (s ? { ...s, doc: updated } : s))}
               onClose={close}
@@ -196,7 +197,7 @@ function DesktopApp() {
           {session.doc.doc_type === "PPTX" && (
             <PptxEditorPanel
               document={session.doc}
-              canEdit
+              canEdit={canEdit}
               fullScreen
               onUpdated={(updated) => setSession((s) => (s ? { ...s, doc: updated } : s))}
               onClose={close}
@@ -205,7 +206,7 @@ function DesktopApp() {
           {(session.doc.doc_type === "HWP" || session.doc.doc_type === "HWPX") && (
             <HwpEditorPanel
               document={session.doc}
-              canEdit
+              canEdit={canEdit}
               fullScreen
               onUpdated={(updated) => setSession((s) => (s ? { ...s, doc: updated } : s))}
               onClose={close}
@@ -218,7 +219,7 @@ function DesktopApp() {
             <HtmlMarkdownEditorPanel
               document={session.doc}
               content={session.textContent}
-              canEdit
+              canEdit={canEdit}
               fullScreen
               saveMessage={textStatus}
               onChange={(next) => setSession((s) => (s ? { ...s, textContent: next } : s))}

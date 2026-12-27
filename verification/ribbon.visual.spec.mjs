@@ -150,6 +150,32 @@ for (const [engine, file] of Object.entries({
       await page.getByRole("button",{name:"레이아웃",exact:true}).click();
       await page.getByRole("button",{name:"문단 방향",exact:true}).click();
       await expect(page.getByRole("button",{name:"문단 오른쪽에서 왼쪽"})).toBeVisible();
+      await page.keyboard.press("Escape");
+      // Contextual table/picture tabs: hidden outside table/picture, table tab appears inside table.
+      const tableTab = page.getByRole("button", { name: "표", exact: true });
+      const pictureTab = page.getByRole("button", { name: "그림", exact: true });
+      await expect(tableTab).toHaveCount(0);
+      await expect(pictureTab).toHaveCount(0);
+      const cell = page.locator(".layout-run-text").filter({ hasText: "예배부" }).first();
+      await cell.scrollIntoViewIfNeeded();
+      const cellBox = await cell.boundingBox();
+      expect(cellBox).toBeTruthy();
+      await page.mouse.click(cellBox.x + 4, cellBox.y + cellBox.height / 2);
+      await expect(tableTab).toBeVisible();
+      await tableTab.click();
+      const tablePanel = page.locator('.hb-docx-tab[data-tab="table"]');
+      await expect(tablePanel).toBeVisible();
+      expect(await tablePanel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+      await tablePanel.getByRole("button", { name: "선택", exact: true }).click();
+      await expect(tablePanel.getByRole("button", { name: "표 행 선택", exact: true })).toBeVisible();
+      await expect(tablePanel.getByRole("button", { name: "표 전체 선택", exact: true })).toBeVisible();
+      await page.keyboard.press("Escape");
+      // Clicking back into body text outside the table hides the contextual tab and returns to Home.
+      await body.scrollIntoViewIfNeeded();
+      const bodyBack = await body.boundingBox();
+      await page.mouse.click(bodyBack.x + 4, bodyBack.y + bodyBack.height / 2);
+      await expect(tableTab).toHaveCount(0);
+      await expect(home).toBeVisible();
     } else if (engine === "xlsx") {
       const height = (await home.boundingBox()).height;
       for (const [tab, label] of Object.entries({
@@ -253,3 +279,40 @@ for (const [engine, file] of Object.entries({
     expect(errors).toEqual([]);
   });
 }
+
+test("CORE 읽기 전용 권한 (복사 허용 · 편집 및 저장 차단)", async ({ page }, testInfo) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route(/^https?:\/\//, route => {
+    const url = new URL(route.request().url());
+    return url.hostname === "127.0.0.1" ? route.continue() : route.abort();
+  });
+  await page.goto("/?readonly=1");
+  if (testInfo.project.name === "demo") {
+    await page.getByText("2026년 교육부 수련회 계획서 (샘플)").first().click();
+  } else {
+    await page.locator("input[type=file]").first().setInputFiles("fixtures/docx/korean-official-doc.docx");
+  }
+  const home = page.locator('.hb-home[data-engine="betteroffice-docx"]');
+  await expect(home).toBeVisible();
+  await expect(page.getByText("읽기 전용", { exact: true }).first()).toBeVisible();
+  // Quick-access save & undo are blocked; editing buttons are disabled.
+  await expect(page.getByRole("button", { name: "빠른 저장", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "빠른 실행 취소", exact: true })).toBeDisabled();
+  for (const name of ["굵게", "기울임", "붙여넣기", "잘라내기"]) {
+    await expect(home.getByRole("button", { name, exact: true })).toBeDisabled();
+  }
+  // Viewing & copy commands remain allowed after selecting content.
+  await expect(home.getByRole("button", { name: "찾기", exact: true })).toBeEnabled();
+  const selectAll = home.getByRole("button", { name: "전체 선택", exact: true });
+  await expect(selectAll).toBeEnabled();
+  await selectAll.click();
+  await expect(home.getByRole("button", { name: "복사", exact: true })).toBeEnabled();
+  // File tab blocks save & edited-copy download while keeping original download enabled.
+  const fileTab = page.getByRole("button", { name: /^파일/, exact: false }).first();
+  await fileTab.click();
+  await expect(page.getByRole("button", { name: "저장", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "편집본 저장", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "원본 다운로드", exact: true })).toBeEnabled();
+  expect(errors).toEqual([]);
+});
