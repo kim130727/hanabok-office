@@ -31,7 +31,7 @@ const align: Record<string, LucideIcon> = {
   r: AlignRight, right: AlignRight, just: AlignJustify, both: AlignJustify,
 };
 
-function moveFocus(event: KeyboardEvent<HTMLElement>) {
+export function moveFocus(event: KeyboardEvent<HTMLElement>) {
   if (event.target instanceof HTMLInputElement || event.defaultPrevented) return;
   if (event.key === "Tab" && event.currentTarget.classList.contains("hb-home")) {
     const group = (event.target as HTMLElement).closest(".hb-group");
@@ -119,7 +119,7 @@ export function RibbonMenu({ label, children, face, disabled, className = "" }: 
   </>;
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+export function Group({ title, children }: { title: string; children: ReactNode }) {
   return <section className="hb-group" aria-label={title}>
     <div className="hb-tools">{children}</div><span>{title}</span>
   </section>;

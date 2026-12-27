@@ -5,7 +5,6 @@ export type RibbonEngineKey = keyof typeof officeCommands;
 export interface RibbonLayoutGroup {
   title: string;
   gallery?: "shapes";
-  menu?: "direction" | "selection" | "transform";
   /** Visual style for rendering buttons in this group */
   layout?: "compact-rows" | "style-gallery" | "large-buttons";
   /** Labels referencing actions in `officeCommands[engine]` */
@@ -30,161 +29,14 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
       label: "홈",
       groups: [], // HomeRibbon uses SDK ids and arguments.
     },
-    {
-      key: "insert",
-      label: "삽입",
-      groups: [
-        {
-          title: "페이지",
-          layout: "large-buttons",
-          actionLabels: ["페이지 나누기", "구역 나누기", "연속 구역 나누기"],
-        },
-        {
-          title: "표",
-          layout: "compact-rows",
-          actionLabels: [
-            "표 2×2",
-            "표 3×3",
-            "표 4×4",
-            "표 위에 행 추가",
-            "표 아래 행 추가",
-            "표 왼쪽 열 추가",
-            "표 오른쪽 열 추가",
-            "표 행 삭제",
-            "표 열 삭제",
-            "셀 병합",
-            "셀 분할",
-            "표 전체 테두리",
-            "표 테두리 없음",
-          ],
-        },
-        {
-          title: "그림",
-          layout: "compact-rows",
-          actionLabels: [
-            "그림",
-            "그림 글자처럼 취급",
-            "그림 어울림",
-            "그림 위/아래",
-            "그림 글 뒤로",
-            "그림 글 앞으로",
-            "그림 속성",
-          ],
-        },
-        {
-          title: "링크·참조",
-          layout: "large-buttons",
-          actionLabels: ["링크", "목차", "메모"],
-        },
-      ],
-    },
-    {
-      key: "table",
-      label: "표",
-      groups: [
-        { title: "구조", menu: "selection", actionLabels: [] },
-        { title: "셀", actionLabels: ["셀 병합", "셀 분할"] },
-        { title: "행·열", actionLabels: ["표 위에 행 추가", "표 아래 행 추가", "표 왼쪽 열 추가", "표 오른쪽 열 추가", "표 행 삭제", "표 열 삭제"] },
-        { title: "테두리", actionLabels: ["표 전체 테두리", "표 테두리 없음"] },
-      ],
-    },
-    {
-      key: "picture",
-      label: "그림",
-      groups: [
-        { title: "서식", menu: "transform", actionLabels: [] },
-        { title: "배치", actionLabels: ["그림 글자처럼 취급", "그림 어울림", "그림 위/아래", "그림 글 뒤로", "그림 글 앞으로"] },
-        { title: "속성", actionLabels: ["그림 속성"] },
-      ],
-    },
-    {
-      key: "design",
-      label: "디자인",
-      groups: [
-        {
-          title: "문서 서식",
-          layout: "style-gallery",
-          actionLabels: ["본문", "제목 1", "제목 2", "제목 3"],
-        },
-        {
-          title: "단락 간격",
-          layout: "compact-rows",
-          actionLabels: ["줄간격 1.0", "줄간격 1.15", "줄간격 1.5", "줄간격 2.0", "단락 간격"],
-        },
-        {
-          title: "페이지 배경",
-          layout: "large-buttons",
-          actionLabels: ["워터마크"],
-        },
-      ],
-    },
-    {
-      key: "layout",
-      label: "레이아웃",
-      groups: [
-        {
-          title: "페이지 설정",
-          layout: "large-buttons",
-          actionLabels: ["페이지 설정", "페이지 나누기", "구역 나누기", "연속 구역 나누기"],
-        },
-        {
-          title: "단락",
-          layout: "compact-rows",
-          actionLabels: ["들여쓰기", "내어쓰기", "단락 간격"],
-        },
-        {
-          title: "방향", menu: "direction", actionLabels: [],
-        },
-        {
-          title: "정렬·배치",
-          layout: "compact-rows",
-          actionLabels: [
-            "그림 글자처럼 취급",
-            "그림 어울림",
-            "그림 위/아래",
-            "그림 글 뒤로",
-            "그림 글 앞으로",
-          ],
-        },
-      ],
-    },
-    {
-      key: "review",
-      label: "검토",
-      groups: [
-        {
-          title: "메모",
-          layout: "large-buttons",
-          actionLabels: ["메모"],
-        },
-        {
-          title: "변경 내용",
-          layout: "compact-rows",
-          actionLabels: ["이전 변경", "다음 변경", "변경 승인", "변경 거부"],
-        },
-      ],
-    },
-    {
-      key: "view",
-      label: "보기",
-      groups: [
-        {
-          title: "표시",
-          layout: "large-buttons",
-          actionLabels: ["표 눈금선"],
-        },
-        {
-          title: "확대/축소",
-          layout: "compact-rows",
-          actionLabels: ["75%", "100%", "125%", "150%"],
-        },
-        {
-          title: "탐색·출력",
-          layout: "large-buttons",
-          actionLabels: ["찾기", "바꾸기", "PDF / 인쇄"],
-        },
-      ],
-    },
+    // DocxRibbon groups actions by SDK id and payload, independent of translations.
+    { key: "insert", label: "삽입", groups: [] },
+    { key: "table", label: "표", groups: [] },
+    { key: "picture", label: "그림", groups: [] },
+    { key: "design", label: "디자인", groups: [] },
+    { key: "layout", label: "레이아웃", groups: [] },
+    { key: "review", label: "검토", groups: [] },
+    { key: "view", label: "보기", groups: [] },
   ],
 
   "betteroffice-xlsx": [

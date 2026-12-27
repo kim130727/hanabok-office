@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { readZipEntries } from "./ooxml-inspector.mjs";
 
 for (const [engine, file] of Object.entries({
   docx: "korean-official-doc.docx",
@@ -50,6 +52,47 @@ for (const [engine, file] of Object.entries({
     await expect(home.locator(".hb-extras")).toBeVisible();
     await page.keyboard.press("Escape");
     if (engine === "docx") {
+      const height = (await home.boundingBox()).height;
+      for (const [tab, label] of Object.entries({
+        insert:"삽입", design:"디자인", layout:"레이아웃", review:"검토", view:"보기",
+      })) {
+        await page.getByRole("button", {name:label, exact:true}).click();
+        const panel = page.locator('.hb-docx-tab[data-tab="' + tab + '"]');
+        await expect(panel).toBeVisible();
+        expect(await panel.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        expect(Math.abs((await panel.boundingBox()).height - height)).toBeLessThan(2);
+        await expect(panel).toHaveScreenshot("docx-" + tab + ".png");
+        if (tab === "insert") {
+          await panel.getByRole("button", {name:"표 삽입"}).press("ArrowDown");
+          await expect(panel.getByRole("button", {name:"표 2×2"})).toBeFocused();
+          await page.keyboard.press("Escape");
+          await expect(panel.locator('[data-command="tableAction"]')).toHaveCount(0);
+        }
+      }
+      await page.getByRole("button",{name:"홈",exact:true}).click();
+      // Check the document's laid-out text, not just the toolbar toggle.
+      const body = page.locator('.layout-run-text').filter({ hasText: "본 문서는" }).first();
+      async function selectStart() {
+        // The layout mirror is replaced asynchronously after each formatting change.
+        await expect.poll(async () => {
+          const box = await body.boundingBox();
+          if (!box) return false;
+          await page.mouse.click(box.x + 2, box.y + box.height / 2);
+          return page.evaluate(() => document.activeElement?.tagName === "TEXTAREA");
+        }).toBe(true);
+        await page.keyboard.press("Home");
+      }
+      await selectStart();
+      await page.keyboard.press("Shift+End");
+      for (const [name, prop, value] of [
+        ["굵게", "font-weight", "700"],
+        ["기울임", "font-style", "italic"],
+      ]) {
+        await button(name).click();
+        await expect(body).toHaveCSS(prop, value);
+        await button(name).click();
+        await expect(body).not.toHaveCSS(prop, value);
+      }
       const size = home.getByLabel("글자 크기", {exact: true});
       const bold = button("굵게");
       const initial = await bold.getAttribute("aria-pressed");
@@ -64,6 +107,33 @@ for (const [engine, file] of Object.entries({
       await button("글자색 선택").click();
       await button("글자색 #dc2626").click();
       await expect(button("글자색")).toHaveAttribute("title", /dc2626/);
+      await selectStart();
+      for (let i = 0; i < "본 문서는".length; i++) await page.keyboard.press("Shift+ArrowRight");
+      for (const name of ["굵게", "기울임", "밑줄"]) {
+        await button(name).click();
+        await expect(button(name)).toHaveAttribute("aria-pressed", "true");
+        if (name === "굵게") await expect(body).toHaveCSS("font-weight","700");
+        if (name === "기울임") await expect(body).toHaveCSS("font-style","italic");
+      }
+      await expect(page.locator("svg[data-hb-oblique]")).toHaveCount(1);
+      await page.keyboard.press("ArrowRight");
+      // The canvas repaginates as fonts load. Keep a screenshot for inspection
+      // and assert the selection's actual style and exported run independently.
+      await test.info().attach("docx-formatted", {
+        contentType: "image/png",
+        body: await page.screenshot({
+          clip: { x: 0, y: Math.floor((await home.boundingBox()).y), width: 960, height: 390 },
+        }),
+      });
+      await page.getByRole("button", {name:"파일", exact:true}).click();
+      const download = page.waitForEvent("download");
+      await page.getByRole("button", {name:"편집본 저장", exact:true}).click();
+      const bytes = await readFile(await (await download).path());
+      const xml = readZipEntries(bytes).readEntryBytes("word/document.xml").toString("utf8");
+      const run = xml.match(/<w:r\b[^>]*>[\s\S]*?<\/w:r>/g).find(r => r.includes("본 문서는"));
+      expect(run).toContain("<w:b/>");
+      expect(run).toContain("<w:i/>");
+      expect(run).toContain('<w:u w:val="single"/>');
       await page.getByRole("button",{name:"레이아웃",exact:true}).click();
       await page.getByRole("button",{name:"문단 방향",exact:true}).click();
       await expect(page.getByRole("button",{name:"문단 오른쪽에서 왼쪽"})).toBeVisible();

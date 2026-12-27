@@ -1,7 +1,8 @@
 import { useOfficeFile } from "./useOfficeFile";
+import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DocxEditor, EditorToolbar, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
+import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
 import { BarChart3, Loader2, Table2 } from "lucide-react";
@@ -64,6 +65,12 @@ export default function DocxEditorPanel({
   onClose,
 }: DocxEditorPanelProps) {
   const editorApiRef = useRef<DocxEditorRef | null>(null);
+  const canvasRoot = useRef<HTMLDivElement>(null);
+  const refreshPreview = useCallback(() => {
+    requestAnimationFrame(() => {
+      if (canvasRoot.current) updateDocxItalicPreview(canvasRoot.current);
+    });
+  }, []);
   const workspaceApi = useOfficeStorage();
   const [commands, setCommands] = useState<ChurchOfficeCommandAdapter | null>(null);
 
@@ -461,7 +468,7 @@ export default function DocxEditorPanel({
           {message}
         </div>
       ) : (
-        <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
+        <div ref={canvasRoot} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
@@ -470,11 +477,8 @@ export default function DocxEditorPanel({
             fontFamilies={HANABOK_DOCX_FONTS}
             measurementFontProvider={fontProvider}
             showRuler={true}
-            toolbar={
-              <EditorToolbar>
-                <EditorToolbar.Toolbar />
-              </EditorToolbar>
-            }
+            toolbar={null}
+            onRenderedDomContextReady={refreshPreview}
             i18n={ko}
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}

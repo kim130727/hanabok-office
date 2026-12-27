@@ -1,4 +1,5 @@
-import { HomeRibbon, RibbonMenu, ShapeGallery } from "./HomeRibbon";
+import { DocxRibbon } from "./DocxRibbon";
+import { HomeRibbon, ShapeGallery } from "./HomeRibbon";
 import { useEffect, useMemo, useReducer, useState } from "react";
 import {
   AlignCenter,
@@ -433,21 +434,6 @@ export function OfficeRibbon({
   };
 
   const renderLayoutGroup = (grp: RibbonLayoutGroup) => {
-    if (grp.menu && commandAdapter) {
-      const choices = allActions.filter(([,id,args]) => {
-        if (grp.menu === "selection") return id === "tableAction" && String(args).startsWith("select");
-        if (grp.menu === "transform") return id === "imageTransform";
-        return id === "setLtr" || id === "setRtl";
-      });
-      const label = { selection: "선택", transform: "회전·반전", direction: "문단 방향" }[grp.menu];
-      return <RibbonSection key={grp.menu} label={grp.title}>
-        <RibbonMenu label={label} face={label} disabled={busy || !canEdit}>
-          {choices.map(([name,id,args]) =>
-            <button type="button" className="hb-key" key={name} disabled={!commandAdapter.canExecute(id,args)}
-              onMouseDown={event => event.preventDefault()} onClick={() => void run(name,id,args)}>{name}</button>)}
-        </RibbonMenu>
-      </RibbonSection>;
-    }
     if (engineKey === "betteroffice-pptx" && grp.gallery === "shapes" && commandAdapter) {
       return <RibbonSection key="shapes" label={grp.title}>
         <ShapeGallery actions={allActions} adapter={commandAdapter} locked={busy || !canEdit} run={run} />
@@ -480,7 +466,11 @@ export function OfficeRibbon({
     );
   };
 
-  const ribbonPanel = !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
+  const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
+    engineKey === "betteroffice-docx" && commandAdapter ? (
+    <DocxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+      actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
+  ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
       locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} />
   ) : (
