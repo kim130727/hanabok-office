@@ -187,15 +187,10 @@ export default function SpreadsheetPanel({
         if (buffer.byteLength === 0) {
           const ExcelJS = (await import("exceljs")).default;
           const wb = new ExcelJS.Workbook();
-          const ws = wb.addWorksheet("Sheet1", {
-            views: [{ state: "frozen", ySplit: 1 }],
+          wb.addWorksheet("Sheet1", {
+            views: [{ showGridLines: true, showRowColHeaders: true }],
             pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 },
           });
-          const headerRow = ws.addRow(["항목", "부서", "예산(원)", "지출(원)", "비고"]);
-          headerRow.font = { name: "KimjungchulGothic", size: 11, bold: true };
-          const bodyRow = ws.addRow(["", "", 0, 0, ""]);
-          bodyRow.font = { name: "KimjungchulGothic", size: 11 };
-          ws.autoFilter = "A1:E1";
           const out = await wb.xlsx.writeBuffer();
           bytes = new Uint8Array(out);
         } else {
@@ -831,6 +826,7 @@ export default function SpreadsheetPanel({
         <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
             toolbar={<EditorToolbar.FormulaBar />}
+            showSheetHeaders
             key={`${doc.id}-${doc.version}-${sheetNonce}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
