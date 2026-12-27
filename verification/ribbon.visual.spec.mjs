@@ -128,7 +128,7 @@ for (const [engine, file] of Object.entries({
         if (name === "굵게") await expect(body).toHaveCSS("font-weight","700");
         if (name === "기울임") await expect(body).toHaveCSS("font-style","italic");
       }
-      await expect(page.locator("svg[data-hb-oblique]")).toHaveCount(1);
+      await expect(page.locator("canvas[data-hb-oblique]")).toHaveCount(1);
       await page.keyboard.press("ArrowRight");
       // The canvas repaginates as fonts load. Keep a screenshot for inspection
       // and assert the selection's actual style and exported run independently.

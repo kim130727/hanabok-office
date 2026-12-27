@@ -4,6 +4,13 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-27 진행 현황 (DOCX 한글 기울임 렌더링 화질 저하 원인 제거 및 HiDPI 오버레이 전환)
+
+- **완료** — BetterOffice 0.6.1의 한글 기울임 보완을 위해 페이지 `<canvas>` 전체에 걸려 있던 SVG `feDisplacementMap` 필터를 제거하고([docxItalicPreview.ts](../src/components/docxItalicPreview.ts)), 원본 페이지 `<canvas>`는 네이티브 `devicePixelRatio` 무손실 상태로 유지하면서 한글 기울임 run만 2배 이상 슈퍼샘플링된 2D 오버레이 `<canvas data-hb-oblique>`에 아핀 기울임(`skewX`)으로 그리도록 교체했다. [DocxEditorPanel.tsx](../src/components/DocxEditorPanel.tsx)에 폰트 로드·문서 변경·화면 배율·창 크기 변경 및 워커 지연 페인트 후속 동기화를 연결하고, [ribbon.visual.spec.mjs](../verification/ribbon.visual.spec.mjs)의 기울임 확인 선택자를 `canvas[data-hb-oblique]`로 갱신했다.
+- **검증** — 타입 검사(`tsc --noEmit`), 자동 테스트 88/88, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`(52개 파일), Playwright DOCX 리본·한글 기울임 테스트 2/2(웹·데스크톱 번들) 통과. Edge `dpr=1` 및 `dpr=1.5`에서 정자체·기울임 텍스트 선명도 개선을 화면으로 비교 확인했다.
+- **미확인** — 설치형 Windows WebView2 실기 환경 및 표 셀 음영·형광펜 위 한글 기울임 조합은 추가 확인이 필요하다.
+- **다음 작업** — 사용자 승인 후 커밋·푸시 및 후속 실무 개선을 진행한다.
+
 ## 2026-12-27 진행 현황 (XLSX 행·열 머리글 `1,2,3 / A,B,C` 표시 및 빈 시트 초기화)
 
 - **완료** — [SpreadsheetPanel.tsx](../src/components/SpreadsheetPanel.tsx)의 `<XlsxEditor>`에 `showSheetHeaders` 옵션을 활성화해 구글 스프레드시트·Excel과 동일하게 상단 열 머리글(`A, B, C...`)과 좌측 행 번호(`1, 2, 3...`)가 항상 표시되도록 수정했다. 빈 새 XLSX 생성 시 강제 삽입되던 `항목/부서/예산(원)/지출(원)/비고` 행과 `0` 기본값을 제거하고 깔끔한 빈 `Sheet1`으로 열리도록 변경했다.

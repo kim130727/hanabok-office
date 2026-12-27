@@ -67,11 +67,30 @@ export default function DocxEditorPanel({
 }: DocxEditorPanelProps) {
   const editorApiRef = useRef<DocxEditorRef | null>(null);
   const canvasRoot = useRef<HTMLDivElement>(null);
+  const previewRafRef = useRef<number | null>(null);
+  const previewTimerRef = useRef<number | null>(null);
   const refreshPreview = useCallback(() => {
-    requestAnimationFrame(() => {
+    if (previewRafRef.current !== null) cancelAnimationFrame(previewRafRef.current);
+    if (previewTimerRef.current !== null) window.clearTimeout(previewTimerRef.current);
+    previewRafRef.current = requestAnimationFrame(() => {
+      previewRafRef.current = null;
       if (canvasRoot.current) updateDocxItalicPreview(canvasRoot.current);
     });
+    // OffscreenCanvas worker paint can commit slightly after DOM mirror updates.
+    previewTimerRef.current = window.setTimeout(() => {
+      previewTimerRef.current = null;
+      if (canvasRoot.current) updateDocxItalicPreview(canvasRoot.current);
+    }, 90);
   }, []);
+  useEffect(() => {
+    const onResize = () => refreshPreview();
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (previewRafRef.current !== null) cancelAnimationFrame(previewRafRef.current);
+      if (previewTimerRef.current !== null) window.clearTimeout(previewTimerRef.current);
+    };
+  }, [refreshPreview]);
   const workspaceApi = useOfficeStorage();
   const [commands, setCommands] = useState<ChurchOfficeCommandAdapter | null>(null);
 
@@ -492,11 +511,15 @@ export default function DocxEditorPanel({
             showRuler={true}
             toolbar={null}
             onRenderedDomContextReady={refreshPreview}
+            onFontsLoaded={refreshPreview}
             i18n={ko}
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}
             downloadOnSave={false}
-            onDocumentChange={() => markDirty()}
+            onDocumentChange={() => {
+              markDirty();
+              refreshPreview();
+            }}
             onReady={(api) => {
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
@@ -516,7 +539,10 @@ export default function DocxEditorPanel({
         version={doc.version}
         canEdit={canEdit}
         extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
-        onZoom={(scale) => void commands?.execute("zoom", { scale })}
+        onZoom={(scale) => {
+          void commands?.execute("zoom", { scale });
+          refreshPreview();
+        }}
       />
     </section>
   );
