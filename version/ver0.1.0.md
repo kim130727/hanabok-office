@@ -2,7 +2,14 @@
 
 - **작성일**: 2026-12-27
 - **버전**: `v0.1.0`
-- **개발 기준 커밋**: `083e230` (`main`)
+- **개발 기준 커밋**: `114d70c` (`main`)
+
+## 2026-12-27 진행 현황 (DOCX 표 문맥 탭 전환 및 CORE 읽기 전용 권한 자동 검증)
+
+- **완료** — [demo/main.tsx](../demo/main.tsx)와 [desktop/web/main.tsx](../desktop/web/main.tsx)에 `?readonly=1` 읽기 전용 열람 경로(`viewer` 역할 / `canEdit=false`)를 연결하고, [ribbon.visual.spec.mjs](../verification/ribbon.visual.spec.mjs)에 DOCX 표 셀 진입·이탈 시 `표` 문맥 탭 자동 노출·숨김 및 `홈` 복귀 검증과 `CORE-061~064` 읽기 전용 권한 검증(복사·찾기·원본 다운로드 허용 / 편집·저장·편집본 저장 차단)을 추가했다. 결과는 [리본 시각 회귀 검증](../docs/리본_시각_회귀_검증.md)에 기록했다.
+- **검증** — UI 매핑 검증(`generate-ui-mappings.mjs --check`), 타입 검사(`tsc --noEmit`), 자동 테스트 87/87, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`(50개 파일), Playwright 시각 회귀·문맥 탭·읽기 전용·스크롤 테스트 12/12(웹·데스크톱 번들) 통과. 데모와 데스크톱 빌드의 기존 청크 크기 경고는 유지된다.
+- **미확인** — 설치형 Windows WebView2 호스트 실행, Windows 배율·고대비·IME 조합, DOCX 그림 삽입 후 `그림` 문맥 탭 전환(회전·반전 저장·재열기) 자동 검증은 추가 확인이 필요하다.
+- **다음 작업** — 그림이 포함된 DOCX 픽스처로 `그림` 문맥 탭(`DOCX-486~487`) 저장·재열기 자동 검증을 보강하고, 호스트 연동 및 Windows WebView2 실기 검증을 진행한다.
 
 ## 2026-12-27 진행 현황 (PPTX 비-홈 탭 commandId 리본 전환 및 슬라이드·도형 저장·재열기 검증)
 
