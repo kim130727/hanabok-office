@@ -383,6 +383,9 @@ export function createFirebaseOfficeAdapter(
     display_name: "프리뷰 사용자",
   };
   const canEdit = config.canEdit ?? true;
+  function requireEditor() {
+    if (!canEdit) throw new FirebaseOfficeError("읽기 전용 계정입니다.", 403, "FORBIDDEN");
+  }
   const ownerUid = config.ownerUid?.trim() || actor.username;
 
   const notifyDraftChange = () => {
@@ -618,6 +621,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async createDocument(payload) {
+      requireEditor();
       const docType = (payload.doc_type.toUpperCase() as OfficeDocType) || "DOCX";
       const id = Date.now();
       const now = new Date().toISOString();
@@ -727,6 +731,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async updateDocument(id, payload) {
+      requireEditor();
       const record = await fetchMetaRecord(id);
       const current = record.item;
       if (record.marker && payload.expected_etag === "v" + (current.version - 1) &&
@@ -796,6 +801,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async deleteDocument(id) {
+      requireEditor();
       const record = await fetchMetaRecord(id).catch(error => {
         if (error instanceof FirebaseOfficeError && error.status === 404) return null;
         throw error;
@@ -817,6 +823,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async uploadDocument(payload) {
+      requireEditor();
       const docType = inferDocType(payload.file.name);
       const id = Date.now();
       const now = new Date().toISOString();
@@ -910,6 +917,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async saveDocumentBytes(id, bytes, options = {}) {
+      requireEditor();
       assertWithinSizeLimit(bytes.byteLength);
       bytes = new Uint8Array(bytes);
       const record = await fetchMetaRecord(id);
@@ -966,6 +974,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async syncLocalDraft(docId: number) {
+      requireEditor();
       const draft = await draftStore.getDraft(docId);
       if (!draft) {
         throw new FirebaseOfficeError("임시 저장된 초안을 찾을 수 없습니다.", 404, "DRAFT_NOT_FOUND");

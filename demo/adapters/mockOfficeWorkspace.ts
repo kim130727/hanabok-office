@@ -23,6 +23,8 @@ import type {
 import { createOfficeDemo } from "./demo";
 import type { OfficeFilePort } from "../../src/contracts/ports";
 
+import { createAuthorizedWorkspace, type OfficeAccessTransaction } from "../../src/serverAccess";
+
 export type DemoRole = "editor" | "viewer" | "admin";
 
 export interface DemoUserProfile {
@@ -107,6 +109,15 @@ const DOC_TYPE_MIME: Record<OfficeDocType, string> = {
   TXT: "text/plain",
 };
 
+function documentScope(visibility = "PRIVATE", departmentId?: number | null) {
+  const source = DEMO_DEPARTMENTS.find(d => d.department_id === departmentId);
+  return {
+    visibility: visibility as OfficeDocumentItem["visibility"],
+    visibility_label: visibility === "DEPARTMENT" ? "부서 문서" : visibility === "OFFICIAL" ? "공식 문서" : "개인 문서",
+    department: source ? {id:source.department_id, name:source.department__name, code:source.department__code} : null,
+  };
+}
+
 interface StoredDoc {
   meta: OfficeDocumentItem;
   port: OfficeFilePort;
@@ -114,7 +125,7 @@ interface StoredDoc {
 }
 
 export interface MockOfficeInstance {
-  getPort(role: DemoRole): OfficeWorkspacePort & OfficeTemplatesPort;
+  getPort(role: DemoRole): ReturnType<typeof createAuthorizedWorkspace> & OfficeTemplatesPort;
   /** 외부 편집자가 문서를 먼저 저장한 상황을 재현해 다음 저장에서 409 CONFLICT를 유도한다. */
   simulateExternalConflict(docId: number): Promise<OfficeDocumentItem | null>;
   listAllDocIds(): number[];
@@ -284,12 +295,46 @@ export function createMockOfficeInstance(): MockOfficeInstance {
 
   const submissions: DocumentSubmissionItem[] = [];
 
-  function getPort(role: DemoRole): OfficeWorkspacePort & OfficeTemplatesPort {
+  const owners = new Map<number, number>();
+  const trash = new Set<number>();
+  let transactionQueue = Promise.resolve();
+  function getPort(role: DemoRole) {
+    const actor = DEMO_USERS[role];
+    const workspace = rawPort(role);
+    const tx: OfficeAccessTransaction = {
+      workspace,
+      async member(userId) {
+        const person = Object.values(DEMO_USERS).find(user => user.id === userId);
+        return person ? {userId, organizationId:1, active:true, role:person.role,
+          permissionVersion:1, departments:DEMO_DEPARTMENTS.map(d => d.department_id)} : null;
+      },
+      async access(id) {
+        const meta = docs.get(id)?.meta;
+        return meta ? {id, organizationId:1, authorId:meta.created_by.id,
+          ownerId:owners.get(id) ?? meta.created_by.id, departmentId:meta.department?.id ?? null,
+          visibility:meta.visibility, trashed:trash.has(id)} : null;
+      },
+      async transfer(id, next) { owners.set(id, next); },
+      async approve(id) { docs.get(id)!.meta.approval_document_id = id; },
+      async setTrashed(id, value) {
+        if (value) trash.add(id);
+        else trash.delete(id);
+      },
+    };
+    const guarded = createAuthorizedWorkspace({userId:actor.id, organizationId:1, permissionVersion:1}, run => {
+      const result = transactionQueue.then(() => run(tx));
+      transactionQueue = result.then(() => {}, () => {});
+      return result;
+    });
+    return {...workspace, ...guarded};
+  }
+
+  function rawPort(role: DemoRole): OfficeWorkspacePort & OfficeTemplatesPort {
     const actor = DEMO_USERS[role];
 
     return {
       async listDocuments(params = {}) {
-        let items = Array.from(docs.values()).map((d) => ({ ...d.meta }));
+        let items = Array.from(docs.values()).map((d) => structuredClone(d.meta));
         if (params.doc_type) {
           const allowed = new Set(params.doc_type.split(",").map((s) => s.trim().toUpperCase()));
           items = items.filter((d) => allowed.has(d.doc_type));
@@ -319,16 +364,12 @@ export function createMockOfficeInstance(): MockOfficeInstance {
           doc_type: docType,
           doc_type_label: docType,
           mime_type: DOC_TYPE_MIME[docType] || "application/octet-stream",
-          visibility: (payload.visibility as OfficeDocumentItem["visibility"]) || "PRIVATE",
-          visibility_label: payload.visibility === "OFFICIAL" ? "공식 문서" : "개인 문서",
+          ...documentScope(payload.visibility, payload.department_id),
           created_by: {
             id: actor.id,
             username: actor.username,
             display_name: actor.display_name,
           },
-          department: payload.department_id
-            ? { id: payload.department_id, name: "교육부 (가상)", code: "EDU" }
-            : null,
           storage_provider: "MEMORY_DEMO",
           storage_folder_id: null,
           file_size: bytes.byteLength,
@@ -343,14 +384,14 @@ export function createMockOfficeInstance(): MockOfficeInstance {
           updated_at: ts,
         };
         docs.set(id, { meta, port, textContent });
-        return { document: { ...meta } };
+        return { document: structuredClone(meta) };
       },
 
       async getDocument(id) {
         const entry = docs.get(id);
         if (!entry) throw Object.assign(new Error(`문서(${id})를 찾을 수 없습니다.`), {status:404});
         const detail: OfficeDocumentDetail = {
-          document: { ...entry.meta },
+          document: structuredClone(entry.meta),
           can_edit: actor.canEdit,
           text_content: entry.textContent,
           revisions: [
@@ -400,13 +441,15 @@ export function createMockOfficeInstance(): MockOfficeInstance {
         if (payload.is_starred !== undefined) {
           entry.meta = { ...entry.meta, is_starred: payload.is_starred };
         }
-        return { document: { ...entry.meta } };
+        return { document: structuredClone(entry.meta) };
       },
 
       async deleteDocument(id) {
         if (!actor.canEdit) {
           throw new Error("읽기 전용 역할에서는 문서를 삭제할 수 없습니다.");
         }
+        owners.delete(id);
+        trash.delete(id);
         docs.delete(id);
         return { ok: true };
       },
@@ -432,14 +475,12 @@ export function createMockOfficeInstance(): MockOfficeInstance {
           doc_type: docType,
           doc_type_label: docType,
           mime_type: DOC_TYPE_MIME[docType],
-          visibility: "PRIVATE",
-          visibility_label: "로컬 파일",
+          ...documentScope(payload.visibility, payload.department_id),
           created_by: {
             id: actor.id,
             username: actor.username,
             display_name: actor.display_name,
           },
-          department: null,
           storage_provider: "LOCAL_FILE_DEMO",
           storage_folder_id: null,
           file_size: bytes.byteLength,
@@ -454,7 +495,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
           updated_at: ts,
         };
         docs.set(id, { meta, port, textContent });
-        return { document: { ...meta } };
+        return { document: structuredClone(meta) };
       },
 
       async getDocumentBytes(id) {
@@ -481,7 +522,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
             content_sha256: saved.sha256 ?? "",
             updated_at: new Date().toISOString(),
           };
-          return { document: { ...entry.meta } };
+          return { document: structuredClone(entry.meta) };
         } catch (err) {
           if (err instanceof Error && err.message.startsWith("CONFLICT")) {
             throw new Error(
@@ -545,10 +586,14 @@ export function createMockOfficeInstance(): MockOfficeInstance {
       },
 
       async listSubmissions() {
-        return { submissions: [...submissions] };
+        return { submissions: structuredClone(submissions.filter(item => {
+          const id = item.office_document_id;
+          return !id || (docs.has(id) && !trash.has(id));
+        })) };
       },
 
       async createSubmission(payload) {
+        if (!actor.canEdit) throw new Error("읽기 전용 계정입니다.");
         const tpl = templates.find((t) => t.latest_version?.id === payload.template_version_id);
         if (!tpl || !tpl.latest_version) {
           throw new Error("선택한 템플릿 버전을 찾을 수 없습니다.");
@@ -609,7 +654,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
             updated_at: ts,
           };
           docs.set(id, { meta, port, textContent: built.textContent ?? null });
-          createdDoc = { ...meta };
+          createdDoc = structuredClone(meta);
         }
 
         const sub: DocumentSubmissionItem = {
@@ -661,7 +706,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
       content_sha256: saved.sha256 ?? "",
       updated_at: new Date().toISOString(),
     };
-    return { ...entry.meta };
+    return structuredClone(entry.meta);
   }
 
   return {

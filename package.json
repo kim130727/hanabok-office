@@ -12,6 +12,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./server-access": {
+      "types": "./dist/serverAccess.d.ts",
+      "import": "./dist/serverAccess.js"
+    },
     "./styles.css": "./dist/office.css",
     "./fonts/*": "./dist/fonts/*"
   },

@@ -362,6 +362,7 @@ export function HanabokOfficeWorkspace({
           title: copyTitle,
           doc_type: doc.doc_type,
           visibility: doc.visibility,
+          department_id: doc.visibility === "DEPARTMENT" ? doc.department?.id : null,
           content: detail.text_content ?? "",
         });
       } else {
@@ -370,6 +371,7 @@ export function HanabokOfficeWorkspace({
           title: copyTitle,
           doc_type: doc.doc_type,
           visibility: doc.visibility,
+          department_id: doc.visibility === "DEPARTMENT" ? doc.department?.id : null,
         });
         if (buffer.byteLength > 0) {
           await api.saveDocumentBytes(created.document.id, new Uint8Array(buffer), {

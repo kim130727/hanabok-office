@@ -508,3 +508,118 @@ test("CORE-151~160 조건부 저장 경합과 삭제·이름 변경·독립 사�
   await assert.rejects(saveSeparate({uploadDocument:async()=>({document:doc})},doc,Uint8Array.of(3)), /번호/);
   assert.deepEqual(new Uint8Array((await file.read()).buffer),Uint8Array.of(2));
 });
+
+const { createAuthorizedWorkspace } = await loadTs("../src/serverAccess.ts");
+const { createMockOfficeInstance } = await loadTs("../demo/adapters/mockOfficeWorkspace.ts");
+
+test("CORE-161~170 조직·부서·역할·승인·링크·권한 갱신 경계", async () => {
+  const members = new Map();
+  for (const [userId, organizationId, role, departments] of [
+    [1,1,"editor",[3]], [2,2,"admin",[3]], [3,1,"approver",[3]],
+    [4,1,"viewer",[3]], [5,1,"editor",[5]], [6,1,"admin",[3]],
+  ]) members.set(userId,{userId,organizationId,role,departments,permissionVersion:1,active:true});
+  const records = new Map();
+  for (const [id, organizationId, visibility, departmentId] of [
+    [11,1,"PRIVATE",null],[12,1,"DEPARTMENT",3],[13,1,"OFFICIAL",null],
+    [14,2,"OFFICIAL",null],[15,2,"DEPARTMENT",3],[16,1,"UNKNOWN",null],
+  ]) records.set(id,{id,organizationId,visibility,departmentId,authorId:1,ownerId:1,trashed:false});
+  const calls = [];
+  const tx = {
+    member:async id=>members.get(id), access:async id=>records.get(id),
+    transfer:async (id,next)=>{records.get(id).ownerId=next;},
+    approve:async id=>{calls.push(["approve",id]);},
+    setTrashed:async (id,value)=>{records.get(id).trashed=value;},
+    workspace:{
+      listDocuments:async()=>({documents:[...records.keys()].map(id=>({id}))}),
+      getDocument:async id=>({document:{id},can_edit:true}),
+      getDocumentBytes:async id=>{calls.push(["read",id]);},
+      saveDocumentBytes:async id=>{calls.push(["save",id]);},
+      updateDocument:async (id,body)=>{calls.push(["update",id,body]);},
+      getOnlyOfficeConfig:async id=>{calls.push(["config",id]);},
+      getDownloadUrl:()=>"/unguarded",
+    },
+  };
+  const client = id=>createAuthorizedWorkspace(members.get(id),run=>run(tx));
+  const owner=client(1), outsider=client(2), approver=client(3), viewer=client(4), other=client(5), admin=client(6);
+  const ids=async api=>(await api.listDocuments()).documents.map(item=>item.id);
+  assert.deepEqual(await ids(owner),[11,12,13]);
+  assert.deepEqual(await ids(outsider),[14,15]);
+  assert.deepEqual(await ids(other),[13]);
+  assert.deepEqual(await ids(viewer),[12,13]);
+  assert.equal((await viewer.getDocument(12)).can_edit,false);
+  assert.equal(viewer.getDownloadUrl,undefined);
+  for (const request of [
+    outsider.getDocument(13), outsider.getDocumentBytes(12), outsider.deleteDocument(13),
+    other.getDocumentBytes(12), admin.getDocumentBytes(11), viewer.getOnlyOfficeConfig(11),
+    viewer.getDocument(999), owner.getDocument(16),
+  ]) await assert.rejects(request,e=>e.status===404);
+  for (const request of [
+    owner.approveDocument(12), viewer.approveDocument(12), approver.saveDocumentBytes(12,new Uint8Array()),
+    viewer.updateDocument(12,{is_starred:true,content:"덮어쓰기"}), viewer.getOnlyOfficeConfig(12),
+    owner.transferOwnership(12,2), owner.transferOwnership(12,5), owner.transferOwnership(12,4),
+    other.createDocument({visibility:"DEPARTMENT",department_id:3}), viewer.uploadDocument({}),
+  ]) await assert.rejects(request,e=>e.status===403);
+  assert.deepEqual(calls,[]);
+  await approver.approveDocument(12);
+  await admin.approveDocument(13);
+  assert.deepEqual(calls,[["approve",12],["approve",13]]);
+  await owner.updateDocument(12,{title:"변경",ownerId:6,organizationId:2,visibility:"OFFICIAL"});
+  assert.equal(calls.at(-1)[2].ownerId,undefined);
+  assert.equal(calls.at(-1)[2].visibility,undefined);
+  await owner.transferOwnership(12,6);
+  await assert.rejects(admin.approveDocument(12),e=>e.status===403);
+  assert.deepEqual((await admin.listDocuments({scope:"mine"})).documents,[]);
+  members.get(1).permissionVersion++;
+  await assert.rejects(owner.getDocumentBytes(11),e=>e.status===403);
+  await assert.rejects(owner.listDocuments(),e=>e.status===403);
+  const renewed=client(1);
+  await renewed.getDocumentBytes(11);
+  members.get(1).active=false;
+  await assert.rejects(renewed.saveDocumentBytes(11,Uint8Array.of(9)),e=>e.status===403);
+  assert.deepEqual(calls.at(-1),["read",11]);
+});
+
+test("CORE-163~170 비공개 문서 저장·재열기·소유권 이전·휴지통", async () => {
+  const instance=createMockOfficeInstance();
+  const author=instance.getPort("editor"), target=instance.getPort("admin"), viewer=instance.getPort("viewer");
+  const upload=await author.uploadDocument({file:new File(["본문"],"부서.txt"),visibility:"DEPARTMENT",department_id:2});
+  const shared=await viewer.getDocument(upload.document.id);
+  assert.equal(shared.document.department.code,"WORSHIP");
+  assert.equal(shared.text_content,"본문");
+  assert.equal(shared.can_edit,false);
+  await assert.rejects(author.uploadDocument({file:new File(["a"],"x.txt"),visibility:"DEPARTMENT",department_id:99}),e=>e.status===403);
+  const {document}=await author.createDocument({title:"개인 문서",doc_type:"TXT",visibility:"PRIVATE",content:"초기"});
+  const id=document.id;
+  document.created_by.id=103;
+  await assert.rejects(target.getDocumentBytes(id),e=>e.status===404);
+  await assert.rejects(viewer.uploadDocument({file:new File(["a"],"a.txt")}),e=>e.status===403);
+  await author.updateDocument(id,{content:"저장한 본문",expected_etag:"1"});
+  await author.transferOwnership(id,103);
+  await assert.rejects(author.getDocument(id),e=>e.status===404);
+  await assert.rejects(author.saveDocumentBytes(id,Uint8Array.of(1)),e=>e.status===404);
+  const detail=await target.getDocument(id);
+  assert.equal(detail.document.created_by.id,101);
+  assert.equal(detail.text_content,"저장한 본문");
+  await target.deleteDocument(id);
+  await assert.rejects(target.getDocumentBytes(id),e=>e.status===404);
+  assert.deepEqual((await target.listTrash()).documents.map(d=>d.id),[id]);
+  assert.deepEqual((await author.listTrash()).documents,[]);
+  await assert.rejects(viewer.listTrash(),e=>e.status===403);
+  await assert.rejects(author.restoreDocument(id),e=>e.status===404);
+  await assert.rejects(author.purgeDocument(id),e=>e.status===404);
+  await target.restoreDocument(id);
+  assert.equal(new TextDecoder().decode((await target.getDocumentBytes(id)).buffer),"저장한 본문");
+  await assert.rejects(target.purgeDocument(id),e=>e.status===404);
+  await target.deleteDocument(id);
+  await target.purgeDocument(id);
+  assert.equal(instance.listAllDocIds().includes(id),false);
+});
+
+test("CORE-167 Firebase 읽기 전용 어댑터는 변경 요청을 보내지 않는다", async () => {
+  let requests=0;
+  const api=createFirebaseOfficeAdapter({projectId:"test",apiKey:"test",canEdit:false,
+    draftStore:createMemoryDraftStore(),fetchImpl:async()=>{requests++;throw new Error("unexpected");}});
+  for (const method of ["createDocument","uploadDocument","updateDocument","saveDocumentBytes","deleteDocument","syncLocalDraft"])
+    await assert.rejects(api[method](1,{}),e=>e.status===403);
+  assert.equal(requests,0);
+});

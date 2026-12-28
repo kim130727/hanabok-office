@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 188,
-  "implementationRate": 32.3,
+  "contractCount": 198,
+  "implementationRate": 32.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 970,
+    "implemented": 980,
     "roundtripTested": 920,
-    "unitTested": 50,
+    "unitTested": 60,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 570,
+    "adapter": 580,
     "extend-engine": 20,
-    "unknown": 1940,
+    "unknown": 1930,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1940,
+    "proposed": 1930,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 50
+    "unit-tested": 60
   },
   "contracts": [
     {
@@ -623,6 +623,86 @@
     {
       "id": "CORE-160",
       "title": "충돌 감사 기록",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-161",
+      "title": "조직별 문서 격리",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-162",
+      "title": "부서별 공개 문서",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-163",
+      "title": "작성자 본인 문서",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-164",
+      "title": "문서 소유권 이전",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-165",
+      "title": "역할별 승인 권한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-166",
+      "title": "역할별 읽기 권한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-167",
+      "title": "역할별 편집 권한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-168",
+      "title": "비공개 링크 접근 거부",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-169",
+      "title": "권한 갱신 시 세션 재검사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-170",
+      "title": "휴지통 권한 검사",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

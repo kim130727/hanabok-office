@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 570,
+      "adapter": 580,
       "extend-engine": 20,
-      "unknown": 1940,
+      "unknown": 1930,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1940,
+      "proposed": 1930,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 50
+      "unit-tested": 60
     }
   },
   "groups": [
@@ -12393,19 +12393,23 @@
       ],
       "ooxmlHints": "HostContext, OfficeWorkspacePort",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/serverAccess.ts",
+          "demo/adapters/mockOfficeWorkspace.ts",
+          "demo/adapters/firebaseOfficeAdapter.ts"
+        ],
+        "notes": "호스트용 조직·역할·소유권 검사와 메모리 데모. 실제 호스트 미검증"
       },
       "featureCount": 10,
       "featureIds": [
