@@ -1,3 +1,4 @@
+import { compareOfficeEdits } from "../src/adapters/office/concurrentEdits";
 import { createDemoApprovals } from "./adapters/demoApprovals";
 import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
@@ -31,7 +32,19 @@ function DemoApp() {
         if (race === "change") await instance.simulateExternalConflict(id);
         if (race === "delete") await port.deleteDocument(id);
         if (race === "rename") await port.updateDocument(id, {title:"변경된 이름"});
-        return save(id, bytes, options);
+        try {
+          return await save(id, bytes, options);
+        } catch (error) {
+          if (race === "change" && new URLSearchParams(location.search).get("simulateEdits") === "cell"
+            && error instanceof Error) {
+            const base = {documentId:String(id), base:"1"};
+            const cell = {kind:"cell", sheetId:"budget", address:"A1"} as const;
+            Object.assign(error, {editDetail:compareOfficeEdits(
+              {...base, edit:{...cell, value:1}}, {...base, edit:{...cell, value:2}},
+            )});
+          }
+          throw error;
+        }
       };
     }
     return port;

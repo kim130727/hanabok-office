@@ -1,9 +1,10 @@
+import { editLabels, retryOfficeRead } from "../adapters/office/concurrentEdits";
 import { useModalFocus } from "./useOfficeFocus";
 import { useEffect, useRef, useState } from "react";
 import type { OfficeDocumentItem } from "../types/office";
 import { conflictReason, type ConflictEvent } from "../adapters/office/versionConflict";
 
-type Snapshot = {doc:OfficeDocumentItem; bytes:Uint8Array; reason?:ConflictEvent["reason"]};
+export type Snapshot = {doc:OfficeDocumentItem; bytes:Uint8Array; reason?:ConflictEvent["reason"]; editDetail?:ConflictEvent["editDetail"]};
 export interface VersionPort {
   compare(): void;
   close(): void;
@@ -58,7 +59,8 @@ export function VersionComparison({port, snapshot}: {port:VersionPort; snapshot:
     let active = true;
     setRemote("조회 중…");
     setTag("");
-    port.read().then(async result => {
+    const controller = new AbortController();
+    retryOfficeRead(() => port.read(), controller.signal).then(async result => {
       const text = await preview(new Uint8Array(result.buffer), doc);
       if (!active) return;
       setRemote(text);
@@ -66,7 +68,7 @@ export function VersionComparison({port, snapshot}: {port:VersionPort; snapshot:
     }).catch(e => {
       if (active) setRemote(conflictReason(e) === "deleted" ? labels.deleted : "저장소 원본을 확인할 수 없습니다.");
     });
-    return () => { active = false; };
+    return () => { active = false; controller.abort(); };
   }, [snapshot, refresh]);
 
   async function copy() {
@@ -86,7 +88,7 @@ export function VersionComparison({port, snapshot}: {port:VersionPort; snapshot:
       <button className={button} disabled={busy} onClick={port.close}>닫기</button>
     </header>
     {reason && <p role="alert" className="rounded-md bg-amber-50 text-amber-900 p-3 mb-3">
-      {labels[reason]} · 저장을 중단했습니다. 현재 편집본을 사본으로 보관하세요.
+      {labels[reason]} · 저장을 중단했습니다. {snapshot.editDetail && editLabels[snapshot.editDetail]} 현재 편집본을 사본으로 보관하세요.
     </p>}
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 break-all">
       <section data-command-id="core.156" className="p-3 bg-blue-50 rounded-md">

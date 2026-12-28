@@ -903,3 +903,75 @@ test("CORE-216~220 고정본 무결성, 변경·중복 상신 거부 및 취소 
   assert.equal(record.canCancel,false);
   await assert.rejects(approved.cancel(doc.id,record.id));
 });
+
+const { compareOfficeEdits, readEditDetail, createRemoteInbox, retryOfficeRead } =
+  await loadTs("../src/adapters/office/concurrentEdits.ts");
+
+test("CORE-261~270 공통 기준의 편집 비교는 양쪽에서 같은 판정을 반환한다", () => {
+  const revision = edit => ({documentId:"doc", base:"v1", edit});
+  const check = (a,b,result) => {
+    assert.equal(compareOfficeEdits(revision(a),revision(b)),result);
+    assert.equal(compareOfficeEdits(revision(b),revision(a)),result);
+  };
+  const insert = {kind:"insert",paragraphId:"p",offset:2};
+  const del = {kind:"delete",paragraphId:"p",start:1,end:4};
+  check(insert, insert, "paragraph");
+  check(insert, {...insert,paragraphId:"q"}, "independent");
+  check(del, insert, "overlap");
+  check(del, {...del,start:3,end:6}, "overlap");
+  check(del, {...del,start:4,end:6}, "independent");
+  check(del, {...del,start:5}, "stale");
+  const cell = {kind:"cell",sheetId:"s",address:"$a$1",value:1};
+  check(cell, {...cell,address:"A1",value:"1"}, "cell");
+  check(cell, {...cell,address:"A1"}, "equivalent");
+  check(cell, {...cell,address:"B1"}, "separate");
+  check(cell, {...cell,sheetId:"other"}, "separate");
+  check(cell, {...cell,address:"XFE1"}, "stale");
+  const move = {kind:"move",slideId:"a",objectId:"o",x:1,y:1};
+  const remove = {kind:"deleteSlide",slideId:"a"};
+  const order = {kind:"reorder",order:["a","b"]};
+  check(move, {...move,y:2}, "move");
+  check(move, {...move,slideId:"b"}, "independent");
+  check(remove, move, "removed");
+  check(remove, remove, "equivalent");
+  check(remove, order, "removed");
+  check(order, {...order,order:["b","a"]}, "order");
+  assert.equal(compareOfficeEdits(revision(move),{...revision(move),base:"v2"}),"stale");
+  assert.equal(readEditDetail({editDetail:"__proto__"}),undefined);
+  assert.equal(readEditDetail({editDetail:"move"}),"move");
+});
+
+test("CORE-261~270 원격 수신 순서와 중복 제거, 스트림 격리 및 재동기화", () => {
+  const receive = createRemoteInbox("doc:v1", 5);
+  const msg = (sequence,id=String(sequence)) => ({stream:"doc:v1",sequence,id,value:sequence});
+  assert.equal(receive({...msg(6),stream:"other"}).status,"foreign");
+  assert.equal(receive(msg(8)).status,"gap");
+  assert.equal(receive(msg(8)).status,"duplicate");
+  assert.equal(receive(msg(7,"6")).cursor,5);
+  assert.deepEqual(receive(msg(6)),{status:"current",cursor:8,ready:[6,8]});
+  assert.deepEqual(receive(msg(6)).ready,[]);
+  assert.equal(receive(msg(300)).status,"resync");
+  assert.equal(receive(msg(9)).status,"resync");
+  const second = createRemoteInbox("doc:v1");
+  second(msg(2));
+  assert.equal(second(msg(2,"other")).status,"resync");
+});
+
+test("CORE-261~270 원본 읽기 재시도는 지수 지연과 횟수 제한, 취소 및 권한 오류를 준수한다", async () => {
+  const controller = new AbortController();
+  const delays = [];
+  const pause = async ms => delays.push(ms);
+  const fail = async () => {throw Object.assign(new Error("offline"),{status:503});};
+  await assert.rejects(retryOfficeRead(fail,controller.signal,pause),/offline/);
+  assert.equal(delays.length,3);
+  delays.forEach((ms,i)=>assert.ok(ms >= 250*2**i && ms < 500*2**i));
+  for (const status of [403,404,409,412]) {
+    await assert.rejects(retryOfficeRead(async () => {throw {status};},controller.signal,pause));
+  }
+  assert.equal(delays.length,3);
+  let calls = 0;
+  assert.equal(await retryOfficeRead(async () => ++calls === 1 ? fail() : "ok",controller.signal,pause),"ok");
+  const pending = retryOfficeRead(fail, controller.signal);
+  controller.abort();
+  await assert.rejects(pending,{name:"AbortError"});
+});

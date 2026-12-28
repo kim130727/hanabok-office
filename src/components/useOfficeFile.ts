@@ -1,3 +1,4 @@
+import { readEditDetail } from "../adapters/office/concurrentEdits";
 import { editorShortcut } from "../adapters/office/commandRouting";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { checkOriginal, conflictReason, saveSeparate, type ConflictEvent } from "../adapters/office/versionConflict";
@@ -63,7 +64,7 @@ export function useOfficeFile(
     stagedRevision.current = -1;
   }, [scope]);
 
-  const [comparison, setComparison] = useState<{doc:OfficeDocumentItem; bytes:Uint8Array; reason?:ConflictEvent["reason"]}>();
+  const [comparison, setComparison] = useState<import("./VersionComparison").Snapshot>();
   const [events, setEvents] = useState<ConflictEvent[]>([]);
   useEffect(() => { setComparison(undefined); setEvents([]); }, [doc.id, workspaceApi, canEdit]);
   const propertyDraft = useRef<{ id: number; version: number; model: Properties } | null>(null);
@@ -215,9 +216,10 @@ export function useOfficeFile(
           reportError(error);
           const reason = conflictReason(error);
           if (reason && candidate) {
-            const event = {id:current.id, version:current.version, at:new Date().toISOString(), reason};
+            const editDetail = reason === "changed" ? readEditDetail(error) : undefined;
+            const event = {id:current.id, version:current.version, at:new Date().toISOString(), reason, editDetail};
             setEvents(list => [event, ...list].slice(0, 20));
-            if (!restore) setComparison({doc:current, bytes:candidate, reason});
+            if (!restore) setComparison({doc:current, bytes:candidate, reason, editDetail});
             void Promise.resolve().then(() => workspaceApi.onVersionConflict?.(event))
               .catch(() => setMessage("저장 충돌 · 감사 기록 전송 실패"));
           }

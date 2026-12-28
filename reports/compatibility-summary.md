@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 288건
-- **기능 구현률 (참고 지표)**: 35.7% (1070 / 3000)
+- **상세 계약(Contract) 작성 수**: 298건
+- **기능 구현률 (참고 지표)**: 36% (1080 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1840 | 61.3% |
-| `adapter` | 670 | 22.3% |
+| `unknown` | 1830 | 61.0% |
+| `adapter` | 680 | 22.7% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1840 | 61.3% |
+| `proposed` | 1830 | 61.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 150 | 5.0% |
+| `unit-tested` | 160 | 5.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -215,6 +215,16 @@
 | `CORE-258` | 출력 취소 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-259` | 부분 출력 파일 정리 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-260` | 대용량 PDF 진행 표시 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-261` | 동일 문단 동시 삽입 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-262` | 겹치는 텍스트 동시 삭제 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-263` | 동일 셀 동시 입력 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-264` | 다른 셀 동시 입력 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-265` | 동일 개체 동시 이동 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-266` | 슬라이드 동시 삭제 정책 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-267` | 순서 변경 충돌 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-268` | 중복 원격 메시지 제거 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-269` | 역순 메시지 처리 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-270` | 연결 재시도 backoff | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

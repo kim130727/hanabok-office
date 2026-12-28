@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 288,
-  "implementationRate": 35.7,
+  "contractCount": 298,
+  "implementationRate": 36,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1070,
+    "implemented": 1080,
     "roundtripTested": 920,
-    "unitTested": 150,
+    "unitTested": 160,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 670,
+    "adapter": 680,
     "extend-engine": 20,
-    "unknown": 1840,
+    "unknown": 1830,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1840,
+    "proposed": 1830,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 150
+    "unit-tested": 160
   },
   "contracts": [
     {
@@ -1424,6 +1424,86 @@
       "id": "CORE-260",
       "title": "대용량 PDF 진행 표시",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-261",
+      "title": "동일 문단 동시 삽입",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-262",
+      "title": "겹치는 텍스트 동시 삭제",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-263",
+      "title": "동일 셀 동시 입력",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-264",
+      "title": "다른 셀 동시 입력",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-265",
+      "title": "동일 개체 동시 이동",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-266",
+      "title": "슬라이드 동시 삭제 정책",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-267",
+      "title": "순서 변경 충돌",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-268",
+      "title": "중복 원격 메시지 제거",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-269",
+      "title": "역순 메시지 처리",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-270",
+      "title": "연결 재시도 backoff",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

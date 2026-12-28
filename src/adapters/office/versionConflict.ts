@@ -7,6 +7,7 @@ export interface ConflictEvent {
   version: number;
   at: string;
   reason: ConflictReason;
+  editDetail?: import("./concurrentEdits").EditDetail;
 }
 
 export function conflictReason(error: unknown): ConflictReason | undefined {

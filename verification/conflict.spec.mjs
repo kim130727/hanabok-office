@@ -10,7 +10,7 @@ for (const race of ["change","rename","delete"]) {
     const files = {docx:"korean-official-doc.docx",xlsx:"budget-summary.xlsx",pptx:"worship-slides.pptx"};
     if (desktop) info.annotations.push({type:"scope",description:format+" 단일 파일 버전 비교 및 사본 다운로드"});
     await page.route(/^https?:/, route => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
-    await page.goto(desktop ? "/" : "/?simulateConflict="+race);
+    await page.goto(desktop ? "/" : "/?simulateConflict="+race+"&simulateEdits=cell");
     await page.locator("input[type=file]").first().setInputFiles("fixtures/"+format+"/"+files[format]);
     await expect(page.locator(".hanabok-office-canvas canvas").first()).toBeAttached();
     await button(page,"파일").click();
@@ -25,6 +25,7 @@ for (const race of ["change","rename","delete"]) {
     await expect(mine.locator("p").last()).not.toContainText(/불러오는 중|미리보기|표시할 텍스트/);
     if (!desktop) {
       await expect(dialog.getByRole("alert")).toContainText("저장을 중단했습니다");
+      if (race === "change") await expect(dialog.getByRole("alert")).toContainText("같은 셀");
       if (race === "rename") await expect(dialog.getByRole("alert")).toContainText("이름 변경");
       await dialog.locator("summary").click();
       await expect(dialog.locator("details p")).toHaveCount(1);
