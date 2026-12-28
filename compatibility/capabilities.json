@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 810,
+      "adapter": 820,
       "extend-engine": 20,
-      "unknown": 1690,
+      "unknown": 1680,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 300,
-      "proposed": 1690,
+      "unit-tested": 310,
+      "proposed": 1680,
       "unsupported": 30,
       "specified": 10
     }
@@ -1769,19 +1769,27 @@
       ],
       "ooxmlHints": "w:sectPr,w:pgMar,w:docGrid",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxPageLayout.ts",
+          "src/adapters/office/docxPageXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/components/DocxPageDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "페이지 격자·제본 방식과 첫 장 별도 구역 여백, 세로 맞춤 및 사본 저장"
       },
       "featureCount": 10,
       "featureIds": [

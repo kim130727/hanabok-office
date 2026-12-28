@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 438,
-  "implementationRate": 40.7,
+  "contractCount": 448,
+  "implementationRate": 41,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1220,
+    "implemented": 1230,
     "roundtripTested": 920,
-    "unitTested": 300,
+    "unitTested": 310,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 810,
+    "adapter": 820,
     "extend-engine": 20,
-    "unknown": 1690,
+    "unknown": 1680,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 300,
-    "proposed": 1690,
+    "unit-tested": 310,
+    "proposed": 1680,
     "unsupported": 30,
     "specified": 10
   },
@@ -2863,6 +2863,86 @@
     {
       "id": "DOCX-360",
       "title": "소수점 기준 로캘",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-361",
+      "title": "책 접기 여백",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-362",
+      "title": "제본 위치 우측",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-363",
+      "title": "상단 제본",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-364",
+      "title": "첫 장 별도 여백 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-365",
+      "title": "문서 격자 문자 피치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-366",
+      "title": "문서 격자 줄 피치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-367",
+      "title": "세로 위 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-368",
+      "title": "세로 가운데 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-369",
+      "title": "세로 아래 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-370",
+      "title": "세로 분산",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

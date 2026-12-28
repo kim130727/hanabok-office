@@ -10,6 +10,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onPageLayout?: ()=>void;
   onDirection?: () => void;
   actions: RibbonAction[];
   adapter: ChurchOfficeCommandAdapter;
@@ -18,7 +19,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -71,7 +72,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         <Group title="페이지 배경">{key("watermark",FileText)}</Group>
       </>;
       case "layout": return <>
-        <Group title="페이지 설정"><div className="hb-row">{key("pageSetup",Settings2)}{breaks}</div></Group>
+        <Group title="페이지 설정"><div className="hb-row">{key("pageSetup",Settings2)}
+          {onPageLayout && <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.361"
+            onClick={onPageLayout}><Grid2X2/>격자와 제본</button>}
+          {breaks}</div></Group>
         <Group title="단락"><div className="hb-row">{key("outdent",IndentDecrease,false)}{key("indent",IndentIncrease,false)}</div>
           {key("paragraphSpacingDialog",Pilcrow,false)}</Group>
         <Group title="방향">{menu("문단 방향",TextCursorInput,options("setLtr","setRtl"))}</Group>

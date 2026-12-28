@@ -119,6 +119,7 @@ export interface OfficeRibbonProps {
   onClose: () => void;
   onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
   underlineMenu?: React.ReactNode;
+  onPageLayout?: ()=>void;
   onDirection?: () => void;
   extraControls?: React.ReactNode;
   compact?: boolean;
@@ -311,6 +312,7 @@ export function OfficeRibbon({
   onStyles,
   onScriptFonts,
   underlineMenu,
+  onPageLayout,
   onDirection,
   extraControls,
   compact = false,
@@ -525,7 +527,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (

@@ -1,3 +1,5 @@
+import {DocxPageDialog} from "./DocxPageDialog";
+import {pageSource,type PageSource} from "../adapters/office/docxPageXml";
 import {DocxTabsDialog} from "./DocxTabsDialog";
 import {tabSource,type TabSource} from "../adapters/office/docxTabsXml";
 import {DocxSpacingDialog} from "./DocxSpacingDialog";
@@ -221,6 +223,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [pageSettings,setPageSettings]=useState<PageSource|null>(null);
+  useEffect(()=>setPageSettings(null),[docBytes,canEdit]);
   const [tabs,setTabs]=useState<TabSource|null>(null);
   useEffect(()=>setTabs(null),[docBytes,canEdit]);
   const [paragraphSpacing,setSpacingSource]=useState<SpacingSource|null>(null);
@@ -450,7 +454,19 @@ export default function DocxEditorPanel({
         setTabs(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{ setTabs(null); void write("copy",bytes); }} />}
+      {pageSettings && canEdit && <DocxPageDialog source={pageSettings} close={()=>{
+        setPageSettings(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setPageSettings(null); void write("copy",bytes);}} />}
       <OfficeRibbon
+        onPageLayout={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current) setPageSettings(pageSource(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
         onSpacing={async mode=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;

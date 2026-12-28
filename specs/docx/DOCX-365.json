@@ -1,0 +1,78 @@
+{
+  "id": "DOCX-365",
+  "title": "문서 격자 문자 피치",
+  "scope": "레이아웃 페이지 설정에서 구역별 여백·격자·세로 맞춤과 문서 제본 방식 사본 저장",
+  "out_of_scope": [
+    "자동 페이지 경계 추정",
+    "프린터 출력",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.6 Sections",
+      "qnames": [
+        "w:docGrid",
+        "w:charSpace"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "구역이 있는 본문"
+  },
+  "require": [
+    "보호되지 않은 DOCX"
+  ],
+  "behavior": [
+    "기본 글자 크기 대비 문자 피치 차이를 기록한다"
+  ],
+  "ensure": [
+    "본문 글자와 스타일, 수정하지 않은 구역별 여백 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "구역 속성과 문서 제본 설정 XML 및 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-361~370"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxPageLayout.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/components/DocxPageDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/page-layout.test.mjs",
+      "verification/docx/page-layout.spec.mjs"
+    ]
+  }
+}
