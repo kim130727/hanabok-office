@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onSpacing?: ()=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -314,8 +314,11 @@ export function HomeRibbon(props: HomeProps) {
       {doc && <>
         <RibbonMenu label="줄간격" face={<ArrowUpDown />} disabled={locked || (!props.onSpacing && !byId("lineSpacing").some(([,id,args])=>adapter.canExecute(id,args)))}>
           {list("lineSpacing")}
-          {props.onSpacing && <button type="button" className="hb-key" data-command="docx.341" onClick={props.onSpacing}>
+          {props.onSpacing && <button type="button" className="hb-key" data-command="docx.341" onClick={()=>props.onSpacing?.("spacing")}>
             <Settings2/>문단 간격 세부 설정
+          </button>}
+          {props.onSpacing && <button type="button" className="hb-key" data-command="docx.351" onClick={()=>props.onSpacing?.("tabs")}>
+            <Settings2/>탭 정지점
           </button>}
         </RibbonMenu>
         {button("bulletList")}

@@ -117,7 +117,7 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
-  onSpacing?: ()=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
+  onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
   underlineMenu?: React.ReactNode;
   onDirection?: () => void;
   extraControls?: React.ReactNode;

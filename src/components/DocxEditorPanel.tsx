@@ -1,3 +1,5 @@
+import {DocxTabsDialog} from "./DocxTabsDialog";
+import {tabSource,type TabSource} from "../adapters/office/docxTabsXml";
 import {DocxSpacingDialog} from "./DocxSpacingDialog";
 import {spacingSource,type SpacingSource} from "../adapters/office/docxSpacingXml";
 import {DocxListDialog} from "./DocxListDialog";
@@ -219,6 +221,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [tabs,setTabs]=useState<TabSource|null>(null);
+  useEffect(()=>setTabs(null),[docBytes,canEdit]);
   const [paragraphSpacing,setSpacingSource]=useState<SpacingSource|null>(null);
   useEffect(()=>setSpacingSource(null),[docBytes,canEdit]);
   const [listSource,setListSource]=useState<ListSource|null>(null);
@@ -442,15 +446,21 @@ export default function DocxEditorPanel({
         setSpacingSource(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{ setSpacingSource(null); void write("copy",bytes); }} />}
+      {tabs && canEdit && <DocxTabsDialog source={tabs} close={()=>{
+        setTabs(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setTabs(null); void write("copy",bytes); }} />}
       <OfficeRibbon
-        onSpacing={async ()=>{
+        onSpacing={async mode=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;
           try {
             const range=await underlineRange(api,true).catch(()=>undefined);
             const bytes=await serialize();
-            if (bytes && api===editorApiRef.current)
-              setSpacingSource(spacingSource(new Uint8Array(bytes),range?.story==="body"?range:undefined));
+            if (!bytes || api!==editorApiRef.current) return;
+            const selection=range?.story==="body"?range:undefined;
+            if (mode==="tabs") setTabs(tabSource(new Uint8Array(bytes),selection));
+            else setSpacingSource(spacingSource(new Uint8Array(bytes),selection));
           } catch (error) { reportError(error); }
         }}
         onLists={async ()=>{

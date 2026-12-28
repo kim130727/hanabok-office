@@ -20,7 +20,7 @@
     {
       "id": "CONTRACTS_SCHEMA",
       "ok": true,
-      "detail": "428 contracts valid",
+      "detail": "438 contracts valid",
       "featureIds": [
         "CORE-091"
       ]

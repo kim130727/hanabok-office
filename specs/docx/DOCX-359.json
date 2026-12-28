@@ -1,0 +1,77 @@
+{
+  "id": "DOCX-359",
+  "title": "밑줄 채움",
+  "scope": "홈 줄간격 메뉴에서 탭 정지점과 문서 기본값을 편집하고 사본 저장",
+  "out_of_scope": [
+    "표·개체·추적 변경 구간",
+    "목록 번호 탭 편집",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.1 Paragraphs",
+      "qnames": [
+        "w:tabs",
+        "w:tab"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "탭이 있는 본문 문단"
+  },
+  "require": [
+    "단순 본문 문단이 있는 편집 가능한 DOCX"
+  ],
+  "behavior": [
+    "탭의 밑줄 채움선을 지정한다"
+  ],
+  "ensure": [
+    "다른 문단과 공유 스타일, 본문 탭 문자 및 숫자 텍스트 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "탭 위치와 정렬·채움선 및 소수 구분자 XML과 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-351~360"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxTabs.ts",
+      "src/adapters/office/docxTabsXml.ts",
+      "src/adapters/office/docxDirection.ts",
+      "src/components/DocxTabsDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/tabs.test.mjs",
+      "verification/docx/tabs.spec.mjs"
+    ]
+  }
+}

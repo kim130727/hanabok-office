@@ -16,7 +16,7 @@ const parse = (data: Uint8Array) => {
   return xml;
 };
 
-export function directionDocument(bytes: Uint8Array) {
+export function directionDocument(bytes: Uint8Array,allowTabs=false) {
   const zip = readZipEntries(bytes);
   const settings = zip.readEntryBytes("word/settings.xml");
   if (settings && parse(settings).getElementsByTagNameNS(W,"documentProtection").length)
@@ -33,9 +33,9 @@ export function directionDocument(bytes: Uint8Array) {
         child(props,"pPrChange") || runs.some(r => {
           const rp = child(r,"rPr");
           return child(rp,"vanish") || child(rp,"rPrChange") ||
-            Array.from(r.children).some(c=>c !== rp && (c.namespaceURI !== W || c.localName !== "t"));
+            Array.from(r.children).some(c=>c !== rp && (c.namespaceURI !== W || (c.localName !== "t" && !(allowTabs && c.localName==="tab"))));
         })) return [];
-    const text = runs.map(r=>children(r,"t").map(t=>t.textContent).join(""));
+    const text = runs.map(r=>Array.from(r.children).map(t=>t.localName==="tab"?"\t":t.localName==="t"?t.textContent:"").join(""));
     if (!text.join("").trim()) return [];
     const flow = val(child(props,"textDirection")) || "lrTb";
     if (!["lrTb","tbRl","tbRlV"].includes(flow)) return [];

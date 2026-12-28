@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 428,
-  "implementationRate": 40.3,
+  "contractCount": 438,
+  "implementationRate": 40.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1210,
+    "implemented": 1220,
     "roundtripTested": 920,
-    "unitTested": 290,
+    "unitTested": 300,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 800,
+    "adapter": 810,
     "extend-engine": 20,
-    "unknown": 1700,
+    "unknown": 1690,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 290,
-    "proposed": 1700,
+    "unit-tested": 300,
+    "proposed": 1690,
     "unsupported": 30,
     "specified": 10
   },
@@ -2783,6 +2783,86 @@
     {
       "id": "DOCX-350",
       "title": "여백 내 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-351",
+      "title": "사용자 탭 추가",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-352",
+      "title": "탭 위치 수정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-353",
+      "title": "개별 탭 삭제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-354",
+      "title": "상속 탭 지우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-355",
+      "title": "기본 탭 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-356",
+      "title": "막대 탭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-357",
+      "title": "점 채움",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-358",
+      "title": "파선 채움",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-359",
+      "title": "밑줄 채움",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-360",
+      "title": "소수점 기준 로캘",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
