@@ -24,20 +24,20 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 410,
+      "native": 420,
       "adapter": 710,
       "extend-engine": 20,
-      "unknown": 1800,
+      "unknown": 1790,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1800,
+      "unit-tested": 200,
+      "proposed": 1790,
       "unsupported": 30,
-      "specified": 10,
-      "unit-tested": 190
+      "specified": 10
     }
   },
   "groups": [
@@ -1235,19 +1235,23 @@
       ],
       "ooxmlHints": "w:r,w:t,w:delText; 유니코드",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/components/DocxEditorPanel.tsx",
+          "src/adapters/office/docxStats.ts",
+          "src/components/docxItalicPreview.ts"
+        ],
+        "notes": "DOCX 유니코드 입력과 문자 경계 삭제, 탭과 공백 추출 및 글자 수 계산"
       },
       "featureCount": 10,
       "featureIds": [

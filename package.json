@@ -31,7 +31,7 @@
     "dev": "vite --config vite.demo.config.ts",
     "dev:desktop": "vite --config vite.desktop.config.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/office.test.mjs tests/office-contract.test.mjs tests/compatibility-verification.test.mjs tests/template-binding.test.mjs tests/pdf-output.test.mjs",
+    "test": "node --test tests/office.test.mjs tests/office-contract.test.mjs tests/compatibility-verification.test.mjs tests/template-binding.test.mjs tests/pdf-output.test.mjs tests/docx/unicode.test.mjs",
     "verify:contracts": "node verification/validate-contracts.mjs",
     "verify:report": "node verification/generate-report.mjs",
     "verify:bench": "node verification/benchmark-ooxml.mjs",
@@ -44,6 +44,7 @@
     "build:demo": "tsc --noEmit && vite build --config vite.demo.config.ts",
     "build:desktop": "tsc --noEmit && vite build --config vite.desktop.config.ts",
     "preview:demo": "vite preview --config vite.demo.config.ts",
+    "test:docx": "playwright test --config playwright.docx.config.mjs",
     "test:ribbon": "playwright test --config playwright.ribbon.config.mjs"
   },
   "peerDependencies": {

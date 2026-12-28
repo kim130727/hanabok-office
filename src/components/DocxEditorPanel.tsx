@@ -12,6 +12,7 @@ import { useOfficeStorage } from "../adapters/office/storage";
 import {
   auditDocxStructure,
   computeDocxTextStats,
+  docxDeletionRange,
   exportDocxToMarkdown,
   exportDocxToPlainText,
   extractDocxHeadings,
@@ -110,6 +111,60 @@ export default function DocxEditorPanel({
   const [docStats, setDocStats] = useState<DocxTextStats | null>(null);
   const [docHeadings, setDocHeadings] = useState<DocxHeadingItem[]>([]);
   const [docAudit, setDocAudit] = useState<DocxStructureAudit | null>(null);
+
+  // The worker exposes caret context asynchronously. Serialize repeated deletes and
+  // discard late responses after a focus, pointer, composition or input change.
+  const deleteQueue = useRef(Promise.resolve());
+  const inputGeneration = useRef(0);
+  const invalidateCaret = () => { inputGeneration.current++; };
+
+  function handleBodyKey(event: React.KeyboardEvent) {
+    if (!event.isTrusted) return;
+    const api = editorApiRef.current;
+    const target = event.target;
+    const key = event.key;
+    if (!canEdit || !api || !(target instanceof HTMLTextAreaElement) ||
+        (key !== "Backspace" && key !== "Delete") || event.defaultPrevented ||
+        event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey ||
+        event.metaKey || event.altKey || event.shiftKey) {
+      invalidateCaret();
+      return;
+    }
+    const generation = inputGeneration.current;
+    const current = () => generation === inputGeneration.current && editorApiRef.current === api &&
+      target.isConnected && target.ownerDocument.activeElement === target;
+    const press = (name: string, shiftKey = false) => target.dispatchEvent(
+      new KeyboardEvent("keydown", {key:name, code:name, shiftKey, bubbles:true, cancelable:true}),
+    );
+    event.preventDefault();
+    event.stopPropagation();
+    deleteQueue.current = deleteQueue.current.then(async () => {
+      if (!current()) return;
+      const info = await api.readSelectionInfo();
+      if (!current()) return;
+      if (info && !info.selectedText) {
+        const text = info.before + info.after;
+        const caret = info.before.length;
+        const backward = key === "Backspace";
+        const range = docxDeletionRange(text, caret, caret, backward);
+        if (range) {
+          // Bound synthetic key events for pathological combining-mark sequences.
+          if (range.to - range.from > 256) {
+            setMessage("결합 문자가 너무 깁니다. 범위를 선택한 뒤 삭제하세요.");
+            return;
+          }
+          const left = Array.from(text.slice(range.from, caret)).length;
+          const right = Array.from(text.slice(caret, range.to)).length;
+          // Move out of a partially traversed cluster before selecting the whole glyph.
+          for (let i = 0; i < (backward ? right : left); i++)
+            press(backward ? "ArrowRight" : "ArrowLeft");
+          for (let i = 0; i < left + right; i++)
+            press(backward ? "ArrowLeft" : "ArrowRight", true);
+        }
+      }
+      press(key);
+    }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
+  }
 
   const serialize = useCallback(async () => editorApiRef.current?.save(), []);
   const {
@@ -512,7 +567,14 @@ export default function DocxEditorPanel({
           {message}
         </div>
       ) : (
-        <div ref={canvasRoot} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
+        <div ref={canvasRoot}
+          onKeyDownCapture={handleBodyKey}
+          onPointerDownCapture={invalidateCaret}
+          onBlurCapture={invalidateCaret}
+          onCompositionStartCapture={invalidateCaret}
+          onInputCapture={invalidateCaret}
+          onPasteCapture={invalidateCaret}
+          className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
             key={engine.attempt}
             className="w-full h-full"

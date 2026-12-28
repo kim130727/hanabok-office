@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · DOCX-251~260 유니코드 문자 입력)
+
+- **완료** — [유니코드 입력과 삭제](../docs/하나복오피스_DOCX_유니코드_입력과_삭제.md)에 한글·분해 자모, 이모지 ZWJ와 피부톤, 보조 평면 문자, 결합 악센트 및 한영 혼합 입력 처리를 정리했다. 글자 경계에 맞춰 삭제하고 글자 수를 계산한다. 일반 텍스트 추출 시 탭·연속 공백·문단 끝 공백을 유지한다. 일부 글자가 빈칸으로 보이던 미리보기에는 브라우저 대체 글꼴을 적용했다.
+- **검증** — 타입 검사, npm test 133건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 338건, 릴리스 게이트 12건, 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다. 기존 기준 목록을 변경하지 않고 DOCX 확장 검사를 추가했다.
+- **화면 검증** — npm run test:docx Edge 2건 통과. 연속 Backspace 및 Delete, 편집본 다운로드·재열기·재저장 후 두 파일의 문자 순서와 탭·공백을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-unicode.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-unicode-narrow.png) · [데스크톱 미리보기](../verification/ribbon-snapshots/desktop/docx-unicode.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-unicode-narrow.png)
+- **미확인** — 입력 위치가 바뀌면 대기 중이던 삭제를 취소한다. 대체 글꼴별 커서 정밀도, 실제 한글 IME, 설치형 앱과 기준 Microsoft Office 재열기는 미검증이다.
+- **다음** — DOCX-261~270 한글 IME 세부 동작.
+
 ## 2026-12-28 진행 현황 (postech · CORE-291~300 검증 증거 관리)
 
 - **완료** — [회귀 검증 증거와 기준 변경](../docs/하나복오피스_회귀_검증_증거와_기준_변경.md)에 합성 문서 메타데이터 정리, 기준 Office와 기존 캡처 구분, 글꼴·로캘·시간대·오차·시드 고정, 실패 스크린샷 및 기능 ID와 OOXML 구조 차이 기록을 연결했다. 85개 파일의 초기 기준을 기록했다. [검사 결과](../reports/regression-evidence.json)

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 328건
-- **기능 구현률 (참고 지표)**: 37% (1110 / 3000)
+- **상세 계약(Contract) 작성 수**: 338건
+- **기능 구현률 (참고 지표)**: 37.3% (1120 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1800 | 60.0% |
+| `unknown` | 1790 | 59.7% |
 | `adapter` | 710 | 23.7% |
-| `native` | 410 | 13.7% |
+| `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1800 | 60.0% |
+| `proposed` | 1790 | 59.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 190 | 6.3% |
+| `unit-tested` | 200 | 6.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -285,6 +285,16 @@
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-250` | 문서 비교 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-251` | 한글 완성형 | P0 | `native` | `unit-tested` | No |
+| `DOCX-252` | 한글 자모 결합 | P0 | `native` | `unit-tested` | No |
+| `DOCX-253` | 이모지 ZWJ | P0 | `native` | `unit-tested` | No |
+| `DOCX-254` | 이모지 피부톤 | P0 | `native` | `unit-tested` | No |
+| `DOCX-255` | 서로게이트 쌍 | P0 | `native` | `unit-tested` | No |
+| `DOCX-256` | 결합 악센트 | P0 | `native` | `unit-tested` | No |
+| `DOCX-257` | 한글·영문 혼합 | P0 | `native` | `unit-tested` | No |
+| `DOCX-258` | 탭 문자 | P0 | `native` | `unit-tested` | No |
+| `DOCX-259` | 줄 끝 공백 | P0 | `native` | `unit-tested` | No |
+| `DOCX-260` | 연속 공백 | P0 | `native` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

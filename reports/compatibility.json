@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 328,
-  "implementationRate": 37,
+  "contractCount": 338,
+  "implementationRate": 37.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1110,
+    "implemented": 1120,
     "roundtripTested": 920,
-    "unitTested": 190,
+    "unitTested": 200,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -28,20 +28,20 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 410,
+    "native": 420,
     "adapter": 710,
     "extend-engine": 20,
-    "unknown": 1800,
+    "unknown": 1790,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1800,
+    "unit-tested": 200,
+    "proposed": 1790,
     "unsupported": 30,
-    "specified": 10,
-    "unit-tested": 190
+    "specified": 10
   },
   "contracts": [
     {
@@ -1985,6 +1985,86 @@
       "title": "문서 비교",
       "priority": "P1",
       "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-251",
+      "title": "한글 완성형",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-252",
+      "title": "한글 자모 결합",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-253",
+      "title": "이모지 ZWJ",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-254",
+      "title": "이모지 피부톤",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-255",
+      "title": "서로게이트 쌍",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-256",
+      "title": "결합 악센트",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-257",
+      "title": "한글·영문 혼합",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-258",
+      "title": "탭 문자",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-259",
+      "title": "줄 끝 공백",
+      "priority": "P0",
+      "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-260",
+      "title": "연속 공백",
+      "priority": "P0",
+      "capability": "native",
       "status": "unit-tested",
       "verified": false
     },
