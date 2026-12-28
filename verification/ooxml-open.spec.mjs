@@ -39,7 +39,7 @@ for (const [format, file] of Object.entries({
         const diff = compareOoxmlRoundTrip(buffer, bytes, {expectedFormat: format});
         expect(diff.errors).toEqual([]);
         await page.getByRole("button", { name: "빠른 저장", exact: true }).click();
-        await expect(page.getByText(/저장 완료 \(v2/).first()).toBeVisible();
+        await expect(page.getByText("v2", { exact: true }).first()).toBeVisible();
       }
     });
   }
@@ -117,8 +117,10 @@ for (const mode of ["preserved", "manual-loss", "auto-loss"]) {
     await expect(page.getByTestId("xlsx-name-box")).toBeVisible();
     await page.getByRole("button", { name: "굵게", exact: true }).click();
     if (mode !== "auto-loss") await page.getByRole("button", { name: "빠른 저장", exact: true }).click();
-    const status = mode === "preserved" ? /저장 완료 \(v2/ : /정보 손실 위험으로 저장 중단/;
-    await expect(page.getByText(status).first()).toBeVisible();
+    // The editor can replace the transient save message with its ready status.
+    const status = mode === "preserved" ? page.getByText("v2", { exact: true })
+      : page.getByText(/정보 손실 위험으로 저장 중단/);
+    await expect(status.first()).toBeVisible();
     await page.getByRole("button", { name: "파일", exact: true }).click();
     const original = page.waitForEvent("download");
     await page.getByRole("button", { name: "원본 다운로드", exact: true }).click();

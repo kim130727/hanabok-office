@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 148,
-  "implementationRate": 31,
+  "contractCount": 158,
+  "implementationRate": 31.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 930,
-    "roundtripTested": 910,
+    "implemented": 940,
+    "roundtripTested": 920,
     "unitTested": 20,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,16 +29,16 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 530,
+    "adapter": 540,
     "extend-engine": 20,
-    "unknown": 1980,
+    "unknown": 1970,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 910,
+    "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1980,
+    "proposed": 1970,
     "unsupported": 30,
     "specified": 10,
     "unit-tested": 20
@@ -306,6 +306,86 @@
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-121",
+      "title": "제목 메타데이터",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-122",
+      "title": "제목 외 주제 메타데이터",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-123",
+      "title": "작성자 메타데이터",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-124",
+      "title": "마지막 수정자",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-125",
+      "title": "생성 시각",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-126",
+      "title": "수정 시각",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-127",
+      "title": "문서 설명",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-128",
+      "title": "키워드",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-129",
+      "title": "사용자 사용자정의 속성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-130",
+      "title": "메타데이터 삭제 선택",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "verified": false
     },
     {

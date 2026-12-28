@@ -286,6 +286,7 @@ export default function PptxEditorPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    properties,
     savedVersion,
     write,
     reportError,
@@ -462,6 +463,7 @@ export default function PptxEditorPanel({
       }
     >
       <OfficeRibbon
+        properties={properties}
         docTypeBadge="PPTX"
         badgeColorClass="bg-amber-600"
         title={doc.title}

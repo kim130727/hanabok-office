@@ -1,3 +1,4 @@
+import type { Properties } from "../adapters/office/documentProperties";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
@@ -41,6 +42,7 @@ export function useOfficeFile(
   const [autoSaveEnabled, setAutoSaveEnabled] = useState(true);
   const [lastSavedAt, setLastSavedAt] = useState("");
 
+  const propertyDraft = useRef<{ id: number; version: number; model: Properties } | null>(null);
   const pending = useRef(false);
   const editRevision = useRef(0);
   const validation = useRef<AbortController | null>(null);
@@ -80,11 +82,12 @@ export function useOfficeFile(
           : "다운로드 준비 중...",
       );
       const current = latest.current;
+      const draft = propertyDraft.current;
       const revision = editRevision.current;
       const controller = new AbortController();
       validation.current = controller;
       try {
-        const data =
+        let data =
           mode === "original"
             ? (await workspaceApi.getDocumentBytes(current.id)).buffer
             : (supplied ?? (await serialize()));
@@ -92,6 +95,10 @@ export function useOfficeFile(
           throw new Error(
             mode === "original" ? "아직 저장된 원본이 없습니다." : "파일을 생성하지 못했습니다.",
           );
+        }
+        if (mode !== "original" && draft?.id === current.id && draft.version === current.version) {
+          const { applyProperties } = await import("../adapters/office/documentProperties");
+          data = applyProperties(new Uint8Array(data), draft.model);
         }
         if (mode !== "save") {
           download(data, current.title, format.toLowerCase());
@@ -130,6 +137,11 @@ export function useOfficeFile(
           content: encodeBytesToBase64(outBytes),
         }).catch(() => {});
         // Acknowledging our own write must not remount the editor or discard later edits.
+        const activeDraft = propertyDraft.current;
+        if (activeDraft?.id === document.id) {
+          activeDraft.version = document.version;
+          if (draft?.model.extras.length) activeDraft.model.hasCustomPart = true;
+        }
         savedVersion.current = document.version;
         latest.current = document;
         onUpdated(document);
@@ -213,6 +225,22 @@ export function useOfficeFile(
     autoSaveEnabled,
     setAutoSaveEnabled,
     lastSavedAt,
+    properties: {
+      async load() {
+        const draft = propertyDraft.current;
+        if (draft?.id === doc.id && draft.version === doc.version) return draft.model;
+        const { readProperties } = await import("../adapters/office/documentProperties");
+        const { buffer } = await workspaceApi.getDocumentBytes(doc.id);
+        const bytes = buffer.byteLength ? buffer : await serialize();
+        if (!bytes) throw new Error("문서를 읽을 수 없습니다.");
+        return readProperties(new Uint8Array(bytes));
+      },
+      apply(model: Properties) {
+        if (!canEdit) return;
+        propertyDraft.current = { id: doc.id, version: doc.version, model };
+        markDirty();
+      },
+    },
     savedVersion,
     write,
     reportError,

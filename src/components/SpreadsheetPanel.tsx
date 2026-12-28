@@ -89,6 +89,7 @@ export default function SpreadsheetPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    properties,
     savedVersion,
     write,
     reportError,
@@ -227,6 +228,7 @@ export default function SpreadsheetPanel({
       }
     >
       <OfficeRibbon
+        properties={properties}
         docTypeBadge="XLSX"
         badgeColorClass="bg-emerald-600"
         title={doc.title}

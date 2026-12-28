@@ -119,6 +119,7 @@ export default function DocxEditorPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    properties,
     savedVersion,
     write,
     reportError,
@@ -285,6 +286,7 @@ export default function DocxEditorPanel({
       }
     >
       <OfficeRibbon
+        properties={properties}
         docTypeBadge="DOCX"
         badgeColorClass="bg-blue-600"
         title={doc.title}

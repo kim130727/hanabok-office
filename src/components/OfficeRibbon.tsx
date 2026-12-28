@@ -1,3 +1,4 @@
+import { DocumentProperties, type PropertiesPort } from "./DocumentProperties";
 import { DocxRibbon } from "./DocxRibbon";
 import { XlsxRibbon } from "./XlsxRibbon";
 import { PptxRibbon } from "./PptxRibbon";
@@ -90,6 +91,7 @@ export interface OfficeRibbonProps {
   commandAdapter?: ChurchOfficeCommandAdapter | null;
   downloadUrl?: string;
   onDownload?: () => void;
+  properties?: PropertiesPort;
   onCopy?: () => void;
   onSave?: () => void;
   onPrint?: () => void;
@@ -272,6 +274,7 @@ export function OfficeRibbon({
   commandAdapter,
   downloadUrl,
   onDownload,
+  properties,
   onCopy,
   onSave,
   onPrint,
@@ -286,6 +289,7 @@ export function OfficeRibbon({
   extraControls,
   compact = false,
 }: OfficeRibbonProps) {
+  const [showProperties, setShowProperties] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("home");
   const [ribbonExpanded, setRibbonExpanded] = useState(true);
   const [query, setQuery] = useState("");
@@ -498,6 +502,7 @@ export function OfficeRibbon({
         <div className="flex items-stretch gap-2">
           <RibbonSection label="문서 작업">
             <div className="flex items-center gap-1.5">
+              {properties && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="정보" disabled={busy} onClick={() => setShowProperties(true)} />}
               {onCreateNew && (
                 <RibbonButton icon={<FilePlus2 className="w-3.5 h-3.5" />} label="새 문서" onClick={onCreateNew} />
               )}
@@ -683,6 +688,7 @@ export function OfficeRibbon({
 
   return (
     <div className="border-b border-slate-200 select-none shrink-0">
+      {showProperties && properties && <DocumentProperties port={properties} canEdit={canEdit} close={() => setShowProperties(false)} />}
       {/* 1단: 하나복 네이비(#1b3c73) MS Office 스타일 탭 스트립 + 빠른 실행(저장/실행취소/다시실행) + 명령 검색 */}
       <div className="bg-[#1b3c73] text-white px-2.5 pt-1 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">

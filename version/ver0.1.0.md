@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-121~130 파일 정보)
+
+- **완료** — DOCX·XLSX·PPTX 파일 탭에 [문서 정보](../src/components/DocumentProperties.tsx)를 추가했다. 제목·주제·작성자·마지막 수정자·생성 및 수정 시각·설명·키워드를 조회하고 수정한다. 빈 기본 입력란과 사용자 지정 속성의 삭제 버튼으로 선택한 값만 제거한다. 읽기 전용에서는 변경을 차단한다.
+- **저장 정책** — [속성 어댑터](../src/adapters/office/documentProperties.ts)가 적용한 내용을 저장 및 편집본 출력 시 반영한다. 사용자 지정 속성은 텍스트 추가·수정과 기존 유형 조회·선택 삭제를 지원한다. 시각은 시간대를 포함한 ISO 형식으로 입력한다. 원본 다운로드는 기존 저장본을 유지한다.
+- **검증** — 타입 검사, 자동 테스트 93건, Edge 문서 정보 및 원본 보호 32건, 상세 계약 158건, 릴리스 검사 11건, 두 매핑 부록 검사, 라이브러리·데모·데스크톱 빌드와 npm pack --dry-run 통과. 데모·데스크톱 빌드의 청크 크기 경고는 남았다.
+- **화면 확인** — [웹](../verification/ribbon-snapshots/demo/properties.png) · [웹 480px](../verification/ribbon-snapshots/demo/properties-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/properties.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/properties-narrow.png). Edge에서 Tab 이동, Escape 취소, 시각 오류, 읽기 전용, 숫자형 속성 유지, 세 형식 저장·재열기·선택 삭제를 확인했다. 저장 완료 문구가 준비 상태로 바뀌는 경우를 고려해 저장 버전과 다운로드 파일의 내용을 검증한다.
+- **미확인 및 다음 작업** — 설치형 Windows 앱과 실제 Microsoft Office는 미검증이다. 사용자 지정 숫자·날짜·복합 형식의 값 편집은 제외했다. 속성 변경 시 ZIP 재구성은 화면 스레드에서 수행하므로 대용량 성능 측정이 필요하다. 다음은 CORE-131 이후 저장 무결성 검증이다.
+
 ## 2026-12-28 진행 현황 (postech · OOXML 원본 덮어쓰기 보호)
 
 - **완료** — [공통 저장 경로](../src/components/useOfficeFile.ts)에서 DOCX·XLSX·PPTX 수동·자동 저장 직전에 호스트 원본을 다시 읽고 ETag와 [저장 후보](../src/adapters/office/officeSaveGuard.js)를 검사한다. 문서 전환과 권한 변경 시 검사를 취소하고 검사 중 추가된 편집은 미저장 상태로 유지한다.
