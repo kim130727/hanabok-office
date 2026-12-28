@@ -31,7 +31,7 @@
     "dev": "vite --config vite.demo.config.ts",
     "dev:desktop": "vite --config vite.desktop.config.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/office.test.mjs tests/office-contract.test.mjs tests/compatibility-verification.test.mjs tests/template-binding.test.mjs tests/pdf-output.test.mjs tests/docx/unicode.test.mjs tests/docx/ime.test.mjs tests/docx/direction.test.mjs tests/docx/underline.test.mjs tests/docx/script-fonts.test.mjs",
+    "test": "node --test tests/office.test.mjs tests/office-contract.test.mjs tests/compatibility-verification.test.mjs tests/template-binding.test.mjs tests/pdf-output.test.mjs tests/docx/unicode.test.mjs tests/docx/ime.test.mjs tests/docx/direction.test.mjs tests/docx/underline.test.mjs tests/docx/script-fonts.test.mjs tests/docx/typography.test.mjs",
     "verify:contracts": "node verification/validate-contracts.mjs",
     "verify:report": "node verification/generate-report.mjs",
     "verify:bench": "node verification/benchmark-ooxml.mjs",

@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onScriptFonts?: ()=>void; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -126,7 +126,7 @@ export function Group({ title, children }: { title: string; children: ReactNode 
   </section>;
 }
 
-function Field({ adapter, run, locked, size = false, onScriptFonts }: Pick<Tools, "adapter" | "run" | "locked"> & { size?: boolean; onScriptFonts?: ()=>void }) {
+function Field({ adapter, run, locked, size = false, onScriptFonts }: Pick<Tools, "adapter" | "run" | "locked"> & { size?: boolean; onScriptFonts?: (mode:'fonts'|'typography')=>void }) {
   const id = size ? "fontSize" : "fontFamily";
   const label = size ? "글자 크기" : "글꼴";
   const options = size ? ["8","9","10","10.5","11","12","14","16","18","20","24","28","32","36","48","72"]
@@ -159,7 +159,8 @@ function Field({ adapter, run, locked, size = false, onScriptFonts }: Pick<Tools
         }
       }} />
     <RibbonMenu label={label + " 목록"} disabled={locked || !state.enabled}>
-      {!size && onScriptFonts && <button type="button" className="hb-key" data-command="docx.291" disabled={locked} onClick={onScriptFonts}><Settings2/>스크립트별 글꼴</button>}
+      {!size && onScriptFonts && <button type="button" className="hb-key" data-command="docx.291" disabled={locked} onClick={()=>onScriptFonts("fonts")}><Settings2/>스크립트별 글꼴</button>}
+      {!size && onScriptFonts && <button type="button" className="hb-key" data-command="docx.301" disabled={locked} onClick={()=>onScriptFonts("typography")}><Settings2/>고급 문자 조판</button>}
       {options.filter(v => size || v.toLowerCase().includes(draft?.toLowerCase() ?? "")).map(v =>
         <button type="button" key={v} className="hb-key" aria-pressed={current === v}
           style={size ? undefined : { fontFamily: v }} onClick={() => commit(v)}>{v}</button>)}

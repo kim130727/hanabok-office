@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 378,
-  "implementationRate": 38.7,
+  "contractCount": 388,
+  "implementationRate": 39,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1160,
+    "implemented": 1170,
     "roundtripTested": 920,
-    "unitTested": 240,
+    "unitTested": 250,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 750,
+    "adapter": 760,
     "extend-engine": 20,
-    "unknown": 1750,
+    "unknown": 1740,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 240,
-    "proposed": 1750,
+    "unit-tested": 250,
+    "proposed": 1740,
     "unsupported": 30,
     "specified": 10
   },
@@ -2383,6 +2383,86 @@
     {
       "id": "DOCX-300",
       "title": "글꼴 이름 별칭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-301",
+      "title": "글자 압축 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-302",
+      "title": "글자 확장 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-303",
+      "title": "최소 커닝 크기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-304",
+      "title": "좁은 장평",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-305",
+      "title": "넓은 장평",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-306",
+      "title": "기준선 양수 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-307",
+      "title": "기준선 음수 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-308",
+      "title": "런별 언어 태그",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-309",
+      "title": "전각·반각 폭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-310",
+      "title": "고급 문자 서식 지우기",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

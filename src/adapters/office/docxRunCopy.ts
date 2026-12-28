@@ -25,7 +25,7 @@ export function selectedRuns(bytes:Uint8Array, range:UnderlineRange) {
     if (run.getElementsByTagNameNS(W,"t").length!==1) throw Error("단순 글자 구간만 지원합니다.");
     return {...slice,run};
   });
-  return {spans,zip,createCopy(apply:(props:Element)=>void) {
+  return {spans,zip,createCopy(apply:(props:Element,text:Element)=>void) {
     for (const {run,start,end,text} of spans) {
       for (const [from,to] of [[0,start],[start,end],[end,text.length]]) {
         if (from===to) continue;
@@ -39,7 +39,7 @@ export function selectedRuns(bytes:Uint8Array, range:UnderlineRange) {
             props=xml.createElementNS(W,"w:rPr");
             copy.insertBefore(props,t);
           }
-          apply(props);
+          apply(props,t);
         }
         run.parentNode!.insertBefore(copy,run);
       }

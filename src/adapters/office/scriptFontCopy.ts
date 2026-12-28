@@ -1,3 +1,4 @@
+import {typographySource} from "./typographyCopy";
 import {selectedRuns,W} from "./docxRunCopy";
 import type {UnderlineRange} from "./docxUnderline";
 import {scripts,fontAliases,complexSize,fontChange,type FontSettings} from "./docxScriptFonts";
@@ -54,7 +55,7 @@ export function scriptFontSource(bytes:Uint8Array,range:UnderlineRange) {
     const value=el.getAttributeNS(W,"val")??"1";
     return key==="szCs"?Number(value)/2+"pt":["false","off","0"].includes(value)?"해제":"설정";
   }));
-  return {aliases,themeNames,current,complex,atCaret:range.start===range.end,
+  return {aliases,themeNames,current,complex,typography:typographySource(source,property),atCaret:range.start===range.end,
     text:source.spans.map(s=>s.text.slice(s.start,s.end)).join(""),
     createCopy(settings:FontSettings) {
       const changes=scripts.map(slot=>fontChange(slot,settings[slot.key],aliases));

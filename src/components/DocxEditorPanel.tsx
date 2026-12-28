@@ -1,3 +1,4 @@
+import {TypographyDialog} from "./TypographyDialog";
 import {ScriptFontDialog} from "./ScriptFontDialog";
 import {scriptFontSource} from "../adapters/office/scriptFontCopy";
 import {underlineRange} from "../adapters/office/docxUnderline";
@@ -212,7 +213,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
-  const [scriptFonts,setScriptFonts] = useState<ReturnType<typeof scriptFontSource> | null>(null);
+  const [scriptFonts,setScriptFonts] = useState<{mode:"fonts"|"typography";source:ReturnType<typeof scriptFontSource>} | null>(null);
+  const FontDialog=scriptFonts?.mode==="typography"?TypographyDialog:ScriptFontDialog;
   useEffect(()=>setScriptFonts(null),[docBytes,canEdit]);
   const [direction,setDirection] = useState<DirectionDocument | null>(null);
   useEffect(()=>setDirection(null),[docBytes,canEdit]);
@@ -411,13 +413,13 @@ export default function DocxEditorPanel({
           setDirection(null);
           void write("copy",bytes);
         }} />}
-      {scriptFonts && canEdit && <ScriptFontDialog source={scriptFonts} close={()=>{
+      {scriptFonts && canEdit && <FontDialog source={scriptFonts.source} close={()=>{
           setScriptFonts(null);
           requestAnimationFrame(()=>editorApiRef.current?.focus());
         }}
         save={bytes=>{ setScriptFonts(null); void write("copy",bytes); }} />}
       <OfficeRibbon
-        onScriptFonts={async ()=>{
+        onScriptFonts={async mode=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;
           try {
@@ -426,7 +428,7 @@ export default function DocxEditorPanel({
             const read=await api.readParagraphs({paraIds:[range.paraId],view:"accepted"});
             if (!bytes || !read.ok || read.version!==range.version || api!==editorApiRef.current)
               throw Error("문서가 변경되었습니다. 다시 선택하세요.");
-            setScriptFonts(scriptFontSource(new Uint8Array(bytes),range));
+            setScriptFonts({mode,source:scriptFontSource(new Uint8Array(bytes),range)});
           } catch (error) { reportError(error); }
         }}
         underlineMenu={<DocxUnderline serialize={serialize} api={editorApiRef.current} disabled={!canEdit || saving || !commands}

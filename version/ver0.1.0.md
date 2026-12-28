@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · DOCX-301~310 고급 문자 조판)
+
+- **완료** — [고급 문자 조판과 사본 저장](../docs/하나복오피스_DOCX_고급_문자_조판과_사본_저장.md)을 홈 글꼴 목록에 연결했다. 선택 또는 커서 구간의 자간·커닝·장평·기준선·언어를 지정하고 지울 수 있다. ASCII와 대응 전각 문자 및 공백의 변환은 명시적으로 선택한 사본에만 적용한다.
+- **검증** — 타입 검사, npm test 대상 146건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 388건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 조판·글꼴·밑줄 검사 6건 통과. 키보드 선택, 3pt 올림과 1.5pt 내림의 좌표, 사본 XML, 재열기·재저장 및 지우기 후 글꼴과 밑줄 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-typography.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-typography-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-typography.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-typography-narrow.png)
+- **제한과 미확인** — 단순 본문 한 문단 대상이다. 가나 폭 변환, 상속 스타일 계산은 제외했다. 실제 글꼴별 커닝과 줄바꿈, Windows 설치판 및 기준 Word 일치는 미검증이다.
+- **다음** — DOCX-311~320 스타일 참조 그래프.
+
 ## 2026-12-28 진행 현황 (postech · DOCX-291~300 스크립트별 글꼴)
 
 - **완료** — [스크립트별 글꼴과 사본 저장](../docs/하나복오피스_DOCX_스크립트별_글꼴과_사본_저장.md)을 홈 글꼴 목록에 연결했다. 본문 선택 또는 커서 구간의 네 글꼴, 제목·본문 테마, 별칭과 복합 문자 크기·굵게·기울임을 사본에 반영한다. 밑줄과 글꼴의 선택 범위 분할 처리를 공통화했다.
