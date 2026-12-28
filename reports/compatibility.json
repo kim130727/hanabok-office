@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 458,
-  "implementationRate": 41.3,
+  "contractCount": 468,
+  "implementationRate": 41.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1240,
+    "implemented": 1250,
     "roundtripTested": 920,
-    "unitTested": 320,
+    "unitTested": 330,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 830,
+    "adapter": 840,
     "extend-engine": 20,
-    "unknown": 1670,
+    "unknown": 1660,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 320,
-    "proposed": 1670,
+    "unit-tested": 330,
+    "proposed": 1660,
     "unsupported": 30,
     "specified": 10
   },
@@ -3023,6 +3023,86 @@
     {
       "id": "DOCX-380",
       "title": "표 및 각주 제외 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-381",
+      "title": "구역별 용지 크기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-382",
+      "title": "구역별 여백",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-383",
+      "title": "구역별 제본 여백",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-384",
+      "title": "구역별 단 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-385",
+      "title": "구역별 페이지 번호 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-386",
+      "title": "로마자 페이지 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-387",
+      "title": "장 번호 포함 쪽번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-388",
+      "title": "구역별 세로 방향",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-389",
+      "title": "연속 구역 단 균형",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-390",
+      "title": "구역 재배치",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

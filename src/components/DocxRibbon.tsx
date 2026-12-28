@@ -10,6 +10,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onSections?: ()=>void;
   onLineNumbers?: ()=>void;
   onPageLayout?: ()=>void;
   onDirection?: () => void;
@@ -20,7 +21,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -77,6 +78,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
           {onPageLayout && <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.361"
             onClick={onPageLayout}><Grid2X2/>격자와 제본</button>}
           {breaks}</div></Group>
+        {onSections && <Group title="구역">
+          <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.381"
+            onClick={onSections}><Settings2/>구역 속성</button>
+        </Group>}
         {onLineNumbers && <Group title="줄 번호">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.371"
             onClick={onLineNumbers}><ListTree/>줄 번호 설정</button>

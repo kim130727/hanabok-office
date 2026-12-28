@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 830,
+      "adapter": 840,
       "extend-engine": 20,
-      "unknown": 1670,
+      "unknown": 1660,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 320,
-      "proposed": 1670,
+      "unit-tested": 330,
+      "proposed": 1660,
       "unsupported": 30,
       "specified": 10
     }
@@ -1868,19 +1868,28 @@
       ],
       "ooxmlHints": "w:sectPr,w:cols,w:pgNumType",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxSections.ts",
+          "src/adapters/office/docxSectionXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/docxPageXml.ts",
+          "src/components/DocxSectionDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "구역별 용지·여백·단·쪽번호, 문서 전체 단 균형과 구역 이동"
       },
       "featureCount": 10,
       "featureIds": [

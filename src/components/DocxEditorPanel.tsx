@@ -1,3 +1,5 @@
+import {DocxSectionDialog} from "./DocxSectionDialog";
+import {sectionSource,type SectionSource} from "../adapters/office/docxSectionXml";
 import {DocxLineDialog} from "./DocxLineDialog";
 import {lineSource,type LineSource} from "../adapters/office/docxLinesXml";
 import {lineFrames,type Frames} from "../adapters/office/docxLinePrint";
@@ -226,6 +228,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [sections,setSections]=useState<SectionSource|null>(null);
+  useEffect(()=>setSections(null),[docBytes,canEdit]);
   const [lines,setLines]=useState<{source:LineSource;layout:Frames}|null>(null);
   useEffect(()=>setLines(null),[docBytes,canEdit]);
   const [pageSettings,setPageSettings]=useState<PageSource|null>(null);
@@ -463,11 +467,23 @@ export default function DocxEditorPanel({
         setPageSettings(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setPageSettings(null); void write("copy",bytes);}} />}
+      {sections && canEdit && <DocxSectionDialog source={sections} close={()=>{
+        setSections(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
       {lines && canEdit && <DocxLineDialog {...lines} title={doc.title} close={()=>{
         setLines(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setLines(null); void write("copy",bytes);}} />}
       <OfficeRibbon
+        onSections={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current) setSections(sectionSource(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
         onLineNumbers={async ()=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;

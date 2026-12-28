@@ -1,0 +1,78 @@
+{
+  "id": "DOCX-389",
+  "title": "연속 구역 단 균형",
+  "scope": "문서 전체의 연속 구역 단 균형 설정",
+  "out_of_scope": [
+    "불균등 단 개별 너비 편집",
+    "쪽번호 필드 생성",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.nocolumnbalance",
+      "clause": "ECMA-376 Part 4 Compatibility Settings",
+      "qnames": [
+        "w:compat",
+        "w:noColumnBalance"
+      ],
+      "parts": [
+        "word/settings.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "여러 구역에 걸친 본문"
+  },
+  "require": [
+    "보호되지 않은 DOCX"
+  ],
+  "behavior": [
+    "문서 전체의 연속 구역 단 균형 설정을 명시적으로 변경한다"
+  ],
+  "ensure": [
+    "본문 텍스트와 지정 범위 밖 구역 및 각주 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "구역 설정 XML과 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-381~390"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxSections.ts",
+      "src/adapters/office/docxSectionXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/components/DocxSectionDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/sections.test.mjs",
+      "verification/docx/sections.spec.mjs"
+    ]
+  }
+}
