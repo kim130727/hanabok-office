@@ -348,7 +348,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
 
       async getDocument(id) {
         const entry = docs.get(id);
-        if (!entry) throw new Error(`문서(${id})를 찾을 수 없습니다.`);
+        if (!entry) throw Object.assign(new Error(`문서(${id})를 찾을 수 없습니다.`), {status:404});
         const detail: OfficeDocumentDetail = {
           document: { ...entry.meta },
           can_edit: actor.canEdit,
@@ -371,7 +371,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
           throw new Error("읽기 전용 역할에서는 문서를 수정할 수 없습니다.");
         }
         const entry = docs.get(id);
-        if (!entry) throw new Error(`문서(${id})를 찾을 수 없습니다.`);
+        if (!entry) throw Object.assign(new Error(`문서(${id})를 찾을 수 없습니다.`), {status:404});
         if (payload.content !== undefined) {
           const bytes = new TextEncoder().encode(payload.content);
           try {
@@ -459,8 +459,8 @@ export function createMockOfficeInstance(): MockOfficeInstance {
 
       async getDocumentBytes(id) {
         const entry = docs.get(id);
-        if (!entry) throw new Error(`문서(${id})를 찾을 수 없습니다.`);
-        return entry.port.read();
+        if (!entry) throw Object.assign(new Error(`문서(${id})를 찾을 수 없습니다.`), {status:404});
+        return { ...await entry.port.read(), title: entry.meta.title };
       },
 
       async saveDocumentBytes(id, bytes, options = {}) {
@@ -468,8 +468,10 @@ export function createMockOfficeInstance(): MockOfficeInstance {
           throw new Error("읽기 전용 역할에서는 저장할 수 없습니다.");
         }
         const entry = docs.get(id);
-        if (!entry) throw new Error(`문서(${id})를 찾을 수 없습니다.`);
+        if (!entry) throw Object.assign(new Error(`문서(${id})를 찾을 수 없습니다.`), {status:404});
         try {
+          if (options.expectedTitle !== undefined && entry.meta.title !== options.expectedTitle)
+            throw Object.assign(new Error("문서 이름이 변경되었습니다."), {status:409, code:"RENAMED"});
           const saved = await entry.port.save(bytes, options.expectedEtag ?? entry.meta.remote_etag);
           entry.meta = {
             ...entry.meta,

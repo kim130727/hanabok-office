@@ -12,11 +12,12 @@ import type {
 export interface OfficeStorageAdapter {
   /** Opt in with a stable, tenant- and user-specific browser storage namespace. */
   recoveryScope?: string;
-  getDocumentBytes(id: number): Promise<{ buffer: ArrayBuffer; etag: string }>;
+  onVersionConflict?(event: import("./versionConflict").ConflictEvent): void | Promise<void>;
+  getDocumentBytes(id: number): Promise<{ buffer: ArrayBuffer; etag: string; title?: string }>;
   saveDocumentBytes(
     id: number,
     bytes: Uint8Array,
-    options?: { expectedEtag?: string; note?: string },
+    options?: { expectedEtag?: string; expectedTitle?: string; note?: string },
   ): Promise<{ document: OfficeDocumentItem }>;
   getOnlyOfficeConfig(id: number): Promise<OnlyOfficeConfigResponse>;
   /** Optional direct download URL for host-managed documents (falls back to getDocumentBytes). */

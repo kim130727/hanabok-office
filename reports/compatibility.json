@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 178,
-  "implementationRate": 32,
+  "contractCount": 188,
+  "implementationRate": 32.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 960,
+    "implemented": 970,
     "roundtripTested": 920,
-    "unitTested": 40,
+    "unitTested": 50,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 560,
+    "adapter": 570,
     "extend-engine": 20,
-    "unknown": 1950,
+    "unknown": 1940,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1950,
+    "proposed": 1940,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 40
+    "unit-tested": 50
   },
   "contracts": [
     {
@@ -543,6 +543,86 @@
     {
       "id": "CORE-150",
       "title": "초안 수동 다운로드",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-151",
+      "title": "다른 탭 ETag 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-152",
+      "title": "다른 사용자 ETag 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-153",
+      "title": "읽기 직후 수정 충돌",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-154",
+      "title": "저장 직전 삭제 충돌",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-155",
+      "title": "이름 변경 중 저장",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-156",
+      "title": "충돌 내 버전 미리보기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-157",
+      "title": "충돌 상대 버전 미리보기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-158",
+      "title": "충돌 사본 새 ID",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-159",
+      "title": "충돌 후 재시도 전 재조회",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-160",
+      "title": "충돌 감사 기록",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

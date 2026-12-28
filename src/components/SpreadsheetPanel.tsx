@@ -89,7 +89,7 @@ export default function SpreadsheetPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
-    recovery, rememberOriginal,
+    versions, recovery, rememberOriginal,
     properties,
     savedVersion,
     write,
@@ -184,7 +184,7 @@ export default function SpreadsheetPanel({
       setLoading(true);
       setMessage("XLSX 스프레드시트를 불러오는 중...");
       try {
-        const { buffer } = await workspaceApi.getDocumentBytes(doc.id);
+        const { buffer, etag } = await workspaceApi.getDocumentBytes(doc.id);
         let bytes: Uint8Array;
         if (buffer.byteLength === 0) {
           const ExcelJS = (await import("exceljs")).default;
@@ -203,7 +203,7 @@ export default function SpreadsheetPanel({
         }
 
         if (!controller.signal.aborted) {
-          rememberOriginal(buffer);
+          rememberOriginal(buffer, etag);
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
@@ -230,6 +230,7 @@ export default function SpreadsheetPanel({
       }
     >
       <OfficeRibbon
+        versions={versions}
         recovery={recovery}
         properties={properties}
         docTypeBadge="XLSX"

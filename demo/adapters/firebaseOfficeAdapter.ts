@@ -884,7 +884,7 @@ export function createFirebaseOfficeAdapter(
       const record = await fetchMetaRecord(id);
       const body = await readBodyJson(record);
       if (!body) {
-        return { buffer: new ArrayBuffer(0), etag: record.item.remote_etag };
+        return { buffer: new ArrayBuffer(0), etag: record.item.remote_etag, title: record.item.title };
       }
       const bytes =
         body.encoding === "utf8"
@@ -906,7 +906,7 @@ export function createFirebaseOfficeAdapter(
 
       const copy = new Uint8Array(bytes.byteLength);
       copy.set(bytes);
-      return { buffer: copy.buffer, etag: record.item.remote_etag };
+      return { buffer: copy.buffer, etag: record.item.remote_etag, title: record.item.title };
     },
 
     async saveDocumentBytes(id, bytes, options = {}) {
@@ -914,6 +914,8 @@ export function createFirebaseOfficeAdapter(
       bytes = new Uint8Array(bytes);
       const record = await fetchMetaRecord(id);
       const current = record.item;
+      if (options.expectedTitle !== undefined && options.expectedTitle !== current.title)
+        throw new FirebaseOfficeError("문서 이름이 변경되었습니다.", 409, "RENAMED");
       if (record.marker && options.expectedEtag === "v" + (current.version - 1) &&
           await fileSha256(bytes) === current.content_sha256) {
         const stored = await readBodyJson(record);

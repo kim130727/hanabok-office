@@ -4,6 +4,13 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-151~160 버전 충돌 상세)
+
+- **완료** — DOCX·XLSX·PPTX 저장 시 매번 원본을 재조회하고 처음 연 버전의 ETag를 조건으로 사용한다. 기준 ETag 누락, 버전 불일치, 삭제, 저장소가 알려 준 이름 변경 시 저장을 중단한다. [파일 → 버전](../src/components/VersionComparison.tsx)에서 양쪽 텍스트 일부와 ETag를 비교하고 원본을 다시 조회할 수 있다. 작업 공간에서는 비공개 사본을 새 ID로 생성하고 단일 파일 환경에서는 사본을 다운로드한다.
+- **감사 기록** — 현재 세션에서 최근 충돌 20건을 표시한다. 호스트는 onVersionConflict로 문서 ID·기준 버전·시각·사유를 받아 기록할 수 있다. 영구 보관은 호스트가 담당한다.
+- **검증** — 타입 검사, 자동 테스트 96건, 기능 계약 188건, 릴리스 검사 11건, 매핑 부록 두 건, 패키지·웹·데스크톱 빌드와 npm pack --dry-run 통과. 청크 크기 경고는 남았다. 모의 Firestore에서 탭과 사용자 간 경합, 이름 변경과 삭제 후 재시도를 검사했다. Edge [버전 비교](../verification/conflict.spec.mjs) 및 오프라인 복구 12건 통과. 웹 데모에서 저장 직전 수정·이름 변경·삭제와 사본 ID를 확인했고 데스크톱 웹 화면에서는 세 형식의 비교와 다운로드를 확인했다. Tab·Escape와 480px 화면도 확인했다. [웹](../verification/ribbon-snapshots/demo/versions.png) · [웹 좁은 폭](../verification/ribbon-snapshots/demo/versions-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/versions.png) · [데스크톱 좁은 폭](../verification/ribbon-snapshots/desktop/versions-narrow.png)
+- **미확인 및 다음 작업** — 실제 Firestore·운영 호스트·설치형 앱은 미검증이다. 외부 호스트의 이름 변경 감지는 제목 반환 또는 ETag 갱신과 서버 조건부 쓰기에 의존한다. 다음 작업은 CORE-161부터 조직별 문서 격리 및 권한 경계 검증이다.
+
 ## 2026-12-28 진행 현황 (postech · CORE-141~150 오프라인 초안 복구)
 
 - **완료** — DOCX·XLSX·PPTX 저장 시 원본 재조회 전에 [IndexedDB 초안](../src/adapters/office/recovery.ts)을 남긴다. 호스트가 사용자·조직별 recoveryScope를 지정한 편집 세션에 적용한다. 초안당 10 MiB 제한과 예상 사용률 90% 경고를 두고 오프라인 자동 저장 간격을 세션별 3·8·30·60초 중 선택하게 했다. 기본값은 8초다.

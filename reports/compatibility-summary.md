@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 178건
-- **기능 구현률 (참고 지표)**: 32% (960 / 3000)
+- **상세 계약(Contract) 작성 수**: 188건
+- **기능 구현률 (참고 지표)**: 32.3% (970 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1950 | 65.0% |
-| `adapter` | 560 | 18.7% |
+| `unknown` | 1940 | 64.7% |
+| `adapter` | 570 | 19.0% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,10 +31,10 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1950 | 65.0% |
+| `proposed` | 1940 | 64.7% |
 | `roundtrip-tested` | 920 | 30.7% |
 | `preserve-only` | 50 | 1.7% |
-| `unit-tested` | 40 | 1.3% |
+| `unit-tested` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
 
@@ -105,6 +105,16 @@
 | `CORE-148` | 초안 무시 확인 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-149` | 초안 오래된 버전 정책 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-150` | 초안 수동 다운로드 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-151` | 다른 탭 ETag 변경 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-152` | 다른 사용자 ETag 변경 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-153` | 읽기 직후 수정 충돌 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-154` | 저장 직전 삭제 충돌 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-155` | 이름 변경 중 저장 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-156` | 충돌 내 버전 미리보기 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-157` | 충돌 상대 버전 미리보기 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-158` | 충돌 사본 새 ID | P0 | `adapter` | `unit-tested` | No |
+| `CORE-159` | 충돌 후 재시도 전 재조회 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-160` | 충돌 감사 기록 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

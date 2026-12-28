@@ -206,6 +206,8 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
         }
         return new Response(JSON.stringify(store.get(pathPart)), { status: 200 });
       }
+      // Missing Firestore document paths have an even segment count.
+      if (pathPart.split("/").length % 2 === 0) return new Response(null, {status:404});
       // 컬렉션 목록 조회
       const prefix = `${pathPart}/`;
       const docs = [];
@@ -369,6 +371,30 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
     (err) => err.status === 409 && err.code === "CONFLICT",
   );
 
+  // CORE-151~155: two tabs and a second actor share one simulated Firestore.
+  const client = id => createFirebaseOfficeAdapter({
+    ...cfg, draftStore:createMemoryDraftStore(), ownerUid:"uid-123",
+    actor:{id, username:"user"+id, display_name:"편집자"+id},
+    getIdToken:async () => "id-token-xyz", fetchImpl:fakeFetch,
+  });
+  const tab = client(1);
+  const other = client(2);
+  const base = await tab.getDocumentBytes(docxDoc.id);
+  const stale = {expectedEtag:base.etag, expectedTitle:base.title};
+  await other.saveDocumentBytes(docxDoc.id, Uint8Array.of(42), stale);
+  for (const writer of [api, tab]) {
+    await assert.rejects(writer.saveDocumentBytes(docxDoc.id, Uint8Array.of(99), stale), e => e.status === 409);
+  }
+  const fresh = await tab.getDocumentBytes(docxDoc.id);
+  await other.updateDocument(docxDoc.id, {title:"새 이름", expected_etag:fresh.etag});
+  await assert.rejects(tab.saveDocumentBytes(docxDoc.id, Uint8Array.of(10), {
+    expectedEtag:fresh.etag, expectedTitle:fresh.title,
+  }), e => e.code === "RENAMED");
+  assert.deepEqual(new Uint8Array((await api.getDocumentBytes(docxDoc.id)).buffer), Uint8Array.of(42));
+  await other.deleteDocument(docxDoc.id);
+  await assert.rejects(tab.saveDocumentBytes(docxDoc.id, Uint8Array.of(10), stale), e => e.status === 404);
+  assert.equal(store.has(key), false);
+
   // Legacy chunks retain their old shape until the next successful content commit.
   const legacyKey = "hanabok_office_documents/" + created.id;
   const legacy = store.get(legacyKey);
@@ -456,4 +482,29 @@ test("CORE-141~150 초안 한도·저장 공간 경고·원본 식별", async ()
   for (const key of Object.keys(doc)) assert.equal(matchesDraft(draft, {...doc, [key]:null}, "hash"), false);
   assert.equal(matchesDraft(draft, doc, "other"), false);
   assert.equal(matchesDraft({...draft, baseHash:""}, doc, ""), false);
+});
+
+test("CORE-151~160 조건부 저장 경합과 삭제·이름 변경·독립 사본", async () => {
+  const { conflictReason, checkOriginal, saveSeparate } = await loadTs("../src/adapters/office/versionConflict.ts");
+  const doc = {id:7, title:"회의", doc_type:"DOCX", remote_etag:"1"};
+  const file = createOfficeDemo(Uint8Array.of(1));
+  const original = await file.read();
+  checkOriginal(doc, original);
+  assert.throws(() => checkOriginal({...doc, remote_etag:""}, original), e => conflictReason(e) === "changed");
+  await file.save(Uint8Array.of(2), original.etag);
+  await assert.rejects(file.save(Uint8Array.of(3), original.etag), e => conflictReason(e) === "changed");
+  assert.throws(() => checkOriginal(doc, {etag:"2"}), e => conflictReason(e) === "changed");
+  assert.throws(() => checkOriginal(doc, {etag:"1", title:"변경"}), e => conflictReason(e) === "renamed");
+  assert.equal(conflictReason({status:404}), "deleted");
+  assert.equal(conflictReason({status:412}), "changed");
+  assert.equal(conflictReason({status:403}), undefined);
+  assert.equal(conflictReason({status:500}), undefined);
+  const api = {async uploadDocument({file,visibility}) {
+    assert.equal(visibility, "PRIVATE");
+    assert.deepEqual(new Uint8Array(await file.arrayBuffer()), Uint8Array.of(3));
+    return {document:{id:8}};
+  }};
+  assert.equal(await saveSeparate(api,doc,Uint8Array.of(3)),8);
+  await assert.rejects(saveSeparate({uploadDocument:async()=>({document:doc})},doc,Uint8Array.of(3)), /번호/);
+  assert.deepEqual(new Uint8Array((await file.read()).buffer),Uint8Array.of(2));
 });

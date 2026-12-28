@@ -27,10 +27,26 @@ function DemoApp() {
 
   const role = new URLSearchParams(window.location.search).get("readonly") === "1" ? "viewer" : "editor";
   const actor = DEMO_USERS[role];
-  const mockApi = useMemo(() => createMockOfficeInstance().getPort(role), [role]);
+  const mockApi = useMemo(() => {
+    const instance = createMockOfficeInstance();
+    const port = instance.getPort(role);
+    // Opt-in race simulation for the in-memory demo only.
+    const race = new URLSearchParams(window.location.search).get("simulateConflict");
+    if (role === "editor" && race) {
+      const save = port.saveDocumentBytes.bind(port);
+      port.saveDocumentBytes = async (id, bytes, options) => {
+        port.saveDocumentBytes = save;
+        if (race === "change") await instance.simulateExternalConflict(id);
+        if (race === "delete") await port.deleteDocument(id);
+        if (race === "rename") await port.updateDocument(id, {title:"변경된 이름"});
+        return save(id, bytes, options);
+      };
+    }
+    return port;
+  }, [role]);
   const api = useMemo(() => {
     const recoveryScope = JSON.stringify(["demo", firebaseConfig?.projectId ?? "local", actor.username]);
-    if (!firebaseConfig) return { ...mockApi, recoveryScope };
+    if (!firebaseConfig) return Object.assign(mockApi, {recoveryScope});
     return { recoveryScope, ...createFirebaseOfficeAdapter({
       ...firebaseConfig,
       actor: {

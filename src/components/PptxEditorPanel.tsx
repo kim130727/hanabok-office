@@ -286,7 +286,7 @@ export default function PptxEditorPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
-    recovery, rememberOriginal,
+    versions, recovery, rememberOriginal,
     properties,
     savedVersion,
     write,
@@ -405,7 +405,7 @@ export default function PptxEditorPanel({
           })
           .catch(() => {});
 
-        const { buffer } = await workspaceApi.getDocumentBytes(doc.id);
+        const { buffer, etag } = await workspaceApi.getDocumentBytes(doc.id);
         let bytes: Uint8Array;
         if (buffer.byteLength === 0) {
           const PptxGenJS = (await import("pptxgenjs")).default;
@@ -438,7 +438,7 @@ export default function PptxEditorPanel({
         }
 
         if (!controller.signal.aborted) {
-          rememberOriginal(buffer);
+          rememberOriginal(buffer, etag);
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
@@ -465,6 +465,7 @@ export default function PptxEditorPanel({
       }
     >
       <OfficeRibbon
+        versions={versions}
         recovery={recovery}
         properties={properties}
         docTypeBadge="PPTX"

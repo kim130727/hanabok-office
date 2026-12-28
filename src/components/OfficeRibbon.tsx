@@ -1,3 +1,4 @@
+import { VersionComparison, type VersionPort } from "./VersionComparison";
 import { DraftRecovery, type RecoveryPort } from "./DraftRecovery";
 import { DocumentProperties, type PropertiesPort } from "./DocumentProperties";
 import { DocxRibbon } from "./DocxRibbon";
@@ -92,6 +93,7 @@ export interface OfficeRibbonProps {
   commandAdapter?: ChurchOfficeCommandAdapter | null;
   downloadUrl?: string;
   onDownload?: () => void;
+  versions?: VersionPort;
   recovery?: RecoveryPort;
   properties?: PropertiesPort;
   onCopy?: () => void;
@@ -276,6 +278,7 @@ export function OfficeRibbon({
   commandAdapter,
   downloadUrl,
   onDownload,
+  versions,
   recovery,
   properties,
   onCopy,
@@ -506,6 +509,7 @@ export function OfficeRibbon({
         <div className="flex items-stretch gap-2">
           <RibbonSection label="문서 작업">
             <div className="flex items-center gap-1.5">
+              {versions && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="버전" disabled={busy} onClick={versions.compare} />}
               {recovery && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="복구" disabled={busy} onClick={() => setShowRecovery(true)} />}
               {properties && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="정보" disabled={busy} onClick={() => setShowProperties(true)} />}
               {onCreateNew && (
@@ -693,6 +697,7 @@ export function OfficeRibbon({
 
   return (
     <div className="border-b border-slate-200 select-none shrink-0">
+      {versions?.snapshot && <VersionComparison port={versions} snapshot={versions.snapshot} />}
       {showRecovery && recovery && <DraftRecovery key={recovery.scope} port={recovery} close={() => setShowRecovery(false)} />}
       {showProperties && properties && <DocumentProperties port={properties} canEdit={canEdit} close={() => setShowProperties(false)} />}
       {/* 1단: 하나복 네이비(#1b3c73) MS Office 스타일 탭 스트립 + 빠른 실행(저장/실행취소/다시실행) + 명령 검색 */}

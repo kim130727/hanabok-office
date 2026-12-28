@@ -1,3 +1,4 @@
+import { checkOriginal, conflictReason, saveSeparate, type ConflictEvent } from "../adapters/office/versionConflict";
 import { fileSha256 } from "../adapters/office/saveIntegrity";
 import { matchesDraft, stageDraft, removeDraft, type RecoveryDraft } from "../adapters/office/recovery";
 import type { Properties } from "../adapters/office/documentProperties";
@@ -50,12 +51,17 @@ export function useOfficeFile(
   const session = useRef("");
   const stagedRevision = useRef(-1);
   const baseHash = useRef(Promise.resolve(""));
-  const rememberOriginal = useCallback((buffer: ArrayBuffer) => {
+  const openedEtag = useRef("");
+  const rememberOriginal = useCallback((buffer: ArrayBuffer, etag: string) => {
+    openedEtag.current = etag;
     if (scope) baseHash.current = fileSha256(new Uint8Array(buffer)).catch(() => "");
     session.current = "";
     stagedRevision.current = -1;
   }, [scope]);
 
+  const [comparison, setComparison] = useState<{doc:OfficeDocumentItem; bytes:Uint8Array; reason?:ConflictEvent["reason"]}>();
+  const [events, setEvents] = useState<ConflictEvent[]>([]);
+  useEffect(() => { setComparison(undefined); setEvents([]); }, [doc.id, workspaceApi, canEdit]);
   const propertyDraft = useRef<{ id: number; version: number; model: Properties } | null>(null);
   const pending = useRef(false);
   const editRevision = useRef(0);
@@ -82,7 +88,7 @@ export function useOfficeFile(
   }, []);
 
   const write = useCallback(
-    async (mode: "save" | "copy" | "original", supplied?: Binary, isAuto = false, restore?: RecoveryDraft) => {
+    async (mode: "save" | "copy" | "original" | "compare", supplied?: Binary, isAuto = false, restore?: RecoveryDraft) => {
       if (restore && (pending.current || !scope || (dirty && (restore.key !== session.current || restore.revision !== editRevision.current)))) throw new Error("현재 변경 사항을 먼저 저장하세요.");
       if (pending.current || (!canEdit && mode !== "original")) return;
       if (mode === "save") clearAutoSaveTimer();
@@ -97,8 +103,10 @@ export function useOfficeFile(
           : "다운로드 준비 중...",
       );
       const current = latest.current;
+      const expectedEtag = current.remote_etag || openedEtag.current;
       const draft = restore ? null : propertyDraft.current;
       const revision = editRevision.current;
+      let candidate: Uint8Array | undefined;
       const controller = new AbortController();
       validation.current = controller;
       try {
@@ -115,6 +123,12 @@ export function useOfficeFile(
           const { applyProperties } = await import("../adapters/office/documentProperties");
           data = applyProperties(new Uint8Array(data), draft.model);
         }
+        if (mode === "compare") {
+          controller.signal.throwIfAborted();
+          setComparison({doc:current, bytes:new Uint8Array(data)});
+          setMessage("버전 비교");
+          return;
+        }
         if (mode !== "save") {
           download(data, current.title, format.toLowerCase());
           setMessage(mode === "original" ? "저장된 원본 다운로드" : "현재 편집본 다운로드");
@@ -123,6 +137,7 @@ export function useOfficeFile(
         // Snapshot the exact view before awaiting storage or worker I/O.
         const outBytes = new Uint8Array(data instanceof Uint8Array ? data : new Uint8Array(data));
         controller.signal.throwIfAborted();
+        candidate = outBytes;
         let staged = restore;
         if (scope && !restore) {
           try {
@@ -145,9 +160,7 @@ export function useOfficeFile(
           workspaceApi.getDocumentBytes(current.id),
         ]);
         controller.signal.throwIfAborted();
-        if (current.remote_etag && original.etag && current.remote_etag !== original.etag) {
-          throw new Error("원본이 변경되어 저장을 중단했습니다. 편집본을 따로 저장하세요.");
-        }
+        checkOriginal({...current, remote_etag:expectedEtag}, original);
         if (restore && (!matchesDraft(restore, current, await fileSha256(new Uint8Array(original.buffer))) ||
             restore.digest !== await fileSha256(outBytes) || editRevision.current !== revision))
           throw new Error("원본 또는 초안이 변경되었습니다. 초안을 내려받으세요.");
@@ -158,7 +171,8 @@ export function useOfficeFile(
           current.id,
           outBytes,
           {
-            expectedEtag: current.remote_etag || original.etag,
+            expectedTitle: current.title,
+            expectedEtag,
             note: isAuto ? `BetterOffice ${format} 자동 저장` : `BetterOffice ${format} 저장`,
           },
         );
@@ -178,6 +192,7 @@ export function useOfficeFile(
           activeDraft.version = document.version;
           if (draft?.model.extras.length) activeDraft.model.hasCustomPart = true;
         }
+        openedEtag.current = document.remote_etag;
         if (restore) propertyDraft.current = null;
         if (scope) {
           baseHash.current = fileSha256(outBytes).catch(() => "");
@@ -192,7 +207,17 @@ export function useOfficeFile(
         setLastSavedAt(nowLabel);
         setMessage(changed ? "저장 후 변경 사항 있음" : `${isAuto ? "자동 저장 완료" : "저장 완료"} (v${document.version} · ${nowLabel})`);
       } catch (error) {
-        if (!controller.signal.aborted) reportError(error);
+        if (!controller.signal.aborted) {
+          reportError(error);
+          const reason = conflictReason(error);
+          if (reason && candidate) {
+            const event = {id:current.id, version:current.version, at:new Date().toISOString(), reason};
+            setEvents(list => [event, ...list].slice(0, 20));
+            if (!restore) setComparison({doc:current, bytes:candidate, reason});
+            void Promise.resolve().then(() => workspaceApi.onVersionConflict?.(event))
+              .catch(() => setMessage("저장 충돌 · 감사 기록 전송 실패"));
+          }
+        }
         if (restore) throw error;
       } finally {
         validation.current = null;
@@ -219,7 +244,7 @@ export function useOfficeFile(
   }, [scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, write]);
 
   useEffect(() => {
-    if (!autoSaveEnabled) {
+    if (!autoSaveEnabled || comparison) {
       clearAutoSaveTimer();
     } else if (dirty && stagedRevision.current !== editRevision.current && canEdit && !pending.current && !failed) {
       const delay = scope && !navigator.onLine ? seconds * 1000 : optionsRef.current.autoSaveDelayMs ?? 8000;
@@ -230,7 +255,7 @@ export function useOfficeFile(
       }, delay);
     }
     return clearAutoSaveTimer;
-  }, [scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
+  }, [comparison, scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
 
   // CORE-02: 표준 키보드 단축키 (Ctrl/Cmd + S / P / F / H) 통일
   useEffect(() => {
@@ -267,6 +292,15 @@ export function useOfficeFile(
     autoSaveEnabled,
     setAutoSaveEnabled,
     lastSavedAt,
+    versions: canEdit ? {
+      compare: () => write("compare"),
+      close: () => setComparison(undefined),
+      events,
+      snapshot: comparison && comparison.doc.id === doc.id ? comparison : undefined,
+      read: () => workspaceApi.getDocumentBytes(doc.id),
+      copy: "uploadDocument" in workspaceApi ? (bytes:Uint8Array) => saveSeparate(workspaceApi, doc, bytes) : undefined,
+      download: (bytes:Uint8Array) => download(bytes, doc.title + " (사본)", format.toLowerCase()),
+    } : undefined,
     rememberOriginal,
     recovery: scope ? {
       scope, seconds, setSeconds, warning,

@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 560,
+      "adapter": 570,
       "extend-engine": 20,
-      "unknown": 1950,
+      "unknown": 1940,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1950,
+      "proposed": 1940,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 40
+      "unit-tested": 50
     }
   },
   "groups": [
@@ -12347,19 +12347,23 @@
       ],
       "ooxmlHints": "ETag, OfficeFilePort; 호스트 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/versionConflict.ts",
+          "src/components/VersionComparison.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "버전 충돌 비교 및 사본 보관. 실제 호스트 미검증"
       },
       "featureCount": 10,
       "featureIds": [

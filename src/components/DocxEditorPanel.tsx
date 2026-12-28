@@ -119,7 +119,7 @@ export default function DocxEditorPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
-    recovery, rememberOriginal,
+    versions, recovery, rememberOriginal,
     properties,
     savedVersion,
     write,
@@ -151,7 +151,7 @@ export default function DocxEditorPanel({
           })
           .catch(() => {});
 
-        const [{ buffer }, provider] = await Promise.all([
+        const [{ buffer, etag }, provider] = await Promise.all([
           workspaceApi.getDocumentBytes(doc.id),
           createKimjungchulMeasurementProvider(),
         ]);
@@ -193,7 +193,7 @@ export default function DocxEditorPanel({
         }
 
         if (!controller.signal.aborted) {
-          rememberOriginal(buffer);
+          rememberOriginal(buffer, etag);
           setDocBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
@@ -288,6 +288,7 @@ export default function DocxEditorPanel({
       }
     >
       <OfficeRibbon
+        versions={versions}
         recovery={recovery}
         properties={properties}
         docTypeBadge="DOCX"
