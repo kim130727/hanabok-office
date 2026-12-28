@@ -13,15 +13,17 @@
 
 ```powershell
 $env:OFFICE_PERF_CYCLES = '2'
-npm run test:ribbon -- engine-performance.spec.mjs --workers=2 --reporter=list
+npm run test:ribbon -- engine-performance.spec.mjs --workers=2
 ```
 
 - ENGINE은 파일 입력 시작부터 첫 캔버스 연결과 해당 형식의 WASM 요청 확인까지 걸린 시간이다. 편집기 초기화 전체 시간과 다를 수 있다.
-- METRICS는 2,000행 × 48열 숫자 시트에서 매 프레임 80px씩 스크롤하면서 60개 프레임 간격을 기록한다. 이어서 문서 제목 변경 후 닫기를 취소하고 자동 저장 완료를 기다린다.
+- METRICS는 2,000행 × 48열 숫자 시트에서 고정 시드로 매 프레임 60~100px씩 스크롤하면서 60개 프레임 간격을 기록한다. 이어서 문서 제목 변경 후 닫기를 취소하고 자동 저장 완료를 기다린다.
 - 자동 저장은 형식별 마지막 User Timing 측정 한 건을 남긴다. 문서 내용과 파일명은 기록하지 않는다. 긴 작업은 브라우저 Long Tasks API가 보고한 작업 중 자동 저장 구간과 겹치는 작업이다. 저장 이외의 작업도 포함될 수 있다.
 - 닫기 후 페이지의 Worker 수와 캔버스 수를 확인하고 강제 GC 후 JS 힙 사용량을 기록한다. 모의 저장소의 문서 사본은 남아 있다. 브라우저 전체 메모리나 WASM 메모리 반환은 이 수치만으로 판단할 수 없다.
 
 ## 2026-12-28 측정 결과
+
+아래 최초 측정은 프레임당 80px로 진행했다. CORE-296부터 이동량은 고정 시드로 생성한다.
 
 Windows Edge 159.0.4402.78, Playwright 2개 작업자, 1440×900, 로컬 Vite 미리보기에서 OOXML 열기 검사와 함께 실행했다. 외부 요청은 차단했다.
 

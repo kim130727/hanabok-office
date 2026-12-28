@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 700,
+      "adapter": 710,
       "extend-engine": 20,
-      "unknown": 1810,
+      "unknown": 1800,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1810,
+      "proposed": 1800,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 180
+      "unit-tested": 190
     }
   },
   "groups": [
@@ -13026,19 +13026,28 @@
       ],
       "ooxmlHints": "Open XML SDK, 제품 CI; 검사 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "verification/evidence.mjs",
+          "verification/failure-reporter.mjs",
+          "verification/generate-fixtures.mjs",
+          "verification/release-gate.mjs",
+          "verification/calculation-comparator.mjs",
+          "verification/ooxml-open.spec.mjs",
+          "verification/engine-performance.spec.mjs",
+          "playwright.ribbon.config.mjs"
+        ],
+        "notes": "검증 환경과 구조 차이 기록, 실패 기능 연결 및 회귀 기준 검토"
       },
       "featureCount": 10,
       "featureIds": [

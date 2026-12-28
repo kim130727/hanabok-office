@@ -8,6 +8,7 @@
  *  4. XLSX load -> save round-trip preserves all parts (zero SILENT_PART_LOSS)
  *  5. Excel calculation oracle matches exact integers & float tolerance
  */
+import { settings, evidenceState, structureDiff, featureIds } from "./evidence.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,11 @@ const ROOT = path.resolve(__dirname, "..");
 
 export async function runReleaseGate(rootDir = ROOT) {
   const checks = [];
+  const environment = evidenceState(rootDir);
+  checks.push({
+    id:"REGRESSION_BASELINE", ok:environment.changes.length === 0,
+    detail:environment.changes.length ? "Review required: "+environment.changes.join(", ") : "locked",
+  });
 
   const cap = validateCapabilities(rootDir);
   checks.push({ id: "CATALOG_3000", ok: cap.ok, detail: cap.ok ? "300 groups / 3000 IDs" : cap.errors.join("; ") });
@@ -92,7 +98,7 @@ export async function runReleaseGate(rootDir = ROOT) {
   const calc = compareXlsxCalculations(xlsxOrig, [
     { cell: "B5", expectedFormula: "SUM(B2:B4)", expectedValue: 6500000 },
     { cell: "C5", expectedFormula: "SUM(C2:C4)", expectedValue: 5850000 },
-    { cell: "D5", expectedFormula: "AVERAGE(B2:B4)", expectedValue: 2166666.67, tolerance: 0.01 },
+    { cell: "D5", expectedFormula: "AVERAGE(B2:B4)", expectedValue: 2166666.67, tolerance: settings.budgetTolerance },
   ]);
   checks.push({
     id: "CALC_ORACLE_XLSX",
@@ -110,11 +116,25 @@ export async function runReleaseGate(rootDir = ROOT) {
   });
 
   const passed = checks.every((c) => c.ok);
-  return { passed, checkedAt: new Date().toISOString(), checks };
+  for (const check of checks) check.featureIds = featureIds(check.id);
+  const failures = checks.filter(c=>!c.ok).map(({id,featureIds})=>({id,featureIds}));
+  const diffs = Object.fromEntries(Object.entries({
+    ROUNDTRIP_XLSX:rt, ROUNDTRIP_XLSX_EDITED:rtEdited, ROUNDTRIP_DOCX:rtDocx, ROUNDTRIP_PPTX:rtPptx,
+  }).map(([id,result])=>[id,structureDiff(result)]));
+  return { passed, checkedAt:new Date().toISOString(), checks, failures, environment, diffs };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const result = await runReleaseGate(ROOT);
+  process.env.TZ = settings.timezoneId;
+  let result;
+  try { result = await runReleaseGate(ROOT); }
+  catch (error) {
+    console.error(error);
+    result = {passed:false, checks:[], failures:[{id:"GATE_EXECUTION",featureIds:["CORE-100","CORE-300"]}]};
+  }
+  const {checkedAt, ...evidence} = result;
+  fs.mkdirSync(path.join(ROOT,"reports"),{recursive:true});
+  fs.writeFileSync(path.join(ROOT,"reports/regression-evidence.json"), JSON.stringify(evidence,null,2)+"\n");
   for (const c of result.checks) {
     console.log(`[${c.ok ? "PASS" : "FAIL"}] ${c.id}: ${c.detail}`);
   }

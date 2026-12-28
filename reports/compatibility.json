@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 318,
-  "implementationRate": 36.7,
+  "contractCount": 328,
+  "implementationRate": 37,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1100,
+    "implemented": 1110,
     "roundtripTested": 920,
-    "unitTested": 180,
+    "unitTested": 190,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 700,
+    "adapter": 710,
     "extend-engine": 20,
-    "unknown": 1810,
+    "unknown": 1800,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1810,
+    "proposed": 1800,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 180
+    "unit-tested": 190
   },
   "contracts": [
     {
@@ -1663,6 +1663,86 @@
     {
       "id": "CORE-290",
       "title": "브라우저 장시간 세션 안정성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-291",
+      "title": "문서 fixture 익명화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-292",
+      "title": "기준 Office 버전 기록",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-293",
+      "title": "폰트 파일 버전 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-294",
+      "title": "로캘 시간대 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-295",
+      "title": "비교 허용오차 명시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-296",
+      "title": "무작위 시드 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-297",
+      "title": "실패 스크린샷 기록",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-298",
+      "title": "OOXML 구조 diff 보고",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-299",
+      "title": "실패 기능 ID 자동 연결",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-300",
+      "title": "회귀 테스트 변경 승인",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

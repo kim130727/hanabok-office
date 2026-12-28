@@ -1,0 +1,73 @@
+{
+  "id": "CORE-294",
+  "title": "로캘 시간대 고정",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "회귀 검증 증거와 기준 변경 관리",
+  "out_of_scope": [
+    "실문서 개인정보 자동 탐지",
+    "외부 승인자 인증"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://playwright.dev/docs/test-use-options",
+      "clause": "Locale and screenshot options"
+    }
+  ],
+  "input": {
+    "document": "fixtures / Office capture / Playwright",
+    "scope": "회귀 검증 증거와 기준 변경 관리"
+  },
+  "require": [
+    "합성 기준 문서 및 저장소의 회귀 기준"
+  ],
+  "behavior": [
+    "Playwright 로캘과 시간대를 ko-KR 및 Asia/Seoul로 고정"
+  ],
+  "ensure": [
+    "기존 캡처만으로 기준 Office 검증 승격 금지"
+  ],
+  "failures": {
+    "invalid": "기준 변경 또는 미승인 후보는 게이트 실패"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": false,
+    "export": false,
+    "roundtrip": "저장 후 OOXML 구조 비교와 재열기 캡처를 분리 기록"
+  },
+  "tests": [
+    "CORE-291~300"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/evidence.mjs",
+      "verification/failure-reporter.mjs",
+      "verification/generate-fixtures.mjs",
+      "verification/release-gate.mjs",
+      "verification/calculation-comparator.mjs",
+      "verification/ooxml-open.spec.mjs",
+      "verification/engine-performance.spec.mjs",
+      "playwright.ribbon.config.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs",
+      "verification/ooxml-open.spec.mjs",
+      "verification/engine-performance.spec.mjs"
+    ]
+  }
+}

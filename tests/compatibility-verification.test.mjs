@@ -504,10 +504,10 @@ test("DOCX heading outline extractor finds Heading1 titles (DOCX-166)", async ()
   assert.match(headings[0].text, /하나복오피스 공문서 호환성 기준 문서/);
 });
 
-test("Release gate passes all 11 required compatibility checks (CORE-100)", async () => {
+test("Release gate passes all 12 required compatibility checks (CORE-100)", async () => {
   const gate = await runReleaseGate(ROOT);
   assert.equal(gate.passed, true, gate.checks.filter((c) => !c.ok).map((c) => `${c.id}: ${c.detail}`).join("\n"));
-  assert.equal(gate.checks.length, 11);
+  assert.equal(gate.checks.length, 12);
 });
 
 test("XLSX transform appends auto SUM row and extracts chart preview data (XLSX-101/291)", async () => {
@@ -1613,4 +1613,41 @@ test("CORE-183~185·189~190 허용 링크·인라인 그림과 다운로드 이�
   assert.equal(downloadName("가","xlsx"),"가.xlsx");
   assert.doesNotMatch(downloadName("../문서\\a:\u202e?.pptx","pptx"),/[\\/:?\u202e]/);
   assert.ok(downloadName("한".repeat(300),"docx").length<=85);
+});
+
+import { anonymizeGeneratedFixture, baselineChanges, featureIds, isReviewed, randomSequence,
+  settings, structureDiff } from "../verification/evidence.mjs";
+import { linkedIds } from "../verification/failure-reporter.mjs";
+import { unzipSync } from "fflate";
+
+test("CORE-291~300 synthetic author fields are replaced without changing document XML", () => {
+  for (const name of ["docx/korean-official-doc.docx","xlsx/budget-summary.xlsx","pptx/worship-slides.pptx"]) {
+    const bytes = fs.readFileSync(path.join(ROOT,"fixtures",name));
+    const original = unzipSync(bytes);
+    const clean = unzipSync(anonymizeGeneratedFixture(bytes));
+    const core = Buffer.from(clean["docProps/core.xml"]).toString();
+    assert.match(core,/<dc:creator>Hanabok Office<\/dc:creator>/);
+    assert.match(core,/2000-01-01T00:00:00Z/);
+    for (const part of Object.keys(original)) {
+      if (!part.startsWith("docProps/")) assert.deepEqual(clean[part],original[part]);
+    }
+  }
+});
+
+test("CORE-291~300 baseline drift, pending approval, deterministic run and feature links", () => {
+  const prior = {hashes:{"font.otf":"A","test.mjs":"A"},settings,referenceOffice:{pinnedBuild:null}};
+  const changed = {hashes:{"font.otf":"B","new.png":"B"},settings:{...settings,seed:1},referenceOffice:{pinnedBuild:"v1"}};
+  assert.deepEqual(baselineChanges(prior,prior),[]);
+  assert.deepEqual(baselineChanges(prior,changed),["font.otf","test.mjs","new.png","settings","referenceOffice"]);
+  assert.equal(isReviewed({status:"initial"},"new","old"),false);
+  assert.equal(isReviewed({status:"initial"},"old","old"),true);
+  assert.equal(isReviewed({status:"pending"}),false);
+  assert.equal(isReviewed({status:"approved"}),false);
+  assert.equal(isReviewed({status:"approved",reviewer:"test",reason:"case",reference:"PR-test"}),true);
+  const first = randomSequence(), second = randomSequence();
+  assert.deepEqual(Array.from({length:20},first),Array.from({length:20},second));
+  assert.deepEqual(linkedIds("CORE-291~293","a"),["CORE-291","CORE-292","CORE-293"]);
+  assert.deepEqual(linkedIds("visual","ribbon.visual.spec.mjs"),["CORE-096"]);
+  assert.deepEqual(featureIds("ROUNDTRIP_XLSX_EDITED"),["CORE-093","CORE-298"]);
+  assert.deepEqual(structureDiff({removedParts:["a.xml"],errors:["loss"]}).removedParts,["a.xml"]);
 });

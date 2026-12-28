@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 318건
-- **기능 구현률 (참고 지표)**: 36.7% (1100 / 3000)
+- **상세 계약(Contract) 작성 수**: 328건
+- **기능 구현률 (참고 지표)**: 37% (1110 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1810 | 60.3% |
-| `adapter` | 700 | 23.3% |
+| `unknown` | 1800 | 60.0% |
+| `adapter` | 710 | 23.7% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1810 | 60.3% |
+| `proposed` | 1800 | 60.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 180 | 6.0% |
+| `unit-tested` | 190 | 6.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -245,6 +245,16 @@
 | `CORE-288` | 큰 문서 스크롤 프레임 측정 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-289` | 자동 저장 메인 스레드 정체 측정 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-290` | 브라우저 장시간 세션 안정성 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-291` | 문서 fixture 익명화 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-292` | 기준 Office 버전 기록 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-293` | 폰트 파일 버전 고정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-294` | 로캘 시간대 고정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-295` | 비교 허용오차 명시 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-296` | 무작위 시드 고정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-297` | 실패 스크린샷 기록 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-298` | OOXML 구조 diff 보고 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-299` | 실패 기능 ID 자동 연결 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-300` | 회귀 테스트 변경 승인 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

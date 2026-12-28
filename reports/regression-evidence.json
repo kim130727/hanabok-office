@@ -1,0 +1,200 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "REGRESSION_BASELINE",
+      "ok": true,
+      "detail": "locked",
+      "featureIds": [
+        "CORE-300"
+      ]
+    },
+    {
+      "id": "CATALOG_3000",
+      "ok": true,
+      "detail": "300 groups / 3000 IDs",
+      "featureIds": [
+        "CORE-100"
+      ]
+    },
+    {
+      "id": "CONTRACTS_SCHEMA",
+      "ok": true,
+      "detail": "328 contracts valid",
+      "featureIds": [
+        "CORE-091"
+      ]
+    },
+    {
+      "id": "OPC_DOCX",
+      "ok": true,
+      "detail": "17 parts, 11 rels",
+      "featureIds": [
+        "CORE-091"
+      ]
+    },
+    {
+      "id": "OPC_XLSX",
+      "ok": true,
+      "detail": "16 parts, 7 rels",
+      "featureIds": [
+        "CORE-091"
+      ]
+    },
+    {
+      "id": "OPC_PPTX",
+      "ok": true,
+      "detail": "43 parts, 23 rels",
+      "featureIds": [
+        "CORE-091"
+      ]
+    },
+    {
+      "id": "ROUNDTRIP_XLSX",
+      "ok": true,
+      "detail": "10 parts preserved",
+      "featureIds": [
+        "CORE-092",
+        "CORE-298"
+      ]
+    },
+    {
+      "id": "ROUNDTRIP_XLSX_EDITED",
+      "ok": true,
+      "detail": "10 parts preserved after edit",
+      "featureIds": [
+        "CORE-093",
+        "CORE-298"
+      ]
+    },
+    {
+      "id": "ROUNDTRIP_DOCX",
+      "ok": true,
+      "detail": "17 parts structurally verified",
+      "featureIds": [
+        "CORE-092",
+        "CORE-298"
+      ]
+    },
+    {
+      "id": "ROUNDTRIP_PPTX",
+      "ok": true,
+      "detail": "24 parts structurally verified",
+      "featureIds": [
+        "CORE-092",
+        "CORE-298"
+      ]
+    },
+    {
+      "id": "CALC_ORACLE_XLSX",
+      "ok": true,
+      "detail": "3/3 formulas matched",
+      "featureIds": [
+        "CORE-095",
+        "CORE-295"
+      ]
+    },
+    {
+      "id": "OFFICE_ORACLE_BASELINE",
+      "ok": true,
+      "detail": "3/3 fixtures matched (dry-run)",
+      "featureIds": [
+        "CORE-094",
+        "CORE-292"
+      ]
+    }
+  ],
+  "failures": [],
+  "environment": {
+    "changes": [],
+    "review": {
+      "status": "initial"
+    },
+    "settings": {
+      "locale": "ko-KR",
+      "timezoneId": "Asia/Seoul",
+      "seed": 3000296,
+      "pixelRatio": 0.002,
+      "floatTolerance": 0.000001,
+      "budgetTolerance": 0.01
+    },
+    "referenceOffice": {
+      "product": "Microsoft 365 Apps for Enterprise (Windows)",
+      "channel": "Current Channel",
+      "pinnedBuild": null,
+      "status": "pending-local-office-capture"
+    },
+    "capture": {
+      "product": "HomeStudent2019Retail",
+      "build": "16.0.19127.21032",
+      "channel": "Production::CC",
+      "capturedUtc": "2026-12-26T23:19:02.6012438Z",
+      "results": [
+        {
+          "id": "golden-docx",
+          "ok": true,
+          "sha256": "CB7C2321F426F5A9FB174659799AF0E54BA009F0C9120CB14AA812F355DB55F2"
+        },
+        {
+          "id": "golden-xlsx",
+          "ok": true,
+          "sha256": "58466B7F3CE781B8B68FDA7E818FB5AE6BB27C8BCFBBD13F0586099DAFF98BD6"
+        },
+        {
+          "id": "golden-pptx",
+          "ok": true,
+          "sha256": "A97FAB691D52CDEE5EF8F532D84CC950FFB88307E0032525E9542100916A68A0"
+        }
+      ]
+    },
+    "fontHashes": {
+      "font/Kimjungchul_Font/otf/KimjungchulGothic-Bold.otf": "3d9cd495e71d58e382b12a6502b5c7542e947756d58bcfddd844b8cefffb437b",
+      "font/Kimjungchul_Font/otf/KimjungchulGothic-Light.otf": "dc2fae6ef9e243d024d1b5dc2a44e10a154fd663b89d9ea7f8ab09c9970d338d",
+      "font/Kimjungchul_Font/otf/KimjungchulGothic-Regular.otf": "ce63339d12b3b2ee626bb0b32905dd1c62e426159d7fb8824e6ef4dcbc78a19c",
+      "font/Kimjungchul_Font/otf/KimjungchulMyungjo-Bold.otf": "95a0afa136d81a7070db7a40309b26574f4f8a24e35fe1b519b06b137924b378",
+      "font/Kimjungchul_Font/otf/KimjungchulMyungjo-Light.otf": "74efb36bc3f709cb80aa8b6bd8b8af237f1b10b700e163e4d5ede558e6235280",
+      "font/Kimjungchul_Font/otf/KimjungchulMyungjo-Regular.otf": "0441d3338c68a4cbb8245b006fff10cb18ca9da0f17e575505d39029e8f24204",
+      "font/Kimjungchul_Font/otf/KimjungchulScript-Bold.otf": "92891d0d2950f3ee5d817c0d1a982a9e87709312cee00721203f37b150749a77",
+      "font/Kimjungchul_Font/otf/KimjungchulScript-Light.otf": "4e984ae5f92a3803be2cb6af4da461717984c734a4ff29f40202523ae4fdaecf",
+      "font/Kimjungchul_Font/otf/KimjungchulScript-Regular.otf": "54b94794067c94cb1412c855e4c46bc72e321e3736c4daae057c64d349edb1e0"
+    }
+  },
+  "diffs": {
+    "ROUNDTRIP_XLSX": {
+      "beforePartCount": 10,
+      "afterPartCount": 10,
+      "addedParts": [],
+      "removedParts": [],
+      "modifiedParts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "errors": []
+    },
+    "ROUNDTRIP_XLSX_EDITED": {
+      "beforePartCount": 10,
+      "afterPartCount": 10,
+      "addedParts": [],
+      "removedParts": [],
+      "modifiedParts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "errors": []
+    },
+    "ROUNDTRIP_DOCX": {
+      "beforePartCount": 17,
+      "afterPartCount": 17,
+      "addedParts": [],
+      "removedParts": [],
+      "modifiedParts": [],
+      "errors": []
+    },
+    "ROUNDTRIP_PPTX": {
+      "beforePartCount": 24,
+      "afterPartCount": 24,
+      "addedParts": [],
+      "removedParts": [],
+      "modifiedParts": [],
+      "errors": []
+    }
+  }
+}

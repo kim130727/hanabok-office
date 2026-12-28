@@ -14,10 +14,9 @@ import { compareXlsxCalculations } from "../calculation-comparator.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
-const BASELINE_PATH = path.join(__dirname, "oracle-baseline.json");
 
 export function runOracleBaselineCheck(rootDir = ROOT) {
-  const baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, "utf8"));
+  const baseline = JSON.parse(fs.readFileSync(path.join(rootDir, "verification/office-oracle/oracle-baseline.json"), "utf8"));
   const results = [];
 
   for (const fx of baseline.fixtures) {

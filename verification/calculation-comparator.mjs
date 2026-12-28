@@ -7,6 +7,7 @@
  *  - Floats: within explicit tolerance (default 1e-6)
  *  - Strings / Booleans / Excel Error Codes (#DIV/0!, #VALUE!, #NAME?, #N/A): exact match
  */
+import { settings } from "./evidence.mjs";
 import { inspectOoxmlPackage } from "./ooxml-inspector.mjs";
 
 function decodeXmlEntities(str) {
@@ -87,7 +88,7 @@ export function compareXlsxCalculations(xlsxBuf, oracleCases, sheetPart = "xl/wo
       if (Number.isInteger(exp) && c.tolerance === undefined) {
         valueMatches = act === exp;
       } else {
-        const tol = c.tolerance ?? 1e-6;
+        const tol = c.tolerance ?? settings.floatTolerance;
         valueMatches = Math.abs(act - exp) <= tol;
       }
     } else {

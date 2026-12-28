@@ -35,6 +35,7 @@
     "verify:contracts": "node verification/validate-contracts.mjs",
     "verify:report": "node verification/generate-report.mjs",
     "verify:bench": "node verification/benchmark-ooxml.mjs",
+    "verify:evidence-candidate": "node verification/evidence.mjs",
     "verify:gate": "node verification/release-gate.mjs",
     "verify:oracle": "node verification/office-oracle/run-oracle-check.mjs",
     "verify:office": "npm run verify:oracle && node verification/office-oracle/prepare-xlsx.mjs && powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File verification/office-oracle/capture.ps1",
