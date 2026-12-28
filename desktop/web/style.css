@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "./main.tsx";
+@source "../../src/components/DraftRecovery.tsx";
 @source "../../src/components/DocumentProperties.tsx";
 @source "../../src/components/OfficeRibbon.tsx";
 @source "../../src/components/*Panel.tsx";

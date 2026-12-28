@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 168,
-  "implementationRate": 31.7,
+  "contractCount": 178,
+  "implementationRate": 32,
   "verificationRate": 0,
   "counts": {
-    "implemented": 950,
+    "implemented": 960,
     "roundtripTested": 920,
-    "unitTested": 30,
+    "unitTested": 40,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 550,
+    "adapter": 560,
     "extend-engine": 20,
-    "unknown": 1960,
+    "unknown": 1950,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1960,
+    "proposed": 1950,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 30
+    "unit-tested": 40
   },
   "contracts": [
     {
@@ -463,6 +463,86 @@
     {
       "id": "CORE-140",
       "title": "최신 버전 확인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-141",
+      "title": "초안 저장 크기 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-142",
+      "title": "저장소 쿼터 경고",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-143",
+      "title": "오프라인 자동저장 간격",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-144",
+      "title": "초안 문서 ID 연계",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-145",
+      "title": "미동기화 초안 목록",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-146",
+      "title": "복구본 버전 식별",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-147",
+      "title": "초안 복구 후 즉시 저장",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-148",
+      "title": "초안 무시 확인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-149",
+      "title": "초안 오래된 버전 정책",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-150",
+      "title": "초안 수동 다운로드",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

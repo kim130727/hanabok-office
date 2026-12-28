@@ -1,3 +1,5 @@
+import { fileSha256 } from "../adapters/office/saveIntegrity";
+import { matchesDraft, stageDraft, removeDraft, type RecoveryDraft } from "../adapters/office/recovery";
 import type { Properties } from "../adapters/office/documentProperties";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOfficeStorage } from "../adapters/office/storage";
@@ -42,6 +44,18 @@ export function useOfficeFile(
   const [autoSaveEnabled, setAutoSaveEnabled] = useState(true);
   const [lastSavedAt, setLastSavedAt] = useState("");
 
+  const scope = canEdit && workspaceApi.recoveryScope;
+  const [seconds, setSeconds] = useState(8);
+  const [warning, setWarning] = useState("");
+  const session = useRef("");
+  const stagedRevision = useRef(-1);
+  const baseHash = useRef(Promise.resolve(""));
+  const rememberOriginal = useCallback((buffer: ArrayBuffer) => {
+    if (scope) baseHash.current = fileSha256(new Uint8Array(buffer)).catch(() => "");
+    session.current = "";
+    stagedRevision.current = -1;
+  }, [scope]);
+
   const propertyDraft = useRef<{ id: number; version: number; model: Properties } | null>(null);
   const pending = useRef(false);
   const editRevision = useRef(0);
@@ -68,7 +82,8 @@ export function useOfficeFile(
   }, []);
 
   const write = useCallback(
-    async (mode: "save" | "copy" | "original", supplied?: Binary, isAuto = false) => {
+    async (mode: "save" | "copy" | "original", supplied?: Binary, isAuto = false, restore?: RecoveryDraft) => {
+      if (restore && (pending.current || !scope || (dirty && (restore.key !== session.current || restore.revision !== editRevision.current)))) throw new Error("현재 변경 사항을 먼저 저장하세요.");
       if (pending.current || (!canEdit && mode !== "original")) return;
       if (mode === "save") clearAutoSaveTimer();
       pending.current = true;
@@ -82,7 +97,7 @@ export function useOfficeFile(
           : "다운로드 준비 중...",
       );
       const current = latest.current;
-      const draft = propertyDraft.current;
+      const draft = restore ? null : propertyDraft.current;
       const revision = editRevision.current;
       const controller = new AbortController();
       validation.current = controller;
@@ -107,6 +122,24 @@ export function useOfficeFile(
         }
         // Snapshot the exact view before awaiting storage or worker I/O.
         const outBytes = new Uint8Array(data instanceof Uint8Array ? data : new Uint8Array(data));
+        controller.signal.throwIfAborted();
+        let staged = restore;
+        if (scope && !restore) {
+          try {
+            session.current ||= crypto.randomUUID();
+            const result = await stageDraft(scope, session.current, current, await baseHash.current, outBytes, revision);
+            staged = result.draft;
+            stagedRevision.current = revision;
+            setWarning(result.warning);
+            if (isAuto && !navigator.onLine) {
+              setMessage("기기 초안 저장 완료 · 재연결 후 저장하세요. " + result.warning);
+              return;
+            }
+          } catch (error) {
+            setWarning(error instanceof Error ? error.message : "기기 초안 저장 실패");
+            if (isAuto && !navigator.onLine) throw error;
+          }
+        }
         const [{ validateOfficeSave }, original] = await Promise.all([
           import("../adapters/office/validateOfficeOpen"),
           workspaceApi.getDocumentBytes(current.id),
@@ -115,6 +148,9 @@ export function useOfficeFile(
         if (current.remote_etag && original.etag && current.remote_etag !== original.etag) {
           throw new Error("원본이 변경되어 저장을 중단했습니다. 편집본을 따로 저장하세요.");
         }
+        if (restore && (!matchesDraft(restore, current, await fileSha256(new Uint8Array(original.buffer))) ||
+            restore.digest !== await fileSha256(outBytes) || editRevision.current !== revision))
+          throw new Error("원본 또는 초안이 변경되었습니다. 초안을 내려받으세요.");
         await validateOfficeSave(original.buffer, outBytes.buffer, format.toLowerCase() as "docx" | "xlsx" | "pptx", controller.signal);
         controller.signal.throwIfAborted();
         if (latest.current.id !== current.id || latest.current.version !== current.version) return;
@@ -142,7 +178,12 @@ export function useOfficeFile(
           activeDraft.version = document.version;
           if (draft?.model.extras.length) activeDraft.model.hasCustomPart = true;
         }
-        savedVersion.current = document.version;
+        if (restore) propertyDraft.current = null;
+        if (scope) {
+          baseHash.current = fileSha256(outBytes).catch(() => "");
+          if (staged) void removeDraft(scope, staged).catch(() => setWarning("저장된 초안을 정리하지 못했습니다."));
+        }
+        savedVersion.current = restore ? null : document.version;
         latest.current = document;
         onUpdated(document);
         const changed = editRevision.current !== revision;
@@ -152,13 +193,14 @@ export function useOfficeFile(
         setMessage(changed ? "저장 후 변경 사항 있음" : `${isAuto ? "자동 저장 완료" : "저장 완료"} (v${document.version} · ${nowLabel})`);
       } catch (error) {
         if (!controller.signal.aborted) reportError(error);
+        if (restore) throw error;
       } finally {
         validation.current = null;
         pending.current = false;
         setSaving(false);
       }
     },
-    [canEdit, clearAutoSaveTimer, format, onUpdated, reportError, serialize, workspaceApi],
+    [scope, dirty, canEdit, clearAutoSaveTimer, format, onUpdated, reportError, serialize, workspaceApi],
   );
 
   const markDirty = useCallback(() => {
@@ -169,18 +211,18 @@ export function useOfficeFile(
     setMessage("변경 사항 있음");
     if (!autoSaveEnabled) return;
     clearAutoSaveTimer();
-    const delay = optionsRef.current.autoSaveDelayMs ?? 8000;
+    const delay = scope && !navigator.onLine ? seconds * 1000 : optionsRef.current.autoSaveDelayMs ?? 8000;
     autoSaveTimerRef.current = window.setTimeout(() => {
       autoSaveTimerRef.current = null;
       void write("save", undefined, true);
     }, delay);
-  }, [autoSaveEnabled, canEdit, clearAutoSaveTimer, write]);
+  }, [scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, write]);
 
   useEffect(() => {
     if (!autoSaveEnabled) {
       clearAutoSaveTimer();
-    } else if (dirty && canEdit && !pending.current && !failed) {
-      const delay = optionsRef.current.autoSaveDelayMs ?? 8000;
+    } else if (dirty && stagedRevision.current !== editRevision.current && canEdit && !pending.current && !failed) {
+      const delay = scope && !navigator.onLine ? seconds * 1000 : optionsRef.current.autoSaveDelayMs ?? 8000;
       clearAutoSaveTimer();
       autoSaveTimerRef.current = window.setTimeout(() => {
         autoSaveTimerRef.current = null;
@@ -188,7 +230,7 @@ export function useOfficeFile(
       }, delay);
     }
     return clearAutoSaveTimer;
-  }, [autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
+  }, [scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
 
   // CORE-02: 표준 키보드 단축키 (Ctrl/Cmd + S / P / F / H) 통일
   useEffect(() => {
@@ -225,6 +267,16 @@ export function useOfficeFile(
     autoSaveEnabled,
     setAutoSaveEnabled,
     lastSavedAt,
+    rememberOriginal,
+    recovery: scope ? {
+      scope, seconds, setSeconds, warning,
+      async eligible(row: RecoveryDraft) {
+        return matchesDraft(row, latest.current, await baseHash.current) &&
+          (!dirty || (row.key === session.current && row.revision === editRevision.current));
+      },
+      restore: (row: RecoveryDraft) => write("save", row.bytes, false, row),
+      download: (row: RecoveryDraft) => download(row.bytes, row.title, row.doc_type.toLowerCase()),
+    } : undefined,
     properties: {
       async load() {
         const draft = propertyDraft.current;

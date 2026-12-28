@@ -89,6 +89,7 @@ export default function SpreadsheetPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    recovery, rememberOriginal,
     properties,
     savedVersion,
     write,
@@ -202,6 +203,7 @@ export default function SpreadsheetPanel({
         }
 
         if (!controller.signal.aborted) {
+          rememberOriginal(buffer);
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
@@ -228,6 +230,7 @@ export default function SpreadsheetPanel({
       }
     >
       <OfficeRibbon
+        recovery={recovery}
         properties={properties}
         docTypeBadge="XLSX"
         badgeColorClass="bg-emerald-600"

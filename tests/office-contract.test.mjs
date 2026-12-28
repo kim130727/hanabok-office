@@ -442,3 +442,18 @@ test("firebaseAuthClient signs in and automatically refreshes expired ID tokens"
   auth.signOut();
   assert.equal(auth.getCurrentUser(), null);
 });
+
+test("CORE-141~150 초안 한도·저장 공간 경고·원본 식별", async () => {
+  const { matchesDraft, draftWarning, draftLimit, delays } = await loadTs("../src/adapters/office/recovery.ts");
+  assert.deepEqual(delays, [3,8,30,60]);
+  assert.equal(draftWarning(draftLimit), "");
+  assert.match(draftWarning(draftLimit+1), /10 MiB/);
+  assert.match(draftWarning(10, {quota:100, usage:80}), /90%/);
+  assert.equal(draftWarning(9, {quota:100, usage:80}), "");
+  const doc = {id:1, title:"a", doc_type:"DOCX", version:1, remote_etag:"1"};
+  const draft = {...doc, baseHash:"hash"};
+  assert.equal(matchesDraft(draft, doc, "hash"), true);
+  for (const key of Object.keys(doc)) assert.equal(matchesDraft(draft, {...doc, [key]:null}, "hash"), false);
+  assert.equal(matchesDraft(draft, doc, "other"), false);
+  assert.equal(matchesDraft({...draft, baseHash:""}, doc, ""), false);
+});

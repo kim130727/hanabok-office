@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 550,
+      "adapter": 560,
       "extend-engine": 20,
-      "unknown": 1960,
+      "unknown": 1950,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1960,
+      "proposed": 1950,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 30
+      "unit-tested": 40
     }
   },
   "groups": [
@@ -12301,19 +12301,23 @@
       ],
       "ooxmlHints": "OfficeStorageAdapter, IndexedDB; 제품 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/recovery.ts",
+          "src/components/DraftRecovery.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "파일 복구와 사용자 범위별 IndexedDB 초안. 실제 호스트 미검증"
       },
       "featureCount": 10,
       "featureIds": [

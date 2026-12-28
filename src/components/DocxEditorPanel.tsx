@@ -119,6 +119,7 @@ export default function DocxEditorPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    recovery, rememberOriginal,
     properties,
     savedVersion,
     write,
@@ -192,6 +193,7 @@ export default function DocxEditorPanel({
         }
 
         if (!controller.signal.aborted) {
+          rememberOriginal(buffer);
           setDocBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
@@ -286,6 +288,7 @@ export default function DocxEditorPanel({
       }
     >
       <OfficeRibbon
+        recovery={recovery}
         properties={properties}
         docTypeBadge="DOCX"
         badgeColorClass="bg-blue-600"

@@ -286,6 +286,7 @@ export default function PptxEditorPanel({
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    recovery, rememberOriginal,
     properties,
     savedVersion,
     write,
@@ -437,6 +438,7 @@ export default function PptxEditorPanel({
         }
 
         if (!controller.signal.aborted) {
+          rememberOriginal(buffer);
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
@@ -463,6 +465,7 @@ export default function PptxEditorPanel({
       }
     >
       <OfficeRibbon
+        recovery={recovery}
         properties={properties}
         docTypeBadge="PPTX"
         badgeColorClass="bg-amber-600"

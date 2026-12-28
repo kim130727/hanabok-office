@@ -29,8 +29,9 @@ function DemoApp() {
   const actor = DEMO_USERS[role];
   const mockApi = useMemo(() => createMockOfficeInstance().getPort(role), [role]);
   const api = useMemo(() => {
-    if (!firebaseConfig) return mockApi;
-    return createFirebaseOfficeAdapter({
+    const recoveryScope = JSON.stringify(["demo", firebaseConfig?.projectId ?? "local", actor.username]);
+    if (!firebaseConfig) return { ...mockApi, recoveryScope };
+    return { recoveryScope, ...createFirebaseOfficeAdapter({
       ...firebaseConfig,
       actor: {
         id: actor.id,
@@ -39,7 +40,7 @@ function DemoApp() {
       },
       canEdit: actor.canEdit,
       draftStore,
-    });
+    }) };
   }, [firebaseConfig, mockApi, actor, draftStore]);
 
   return (

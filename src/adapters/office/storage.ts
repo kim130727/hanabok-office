@@ -10,6 +10,8 @@ import type {
 } from "../../types/office";
 
 export interface OfficeStorageAdapter {
+  /** Opt in with a stable, tenant- and user-specific browser storage namespace. */
+  recoveryScope?: string;
   getDocumentBytes(id: number): Promise<{ buffer: ArrayBuffer; etag: string }>;
   saveDocumentBytes(
     id: number,

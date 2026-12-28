@@ -78,6 +78,7 @@ function DesktopApp() {
     const doc = makeLocalDoc(title, docType, bytes.byteLength);
     const port = createMemoryOfficeFilePort(bytes);
     const storage = createStorageFromPort(doc, port);
+    storage.recoveryScope = "desktop-local";
     const textContent = ["HTML", "MD", "TXT"].includes(docType)
       ? new TextDecoder().decode(bytes)
       : "";

@@ -4,6 +4,13 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-141~150 오프라인 초안 복구)
+
+- **완료** — DOCX·XLSX·PPTX 저장 시 원본 재조회 전에 [IndexedDB 초안](../src/adapters/office/recovery.ts)을 남긴다. 호스트가 사용자·조직별 recoveryScope를 지정한 편집 세션에 적용한다. 초안당 10 MiB 제한과 예상 사용률 90% 경고를 두고 오프라인 자동 저장 간격을 세션별 3·8·30·60초 중 선택하게 했다. 기본값은 8초다.
+- **복구** — [파일 → 복구](../src/components/DraftRecovery.tsx)에서 미동기화 초안의 문서 번호·형식·버전과 시각을 확인한다. 문서 ID·이름·형식·버전·ETag·원본 해시가 일치할 때만 복구 저장을 허용하고 저장 직전 본문을 재검증한다. 다른 원본은 다운로드만 가능하며 삭제에는 별도 확인이 필요하다.
+- **검증** — 타입 검사, 자동 테스트 95건, 계약 178건, 릴리스 검사 11건, UI 매핑 부록 두 건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 청크 크기 경고가 남았다. Edge [복구 테스트](../verification/recovery.spec.mjs) 6건에서 오프라인 편집 후 재열기와 저장을 확인했다. XLSX 두 환경은 삭제 확정 후 재열기까지 추가로 통과했다. Escape·Tab과 목록 선택 상태를 확인했다. [웹](../verification/ribbon-snapshots/demo/recovery.png) · [웹 480px](../verification/ribbon-snapshots/demo/recovery-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/recovery.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/recovery-narrow.png)
+- **미확인 및 다음 작업** — 실제 Firestore·운영 호스트·설치형 앱과 실제 디스크 부족은 미검증이다. 데스크톱 웹 화면은 메모리 포트에 저장하므로 디스크 보관에는 파일 다운로드가 필요하다. 다음 작업은 CORE-151~160 버전 충돌 상세다.
+
 ## 2026-12-28 진행 현황 (postech · CORE-131~140 저장 무결성과 동시 수정 보호)
 
 - **완료** — [Firestore 데모 어댑터](../demo/adapters/firebaseOfficeAdapter.ts)에서 청크 쓰기, 이전 잔여 청크 삭제, 버전과 해시 기록을 [단일 커밋](https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/commit)으로 묶었다. 생성은 중복 ID, 수정·삭제는 updateTime 불일치를 거부한다. 본문 저장 직후 재조회해 청크 순서·버전·길이·SHA-256, 파일 크기와 해시를 대조한다. 이전 형식은 본문을 다시 저장할 때 전환한다.
