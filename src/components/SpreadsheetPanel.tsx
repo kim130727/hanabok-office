@@ -94,7 +94,7 @@ export default function SpreadsheetPanel({
     properties,
     savedVersion,
     write,
-    reportError,
+    editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("findReplace", null),
@@ -223,7 +223,7 @@ export default function SpreadsheetPanel({
   }, [doc.id, doc.version]);
 
   return (
-    <section
+    <section ref={editorRoot} data-office-editor={doc.id}
       className={
         fullScreen
           ? "bg-white flex flex-col flex-1 min-h-0 h-full w-full overflow-hidden"

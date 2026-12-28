@@ -1,3 +1,4 @@
+import { composing, disabledReason, searchRibbon } from "../adapters/office/commandRouting";
 import { VersionComparison, type VersionPort } from "./VersionComparison";
 import { DraftRecovery, type RecoveryPort } from "./DraftRecovery";
 import { DocumentProperties, type PropertiesPort } from "./DocumentProperties";
@@ -5,7 +6,7 @@ import { DocxRibbon } from "./DocxRibbon";
 import { XlsxRibbon } from "./XlsxRibbon";
 import { PptxRibbon } from "./PptxRibbon";
 import { HomeRibbon, ShapeGallery } from "./HomeRibbon";
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { useEffect, useRef, useMemo, useReducer, useState } from "react";
 import {
   AlignCenter,
   AlignJustify,
@@ -345,22 +346,39 @@ export function OfficeRibbon({
   const canSave = Boolean(canEdit && onSave && !busy);
   const term = engineKey ? query.trim().toLowerCase() : "";
 
-  const searchResults: RibbonAction[] = term
-    ? allActions.filter(
-        ([label, id]) => label.toLowerCase().includes(term) || id.toLowerCase().includes(term),
-      )
-    : [];
+  const searchResults = searchRibbon([...allActions,["실행 취소","undo",null],["다시 실행","redo",null]],term);
+  const ribbonRoot=useRef<HTMLDivElement>(null);
+  const latestRequest=useRef(0);
+  useEffect(()=>{
+    setFailure("");
+    setQuery("");
+    return ()=>{latestRequest.current++;};
+  },[commandAdapter]);
+  const reasonFor=([,id,args,viewOnly]:RibbonAction)=>
+    disabledReason(commandAdapter?.getCommandState(id,args),busy,canEdit || !!viewOnly);
 
   const activeLayoutTab = layoutTabs?.find((t) => t.key === activeTab) ?? null;
 
   const run = async (label: string, id: string, args: unknown = null) => {
-    setFailure("");
-    if (!(await commandAdapter?.execute(id, args))) {
-      setFailure(`${label} 명령을 실행할 수 없습니다.`);
+    const root=ribbonRoot.current;
+    if(!root?.isConnected || root.closest('[hidden],[inert],[aria-hidden="true"]')) return;
+    const request=++latestRequest.current;
+    const allowed=canEdit || allActions.some(([,key,payload,view])=>view && key===id && payload===args);
+    const reason=disabledReason(commandAdapter?.getCommandState(id,args),busy,allowed);
+    setFailure(reason);
+    if(reason || !commandAdapter) return;
+    try {
+      const result=commandAdapter.executeWithFeedback
+        ? await commandAdapter.executeWithFeedback(id,args)
+        : {ok:await commandAdapter.execute(id,args)};
+      if(request===latestRequest.current && !result.ok) setFailure(result.reason || label+" 명령을 실행할 수 없습니다.");
+    } catch {
+      if(request===latestRequest.current) setFailure(label+" 명령을 실행할 수 없습니다.");
     }
   };
 
   const selectTab = (tab: string) => {
+    latestRequest.current++;
     setQuery("");
     setFailure("");
     setActiveTab(tab);
@@ -370,7 +388,8 @@ export function OfficeRibbon({
   const renderActionButton = (action: RibbonAction, variant: "compact" | "large" | "style-card") => {
     const [label, id, args, viewOnly] = action;
     const state = commandAdapter?.getCommandState(id, args);
-    const disabled = busy || !state?.enabled || (!canEdit && !viewOnly);
+    const reason=disabledReason(state,busy,canEdit || !!viewOnly);
+    const disabled=!!reason;
     const active = Boolean(state?.active);
     const visual = getActionVisual(label, id);
 
@@ -389,7 +408,7 @@ export function OfficeRibbon({
           type="button"
           disabled={disabled}
           aria-pressed={active}
-          title={label}
+          title={reason ? label+' · '+reason : label}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => void run(label, id, args)}
           className="px-2.5 py-1 rounded-[4px] border border-slate-200 bg-white hover:border-[#1b3c73]/60 hover:bg-[#f0f4fa] aria-pressed:border-[#1b3c73] aria-pressed:bg-[#e5edf9] disabled:opacity-40 disabled:cursor-not-allowed flex flex-col items-center justify-center min-w-[56px] h-[44px] transition-colors cursor-pointer"
@@ -407,7 +426,7 @@ export function OfficeRibbon({
           type="button"
           disabled={disabled}
           aria-pressed={active}
-          title={label}
+          title={reason ? label+' · '+reason : label}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => void run(label, id, args)}
           className="px-2 py-1 rounded-[4px] border border-transparent hover:border-[#1b3c73]/30 hover:bg-[#f0f4fa] hover:text-[#1b3c73] aria-pressed:bg-[#e5edf9] aria-pressed:border-[#1b3c73] aria-pressed:text-[#1b3c73] text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed flex flex-col items-center justify-center gap-0.5 min-w-[48px] h-[44px] transition-colors cursor-pointer"
@@ -419,15 +438,17 @@ export function OfficeRibbon({
     }
 
     // Compact icon + optional label button
-    const showLabel = !visual.iconOnly;
+    const showLabel = !!term || !visual.iconOnly;
     return (
       <button
         key={label}
         type="button"
         disabled={disabled}
         aria-pressed={active}
-        title={label}
+        title={reason ? label+' · '+reason : label}
         aria-label={label}
+        aria-description={reason || undefined}
+        data-command={id}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => void run(label, id, args)}
         className={`shrink-0 text-[11px] font-medium rounded-[3px] ${
@@ -500,6 +521,9 @@ export function OfficeRibbon({
         <RibbonSection label={`"${query.trim()}" 검색 결과`}>
           <div className="flex flex-wrap items-center gap-1">
             {searchResults.map((action) => renderActionButton(action, "compact"))}
+            {!failure && searchResults.length===1 && reasonFor(searchResults[0]) && (
+              <span role="status" className="text-xs text-slate-700">{reasonFor(searchResults[0])}</span>
+            )}
             {searchResults.length === 0 && (
               <span className="text-xs text-slate-500 px-1">일치하는 명령이 없습니다.</span>
             )}
@@ -696,7 +720,7 @@ export function OfficeRibbon({
     );
 
   return (
-    <div className="border-b border-slate-200 select-none shrink-0">
+    <div ref={ribbonRoot} className="border-b border-slate-200 select-none shrink-0">
       {versions?.snapshot && <VersionComparison port={versions} snapshot={versions.snapshot} />}
       {showRecovery && recovery && <DraftRecovery key={recovery.scope} port={recovery} close={() => setShowRecovery(false)} />}
       {showProperties && properties && <DocumentProperties port={properties} canEdit={canEdit} close={() => setShowProperties(false)} />}
@@ -783,12 +807,23 @@ export function OfficeRibbon({
                 placeholder="어떤 작업을 원하시나요?"
                 value={query}
                 onChange={(event) => {
+                  latestRequest.current++;
                   setQuery(event.target.value);
                   setFailure("");
                   if (event.target.value) setRibbonExpanded(true);
                 }}
                 onKeyDown={(event) => {
-                  if (event.key === "Escape") setQuery("");
+                  if (composing(event.nativeEvent)) return;
+                  if (event.key==="Escape") {
+                    event.preventDefault();
+                    latestRequest.current++;
+                    setQuery("");
+                    setFailure("");
+                  } else if(event.key==="Enter" && searchResults.length===1 && !event.repeat) {
+                    event.preventDefault();
+                    const [label,id,args]=searchResults[0];
+                    void run(label,id,args);
+                  }
                 }}
                 className="w-40 rounded-[3px] border border-white/25 bg-white/10 text-white placeholder:text-white/65 pl-6 pr-2 py-0.5 text-xs focus:bg-white focus:text-slate-900 focus:placeholder:text-slate-400 focus:outline-none transition-colors"
               />

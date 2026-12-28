@@ -6,6 +6,7 @@
 
 export interface CommandState {
   enabled: boolean;
+  disabledReason?: string;
   active?: boolean;
   mixed?: boolean;
   value?: unknown;
@@ -28,6 +29,7 @@ export interface CommandAdapterCapabilities {
 
 export interface ChurchOfficeCommandAdapter {
   execute(commandId: string, args?: unknown): Promise<boolean>;
+  executeWithFeedback?(commandId:string,args?:unknown):Promise<{ok:boolean;reason?:string}>;
   canExecute(commandId: string, args?: unknown): boolean;
   getCommandState(commandId: string, args?: unknown): CommandState;
   getSelection(): EditorSelectionSnapshot;
@@ -44,19 +46,33 @@ export function createBetterOfficeCommandAdapter(
   engine: "betteroffice-docx" | "betteroffice-xlsx" | "betteroffice-pptx",
   commandStore: {
     execute?: (id: string, payload?: unknown) => Promise<unknown> | unknown;
-    getState: (id: string, args?: unknown) => { enabled: boolean; active?: boolean | "mixed"; value?: unknown };
+    getState: (id: string, args?: unknown) => { enabled: boolean; disabledReason?: string | {code:string;message:string}; active?: boolean | "mixed"; value?: unknown };
     subscribe?: (listener: () => void) => () => void;
   } | null
 ): ChurchOfficeCommandAdapter {
+  function refused(error:unknown) {
+    const e=error as {code?:string;status?:number;name?:string;message?:string}|null;
+    const denied=e?.status===401 || e?.status===403 || e?.name==="NotAllowedError" ||
+      ["FORBIDDEN","PERMISSION_DENIED","READ_ONLY","CLIPBOARD_DENIED","HOST_REFUSED","SHEET_PROTECTED"].includes(String(e?.code??error).toUpperCase().replaceAll("-","_"));
+    return {ok:false,reason:denied?"명령을 실행할 권한이 없습니다.":e?.code ? e.message : undefined};
+  }
+  const explain=(reason?:string|{code:string;message:string})=>typeof reason==="string"?reason:refused(reason).reason;
+  async function executeWithFeedback(id:string,args?:unknown) {
+    if(!commandStore?.execute) return {ok:false,reason:"편집기가 준비되지 않았습니다."};
+    try {
+      const state=commandStore.getState(id,args??null);
+      if(!state.enabled) return {ok:false,reason:explain(state.disabledReason)};
+      const result=await commandStore.execute(id,args??null);
+      if(result && typeof result==="object" && "ok" in result && result.ok) return {ok:true};
+      return refused(result && typeof result==="object" && "failure" in result ? result.failure : result);
+    } catch(error) {
+      return refused(error);
+    }
+  }
   return {
+    executeWithFeedback,
     async execute(commandId: string, args?: unknown): Promise<boolean> {
-      if (!commandStore?.execute || !this.canExecute(commandId, args)) return false;
-      try {
-        const result = await commandStore.execute(commandId, args ?? null);
-        return Boolean(result && typeof result === "object" && "ok" in result && result.ok);
-      } catch {
-        return false;
-      }
+      return (await executeWithFeedback(commandId,args)).ok;
     },
     canExecute(commandId: string, args?: unknown): boolean {
       return this.getCommandState(commandId, args).enabled;
@@ -64,7 +80,7 @@ export function createBetterOfficeCommandAdapter(
     getCommandState(commandId: string, args?: unknown): CommandState {
       try {
         const state = commandStore?.getState(commandId, args ?? null);
-        return { enabled: state?.enabled === true, active: state?.active === true, mixed: state?.active === "mixed", value: state?.value };
+        return { enabled: state?.enabled === true, ...(state?.disabledReason ? {disabledReason:explain(state.disabledReason)}:{}), active: state?.active === true, mixed: state?.active === "mixed", value: state?.value };
       } catch {
         return { enabled: false };
       }

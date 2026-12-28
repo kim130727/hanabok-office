@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 258,
-  "implementationRate": 34.7,
+  "contractCount": 268,
+  "implementationRate": 35,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1040,
+    "implemented": 1050,
     "roundtripTested": 920,
-    "unitTested": 120,
+    "unitTested": 130,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 640,
+    "adapter": 650,
     "extend-engine": 20,
-    "unknown": 1870,
+    "unknown": 1860,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1870,
+    "proposed": 1860,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 120
+    "unit-tested": 130
   },
   "contracts": [
     {
@@ -1183,6 +1183,86 @@
     {
       "id": "CORE-230",
       "title": "바인딩 보고서 생성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-231",
+      "title": "리본 명령 검색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-232",
+      "title": "명령 검색 키워드 한글",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-233",
+      "title": "명령 검색 영문 별칭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-234",
+      "title": "명령 상태 disabled 사유",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-235",
+      "title": "권한 거부 오류 피드백",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-236",
+      "title": "현재 탭 명령 라우팅",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-237",
+      "title": "비활성 탭 명령 차단",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-238",
+      "title": "IME 중 단축키 무시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-239",
+      "title": "텍스트 입력 중 단축키 분리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-240",
+      "title": "명령 실행 취소 트랜잭션 합치기",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

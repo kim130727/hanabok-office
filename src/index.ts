@@ -86,3 +86,5 @@ export { default as PdfPreviewPanel, type PdfPreviewPanelProps } from "./compone
 export { default as OnlyOfficePanel, type OnlyOfficePanelProps } from "./components/OnlyOfficePanel";
 
 export type { ApprovalCopy, ApprovalRecord, OfficeApprovalPort } from "./adapters/office/approval";
+
+export { applyCommandGroup, searchRibbon } from "./adapters/office/commandRouting";

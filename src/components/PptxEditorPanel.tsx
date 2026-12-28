@@ -1,3 +1,4 @@
+import { editorShortcut } from "../adapters/office/commandRouting";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/pptx-i18n/ko";
@@ -291,7 +292,7 @@ export default function PptxEditorPanel({
     properties,
     savedVersion,
     write,
-    reportError,
+    editorRoot, reportError,
   } = useOfficeFile(doc, "PPTX", canEdit, serialize, onUpdated, {
     onPrint: () => void handleExportFullPdf(),
   });
@@ -370,7 +371,7 @@ export default function PptxEditorPanel({
   // F5 단축키로 슬라이드쇼 시작
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "F5" && !slideshowOpen && commands) {
+      if (editorShortcut(editorRoot.current,e) && e.key === "F5" && !slideshowOpen && commands) {
         e.preventDefault();
         void handleStartSlideshow();
       }
@@ -458,7 +459,7 @@ export default function PptxEditorPanel({
   }, [doc.id, doc.version]);
 
   return (
-    <section
+    <section ref={editorRoot} data-office-editor={doc.id}
       className={
         fullScreen
           ? "bg-white flex flex-col flex-1 min-h-0 h-full w-full overflow-hidden"

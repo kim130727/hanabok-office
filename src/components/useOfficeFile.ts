@@ -1,3 +1,4 @@
+import { editorShortcut } from "../adapters/office/commandRouting";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { checkOriginal, conflictReason, saveSeparate, type ConflictEvent } from "../adapters/office/versionConflict";
 import { fileSha256 } from "../adapters/office/saveIntegrity";
@@ -260,15 +261,17 @@ export function useOfficeFile(
     return clearAutoSaveTimer;
   }, [comparison, scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
 
+  const editorRoot = useRef<HTMLElement>(null);
   // CORE-02: 표준 키보드 단축키 (Ctrl/Cmd + S / P / F / H) 통일
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey;
-      if (!mod || e.altKey) return;
+      if (!mod || e.altKey || e.shiftKey || !editorShortcut(editorRoot.current,e)) return;
       const key = e.key.toLowerCase();
       if (key === "s") {
         e.preventDefault();
         if (canEdit) void write("save");
+        else setMessage("읽기 전용 문서입니다. 저장하려면 편집 권한이 필요합니다.");
       } else if (key === "p" && optionsRef.current.onPrint) {
         e.preventDefault();
         optionsRef.current.onPrint();
@@ -285,7 +288,7 @@ export function useOfficeFile(
   }, [canEdit, write]);
 
   return {
-    message,
+    editorRoot, message,
     setMessage,
     failed,
     setFailed,

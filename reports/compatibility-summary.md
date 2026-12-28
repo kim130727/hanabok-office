@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 258건
-- **기능 구현률 (참고 지표)**: 34.7% (1040 / 3000)
+- **상세 계약(Contract) 작성 수**: 268건
+- **기능 구현률 (참고 지표)**: 35% (1050 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1870 | 62.3% |
-| `adapter` | 640 | 21.3% |
+| `unknown` | 1860 | 62.0% |
+| `adapter` | 650 | 21.7% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1870 | 62.3% |
+| `proposed` | 1860 | 62.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 120 | 4.0% |
+| `unit-tested` | 130 | 4.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -185,6 +185,16 @@
 | `CORE-228` | DOCX 콘텐츠 컨트롤 바인딩 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-229` | PPTX 자리표시자 바인딩 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-230` | 바인딩 보고서 생성 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-231` | 리본 명령 검색 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-232` | 명령 검색 키워드 한글 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-233` | 명령 검색 영문 별칭 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-234` | 명령 상태 disabled 사유 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-235` | 권한 거부 오류 피드백 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-236` | 현재 탭 명령 라우팅 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-237` | 비활성 탭 명령 차단 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-238` | IME 중 단축키 무시 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-239` | 텍스트 입력 중 단축키 분리 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-240` | 명령 실행 취소 트랜잭션 합치기 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

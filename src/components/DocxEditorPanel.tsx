@@ -124,7 +124,7 @@ export default function DocxEditorPanel({
     properties,
     savedVersion,
     write,
-    reportError,
+    editorRoot, reportError,
   } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("find", null),
@@ -281,7 +281,7 @@ export default function DocxEditorPanel({
   };
 
   return (
-    <section
+    <section ref={editorRoot} data-office-editor={doc.id}
       className={
         fullScreen
           ? "bg-white flex flex-col flex-1 min-h-0 h-full w-full overflow-hidden"

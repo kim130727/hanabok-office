@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 640,
+      "adapter": 650,
       "extend-engine": 20,
-      "unknown": 1870,
+      "unknown": 1860,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1870,
+      "proposed": 1860,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 120
+      "unit-tested": 130
     }
   },
   "groups": [
@@ -12732,19 +12732,26 @@
       ],
       "ooxmlHints": "CommandAdapter; 플랫폼 입력",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/commandAdapter.ts",
+          "src/adapters/office/commandRouting.ts",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/useOfficeFile.ts",
+          "src/components/HtmlMarkdownEditorPanel.tsx",
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "리본 명령 검색과 권한 안내, 단축키 범위 및 편집 단계 묶기"
       },
       "featureCount": 10,
       "featureIds": [

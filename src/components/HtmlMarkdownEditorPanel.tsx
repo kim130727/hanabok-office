@@ -179,8 +179,13 @@ export function HtmlMarkdownEditorPanel({
     const start = el.selectionStart;
     const end = el.selectionEnd;
     const selected = content.slice(start, end);
-    const next = content.slice(0, start) + before + selected + after + content.slice(end);
-    onChange(next);
+    // Insert both delimiters and the selected text as one native undo operation.
+    const replacement = before + selected + after;
+    el.focus();
+    el.setSelectionRange(start,end);
+    if (!el.ownerDocument.execCommand?.("insertText",false,replacement)) {
+      onChange(content.slice(0,start) + replacement + content.slice(end));
+    }
     requestAnimationFrame(() => {
       el.focus();
       el.setSelectionRange(start + before.length, start + before.length + selected.length);
