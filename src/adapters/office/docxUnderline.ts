@@ -8,10 +8,10 @@ export const underlineOptions = [
 ] as const;
 export type UnderlineStyle = typeof underlineOptions[number][1];
 
-export async function underlineRange(api: DocxEditorRef) {
+export async function underlineRange(api: DocxEditorRef, allowCaret=false) {
   await api.flushPendingInput();
   const info = await api.readSelectionInfo();
-  if (!info?.paraId || !info.selectedText) throw Error("본문 한 문단에서 밑줄을 적용할 글자를 선택하세요.");
+  if (!info?.paraId || (!allowCaret && !info.selectedText)) throw Error("본문 한 문단 안에서 글자를 선택하세요.");
   const {paraId,selectedText,before,after} = info;
   const read = await api.readParagraphs({paraIds:[paraId],view:"accepted"});
   if (!read.ok || read.paragraphs.length !== 1) throw Error("선택한 문단을 찾을 수 없습니다.");

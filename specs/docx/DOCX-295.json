@@ -1,0 +1,81 @@
+{
+  "id": "DOCX-295",
+  "title": "테마 major 글꼴",
+  "scope": "홈 글꼴 목록에서 커서 구간 또는 단일 본문 문단의 선택 영역에 글꼴을 지정하고 사본 저장",
+  "out_of_scope": [
+    "표, 개체와 여러 문단에 걸친 선택",
+    "상속 스타일 계산",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.2 Run Properties",
+      "qnames": [
+        "w:r",
+        "w:rPr",
+        "w:rFonts",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/theme/theme1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본 문서는"
+  },
+  "require": [
+    "편집 가능한 DOCX 단순 본문"
+  ],
+  "behavior": [
+    "제목 테마 글꼴을 문자 종류별로 지정"
+  ],
+  "ensure": [
+    "선택 외부 구간과 지정하지 않은 속성 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "DOCX 사본의 w:rFonts와 복합 문자 속성을 확인하고 재열기"
+  },
+  "tests": [
+    "DOCX-291~300"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxScriptFonts.ts",
+      "src/adapters/office/scriptFontCopy.ts",
+      "src/adapters/office/docxRunCopy.ts",
+      "src/adapters/office/docxUnderline.ts",
+      "src/components/ScriptFontDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/script-fonts.test.mjs",
+      "verification/docx/script-fonts.spec.mjs"
+    ]
+  }
+}

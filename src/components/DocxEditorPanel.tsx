@@ -1,3 +1,6 @@
+import {ScriptFontDialog} from "./ScriptFontDialog";
+import {scriptFontSource} from "../adapters/office/scriptFontCopy";
+import {underlineRange} from "../adapters/office/docxUnderline";
 import { DocxUnderline } from "./DocxUnderline";
 import { DocxDirectionDialog } from "./DocxDirectionDialog";
 import { directionDocument, type DirectionDocument } from "../adapters/office/docxDirection";
@@ -209,6 +212,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [scriptFonts,setScriptFonts] = useState<ReturnType<typeof scriptFontSource> | null>(null);
+  useEffect(()=>setScriptFonts(null),[docBytes,canEdit]);
   const [direction,setDirection] = useState<DirectionDocument | null>(null);
   useEffect(()=>setDirection(null),[docBytes,canEdit]);
   // BetterOffice also emits onSave when save() is used to read a snapshot.
@@ -406,7 +411,24 @@ export default function DocxEditorPanel({
           setDirection(null);
           void write("copy",bytes);
         }} />}
+      {scriptFonts && canEdit && <ScriptFontDialog source={scriptFonts} close={()=>{
+          setScriptFonts(null);
+          requestAnimationFrame(()=>editorApiRef.current?.focus());
+        }}
+        save={bytes=>{ setScriptFonts(null); void write("copy",bytes); }} />}
       <OfficeRibbon
+        onScriptFonts={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const range=await underlineRange(api,true);
+            const bytes=await serialize();
+            const read=await api.readParagraphs({paraIds:[range.paraId],view:"accepted"});
+            if (!bytes || !read.ok || read.version!==range.version || api!==editorApiRef.current)
+              throw Error("문서가 변경되었습니다. 다시 선택하세요.");
+            setScriptFonts(scriptFontSource(new Uint8Array(bytes),range));
+          } catch (error) { reportError(error); }
+        }}
         underlineMenu={<DocxUnderline serialize={serialize} api={editorApiRef.current} disabled={!canEdit || saving || !commands}
           mixed={!!commands?.getCommandState("underline",null).mixed} report={reportError} copy={bytes=>void write("copy",bytes)} />}
         onDirection={async ()=>{

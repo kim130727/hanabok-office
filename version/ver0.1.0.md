@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · DOCX-291~300 스크립트별 글꼴)
+
+- **완료** — [스크립트별 글꼴과 사본 저장](../docs/하나복오피스_DOCX_스크립트별_글꼴과_사본_저장.md)을 홈 글꼴 목록에 연결했다. 본문 선택 또는 커서 구간의 네 글꼴, 제목·본문 테마, 별칭과 복합 문자 크기·굵게·기울임을 사본에 반영한다. 밑줄과 글꼴의 선택 범위 분할 처리를 공통화했다.
+- **검증** — 타입 검사, npm test 대상 142건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 378건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 글꼴 및 밑줄 검사 총 4건 통과. 취소 후 키보드 선택, 직접 지정과 테마 전환, 원본 버전 유지, 사본 재열기·재저장 XML을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-script-fonts.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-script-fonts-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-script-fonts.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-script-fonts-narrow.png)
+- **제한과 미확인** — 단순 본문 한 문단을 대상으로 한다. 상속 서식 계산, 운영체제별 글꼴 대체, Windows 설치판과 기준 Word의 실제 조판 일치는 미검증이다.
+- **다음** — DOCX-301~310 고급 문자 조판.
+
 ## 2026-12-28 진행 현황 (postech · DOCX-281~290 밑줄 세부 형식)
 
 - **완료** — [선택 영역 밑줄과 테마색](../docs/하나복오피스_DOCX_선택_영역_밑줄과_테마색.md)을 홈의 기본 밑줄 옆에 연결했다. 사본에 8종의 밑줄과 강조 테마색을 지정하고 혼합 상태를 표시한다. 편집기에서 사본을 읽을 때 저장 콜백이 원본 버전을 올리는 문제를 수정했다.

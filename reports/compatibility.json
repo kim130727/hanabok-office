@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 368,
-  "implementationRate": 38.3,
+  "contractCount": 378,
+  "implementationRate": 38.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1150,
+    "implemented": 1160,
     "roundtripTested": 920,
-    "unitTested": 230,
+    "unitTested": 240,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 740,
+    "adapter": 750,
     "extend-engine": 20,
-    "unknown": 1760,
+    "unknown": 1750,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 230,
-    "proposed": 1760,
+    "unit-tested": 240,
+    "proposed": 1750,
     "unsupported": 30,
     "specified": 10
   },
@@ -2303,6 +2303,86 @@
     {
       "id": "DOCX-290",
       "title": "혼합 밑줄 상태",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-291",
+      "title": "ascii 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-292",
+      "title": "hAnsi 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-293",
+      "title": "eastAsia 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-294",
+      "title": "cs 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-295",
+      "title": "테마 major 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-296",
+      "title": "테마 minor 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-297",
+      "title": "복합 스크립트 크기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-298",
+      "title": "복합 스크립트 굵게",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-299",
+      "title": "복합 스크립트 기울임",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-300",
+      "title": "글꼴 이름 별칭",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

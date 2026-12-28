@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 740,
+      "adapter": 750,
       "extend-engine": 20,
-      "unknown": 1760,
+      "unknown": 1750,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 230,
-      "proposed": 1760,
+      "unit-tested": 240,
+      "proposed": 1750,
       "unsupported": 30,
       "specified": 10
     }
@@ -1428,19 +1428,28 @@
       ],
       "ooxmlHints": "w:rFonts,w:sz,w:szCs",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxScriptFonts.ts",
+          "src/adapters/office/scriptFontCopy.ts",
+          "src/adapters/office/docxRunCopy.ts",
+          "src/adapters/office/docxUnderline.ts",
+          "src/components/ScriptFontDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "단순 본문 구간의 문자별 글꼴, 테마·별칭과 복합 문자 서식 사본 저장"
       },
       "featureCount": 10,
       "featureIds": [

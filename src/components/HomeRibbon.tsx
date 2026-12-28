@@ -3,7 +3,7 @@ import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpDown, ArrowUpToLine,
   Bold, CaseSensitive, ChevronDown, ClipboardPaste, Copy, Eraser, Grid2X2, Highlighter,
   IndentDecrease, IndentIncrease, Italic, Layers, List, ListOrdered, PaintBucket,
-  Paintbrush, PanelTop, Plus, Replace, Scissors, Search, Shapes, Strikethrough,
+  Paintbrush, PanelTop, Plus, Replace, Scissors, Search, Settings2, Shapes, Strikethrough,
   Subscript, Superscript, TextCursorInput, TextSelect, Trash2, Underline, WrapText, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onScriptFonts?: ()=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -126,7 +126,7 @@ export function Group({ title, children }: { title: string; children: ReactNode 
   </section>;
 }
 
-function Field({ adapter, run, locked, size = false }: Pick<Tools, "adapter" | "run" | "locked"> & { size?: boolean }) {
+function Field({ adapter, run, locked, size = false, onScriptFonts }: Pick<Tools, "adapter" | "run" | "locked"> & { size?: boolean; onScriptFonts?: ()=>void }) {
   const id = size ? "fontSize" : "fontFamily";
   const label = size ? "글자 크기" : "글꼴";
   const options = size ? ["8","9","10","10.5","11","12","14","16","18","20","24","28","32","36","48","72"]
@@ -159,6 +159,7 @@ function Field({ adapter, run, locked, size = false }: Pick<Tools, "adapter" | "
         }
       }} />
     <RibbonMenu label={label + " 목록"} disabled={locked || !state.enabled}>
+      {!size && onScriptFonts && <button type="button" className="hb-key" data-command="docx.291" disabled={locked} onClick={onScriptFonts}><Settings2/>스크립트별 글꼴</button>}
       {options.filter(v => size || v.toLowerCase().includes(draft?.toLowerCase() ?? "")).map(v =>
         <button type="button" key={v} className="hb-key" aria-pressed={current === v}
           style={size ? undefined : { fontFamily: v }} onClick={() => commit(v)}>{v}</button>)}
