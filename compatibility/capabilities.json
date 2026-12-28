@@ -12176,10 +12176,11 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "verification/markup-compatibility.mjs",
+          "src/adapters/office/markupCompatibility.js",
+          "src/adapters/office/officeSaveGuard.js",
           "verification/roundtrip-comparator.mjs"
         ],
-        "notes": "구조 검증 도구의 마크업 분기 해석 및 손실 진단. 편집 엔진 보존·복원과 기준 Office 검증 제외"
+        "notes": "마크업 진단과 저장 전 확장 정보 손실 차단. 자동 복원과 기준 Office 검증 제외"
       },
       "featureCount": 10,
       "featureIds": [

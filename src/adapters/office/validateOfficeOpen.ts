@@ -2,7 +2,7 @@ import InspectionWorker from "./ooxmlInspection.worker?worker&inline";
 
 type Format = "docx" | "xlsx" | "pptx";
 
-async function inspect(buffer: ArrayBuffer, format: Format, signal: AbortSignal): Promise<string | null> {
+async function inspect(buffer: ArrayBuffer, format: Format, signal: AbortSignal, original?: ArrayBuffer): Promise<string | null> {
   signal.throwIfAborted();
   let worker: Worker | undefined;
   let abort: (() => void) | undefined;
@@ -16,17 +16,36 @@ async function inspect(buffer: ArrayBuffer, format: Format, signal: AbortSignal)
       active.onerror = event => { event.preventDefault(); reject(new Error("Worker unavailable")); };
       active.onmessageerror = () => reject(new Error("Worker message error"));
       // Keep the host's original buffer attached for editing and downloading.
-      active.postMessage({ buffer, format });
+      active.postMessage({ buffer, format, original });
     });
   } catch {
     signal.throwIfAborted();
     // Hosts may disable blob workers in their content security policy.
+    if (original !== undefined) {
+      const { checkOfficeSave } = await import("./officeSaveGuard.js");
+      signal.throwIfAborted();
+      return checkOfficeSave(original, buffer, format);
+    }
     const { inspectOoxmlPackage } = await import("./ooxmlPackage.js");
     signal.throwIfAborted();
     return inspectOoxmlPackage(new Uint8Array(buffer), format).errors[0] ?? null;
   } finally {
     if (abort) signal.removeEventListener("abort", abort);
     worker?.terminate();
+  }
+}
+
+export async function validateOfficeSave(original: ArrayBuffer, candidate: ArrayBuffer, format: Format, signal: AbortSignal) {
+  try {
+    const failure = await inspect(candidate, format, signal, original);
+    if (failure === null) return;
+    throw new Error(failure);
+  } catch (error) {
+    signal.throwIfAborted();
+    const loss = error instanceof Error && /^[A-Z_]+_LOSS\b/.test(error.message);
+    throw new Error(loss
+      ? "정보 손실 위험으로 저장 중단. 파일 메뉴에서 편집본을 따로 저장하세요."
+      : "파일 무결성을 확인할 수 없어 원본 저장을 중단했습니다.", { cause: error });
   }
 }
 

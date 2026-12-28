@@ -1,5 +1,6 @@
+import { compareOoxmlRoundTrip } from "./roundtrip-comparator.mjs";
 import { test, expect } from "@playwright/test";
-import { zipSync } from "fflate";
+import { zipSync, unzipSync, strFromU8, strToU8 } from "fflate";
 import { readFile } from "node:fs/promises";
 
 for (const [format, file] of Object.entries({
@@ -31,6 +32,14 @@ for (const [format, file] of Object.entries({
       } else {
         await expect(canvas).toBeVisible();
         await expect(canvas.locator("canvas").first()).toBeAttached();
+        await page.getByRole("button", {name:"파일", exact:true}).click();
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", {name:"편집본 저장", exact:true}).click();
+        const bytes = await readFile(await (await download).path());
+        const diff = compareOoxmlRoundTrip(buffer, bytes, {expectedFormat: format});
+        expect(diff.errors).toEqual([]);
+        await page.getByRole("button", { name: "빠른 저장", exact: true }).click();
+        await expect(page.getByText(/저장 완료 \(v2/).first()).toBeVisible();
       }
     });
   }
@@ -76,5 +85,51 @@ for (const blocked of [false, true]) {
       expect(result.response).toMatch(/^ZIP_CRC/);
       expect(result.ticks).toBeGreaterThan(0);
     }
+  });
+}
+
+for (const mode of ["preserved", "manual-loss", "auto-loss"]) {
+  test("XLSX 확장 정보 " + mode, async ({ page }) => {
+    await page.route(/^https?:/, route =>
+      new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
+    const plain = await readFile("fixtures/xlsx/budget-summary.xlsx");
+    const files = unzipSync(plain);
+    if (mode !== "preserved") {
+      // Simulate a serializer dropping the extension only at the worker input.
+      // The real guard, storage adapter, error handling and downloads remain active.
+      await page.addInitScript(candidate => {
+        const post = Worker.prototype.postMessage;
+        Worker.prototype.postMessage = function (data, ...rest) {
+          if (data?.format === "xlsx" && data.original instanceof ArrayBuffer) {
+            data = { ...data, buffer: Uint8Array.from(candidate).buffer };
+          }
+          return post.call(this, data, ...rest);
+        };
+      }, [...plain]);
+    }
+    files["xl/workbook.xml"] = strToU8(strFromU8(files["xl/workbook.xml"]).replace('mc:Ignorable="x15"',
+      'mc:Ignorable="x15 vendor" xmlns:vendor="urn:hanabok:test" vendor:flag="keep"'));
+    const buffer = Buffer.from(zipSync(files));
+    await page.goto("/");
+    await page.locator('input[type=file]').first().setInputFiles({
+      name: "extension.xlsx", mimeType: "application/octet-stream", buffer,
+    });
+    await expect(page.getByTestId("xlsx-name-box")).toBeVisible();
+    await page.getByRole("button", { name: "굵게", exact: true }).click();
+    if (mode !== "auto-loss") await page.getByRole("button", { name: "빠른 저장", exact: true }).click();
+    const status = mode === "preserved" ? /저장 완료 \(v2/ : /정보 손실 위험으로 저장 중단/;
+    await expect(page.getByText(status).first()).toBeVisible();
+    await page.getByRole("button", { name: "파일", exact: true }).click();
+    const original = page.waitForEvent("download");
+    await page.getByRole("button", { name: "원본 다운로드", exact: true }).click();
+    const saved = await readFile(await (await original).path());
+    if (mode === "preserved") {
+      expect(strFromU8(unzipSync(saved)["xl/workbook.xml"])).toContain('vendor:flag="keep"');
+    } else {
+      expect(saved.equals(buffer)).toBe(true);
+    }
+    const copy = page.waitForEvent("download");
+    await page.getByRole("button", { name: "편집본 저장", exact: true }).click();
+    expect((await readFile(await (await copy).path())).length).toBeGreaterThan(0);
   });
 }

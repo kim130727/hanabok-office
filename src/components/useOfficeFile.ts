@@ -42,6 +42,9 @@ export function useOfficeFile(
   const [lastSavedAt, setLastSavedAt] = useState("");
 
   const pending = useRef(false);
+  const editRevision = useRef(0);
+  const validation = useRef<AbortController | null>(null);
+  useEffect(() => () => validation.current?.abort(), [doc.id, doc.version, canEdit, workspaceApi]);
   const savedVersion = useRef<number | null>(null);
   const latest = useRef(doc);
   latest.current = doc;
@@ -77,6 +80,9 @@ export function useOfficeFile(
           : "다운로드 준비 중...",
       );
       const current = latest.current;
+      const revision = editRevision.current;
+      const controller = new AbortController();
+      validation.current = controller;
       try {
         const data =
           mode === "original"
@@ -92,12 +98,24 @@ export function useOfficeFile(
           setMessage(mode === "original" ? "저장된 원본 다운로드" : "현재 편집본 다운로드");
           return;
         }
-        const outBytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+        // Snapshot the exact view before awaiting storage or worker I/O.
+        const outBytes = new Uint8Array(data instanceof Uint8Array ? data : new Uint8Array(data));
+        const [{ validateOfficeSave }, original] = await Promise.all([
+          import("../adapters/office/validateOfficeOpen"),
+          workspaceApi.getDocumentBytes(current.id),
+        ]);
+        controller.signal.throwIfAborted();
+        if (current.remote_etag && original.etag && current.remote_etag !== original.etag) {
+          throw new Error("원본이 변경되어 저장을 중단했습니다. 편집본을 따로 저장하세요.");
+        }
+        await validateOfficeSave(original.buffer, outBytes.buffer, format.toLowerCase() as "docx" | "xlsx" | "pptx", controller.signal);
+        controller.signal.throwIfAborted();
+        if (latest.current.id !== current.id || latest.current.version !== current.version) return;
         const { document } = await workspaceApi.saveDocumentBytes(
           current.id,
           outBytes,
           {
-            expectedEtag: current.remote_etag,
+            expectedEtag: current.remote_etag || original.etag,
             note: isAuto ? `BetterOffice ${format} 자동 저장` : `BetterOffice ${format} 저장`,
           },
         );
@@ -115,13 +133,15 @@ export function useOfficeFile(
         savedVersion.current = document.version;
         latest.current = document;
         onUpdated(document);
-        setDirty(false);
+        const changed = editRevision.current !== revision;
+        setDirty(changed);
         const nowLabel = new Date().toLocaleTimeString("ko-KR");
         setLastSavedAt(nowLabel);
-        setMessage(`${isAuto ? "자동 저장 완료" : "저장 완료"} (v${document.version} · ${nowLabel})`);
+        setMessage(changed ? "저장 후 변경 사항 있음" : `${isAuto ? "자동 저장 완료" : "저장 완료"} (v${document.version} · ${nowLabel})`);
       } catch (error) {
-        reportError(error);
+        if (!controller.signal.aborted) reportError(error);
       } finally {
+        validation.current = null;
         pending.current = false;
         setSaving(false);
       }
@@ -131,6 +151,7 @@ export function useOfficeFile(
 
   const markDirty = useCallback(() => {
     if (!canEdit) return;
+    editRevision.current++;
     setDirty(true);
     setFailed(false);
     setMessage("변경 사항 있음");
@@ -146,7 +167,7 @@ export function useOfficeFile(
   useEffect(() => {
     if (!autoSaveEnabled) {
       clearAutoSaveTimer();
-    } else if (dirty && canEdit && !pending.current) {
+    } else if (dirty && canEdit && !pending.current && !failed) {
       const delay = optionsRef.current.autoSaveDelayMs ?? 8000;
       clearAutoSaveTimer();
       autoSaveTimerRef.current = window.setTimeout(() => {
@@ -155,7 +176,7 @@ export function useOfficeFile(
       }, delay);
     }
     return clearAutoSaveTimer;
-  }, [autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, write]);
+  }, [autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
 
   // CORE-02: 표준 키보드 단축키 (Ctrl/Cmd + S / P / F / H) 통일
   useEffect(() => {

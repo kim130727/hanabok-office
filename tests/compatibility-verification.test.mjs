@@ -9,6 +9,7 @@ import { createRequire } from "node:module";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
 import { inspectOoxmlPackage, readZipEntries } from "../verification/ooxml-inspector.mjs";
+import { checkOfficeSave } from "../src/adapters/office/officeSaveGuard.js";
 import { inspectMarkup } from "../verification/markup-compatibility.mjs";
 import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
@@ -1536,6 +1537,16 @@ test("CORE-111~120 round trip diagnoses losses without rejecting prefix or ID ch
     });
   }
   const before = make();
+  assert.equal(checkOfficeSave(new ArrayBuffer(0), before, "docx"), null);
+  assert.equal(checkOfficeSave(before, before, "docx"), null);
+  assert.match(checkOfficeSave(before, make(doc.replace('x:id="7"', "")), "docx"), /MC_ATTRIBUTE_LOSS/);
+  assert.match(checkOfficeSave(before, make(doc, ""), "docx"), /RELATIONSHIP_LOSS/);
+  assert.match(checkOfficeSave(before, make(doc, "", false), "docx"), /SILENT_PART_LOSS/);
+  assert.match(checkOfficeSave(before, make("<broken>"), "docx"), /INVALID_XML/);
+  assert.match(checkOfficeSave(before, before, "pptx"), /FORMAT_MISMATCH/);
+  assert.throws(() => checkOfficeSave(before, before.subarray(0, 20), "docx"), /INVALID_ZIP/);
+  const withExtension = make(doc.replace("</w:document>", '<w:extLst><w:ext uri="vendor"/></w:extLst></w:document>'));
+  assert.match(checkOfficeSave(withExtension, before, "docx"), /EXT_URI_LOSS/);
   const compare = (after, options) => compareOoxmlRoundTrip(before, after, options);
   const same = compare(make(doc.replace("xmlns:x", "xmlns:v").replace('="x"', '="v"').replace("x:id", "v:id"),
     rel.replace("r1", "r2").replace("extra.xml", "/word/extra.xml")));
