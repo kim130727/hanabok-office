@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 418,
-  "implementationRate": 40,
+  "contractCount": 428,
+  "implementationRate": 40.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1200,
+    "implemented": 1210,
     "roundtripTested": 920,
-    "unitTested": 280,
+    "unitTested": 290,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 790,
+    "adapter": 800,
     "extend-engine": 20,
-    "unknown": 1710,
+    "unknown": 1700,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 280,
-    "proposed": 1710,
+    "unit-tested": 290,
+    "proposed": 1700,
     "unsupported": 30,
     "specified": 10
   },
@@ -2703,6 +2703,86 @@
     {
       "id": "DOCX-340",
       "title": "목록 텍스트 탭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-341",
+      "title": "같은 스타일 간격 억제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-342",
+      "title": "자동 문단 앞 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-343",
+      "title": "자동 문단 뒤 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-344",
+      "title": "절대 줄 높이",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-345",
+      "title": "최소 줄 높이",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-346",
+      "title": "줄 간격 배수",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-347",
+      "title": "문단 격자 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-348",
+      "title": "라인 간격 예외",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-349",
+      "title": "문단 음수 들여쓰기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-350",
+      "title": "여백 내 정렬",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

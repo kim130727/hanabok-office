@@ -1,3 +1,5 @@
+import {DocxSpacingDialog} from "./DocxSpacingDialog";
+import {spacingSource,type SpacingSource} from "../adapters/office/docxSpacingXml";
 import {DocxListDialog} from "./DocxListDialog";
 import {readLists,type ListSource} from "../adapters/office/docxListXml";
 import {DocxStylePane} from "./DocxStylePane";
@@ -217,6 +219,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [paragraphSpacing,setSpacingSource]=useState<SpacingSource|null>(null);
+  useEffect(()=>setSpacingSource(null),[docBytes,canEdit]);
   const [listSource,setListSource]=useState<ListSource|null>(null);
   useEffect(()=>setListSource(null),[docBytes,canEdit]);
   const [styleSource,setStyleSource]=useState<ReturnType<typeof readStyleModel> | null>(null);
@@ -434,7 +438,21 @@ export default function DocxEditorPanel({
         setListSource(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{ setListSource(null); void write("copy",bytes); }} />}
+      {paragraphSpacing && canEdit && <DocxSpacingDialog source={paragraphSpacing} close={()=>{
+        setSpacingSource(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setSpacingSource(null); void write("copy",bytes); }} />}
       <OfficeRibbon
+        onSpacing={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const range=await underlineRange(api,true).catch(()=>undefined);
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current)
+              setSpacingSource(spacingSource(new Uint8Array(bytes),range?.story==="body"?range:undefined));
+          } catch (error) { reportError(error); }
+        }}
         onLists={async ()=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;

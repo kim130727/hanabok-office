@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onSpacing?: ()=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -268,10 +268,6 @@ export function HomeRibbon(props: HomeProps) {
   const tool = (value: string) => tools.find(([, ,args]) => args && typeof args === "object" && "value" in args && args.value === value)!;
   const styles = byId("paragraphStyle");
   const activeStyle = styles.find(([, id, args]) => adapter.getCommandState(id, args).active)?.[0] ?? "본문";
-  const menuIcon = (name: string, face: ReactNode, ...ids: string[]) => <RibbonMenu label={name} face={face}
-    disabled={!ids.flatMap(byId).some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
-    {list(...ids)}
-  </RibbonMenu>;
   return <div className="hb-home" data-engine={engine} onKeyDown={moveFocus}
     onMouseDown={e => { if ((e.target as Element).closest("button")) e.preventDefault(); }}>
     <Group title="클립보드">
@@ -316,7 +312,12 @@ export function HomeRibbon(props: HomeProps) {
       {sheet && button("textWrapping")}
       {sheet && menu("병합","merge")}
       {doc && <>
-        {menuIcon("줄간격", <ArrowUpDown />, "lineSpacing")}
+        <RibbonMenu label="줄간격" face={<ArrowUpDown />} disabled={locked || (!props.onSpacing && !byId("lineSpacing").some(([,id,args])=>adapter.canExecute(id,args)))}>
+          {list("lineSpacing")}
+          {props.onSpacing && <button type="button" className="hb-key" data-command="docx.341" onClick={props.onSpacing}>
+            <Settings2/>문단 간격 세부 설정
+          </button>}
+        </RibbonMenu>
         {button("bulletList")}
         <div className="hb-split">
           {button("numberedList")}

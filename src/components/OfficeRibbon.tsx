@@ -117,7 +117,7 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
-  onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
+  onSpacing?: ()=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
   underlineMenu?: React.ReactNode;
   onDirection?: () => void;
   extraControls?: React.ReactNode;
@@ -306,6 +306,7 @@ export function OfficeRibbon({
   onRename,
   onDelete,
   onClose,
+  onSpacing,
   onLists,
   onStyles,
   onScriptFonts,
@@ -536,7 +537,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
-      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onLists={onLists} onStyles={onStyles} />
+      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} onStyles={onStyles} />
   ) : (
     <div className="hb-home">
       {term ? (

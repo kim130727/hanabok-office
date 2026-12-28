@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 790,
+      "adapter": 800,
       "extend-engine": 20,
-      "unknown": 1710,
+      "unknown": 1700,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 280,
-      "proposed": 1710,
+      "unit-tested": 290,
+      "proposed": 1700,
       "unsupported": 30,
       "specified": 10
     }
@@ -1672,19 +1672,26 @@
       ],
       "ooxmlHints": "w:pPr,w:spacing,w:contextualSpacing",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxSpacing.ts",
+          "src/adapters/office/docxSpacingXml.ts",
+          "src/components/DocxSpacingDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "연속 문단의 같은 스타일 간격, 자동 간격, 줄 높이 예외와 격자, 들여쓰기 및 정렬 사본 저장"
       },
       "featureCount": 10,
       "featureIds": [
