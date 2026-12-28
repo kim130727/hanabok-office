@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -58,8 +58,8 @@ export function moveFocus(event: KeyboardEvent<HTMLElement>) {
 }
 
 // The top layer escapes both the horizontal ribbon scroller and editor stacking contexts.
-export function RibbonMenu({ label, children, face, disabled, className = "" }: {
-  label: string; children: ReactNode; face?: ReactNode; disabled?: boolean; className?: string;
+export function RibbonMenu({ label, children, face, disabled, onShow, className = "" }: {
+  onShow?: ()=>void; label: string; children: ReactNode; face?: ReactNode; disabled?: boolean; className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -81,6 +81,7 @@ export function RibbonMenu({ label, children, face, disabled, className = "" }: 
     const menu = ref.current!;
     if (menu.matches(":popover-open")) return menu.hidePopover();
     const rect = trigger.current!.getBoundingClientRect();
+    onShow?.();
     menu.showPopover();
     menu.scrollTop = 0;
     menu.style.left = Math.max(4, Math.min(rect.left, innerWidth - menu.offsetWidth - 6)) + "px";
@@ -293,7 +294,7 @@ export function HomeRibbon(props: HomeProps) {
       <Field {...props}/>
       <Field {...props} size/>
       {!doc && byId("fontSizeStep").map((a,i) => key(a,undefined,i ? "A−" : "A+","hb-hide-narrow"))}
-      {button("bold")}{button("italic")}{button("underline")}{button("strikethrough")}
+      {button("bold")}{button("italic")}{button("underline")}{doc && props.underlineMenu}{button("strikethrough")}
       {doc && <>{button("superscript", undefined, undefined, "hb-hide-narrow")}{button("subscript", undefined, undefined, "hb-hide-narrow")}</>}
       {tint("textColor","글자색")}
       {doc && tint("highlightColor","형광펜")}

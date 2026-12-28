@@ -117,6 +117,7 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
+  underlineMenu?: React.ReactNode;
   onDirection?: () => void;
   extraControls?: React.ReactNode;
   compact?: boolean;
@@ -304,6 +305,7 @@ export function OfficeRibbon({
   onRename,
   onDelete,
   onClose,
+  underlineMenu,
   onDirection,
   extraControls,
   compact = false,
@@ -530,7 +532,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
-      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} />
+      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} />
   ) : (
     <div className="hb-home">
       {term ? (

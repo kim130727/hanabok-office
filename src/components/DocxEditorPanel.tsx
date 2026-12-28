@@ -1,3 +1,4 @@
+import { DocxUnderline } from "./DocxUnderline";
 import { DocxDirectionDialog } from "./DocxDirectionDialog";
 import { directionDocument, type DirectionDocument } from "../adapters/office/docxDirection";
 import { useEngineLifecycle } from "./useEngineLifecycle";
@@ -210,11 +211,15 @@ export default function DocxEditorPanel({
 
   const [direction,setDirection] = useState<DirectionDocument | null>(null);
   useEffect(()=>setDirection(null),[docBytes,canEdit]);
+  // BetterOffice also emits onSave when save() is used to read a snapshot.
+  const snapshotDepth = useRef(0);
   const serialize = useCallback(async () => {
     const api = editorApiRef.current;
     await api?.flushPendingInput();
     if (api !== editorApiRef.current) throw new Error("문서가 변경되었습니다.");
-    return api?.save();
+    snapshotDepth.current++;
+    try { return await api?.save(); }
+    finally { snapshotDepth.current--; }
   }, []);
   const {
     message,
@@ -402,6 +407,8 @@ export default function DocxEditorPanel({
           void write("copy",bytes);
         }} />}
       <OfficeRibbon
+        underlineMenu={<DocxUnderline serialize={serialize} api={editorApiRef.current} disabled={!canEdit || saving || !commands}
+          mixed={!!commands?.getCommandState("underline",null).mixed} report={reportError} copy={bytes=>void write("copy",bytes)} />}
         onDirection={async ()=>{
           if (!canEdit || saving) return;
           try {
@@ -699,7 +706,7 @@ export default function DocxEditorPanel({
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-docx", api.commands));
             }}
-            onSave={(buf) => void write("save", buf)}
+            onSave={(buf) => { if (!snapshotDepth.current) void write("save", buf); }}
             onError={engine.onError}
           />
         </div>

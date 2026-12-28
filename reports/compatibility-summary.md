@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 358건
-- **기능 구현률 (참고 지표)**: 38% (1140 / 3000)
+- **상세 계약(Contract) 작성 수**: 368건
+- **기능 구현률 (참고 지표)**: 38.3% (1150 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1770 | 59.0% |
-| `adapter` | 730 | 24.3% |
+| `unknown` | 1760 | 58.7% |
+| `adapter` | 740 | 24.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1770 | 59.0% |
+| `proposed` | 1760 | 58.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 220 | 7.3% |
+| `unit-tested` | 230 | 7.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -315,6 +315,16 @@
 | `DOCX-278` | 양방향 선택 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-279` | 양방향 목록 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-280` | 방향 전환 내보내기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-281` | 단일 밑줄 렌더 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-282` | 단어만 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-283` | 이중 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-284` | 굵은 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-285` | 점선 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-286` | 긴 파선 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-287` | 물결 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-288` | 이중 물결 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-289` | 밑줄 테마색 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-290` | 혼합 밑줄 상태 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

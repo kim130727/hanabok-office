@@ -1,0 +1,79 @@
+{
+  "id": "DOCX-290",
+  "title": "혼합 밑줄 상태",
+  "scope": "홈의 밑줄 옵션에서 선택 구간의 밑줄을 지정하고 사본으로 내보내기",
+  "out_of_scope": [
+    "여러 문단에 걸친 선택",
+    "상속 스타일 계산",
+    "기준 Word와 픽셀 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.2.40 u",
+      "qnames": [
+        "w:r",
+        "w:rPr",
+        "w:u",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본 문서는"
+  },
+  "require": [
+    "편집 가능한 DOCX 단순 본문 한 문단의 텍스트 선택"
+  ],
+  "behavior": [
+    "선택 영역의 직접 지정 밑줄 모양 또는 색이 다르면 혼합 표시"
+  ],
+  "ensure": [
+    "선택하지 않은 텍스트 보존"
+  ],
+  "failures": {
+    "invalid": "선택이 비었거나 대상이 변경되면 작업 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "다운로드한 DOCX의 w:u 및 선택 경계를 확인하고 재열기"
+  },
+  "tests": [
+    "DOCX-281~290"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxUnderline.ts",
+      "src/adapters/office/underlineTheme.ts",
+      "src/components/DocxUnderline.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx",
+      "src/styles/ribbon.css"
+    ],
+    "testFiles": [
+      "tests/docx/underline.test.mjs",
+      "verification/docx/underline.spec.mjs"
+    ]
+  }
+}

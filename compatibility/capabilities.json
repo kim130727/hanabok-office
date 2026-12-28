@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 730,
+      "adapter": 740,
       "extend-engine": 20,
-      "unknown": 1770,
+      "unknown": 1760,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 220,
-      "proposed": 1770,
+      "unit-tested": 230,
+      "proposed": 1760,
       "unsupported": 30,
       "specified": 10
     }
@@ -1377,19 +1377,29 @@
       ],
       "ooxmlHints": "w:rPr,w:u",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
-        "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "sdkCommands": [
+          "underline"
+        ],
+        "hanabokFiles": [
+          "src/adapters/office/docxUnderline.ts",
+          "src/adapters/office/underlineTheme.ts",
+          "src/components/DocxUnderline.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/styles/ribbon.css"
+        ],
+        "notes": "선택 구간 밑줄 8종과 혼합 상태, 밑줄 강조 테마색 사본 내보내기"
       },
       "featureCount": 10,
       "featureIds": [

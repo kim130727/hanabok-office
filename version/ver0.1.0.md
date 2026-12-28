@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · DOCX-281~290 밑줄 세부 형식)
+
+- **완료** — [선택 영역 밑줄과 테마색](../docs/하나복오피스_DOCX_선택_영역_밑줄과_테마색.md)을 홈의 기본 밑줄 옆에 연결했다. 사본에 8종의 밑줄과 강조 테마색을 지정하고 혼합 상태를 표시한다. 편집기에서 사본을 읽을 때 저장 콜백이 원본 버전을 올리는 문제를 수정했다.
+- **검증** — 타입 검사, npm test 대상 139건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 368건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 데모 빌드는 프로세스 메모리 한도 조정 후 통과했고 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 8종 선택 범위와 저장 XML, 강조 2, 원본 버전 유지, 사본 재열기 후 혼합 표시와 480px 키보드 조작을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-underline.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-underline-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-underline.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-underline-narrow.png)
+- **제한과 미확인** — 편집기 직접 적용 실험에서 이중 밑줄이 XML에 남지 않아 세부 형식은 단순 본문 한 문단의 사본 저장으로 제공한다. 스타일 상속, 실제 캔버스와 기준 Word의 선 모양 일치, Windows 설치판은 미검증이다.
+- **다음** — DOCX-291~300 스크립트별 글꼴.
+
 ## 2026-12-28 진행 현황 (postech · DOCX-271~280 양방향 및 세로 조판)
 
 - **완료** — [양방향과 세로 조판](../docs/하나복오피스_DOCX_양방향과_세로_조판.md)을 기존 레이아웃의 문단 방향 메뉴에 연결했다. 단순 본문 문단과 글자 구간에 방향을 지정하고 혼합 문자와 목록, 세로 라틴 회전·세움을 미리 본 뒤 DOCX 사본에 적용한다. 취소 시 설정을 폐기한다.

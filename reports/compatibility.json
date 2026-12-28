@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 358,
-  "implementationRate": 38,
+  "contractCount": 368,
+  "implementationRate": 38.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1140,
+    "implemented": 1150,
     "roundtripTested": 920,
-    "unitTested": 220,
+    "unitTested": 230,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 730,
+    "adapter": 740,
     "extend-engine": 20,
-    "unknown": 1770,
+    "unknown": 1760,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 220,
-    "proposed": 1770,
+    "unit-tested": 230,
+    "proposed": 1760,
     "unsupported": 30,
     "specified": 10
   },
@@ -2223,6 +2223,86 @@
     {
       "id": "DOCX-280",
       "title": "방향 전환 내보내기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-281",
+      "title": "단일 밑줄 렌더",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-282",
+      "title": "단어만 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-283",
+      "title": "이중 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-284",
+      "title": "굵은 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-285",
+      "title": "점선 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-286",
+      "title": "긴 파선 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-287",
+      "title": "물결 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-288",
+      "title": "이중 물결 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-289",
+      "title": "밑줄 테마색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-290",
+      "title": "혼합 밑줄 상태",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
