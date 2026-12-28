@@ -1,0 +1,75 @@
+{
+  "id": "CORE-171",
+  "title": "미인증 목록 접근",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "호스트 세션과 저장소 어댑터의 인증 수명",
+  "out_of_scope": [
+    "호스트 로그인 서버 구축",
+    "익명 Firebase 데모에 운영 인증 적용"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "clause": "Session lifecycle"
+    }
+  ],
+  "input": {
+    "document": "OfficeWorkspacePort",
+    "scope": "조직·사용자·권한 버전별 세션"
+  },
+  "require": [
+    "호스트 인증·CSRF 검증",
+    "세션 종료 및 권한 변경 연동"
+  ],
+  "behavior": [
+    "세션이 없거나 만료되면 목록을 401로 거부"
+  ],
+  "ensure": [
+    "세션 종료 후 지연 응답 무시 및 자동 쓰기 재시도 금지"
+  ],
+  "failures": {
+    "unauthenticated": "401",
+    "revoked": "403 및 세션 종료",
+    "csrf": "변경 요청 전송 차단"
+  },
+  "io": {
+    "formats": [
+      ".txt",
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "Edge IndexedDB 초안·버전 격리 및 동일 계정 재열기"
+  },
+  "tests": [
+    "CORE-171~180"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/serverAccess.ts",
+      "src/adapters/office/session.ts",
+      "src/adapters/office/hostHttpAdapter.ts",
+      "src/adapters/office/localWorkspaceMeta.ts",
+      "src/components/HanabokOfficeWorkspace.tsx",
+      "demo/adapters/firebaseAuth.ts",
+      "demo/adapters/firebaseOfficeAdapter.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs",
+      "verification/session.spec.mjs"
+    ]
+  }
+}

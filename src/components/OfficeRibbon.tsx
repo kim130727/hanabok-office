@@ -1,8 +1,14 @@
+import { CollaborationStatus, type CollaborationStatusProps } from "./CollaborationStatus";
+import { useRibbonHints } from "./useOfficeFocus";
+import { composing, disabledReason, searchRibbon } from "../adapters/office/commandRouting";
+import { VersionComparison, type VersionPort } from "./VersionComparison";
+import { DraftRecovery, type RecoveryPort } from "./DraftRecovery";
+import { DocumentProperties, type PropertiesPort } from "./DocumentProperties";
 import { DocxRibbon } from "./DocxRibbon";
 import { XlsxRibbon } from "./XlsxRibbon";
 import { PptxRibbon } from "./PptxRibbon";
 import { HomeRibbon, ShapeGallery } from "./HomeRibbon";
-import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useMemo, useReducer, useState } from "react";
 import {
   AlignCenter,
   AlignJustify,
@@ -97,6 +103,9 @@ export interface OfficeRibbonProps {
   commandAdapter?: ChurchOfficeCommandAdapter | null;
   downloadUrl?: string;
   onDownload?: () => void;
+  versions?: VersionPort;
+  recovery?: RecoveryPort;
+  properties?: PropertiesPort;
   onCopy?: () => void;
   onSave?: () => void;
   onPrint?: () => void;
@@ -110,6 +119,7 @@ export interface OfficeRibbonProps {
   onClose: () => void;
   extraControls?: React.ReactNode;
   compact?: boolean;
+  unsaved?: boolean;
 }
 
 /**
@@ -279,6 +289,9 @@ export function OfficeRibbon({
   commandAdapter,
   downloadUrl,
   onDownload,
+  versions,
+  recovery,
+  properties,
   onCopy,
   onSave,
   onPrint,
@@ -292,7 +305,10 @@ export function OfficeRibbon({
   onClose,
   extraControls,
   compact = false,
+  unsaved = false,
 }: OfficeRibbonProps) {
+  const [showRecovery, setShowRecovery] = useState(false);
+  const [showProperties, setShowProperties] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("home");
   const workspaceChrome = useContext(WorkspaceChromeContext);
   const [localCollapsed, setLocalCollapsed] = useState(false);
@@ -344,22 +360,40 @@ export function OfficeRibbon({
   const canSave = Boolean(canEdit && onSave && !busy);
   const term = engineKey ? query.trim().toLowerCase() : "";
 
-  const searchResults: RibbonAction[] = term
-    ? allActions.filter(
-        ([label, id]) => label.toLowerCase().includes(term) || id.toLowerCase().includes(term),
-      )
-    : [];
+  const searchResults = searchRibbon([...allActions,["실행 취소","undo",null],["다시 실행","redo",null]],term);
+  const ribbonRoot=useRef<HTMLDivElement>(null);
+  useRibbonHints(ribbonRoot);
+  const latestRequest=useRef(0);
+  useEffect(()=>{
+    setFailure("");
+    setQuery("");
+    return ()=>{latestRequest.current++;};
+  },[commandAdapter]);
+  const reasonFor=([,id,args,viewOnly]:RibbonAction)=>
+    disabledReason(commandAdapter?.getCommandState(id,args),busy,canEdit || !!viewOnly);
 
   const activeLayoutTab = layoutTabs?.find((t) => t.key === activeTab) ?? null;
 
   const run = async (label: string, id: string, args: unknown = null) => {
-    setFailure("");
-    if (!(await commandAdapter?.execute(id, args))) {
-      setFailure(`${label} 명령을 실행할 수 없습니다.`);
+    const root=ribbonRoot.current;
+    if(!root?.isConnected || root.closest('[hidden],[inert],[aria-hidden="true"]')) return;
+    const request=++latestRequest.current;
+    const allowed=canEdit || allActions.some(([,key,payload,view])=>view && key===id && payload===args);
+    const reason=disabledReason(commandAdapter?.getCommandState(id,args),busy,allowed);
+    setFailure(reason);
+    if(reason || !commandAdapter) return;
+    try {
+      const result=commandAdapter.executeWithFeedback
+        ? await commandAdapter.executeWithFeedback(id,args)
+        : {ok:await commandAdapter.execute(id,args)};
+      if(request===latestRequest.current && !result.ok) setFailure(result.reason || label+" 명령을 실행할 수 없습니다.");
+    } catch {
+      if(request===latestRequest.current) setFailure(label+" 명령을 실행할 수 없습니다.");
     }
   };
 
   const selectTab = (tab: string) => {
+    latestRequest.current++;
     setQuery("");
     setFailure("");
     setActiveTab(tab);
@@ -368,7 +402,8 @@ export function OfficeRibbon({
   const renderActionButton = (action: RibbonAction, variant: "compact" | "large" | "style-card") => {
     const [label, id, args, viewOnly] = action;
     const state = commandAdapter?.getCommandState(id, args);
-    const disabled = busy || !state?.enabled || (!canEdit && !viewOnly);
+    const reason=disabledReason(state,busy,canEdit || !!viewOnly);
+    const disabled=!!reason;
     const active = Boolean(state?.active);
     const visual = getActionVisual(label, id);
 
@@ -387,7 +422,7 @@ export function OfficeRibbon({
           type="button"
           disabled={disabled}
           aria-pressed={active}
-          title={label}
+          title={reason ? label+' · '+reason : label}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => void run(label, id, args)}
           className="px-2.5 py-1 rounded-[4px] border border-slate-200 bg-white hover:border-[#1b3c73]/60 hover:bg-[#f0f4fa] aria-pressed:border-[#1b3c73] aria-pressed:bg-[#e5edf9] disabled:opacity-40 disabled:cursor-not-allowed flex flex-col items-center justify-center min-w-[56px] h-[44px] transition-colors cursor-pointer"
@@ -405,7 +440,7 @@ export function OfficeRibbon({
           type="button"
           disabled={disabled}
           aria-pressed={active}
-          title={label}
+          title={reason ? label+' · '+reason : label}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => void run(label, id, args)}
           className="px-2 py-1 rounded-[4px] border border-transparent hover:border-[#1b3c73]/30 hover:bg-[#f0f4fa] hover:text-[#1b3c73] aria-pressed:bg-[#e5edf9] aria-pressed:border-[#1b3c73] aria-pressed:text-[#1b3c73] text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed flex flex-col items-center justify-center gap-0.5 min-w-[48px] h-[44px] transition-colors cursor-pointer"
@@ -417,15 +452,17 @@ export function OfficeRibbon({
     }
 
     // Compact icon + optional label button
-    const showLabel = !visual.iconOnly;
+    const showLabel = !!term || !visual.iconOnly;
     return (
       <button
         key={label}
         type="button"
         disabled={disabled}
         aria-pressed={active}
-        title={label}
+        title={reason ? label+' · '+reason : label}
         aria-label={label}
+        aria-description={reason || undefined}
+        data-command={id}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => void run(label, id, args)}
         className={`shrink-0 text-[11px] font-medium rounded-[3px] ${
@@ -498,6 +535,9 @@ export function OfficeRibbon({
         <RibbonSection label={`"${query.trim()}" 검색 결과`}>
           <div className="flex items-center gap-1">
             {searchResults.map((action) => renderActionButton(action, "compact"))}
+            {!failure && searchResults.length===1 && reasonFor(searchResults[0]) && (
+              <span role="status" className="text-xs text-slate-700">{reasonFor(searchResults[0])}</span>
+            )}
             {searchResults.length === 0 && (
               <span className="text-xs text-slate-500 px-1">일치하는 명령이 없습니다.</span>
             )}
@@ -507,6 +547,9 @@ export function OfficeRibbon({
         <div className="flex items-center gap-1">
           <RibbonSection label="문서 작업">
             <div className="flex items-center gap-1">
+              {versions && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="버전" disabled={busy} onClick={versions.compare} />}
+              {recovery && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="복구" disabled={busy} onClick={() => setShowRecovery(true)} />}
+              {properties && <RibbonButton icon={<FileText className="w-3.5 h-3.5" />} label="정보" disabled={busy} onClick={() => setShowProperties(true)} />}
               {onCreateNew && (
                 <RibbonButton icon={<FilePlus2 className="w-3.5 h-3.5" />} label="새 문서" onClick={onCreateNew} />
               )}
@@ -676,7 +719,7 @@ export function OfficeRibbon({
         {failure}
       </span>
     ) : (
-      <div className="text-[11px] text-slate-600 flex items-center gap-1 min-w-0">
+      <div role={statusTone==="error"?"alert":"status"} aria-atomic="true" data-office-status={statusTone} className="text-[11px] text-slate-600 flex items-center gap-1.5 min-w-0">
         {statusTone === "working" ? (
           <Loader2 className="w-3 h-3 animate-spin text-[#1b3c73] shrink-0" />
         ) : statusTone === "error" ? (
@@ -691,11 +734,14 @@ export function OfficeRibbon({
     );
 
   return (
-    <div className="select-none shrink-0 bg-[#f9fbfd]" data-header-collapsed={headerCollapsed ? "true" : "false"}>
+    <div ref={ribbonRoot} className="select-none shrink-0 bg-[#f9fbfd]" data-header-collapsed={headerCollapsed ? "true" : "false"}>
+      {versions?.snapshot && <VersionComparison port={versions} snapshot={versions.snapshot} />}
+      {showRecovery && recovery && <DraftRecovery key={recovery.scope} port={recovery} close={() => setShowRecovery(false)} />}
+      {showProperties && properties && <DocumentProperties port={properties} canEdit={canEdit} close={() => setShowProperties(false)} />}
       {/* 1단: Google Docs 스타일 초슬림 메뉴 바 (헤더 접기 시 숨김) */}
       {!headerCollapsed && (
-        <div className="bg-[#f9fbfd] border-b border-[#e8edf5] px-2.5 h-[30px] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 min-w-0">
+        <div data-ribbon-header className="bg-[#f9fbfd] border-b border-[#e8edf5] px-2.5 min-h-[30px] flex-wrap md:flex-nowrap flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0 max-md:w-full">
             {/* 문서 배지 및 제목 */}
             <div className="flex items-center gap-1.5 pr-1.5 border-r border-[#dce3ee] shrink-0">
               <span className={`px-1.5 py-0.5 rounded-[3px] text-white text-[10px] font-bold tracking-wide leading-none shrink-0 ${badgeColorClass}`}>
@@ -708,7 +754,19 @@ export function OfficeRibbon({
             </div>
 
             {/* 메뉴 탭 (파일 · 홈 · 삽입 · 디자인 · 레이아웃 · 검토 · 보기) */}
-            <div className="flex items-center gap-0.5 overflow-x-auto">
+            <div role="group" aria-label="리본 탭" className="flex overflow-x-auto items-center gap-0.5"
+              onKeyDown={event=>{
+                if(event.nativeEvent.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+                const keys=["ArrowLeft","ArrowRight","Home","End"];
+                if(!keys.includes(event.key)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const buttons=Array.from(event.currentTarget.querySelectorAll("button"));
+                const index=buttons.indexOf(event.target as HTMLButtonElement);
+                const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:
+                  (index+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
+                buttons[next]?.focus();
+              }}>
               {tabs.map((t) => {
                 const active = !term && activeTab === t.key;
                 const contextual = t.key === "table" || t.key === "picture";
@@ -716,6 +774,8 @@ export function OfficeRibbon({
                   <button
                     key={t.key}
                     type="button"
+                    aria-pressed={active}
+                    tabIndex={t.key === activeTab || (!tabs.some(tab => tab.key === activeTab) && t.key === "home") ? 0 : -1}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => selectTab(t.key)}
                     className={`px-2 py-0.5 text-[12px] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap leading-5 ${
@@ -743,11 +803,22 @@ export function OfficeRibbon({
                   placeholder="어떤 작업을 원하시나요?"
                   value={query}
                   onChange={(event) => {
+                    latestRequest.current++;
                     setQuery(event.target.value);
                     setFailure("");
                   }}
                   onKeyDown={(event) => {
-                    if (event.key === "Escape") setQuery("");
+                    if (composing(event.nativeEvent)) return;
+                    if (event.key==="Escape") {
+                      event.preventDefault();
+                      latestRequest.current++;
+                      setQuery("");
+                      setFailure("");
+                    } else if(event.key==="Enter" && searchResults.length===1 && !event.repeat) {
+                      event.preventDefault();
+                      const [label,id,args]=searchResults[0];
+                      void run(label,id,args);
+                    }
                   }}
                   className="w-36 h-[22px] rounded-full border border-transparent bg-[#edf2fa] text-slate-800 placeholder:text-slate-500 pl-6 pr-2 text-[11px] focus:bg-white focus:border-[#1b3c73]/40 focus:outline-none transition-colors"
                 />
@@ -758,7 +829,10 @@ export function OfficeRibbon({
 
             {!compact && (
               <button
-                onClick={onClose}
+                disabled={saving}
+                onClick={() => {
+                  if (!unsaved || window.confirm("저장하지 않은 변경 사항을 버리고 문서를 닫을까요?")) onClose();
+                }}
                 className="p-1 rounded text-slate-500 hover:bg-[#e8eef7] hover:text-slate-800 cursor-pointer"
                 aria-label="문서 닫기"
               >
@@ -848,6 +922,7 @@ function RibbonSection({ label, children }: { label: string; children: React.Rea
 }
 
 export function OfficeStatusBar({
+  sync,
   engineLabel,
   version,
   canEdit,
@@ -855,6 +930,7 @@ export function OfficeStatusBar({
   extraText,
   onZoom,
 }: {
+  sync?: CollaborationStatusProps;
   engineLabel: string;
   version: number;
   canEdit: boolean;
@@ -890,6 +966,7 @@ export function OfficeStatusBar({
         )}
         <span className="text-emerald-700 font-medium">{storageLabel}</span>
       </div>
+      {sync && <CollaborationStatus key={sync.documentId + ":" + sync.version} {...sync} />}
     </div>
   );
 }

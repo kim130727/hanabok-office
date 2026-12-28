@@ -1,0 +1,71 @@
+{
+  "id": "CORE-217",
+  "title": "상신 중 편집 분리",
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "웹 호스트 선택형 결재 포트",
+  "out_of_scope": [
+    "운영 결재 서버",
+    "Windows 디스크 원본 변경"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "clause": "Modal dialog keyboard interaction"
+    }
+  ],
+  "input": {
+    "document": "OfficeDocumentItem",
+    "scope": "웹 호스트 선택형 결재 포트"
+  },
+  "require": [
+    "호스트 결재 권한 및 상태 확인"
+  ],
+  "behavior": [
+    "고정본과 현재 편집 데이터 분리"
+  ],
+  "ensure": [
+    "고정본과 현재 편집본 분리"
+  ],
+  "failures": {
+    "invalid": "권한 부족 또는 버전 불일치 시 변경 차단"
+  },
+  "io": {
+    "formats": [
+      ".txt",
+      ".docx",
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "이전 버전 복원 후 다시 열기 및 고정본 유지"
+  },
+  "tests": [
+    "CORE-211~220"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/localWorkspaceMeta.ts",
+      "src/components/VersionHistoryDrawer.tsx",
+      "src/components/HanabokOfficeWorkspace.tsx",
+      "desktop/web/main.tsx",
+      "src/adapters/office/approval.ts",
+      "src/components/ApprovalHistory.tsx",
+      "demo/adapters/demoApprovals.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs",
+      "verification/version-history.spec.mjs"
+    ]
+  }
+}

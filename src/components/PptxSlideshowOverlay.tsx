@@ -1,3 +1,4 @@
+import { editorShortcut } from "../adapters/office/commandRouting";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
@@ -161,8 +162,11 @@ export function PptxSlideshowOverlay({
     }
   }, []);
 
+  useEffect(()=>{rootRef.current?.focus();},[]);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!editorShortcut(rootRef.current,e) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.key==="Enter" || e.key===" ") && e.target instanceof HTMLButtonElement) return;
       if (e.key >= "0" && e.key <= "9") {
         jumpBufferRef.current = (jumpBufferRef.current + e.key).slice(-3);
         return;
@@ -220,7 +224,7 @@ export function PptxSlideshowOverlay({
 
   return (
     <div
-      ref={rootRef}
+      ref={rootRef} tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={`${title} 슬라이드쇼`}

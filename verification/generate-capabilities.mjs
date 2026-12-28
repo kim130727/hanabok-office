@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Parses `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` and combines it with the
+ * Parses `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` and combines it with the
  * audited BetterOffice 0.6.1 / hanabok-office capability map to generate
  * `compatibility/capabilities.json`.
  */
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SPEC_PATH = path.join(ROOT, "docs", "하나복오피스_1000기능_호환성_명세_v2.0.md");
+const SPEC_PATH = path.join(ROOT, "docs", "하나복오피스_3000기능_장기개발설계서_v3.0.md");
 const OUT_PATH = path.join(ROOT, "compatibility", "capabilities.json");
 
 const ENGINE_VERSIONS = {
@@ -132,11 +132,30 @@ const GROUP_AUDIT = {
   "CORE-G07": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/OfficeRibbon.tsx", "src/components/HanabokOfficeWorkspace.tsx", "verification/ooxml-inspector.mjs"], notes: "읽기 전용 차단, DOMPurify 정제, 매크로/OLE/XXE/경로탈출 보안 검사 라운드트립 검증 완료" },
   "CORE-G08": { capability: "extend-engine", status: "specified", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/hostHttpAdapter.ts"], notes: "실시간 공동편집(Yjs/Yrs) P2 계약(CORE-071) 확정, v0.1.0은 ETag 409 동시성 방어" },
   "CORE-G09": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/styles/office.css", "src/adapters/office/kimjungchulFontProvider.ts"], notes: "김정철서체 로컬 한글 폴백, .hanabok-office-root 스타일 격리 라운드트립 검증 완료" },
+  "CORE-G15": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/recovery.ts", "src/components/DraftRecovery.tsx", "src/components/useOfficeFile.ts"], notes: "파일 복구와 사용자 범위별 IndexedDB 초안. 실제 호스트 미검증" },
+  "CORE-G16": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/versionConflict.ts", "src/components/VersionComparison.tsx", "src/components/useOfficeFile.ts"], notes: "버전 충돌 비교 및 사본 보관. 실제 호스트 미검증" },
+  "CORE-G17": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/serverAccess.ts","demo/adapters/mockOfficeWorkspace.ts","demo/adapters/firebaseOfficeAdapter.ts"], notes: "호스트용 조직·역할·소유권 검사와 메모리 데모. 실제 호스트 미검증" },
+  "CORE-G18": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/serverAccess.ts","src/adapters/office/session.ts","src/adapters/office/hostHttpAdapter.ts","src/adapters/office/localWorkspaceMeta.ts","src/components/HanabokOfficeWorkspace.tsx","demo/adapters/firebaseAuth.ts","demo/adapters/firebaseOfficeAdapter.ts"], notes: "호스트 세션 종료·갱신·CSRF 검사와 계정별 캐시 분리. 실제 호스트 미검증" },
+  "CORE-G19": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/previewHtml.ts","src/adapters/office/inputSafety.js","src/adapters/office/ooxmlPackage.js","src/adapters/office/validateOfficeOpen.ts","src/components/HtmlMarkdownEditorPanel.tsx","src/components/useOfficeFile.ts"], notes: "HTML 미리보기·외부 관계·XML·이미지 한도와 다운로드 이름 검사" },
+  "CORE-G20": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/fileLibrary.ts","src/components/FileLibrary.tsx","src/components/HanabokOfficeWorkspace.tsx","desktop/web/main.tsx"], notes: "중첩 폴더와 다중 문서 작업, 태그 및 파일함 이력" },
+  "CORE-G22": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/localWorkspaceMeta.ts","src/components/VersionHistoryDrawer.tsx","src/components/HanabokOfficeWorkspace.tsx","desktop/web/main.tsx","src/adapters/office/approval.ts","src/components/ApprovalHistory.tsx","demo/adapters/demoApprovals.ts"], notes: "로컬 버전 관리 및 웹 호스트 결재 고정본과 취소 정책" },
+  "CORE-G23": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/templateBinder.ts","src/components/TemplateGenerator.tsx","src/components/TemplatesWorkspace.tsx","src/components/HanabokOfficeWorkspace.tsx","desktop/web/main.tsx"], notes: "템플릿 필드 검증, 새 OOXML 문서 바인딩과 보고서" },
+  "CORE-G24": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/commandAdapter.ts","src/adapters/office/commandRouting.ts","src/components/OfficeRibbon.tsx","src/components/useOfficeFile.ts","src/components/HtmlMarkdownEditorPanel.tsx","src/components/PptxEditorPanel.tsx"], notes: "리본 명령 검색과 권한 안내, 단축키 범위 및 편집 단계 묶기" },
+  "CORE-G25": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/useOfficeFocus.ts","src/components/OfficeRibbon.tsx","src/components/HanabokOfficeWorkspace.tsx","src/components/FileLibrary.tsx","src/components/TemplateGenerator.tsx","src/components/DocumentSearch.tsx","src/styles/office.css"], notes: "키보드 탐색, 대화상자 포커스, 상태 안내와 화면 접근성" },
+  "CORE-G26": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/pdfOutput.ts","src/components/PdfOutputDialog.tsx","src/components/PptxEditorPanel.tsx","src/components/HwpEditorPanel.tsx"], notes: "PPTX 이미지 PDF 출력 설정과 검증, 취소 및 인쇄 안내" },
+  "CORE-G27": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/concurrentEdits.ts","src/adapters/office/versionConflict.ts","src/components/useOfficeFile.ts","src/components/VersionComparison.tsx"], notes: "동시 편집 충돌 판정, 원격 메시지 순서 및 재시도" },
+  "CORE-G28": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/collaboration.ts","src/adapters/office/storage.ts","src/components/CollaborationStatus.tsx","src/components/OfficeRibbon.tsx","src/components/DocxEditorPanel.tsx","src/components/SpreadsheetPanel.tsx","src/components/PptxEditorPanel.tsx"], notes: "호스트 협업 세션과 유휴 만료, 참가자별 상태 및 로컬 변경 표시" },
+  "CORE-G29": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/LazyOfficePanels.tsx","src/components/useEngineLifecycle.ts","src/adapters/office/engineLifecycle.ts","src/adapters/office/validateOfficeOpen.ts","src/components/useOfficeFile.ts","src/components/DocxEditorPanel.tsx","src/components/SpreadsheetPanel.tsx","src/components/PptxEditorPanel.tsx"], notes: "엔진 지연 로딩, 검사 Worker 시간 제한과 해제, 스크롤·자동 저장·세션 성능 측정" },
+  "CORE-G21": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/documentSearch.ts","src/components/DocumentSearch.tsx","src/components/FileLibrary.tsx","src/components/HanabokOfficeWorkspace.tsx","desktop/web/main.tsx","demo/adapters/firebaseOfficeAdapter.ts"], notes: "열람 가능한 문서의 복합 검색·정렬·페이지 이동" },
+  "CORE-G14": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/saveIntegrity.ts", "demo/adapters/firebaseOfficeAdapter.ts"], notes: "메모리 포트 무결성 및 모의 Firestore 원자적 저장 검증. 운영 호스트 미검증" },
+  "CORE-G13": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: true, write: true, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/documentProperties.ts", "src/components/DocumentProperties.tsx", "src/components/useOfficeFile.ts"], notes: "파일 정보 기본 속성·텍스트 사용자 지정 속성 편집 및 선택 삭제. 기준 Office 미검증" },
+  "CORE-G12": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/markupCompatibility.js", "src/adapters/office/officeSaveGuard.js", "verification/roundtrip-comparator.mjs"], notes: "마크업 진단과 저장 전 확장 정보 손실 차단. 자동 복원과 기준 Office 검증 제외" },
+  "CORE-G11": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/ooxmlPackage.js", "src/adapters/office/validateOfficeOpen.ts"], notes: "웹·데스크톱 기존 문서 열기와 검증 도구의 ZIP·OPC 검사. 기준 Office 미검증" },
   "CORE-G10": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["specs/contract.schema.json", "verification/validate-contracts.mjs", "verification/ooxml-inspector.mjs", "verification/release-gate.mjs", "tests/compatibility-verification.test.mjs"], notes: "계약 스키마·capabilities.json·OOXML 무결성·10종 회귀 배포 게이트 자동 검증 완료" },
 };
 
 function parseSpec(md) {
-  const groupRegex = /^###\s+((?:DOCX|XLSX|PPTX|CORE)-G\d+)\.\s+(.+?)\s+\(((?:DOCX|XLSX|PPTX|CORE)-\d{3}~\d{3})\)\r?\n([\s\S]*?)(?=^###\s+(?:DOCX|XLSX|PPTX|CORE)-G\d+\.|^##\s+\d+\.|(?![\s\S]))/gm;
+  const groupRegex = /^#{3,4}\s+((?:DOCX|XLSX|PPTX|CORE)-G\d+)\.\s+(.+?)\s+\(((?:DOCX|XLSX|PPTX|CORE)-\d{3,4}~\d{3,4})\)\r?\n([\s\S]*?)(?=^#{3,4}\s+(?:DOCX|XLSX|PPTX|CORE)-G\d+\.|^##\s+\d+\.|(?![\s\S]))/gm;
   const groups = [];
   let match;
   while ((match = groupRegex.exec(md)) !== null) {
@@ -144,10 +163,10 @@ function parseSpec(md) {
     const product = groupId.split("-")[0];
     const priorityMatch = body.match(/\*\*우선순위:\*\*\s*(P[012])/);
     const refMatch = body.match(/\*\*참조 후보:\*\*\s*(.+)/);
-    const hintMatch = body.match(/\*\*구조\/계약 조사 (?:후보|키워드):\*\*\s*(.+)/);
+    const hintMatch = body.match(/\*\*(?:구조\/계약 )?조사 (?:후보|키워드):\*\*\s*(.+)/);
 
     const featureRows = [];
-    const rowRegex = /^\|\s*((?:DOCX|XLSX|PPTX|CORE)-\d{3})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/gm;
+    const rowRegex = /^\|\s*((?:DOCX|XLSX|PPTX|CORE)-\d{3,4})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/gm;
     let row;
     while ((row = rowRegex.exec(body)) !== null) {
       featureRows.push({
@@ -192,6 +211,7 @@ function parseSpec(md) {
 
 const md = fs.readFileSync(SPEC_PATH, "utf8");
 const groups = parseSpec(md);
+if (groups.length !== 300 || groups.some(g => g.featureCount !== 10)) throw new Error("Incomplete v3 catalog");
 
 const summary = {
   totalGroups: groups.length,
@@ -211,9 +231,9 @@ for (const g of groups) {
 
 const payload = {
   schemaVersion: "1.0.0",
-  specVersion: "v2.0",
-  specSource: "docs/하나복오피스_1000기능_호환성_명세_v2.0.md",
-  auditedAt: "2026-12-26",
+  specVersion: "v3.0",
+  specSource: "docs/하나복오피스_3000기능_장기개발설계서_v3.0.md",
+  auditedAt: "2026-12-28",
   engines: ENGINE_VERSIONS,
   summary,
   groups,

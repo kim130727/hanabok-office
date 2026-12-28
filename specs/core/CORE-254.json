@@ -1,0 +1,71 @@
+{
+  "id": "CORE-254",
+  "title": "PDF 페이지 크기",
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "PPTX 이미지 기반 PDF 출력과 인쇄 안내",
+  "out_of_scope": [
+    "프린터 대기열 직접 제어",
+    "검색 가능한 텍스트 삽입"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://pdf-lib.js.org/docs/api/classes/pdfdocument",
+      "clause": "PDFDocument"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/os2",
+      "clause": "fsType"
+    }
+  ],
+  "input": {
+    "document": "PdfOptions",
+    "scope": "PPTX 이미지 기반 PDF 출력과 인쇄 안내"
+  },
+  "require": [
+    "열린 프레젠테이션과 렌더러"
+  ],
+  "behavior": [
+    "원본 크기 또는 A4와 Letter에 비율 유지 배치"
+  ],
+  "ensure": [
+    "원본 슬라이드를 수정하지 않고 PDF 검증 후 다운로드"
+  ],
+  "failures": {
+    "invalid": "범위·배율·렌더링 오류나 취소 시 부분 출력 차단"
+  },
+  "io": {
+    "formats": [
+      ".pptx",
+      ".pdf"
+    ],
+    "import": false,
+    "export": true,
+    "roundtrip": "PDF 재열기로 쪽 수 및 용지 크기 검사"
+  },
+  "tests": [
+    "CORE-251~260"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/pdfOutput.ts",
+      "src/components/PdfOutputDialog.tsx",
+      "src/components/PptxEditorPanel.tsx",
+      "src/components/HwpEditorPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/pdf-output.test.mjs",
+      "verification/pdf-output.spec.mjs"
+    ]
+  }
+}

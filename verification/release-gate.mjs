@@ -2,7 +2,7 @@
 /**
  * Automated Regression Release Gate (CORE-100).
  * Blocks release (non-zero exit) if any required gate fails:
- *  1. capabilities.json covers 100 groups / 1,000 unique IDs
+ *  1. capabilities.json covers 300 groups / 3,000 unique IDs
  *  2. All contracts under specs/ conform to specs/contract.schema.json
  *  3. All 3 golden fixtures pass OPC integrity with zero dangling rels and zero VBA/OLE
  *  4. XLSX load -> save round-trip preserves all parts (zero SILENT_PART_LOSS)
@@ -25,7 +25,7 @@ export async function runReleaseGate(rootDir = ROOT) {
   const checks = [];
 
   const cap = validateCapabilities(rootDir);
-  checks.push({ id: "CATALOG_1000", ok: cap.ok, detail: cap.ok ? "100 groups / 1000 IDs" : cap.errors.join("; ") });
+  checks.push({ id: "CATALOG_3000", ok: cap.ok, detail: cap.ok ? "300 groups / 3000 IDs" : cap.errors.join("; ") });
 
   const contracts = validateContracts(rootDir);
   checks.push({

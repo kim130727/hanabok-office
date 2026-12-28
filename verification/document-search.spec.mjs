@@ -1,0 +1,51 @@
+import { test, expect } from "@playwright/test";
+
+test("CORE-201~210 검색 조건, 페이지별 선택, 키보드와 좁은 화면", async ({page}, info) => {
+  const desktop = info.project.name === "desktop";
+  await page.route(/^https?:/, route => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
+  await page.goto("/");
+  if (desktop) await page.locator('input[type=file]').first().setInputFiles([10,2,3,4,5,6].map(i=>({
+    name:"계획"+i+".txt", mimeType:"text/plain", buffer:Buffer.from("본문".repeat(i)),
+  })));
+  const panel = page.getByRole("region",{name:"파일함",exact:true});
+  const search = panel.getByRole("search",{name:"문서 검색"});
+  const rows = panel.getByRole("checkbox",{name:/ 선택$/});
+  const title = search.getByLabel("문서 제목 검색");
+  const reset = search.getByRole("button",{name:"검색 초기화"});
+  const count = search.locator("[aria-live]");
+  await expect(count).toHaveText("1–6 / 6건");
+  if (desktop) await panel.getByRole("button",{name:"즐겨찾기",exact:true}).first().click();
+  await search.getByLabel("페이지당 문서 수").selectOption("5");
+  await rows.last().check();
+  await search.getByLabel("다음 페이지").click();
+  await expect(count).toHaveText("6–6 / 6건");
+  await expect(rows.last()).not.toBeChecked();
+  await search.getByLabel("이전 페이지").click();
+  await expect(rows.last()).not.toBeChecked();
+  await search.getByLabel("다음 페이지").click();
+  await title.fill(desktop?"계획2":"교육부");
+  await expect(count).toHaveText("1–1 / 1건");
+  await title.press("Tab");
+  await expect(search.getByLabel("확장자")).toBeFocused();
+  await search.getByLabel("확장자").selectOption("PDF");
+  await expect(count).toHaveText("0건");
+  await reset.click();
+  await search.getByLabel("문서 정렬").selectOption("title-asc");
+  if (desktop) await expect(rows.last()).toHaveAttribute("aria-label","계획6 선택");
+  await search.locator("summary").press("Enter");
+  await search.getByLabel("작성자").selectOption({index:1});
+  await search.getByLabel("부서").selectOption(desktop?"none":"1");
+  await search.getByLabel("수정 시작일").fill("2030-01-01");
+  await search.getByLabel("수정 종료일").fill("2029-12-31");
+  await expect(search.getByRole("alert")).toBeVisible();
+  await search.getByLabel("수정 시작일").fill("2000-01-01");
+  await search.getByLabel("즐겨찾기만").check();
+  await expect(count).toHaveText("1–1 / 1건");
+  const path = "verification/ribbon-snapshots/"+info.project.name+"/search";
+  await search.screenshot({path:path+".png"});
+  await page.setViewportSize({width:480,height:720});
+  await expect.poll(()=>search.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await search.screenshot({path:path+"-narrow.png"});
+  await reset.click();
+  await expect(count).toHaveText("1–5 / 6건");
+});

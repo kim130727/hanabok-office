@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Validates `compatibility/capabilities.json` and all contract files under `specs/`
- * against `specs/contract.schema.json` and the v2.0 1,000-feature catalog rules.
+ * against `specs/contract.schema.json` and the v3.0 3,000-feature catalog rules.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +31,7 @@ const VALID_STATUSES = new Set([
   "blocked",
   "not-applicable",
 ]);
-const ID_REGEX = /^(DOCX|XLSX|PPTX|CORE)-\d{3}$/;
+const ID_REGEX = /^(?:(?:DOCX|XLSX|PPTX|CORE)-\d{3}|XLSX-1\d{3})$/;
 
 export function validateCapabilities(rootDir = ROOT) {
   const errors = [];
@@ -41,10 +41,11 @@ export function validateCapabilities(rootDir = ROOT) {
   }
   const cap = JSON.parse(fs.readFileSync(capPath, "utf8"));
 
-  if (!Array.isArray(cap.groups) || cap.groups.length !== 100) {
-    errors.push(`Expected 100 groups in capabilities.json, found ${cap.groups?.length ?? 0}`);
+  if (!Array.isArray(cap.groups) || cap.groups.length !== 300) {
+    errors.push(`Expected 300 groups in capabilities.json, found ${cap.groups?.length ?? 0}`);
   }
 
+  if (!Array.isArray(cap.groups)) return { ok: false, errors, featureIds: new Set() };
   const featureIds = new Set();
   for (const g of cap.groups ?? []) {
     if (!VALID_PRIORITIES.has(g.priority)) errors.push(`${g.groupId}: invalid priority "${g.priority}"`);
@@ -63,11 +64,20 @@ export function validateCapabilities(rootDir = ROOT) {
     }
   }
 
-  if (featureIds.size !== 1000) {
-    errors.push(`Expected 1000 unique feature IDs, found ${featureIds.size}`);
+  const byGroup = new Map(cap.groups.map(g => [g.groupId, g]));
+  for (const [product, count] of Object.entries({ DOCX: 700, XLSX: 1300, PPTX: 700, CORE: 300 })) {
+    for (let i = 1; i <= count; i++) {
+      const group = product + "-G" + String(Math.ceil(i / 10)).padStart(2, "0");
+      const id = product + "-" + String(i).padStart(3, "0");
+      const row = byGroup.get(group);
+      if (row?.product !== product || !row.featureIds?.includes(id)) errors.push(group + ": missing " + id);
+    }
   }
-  if (cap.summary?.totalFeatures !== 1000) {
-    errors.push(`summary.totalFeatures expected 1000, found ${cap.summary?.totalFeatures}`);
+  if (featureIds.size !== 3000) {
+    errors.push(`Expected 3000 unique feature IDs, found ${featureIds.size}`);
+  }
+  if (cap.summary?.totalFeatures !== 3000) {
+    errors.push(`summary.totalFeatures expected 3000, found ${cap.summary?.totalFeatures}`);
   }
 
   return { ok: errors.length === 0, errors, featureIds, summary: cap.summary };
@@ -154,5 +164,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error("Contract validation FAILED:\n - " + result.errors.join("\n - "));
     process.exit(1);
   }
-  console.log(`Contract validation PASSED (${result.contractCount} contracts, 1000 catalog features).`);
+  console.log(`Contract validation PASSED (${result.contractCount} contracts, 3000 catalog features).`);
 }

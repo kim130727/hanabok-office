@@ -1,0 +1,66 @@
+{
+  "id": "CORE-110",
+  "title": "필수 콘텐츠 타입 검사",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "웹·데스크톱의 기존 문서 열기 및 OOXML 검증 도구에서 기본 형식과 개별 재정의로 필수 파트 형식 확인",
+  "out_of_scope": [
+    "ZIP64 4GB 초과 아카이브"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 OPC / Content Types ([Content_Types].xml)"
+    }
+  ],
+  "input": {
+    "zipBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "ZIP32"
+  ],
+  "behavior": [
+    "기본 형식과 개별 재정의로 필수 파트 형식 확인"
+  ],
+  "ensure": [
+    "오류 시 원본을 수정하지 않고 CONTENT_TYPE 진단",
+    "검사 실패 시 편집기에 원본 바이트를 전달하지 않음"
+  ],
+  "failures": {
+    "invalid_input": "CONTENT_TYPE"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "CORE-108~110"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/ooxml-inspector.mjs",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/adapters/office/validateOfficeOpen.ts"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs",
+      "verification/ooxml-open.spec.mjs"
+    ]
+  }
+}

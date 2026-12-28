@@ -27,7 +27,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^(DOCX|XLSX|PPTX|CORE)-[0-9]{3}$"
+      "pattern": "^((DOCX|XLSX|PPTX|CORE)-[0-9]{3}|XLSX-1[0-9]{3})$"
     },
     "title": {
       "type": "string",

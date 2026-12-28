@@ -3,6 +3,9 @@ import "./styles/office.css";
 // 공통 계약 인터페이스 (contracts/v1 사본)
 export type { HostContext, OfficeFilePort } from "./contracts/ports";
 
+export { createOfficeSession, type OfficeSessionController, type SessionState, type SessionEnd } from "./adapters/office/session";
+export type { OfficeSession } from "./serverAccess";
+
 // 오피스 타입
 export type {
   DepartmentMembershipInfo,
@@ -45,6 +48,8 @@ export {
   bindingKindLabel,
   bindingPlaceholderForDocType,
   buildBoundOfficeBinary,
+  prepareTemplateBindings,
+  type BuildBoundParams,
   defaultBindingKindForDocType,
   formatBoundValue,
   resolveFieldBindings,
@@ -73,9 +78,17 @@ export {
   TemplatesWorkspace,
   type TemplatesWorkspaceProps,
 } from "./components/TemplatesWorkspace";
-export { default as DocxEditorPanel, type DocxEditorPanelProps } from "./components/DocxEditorPanel";
-export { default as SpreadsheetPanel, type SpreadsheetPanelProps } from "./components/SpreadsheetPanel";
-export { default as PptxEditorPanel, type PptxEditorPanelProps } from "./components/PptxEditorPanel";
+export { DocxEditorPanel, SpreadsheetPanel, PptxEditorPanel } from "./components/LazyOfficePanels";
+export type { DocxEditorPanelProps } from "./components/DocxEditorPanel";
+export type { SpreadsheetPanelProps } from "./components/SpreadsheetPanel";
+export type { PptxEditorPanelProps } from "./components/PptxEditorPanel";
 export { default as HwpEditorPanel, type HwpEditorPanelProps } from "./components/HwpEditorPanel";
 export { default as PdfPreviewPanel, type PdfPreviewPanelProps } from "./components/PdfPreviewPanel";
 export { default as OnlyOfficePanel, type OnlyOfficePanelProps } from "./components/OnlyOfficePanel";
+
+export type { ApprovalCopy, ApprovalRecord, OfficeApprovalPort } from "./adapters/office/approval";
+
+export { applyCommandGroup, searchRibbon } from "./adapters/office/commandRouting";
+
+export * from "./adapters/office/concurrentEdits";
+export * from "./adapters/office/collaboration";

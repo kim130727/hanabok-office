@@ -1,0 +1,72 @@
+{
+  "id": "CORE-248",
+  "title": "스케일 200% 화면",
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "웹과 Windows 편집기 공통 UI 접근성",
+  "out_of_scope": [
+    "보조 기술의 실제 음성 출력",
+    "외부 엔진 내부 UI"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "clause": "Keyboard Accessible, Distinguishable, Navigable, Compatible"
+    }
+  ],
+  "input": {
+    "document": "Office UI",
+    "scope": "웹과 Windows 편집기 공통 UI 접근성"
+  },
+  "require": [
+    "키보드 및 화면 설정을 지원하는 브라우저"
+  ],
+  "behavior": [
+    "2배 픽셀 밀도와 480px 너비에서 대화상자 조작"
+  ],
+  "ensure": [
+    "문서 본문과 사용자 입력 유지"
+  ],
+  "failures": {
+    "invalid": "입력 오류와 비활성 요소를 구분하고 초점 이동 유지"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx",
+      ".md",
+      ".html"
+    ],
+    "import": false,
+    "export": false,
+    "roundtrip": "초점과 화면 설정은 문서에 저장하지 않음"
+  },
+  "tests": [
+    "CORE-241~250"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/useOfficeFocus.ts",
+      "src/components/OfficeRibbon.tsx",
+      "src/components/HanabokOfficeWorkspace.tsx",
+      "src/components/FileLibrary.tsx",
+      "src/components/TemplateGenerator.tsx",
+      "src/components/DocumentSearch.tsx",
+      "src/styles/office.css"
+    ],
+    "testFiles": [
+      "verification/accessibility.spec.mjs"
+    ]
+  }
+}

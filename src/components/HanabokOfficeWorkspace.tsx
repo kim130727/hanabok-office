@@ -1,36 +1,40 @@
+import { useModalFocus } from "./useOfficeFocus";
+import { useId } from "react";
+import { TemplateGenerator } from "./TemplateGenerator";
+import { ApprovalHistory } from "./ApprovalHistory";
+import type { OfficeApprovalPort } from "../adapters/office/approval";
+import { FileLibrary, useFileLibrary } from "./FileLibrary";
+import { applyToFiles, changeFiles } from "../adapters/office/fileLibrary";
 import {
   Suspense,
   lazy,
   useCallback,
+  useSyncExternalStore,
+  useMemo,
   useEffect,
   useRef,
   useState,
   type ChangeEvent,
 } from "react";
 import {
-  Clock,
   Copy,
   FileCode2,
   FileSpreadsheet,
   FileText,
-  Folder,
   FolderOpen,
-  FolderPlus,
   History,
   LayoutTemplate,
   Pencil,
   Plus,
   Presentation,
   RefreshCw,
-  RotateCcw,
-  Search,
   Star,
-  Trash2,
   Upload,
   X,
 } from "lucide-react";
 import {
   OfficeStorage,
+  OfficeCacheScope,
   type OfficeTemplatesPort,
   type OfficeWorkspacePort,
 } from "../adapters/office/storage";
@@ -46,18 +50,9 @@ import {
 } from "../adapters/office/pptxPresets";
 import {
   decodeBase64ToBytes,
-  deleteRevisionSnapshots,
   encodeBytesToBase64,
-  listRevisionSnapshots,
-  loadDocFolderMap,
-  loadFolders,
-  loadTrashMap,
-  saveDocFolderMap,
-  saveFolders,
-  saveRevisionSnapshot,
-  saveTrashMap,
+  createWorkspaceMeta,
   type LocalRevisionSnapshot,
-  type TrashedDocMeta,
 } from "../adapters/office/localWorkspaceMeta";
 import {
   VersionHistoryDrawer,
@@ -84,6 +79,8 @@ const OnlyOfficePanel = lazy(() => import("./OnlyOfficePanel"));
 
 export interface HanabokOfficeWorkspaceProps {
   api: OfficeWorkspacePort;
+  approvalPort?: OfficeApprovalPort;
+  libraryReadOnly?: boolean;
   templatesApi?: OfficeTemplatesPort;
   host?: HostContext;
   departments?: DepartmentMembershipInfo[];
@@ -100,18 +97,6 @@ interface OpenTab {
   content: string;
   useOnlyOffice?: boolean;
 }
-
-type FilterKey = "all" | "HWP,HWPX" | "DOCX" | "XLSX" | "PPTX" | "PDF" | "HTML,MD,TXT";
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "전체" },
-  { key: "DOCX", label: "워드 (DOCX)" },
-  { key: "XLSX", label: "엑셀 (XLSX)" },
-  { key: "PPTX", label: "PPT (PPTX)" },
-  { key: "HWP,HWPX", label: "한글 (HWP/HWPX)" },
-  { key: "PDF", label: "PDF" },
-  { key: "HTML,MD,TXT", label: "HTML/MD" },
-];
 
 function badgeClass(docType: OfficeDocType): string {
   switch (docType) {
@@ -131,7 +116,25 @@ function badgeClass(docType: OfficeDocType): string {
   }
 }
 
-export function HanabokOfficeWorkspace({
+const noSessionSubscription = () => () => {};
+const unmanaged = () => "active" as const;
+
+export function HanabokOfficeWorkspace(props: HanabokOfficeWorkspaceProps) {
+  const {api, host} = props;
+  const session = api.session;
+  const state = useSyncExternalStore(session?.subscribe ?? noSessionSubscription,
+    session?.getState ?? unmanaged, session?.getState ?? unmanaged);
+  if (session === null || state !== "active") return null;
+  const scope = session?.scope ?? api.recoveryScope ??
+    (host ? JSON.stringify(["workspace",host.church.id,host.user?.id]) : "");
+  return <OfficeCacheScope.Provider value={scope}>
+    <WorkspaceContent key={scope} {...props} cacheScope={scope} />
+  </OfficeCacheScope.Provider>;
+}
+
+function WorkspaceContent({
+  cacheScope, approvalPort,
+  libraryReadOnly = false,
   api,
   templatesApi,
   host,
@@ -141,22 +144,23 @@ export function HanabokOfficeWorkspace({
   onSubmitApproval,
   onSubmitTemplateApproval,
   getApprovalUrl,
-}: HanabokOfficeWorkspaceProps) {
+}: HanabokOfficeWorkspaceProps & {cacheScope: string}) {
+  const {
+    updateRevisionMemo, saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots,
+  } = useMemo(() => createWorkspaceMeta(cacheScope), [cacheScope]);
   const [section, setSection] = useState<"documents" | "templates">("documents");
-  const [libraryView, setLibraryView] = useState<"all" | "recent" | "starred" | "trash">("all");
-  const [folders, setFolders] = useState<string[]>(() => loadFolders());
-  const [selectedFolder, setSelectedFolder] = useState<string>("__ALL__");
-  const [docFolderMap, setDocFolderMap] = useState<Record<string, string>>(() => loadDocFolderMap());
-  const [trashMap, setTrashMap] = useState<Record<string, TrashedDocMeta>>(() => loadTrashMap());
+  const library = useFileLibrary(cacheScope);
+  const [remoteTrash,setRemoteTrash] = useState<number[]>([]);
+  const hostTrash = !!(api.listTrash && api.restoreDocument && api.purgeDocument);
+  const requestSequence = useRef(0);
 
   // CORE-03: 버전 히스토리 드로어 상태
+  const [historyEditable,setHistoryEditable]=useState(false);
   const [historyDoc, setHistoryDoc] = useState<OfficeDocumentItem | null>(null);
   const [historyRevisions, setHistoryRevisions] = useState<MergedRevisionEntry[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [restoringVersion, setRestoringVersion] = useState<number | null>(null);
 
-  const [filter, setFilter] = useState<FilterKey>("all");
-  const [searchQuery, setSearchQuery] = useState("");
   const [documents, setDocuments] = useState<OfficeDocumentItem[]>([]);
   const [loadingList, setLoadingList] = useState(true);
   const [listError, setListError] = useState("");
@@ -168,6 +172,12 @@ export function HanabokOfficeWorkspace({
 
   // 새 문서 생성 모달
   const [createOpen, setCreateOpen] = useState(false);
+  const createDialog=useRef<HTMLDialogElement>(null);
+  const titleInput=useRef<HTMLInputElement>(null);
+  const createId=useId();
+  const [createError,setCreateError]=useState("");
+  const [creating,setCreating]=useState(false);
+  useModalFocus(createDialog,createOpen);
   const [newTitle, setNewTitle] = useState("");
   const [newDocType, setNewDocType] = useState<OfficeDocType>("DOCX");
   const [newDocxPreset, setNewDocxPreset] = useState<DocxPresetKey>("blank");
@@ -187,27 +197,33 @@ export function HanabokOfficeWorkspace({
   const isEditingDoc = Boolean(openedDoc && section === "documents");
 
   const refreshDocuments = useCallback(async () => {
+    const request = ++requestSequence.current;
     setLoadingList(true);
     setListError("");
     try {
-      const res = await api.listDocuments({
-        doc_type: filter === "all" ? undefined : filter,
-        q: searchQuery.trim() || undefined,
-      });
-      setDocuments(res.documents);
+      const res = await api.listDocuments();
+      const trash = hostTrash && !libraryReadOnly ? await api.listTrash!().catch(() => null) : {documents:[]};
+      if (request !== requestSequence.current) return;
+      if (!trash) setListError("휴지통을 불러오지 못했습니다. 일반 문서만 표시합니다.");
+      const removed = trash?.documents ?? [];
+      setRemoteTrash(removed.map(d=>d.id));
+      setDocuments([...res.documents,...removed]);
     } catch (err) {
-      setListError(err instanceof Error ? err.message : "문서 목록을 불러오지 못했습니다.");
+      if (request === requestSequence.current) {
+        setRemoteTrash([]);
+        setDocuments([]);
+        setListError(err instanceof Error ? err.message : "문서 목록을 불러오지 못했습니다.");
+      }
     } finally {
-      setLoadingList(false);
+      if (request === requestSequence.current) setLoadingList(false);
     }
-  }, [api, filter, searchQuery]);
+  }, [api, hostTrash, libraryReadOnly]);
 
   // API 인스턴스(역할 전환/초기화)가 바뀌면 탭 상태를 비우고 목록 갱신
   useEffect(() => {
     setOpenTabs([]);
     setActiveTabId(null);
     setTextSaveMessage("");
-    void refreshDocuments();
   }, [api]);
 
   useEffect(() => {
@@ -236,11 +252,13 @@ export function HanabokOfficeWorkspace({
       setSection("documents");
       setTextSaveMessage("");
       if (openTabs.some((t) => t.doc.id === docId)) {
+        library.opened(docId);
         setActiveTabId(docId);
         return;
       }
       try {
         const detail = await api.getDocument(docId);
+        library.opened(docId);
         // CORE-03: 열기 시 현재 버전의 로컬 스냅샷이 없으면 최초 스냅샷을 1회 기록
         if (["HTML", "MD", "TXT"].includes(detail.document.doc_type)) {
           const text = detail.text_content ?? "";
@@ -282,7 +300,7 @@ export function HanabokOfficeWorkspace({
         setListError(err instanceof Error ? err.message : "문서를 열지 못했습니다.");
       }
     },
-    [api, openTabs],
+    [api, openTabs, library.opened],
   );
 
   useEffect(() => {
@@ -297,11 +315,19 @@ export function HanabokOfficeWorkspace({
     } else if (docType === "HWP") {
       setNewDocType("HWPX");
     }
+    setCreateError("");
     setCreateOpen(true);
   };
 
   const handleCreateDoc = async () => {
-    if (!newTitle.trim()) return;
+    if (creating) return;
+    if (!newTitle.trim()) {
+      setCreateError("문서 제목을 입력하세요.");
+      titleInput.current?.focus();
+      return;
+    }
+    setCreateError("");
+    setCreating(true);
     try {
       const deptId =
         newVisibility === "DEPARTMENT" && departments[0] ? departments[0].department_id : null;
@@ -352,7 +378,9 @@ export function HanabokOfficeWorkspace({
       await refreshDocuments();
       await handleOpenDoc(res.document.id);
     } catch (err) {
-      setListError(err instanceof Error ? err.message : "문서 생성에 실패했습니다.");
+      setCreateError(err instanceof Error ? err.message : "문서 생성에 실패했습니다.");
+    } finally {
+      setCreating(false);
     }
   };
 
@@ -366,6 +394,7 @@ export function HanabokOfficeWorkspace({
           title: copyTitle,
           doc_type: doc.doc_type,
           visibility: doc.visibility,
+          department_id: doc.visibility === "DEPARTMENT" ? doc.department?.id : null,
           content: detail.text_content ?? "",
         });
       } else {
@@ -374,6 +403,7 @@ export function HanabokOfficeWorkspace({
           title: copyTitle,
           doc_type: doc.doc_type,
           visibility: doc.visibility,
+          department_id: doc.visibility === "DEPARTMENT" ? doc.department?.id : null,
         });
         if (buffer.byteLength > 0) {
           await api.saveDocumentBytes(created.document.id, new Uint8Array(buffer), {
@@ -442,85 +472,43 @@ export function HanabokOfficeWorkspace({
     }
   };
 
-  // CORE-04: 소프트 삭제(휴지통 이동) / 복원 / 영구 삭제
-  const handleMoveToTrash = (doc: OfficeDocumentItem) => {
-    const next: Record<string, TrashedDocMeta> = {
-      ...trashMap,
-      [String(doc.id)]: { docId: doc.id, trashedAt: new Date().toISOString() },
-    };
-    setTrashMap(next);
-    saveTrashMap(next);
-    handleCloseTab(doc.id);
-  };
-
-  const handleRestoreFromTrash = (docId: number) => {
-    const next = { ...trashMap };
-    delete next[String(docId)];
-    setTrashMap(next);
-    saveTrashMap(next);
+  const changeTrash = async (op:"trash"|"restore"|"purge", ids:number[]) => {
+    if (libraryReadOnly) throw new Error("읽기 전용입니다.");
+    const {succeeded,failed} = await applyToFiles(ids,async id=>{
+      if (op==="trash") {
+        if (hostTrash && !(await api.deleteDocument(id)).ok) throw new Error('이동 실패');
+        handleCloseTab(id);
+      } else if (op==="restore") {
+        if (remoteTrash.includes(id)) await api.restoreDocument!(id);
+      } else {
+        if (!remoteTrash.includes(id) && !library.data.trash[id]) throw new Error("휴지통 문서가 아닙니다.");
+        if (hostTrash) {
+          if (!remoteTrash.includes(id) && !(await api.deleteDocument(id)).ok) throw new Error('이동 실패');
+          if (!(await api.purgeDocument!(id)).ok) throw new Error('삭제 실패');
+        } else if (!(await api.deleteDocument(id)).ok) throw new Error('삭제 실패');
+        await deleteRevisionSnapshots(id).catch(()=>{});
+        handleCloseTab(id);
+      }
+    });
+    library.commit(s=>{
+      const next=changeFiles(s,op,succeeded);
+      if (hostTrash && op==="trash") for (const id of succeeded) delete next.trash[id];
+      return next;
+    });
+    if (hostTrash || op==="purge") await refreshDocuments();
+    const summary = succeeded.length+"건 처리"+(failed.length ? " · 실패 "+failed.map(id=>"#"+id).join(", ") : "");
+    if (failed.length) setListError(summary);
+    return summary;
   };
 
   const handleDeleteDoc = async (doc: OfficeDocumentItem) => {
-    // 일반 보기에서는 휴지통으로 이동, 휴지통에서는 영구 삭제
-    if (!trashMap[String(doc.id)]) {
-      handleMoveToTrash(doc);
-      return;
-    }
-    const ok = window.confirm(`"${doc.title}" 문서를 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.`);
-    if (!ok) return;
-    try {
-      await api.deleteDocument(doc.id);
-      await deleteRevisionSnapshots(doc.id).catch(() => {});
-      handleRestoreFromTrash(doc.id);
-      handleCloseTab(doc.id);
-      await refreshDocuments();
-    } catch (err) {
-      window.alert(err instanceof Error ? err.message : "문서 영구 삭제에 실패했습니다.");
-    }
-  };
-
-  const handleEmptyTrash = async () => {
-    const trashedDocs = documents.filter((d) => Boolean(trashMap[String(d.id)]));
-    if (trashedDocs.length === 0) return;
-    const ok = window.confirm(`휴지통의 문서 ${trashedDocs.length}건을 모두 영구 삭제하시겠습니까?`);
-    if (!ok) return;
-    for (const d of trashedDocs) {
-      try {
-        await api.deleteDocument(d.id);
-        await deleteRevisionSnapshots(d.id).catch(() => {});
-      } catch {
-        // continue purging remaining items
-      }
-    }
-    setTrashMap({});
-    saveTrashMap({});
-    await refreshDocuments();
-  };
-
-  const handleCreateFolder = () => {
-    const name = window.prompt("새 폴더 이름을 입력하세요:");
-    if (!name) return;
-    const trimmed = name.trim();
-    if (!trimmed || folders.includes(trimmed)) return;
-    const next = [...folders, trimmed];
-    setFolders(next);
-    saveFolders(next);
-    setSelectedFolder(trimmed);
-  };
-
-  const handleAssignFolder = (docId: number, folderName: string) => {
-    const next = { ...docFolderMap };
-    if (!folderName) {
-      delete next[String(docId)];
-    } else {
-      next[String(docId)] = folderName;
-    }
-    setDocFolderMap(next);
-    saveDocFolderMap(next);
+    if (!libraryReadOnly && window.confirm("‘"+doc.title+"’ 문서를 휴지통으로 이동할까요?"))
+      await changeTrash("trash",[doc.id]);
   };
 
   // CORE-03: 버전 히스토리 열기 및 복원
   const handleOpenHistory = async (doc: OfficeDocumentItem) => {
+    setHistoryEditable(false);
     setHistoryDoc(doc);
     setHistoryLoading(true);
     setHistoryRevisions([]);
@@ -529,6 +517,8 @@ export function HanabokOfficeWorkspace({
         api.getDocument(doc.id),
         listRevisionSnapshots(doc.id),
       ]);
+      setHistoryEditable(detail.can_edit && !libraryReadOnly);
+      setHistoryDoc(detail.document);
       const mergedMap = new Map<number, MergedRevisionEntry>();
       for (const rev of detail.revisions ?? []) {
         mergedMap.set(rev.version_number, {
@@ -557,22 +547,23 @@ export function HanabokOfficeWorkspace({
     }
   };
 
-  const handleRestoreVersion = async (snapshot: LocalRevisionSnapshot) => {
-    if (!historyDoc) return;
+  const handleRestoreVersion = async (snapshot: LocalRevisionSnapshot, reason:string) => {
+    if (!historyDoc || !historyEditable || !reason.trim()) return;
+    const note = "v"+snapshot.version+"에서 복원 · "+reason;
     setRestoringVersion(snapshot.version);
     try {
       let savedDoc: OfficeDocumentItem;
       if (snapshot.encoding === "utf8") {
         const res = await api.updateDocument(historyDoc.id, {
           content: snapshot.content,
-          note: `v${snapshot.version}에서 복원`,
+          note, expected_etag:historyDoc.remote_etag,
         });
         savedDoc = res.document;
         updateTab(historyDoc.id, (t) => ({ ...t, doc: savedDoc, content: snapshot.content }));
       } else {
         const bytes = decodeBase64ToBytes(snapshot.content);
         const res = await api.saveDocumentBytes(historyDoc.id, bytes, {
-          note: `v${snapshot.version}에서 복원`,
+          note, expectedEtag:historyDoc.remote_etag,
         });
         savedDoc = res.document;
         updateTab(historyDoc.id, (t) => ({ ...t, doc: savedDoc }));
@@ -581,7 +572,7 @@ export function HanabokOfficeWorkspace({
         docId: savedDoc.id,
         version: savedDoc.version,
         fileSize: snapshot.fileSize,
-        note: `v${snapshot.version}에서 복원`,
+        note,
         createdAt: savedDoc.updated_at,
         encoding: snapshot.encoding,
         content: snapshot.content,
@@ -964,7 +955,7 @@ export function HanabokOfficeWorkspace({
                     onSubmitApproval={onSubmitApproval ? () => onSubmitApproval(openedDoc.doc) : undefined}
                     onCreateNew={() => openCreateModal(openedDoc.doc.doc_type)}
                     onRename={() => void handleRenameDoc(openedDoc.doc)}
-                    onDelete={() => void handleDeleteDoc(openedDoc.doc)}
+                    onDelete={libraryReadOnly ? undefined : () => void handleDeleteDoc(openedDoc.doc)}
                     onClose={() => handleCloseTab(openedDoc.doc.id)}
                   />
                 </Suspense>
@@ -1002,7 +993,7 @@ export function HanabokOfficeWorkspace({
                     onSubmitApproval={onSubmitApproval ? () => onSubmitApproval(openedDoc.doc) : undefined}
                     onCreateNew={() => openCreateModal("DOCX")}
                     onRename={() => void handleRenameDoc(openedDoc.doc)}
-                    onDelete={() => void handleDeleteDoc(openedDoc.doc)}
+                    onDelete={libraryReadOnly ? undefined : () => void handleDeleteDoc(openedDoc.doc)}
                     onClose={() => handleCloseTab(openedDoc.doc.id)}
                   />
                 </Suspense>
@@ -1026,7 +1017,7 @@ export function HanabokOfficeWorkspace({
                     onSubmitApproval={onSubmitApproval ? () => onSubmitApproval(openedDoc.doc) : undefined}
                     onCreateNew={() => openCreateModal("XLSX")}
                     onRename={() => void handleRenameDoc(openedDoc.doc)}
-                    onDelete={() => void handleDeleteDoc(openedDoc.doc)}
+                    onDelete={libraryReadOnly ? undefined : () => void handleDeleteDoc(openedDoc.doc)}
                     onClose={() => handleCloseTab(openedDoc.doc.id)}
                   />
                 </Suspense>
@@ -1053,7 +1044,7 @@ export function HanabokOfficeWorkspace({
                     onSubmitApproval={onSubmitApproval ? () => onSubmitApproval(openedDoc.doc) : undefined}
                     onCreateNew={() => openCreateModal("PPTX")}
                     onRename={() => void handleRenameDoc(openedDoc.doc)}
-                    onDelete={() => void handleDeleteDoc(openedDoc.doc)}
+                    onDelete={libraryReadOnly ? undefined : () => void handleDeleteDoc(openedDoc.doc)}
                     onClose={() => handleCloseTab(openedDoc.doc.id)}
                   />
                 </Suspense>
@@ -1088,7 +1079,7 @@ export function HanabokOfficeWorkspace({
                       onSave={handleSaveTextDoc}
                       onSubmitApproval={onSubmitApproval ? () => onSubmitApproval(openedDoc.doc) : undefined}
                       onRename={() => void handleRenameDoc(openedDoc.doc)}
-                      onDelete={() => void handleDeleteDoc(openedDoc.doc)}
+                      onDelete={libraryReadOnly ? undefined : () => void handleDeleteDoc(openedDoc.doc)}
                       onClose={() => handleCloseTab(openedDoc.doc.id)}
                     />
                   </Suspense>
@@ -1176,136 +1167,6 @@ export function HanabokOfficeWorkspace({
 
               {/* 검색 & 형식 필터 + CORE-04 뷰 전환(전체/최근/즐겨찾기/휴지통) 및 폴더 분류 */}
               <section className="bg-white rounded-[6px] border border-[#e5e4de] p-4 sm:p-5 space-y-4 shadow-2xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#efeee8]">
-                  <div className="inline-flex flex-wrap items-center gap-1 bg-[#f3f2ec] p-1 rounded-[4px] text-xs">
-                    <button
-                      type="button"
-                      onClick={() => setLibraryView("all")}
-                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
-                        libraryView === "all"
-                          ? "bg-white text-[#1b3c73] shadow-2xs"
-                          : "text-[#56533e] hover:text-[#1b3c73]"
-                      }`}
-                    >
-                      <FolderOpen className="w-3.5 h-3.5" />
-                      전체 문서 ({documents.filter((d) => !trashMap[String(d.id)]).length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLibraryView("recent")}
-                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
-                        libraryView === "recent"
-                          ? "bg-white text-[#1b3c73] shadow-2xs"
-                          : "text-[#56533e] hover:text-[#1b3c73]"
-                      }`}
-                    >
-                      <Clock className="w-3.5 h-3.5" />
-                      최근 문서
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLibraryView("starred")}
-                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
-                        libraryView === "starred"
-                          ? "bg-white text-[#1b3c73] shadow-2xs"
-                          : "text-[#56533e] hover:text-[#1b3c73]"
-                      }`}
-                    >
-                      <Star className="w-3.5 h-3.5" />
-                      즐겨찾기 ({documents.filter((d) => !trashMap[String(d.id)] && d.is_starred).length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLibraryView("trash")}
-                      className={`px-2.5 py-1 rounded-[3px] font-semibold inline-flex items-center gap-1 transition-colors ${
-                        libraryView === "trash"
-                          ? "bg-white text-rose-700 shadow-2xs"
-                          : "text-[#56533e] hover:text-rose-700"
-                      }`}
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      휴지통 ({documents.filter((d) => Boolean(trashMap[String(d.id)])).length})
-                    </button>
-                  </div>
-
-                  {libraryView === "trash" ? (
-                    <button
-                      type="button"
-                      onClick={() => void handleEmptyTrash()}
-                      className="px-2.5 py-1 rounded-[3px] bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold"
-                    >
-                      휴지통 비우기
-                    </button>
-                  ) : (
-                    <div className="flex flex-wrap items-center gap-1 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedFolder("__ALL__")}
-                        className={`px-2 py-1 rounded-[3px] inline-flex items-center gap-1 transition-colors ${
-                          selectedFolder === "__ALL__"
-                            ? "bg-[#1b3c73] text-white font-semibold"
-                            : "bg-[#f3f2ec] text-[#56533e] hover:bg-[#e6e4dc]"
-                        }`}
-                      >
-                        전체 폴더
-                      </button>
-                      {folders.map((folderName) => (
-                        <button
-                          key={folderName}
-                          type="button"
-                          onClick={() => setSelectedFolder(folderName)}
-                          className={`px-2 py-1 rounded-[3px] inline-flex items-center gap-1 transition-colors ${
-                            selectedFolder === folderName
-                              ? "bg-[#1b3c73] text-white font-semibold"
-                              : "bg-[#f3f2ec] text-[#56533e] hover:bg-[#e6e4dc]"
-                          }`}
-                        >
-                          <Folder className="w-3 h-3" />
-                          {folderName}
-                        </button>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={handleCreateFolder}
-                        className="px-2 py-1 rounded-[3px] border border-dashed border-[#c8c5b8] text-[#56533e] hover:border-[#1b3c73] hover:text-[#1b3c73] inline-flex items-center gap-1"
-                        title="새 폴더 추가"
-                      >
-                        <FolderPlus className="w-3 h-3" />
-                        새 폴더
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#efeee8]">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {FILTERS.map((f) => (
-                      <button
-                        key={f.key}
-                        type="button"
-                        onClick={() => setFilter(f.key)}
-                        className={`px-3 py-1.5 rounded-[3px] text-xs font-semibold transition-colors ${
-                          filter === f.key
-                            ? "bg-[#1b3c73] text-white"
-                            : "bg-[#f3f2ec] text-[#4b4940] hover:bg-[#e6e4dc]"
-                        }`}
-                      >
-                        {f.label}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="relative w-full sm:w-64">
-                    <Search className="w-4 h-4 text-[#8c897a] absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="문서 제목 검색..."
-                      className="w-full pl-9 pr-3 py-1.5 rounded-[3px] border border-[#d6d4ca] text-xs bg-white focus:border-[#1b3c73]"
-                    />
-                  </div>
-                </div>
-
                 {uploadError && (
                   <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
                     {uploadError}
@@ -1317,174 +1178,57 @@ export function HanabokOfficeWorkspace({
                   </div>
                 )}
 
+                {!libraryReadOnly && <TemplateGenerator/>}
                 {loadingList ? (
                   <div className="py-10 text-center text-sm text-slate-500">문서 목록을 불러오는 중...</div>
-                ) : documents.length === 0 ? (
-                  <div className="py-10 text-center text-sm text-slate-500">
-                    표시할 문서가 없습니다. 새 문서를 만들거나 로컬 파일을 열어보세요.
-                  </div>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm">
-                      <thead>
-                        <tr className="border-b border-slate-200 text-xs text-slate-500">
-                          <th className="py-2 pr-3">문서</th>
-                          <th className="py-2 px-3">폴더</th>
-                          <th className="py-2 px-3">형식</th>
-                          <th className="py-2 px-3">버전</th>
-                          <th className="py-2 px-3">크기</th>
-                          <th className="py-2 px-3">작성자</th>
-                          <th className="py-2 pl-3 text-right">작업</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {(() => {
-                          let visible = documents.filter((d) =>
-                            libraryView === "trash"
-                              ? Boolean(trashMap[String(d.id)])
-                              : !trashMap[String(d.id)],
-                          );
-                          if (libraryView !== "trash" && selectedFolder !== "__ALL__") {
-                            visible = visible.filter(
-                              (d) => docFolderMap[String(d.id)] === selectedFolder,
-                            );
-                          }
-                          if (libraryView === "starred") {
-                            visible = visible.filter((d) => d.is_starred);
-                          } else if (libraryView === "recent") {
-                            visible = [...visible]
-                              .sort((a, b) =>
-                                (b.last_opened_at || b.updated_at).localeCompare(
-                                  a.last_opened_at || a.updated_at,
-                                ),
-                              )
-                              .slice(0, 10);
-                          }
-                          return visible;
-                        })().map((doc) => (
-                          <tr key={doc.id} className="hover:bg-slate-50">
-                            <td className="py-2.5 pr-3">
-                              <button
-                                type="button"
-                                onClick={() => void handleOpenDoc(doc.id)}
-                                className="font-semibold text-slate-900 hover:text-indigo-700 text-left"
-                              >
-                                {doc.title}
-                              </button>
-                            </td>
-                            <td className="py-2.5 px-3">
-                              <select
-                                aria-label={`${doc.title} 폴더 지정`}
-                                value={docFolderMap[String(doc.id)] ?? ""}
-                                onChange={(e) => handleAssignFolder(doc.id, e.target.value)}
-                                className="px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[11px] text-slate-600"
-                              >
-                                <option value="">미분류</option>
-                                {folders.map((f) => (
-                                  <option key={f} value={f}>
-                                    {f}
-                                  </option>
-                                ))}
-                              </select>
-                            </td>
-                            <td className="py-2.5 px-3">
-                              <span
-                                className={`px-2 py-0.5 rounded text-[11px] font-bold ${badgeClass(doc.doc_type)}`}
-                              >
-                                {doc.doc_type}
-                              </span>
-                            </td>
-                            <td className="py-2.5 px-3 text-xs text-slate-600">v{doc.version}</td>
-                            <td className="py-2.5 px-3 text-xs text-slate-500">
-                              {doc.file_size > 0 ? `${(doc.file_size / 1024).toFixed(1)} KB` : "-"}
-                            </td>
-                            <td className="py-2.5 px-3 text-xs text-slate-600">
-                              {doc.created_by.display_name}
-                            </td>
-                            <td className="py-2.5 pl-3 text-right whitespace-nowrap space-x-1">
-                              {libraryView === "trash" ? (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRestoreFromTrash(doc.id)}
-                                    className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold inline-flex items-center gap-1"
-                                  >
-                                    <RotateCcw className="w-3 h-3" />
-                                    복원
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleDeleteDoc(doc)}
-                                    aria-label="영구 삭제"
-                                    title="영구 삭제"
-                                    className="px-2 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold"
-                                  >
-                                    영구 삭제
-                                  </button>
-                                </>
-                              ) : (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleToggleStar(doc)}
-                                    aria-label="즐겨찾기"
-                                    className={`p-1.5 rounded hover:bg-slate-100 ${
-                                      doc.is_starred ? "text-amber-500" : "text-slate-400"
-                                    }`}
-                                  >
-                                    <Star className="w-3.5 h-3.5" fill={doc.is_starred ? "currentColor" : "none"} />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleOpenDoc(doc.id)}
-                                    className="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold"
-                                  >
-                                    열기
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleOpenHistory(doc)}
-                                    aria-label="버전 기록"
-                                    title="버전 기록 조회 및 복원"
-                                    className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
-                                  >
-                                    <History className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleDuplicateDoc(doc)}
-                                    aria-label="사본 복제"
-                                    title="사본 복제"
-                                    className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
-                                  >
-                                    <Copy className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleRenameDoc(doc)}
-                                    aria-label="이름 변경"
-                                    className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
-                                  >
-                                    <Pencil className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleDeleteDoc(doc)}
-                                    aria-label="휴지통으로 이동"
-                                    title="휴지통으로 이동"
-                                    className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </>
-                              )}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
+                ) : <FileLibrary library={library} documents={documents} remoteTrash={remoteTrash}
+                  onOpen={handleOpenDoc} onTrash={changeTrash} readOnly={libraryReadOnly}
+                  actions={doc=>libraryReadOnly ? null : <>
+                    <button
+                      type="button"
+                      onClick={() => void handleToggleStar(doc)}
+                      aria-label="즐겨찾기"
+                      aria-pressed={doc.is_starred}
+                      className={`p-1.5 rounded hover:bg-slate-100 ${
+                        doc.is_starred ? "text-amber-500" : "text-slate-400"
+                      }`}
+                    >
+                      <Star className="w-3.5 h-3.5" fill={doc.is_starred ? "currentColor" : "none"} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleOpenDoc(doc.id)}
+                      className="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold"
+                    >
+                      열기
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleOpenHistory(doc)}
+                      aria-label="버전 기록"
+                      title="버전 기록 조회 및 복원"
+                      className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                    >
+                      <History className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDuplicateDoc(doc)}
+                      aria-label="사본 복제"
+                      title="사본 복제"
+                      className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleRenameDoc(doc)}
+                      aria-label="이름 변경"
+                      className="p-1.5 rounded text-slate-500 hover:bg-slate-100"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                    </button>
+                  </>}/>}
               </section>
             </div>
           )}
@@ -1492,13 +1236,14 @@ export function HanabokOfficeWorkspace({
 
         {/* 새 문서 생성 모달 */}
         {createOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+          <dialog ref={createDialog} aria-label="새 문서 만들기" onCancel={e=>{e.preventDefault();if(!creating)setCreateOpen(false);}}
+            className="m-auto max-w-lg w-[94vw] max-h-[90dvh] overflow-auto bg-white rounded-2xl shadow-xl backdrop:bg-slate-900/40">
+            <div className="p-4 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-slate-900">새 문서 만들기</h2>
                 <button
                   type="button"
-                  onClick={() => setCreateOpen(false)}
+                  aria-label="새 문서 창 닫기" disabled={creating} onClick={() => setCreateOpen(false)}
                   className="p-1 text-slate-400 hover:text-slate-600"
                 >
                   <X className="w-5 h-5" />
@@ -1509,17 +1254,20 @@ export function HanabokOfficeWorkspace({
                   <label className="block text-sm font-medium text-slate-700 mb-1">문서 제목</label>
                   <input
                     type="text"
+                    data-initial-focus ref={titleInput} required aria-label="문서 제목"
+                    aria-invalid={!!createError && !newTitle.trim()} aria-describedby={createError?createId:undefined}
                     value={newTitle}
-                    onChange={(e) => setNewTitle(e.target.value)}
+                    onChange={(e) => {setNewTitle(e.target.value);setCreateError("");}}
                     placeholder="예: 2026년 청년부 수련회 계획서"
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                {createError && <p id={createId} role="alert" className="text-sm text-rose-700">{createError}</p>}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">문서 형식</label>
                     <select
-                      value={newDocType}
+                      aria-label="문서 형식" value={newDocType}
                       onChange={(e) => setNewDocType(e.target.value as OfficeDocType)}
                       className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                     >
@@ -1535,7 +1283,7 @@ export function HanabokOfficeWorkspace({
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">공개 범위</label>
                     <select
-                      value={newVisibility}
+                      aria-label="공개 범위" value={newVisibility}
                       onChange={(e) =>
                         setNewVisibility(e.target.value as "PRIVATE" | "DEPARTMENT" | "OFFICIAL")
                       }
@@ -1558,7 +1306,7 @@ export function HanabokOfficeWorkspace({
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {DOCX_PRESETS.map((preset) => (
                           <button
-                            key={preset.key}
+                            key={preset.key} aria-pressed={newDocxPreset===preset.key}
                             type="button"
                             onClick={() => {
                               setNewDocxPreset(preset.key);
@@ -1628,7 +1376,7 @@ export function HanabokOfficeWorkspace({
                     <div>
                       <input
                         type="text"
-                        value={newDocxFootnote}
+                        aria-label="각주 내용" value={newDocxFootnote}
                         onChange={(e) => setNewDocxFootnote(e.target.value)}
                         placeholder="각주 내용 (선택 · 입력 시 word/footnotes.xml 자동 생성)"
                         className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs"
@@ -1644,7 +1392,7 @@ export function HanabokOfficeWorkspace({
                     <div className="grid grid-cols-2 gap-2">
                       {PPTX_PRESETS.map((preset) => (
                         <button
-                          key={preset.key}
+                          key={preset.key} aria-pressed={newPptxPreset===preset.key}
                           type="button"
                           onClick={() => setNewPptxPreset(preset.key)}
                           className={`p-2 rounded-[4px] border text-left transition-colors ${
@@ -1672,7 +1420,7 @@ export function HanabokOfficeWorkspace({
                     <label className="block text-sm font-medium text-slate-700 mb-1">초기 내용</label>
                     <textarea
                       rows={4}
-                      value={newContent}
+                      aria-label="초기 내용" value={newContent}
                       onChange={(e) => setNewContent(e.target.value)}
                       placeholder="문서 초안을 입력하세요..."
                       className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
@@ -1683,32 +1431,43 @@ export function HanabokOfficeWorkspace({
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setCreateOpen(false)}
+                  disabled={creating} onClick={() => setCreateOpen(false)}
                   className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium"
                 >
                   취소
                 </button>
                 <button
                   type="button"
-                  onClick={() => void handleCreateDoc()}
+                  disabled={creating} onClick={() => void handleCreateDoc()}
                   className="px-4 py-2 rounded-[3px] bg-[#1b3c73] text-white text-sm font-semibold hover:bg-[#142d57] transition-colors"
                 >
-                  생성
+                  {creating?"생성 중…":"생성"}
                 </button>
               </div>
             </div>
-          </div>
+          </dialog>
         )}
         {/* CORE-03: 버전 히스토리 조회 및 이전 버전 복원 드로어 */}
         {historyDoc && (
           <VersionHistoryDrawer
+            key={historyDoc.id+":"+historyDoc.version}
             doc={historyDoc}
+            canEdit={historyEditable}
+            onMemo={async (snapshot,memo)=>{
+              if (!historyEditable) throw new Error("읽기 전용");
+              await updateRevisionMemo(snapshot,memo);
+              setHistoryRevisions(rows=>rows.map(row=>row.snapshot===snapshot
+                ? {...row,snapshot:{...snapshot,memo:memo.trim()}} : row));
+            }}
             revisions={historyRevisions}
             loading={historyLoading}
             restoringVersion={restoringVersion}
             onRestore={handleRestoreVersion}
             onClose={() => setHistoryDoc(null)}
-          />
+          >
+            {approvalPort && !historyLoading && <ApprovalHistory port={approvalPort} api={api}
+              doc={historyDoc} editable={historyEditable}/>}
+          </VersionHistoryDrawer>
         )}
       </div>
       </WorkspaceChromeContext.Provider>

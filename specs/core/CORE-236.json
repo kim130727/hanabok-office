@@ -1,0 +1,72 @@
+{
+  "id": "CORE-236",
+  "title": "현재 탭 명령 라우팅",
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "활성 편집기의 리본 명령과 키보드 처리",
+  "out_of_scope": [
+    "SDK 자체 단축키 변경",
+    "서로 다른 문서 간 실행 취소"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+      "clause": "Toolbar keyboard interaction"
+    }
+  ],
+  "input": {
+    "document": "RibbonAction / KeyboardEvent",
+    "scope": "활성 편집기의 리본 명령과 키보드 처리"
+  },
+  "require": [
+    "현재 편집기와 명령 상태 확인"
+  ],
+  "behavior": [
+    "이벤트 대상이 속한 편집기에서만 단축키 실행"
+  ],
+  "ensure": [
+    "현재 편집기 명령만 실행"
+  ],
+  "failures": {
+    "invalid": "권한 부족, 비활성 탭 또는 잘못된 버전 차단"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx",
+      ".md",
+      ".html"
+    ],
+    "import": false,
+    "export": false,
+    "roundtrip": "명령 검색과 포커스는 저장하지 않으며 편집 결과는 기존 저장 경로 사용"
+  },
+  "tests": [
+    "CORE-231~240"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/commandAdapter.ts",
+      "src/adapters/office/commandRouting.ts",
+      "src/components/OfficeRibbon.tsx",
+      "src/components/useOfficeFile.ts",
+      "src/components/HtmlMarkdownEditorPanel.tsx",
+      "src/components/PptxEditorPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/office.test.mjs",
+      "verification/command-routing.spec.mjs"
+    ]
+  }
+}

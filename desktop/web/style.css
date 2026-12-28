@@ -1,6 +1,14 @@
 @import "tailwindcss" source(none);
 @source "./main.tsx";
+@source "../../src/components/FileLibrary.tsx";
+@source "../../src/components/TemplateGenerator.tsx";
+@source "../../src/components/VersionHistoryDrawer.tsx";
+@source "../../src/components/DocumentSearch.tsx";
+@source "../../src/components/VersionComparison.tsx";
+@source "../../src/components/DraftRecovery.tsx";
+@source "../../src/components/DocumentProperties.tsx";
 @source "../../src/components/OfficeRibbon.tsx";
+@source "../../src/components/PdfOutputDialog.tsx";
 @source "../../src/components/*Panel.tsx";
 @import "../../src/styles/office.css";
 

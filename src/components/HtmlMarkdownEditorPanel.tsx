@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import DOMPurify from "dompurify";
+import { previewHtml } from "../adapters/office/previewHtml";
 import {
   Bold,
   Code2,
@@ -44,7 +44,7 @@ type PreviewViewport = "desktop" | "mobile";
  */
 function renderMarkdownToSafeHtml(md: string): string {
   const escapeHtml = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   const inlineFormat = (line: string) =>
     escapeHtml(line)
@@ -119,7 +119,7 @@ function renderMarkdownToSafeHtml(md: string): string {
   }
   if (inList) out.push("</ul>");
 
-  return DOMPurify.sanitize(out.join("\n"));
+  return previewHtml(out.join("\n"), true);
 }
 
 const CHURCH_HTML_BULLETIN_SNIPPET = `<section style="background:#eef2ff;border-radius:12px;padding:16px;margin-bottom:16px;">
@@ -164,7 +164,7 @@ export function HtmlMarkdownEditorPanel({
 
   const sanitizedPreviewHtml = useMemo(() => {
     if (isHtml) {
-      return DOMPurify.sanitize(content || "<p style='color:#94a3b8'>HTML 내용을 입력하세요.</p>");
+      return previewHtml(content || "<p style='color:#94a3b8'>HTML 내용을 입력하세요.</p>");
     }
     return renderMarkdownToSafeHtml(content || "");
   }, [content, isHtml]);
@@ -179,8 +179,13 @@ export function HtmlMarkdownEditorPanel({
     const start = el.selectionStart;
     const end = el.selectionEnd;
     const selected = content.slice(start, end);
-    const next = content.slice(0, start) + before + selected + after + content.slice(end);
-    onChange(next);
+    // Insert both delimiters and the selected text as one native undo operation.
+    const replacement = before + selected + after;
+    el.focus();
+    el.setSelectionRange(start,end);
+    if (!el.ownerDocument.execCommand?.("insertText",false,replacement)) {
+      onChange(content.slice(0,start) + replacement + content.slice(end));
+    }
     requestAnimationFrame(() => {
       el.focus();
       el.setSelectionRange(start + before.length, start + before.length + selected.length);

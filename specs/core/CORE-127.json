@@ -1,0 +1,69 @@
+{
+  "id": "CORE-127",
+  "title": "문서 설명",
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "scope": "파일 > 정보에서 dc:description 조회 및 변경 후 OOXML 저장·재열기",
+  "out_of_scope": [
+    "사용자 지정 복합 형식의 값 편집",
+    "실제 Office 인증 및 문서 본문 개인정보 제거"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 Core Properties / dc:description"
+    }
+  ],
+  "input": {
+    "format": "DOCX | XLSX | PPTX",
+    "property": "dc:description"
+  },
+  "require": [
+    "ZIP32"
+  ],
+  "behavior": [
+    "읽기 전용은 조회만 허용",
+    "선택하지 않은 속성 보존",
+    "dc:description 변경을 저장과 편집본에 반영"
+  ],
+  "ensure": [
+    "취소 시 변경 없음",
+    "저장 후 다시 열어 값 확인"
+  ],
+  "failures": {
+    "invalid_input": "유효하지 않은 시각이나 XML은 적용 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "편집본 저장 후 속성 재조회"
+  },
+  "tests": [
+    "CORE-121~130"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/documentProperties.ts",
+      "src/components/DocumentProperties.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "verification/document-properties.spec.mjs"
+    ]
+  }
+}

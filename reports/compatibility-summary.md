@@ -1,39 +1,42 @@
 # 하나복오피스 호환성 현황 리포트 (자동 생성)
 
-- **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
-- **실사 기준일**: 2026-12-26
-- **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 128건
-- **기능 구현률 (참고 지표)**: 91% (910 / 1000)
-- **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
+- **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
+- **실사 기준일**: 2026-12-28
+- **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
+- **상세 계약(Contract) 작성 수**: 318건
+- **기능 구현률 (참고 지표)**: 36.7% (1100 / 3000)
+- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
 
 | 제품 | 기능 수 | 기반 엔진 |
 |---|---:|---|
-| DOCX | 250 | `@betteroffice/docx-react@0.6.1 + docx@9.x` |
-| XLSX | 400 | `@betteroffice/xlsx-react@0.6.1 + exceljs@4.x` |
-| PPTX | 250 | `@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x` |
-| CORE | 100 | `@hanabok/office@0.1.0` |
+| DOCX | 700 | `@betteroffice/docx-react@0.6.1 + docx@9.x` |
+| XLSX | 1300 | `@betteroffice/xlsx-react@0.6.1 + exceljs@4.x` |
+| PPTX | 700 | `@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x` |
+| CORE | 300 | `@hanabok/office@0.1.0` |
 
 ## 2. 엔진 능력(Capability) 분포
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 510 | 51.0% |
-| `native` | 410 | 41.0% |
-| `unsupported` | 30 | 3.0% |
-| `preserve-only` | 30 | 3.0% |
-| `extend-engine` | 20 | 2.0% |
+| `unknown` | 1810 | 60.3% |
+| `adapter` | 700 | 23.3% |
+| `native` | 410 | 13.7% |
+| `unsupported` | 30 | 1.0% |
+| `preserve-only` | 30 | 1.0% |
+| `extend-engine` | 20 | 0.7% |
 
 ## 3. 완료 단계(Status) 분포
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 910 | 91.0% |
-| `preserve-only` | 50 | 5.0% |
-| `unsupported` | 30 | 3.0% |
-| `specified` | 10 | 1.0% |
+| `proposed` | 1810 | 60.3% |
+| `roundtrip-tested` | 920 | 30.7% |
+| `unit-tested` | 180 | 6.0% |
+| `preserve-only` | 50 | 1.7% |
+| `unsupported` | 30 | 1.0% |
+| `specified` | 10 | 0.3% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -52,6 +55,196 @@
 | `CORE-094` | Office 재열기 | P0 | `adapter` | `specified` | No |
 | `CORE-098` | 성능 벤치마크 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-100` | 회귀 배포 게이트 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-101` | 중복 ZIP 엔트리 거부 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-102` | CRC 오류 탐지 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-103` | ZIP 엔트리 개수 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-104` | 총 압축해제 크기 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-105` | 압축 비율 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-106` | 파일명 경로 정규화 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-107` | 절대 경로 엔트리 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-108` | 관계 상대 경로 해석 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-109` | 관계 ID 중복 검사 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-110` | 필수 콘텐츠 타입 검사 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-111` | mc:Ignorable 보존 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-112` | mc:AlternateContent 선택 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-113` | mc:Fallback 읽기 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-114` | 미지원 속성 보존 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-115` | 미지원 파트 관계 보존 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-116` | 사용하지 않는 파트 정리 정책 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-117` | Strict 네임스페이스 해석 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-118` | Transitional 네임스페이스 해석 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-119` | 혼합 규격 경고 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-120` | 확장 URI 충돌 검사 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-121` | 제목 메타데이터 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-122` | 제목 외 주제 메타데이터 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-123` | 작성자 메타데이터 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-124` | 마지막 수정자 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-125` | 생성 시각 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-126` | 수정 시각 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-127` | 문서 설명 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-128` | 키워드 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-129` | 사용자 사용자정의 속성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-130` | 메타데이터 삭제 선택 | P0 | `adapter` | `roundtrip-tested` | No |
+| `CORE-131` | 저장 전 파일 해시 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-132` | 저장 후 파일 해시 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-133` | 청크 순서 검증 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-134` | 청크 해시 검증 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-135` | 청크 누락 탐지 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-136` | 중간 저장 실패 롤백 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-137` | 신규 버전 commit marker | P0 | `adapter` | `unit-tested` | No |
+| `CORE-138` | 부분 업로드 정리 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-139` | 중복 요청 idempotency | P0 | `adapter` | `unit-tested` | No |
+| `CORE-140` | 최신 버전 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-141` | 초안 저장 크기 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-142` | 저장소 쿼터 경고 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-143` | 오프라인 자동저장 간격 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-144` | 초안 문서 ID 연계 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-145` | 미동기화 초안 목록 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-146` | 복구본 버전 식별 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-147` | 초안 복구 후 즉시 저장 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-148` | 초안 무시 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-149` | 초안 오래된 버전 정책 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-150` | 초안 수동 다운로드 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-151` | 다른 탭 ETag 변경 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-152` | 다른 사용자 ETag 변경 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-153` | 읽기 직후 수정 충돌 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-154` | 저장 직전 삭제 충돌 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-155` | 이름 변경 중 저장 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-156` | 충돌 내 버전 미리보기 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-157` | 충돌 상대 버전 미리보기 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-158` | 충돌 사본 새 ID | P0 | `adapter` | `unit-tested` | No |
+| `CORE-159` | 충돌 후 재시도 전 재조회 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-160` | 충돌 감사 기록 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-161` | 조직별 문서 격리 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-162` | 부서별 공개 문서 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-163` | 작성자 본인 문서 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-164` | 문서 소유권 이전 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-165` | 역할별 승인 권한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-166` | 역할별 읽기 권한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-167` | 역할별 편집 권한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-168` | 비공개 링크 접근 거부 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-169` | 권한 갱신 시 세션 재검사 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-170` | 휴지통 권한 검사 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-171` | 미인증 목록 접근 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-172` | 미인증 파일 접근 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-173` | 만료 토큰 갱신 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-174` | 토큰 갱신 실패 처리 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-175` | 로그아웃 초안 정책 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-176` | 다른 계정 전환 시 캐시 분리 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-177` | 인증 상태 변경 알림 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-178` | 요청 CSRF 정책 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-179` | 권한 상향 시 재검증 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-180` | 권한 철회 시 저장 중단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-181` | HTML 스크립트 제거 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-182` | HTML 이벤트 속성 제거 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-183` | javascript 링크 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-184` | data URL 형식 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-185` | 원격 그림 자동 다운로드 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-186` | 외부 OOXML 관계 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-187` | XML DTD 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-188` | XML 과도 깊이 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-189` | 이미지 디코딩 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-190` | 파일 다운로드 이름 정규화 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-191` | 폴더 이름 변경 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-192` | 폴더 중첩 생성 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-193` | 폴더 순환 이동 거부 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-194` | 폴더 삭제 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-195` | 문서 폴더 다중 이동 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-196` | 문서 다중 휴지통 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-197` | 문서 다중 복원 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-198` | 휴지통 영구삭제 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-199` | 최근 목록 제거 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-200` | 태그 메타데이터 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-201` | 제목 부분 일치 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-202` | 확장자 필터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-203` | 작성자 필터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-204` | 부서 필터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-205` | 수정일 기간 필터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-206` | 즐겨찾기 필터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-207` | 파일 크기 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-208` | 수정일 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-209` | 제목 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-210` | 검색 페이지네이션 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-211` | 버전 이름 메모 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-212` | 버전 목록 페이지네이션 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-213` | 버전 파일 다운로드 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-214` | 버전 이력 보존 한도 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-215` | 복원 사유 기록 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-216` | 상신 전 문서 해시 고정 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-217` | 상신 중 편집 분리 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-218` | 결재 대기 표시 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-219` | 결재 취소 정책 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-220` | 승인 문서 읽기 전용 미리보기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-221` | 사용자 필드 정의 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-222` | 필수 바인딩 검사 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-223` | 기본값 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-224` | 날짜 형식 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-225` | 통화 형식 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-226` | 숫자 형식 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-227` | XLSX 이름 범위 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-228` | DOCX 콘텐츠 컨트롤 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-229` | PPTX 자리표시자 바인딩 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-230` | 바인딩 보고서 생성 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-231` | 리본 명령 검색 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-232` | 명령 검색 키워드 한글 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-233` | 명령 검색 영문 별칭 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-234` | 명령 상태 disabled 사유 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-235` | 권한 거부 오류 피드백 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-236` | 현재 탭 명령 라우팅 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-237` | 비활성 탭 명령 차단 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-238` | IME 중 단축키 무시 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-239` | 텍스트 입력 중 단축키 분리 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-240` | 명령 실행 취소 트랜잭션 합치기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-241` | 탭 순서 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-242` | 포커스 링 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-243` | 대화상자 포커스 가두기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-244` | 대화상자 종료 후 포커스 복구 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-245` | 입력 오류 안내 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-246` | 툴팁 키보드 접근 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-247` | 상태 알림 읽기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-248` | 스케일 200% 화면 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-249` | 고대비 상태 아이콘 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-250` | 모션 감소 설정 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-251` | PDF 메타데이터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-252` | 글꼴 임베딩 허용 확인 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-253` | 글꼴 대체 기록 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-254` | PDF 페이지 크기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-255` | PDF 페이지 순서 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-256` | 인쇄 배율 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-257` | 프린터 오류 안내 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-258` | 출력 취소 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-259` | 부분 출력 파일 정리 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-260` | 대용량 PDF 진행 표시 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-261` | 동일 문단 동시 삽입 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-262` | 겹치는 텍스트 동시 삭제 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-263` | 동일 셀 동시 입력 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-264` | 다른 셀 동시 입력 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-265` | 동일 개체 동시 이동 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-266` | 슬라이드 동시 삭제 정책 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-267` | 순서 변경 충돌 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-268` | 중복 원격 메시지 제거 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-269` | 역순 메시지 처리 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-270` | 연결 재시도 backoff | P2 | `adapter` | `unit-tested` | No |
+| `CORE-271` | 유휴 사용자 접속 만료 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-272` | 동일 사용자 다중 창 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-273` | 참가자 표시 이름 변경 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-274` | 커서 색상 할당 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-275` | 원격 선택 해제 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-276` | 접속 끊긴 사용자 제거 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-277` | 서버 승인 전 로컬 변경 표시 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-278` | 잘못된 원격 메시지 거부 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-279` | 세션 버전 불일치 알림 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-280` | 동기화 상태 상세 표시 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-281` | DOCX 엔진 지연 로딩 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-282` | XLSX 엔진 지연 로딩 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-283` | PPTX 엔진 지연 로딩 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-284` | WASM 초기화 실패 재시도 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-285` | Worker 통신 타임아웃 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-286` | Worker 종료 핸들 해제 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-287` | 문서 닫기 메모리 반환 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-288` | 큰 문서 스크롤 프레임 측정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-289` | 자동 저장 메인 스레드 정체 측정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-290` | 브라우저 장시간 세션 안정성 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

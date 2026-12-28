@@ -248,3 +248,37 @@ test("biblicalLanguages converts Koine Greek, Biblical Hebrew/Aramaic, and Akkad
   assert.ok(BIBLICAL_PRESETS.hebrew.some(p => p.text === "חֶסֶד"));
   assert.ok(BIBLICAL_PRESETS.akkadian.some(p => p.text === "𒀭"));
 });
+
+test("CORE-231~235 명령 별칭, 비활성 사유와 권한 거부",async()=>{
+  const {searchRibbon,disabledReason}=await loadTs("../src/adapters/office/commandRouting.ts");
+  const commands=Object.values(officeCommands["betteroffice-docx"]).flat();
+  for(const term of ["굵 게","진하게".normalize("NFD"),"볼드","STRONG","Bold"]) {
+    assert.deepEqual(searchRibbon(commands,term).map(row=>row[1]),["bold"]);
+  }
+  assert.equal(searchRibbon(commands,"   ").length,0);
+  assert.equal(searchRibbon(commands,"insert image")[0][1],"insertImage");
+  assert.match(disabledReason(undefined,true,true),/저장/);
+  assert.match(disabledReason({enabled:true},false,false),/권한/);
+  const api=adapter("betteroffice-xlsx",{
+    getState:id=>id==="undo"?{enabled:false,disabledReason:{code:"nothing-to-undo",message:"취소할 기록 없음"}}:{enabled:true},
+    execute:id=>{
+      if(id==="paste") throw {status:403};
+      return {ok:false,failure:{code:"permission-denied",message:"Denied"}};
+    },
+  });
+  assert.equal(api.getCommandState("undo").disabledReason,"취소할 기록 없음");
+  for(const id of ["paste","bold"]) assert.match((await api.executeWithFeedback(id)).reason,/권한/);
+});
+
+test("CORE-236~240 활성 탭의 같은 버전만 한 번에 편집",async()=>{
+  const {applyCommandGroup,composing}=await loadTs("../src/adapters/office/commandRouting.ts");
+  assert.ok(composing({isComposing:true}));
+  assert.ok(composing({keyCode:229}));
+  const commits=[];
+  const editor={applyEdits:async request=>{commits.push(request);return {ok:true};}};
+  const group=[{expectVersion:"v1",steps:["bold"]},{expectVersion:"v1",steps:["italic"]}];
+  assert.throws(()=>applyCommandGroup(editor,group,()=>false),/편집 탭/);
+  assert.throws(()=>applyCommandGroup(editor,[...group,{expectVersion:"v2",steps:["copy"]}],()=>true),/버전/);
+  await applyCommandGroup(editor,group,()=>true);
+  assert.deepEqual(commits,[{expectVersion:"v1",history:"separate",steps:["bold","italic"]}]);
+});

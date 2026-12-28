@@ -75,11 +75,11 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
-    emptyOutDir: false, // Preserve .d.ts files emitted by tsc -p tsconfig.build.json
+    emptyOutDir: true, // Emit declarations after Vite clears old hashed chunks.
     lib: {
-      entry: resolve(__dirname, "src/index.ts"),
+      entry: { index: resolve(__dirname, "src/index.ts"), serverAccess: resolve(__dirname, "src/serverAccess.ts") },
       formats: ["es"],
-      fileName: "index",
+      fileName: (_format, name) => name + ".js",
       cssFileName: "office",
     },
     rollupOptions: {

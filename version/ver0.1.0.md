@@ -4,6 +4,13 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (main · postech 병합)
+
+- **완료** — main의 공식 로고와 접이식 메뉴에 postech의 명령 검색, 키보드 탐색, 버전 비교, 초안 복구, 문서 정보와 미저장 문서 닫기 확인을 통합했다. 좁은 화면에서는 검색과 상태를 다음 줄로 배치한다.
+- **검증** — Node.js 22.23.5에서 타입 검사, 자동 테스트 129건, 라이브러리·데모·데스크톱 빌드, npm pack --dry-run, 계약 318건, 릴리스 게이트 및 UI 매핑 두 건 통과. 빌드에 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹과 데스크톱 웹 미리보기에서 DOCX·XLSX·PPTX 열기, 읽기 전용 문서 정보, 명령 검색과 메뉴 접기·펼치기, 키보드·고대비 검사 총 12건 통과. 처음 실패한 키보드 검사 2건은 편집기 준비 완료를 기다리도록 수정 후 재검증했다. [웹 검색](../verification/ribbon-snapshots/demo/command-narrow.png) · [데스크톱 검색](../verification/ribbon-snapshots/desktop/command-narrow.png) · [웹 고대비](../verification/ribbon-snapshots/demo/high-contrast.png) · [데스크톱 고대비](../verification/ribbon-snapshots/desktop/high-contrast.png)
+- **미확인 및 다음 작업** — 설치형 앱과 운영 호스트, 실제 Firebase 및 배포 환경은 미검증이다. Firebase 데모의 syncLocalDraft에서 baseEtag 전달과 호스트 HTTP의 문서명 변경 검사를 별도로 보완한다.
+
 ## 2026-12-28 진행 현황 (Google Docs/Sheets/Slides 스타일 상단 레이아웃 전면 압축 — DOCX·XLSX·PPTX 공통)
 
 - **완료**
@@ -15,6 +22,168 @@
 - **검증** — UI 매핑 검증(`generate-ui-mappings.mjs --check`), 타입 검사(`tsc --noEmit`), 자동 테스트 88/88, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`(52개 파일), Playwright 시각 회귀·문맥 탭·읽기 전용·헤더 접힘·스크롤 테스트 12/12(웹·데스크톱 번들) 통과.
 - **미확인** — 설치형 Windows WebView2 실기 및 HWPX/PDF 편집기 상단 접힘 조합은 추가 확인이 필요하다.
 - **다음 작업** — 사용자 확인 후 후속 UI 세부 조정 및 커밋·푸시 승인을 진행한다.
+## 2026-12-28 진행 현황 (postech · CORE-281~290 WASM 및 성능)
+
+- **완료** — [엔진 수명과 성능 측정](../docs/하나복오피스_WASM_엔진_수명과_성능_측정.md)에 공개 패널의 지연 로딩, 준비 전 초기화 1회 재시도, 검사 Worker 30초 제한과 해제, XLSX 저장 시 편집기 유지, 자동 저장 구간 및 반복 측정 결과를 기록했다.
+- **검증** — 타입 검사, npm test 129건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 318건, 릴리스 게이트 11건, 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 30건 통과. 전체 화면에서 미저장 문서 닫기 취소, 저장 후 Enter로 닫기, 형식별 WASM 요청과 OOXML 저장을 확인했다. 96,000셀 XLSX를 각 환경에서 두 번 열고 닫은 뒤 Worker가 남지 않았다. [웹](../verification/ribbon-snapshots/demo/engine-close.png) · [웹 480px](../verification/ribbon-snapshots/demo/engine-close-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/engine-close.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/engine-close-narrow.png)
+- **미확인** — 자동 저장 구간 최장 작업 438ms와 두 번째 회차의 JS 힙 증가를 추가 분석해야 한다. 장시간 안정성, 실제 SDK 초기화 장애 복구, 설치형 Windows 앱과 기준 Office 재열기는 미검증이다.
+- **다음** — CORE-291~300 검증 증거 관리.
+
+## 2026-12-28 진행 현황 (postech · CORE-271~280 협업 세션)
+
+- **완료** — [협업 세션 상태 연동](../docs/하나복오피스_협업_세션_상태_연동.md)을 DOCX·XLSX·PPTX 상태 표시줄에 적용했다. 사용자별 여러 창, 이름·권한·선택·색상, 유휴 만료와 연결 해제, 메시지 검증과 버전 불일치, 저장 전 로컬 변경을 표시한다.
+- **검증** — 타입 검사, npm test 126건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 계약 308건, 릴리스 게이트 11건, 매핑 생성과 일치 검사 통과. 빌드에 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge XLSX 2건 통과. 웹 데모에서 같은 사용자의 두 창, Enter로 상세 열기, 읽기 전용 창의 선택 해제와 편집 창의 선택 범위, 저장 후 버전 불일치를 확인했다. 데스크톱 미리보기에서 협업 구독 없이 로컬 저장 상태를 확인했다. [웹](../verification/ribbon-snapshots/demo/collaboration.png) · [웹 480px](../verification/ribbon-snapshots/demo/collaboration-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/collaboration.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/collaboration-narrow.png)
+- **미확인** — 모의 스냅샷으로 검증했다. 실제 다중 사용자 호스트, 설치형 Windows 앱, 기준 Office 재열기와 DOCX·PPTX 협업 화면은 미검증이다. 원격 커서 색상과 위치는 상태 표시줄에서 제공한다.
+- **다음** — CORE-281~290 WASM 및 성능.
+
+## 2026-12-28 진행 현황 (postech · CORE-261~270 동시 편집 충돌)
+
+- **완료** — [동시 편집 충돌과 원격 메시지](../docs/하나복오피스_동시_편집_충돌과_원격_메시지.md)에 문단·셀·개체·슬라이드 편집 비교, 원격 메시지 중복 제거와 순서 복원, 원본 조회 재시도 정책을 정리했다. 호스트가 전달한 충돌 코드를 버전 비교 창과 감사 이벤트에 연결했다.
+- **검증** — 타입 검사, npm test 124건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 계약 298건, 릴리스 게이트 11건, 매핑 생성과 일치 검사 통과. 빌드에 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 6건 통과. 웹 데모에서 같은 셀 충돌과 원본 이름 변경·삭제, 사본 저장을 확인했다. 양쪽에서 DOCX·XLSX·PPTX 다운로드 사본을 다시 읽어 편집한 제목을 확인하고 XLSX의 480px 배치와 키보드 포커스를 검사했다. [웹](../verification/ribbon-snapshots/demo/versions.png) · [웹 좁은 화면](../verification/ribbon-snapshots/demo/versions-narrow.png) · [데스크톱 미리보기](../verification/ribbon-snapshots/desktop/versions.png) · [데스크톱 좁은 화면](../verification/ribbon-snapshots/desktop/versions-narrow.png)
+- **미확인** — 편집 요약과 메시지 스트림은 호스트가 제공한다. 실제 다중 사용자 동기화, 설치형 Windows 앱과 기준 Office 재열기는 미검증이다. 바이너리 자동 병합은 지원하지 않는다.
+- **다음** — CORE-271~280 협업 세션.
+
+## 2026-12-28 진행 현황 (postech · CORE-251~260 PDF 출력 상세)
+
+- **완료** — [슬라이드 PDF 출력과 인쇄](../docs/하나복오피스_슬라이드_PDF_출력과_인쇄.md)에 PPTX 제목·작성자·주제, 렌더링용 글꼴 임베딩 표시와 대체 기록, 용지·순서·배율·품질, 진행률과 취소를 추가했다. 생성한 PDF의 쪽 수와 크기를 검사한 뒤 다운로드를 제공한다. 설정 변경과 닫기 시 임시 URL을 해제한다. HWP/HWPX는 팝업 차단을 안내하고 미리보기에서 Ctrl+P로 인쇄한다.
+- **검증** — 타입 검사, npm test 121건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 계약 288건, 릴리스 게이트 11건, 매핑 생성과 일치 검사 통과. 빌드에 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 2건 통과. Noto Sans KR을 불러올 수 없는 환경에서 김정철고딕으로 재시도했다. 잘못된 범위, 출력 취소, 역순 2장 유인물, 다운로드 후 Letter 용지·메타데이터, 이전 URL 해제를 확인했다. [웹](../verification/ribbon-snapshots/demo/pdf-output.png) · [웹 좁은 화면](../verification/ribbon-snapshots/demo/pdf-output-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/pdf-output.png) · [데스크톱 좁은 화면](../verification/ribbon-snapshots/desktop/pdf-output-narrow.png)
+- **미확인** — 이미지 기반 출력으로 텍스트 검색과 글꼴 파일 포함은 지원하지 않는다. 대용량 실문서 부하, HWP 인쇄 창, 물리 프린터, 설치형 Windows 앱과 기준 Office 대조는 미검증이다.
+- **다음** — CORE-261~270 동시 편집 충돌.
+
+## 2026-12-28 진행 현황 (postech · CORE-241~250 접근성 및 포커스)
+
+- **완료** — 리본 탭 방향키 이동, 키보드 포커스 링, 도움말과 Escape 닫기, 상태 알림을 추가했다. 웹 새 문서 창을 기본 대화상자로 전환하고 파일함·버전·템플릿·문서 정보·초안 복구에서 초점 순환과 호출 요소 복귀를 공통 처리한다. 입력 오류와 설명을 연결하고 강제 색상과 모션 감소 설정을 반영했다.
+- **검증** — 타입 검사, npm test 118건, 패키지·데모·데스크톱 빌드, npm pack --dry-run, 계약 278건, 릴리스 게이트 11건, 매핑 생성과 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge에서 접근성 6건과 문서 정보·파일함·검색·이력·템플릿·명령 라우팅 회귀 검사 26건 통과. 오류 안내와 Tab·Shift+Tab, 방향키, Escape, 고대비 아이콘 및 480×600 CSS 픽셀과 2배 픽셀 밀도에서의 조작을 확인했다. [조작법과 웹·데스크톱 화면 증거](../docs/하나복오피스_키보드_탐색과_화면_접근성.md)
+- **미확인** — 화면 읽기 프로그램의 음성 출력, 실제 Windows 200% 배율, 설치형 앱과 기준 Office 대조는 미검증이다.
+- **다음** — CORE-251~260 PDF 출력 상세.
+
+## 2026-12-28 진행 현황 (postech · CORE-231~240 명령 라우팅)
+
+- **완료** — [리본 명령 검색과 실행 범위](../docs/하나복오피스_리본_명령_검색과_실행_범위.md)에 한글·영문 별칭, 단일 결과 Enter 실행, 비활성 사유와 권한 오류를 추가했다. 현재 편집기 외부와 입력란, IME 조합 중 단축키를 차단한다. 같은 버전의 SDK 편집 단계 묶음과 HTML·Markdown 원문 서식의 단일 삽입을 지원한다.
+- **검증** — 타입 검사, npm test 118건, 패키지·데모·데스크톱 빌드, npm pack --dry-run, 계약 268건, 릴리스 게이트 11건, UI 매핑 생성·일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 리본·명령 테스트 12건 통과 후 중복 안내를 제거하고 탭 전환 검사를 추가해 명령 테스트 4건을 재검증했다. 읽기 전용 거부, Enter·Escape, 검색창과 비활성 탭, DOCX와 XLSX 전환, Markdown 실행 취소·다시 실행 및 480px [웹](../verification/ribbon-snapshots/demo/command-narrow.png)과 [데스크톱](../verification/ribbon-snapshots/desktop/command-narrow.png)을 확인했다.
+- **미확인** — IME는 합성 키 이벤트로 확인했다. 실제 한글 입력기, 설치형 Windows 앱, 운영 호스트에서 SDK 편집 묶음의 실행 취소 및 기준 Office 대조는 미검증이다.
+- **다음** — CORE-241~250 접근성 및 포커스.
+
+## 2026-12-28 진행 현황 (postech · CORE-221~230 템플릿 바인딩)
+
+- **완료** — [템플릿 작성과 바인딩 보고서](../docs/하나복오피스_템플릿_작성과_바인딩_보고서.md)에서 사용자 필드·필수 대상·기본값·날짜·원화·정수 검증을 지원한다. 새 DOCX 콘텐츠 컨트롤, XLSX 이름 범위와 직접 셀, PPTX 마스터와 슬라이드 자리표시자에 값을 삽입한다. 필드별 대상·값 출처·표시값을 JSON으로 내려받을 수 있다.
+- **검증** — 타입 검사, npm test 116건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 계약 258건, 릴리스 게이트 11건, UI 매핑 생성과 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge에서 파일함·검색·이력·템플릿 12건 통과. 필드 추가와 필수값 오류, 세 형식의 다운로드 파일 내부와 보고서, Escape 후 초점 복귀, 읽기 전용, 480px 화면을 확인했다. [웹](../verification/ribbon-snapshots/demo/binding.png) · [웹 좁은 화면](../verification/ribbon-snapshots/demo/binding-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/binding.png) · [데스크톱 좁은 화면](../verification/ribbon-snapshots/desktop/binding-narrow.png)
+- **미확인** — 새 문서 생성에 적용한다. 기존 사용자 파일의 제자리 치환은 제외했다. 운영 호스트, 설치형 Windows 앱과 기준 Office 대조는 미검증이다.
+- **다음** — CORE-231~240 명령 라우팅.
+
+## 2026-12-28 진행 현황 (postech · CORE-211~220 승인 및 이력)
+
+- **완료** — [버전 기록과 결재 고정본](../docs/하나복오피스_버전_기록과_결재_고정본.md)에 웹과 Windows 로컬 사본 이름 메모, 5개씩 페이지 이동, 다운로드, 최신 15개 보존 및 복원 사유를 구현했다. 웹 호스트 선택형 결재 포트를 추가해 저장본 SHA-256 확인, 편집본 분리, 대기 및 승인 표시, 취소 권한, 고정본 읽기 전용 미리보기를 연결했다.
+- **검증** — 타입 검사, npm test 112건, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 248건, 릴리스 게이트 11건, UI 매핑 생성 및 일치 검사 통과. 빌드 시 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 파일함·검색·이력 테스트 10건 통과. 메모 입력과 Escape 닫기, 다운로드 내용, 보존된 결재 본문과 복원 후 재열기, 두 번째 페이지, 승인 후 취소 차단을 확인했다. 480px [웹](../verification/ribbon-snapshots/demo/history-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/history-narrow.png).
+- **미확인** — 실제 상신은 호스트가 담당하며 웹 메모리 데모로 검증했다. 바이너리 미리보기는 호스트 뷰어가 필요하다. 설치형 Windows 앱, 운영 서버 및 기준 Office 대조는 미검증이다.
+- **다음** — CORE-221~230 템플릿 바인딩.
+
+## 2026-12-28 진행 현황 (postech · CORE-201~210 문서 검색)
+
+- **완료** — 웹과 Windows 파일함에 제목 부분 일치, 확장자·작성자·부서·수정 기간·즐겨찾기 필터, 크기·수정일·제목 양방향 정렬과 페이지 이동을 추가했다. 현재 보기에서 접근 가능한 문서로 선택지를 만들고 조건이나 페이지를 바꾸면 일괄 선택을 해제한다.
+- **저장 범위** — Firebase 데모에서 부서 ID를 보존하고 [Firestore 목록 API](https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/list)의 다음 페이지 토큰을 따라 목록을 조회한다. 반복 토큰은 오류로 처리한다. 검색 조건은 파일에 저장하지 않는다.
+- **검증** — typecheck, npm test 110건, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. UI 매핑 생성·일치 확인, 계약 238건, 릴리스 게이트 11건 통과. 데모와 데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge에서 검색 및 파일함 테스트 6건 통과. Tab·Enter, 선택 해제, 잘못된 기간 안내와 480px 배치를 확인했다. [웹](../verification/ribbon-snapshots/demo/search.png) · [웹 좁은 화면](../verification/ribbon-snapshots/demo/search-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/search.png) · [데스크톱 좁은 화면](../verification/ribbon-snapshots/desktop/search-narrow.png)
+- **미확인** — 호스트가 반환한 목록 안에서 검색한다. 실서비스 Firebase와 운영 호스트, 설치형 Windows 앱, 기준 Office 대조는 미검증이다.
+- **다음** — CORE-211~220 승인 및 이력.
+
+## 2026-12-28 진행 현황 (postech · CORE-191~200 파일함 관리)
+
+- **완료** — [공통 파일함](../src/components/FileLibrary.tsx)에 중첩 폴더 생성·이름 변경·위치 이동·순환 이동 거부·삭제 확인을 추가했다. 기존 폴더 이름과 문서 연결은 고정 ID로 변환한다. 하위 폴더가 있는 경우 삭제를 차단하고 삭제한 폴더의 문서는 미분류로 보존한다.
+- **문서 작업** — 여러 문서의 폴더 이동·휴지통 이동·복원·영구 삭제, 최근 목록에서 제거 후 재열기, 태그 편집과 최근 변경 50건을 지원한다. 실패한 문서는 일괄 삭제 결과에서 제외한다. 호스트 휴지통 포트와 기존 단일 삭제 포트의 차이는 [파일함 관리와 저장 범위](../docs/하나복오피스_파일함_관리와_저장_범위.md)에 기록했다.
+- **검증** — 타입 검사, 자동 테스트 109건, 계약 228건, 릴리스 검사 11건, 매핑 부록 두 건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 기존 청크 크기 경고가 남았다. Edge 웹과 데스크톱 웹 화면에서 [파일함](../verification/file-library.spec.mjs)과 읽기 전용 회귀 검사 6건 통과. Tab·Escape, 선택 상태, 저장 후 재열기와 좁은 폭을 점검했다. [웹](../verification/ribbon-snapshots/demo/library.png) · [웹 480px](../verification/ribbon-snapshots/demo/library-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/library.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/library-narrow.png)
+- **미확인 및 다음 작업** — 웹의 폴더·태그·개인 이력은 계정별 브라우저 저장소를 사용한다. 데스크톱은 현재 창의 메모리 사본만 관리하며 디스크 원본을 삭제하지 않는다. 실제 운영 호스트와 Windows 설치형 앱은 미검증이다. 다음 작업은 CORE-201~210 문서 검색이다.
+
+## 2026-12-28 진행 현황 (postech · CORE-181~190 입력 보안)
+
+- **완료** — HTML·Markdown 미리보기에서 실행 요소·이벤트 속성과 원격 그림 요청을 차단하고, 허용한 링크와 크기를 확인한 PNG·JPEG 인라인 그림만 표시한다. DOCX·XLSX·PPTX를 열거나 저장할 때 외부 관계, XML 선언과 중첩 깊이, 그림 크기와 누적 픽셀 수를 검사한다. 내려받는 파일 이름을 NFC로 정규화하고 경로·예약 이름·출력 확장자를 처리한다. [입력 보안 및 호환성 범위](../docs/하나복오피스_문서_입력_보안과_호환성_범위.md)에 한도와 예외를 기록했다.
+- **패키지** — Vite 빌드 후 타입 선언을 생성하도록 순서를 바꿨다. 이전 빌드의 해시가 붙은 JS 파일이 누적되던 문제를 해결하고 패키지에 포함될 파일 70개를 확인했다.
+- **검증** — 자동 테스트 107건, 기능 계약 218건, 릴리스 검사 11건과 UI 매핑 부록 두 건 통과. 타입 검사, 패키지·웹·데스크톱 빌드와 npm pack --dry-run 통과. 청크 크기 경고는 남았다. Edge 웹 및 데스크톱 웹 화면에서 [입력 보안](../verification/input-safety.spec.mjs)과 [OOXML 열기·저장](../verification/ooxml-open.spec.mjs) 28건 통과. [호환성 보고서](../reports/compatibility-summary.md)의 참고 구현 지표는 1,000/3,000(33.3%)이며 기준 Office 대조 검증은 0건이다.
+- **미확인 및 다음 작업** — HTML 저장 시 원본 소스는 보존하므로 호스트 게시 경로에도 정제가 필요하다. SVG·EMF·TIFF 등 지원하지 않는 그림 또는 외부 연결이 있는 문서는 차단될 수 있다. 실제 Windows 설치형과 기준 Office는 미검증이다. 다음 작업은 CORE-191~200 파일함 관리다.
+
+## 2026-12-28 진행 현황 (postech · CORE-171~180 인증 세션)
+
+- **완료** — [호스트 세션](../src/adapters/office/session.ts)과 [HTTP 어댑터](../src/adapters/office/hostHttpAdapter.ts)에 미인증 차단, 동시 조회의 단일 갱신, 갱신 실패 및 권한 변경 알림과 요청 취소를 추가했다. 변경 요청에는 CSRF 토큰을 요구하며 자동 재전송하지 않는다. 서버 모듈은 미인증·만료 요청을 거부하고 권한 버전 변경과 소속 철회를 구분한다.
+- **계정 전환** — 로그아웃 시 작업 영역을 해제한다. 기기 초안과 버전·폴더·휴지통은 조직·계정·권한 버전별로 보관하고 같은 범위로 재로그인하면 복구할 수 있다. Firebase 인증 데모에서는 갱신 중 로그아웃하면 지연 응답을 무시한다. [호스트 연동 문서](../docs/하나복오피스_조직_문서_권한_호스트_연동.md)에 세션 연결 방법을 기록했다.
+- **검증** — 자동 테스트 105건, 기능 계약 208건, 릴리스 검사 11건, 매핑 부록 두 건, 타입 검사, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. Edge 웹과 데스크톱 웹 환경에서 [계정별 저장소 분리](../verification/session.spec.mjs)와 DOCX·XLSX·PPTX 오프라인 복구 8건 통과. 청크 크기 경고는 남았다.
+- **미확인 및 다음 작업** — 실제 운영 로그인·서버 세션 무효화, Firebase 실계정과 Windows 설치형 앱은 미검증이다. 다른 탭의 종료 알림은 호스트가 전달한다. 기기 저장 데이터는 로그아웃 시 삭제하지 않는다. 다음 작업은 CORE-181~190 입력 보안이다.
+
+## 2026-12-28 진행 현황 (postech · CORE-161~170 조직 권한)
+
+- **완료** — [호스트용 권한 모듈](../src/serverAccess.ts)을 @hanabok/office/server-access로 분리했다. 조직·부서·공개 범위·역할과 세션 권한 버전을 요청마다 검사한다. 목록, 본문, 저장, 외부 편집기 설정에 적용하고 소유권 이전과 승인·휴지통 작업을 호스트에 연결할 수 있게 했다. 세부 정책과 연동 조건은 [조직 문서 권한 호스트 연동](../docs/하나복오피스_조직_문서_권한_호스트_연동.md)에 기록했다.
+- **적용** — 메모리 데모의 개인 문서는 현재 소유자에게만 허용하고 작성자와 소유자를 구분한다. 변경 권한이 있는 소유자만 복원 또는 영구 삭제할 수 있다. 부서 문서 복제·업로드 시 부서 정보를 보존한다. Firebase 데모의 읽기 전용 어댑터는 변경 요청을 전송하지 않는다.
+- **검증** — 자동 테스트 99건, 계약 198건, 릴리스 검사 11건과 UI 매핑 부록 두 건 통과. 메모리 문서 저장·이전·복원·재열기, 다른 조직 및 부서 접근 거부, 자기 승인 차단과 권한 회수를 확인했다. Edge 웹·데스크톱 웹 화면에서 버전 비교와 읽기 전용 회귀 검사 8건 통과. 타입 검사, 패키지·웹 데모·데스크톱 빌드, 서버 모듈 Node.js 가져오기와 npm pack --dry-run 통과. 청크 크기 경고가 남았다.
+- **미확인 및 다음 작업** — 운영 호스트 연동, 실제 Firestore 및 설치형 앱은 미검증이다. 익명 테스트용 firestore.rules는 변경하지 않았다. 운영 권한 검사는 호스트의 인증된 세션과 동일 트랜잭션에서 수행해야 한다. 다음 작업은 CORE-171~180 인증 세션이다.
+
+## 2026-12-28 진행 현황 (postech · CORE-151~160 버전 충돌 상세)
+
+- **완료** — DOCX·XLSX·PPTX 저장 시 매번 원본을 재조회하고 처음 연 버전의 ETag를 조건으로 사용한다. 기준 ETag 누락, 버전 불일치, 삭제, 저장소가 알려 준 이름 변경 시 저장을 중단한다. [파일 → 버전](../src/components/VersionComparison.tsx)에서 양쪽 텍스트 일부와 ETag를 비교하고 원본을 다시 조회할 수 있다. 작업 공간에서는 비공개 사본을 새 ID로 생성하고 단일 파일 환경에서는 사본을 다운로드한다.
+- **감사 기록** — 현재 세션에서 최근 충돌 20건을 표시한다. 호스트는 onVersionConflict로 문서 ID·기준 버전·시각·사유를 받아 기록할 수 있다. 영구 보관은 호스트가 담당한다.
+- **검증** — 타입 검사, 자동 테스트 96건, 기능 계약 188건, 릴리스 검사 11건, 매핑 부록 두 건, 패키지·웹·데스크톱 빌드와 npm pack --dry-run 통과. 청크 크기 경고는 남았다. 모의 Firestore에서 탭과 사용자 간 경합, 이름 변경과 삭제 후 재시도를 검사했다. Edge [버전 비교](../verification/conflict.spec.mjs) 및 오프라인 복구 12건 통과. 웹 데모에서 저장 직전 수정·이름 변경·삭제와 사본 ID를 확인했고 데스크톱 웹 화면에서는 세 형식의 비교와 다운로드를 확인했다. Tab·Escape와 480px 화면도 확인했다. [웹](../verification/ribbon-snapshots/demo/versions.png) · [웹 좁은 폭](../verification/ribbon-snapshots/demo/versions-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/versions.png) · [데스크톱 좁은 폭](../verification/ribbon-snapshots/desktop/versions-narrow.png)
+- **미확인 및 다음 작업** — 실제 Firestore·운영 호스트·설치형 앱은 미검증이다. 외부 호스트의 이름 변경 감지는 제목 반환 또는 ETag 갱신과 서버 조건부 쓰기에 의존한다. 다음 작업은 CORE-161부터 조직별 문서 격리 및 권한 경계 검증이다.
+
+## 2026-12-28 진행 현황 (postech · CORE-141~150 오프라인 초안 복구)
+
+- **완료** — DOCX·XLSX·PPTX 저장 시 원본 재조회 전에 [IndexedDB 초안](../src/adapters/office/recovery.ts)을 남긴다. 호스트가 사용자·조직별 recoveryScope를 지정한 편집 세션에 적용한다. 초안당 10 MiB 제한과 예상 사용률 90% 경고를 두고 오프라인 자동 저장 간격을 세션별 3·8·30·60초 중 선택하게 했다. 기본값은 8초다.
+- **복구** — [파일 → 복구](../src/components/DraftRecovery.tsx)에서 미동기화 초안의 문서 번호·형식·버전과 시각을 확인한다. 문서 ID·이름·형식·버전·ETag·원본 해시가 일치할 때만 복구 저장을 허용하고 저장 직전 본문을 재검증한다. 다른 원본은 다운로드만 가능하며 삭제에는 별도 확인이 필요하다.
+- **검증** — 타입 검사, 자동 테스트 95건, 계약 178건, 릴리스 검사 11건, UI 매핑 부록 두 건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 청크 크기 경고가 남았다. Edge [복구 테스트](../verification/recovery.spec.mjs) 6건에서 오프라인 편집 후 재열기와 저장을 확인했다. XLSX 두 환경은 삭제 확정 후 재열기까지 추가로 통과했다. Escape·Tab과 목록 선택 상태를 확인했다. [웹](../verification/ribbon-snapshots/demo/recovery.png) · [웹 480px](../verification/ribbon-snapshots/demo/recovery-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/recovery.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/recovery-narrow.png)
+- **미확인 및 다음 작업** — 실제 Firestore·운영 호스트·설치형 앱과 실제 디스크 부족은 미검증이다. 데스크톱 웹 화면은 메모리 포트에 저장하므로 디스크 보관에는 파일 다운로드가 필요하다. 다음 작업은 CORE-151~160 버전 충돌 상세다.
+
+## 2026-12-28 진행 현황 (postech · CORE-131~140 저장 무결성과 동시 수정 보호)
+
+- **완료** — [Firestore 데모 어댑터](../demo/adapters/firebaseOfficeAdapter.ts)에서 청크 쓰기, 이전 잔여 청크 삭제, 버전과 해시 기록을 [단일 커밋](https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/commit)으로 묶었다. 생성은 중복 ID, 수정·삭제는 updateTime 불일치를 거부한다. 본문 저장 직후 재조회해 청크 순서·버전·길이·SHA-256, 파일 크기와 해시를 대조한다. 이전 형식은 본문을 다시 저장할 때 전환한다.
+- **실패 처리** — 커밋 거부 시 기존 본문을 유지한다. 응답 유실이나 커밋 후 검증 실패 시 원격 저장이 완료됐을 수 있어 자동으로 덮어쓰지 않고 초안을 미동기화 상태로 둔다. 직전 ETag와 같은 내용으로 재시도하면 저장 본문을 확인한 뒤 추가 버전을 만들지 않는다. IndexedDB에서 동기화 표시 전 초안 내용을 대조한다.
+- **공통 처리** — 웹 데모와 Windows 로컬 [메모리 포트](../src/adapters/office/saveIntegrity.ts)에 사본 해시·읽기 검증 및 버전 충돌 처리를 적용했다. 호스트가 반환하는 파일 해시는 선택 필드로 추가했다.
+- **검증** — 타입 검사, 자동 테스트 94건, 계약 168건, 릴리스 검사 11건, 두 매핑 부록, 패키지·웹 데모·데스크톱 빌드, npm pack --dry-run 통과. 빌드의 청크 크기 경고는 남았다. [모의 저장소 테스트](../tests/office-contract.test.mjs)에서 손상·누락·중간 오류·충돌·응답 유실·기존 형식 전환을 확인했다. Edge 웹 및 데스크톱 웹 화면 OOXML 테스트 22건도 통과했다.
+- **미확인 및 다음 작업** — 실제 Firestore, 운영 호스트, 설치형 앱은 미검증이다. 원격 저장 후 재조회에는 추가 읽기 비용이 발생한다. 다음 작업은 CORE-141 이후 오프라인 초안 용량과 복구 정책이다.
+
+## 2026-12-28 진행 현황 (postech · CORE-121~130 파일 정보)
+
+- **완료** — DOCX·XLSX·PPTX 파일 탭에 [문서 정보](../src/components/DocumentProperties.tsx)를 추가했다. 제목·주제·작성자·마지막 수정자·생성 및 수정 시각·설명·키워드를 조회하고 수정한다. 빈 기본 입력란과 사용자 지정 속성의 삭제 버튼으로 선택한 값만 제거한다. 읽기 전용에서는 변경을 차단한다.
+- **저장 정책** — [속성 어댑터](../src/adapters/office/documentProperties.ts)가 적용한 내용을 저장 및 편집본 출력 시 반영한다. 사용자 지정 속성은 텍스트 추가·수정과 기존 유형 조회·선택 삭제를 지원한다. 시각은 시간대를 포함한 ISO 형식으로 입력한다. 원본 다운로드는 기존 저장본을 유지한다.
+- **검증** — 타입 검사, 자동 테스트 93건, Edge 문서 정보 및 원본 보호 32건, 상세 계약 158건, 릴리스 검사 11건, 두 매핑 부록 검사, 라이브러리·데모·데스크톱 빌드와 npm pack --dry-run 통과. 데모·데스크톱 빌드의 청크 크기 경고는 남았다.
+- **화면 확인** — [웹](../verification/ribbon-snapshots/demo/properties.png) · [웹 480px](../verification/ribbon-snapshots/demo/properties-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/properties.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/properties-narrow.png). Edge에서 Tab 이동, Escape 취소, 시각 오류, 읽기 전용, 숫자형 속성 유지, 세 형식 저장·재열기·선택 삭제를 확인했다. 저장 완료 문구가 준비 상태로 바뀌는 경우를 고려해 저장 버전과 다운로드 파일의 내용을 검증한다.
+- **미확인 및 다음 작업** — 설치형 Windows 앱과 실제 Microsoft Office는 미검증이다. 사용자 지정 숫자·날짜·복합 형식의 값 편집은 제외했다. 속성 변경 시 ZIP 재구성은 화면 스레드에서 수행하므로 대용량 성능 측정이 필요하다. 다음은 CORE-131 이후 저장 무결성 검증이다.
+
+## 2026-12-28 진행 현황 (postech · OOXML 원본 덮어쓰기 보호)
+
+- **완료** — [공통 저장 경로](../src/components/useOfficeFile.ts)에서 DOCX·XLSX·PPTX 수동·자동 저장 직전에 호스트 원본을 다시 읽고 ETag와 [저장 후보](../src/adapters/office/officeSaveGuard.js)를 검사한다. 문서 전환과 권한 변경 시 검사를 취소하고 검사 중 추가된 편집은 미저장 상태로 유지한다.
+- **보호 범위** — 패키지 오류, 보호 대상 파트와 관계 누락, Ignorable 선언·확장 속성·확장 URI 손실 시 덮어쓰기를 중단한다. 원본과 편집본 다운로드는 유지한다. 일반 편집으로 삭제할 수 있는 이미지·슬라이드·시트 등은 코드에 명시한 예외를 적용한다. ZIP 폴더 항목만 제거된 PPTX는 정상 저장으로 판정한다.
+- **검증** — 타입 검사, 자동 테스트 93건, 상세 계약 148건, 릴리스 검사 11건, 매핑 부록 두 건, 라이브러리·데모·데스크톱 빌드와 npm pack --dry-run 통과. 데모와 데스크톱에 청크 크기 경고가 남았다.
+- **실행 확인** — [Edge 테스트](../verification/ooxml-open.spec.mjs) 22건 통과. 웹 데모와 데스크톱 웹 화면에서 세 형식의 정상 저장과 XLSX 확장 속성 보존을 확인했다. Worker 입력에 확장 속성이 누락된 XLSX를 주입한 수동·자동 저장 사례에서 원본 바이트 일치와 편집본 다운로드를 확인했다.
+- **미확인 및 다음 작업** — 설치형 Windows 앱, 실제 Office 재저장과 운영 호스트의 동시 편집은 미검증이다. 보호 대상 외 변경과 확장 내부 값 변경 전체를 판별하거나 손실을 복원하지 않는다. 대용량 파일의 저장 전 재조회 비용과 추가 편집·삭제 사례를 측정한다.
+
+## 2026-12-28 진행 현황 (postech · OOXML Worker 및 CORE-111~120 마크업 검증)
+
+- **완료** — 기존 DOCX·XLSX·PPTX 열기 검사를 [전용 Worker](../src/adapters/office/ooxmlInspection.worker.ts)에서 수행한다. 문서 전환·종료 시 중단하고 Worker를 사용할 수 없는 호스트에서는 같은 검사를 화면 스레드에서 수행한다. 호스트 원본 버퍼는 분리하지 않는다.
+- **완료** — [마크업 검사](../verification/markup-compatibility.mjs)와 저장 전후 구조 비교에 Ignorable 선언·확장 속성·관계 손실 진단, 파트 제거 허용 목록, Choice/Fallback 선택, Strict·Transitional 혼용 경고, extLst별 URI 충돌 검사를 추가했다. 상세 계약 10건과 호환성 보고서, 리본 매핑 부록을 갱신했다.
+- **검증** — 타입 검사, 자동 테스트 93건, 계약 148건, 릴리스 검사 11건, 매핑 부록 두 건, 라이브러리·데모·데스크톱 빌드와 npm pack --dry-run 통과. 데모와 데스크톱에 청크 크기 경고가 남았다. Edge에서 웹 데모와 데스크톱 웹 화면의 문서 열기 16건이 통과했다. 8 MiB 합성 ZIP 항목 검사 중 타이머 실행과 Worker 차단 시 CRC 오류 거부를 확인했다.
+- **미확인** — 마크업 진단은 구조 비교 도구에 적용했다. 확장 속성은 파트 내 요소 종류·속성명·값·개수를 비교하므로 동일 요소 간 이동까지 판별하지 않는다. 편집 엔진의 확장 정보 자동 복원, 실제 Office 재저장, 설치형 앱, 대형 실문서의 응답 시간은 미검증이다.
+- **다음 작업** — 실제 편집 엔진 저장 표본에서 누락되는 확장 정보를 분류하고 원본 덮어쓰기 방지 정책을 검증한다.
+
+## 2026-12-28 진행 현황 (postech · 웹 및 데스크톱 OOXML 열기 검사)
+
+- **완료** — CORE-101~110 [공통 검사기](../src/adapters/office/ooxmlPackage.js)를 DOCX·XLSX·PPTX 편집기에서 기존 문서를 열 때 동적으로 불러온다. 검사 실패 시 원본을 편집기에 전달하지 않고 기존 오류 영역에 사유를 표시한다. 새 문서용 빈 버퍼와 원본 다운로드 동작은 유지했다.
+- **안전 한도** — ZIP 항목 5,000개, 총 압축 해제 크기 100 MiB, 항목별 압축률 200배. 압축 해제 중 실제 크기가 신고 크기를 초과하면 중단한다. 검증 도구도 같은 모듈을 사용한다.
+- **검증** — Node.js 22.16.0에서 타입 검사, 자동 테스트 91건, 계약 138건, 릴리스 검사 11건, 두 매핑 부록 일치 검사, 라이브러리·데모·데스크톱 빌드와 npm pack --dry-run 통과. 데모·데스크톱에 청크 크기 경고가 남았다.
+- **실행 확인** — [Edge 테스트](../verification/ooxml-open.spec.mjs) 12건 통과. 웹 데모와 데스크톱 웹 화면에서 세 형식의 정상 파일은 캔버스가 생성되고 CRC 오류 파일은 오류 문구가 표시되며 캔버스가 생성되지 않았다. 로컬 Node 표본 30회 검사 중앙값은 DOCX 10.0 ms, XLSX 2.9 ms, PPTX 1.1 ms였다.
+- **미확인 및 다음 작업** — 설치형 Windows 앱과 실제 Microsoft Office 재저장은 미확인이다. 현재 검사는 호스트 업로드 후 편집기 초기화 전에 동기 실행한다. 대형 문서의 UI 응답성을 측정하고 필요하면 Worker로 분리한다.
+
+## 2026-12-28 진행 현황 (postech · 3,000개 기능 목록과 CORE-101~110 패키지 검사)
+
+- **완료** — v3.0 설계서에서 300개 그룹과 3,000개 ID를 생성하고 제품별 ID 범위와 그룹 소속을 검사한다. 신규 2,000개 중 1,990개는 제안 상태로 유지했다. [호환성 보고서](../reports/compatibility-summary.md)와 리본 매핑 부록을 갱신했다.
+- **완료** — [OOXML 검사기](../verification/ooxml-inspector.mjs)에 ZIP 중복 경로·CRC·압축 해제 한도·절대 경로 검사와 관계 대상·파일별 ID·콘텐츠 형식 검사를 적용하고 상세 계약 10건과 회귀 테스트를 추가했다. 내부 자동 검사로 리본 UI 변경은 없다.
+- **검증** — Node.js 22.16.0에서 타입 검사, 테스트 90건, 라이브러리·데모·데스크톱 빌드, npm pack --dry-run, 계약 138건, 릴리스 검사 11건과 두 매핑 부록 일치 검사를 통과했다. 데모·데스크톱 빌드에 청크 크기 경고가 남았다.
+- **미확인** — Office 기준 검사는 dry-run이며 실제 Office 저장·재열기 및 편집기 런타임 차단은 검증 범위에서 제외했다.
+- **다음 작업** — 웹과 Windows의 문서 열기 경로에서 동일한 검사 정책을 적용할 수 있도록 브라우저 호환성과 대용량 문서 성능을 검증한다.
 
 ## 2026-12-27 진행 현황 (DOCX 한글 기울임 렌더링 화질 저하 원인 제거 및 HiDPI 오버레이 전환)
 

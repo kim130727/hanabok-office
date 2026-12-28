@@ -1,3 +1,5 @@
+import { zipSync } from "fflate";
+import CRC32 from "crc-32";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -6,7 +8,9 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
-import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
+import { inspectOoxmlPackage, readZipEntries } from "../verification/ooxml-inspector.mjs";
+import { checkOfficeSave } from "../src/adapters/office/officeSaveGuard.js";
+import { inspectMarkup } from "../verification/markup-compatibility.mjs";
 import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
 import { runReleaseGate } from "../verification/release-gate.mjs";
@@ -34,6 +38,8 @@ function buildStoredZip(files) {
     lfh.writeUInt16LE(20, 4);
     lfh.writeUInt16LE(0, 6);
     lfh.writeUInt16LE(0, 8); // store
+    const crc = CRC32.buf(dataBuf) >>> 0;
+    lfh.writeUInt32LE(crc, 14);
     lfh.writeUInt32LE(dataBuf.length, 18);
     lfh.writeUInt32LE(dataBuf.length, 22);
     lfh.writeUInt16LE(nameBuf.length, 26);
@@ -45,6 +51,7 @@ function buildStoredZip(files) {
     cdh.writeUInt16LE(20, 4);
     cdh.writeUInt16LE(20, 6);
     cdh.writeUInt16LE(0, 10); // store
+    cdh.writeUInt32LE(crc, 16);
     cdh.writeUInt32LE(dataBuf.length, 20);
     cdh.writeUInt32LE(dataBuf.length, 24);
     cdh.writeUInt16LE(nameBuf.length, 28);
@@ -66,20 +73,67 @@ function buildStoredZip(files) {
   return Buffer.concat([...localParts, cdBuf, eocd]);
 }
 
-test("compatibility/capabilities.json covers all 100 groups and 1,000 unique features", () => {
+
+test("CORE-101~107 ZIP names, integrity and independent limits", () => {
+  const zip = buildStoredZip({ "a.bin": "abc", "b.bin": "xyz" });
+  const duplicate = Buffer.from(zip.toString("latin1").replaceAll("b.bin", "a.bin"), "latin1");
+  assert.throws(() => readZipEntries(duplicate), /ZIP_DUPLICATE/);
+  assert.throws(() => readZipEntries(buildStoredZip({ "a/b": "", "a/./b": "" })), /ZIP_DUPLICATE/);
+  for (const path of ["/root", "C:/root", "./D:/root", "../root"]) {
+    assert.throws(() => readZipEntries(buildStoredZip({ [path]: "" })), /ZIP_PATH_TRAVERSAL/);
+  }
+  assert.equal(readZipEntries(buildStoredZip({ "a//b": "ok" })).readEntryBytes("a/b").toString(), "ok");
+  for (const limits of [{ maxEntries: 1 }, { maxTotalUncompressedBytes: 5 }, { maxCompressionRatio: 0.9 }]) {
+    assert.throws(() => readZipEntries(zip, limits), /ZIP_BOMB_GUARD/);
+  }
+  assert.equal(readZipEntries(zip, { maxEntries: 2, maxTotalUncompressedBytes: 6, maxCompressionRatio: 1 }).entries.size, 2);
+  zip[zip.indexOf("xyz")] ^= 1;
+  assert.throws(() => inspectOoxmlPackage(zip), /ZIP_CRC: b.bin/);
+});
+
+test("CORE-104 bounded streaming checks actual output and Uint8Array offsets", () => {
+  const data = Uint8Array.from({ length: 512 * 1024 }, (_, i) => (i * i + (i >>> 8)) % 251);
+  const archive = zipSync({ "media.bin": data });
+  const padded = new Uint8Array(archive.length + 16);
+  padded.set(archive, 8);
+  const bytes = padded.subarray(8, 8 + archive.length);
+  assert.deepEqual(readZipEntries(bytes).readEntryBytes("media.bin"), Buffer.from(data));
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const directory = view.getUint32(bytes.length - 6, true);
+  view.setUint32(directory + 24, 32, true);
+  assert.throws(() => readZipEntries(bytes).readEntryBytes("media.bin"), /ZIP_BOMB_GUARD/);
+});
+
+test("CORE-108~110 OPC relative targets, scoped IDs and required content types", () => {
+  const types = '<Types><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  const inspect = (target, extra = "", manifest = types) => inspectOoxmlPackage(buildStoredZip({
+    "[Content_Types].xml": manifest,
+    "_rels/.rels": '<Relationships><Relationship Id="a" Target="/word/document.xml"/></Relationships>',
+    "word/document.xml": "<doc/>",
+    "word/_rels/document.xml.rels": "<Relationships><Relationship Id='a' Target='" + target + "'/>" + extra + "</Relationships>",
+    "shared/info.xml": "<info/>",
+  }), "docx");
+  assert.deepEqual(inspect("../shared/info.xml#section").errors, []);
+  assert.equal(inspect("../../shared/info.xml").danglingTargets.length, 1);
+  assert.match(inspect("document.xml", '<Relationship Id="a" TargetMode="External" Target="https://example.org"/>').errors.join(), /REL_ID/);
+  assert.match(inspect("document.xml", "", types.replace("document.main", "wrong.main")).errors.join(), /CONTENT_TYPE/);
+  assert.match(inspect("document.xml", "", "<Types/>").errors.join(), /CONTENT_TYPE/);
+});
+
+test("compatibility/capabilities.json covers all 300 groups and 3,000 unique features", () => {
   const result = validateCapabilities();
   assert.equal(result.ok, true, result.errors.join("\n"));
-  assert.equal(result.featureIds.size, 1000);
+  assert.equal(result.featureIds.size, 3000);
   assert.deepEqual(result.summary.byProduct, {
-    DOCX: 250,
-    XLSX: 400,
-    PPTX: 250,
-    CORE: 100,
+    DOCX: 700,
+    XLSX: 1300,
+    PPTX: 700,
+    CORE: 300,
   });
   assert.deepEqual(result.summary.byPriority, {
-    P0: 430,
-    P1: 410,
-    P2: 160,
+    P0: 670,
+    P1: 1580,
+    P2: 750,
   });
 });
 
@@ -1453,4 +1507,110 @@ test("Compatibility totals use feature status and Excel oracle covers both IF br
   const { runOracleBaselineCheck } = await import("../verification/office-oracle/run-oracle-check.mjs");
   const xlsx = runOracleBaselineCheck().results.find(r => r.id === "golden-xlsx");
   assert.equal(xlsx.calcDetail, "5/5 matched");
+});
+
+const mc = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+const wordNs = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const strictNs = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
+test("CORE-111~120 select first supported Choice and read only active fallback", () => {
+  const xml = '<m:AlternateContent xmlns:m="' + mc + '" xmlns:a="urn:a" xmlns:b="urn:b">' +
+    '<m:Choice Requires="a b">both</m:Choice><m:Choice Requires="a">first</m:Choice>' +
+    '<m:Choice Requires="a">second</m:Choice><m:Fallback><t><![CDATA[대체]]></t></m:Fallback></m:AlternateContent>';
+  assert.deepEqual(inspectMarkup(xml, new Set(["urn:a"])).selections, [{ branch: "Choice", text: "first" }]);
+  assert.equal(inspectMarkup(xml, new Set(["urn:a", "urn:b"])).selections[0].text, "both");
+  assert.deepEqual(inspectMarkup(xml).selections, [{ branch: "Fallback", text: "대체" }]);
+  assert.ok(inspectMarkup(xml.replace("a b", "missing")).errors.includes("MC_REQUIRES"));
+  assert.ok(inspectMarkup(xml.replace(/<m:Fallback>.*<\/m:Fallback>/, "")).errors.includes("MC_NO_BRANCH"));
+});
+
+test("CORE-111~120 round trip diagnoses losses without rejecting prefix or ID changes", () => {
+  const doc = '<w:document xmlns:w="' + wordNs + '" xmlns:m="' + mc + '" xmlns:x="urn:vendor" m:Ignorable="x"><w:p x:id="7"/></w:document>';
+  const rel = '<Relationship Id="r1" Type="urn:custom" Target="extra.xml"/>';
+  function make(body = doc, link = rel, extra = true) {
+    return buildStoredZip({
+      "[Content_Types].xml": '<Types><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+      "_rels/.rels": '<Relationships><Relationship Id="root" Type="main" Target="word/document.xml"/></Relationships>',
+      "word/document.xml": body,
+      "word/_rels/document.xml.rels": "<Relationships>" + link + "</Relationships>",
+      ...(extra ? { "word/extra.xml": '<s:p xmlns:s="' + strictNs + '"/>' } : {}),
+    });
+  }
+  const before = make();
+  assert.equal(checkOfficeSave(new ArrayBuffer(0), before, "docx"), null);
+  assert.equal(checkOfficeSave(before, before, "docx"), null);
+  assert.match(checkOfficeSave(before, make(doc.replace('x:id="7"', "")), "docx"), /MC_ATTRIBUTE_LOSS/);
+  assert.match(checkOfficeSave(before, make(doc, ""), "docx"), /RELATIONSHIP_LOSS/);
+  assert.match(checkOfficeSave(before, make(doc, "", false), "docx"), /SILENT_PART_LOSS/);
+  assert.match(checkOfficeSave(before, make("<broken>"), "docx"), /INVALID_XML/);
+  assert.match(checkOfficeSave(before, before, "pptx"), /FORMAT_MISMATCH/);
+  assert.throws(() => checkOfficeSave(before, before.subarray(0, 20), "docx"), /INVALID_ZIP/);
+  const withExtension = make(doc.replace("</w:document>", '<w:extLst><w:ext uri="vendor"/></w:extLst></w:document>'));
+  assert.match(checkOfficeSave(withExtension, before, "docx"), /EXT_URI_LOSS/);
+  const compare = (after, options) => compareOoxmlRoundTrip(before, after, options);
+  const same = compare(make(doc.replace("xmlns:x", "xmlns:v").replace('="x"', '="v"').replace("x:id", "v:id"),
+    rel.replace("r1", "r2").replace("extra.xml", "/word/extra.xml")));
+  assert.deepEqual(same.errors, []);
+  assert.deepEqual(same.warnings, ["MIXED_CONFORMANCE"]);
+  assert.deepEqual(same.markup.families.sort(), ["Strict", "Transitional"]);
+  assert.match(compare(make(doc.replace(' m:Ignorable="x"', ""))).errors.join(), /MC_IGNORABLE_LOSS/);
+  assert.match(compare(make(doc.replace('x:id="7"', 'x:id="8"'))).errors.join(), /MC_ATTRIBUTE_LOSS/);
+  assert.match(compare(make(doc, "")).errors.join(), /RELATIONSHIP_LOSS/);
+  assert.match(compare(make(doc, "", false)).errors.join(), /SILENT_PART_LOSS/);
+  assert.match(compare(make(doc, ""), { allowedRemovedParts: ["word/_rels/document.xml.rels"] }).errors.join(), /RELATIONSHIP_LOSS/);
+  const policy = { allowedRemovedParts: ["word/extra.xml"] };
+  assert.deepEqual(compare(make(doc, "", false), policy).errors, []);
+  assert.match(compare(make(doc, rel, false), policy).errors.join(), /DANGLING_REL/);
+  const ext = '<w:extLst><w:ext uri="u"/><w:ext uri="u"/></w:extLst>';
+  assert.match(compare(make(doc.replace("</w:document>", ext + "</w:document>"))).errors.join(), /EXT_URI_COLLISION/);
+  assert.deepEqual(inspectMarkup('<root><extLst><ext uri="u"/></extLst><extLst><ext uri="u"/></extLst></root>').errors, []);
+});
+
+test("CORE-186~189 XML 구조·외부 관계·그림 크기를 편집기 로드 전에 검사한다", () => {
+  const types = '<Types><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  function inspect(body, rel = "", extra = {}) {
+    return inspectOoxmlPackage(buildStoredZip({
+      "[Content_Types].xml":types,
+      "_rels/.rels":'<Relationships><Relationship Id="a" Target="word/document.xml"/></Relationships>',
+      "word/document.xml":body,
+      "word/_rels/document.xml.rels":"<Relationships>"+rel+"</Relationships>",
+      ...extra,
+    }),"docx");
+  }
+  const link = '<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org/" TargetMode="External"/>';
+  assert.deepEqual(inspect("<doc/>",link).errors,[]);
+  assert.match(inspect("<doc/>",link.replace("hyperlink","image")).errors.join(),/EXTERNAL_REL/);
+  assert.match(inspect("<doc/>",link.replace("https://example.org/","file:local")).errors.join(),/EXTERNAL_REL/);
+  assert.match(inspect("<!DOCTYPE doc><doc/>").errors.join(),/XML_SECURITY/);
+  assert.match(inspect("<doc/>","",{"custom/other.XML":"<!DOCTYPE a><a/>"}).errors.join(),/XML_SECURITY/);
+  const tree = n=>"<a>".repeat(n)+"</a>".repeat(n);
+  assert.deepEqual(inspect(tree(128)).errors,[]);
+  assert.match(inspect(tree(129)).errors.join(),/XML_DEPTH/);
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=","base64");
+  assert.deepEqual(inspect("<doc/>","",{"word/media/small.png":png}).errors,[]);
+  png.writeUInt32BE(8193,16);
+  assert.match(inspect("<doc/>","",{"word/media/big.png":png}).errors.join(),/IMAGE_LIMIT/);
+});
+
+test("CORE-183~185·189~190 허용 링크·인라인 그림과 다운로드 이름 경계", async () => {
+  const {safeLink, inlineImagePixels, downloadName, rasterPixels} = await import("../src/adapters/office/inputSafety.js");
+  assert.equal(safeLink("https://example.org/문서"),true);
+  assert.equal(safeLink("mailto:test@example.org"),true);
+  for (const uri of ["javascript:void(0)","file:local","//example.org","data:text/plain,a"]) assert.equal(safeLink(uri),false);
+  const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+  assert.equal(inlineImagePixels("data:image/png;base64,"+png),1);
+  assert.equal(inlineImagePixels("data:image/jpeg;base64,"+png),0);
+  assert.equal(inlineImagePixels("data:image/svg+xml;base64,"+png),0);
+  assert.equal(inlineImagePixels("https://example.org/image.png"),0);
+  const data = Buffer.from(png,"base64");
+  data.writeUInt32BE(4096,16);
+  data.writeUInt32BE(4097,20);
+  assert.equal(rasterPixels(data,"png"),0);
+  assert.equal(downloadName("주보.DOCX","docx"),"주보.docx");
+  assert.equal(downloadName("CON. ","pdf"),"_CON.pdf");
+  assert.equal(downloadName("file","exe"),"file.bin");
+  assert.equal(downloadName("...","csv"),"document.csv");
+  assert.equal(downloadName("가","xlsx"),"가.xlsx");
+  assert.doesNotMatch(downloadName("../문서\\a:\u202e?.pptx","pptx"),/[\\/:?\u202e]/);
+  assert.ok(downloadName("한".repeat(300),"docx").length<=85);
 });

@@ -81,8 +81,8 @@ for (const [count, rows] of [[1000,base],[3000,all]]) {
       const files = ev?.evidence.hanabokFiles ?? []
       assert(files.every(existsSync), gid)
       lines.push('<a id="' + gid.toLowerCase() + '"></a>', '', '### ' + gid + ' ' + g.title, '',
-        '참조 ' + g.refs.join(' · ') + ' ｜ ' + (ev ?
-          'v2 공통 · ' + ev.capability + ' · ' + ev.status + ' ｜ ' +
+        '참조 ' + g.refs.join(' · ') + ' ｜ ' + (ev && ev.status !== 'proposed' ?
+          (base.has(ev.featureIds[0]) ? 'v2 공통 · ' : 'v3 확장 · ') + ev.capability + ' · ' + ev.status + ' ｜ ' +
           (files.map(f => '[' + f.split('/').at(-1) + '](../' + f + ')').join(' · ') || '근거 경로 미등록')
           : 'v3 확장 · 구현 전 검토'), '',
         '| ID | 기능 · 툴팁 | 진입 경로 | 유형 · 크기 | 순번 | 아이콘 | 조건 | 설계 명령 | 점검·개선 |',

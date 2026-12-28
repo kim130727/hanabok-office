@@ -10,6 +10,7 @@
  *   Firestore 보안 규칙을 준수한다.
  * - demo/ 하위에서만 사용되며 @hanabok/office npm 배포 산출물(dist/)에는 포함되지 않는다.
  */
+import { fileSha256 } from "../../src/adapters/office/saveIntegrity";
 import type { OfficeWorkspacePort } from "../../src/adapters/office/storage";
 import type {
   OfficeDocType,
@@ -213,11 +214,14 @@ type FirestoreValue =
   | { nullValue: null };
 
 interface FirestoreDocument {
+  updateTime?: string;
   name?: string;
   fields?: Record<string, FirestoreValue>;
 }
 
 interface StoredMetaRecord {
+  updateTime: string;
+  marker: string;
   item: OfficeDocumentItem;
   ownerUid: string;
   chunkCount: number;
@@ -241,6 +245,7 @@ function encodeMetaFields(
     doc_type: { stringValue: doc.doc_type },
     mime_type: { stringValue: doc.mime_type },
     visibility: { stringValue: doc.visibility },
+    ...(doc.department ? { department_id: { integerValue: String(doc.department.id) } } : {}),
     owner_uid: { stringValue: meta.ownerUid },
     created_by_id: { integerValue: String(doc.created_by.id) },
     created_by_username: { stringValue: doc.created_by.username },
@@ -252,6 +257,7 @@ function encodeMetaFields(
     created_at: { stringValue: doc.created_at },
     updated_at: { stringValue: doc.updated_at },
     last_opened_at: doc.last_opened_at ? { stringValue: doc.last_opened_at } : { nullValue: null },
+    content_sha256: { stringValue: doc.content_sha256 },
     storage_mode: { stringValue: "firestore_json_chunks" },
     chunk_count: { integerValue: String(meta.chunkCount) },
     payload_encoding: { stringValue: meta.payloadEncoding },
@@ -262,6 +268,10 @@ function encodeMetaFields(
 function strField(fields: Record<string, FirestoreValue> | undefined, key: string, fallback = ""): string {
   const v = fields?.[key];
   return v && "stringValue" in v ? v.stringValue : fallback;
+}
+
+function departmentFor(id?: number | null) {
+  return id ? { id, name: "부서", code: "" } : null;
 }
 
 function intField(fields: Record<string, FirestoreValue> | undefined, key: string, fallback = 0): number {
@@ -292,11 +302,11 @@ function decodeMetaDocument(raw: FirestoreDocument): StoredMetaRecord {
       username: strField(f, "created_by_username", "firebase_user"),
       display_name: strField(f, "created_by_display_name", "프리뷰 사용자"),
     },
-    department: null,
+    department: departmentFor(intField(f, "department_id")),
     storage_provider: "FIRESTORE",
     storage_folder_id: null,
     file_size: intField(f, "file_size", 0),
-    content_sha256: "",
+    content_sha256: strField(f, "content_sha256"),
     remote_etag: strField(f, "remote_etag", "v1"),
     sync_status: "SYNCED",
     version: intField(f, "version", 1),
@@ -313,6 +323,8 @@ function decodeMetaDocument(raw: FirestoreDocument): StoredMetaRecord {
 
   return {
     item,
+    updateTime: raw.updateTime ?? "",
+    marker: strField(f, "commit_marker"),
     ownerUid: strField(f, "owner_uid", ""),
     chunkCount: intField(f, "chunk_count", 0),
     payloadEncoding: rawEncoding === "utf8" ? "utf8" : "base64",
@@ -369,14 +381,19 @@ export function createFirebaseOfficeAdapter(
       );
     }
   };
-  const draftStore = config.draftStore ?? createIndexedDbDraftStore(`hanabok_office_drafts_${config.projectId}`);
   const actor = config.actor ?? {
     id: 1,
     username: "firebase_preview",
     display_name: "프리뷰 사용자",
   };
   const canEdit = config.canEdit ?? true;
+  function requireEditor() {
+    if (!canEdit) throw new FirebaseOfficeError("읽기 전용 계정입니다.", 403, "FORBIDDEN");
+  }
   const ownerUid = config.ownerUid?.trim() || actor.username;
+  const draftStore = config.draftStore ?? createIndexedDbDraftStore(
+    "hanabok_office_drafts_" + JSON.stringify([config.projectId, ownerUid]),
+  );
 
   const notifyDraftChange = () => {
     config.onDraftChange?.();
@@ -391,6 +408,7 @@ export function createFirebaseOfficeAdapter(
   const authHeaders = async (): Promise<Record<string, string>> => {
     const headers: Record<string, string> = {};
     const token = await config.getIdToken?.();
+    if (config.getIdToken && !token?.trim()) throw new FirebaseOfficeError("로그인이 필요합니다.", 401, "UNAUTHENTICATED");
     if (token) headers.Authorization = `Bearer ${token}`;
     return headers;
   };
@@ -401,56 +419,22 @@ export function createFirebaseOfficeAdapter(
   const chunkUrl = (docId: number, index: number): string =>
     withApiKey(`${firestoreBase}/${encodeURIComponent(collection)}/${docId}/chunks/${index}`);
 
-  const writeBodyChunks = async (
-    docId: number,
-    body: FirestoreDocumentBodyJson,
-    version: number,
-    prevChunkCount: number,
-    docOwnerUid: string,
-  ): Promise<{ chunkCount: number; payloadBytes: number }> => {
-    const jsonString = JSON.stringify(body);
-    const payloadBytes = new TextEncoder().encode(jsonString).byteLength;
-    const chunks = splitUtf8ByMaxBytes(jsonString, maxChunkBytes);
-    if (chunks.length > maxChunksPerDocument) {
-      throw new FirebaseOfficeError(
-        `문서 분할 청크 한도(${maxChunksPerDocument}개)를 초과했습니다. 더 작은 파일로 시도해 주세요.`,
-        413,
-        "PAYLOAD_TOO_LARGE",
-      );
-    }
-    const headers = { ...(await authHeaders()), "Content-Type": "application/json" };
-    const now = new Date().toISOString();
-
-    for (let i = 0; i < chunks.length; i++) {
-      const chunkBytes = new TextEncoder().encode(chunks[i]).byteLength;
-      const fields: Record<string, FirestoreValue> = {
-        index: { integerValue: String(i) },
-        data: { stringValue: chunks[i] },
-        byte_length: { integerValue: String(chunkBytes) },
-        version: { integerValue: String(version) },
-        owner_uid: { stringValue: docOwnerUid },
-        updated_at: { stringValue: now },
-      };
-      const res = await fetchFn(chunkUrl(docId, i), {
-        method: "PATCH",
-        headers,
-        body: JSON.stringify({ fields }),
-      });
-      if (!res.ok) {
-        throw buildAuthErrorHint(res.status, `Firestore 본문 청크(${i + 1}/${chunks.length}) 저장`);
-      }
-    }
-
-    // 이전 버전보다 청크 개수가 줄었다면 남은 구 청크를 정리한다.
-    for (let i = chunks.length; i < prevChunkCount; i++) {
-      await fetchFn(chunkUrl(docId, i), { method: "DELETE", headers }).catch(() => {});
-    }
-
-    return { chunkCount: chunks.length, payloadBytes };
-  };
+  const encoder = new TextEncoder();
+  // Legacy documents have no marker or digest; their first body save upgrades both.
+  const fileBytes = (body: FirestoreDocumentBodyJson) =>
+    body.encoding === "utf8" ? encoder.encode(body.content) : base64ToBytes(body.content);
+  const invalid = (code: string) => new FirebaseOfficeError("저장된 문서의 무결성을 확인할 수 없습니다. " + code, 422, code);
+  const conflict = () => new FirebaseOfficeError("다른 곳에서 수정된 문서입니다. 최신 버전을 확인하세요.", 409, "CONFLICT");
+  const resource = (id: number) => "projects/" + config.projectId + "/databases/(default)/documents/" + collection + "/" + id;
 
   const readBodyJson = async (record: StoredMetaRecord): Promise<FirestoreDocumentBodyJson | null> => {
-    if (record.chunkCount <= 0) {
+    if (!Number.isSafeInteger(record.chunkCount) || record.chunkCount < 0 || record.chunkCount > maxChunksPerDocument)
+      throw invalid("CHUNK_COUNT");
+    if (record.item.content_sha256 && !record.marker) throw invalid("COMMIT_MARKER");
+    if (record.marker && record.marker !== [record.item.version, record.chunkCount, record.item.content_sha256].join(":"))
+      throw invalid("COMMIT_MARKER");
+    if (record.chunkCount === 0) {
+      if (record.marker) throw invalid("CHUNK_MISSING");
       if (record.legacyInlineText !== null) {
         const byteLength = new TextEncoder().encode(record.legacyInlineText).byteLength;
         return {
@@ -470,27 +454,34 @@ export function createFirebaseOfficeAdapter(
     for (let i = 0; i < record.chunkCount; i++) {
       const res = await fetchFn(chunkUrl(record.item.id, i), { method: "GET", headers });
       if (!res.ok) {
+        if (res.status === 404) throw invalid("CHUNK_MISSING");
         throw buildAuthErrorHint(res.status, `Firestore 본문 청크(${i + 1}/${record.chunkCount}) 조회`);
       }
       const raw = (await res.json()) as FirestoreDocument;
-      parts.push(strField(raw.fields, "data", ""));
+      const data = strField(raw.fields, "data");
+      if (!data) throw invalid("CHUNK_MISSING");
+      if (intField(raw.fields, "index", -1) !== i) throw invalid("CHUNK_ORDER");
+      if (intField(raw.fields, "version", -1) !== record.item.version) throw invalid("CHUNK_VERSION");
+      const bytes = encoder.encode(data);
+      if (bytes.length !== intField(raw.fields, "byte_length", -1)) throw invalid("CHUNK_LENGTH");
+      if (record.marker && await fileSha256(bytes) !== strField(raw.fields, "sha256")) throw invalid("CHUNK_HASH");
+      parts.push(data);
     }
 
     const joined = parts.join("");
-    if (!joined) return null;
+    if (encoder.encode(joined).length !== record.payloadBytes) throw invalid("PAYLOAD_LENGTH");
+    let body: FirestoreDocumentBodyJson;
     try {
-      return JSON.parse(joined) as FirestoreDocumentBodyJson;
+      body = JSON.parse(joined);
     } catch {
       throw new FirebaseOfficeError("Firestore 문서 본문 JSON 파싱에 실패했습니다.", 500, "INVALID_JSON");
     }
-  };
-
-  const deleteAllChunks = async (docId: number, chunkCount: number): Promise<void> => {
-    if (chunkCount <= 0) return;
-    const headers = await authHeaders();
-    for (let i = 0; i < chunkCount; i++) {
-      await fetchFn(chunkUrl(docId, i), { method: "DELETE", headers }).catch(() => {});
-    }
+    if (!body || body.schema_version !== 1 || body.doc_type !== record.item.doc_type ||
+        body.encoding !== record.payloadEncoding || typeof body.content !== "string") throw invalid("INVALID_BODY");
+    const bytes = fileBytes(body);
+    if (bytes.length !== body.byte_length || bytes.length !== record.item.file_size) throw invalid("FILE_LENGTH");
+    if (record.marker && await fileSha256(bytes) !== record.item.content_sha256) throw invalid("FILE_HASH");
+    return body;
   };
 
   const fetchMetaRecord = async (id: number): Promise<StoredMetaRecord> => {
@@ -505,26 +496,73 @@ export function createFirebaseOfficeAdapter(
     return decodeMetaDocument(raw);
   };
 
-  const writeMetaRecord = async (
-    item: OfficeDocumentItem,
-    meta: {
-      ownerUid: string;
-      chunkCount: number;
-      payloadEncoding: "utf8" | "base64";
-      payloadBytes: number;
-    },
-  ): Promise<OfficeDocumentItem> => {
-    const headers = await authHeaders();
-    const res = await fetchFn(docUrl(item.id), {
-      method: "PATCH",
-      headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: encodeMetaFields(item, meta) }),
+  // All chunks, obsolete chunk deletes and the version marker share one atomic commit.
+  // A stale reader cannot overwrite the winner, even after the initial ETag check.
+  const commit = async (writes: object[]) => {
+    const res = await fetchFn(withApiKey(firestoreBase + ":commit"), {
+      method: "POST",
+      headers: { ...(await authHeaders()), "Content-Type": "application/json" },
+      body: JSON.stringify({ writes }),
     });
     if (!res.ok) {
-      throw buildAuthErrorHint(res.status, "Firestore 문서 메타데이터 저장");
+      const detail = await res.json().catch(() => null);
+      if (res.status === 409 || res.status === 412 || detail?.error?.status === "FAILED_PRECONDITION") throw conflict();
+      throw buildAuthErrorHint(res.status, "Firestore 원자적 저장");
     }
-    const raw = (await res.json()) as FirestoreDocument;
-    return decodeMetaDocument(raw).item;
+  };
+
+  function condition(record?: StoredMetaRecord) {
+    if (!record) return { exists: false };
+    if (!record.updateTime) throw invalid("MISSING_UPDATE_TIME");
+    if (!Number.isSafeInteger(record.chunkCount) || record.chunkCount < 0 || record.chunkCount > maxChunksPerDocument)
+      throw invalid("CHUNK_COUNT");
+    return { updateTime: record.updateTime };
+  }
+
+  const writeRecord = async (item: OfficeDocumentItem, previous?: StoredMetaRecord, body?: FirestoreDocumentBodyJson) => {
+    const currentDocument = condition(previous);
+    const name = resource(item.id);
+    const owner = previous?.ownerUid || ownerUid;
+    const writes: object[] = [];
+    let chunkCount = previous?.chunkCount ?? 0;
+    let payloadBytes = previous?.payloadBytes ?? 0;
+    let marker = previous?.marker ?? "";
+    if (body) {
+      const json = JSON.stringify(body);
+      const chunks = splitUtf8ByMaxBytes(json, maxChunkBytes);
+      if (chunks.length > maxChunksPerDocument)
+        throw new FirebaseOfficeError("문서 분할 청크 한도를 초과했습니다.", 413, "PAYLOAD_TOO_LARGE");
+      chunkCount = chunks.length;
+      payloadBytes = encoder.encode(json).length;
+      const bytes = fileBytes(body);
+      if (bytes.length !== item.file_size) throw invalid("FILE_LENGTH");
+      item = { ...item, content_sha256: await fileSha256(bytes) };
+      marker = [item.version, chunkCount, item.content_sha256].join(":");
+      for (const [i, data] of chunks.entries()) {
+        const chunk = encoder.encode(data);
+        writes.push({ update: { name: name + "/chunks/" + i, fields: {
+          index: { integerValue: String(i) }, version: { integerValue: String(item.version) },
+          data: { stringValue: data }, byte_length: { integerValue: String(chunk.length) },
+          sha256: { stringValue: await fileSha256(chunk) }, owner_uid: { stringValue: owner },
+          updated_at: { stringValue: item.updated_at },
+        } } });
+      }
+      for (let i = chunkCount; i < (previous?.chunkCount ?? 0); i++)
+        writes.push({ delete: name + "/chunks/" + i });
+    }
+    const fields = encodeMetaFields(item, {
+      ownerUid: owner, chunkCount, payloadBytes, payloadEncoding: body?.encoding ?? previous?.payloadEncoding ?? "base64",
+    });
+    if (marker) fields.commit_marker = { stringValue: marker };
+    if (!body && previous?.legacyInlineText != null) fields.text_content = { stringValue: previous.legacyInlineText };
+    writes.push({ update: { name, fields }, currentDocument });
+    await commit(writes);
+    if (body) {
+      const stored = await fetchMetaRecord(item.id);
+      if (stored.marker !== marker || stored.item.remote_etag !== item.remote_etag) throw conflict();
+      await readBodyJson(stored);
+    }
+    return item;
   };
 
   const assertEtag = (current: OfficeDocumentItem, expectedEtag?: string): void => {
@@ -546,9 +584,9 @@ export function createFirebaseOfficeAdapter(
     }
   };
 
-  const markDraftSyncedSafe = async (docId: number, etag: string): Promise<void> => {
+  const markDraftSyncedSafe = async (docId: number, etag: string, content: string): Promise<void> => {
     try {
-      await draftStore.markSynced(docId, etag);
+      await draftStore.markSynced(docId, etag, content);
       notifyDraftChange();
     } catch {
       // ignore
@@ -570,13 +608,20 @@ export function createFirebaseOfficeAdapter(
     draftStore,
 
     async listDocuments(params = {}) {
-      const url = withApiKey(`${firestoreBase}/${encodeURIComponent(collection)}?pageSize=200`);
-      const res = await fetchFn(url, { method: "GET", headers: await authHeaders() });
-      if (!res.ok) {
-        throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
-      }
-      const data = (await res.json()) as { documents?: FirestoreDocument[] };
-      let docs = (data.documents ?? []).map((d) => decodeMetaDocument(d).item);
+      const base = firestoreBase + "/" + encodeURIComponent(collection) + "?pageSize=200";
+      const pages = new Set<string>();
+      let token = "";
+      let docs: OfficeDocumentItem[] = [];
+      do {
+        const url = withApiKey(base + (token ? "&pageToken=" + encodeURIComponent(token) : ""));
+        const res = await fetchFn(url, { method:"GET", headers:await authHeaders() });
+        if (!res.ok) throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
+        const data = (await res.json()) as {documents?:FirestoreDocument[]; nextPageToken?:string};
+        for (const record of data.documents ?? []) docs.push(decodeMetaDocument(record).item);
+        token = data.nextPageToken ?? "";
+        if (token && pages.has(token)) throw new Error("문서 목록의 페이지가 반복되었습니다.");
+        if (token) pages.add(token);
+      } while (token);
 
       if (params.doc_type) {
         const types = new Set(params.doc_type.split(",").map((t) => t.trim().toUpperCase()));
@@ -591,6 +636,7 @@ export function createFirebaseOfficeAdapter(
     },
 
     async createDocument(payload) {
+      requireEditor();
       const docType = (payload.doc_type.toUpperCase() as OfficeDocType) || "DOCX";
       const id = Date.now();
       const now = new Date().toISOString();
@@ -634,7 +680,7 @@ export function createFirebaseOfficeAdapter(
         visibility,
         visibility_label: VISIBILITY_LABELS[visibility],
         created_by: actor,
-        department: null,
+        department: departmentFor(payload.department_id),
         storage_provider: "FIRESTORE",
         storage_folder_id: null,
         file_size: bytes.byteLength,
@@ -649,21 +695,8 @@ export function createFirebaseOfficeAdapter(
         updated_at: now,
       };
 
-      let chunkCount = 0;
-      let payloadBytes = 0;
-      if (isText || bytes.byteLength > 0) {
-        const res = await writeBodyChunks(id, bodyJson, 1, 0, ownerUid);
-        chunkCount = res.chunkCount;
-        payloadBytes = res.payloadBytes;
-      }
-
-      const saved = await writeMetaRecord(item, {
-        ownerUid,
-        chunkCount,
-        payloadEncoding: encoding,
-        payloadBytes,
-      });
-      await markDraftSyncedSafe(id, saved.remote_etag);
+      const saved = await writeRecord(item, undefined, bodyJson);
+      await markDraftSyncedSafe(id, saved.remote_etag, bodyJson.content);
       return { document: saved };
     },
 
@@ -713,8 +746,17 @@ export function createFirebaseOfficeAdapter(
     },
 
     async updateDocument(id, payload) {
+      requireEditor();
       const record = await fetchMetaRecord(id);
       const current = record.item;
+      if (record.marker && payload.expected_etag === "v" + (current.version - 1) &&
+          payload.content !== undefined && (payload.title === undefined || payload.title.trim() === current.title) &&
+          (payload.is_starred === undefined || payload.is_starred === current.is_starred) &&
+          await fileSha256(encoder.encode(payload.content)) === current.content_sha256) {
+        const stored = await readBodyJson(record);
+        if (stored) await markDraftSyncedSafe(id, current.remote_etag, stored.content);
+        return { document: current };
+      }
       assertEtag(current, payload.expected_etag);
 
       const docOwnerUid = record.ownerUid || ownerUid;
@@ -725,17 +767,13 @@ export function createFirebaseOfficeAdapter(
       const nextEtag = `v${nextVersion}`;
       const now = new Date().toISOString();
 
-      let nextChunkCount = record.chunkCount;
-      let nextPayloadBytes = record.payloadBytes;
+      let body: FirestoreDocumentBodyJson | undefined;
       let nextFileSize = current.file_size;
-      let nextEncoding = record.payloadEncoding;
-
       if (hasContentChange) {
         const nextText = payload.content ?? "";
         const nextBytes = new TextEncoder().encode(nextText);
         assertWithinSizeLimit(nextBytes.byteLength);
         nextFileSize = nextBytes.byteLength;
-        nextEncoding = "utf8";
 
         await saveDraftSafe({
           docId: id,
@@ -750,7 +788,7 @@ export function createFirebaseOfficeAdapter(
           ownerUid: docOwnerUid,
         });
 
-        const bodyJson: FirestoreDocumentBodyJson = {
+        body = {
           schema_version: 1,
           doc_type: current.doc_type,
           mime_type: current.mime_type,
@@ -758,9 +796,6 @@ export function createFirebaseOfficeAdapter(
           byte_length: nextFileSize,
           content: nextText,
         };
-        const written = await writeBodyChunks(id, bodyJson, nextVersion, record.chunkCount, docOwnerUid);
-        nextChunkCount = written.chunkCount;
-        nextPayloadBytes = written.payloadBytes;
       }
 
       const updated: OfficeDocumentItem = {
@@ -772,42 +807,38 @@ export function createFirebaseOfficeAdapter(
         file_size: nextFileSize,
         updated_at: now,
       };
-      const saved = await writeMetaRecord(updated, {
-        ownerUid: docOwnerUid,
-        chunkCount: nextChunkCount,
-        payloadEncoding: nextEncoding,
-        payloadBytes: nextPayloadBytes,
-      });
+      const saved = await writeRecord(updated, record, body);
 
-      if (hasContentChange) {
-        await markDraftSyncedSafe(id, saved.remote_etag);
+      if (body) {
+        await markDraftSyncedSafe(id, saved.remote_etag, body.content);
       }
       return { document: saved };
     },
 
     async deleteDocument(id) {
-      let chunkCount = 0;
-      try {
-        const record = await fetchMetaRecord(id);
-        chunkCount = record.chunkCount;
-      } catch {
-        // 문서가 이미 없더라도 삭제 진행
+      requireEditor();
+      const record = await fetchMetaRecord(id).catch(error => {
+        if (error instanceof FirebaseOfficeError && error.status === 404) return null;
+        throw error;
+      });
+      if (!record) {
+        await draftStore.deleteDraft(id).catch(() => {});
+        notifyDraftChange();
+        return { ok: true };
       }
-
-      await deleteAllChunks(id, chunkCount);
-
-      const headers = await authHeaders();
-      const res = await fetchFn(docUrl(id), { method: "DELETE", headers });
-      if (!res.ok && res.status !== 404) {
-        throw buildAuthErrorHint(res.status, "Firestore 문서 삭제");
-      }
-
+      const currentDocument = condition(record);
+      const name = resource(id);
+      await commit([
+        ...Array.from({ length: record.chunkCount }, (_, i) => ({ delete: name + "/chunks/" + i })),
+        { delete: name, currentDocument },
+      ]);
       await draftStore.deleteDraft(id).catch(() => {});
       notifyDraftChange();
       return { ok: true };
     },
 
     async uploadDocument(payload) {
+      requireEditor();
       const docType = inferDocType(payload.file.name);
       const id = Date.now();
       const now = new Date().toISOString();
@@ -816,7 +847,7 @@ export function createFirebaseOfficeAdapter(
       const mimeType = payload.file.type || DOC_TYPE_MIME[docType] || "application/octet-stream";
       const isText = isTextDocType(docType);
       const encoding: "utf8" | "base64" = isText ? "utf8" : "base64";
-      const content = isText ? new TextDecoder().decode(bytes) : bytesToBase64(bytes);
+      const content = isText ? new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes) : bytesToBase64(bytes);
       const defaultTitle = payload.file.name.replace(/\.[^.]+$/, "") || payload.file.name;
       const title = payload.title?.trim() || defaultTitle;
       const visibility = normalizeVisibility(payload.visibility);
@@ -842,7 +873,6 @@ export function createFirebaseOfficeAdapter(
         byte_length: bytes.byteLength,
         content,
       };
-      const { chunkCount, payloadBytes } = await writeBodyChunks(id, bodyJson, 1, 0, ownerUid);
 
       const item: OfficeDocumentItem = {
         id,
@@ -853,7 +883,7 @@ export function createFirebaseOfficeAdapter(
         visibility,
         visibility_label: VISIBILITY_LABELS[visibility],
         created_by: actor,
-        department: null,
+        department: departmentFor(payload.department_id),
         storage_provider: "FIRESTORE",
         storage_folder_id: null,
         file_size: bytes.byteLength,
@@ -867,13 +897,8 @@ export function createFirebaseOfficeAdapter(
         created_at: now,
         updated_at: now,
       };
-      const saved = await writeMetaRecord(item, {
-        ownerUid,
-        chunkCount,
-        payloadEncoding: encoding,
-        payloadBytes,
-      });
-      await markDraftSyncedSafe(id, saved.remote_etag);
+      const saved = await writeRecord(item, undefined, bodyJson);
+      await markDraftSyncedSafe(id, saved.remote_etag, bodyJson.content);
       return { document: saved };
     },
 
@@ -881,7 +906,7 @@ export function createFirebaseOfficeAdapter(
       const record = await fetchMetaRecord(id);
       const body = await readBodyJson(record);
       if (!body) {
-        return { buffer: new ArrayBuffer(0), etag: record.item.remote_etag };
+        return { buffer: new ArrayBuffer(0), etag: record.item.remote_etag, title: record.item.title };
       }
       const bytes =
         body.encoding === "utf8"
@@ -903,19 +928,29 @@ export function createFirebaseOfficeAdapter(
 
       const copy = new Uint8Array(bytes.byteLength);
       copy.set(bytes);
-      return { buffer: copy.buffer, etag: record.item.remote_etag };
+      return { buffer: copy.buffer, etag: record.item.remote_etag, title: record.item.title };
     },
 
     async saveDocumentBytes(id, bytes, options = {}) {
+      requireEditor();
+      assertWithinSizeLimit(bytes.byteLength);
+      bytes = new Uint8Array(bytes);
       const record = await fetchMetaRecord(id);
       const current = record.item;
+      if (options.expectedTitle !== undefined && options.expectedTitle !== current.title)
+        throw new FirebaseOfficeError("문서 이름이 변경되었습니다.", 409, "RENAMED");
+      if (record.marker && options.expectedEtag === "v" + (current.version - 1) &&
+          await fileSha256(bytes) === current.content_sha256) {
+        const stored = await readBodyJson(record);
+        if (stored) await markDraftSyncedSafe(id, current.remote_etag, stored.content);
+        return { document: current };
+      }
       assertEtag(current, options.expectedEtag);
-      assertWithinSizeLimit(bytes.byteLength);
 
       const docOwnerUid = record.ownerUid || ownerUid;
       const isText = isTextDocType(current.doc_type);
       const encoding: "utf8" | "base64" = isText ? "utf8" : "base64";
-      const content = isText ? new TextDecoder().decode(bytes) : bytesToBase64(bytes);
+      const content = isText ? new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes) : bytesToBase64(bytes);
       const now = new Date().toISOString();
 
       await saveDraftSafe({
@@ -940,13 +975,6 @@ export function createFirebaseOfficeAdapter(
         byte_length: bytes.byteLength,
         content,
       };
-      const { chunkCount, payloadBytes } = await writeBodyChunks(
-        id,
-        bodyJson,
-        nextVersion,
-        record.chunkCount,
-        docOwnerUid,
-      );
 
       const updated: OfficeDocumentItem = {
         ...current,
@@ -955,17 +983,13 @@ export function createFirebaseOfficeAdapter(
         file_size: bytes.byteLength,
         updated_at: now,
       };
-      const saved = await writeMetaRecord(updated, {
-        ownerUid: docOwnerUid,
-        chunkCount,
-        payloadEncoding: encoding,
-        payloadBytes,
-      });
-      await markDraftSyncedSafe(id, saved.remote_etag);
+      const saved = await writeRecord(updated, record, bodyJson);
+      await markDraftSyncedSafe(id, saved.remote_etag, bodyJson.content);
       return { document: saved };
     },
 
     async syncLocalDraft(docId: number) {
+      requireEditor();
       const draft = await draftStore.getDraft(docId);
       if (!draft) {
         throw new FirebaseOfficeError("임시 저장된 초안을 찾을 수 없습니다.", 404, "DRAFT_NOT_FOUND");

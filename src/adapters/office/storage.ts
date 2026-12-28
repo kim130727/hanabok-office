@@ -10,11 +10,16 @@ import type {
 } from "../../types/office";
 
 export interface OfficeStorageAdapter {
-  getDocumentBytes(id: number): Promise<{ buffer: ArrayBuffer; etag: string }>;
+  collaboration?: import("./collaboration").OfficeCollaborationPort;
+  session?: import("./session").OfficeSessionController | null;
+  /** Opt in with a stable, tenant- and user-specific browser storage namespace. */
+  recoveryScope?: string;
+  onVersionConflict?(event: import("./versionConflict").ConflictEvent): void | Promise<void>;
+  getDocumentBytes(id: number): Promise<{ buffer: ArrayBuffer; etag: string; title?: string }>;
   saveDocumentBytes(
     id: number,
     bytes: Uint8Array,
-    options?: { expectedEtag?: string; note?: string },
+    options?: { expectedEtag?: string; expectedTitle?: string; note?: string },
   ): Promise<{ document: OfficeDocumentItem }>;
   getOnlyOfficeConfig(id: number): Promise<OnlyOfficeConfigResponse>;
   /** Optional direct download URL for host-managed documents (falls back to getDocumentBytes). */
@@ -46,6 +51,10 @@ export interface OfficeWorkspacePort extends OfficeStorageAdapter {
     },
   ): Promise<{ document: OfficeDocumentItem }>;
   deleteDocument(id: number): Promise<{ ok: boolean }>;
+  /** Implement all three when deleteDocument moves documents to host-managed trash. */
+  listTrash?(): Promise<{ documents: OfficeDocumentItem[] }>;
+  restoreDocument?(id: number): Promise<void>;
+  purgeDocument?(id: number): Promise<{ ok: boolean }>;
   uploadDocument(payload: {
     file: File;
     title?: string;
@@ -82,6 +91,7 @@ export interface OfficeTemplatesPort {
   }>;
 }
 
+export const OfficeCacheScope = createContext("");
 export const OfficeStorage = createContext<OfficeStorageAdapter | null>(null);
 
 export function useOfficeStorage(): OfficeStorageAdapter {
@@ -115,6 +125,7 @@ export function createStorageFromPort(
         ...currentDoc,
         version: saved.version,
         remote_etag: saved.etag,
+        content_sha256: saved.sha256 ?? "",
         file_size: bytes.byteLength,
         updated_at: new Date().toISOString(),
       };

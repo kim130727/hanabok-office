@@ -1,0 +1,73 @@
+{
+  "id": "CORE-187",
+  "title": "XML DTD 차단",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "HTML·Markdown 미리보기, OOXML 검사 및 클라이언트 다운로드",
+  "out_of_scope": [
+    "원본 HTML 소스 변경",
+    "외부 호스트가 직접 제공한 다운로드 응답"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+      "clause": "Input validation and safe processing"
+    }
+  ],
+  "input": {
+    "document": "HTML | MD | DOCX | XLSX | PPTX",
+    "scope": "신뢰하지 않는 입력"
+  },
+  "require": [
+    "내장 미리보기 또는 파일 검사 경로"
+  ],
+  "behavior": [
+    "XML의 DTD·엔티티 선언과 NUL 차단"
+  ],
+  "ensure": [
+    "표시용 HTML 정제, 위험한 외부 리소스 자동 로드 제한"
+  ],
+  "failures": {
+    "preview": "위험한 요소 또는 속성 제거",
+    "package": "지원하지 않는 연결 또는 한도 초과 시 문서 열기와 저장 중단"
+  },
+  "io": {
+    "formats": [
+      ".html",
+      ".md",
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "Edge 미리보기·저장과 OOXML 패키지 검사"
+  },
+  "tests": [
+    "CORE-181~190"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/previewHtml.ts",
+      "src/adapters/office/inputSafety.js",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/adapters/office/validateOfficeOpen.ts",
+      "src/components/HtmlMarkdownEditorPanel.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs",
+      "verification/input-safety.spec.mjs"
+    ]
+  }
+}

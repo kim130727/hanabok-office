@@ -1,3 +1,5 @@
+import { compareOfficeEdits } from "../src/adapters/office/concurrentEdits";
+import { createDemoApprovals } from "./adapters/demoApprovals";
 import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import "./demo.css";
@@ -11,26 +13,58 @@ import {
   createFirebaseOfficeAdapter,
   readFirebaseConfigFromEnv,
 } from "./adapters/firebaseOfficeAdapter";
-import { createIndexedDbDraftStore } from "./adapters/indexedDbDraftStore";
 
 function DemoApp() {
   const firebaseConfig = useMemo(() => readFirebaseConfigFromEnv(import.meta.env), []);
   const isFirebaseMode = Boolean(firebaseConfig);
 
-  const draftStore = useMemo(
-    () =>
-      createIndexedDbDraftStore(
-        firebaseConfig ? `hanabok_office_drafts_${firebaseConfig.projectId}` : "hanabok_office_drafts_demo",
-      ),
-    [firebaseConfig],
-  );
-
   const role = new URLSearchParams(window.location.search).get("readonly") === "1" ? "viewer" : "editor";
   const actor = DEMO_USERS[role];
-  const mockApi = useMemo(() => createMockOfficeInstance().getPort(role), [role]);
+  const mockApi = useMemo(() => {
+    const instance = createMockOfficeInstance();
+    const port = instance.getPort(role);
+    if (new URLSearchParams(location.search).get("simulatePresence") === "1") {
+      port.collaboration = {
+        subscribe(documentId, receive) {
+          const member = {userId:"sample", name:"참가자", idleMs:0};
+          receive({documentId, version:1, sequence:1, participants:[
+            {...member, sessionId:"one", role:"editor", selection:"A1:B3"},
+            {...member, sessionId:"two", role:"viewer", selection:null},
+          ]});
+          return () => {};
+        },
+      };
+    }
+    // Opt-in race simulation for the in-memory demo only.
+    const race = new URLSearchParams(window.location.search).get("simulateConflict");
+    if (role === "editor" && race) {
+      const save = port.saveDocumentBytes.bind(port);
+      port.saveDocumentBytes = async (id, bytes, options) => {
+        port.saveDocumentBytes = save;
+        if (race === "change") await instance.simulateExternalConflict(id);
+        if (race === "delete") await port.deleteDocument(id);
+        if (race === "rename") await port.updateDocument(id, {title:"변경된 이름"});
+        try {
+          return await save(id, bytes, options);
+        } catch (error) {
+          if (race === "change" && new URLSearchParams(location.search).get("simulateEdits") === "cell"
+            && error instanceof Error) {
+            const base = {documentId:String(id), base:"1"};
+            const cell = {kind:"cell", sheetId:"budget", address:"A1"} as const;
+            Object.assign(error, {editDetail:compareOfficeEdits(
+              {...base, edit:{...cell, value:1}}, {...base, edit:{...cell, value:2}},
+            )});
+          }
+          throw error;
+        }
+      };
+    }
+    return port;
+  }, [role]);
   const api = useMemo(() => {
-    if (!firebaseConfig) return mockApi;
-    return createFirebaseOfficeAdapter({
+    const recoveryScope = JSON.stringify(["demo", firebaseConfig?.projectId ?? "local", actor.username]);
+    if (!firebaseConfig) return Object.assign(mockApi, {recoveryScope});
+    return { recoveryScope, ...createFirebaseOfficeAdapter({
       ...firebaseConfig,
       actor: {
         id: actor.id,
@@ -38,15 +72,19 @@ function DemoApp() {
         display_name: actor.display_name,
       },
       canEdit: actor.canEdit,
-      draftStore,
-    });
-  }, [firebaseConfig, mockApi, actor, draftStore]);
+    }) };
+  }, [firebaseConfig, mockApi, actor]);
+
+  const approvals=useMemo(()=>isFirebaseMode ? undefined : createDemoApprovals(mockApi,
+    new URLSearchParams(location.search).get("simulateApproval")==="approved"),[isFirebaseMode,mockApi]);
 
   return (
     <div className="h-dvh w-screen flex flex-col overflow-hidden bg-[#f7f6f2]">
       <main className="flex-1 min-h-0 overflow-hidden">
         <HanabokOfficeWorkspace
-          api={api}
+          api={api} approvalPort={approvals}
+          templatesApi={!isFirebaseMode && actor.canEdit ? mockApi : undefined}
+          libraryReadOnly={!actor.canEdit}
           fullScreen
           host={{
             church: {

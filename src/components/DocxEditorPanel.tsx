@@ -1,3 +1,5 @@
+import { useEngineLifecycle } from "./useEngineLifecycle";
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
@@ -115,13 +117,15 @@ export default function DocxEditorPanel({
     setMessage,
     failed,
     setFailed,
-    saving,
+    saving, dirty,
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    versions, recovery, rememberOriginal,
+    properties,
     savedVersion,
     write,
-    reportError,
+    editorRoot, reportError,
   } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("find", null),
@@ -129,11 +133,12 @@ export default function DocxEditorPanel({
       if (canEdit) void commands?.execute("replace", null);
     },
   });
+  const engine = useEngineLifecycle(docBytes, editorApiRef, reportError, setMessage);
 
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
     savedVersion.current = null;
-    let cancelled = false;
+    const controller = new AbortController();
     const loadDocx = async () => {
       setFailed(false);
       setDocBytes(null);
@@ -145,15 +150,15 @@ export default function DocxEditorPanel({
         void workspaceApi
           .getOnlyOfficeConfig(doc.id)
           .then((cfg) => {
-            if (!cancelled) setOnlyOfficeReady(Boolean(cfg.configured));
+            if (!controller.signal.aborted) setOnlyOfficeReady(Boolean(cfg.configured));
           })
           .catch(() => {});
 
-        const [{ buffer }, provider] = await Promise.all([
+        const [{ buffer, etag }, provider] = await Promise.all([
           workspaceApi.getDocumentBytes(doc.id),
           createKimjungchulMeasurementProvider(),
         ]);
-        if (!cancelled) setFontProvider(provider);
+        if (!controller.signal.aborted) setFontProvider(provider);
         let bytes: Uint8Array;
         if (buffer.byteLength === 0) {
           const { Document, Packer, Paragraph, TextRun } = await import("docx");
@@ -184,24 +189,28 @@ export default function DocxEditorPanel({
           const blob = await Packer.toBlob(blank);
           bytes = new Uint8Array(await blob.arrayBuffer());
         } else {
-          bytes = new Uint8Array(buffer);
+          if (controller.signal.aborted) return;
+          const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
+          if (controller.signal.aborted) return;
+          bytes = await validateOfficeOpen(buffer, "docx", controller.signal);
         }
 
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
+          rememberOriginal(buffer, etag);
           setDocBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           reportError(err);
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
     void loadDocx();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [doc.id, doc.version]);
 
@@ -245,7 +254,7 @@ export default function DocxEditorPanel({
       const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.docx$/i, "")}.md`;
+      link.download = downloadName(doc.title.replace(/\.docx$/i, ""), "md");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       setStatsOpen(false);
@@ -263,7 +272,7 @@ export default function DocxEditorPanel({
       const url = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.docx$/i, "")}.txt`;
+      link.download = downloadName(doc.title.replace(/\.docx$/i, ""), "txt");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       setStatsOpen(false);
@@ -274,7 +283,7 @@ export default function DocxEditorPanel({
   };
 
   return (
-    <section
+    <section ref={editorRoot} data-office-editor={doc.id}
       className={
         fullScreen
           ? "bg-white flex flex-col flex-1 min-h-0 h-full w-full overflow-hidden"
@@ -282,6 +291,9 @@ export default function DocxEditorPanel({
       }
     >
       <OfficeRibbon
+        versions={versions}
+        recovery={recovery}
+        properties={properties}
         docTypeBadge="DOCX"
         badgeColorClass="bg-blue-600"
         title={doc.title}
@@ -303,7 +315,7 @@ export default function DocxEditorPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        compact={fullScreen}
+        unsaved={dirty}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <BiblicalLanguagePopover
@@ -502,6 +514,7 @@ export default function DocxEditorPanel({
       ) : (
         <div ref={canvasRoot} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
+            key={engine.attempt}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             documentBuffer={docBytes}
@@ -521,19 +534,19 @@ export default function DocxEditorPanel({
               refreshPreview();
             }}
             onReady={(api) => {
+              if (!engine.acceptReady()) return;
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-docx", api.commands));
             }}
             onSave={(buf) => void write("save", buf)}
-            onError={(err) => {
-              reportError(err);
-            }}
+            onError={engine.onError}
           />
         </div>
       )}
 
       <OfficeStatusBar
+        sync={{documentId:doc.id, version:doc.version, dirty, saving, failed}}
         storageLabel="워크스페이스"
         engineLabel="BetterOffice DOCX WASM (Apache-2.0)"
         version={doc.version}

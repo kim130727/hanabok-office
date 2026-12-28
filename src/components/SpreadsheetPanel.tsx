@@ -1,3 +1,5 @@
+import { useEngineLifecycle } from "./useEngineLifecycle";
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -85,18 +87,21 @@ export default function SpreadsheetPanel({
     setMessage,
     failed,
     setFailed,
-    saving,
+    saving, dirty,
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
+    versions, recovery, rememberOriginal,
+    properties,
     savedVersion,
     write,
-    reportError,
+    editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),
   });
+  const engine = useEngineLifecycle(fileBytes, editorApiRef, reportError, setMessage);
 
   const handleTransformSheet = useCallback(
     async (action: XlsxTransformAction, label: string) => {
@@ -134,7 +139,7 @@ export default function SpreadsheetPanel({
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.xlsx$/i, "")}.csv`;
+      link.download = downloadName(doc.title.replace(/\.xlsx$/i, ""), "csv");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       setMessage("CSV 내보내기 완료 (UTF-8 BOM)");
@@ -173,7 +178,7 @@ export default function SpreadsheetPanel({
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
     savedVersion.current = null;
-    let cancelled = false;
+    const controller = new AbortController();
     const loadXlsx = async () => {
       setFailed(false);
       setFileBytes(null);
@@ -182,7 +187,7 @@ export default function SpreadsheetPanel({
       setLoading(true);
       setMessage("XLSX 스프레드시트를 불러오는 중...");
       try {
-        const { buffer } = await workspaceApi.getDocumentBytes(doc.id);
+        const { buffer, etag } = await workspaceApi.getDocumentBytes(doc.id);
         let bytes: Uint8Array;
         if (buffer.byteLength === 0) {
           const ExcelJS = (await import("exceljs")).default;
@@ -194,29 +199,33 @@ export default function SpreadsheetPanel({
           const out = await wb.xlsx.writeBuffer();
           bytes = new Uint8Array(out);
         } else {
-          bytes = new Uint8Array(buffer);
+          if (controller.signal.aborted) return;
+          const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
+          if (controller.signal.aborted) return;
+          bytes = await validateOfficeOpen(buffer, "xlsx", controller.signal);
         }
 
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
+          rememberOriginal(buffer, etag);
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           reportError(err);
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
     void loadXlsx();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [doc.id, doc.version]);
 
   return (
-    <section
+    <section ref={editorRoot} data-office-editor={doc.id}
       className={
         fullScreen
           ? "bg-white flex flex-col flex-1 min-h-0 h-full w-full overflow-hidden"
@@ -224,6 +233,9 @@ export default function SpreadsheetPanel({
       }
     >
       <OfficeRibbon
+        versions={versions}
+        recovery={recovery}
+        properties={properties}
         docTypeBadge="XLSX"
         badgeColorClass="bg-emerald-600"
         title={doc.title}
@@ -244,7 +256,7 @@ export default function SpreadsheetPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        compact={fullScreen}
+        unsaved={dirty}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <BiblicalLanguagePopover
@@ -827,7 +839,7 @@ export default function SpreadsheetPanel({
           <XlsxEditor
             toolbar={<EditorToolbar.FormulaBar />}
             showSheetHeaders
-            key={`${doc.id}-${doc.version}-${sheetNonce}`}
+            key={`${doc.id}-${sheetNonce}-${engine.attempt}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             file={fileBytes}
@@ -837,19 +849,19 @@ export default function SpreadsheetPanel({
             downloadOnSave={false}
             onDocumentChange={() => markDirty()}
             onReady={(api) => {
+              if (!engine.acceptReady()) return;
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-xlsx", api.commands));
             }}
             onSave={(bytes) => void write("save", bytes)}
-            onError={(err) => {
-              reportError(err);
-            }}
+            onError={engine.onError}
           />
         </div>
       )}
 
       <OfficeStatusBar
+        sync={{documentId:doc.id, version:doc.version, dirty, saving, failed}}
         storageLabel="워크스페이스"
         engineLabel="BetterOffice XLSX WASM (Apache-2.0)"
         version={doc.version}

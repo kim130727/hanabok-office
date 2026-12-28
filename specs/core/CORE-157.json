@@ -1,0 +1,68 @@
+{
+  "id": "CORE-157",
+  "title": "충돌 상대 버전 미리보기",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "DOCX·XLSX·PPTX 파일 > 버전에서 저장소 원본 본문 일부 표시",
+  "out_of_scope": [
+    "자동 병합",
+    "서버 감사 로그 영구 보관"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-13.1.1",
+      "clause": "If-Match"
+    }
+  ],
+  "input": {
+    "document": "DOCX | XLSX | PPTX",
+    "scope": "문서 ID 및 원본 ETag"
+  },
+  "require": [
+    "편집 권한",
+    "조건부 저장 포트"
+  ],
+  "behavior": [
+    "저장소 원본 본문 일부 표시"
+  ],
+  "ensure": [
+    "사용자 승인 없이 다른 버전 덮어쓰기 금지"
+  ],
+  "failures": {
+    "conflict": "저장 중단 후 비교 및 사본 보관"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "Edge 버전 비교 및 사본"
+  },
+  "tests": [
+    "CORE-151~160"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/versionConflict.ts",
+      "src/components/VersionComparison.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs",
+      "verification/conflict.spec.mjs"
+    ]
+  }
+}
