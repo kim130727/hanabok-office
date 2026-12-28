@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 408건
-- **기능 구현률 (참고 지표)**: 39.7% (1190 / 3000)
+- **상세 계약(Contract) 작성 수**: 418건
+- **기능 구현률 (참고 지표)**: 40% (1200 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1720 | 57.3% |
-| `adapter` | 780 | 26.0% |
+| `unknown` | 1710 | 57.0% |
+| `adapter` | 790 | 26.3% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1720 | 57.3% |
+| `proposed` | 1710 | 57.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 270 | 9.0% |
+| `unit-tested` | 280 | 9.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -365,6 +365,16 @@
 | `DOCX-328` | 스타일 잠금 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-329` | 서식 제한 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-330` | 스타일 갤러리 사용자 지정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-331` | 번호 1부터 시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-332` | 사용자 시작 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-333` | 상위 수준 재시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-334` | 다단계 법률 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-335` | 그림 글머리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-336` | 사용자 기호 글머리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-337` | 번호 접두사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-338` | 번호 접미사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-339` | 번호 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-340` | 목록 텍스트 탭 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

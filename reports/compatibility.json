@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 408,
-  "implementationRate": 39.7,
+  "contractCount": 418,
+  "implementationRate": 40,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1190,
+    "implemented": 1200,
     "roundtripTested": 920,
-    "unitTested": 270,
+    "unitTested": 280,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 780,
+    "adapter": 790,
     "extend-engine": 20,
-    "unknown": 1720,
+    "unknown": 1710,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 270,
-    "proposed": 1720,
+    "unit-tested": 280,
+    "proposed": 1710,
     "unsupported": 30,
     "specified": 10
   },
@@ -2623,6 +2623,86 @@
     {
       "id": "DOCX-330",
       "title": "스타일 갤러리 사용자 지정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-331",
+      "title": "번호 1부터 시작",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-332",
+      "title": "사용자 시작 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-333",
+      "title": "상위 수준 재시작",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-334",
+      "title": "다단계 법률 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-335",
+      "title": "그림 글머리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-336",
+      "title": "사용자 기호 글머리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-337",
+      "title": "번호 접두사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-338",
+      "title": "번호 접미사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-339",
+      "title": "번호 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-340",
+      "title": "목록 텍스트 탭",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

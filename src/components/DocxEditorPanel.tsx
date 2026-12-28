@@ -1,3 +1,5 @@
+import {DocxListDialog} from "./DocxListDialog";
+import {readLists,type ListSource} from "../adapters/office/docxListXml";
 import {DocxStylePane} from "./DocxStylePane";
 import {readStyleModel} from "../adapters/office/docxStyleModel";
 import {TypographyDialog} from "./TypographyDialog";
@@ -215,6 +217,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [listSource,setListSource]=useState<ListSource|null>(null);
+  useEffect(()=>setListSource(null),[docBytes,canEdit]);
   const [styleSource,setStyleSource]=useState<ReturnType<typeof readStyleModel> | null>(null);
   useEffect(()=>setStyleSource(null),[docBytes,canEdit]);
   const [scriptFonts,setScriptFonts] = useState<{mode:"fonts"|"typography";source:ReturnType<typeof scriptFontSource>} | null>(null);
@@ -426,7 +430,21 @@ export default function DocxEditorPanel({
         setStyleSource(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{ setStyleSource(null); void write("copy",bytes); }} />}
+      {listSource && canEdit && <DocxListDialog source={listSource} close={()=>{
+        setListSource(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setListSource(null); void write("copy",bytes); }} />}
       <OfficeRibbon
+        onLists={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const range=await underlineRange(api,true).catch(()=>undefined);
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current)
+              setListSource(readLists(new Uint8Array(bytes),range?.story==="body"?range:undefined));
+          } catch (error) { reportError(error); }
+        }}
         onStyles={async ()=>{
           if (!canEdit || saving) return;
           try {

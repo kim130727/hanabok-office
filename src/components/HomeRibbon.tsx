@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -317,7 +317,13 @@ export function HomeRibbon(props: HomeProps) {
       {sheet && menu("병합","merge")}
       {doc && <>
         {menuIcon("줄간격", <ArrowUpDown />, "lineSpacing")}
-        {button("bulletList")}{button("numberedList")}
+        {button("bulletList")}
+        <div className="hb-split">
+          {button("numberedList")}
+          {props.onLists && <RibbonMenu label="번호 매기기 옵션" disabled={locked}>
+            <button type="button" className="hb-key" data-command="docx.331" onClick={props.onLists}><ListOrdered/>고급 목록 번호</button>
+          </RibbonMenu>}
+        </div>
         {button("outdent", undefined, undefined, "hb-hide-narrow")}{button("indent", undefined, undefined, "hb-hide-narrow")}
       </>}
     </Group>

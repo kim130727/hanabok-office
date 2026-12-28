@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 780,
+      "adapter": 790,
       "extend-engine": 20,
-      "unknown": 1720,
+      "unknown": 1710,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 270,
-      "proposed": 1720,
+      "unit-tested": 280,
+      "proposed": 1710,
       "unsupported": 30,
       "specified": 10
     }
@@ -1624,19 +1624,26 @@
       ],
       "ooxmlHints": "w:num,w:abstractNum,w:lvlOverride",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxListLevels.ts",
+          "src/adapters/office/docxListXml.ts",
+          "src/components/DocxListDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "목록 수준별 시작·재시작, 법률 번호, 기호와 PNG 글머리, 접사·정렬·탭 및 사본 저장"
       },
       "featureCount": 10,
       "featureIds": [
