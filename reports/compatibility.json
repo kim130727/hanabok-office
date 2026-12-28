@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 398,
-  "implementationRate": 39.3,
+  "contractCount": 408,
+  "implementationRate": 39.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1180,
+    "implemented": 1190,
     "roundtripTested": 920,
-    "unitTested": 260,
+    "unitTested": 270,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 770,
+    "adapter": 780,
     "extend-engine": 20,
-    "unknown": 1730,
+    "unknown": 1720,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 260,
-    "proposed": 1730,
+    "unit-tested": 270,
+    "proposed": 1720,
     "unsupported": 30,
     "specified": 10
   },
@@ -2543,6 +2543,86 @@
     {
       "id": "DOCX-320",
       "title": "사용 중 스타일 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-321",
+      "title": "기본 글자 크기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-322",
+      "title": "기본 문단 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-323",
+      "title": "기본 글꼴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-324",
+      "title": "기본 줄 높이",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-325",
+      "title": "정의되지 않은 스타일 fallback",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-326",
+      "title": "잠재 스타일 활성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-327",
+      "title": "스타일 목록 우선순위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-328",
+      "title": "스타일 잠금",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-329",
+      "title": "서식 제한",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-330",
+      "title": "스타일 갤러리 사용자 지정",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

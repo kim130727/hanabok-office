@@ -1,7 +1,7 @@
 export type StyleKind="paragraph"|"character"|"table"|"numbering";
 export type StyleNode={
   id:string; name:string; type:StyleKind; base:string; link:string; num:string;
-  hidden:boolean; quick:boolean; priority:string; isDefault:boolean;
+  locked:boolean; latent?:string; hidden:boolean; quick:boolean; priority:string; isDefault:boolean;
 };
 export type Numbering={id:string; abstract:string; link:string; source:string; levels:string[]};
 export type StyleModel={styles:StyleNode[]; tables:string[]; lists:Numbering[]};
@@ -128,7 +128,8 @@ export function inheritance(styles:StyleNode[],start:string) {
 export function effectiveColor(styles:StyleNode[],colors:Map<string,string>,
   run:{paragraph:string;character:string;direct:string}) {
   if (run.direct) return {value:run.direct,origin:"직접 지정"};
-  for (const start of [run.character||defaultId(styles,"character"),run.paragraph||defaultId(styles,"paragraph")]) {
+  for (const kind of ["character","paragraph"] as const) {
+    const start=styles.some(s=>s.type===kind && s.id===run[kind])?run[kind]:defaultId(styles,kind);
     for (const id of inheritance(styles,start)) {
       const color=colors.get(id);
       if (color) return {value:color,origin:id};

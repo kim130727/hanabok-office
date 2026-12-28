@@ -1,3 +1,5 @@
+import {DocxDefaults,StyleGallery} from "./DocxDefaults";
+import {emptyDefaults} from "../adapters/office/docxStyleDefaults";
 import {useEffect,useRef,useState} from "react";
 import {X} from "lucide-react";
 import {inheritance,effectiveColor,changeStyle,defaultId,kinds,quickStyles,usedStyles,validateStyles,type StyleNode} from "../adapters/office/docxStyleGraph";
@@ -8,6 +10,8 @@ export function DocxStylePane({source,close,save}:{
 }) {
   const pane=useRef<HTMLDialogElement>(null);
   const [model,set]=useState(source.model);
+  const [view,open]=useState("스타일");
+  const [draft,update]=useState(emptyDefaults);
   const [id,select]=useState(model.styles[0].id);
   const [filter,show]=useState("all");
   const [query,search]=useState("");
@@ -21,7 +25,11 @@ export function DocxStylePane({source,close,save}:{
   const {styles,tables,lists}=model;
   const used=usedStyles(model,source.usage);
   const quick=quickStyles(styles);
-  const invalid=validateStyles(model);
+  const tableIds=new Set(styles.filter(s=>s.type==="table").map(s=>s.id));
+  const missing=tables.filter(t=>t && !tableIds.has(t)).length+source.missing;
+  const output=draft.fallback?{...model,tables:tables.map(t=>tableIds.has(t)?t:"")}:model;
+  const invalid=validateStyles(output);
+  const unchanged=model===source.model && !Object.values(draft).some(Boolean);
   const displayed=(filter:string,query:string)=>(filter==="quick"?quick:styles).filter(s=>
     (filter!=="used"||used.has(s.id)) && (filter!=="hidden"||s.hidden) &&
     (s.name+" "+s.id).toLowerCase().includes(query.trim().toLowerCase()));
@@ -46,14 +54,23 @@ export function DocxStylePane({source,close,save}:{
     className="ml-auto mr-0 my-0 w-[26rem] max-w-full h-dvh max-h-dvh bg-white text-slate-800 shadow-xl backdrop:bg-slate-950/20">
     <form className="flex h-full flex-col text-sm" onSubmit={e=>{
       e.preventDefault();
-      if (invalid || model===source.model) return;
-      try { save(source.createCopy(model)); } catch(err) { fail(err instanceof Error?err.message:"사본을 저장하지 못했습니다."); }
+      if (invalid || unchanged) return;
+      try { save(source.createCopy(output,draft)); } catch(err) { fail(err instanceof Error?err.message:"사본을 저장하지 못했습니다."); }
     }} onChange={()=>fail("")}>
       <header className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
         <h2 className="text-base font-semibold text-blue-950">스타일 관리</h2>
         <button type="button" aria-label="스타일 관리 닫기" onClick={close}><X size={18}/></button>
       </header>
-      <div className="min-h-0 flex-1 overflow-auto p-4 space-y-3">
+      <div className="flex gap-1 border-b border-slate-200 px-3 pt-1" aria-label="스타일 관리 화면">
+        {["스타일","문서 기본값","갤러리"].map(name=><button key={name} type="button" aria-pressed={view===name}
+          className={"border-b-2 px-3 py-2 "+(view===name?"border-blue-800 font-semibold text-blue-900":"border-transparent text-slate-600")}
+          onClick={()=>open(name)}>{name}</button>)}
+      </div>
+      <div key={view} className="min-h-0 flex-1 overflow-auto p-4 space-y-3">
+        {view==="문서 기본값"?<DocxDefaults source={source} draft={draft} update={update} missing={missing}/>:
+          view==="갤러리"?<StyleGallery source={source} model={model} set={set} select={key=>{
+            select(key); search(""); show("all"); open("스타일");
+          }}/>:<>
         <div className="flex gap-2">
           <input type="search" aria-label="스타일 검색" className={field} placeholder="이름 또는 ID" value={query} onChange={e=>filterRows(filter,e.target.value)}/>
           <select className={field} aria-label="스타일 필터" data-command="docx.320" value={filter} onChange={e=>filterRows(e.target.value,query)}>
@@ -108,6 +125,8 @@ export function DocxStylePane({source,close,save}:{
             onChange={e=>edit({hidden:e.target.checked})}/>숨김</label>
           <label className="flex items-center gap-1"><input type="checkbox" checked={item.quick}
             onChange={e=>edit({quick:e.target.checked})}/>빠른 스타일</label>
+          <label className="flex items-center gap-1"><input type="checkbox" checked={item.locked} data-command="docx.328"
+            onChange={e=>edit({locked:e.target.checked})}/>스타일 잠금</label>
           <label className="flex items-center gap-1">순서<input className="w-16 rounded border border-slate-300 px-2 py-1"
             type="number" min="0" max="999999999" placeholder="99" data-command="docx.319" value={item.priority} onChange={e=>edit({priority:e.target.value})}/></label>
         </div>
@@ -121,12 +140,13 @@ export function DocxStylePane({source,close,save}:{
             <option value="">기본 ({defaultId(styles,"table")||"없음"})</option>{options("table")}
           </select></label>
         </fieldset>}
+        </>}
       </div>
       <footer className="border-t border-slate-200 p-4">
         {(invalid||error) && <p role="alert" className="mb-2 text-red-700 break-words">{invalid||error}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" className="rounded border px-3 py-2" onClick={close}>취소</button>
-          <button type="submit" disabled={!!invalid || model===source.model}
+          <button type="submit" disabled={!!invalid || unchanged}
             className="rounded bg-blue-800 px-3 py-2 text-white disabled:opacity-50">스타일 적용 사본 저장</button>
         </div>
       </footer>

@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 770,
+      "adapter": 780,
       "extend-engine": 20,
-      "unknown": 1730,
+      "unknown": 1720,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 260,
-      "proposed": 1730,
+      "unit-tested": 270,
+      "proposed": 1720,
       "unsupported": 30,
       "specified": 10
     }
@@ -1576,19 +1576,26 @@
       ],
       "ooxmlHints": "w:docDefaults,w:styles,w:latentStyles",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxStyleGraph.ts",
+          "src/adapters/office/docxStyleModel.ts",
+          "src/adapters/office/docxStyleDefaults.ts",
+          "src/adapters/office/styleDefaultsXml.ts",
+          "src/components/DocxStylePane.tsx",
+          "src/components/DocxDefaults.tsx"
+        ],
+        "notes": "문서 기본값, 참조 복구, 잠재 스타일 활성과 스타일 갤러리 및 사본의 서식 제한"
       },
       "featureCount": 10,
       "featureIds": [
