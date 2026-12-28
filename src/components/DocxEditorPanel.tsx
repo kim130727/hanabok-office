@@ -3,7 +3,9 @@ import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createDocxIme, type DocxStoryField } from "../adapters/office/docxIme";
+import { applyStoryFields, readStoryFields } from "../adapters/office/docxStories";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
@@ -112,6 +114,35 @@ export default function DocxEditorPanel({
   const [docHeadings, setDocHeadings] = useState<DocxHeadingItem[]>([]);
   const [docAudit, setDocAudit] = useState<DocxStructureAudit | null>(null);
 
+  const ime = useMemo(() => createDocxIme<EventTarget>(), [docBytes,canEdit]);
+  const [composing,setComposing] = useState(false);
+  const stories = useMemo(() => ({
+    fields: docBytes ? readStoryFields(docBytes) : [],
+    changes: new Map<DocxStoryField,string>(),
+  }), [docBytes]);
+  useEffect(() => { setComposing(false); }, [ime]);
+
+  function startComposition(target: EventTarget) {
+    if (!canEdit) return;
+    invalidateCaret();
+    ime.start(target);
+    setComposing(true);
+  }
+
+  function finishComposition(target: EventTarget) {
+    if (ime.finish(target)) {
+      setComposing(false);
+      refreshPreview();
+    }
+  }
+
+  function changeStory(field: DocxStoryField, value: string) {
+    if (!canEdit || (stories.changes.get(field) ?? field.text) === value) return;
+    if (value === field.text) stories.changes.delete(field);
+    else stories.changes.set(field,value);
+    markDirty();
+  }
+
   // The worker exposes caret context asynchronously. Serialize repeated deletes and
   // discard late responses after a focus, pointer, composition or input change.
   const deleteQueue = useRef(Promise.resolve());
@@ -119,13 +150,22 @@ export default function DocxEditorPanel({
   const invalidateCaret = () => { inputGeneration.current++; };
 
   function handleBodyKey(event: React.KeyboardEvent) {
+    if (ime.active() && (event.key.startsWith("Arrow") || event.key === "Backspace" || event.key === "Delete")) {
+      // Let the platform IME consume candidate navigation without moving the document caret.
+      // A raw delete (unlike an IME Process key) would edit the backing textarea
+      // without notifying the editor of compositionend.
+      if (event.nativeEvent.isComposing && event.keyCode !== 229 &&
+          (event.key === "Backspace" || event.key === "Delete")) event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     if (!event.isTrusted) return;
     const api = editorApiRef.current;
     const target = event.target;
     const key = event.key;
     if (!canEdit || !api || !(target instanceof HTMLTextAreaElement) ||
         (key !== "Backspace" && key !== "Delete") || event.defaultPrevented ||
-        event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey ||
+        ime.active() || event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey ||
         event.metaKey || event.altKey || event.shiftKey) {
       invalidateCaret();
       return;
@@ -166,7 +206,12 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
-  const serialize = useCallback(async () => editorApiRef.current?.save(), []);
+  const serialize = useCallback(async () => {
+    const api = editorApiRef.current;
+    await api?.flushPendingInput();
+    if (api !== editorApiRef.current) throw new Error("문서가 변경되었습니다.");
+    return api?.save();
+  }, []);
   const {
     message,
     setMessage,
@@ -182,6 +227,8 @@ export default function DocxEditorPanel({
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
+    composing,
+    prepareEdit: stories.fields.length ? data => applyStoryFields(data,stories.changes) : undefined,
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("find", null),
     onReplace: () => {
@@ -370,7 +417,7 @@ export default function DocxEditorPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        unsaved={dirty}
+        unsaved={dirty || composing}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <BiblicalLanguagePopover
@@ -561,6 +608,33 @@ export default function DocxEditorPanel({
         }
       />
 
+      {canEdit && !loading && stories.fields.length > 0 && (
+        <details key={doc.id} className="shrink-0 border-b border-slate-200 bg-slate-50 text-xs text-slate-800">
+          <summary className="cursor-pointer px-3 py-1.5 font-semibold text-blue-900">머리글·텍스트 상자 편집</summary>
+          <div className="max-h-36 overflow-auto space-y-2 px-3 pb-2">
+            <p>저장 후 문서를 다시 열어 이 입력란에서 변경 내용을 확인하세요.</p>
+            {stories.fields.map((field,i) => (
+              <label key={field.part+":"+field.index+":"+field.text} className="flex items-center gap-2">
+                <span className="shrink-0">{field.box ? "텍스트 상자" : "머리글"} {i+1}</span>
+                <input type="text" className="min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 py-1"
+                  defaultValue={field.text}
+                  onCompositionStart={e=>startComposition(e.currentTarget)}
+                  onCompositionEnd={e=>{
+                    finishComposition(e.currentTarget);
+                    changeStory(field,e.currentTarget.value);
+                  }}
+                  onBlur={e=>{
+                    finishComposition(e.currentTarget);
+                    changeStory(field,e.currentTarget.value);
+                  }}
+                  onChange={e=>{ if (!ime.active()) changeStory(field,e.currentTarget.value); }}
+                />
+              </label>
+            ))}
+          </div>
+        </details>
+      )}
+
       {loading || !docBytes ? (
         <div className="flex-1 min-h-0 p-12 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -570,9 +644,15 @@ export default function DocxEditorPanel({
         <div ref={canvasRoot}
           onKeyDownCapture={handleBodyKey}
           onPointerDownCapture={invalidateCaret}
-          onBlurCapture={invalidateCaret}
-          onCompositionStartCapture={invalidateCaret}
-          onInputCapture={invalidateCaret}
+          onBlurCapture={e => { invalidateCaret(); finishComposition(e.target); }}
+          onCompositionStartCapture={e => startComposition(e.target)}
+          onCompositionUpdateCapture={e => { if (!ime.active()) startComposition(e.target); }}
+          onCompositionEndCapture={e => finishComposition(e.target)}
+          onInputCapture={e => {
+            invalidateCaret();
+            // Chromium may cancel a composition with a final input only.
+            if ((e.nativeEvent as InputEvent).isComposing === false) finishComposition(e.target);
+          }}
           onPasteCapture={invalidateCaret}
           className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
@@ -591,8 +671,8 @@ export default function DocxEditorPanel({
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}
             downloadOnSave={false}
-            onDocumentChange={() => {
-              markDirty();
+            onDocumentChange={({version}) => {
+              if (ime.changed(version)) markDirty();
               refreshPreview();
             }}
             onReady={(api) => {

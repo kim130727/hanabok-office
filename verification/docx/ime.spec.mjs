@@ -1,0 +1,65 @@
+import {test,expect} from "@playwright/test";
+import {readFile} from "node:fs/promises";
+import {strFromU8,unzipSync} from "fflate";
+
+test("DOCX-261~268 한글 조합과 선택 치환",async ({page,context})=>{
+  test.setTimeout(100000);
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.route(/^https?:/,r=>new URL(r.request().url()).hostname==="127.0.0.1"?r.continue():r.abort());
+  const ime=await context.newCDPSession(page);
+  const update=text=>ime.send("Input.imeSetComposition",{text,selectionStart:text.length,selectionEnd:text.length});
+  const commit=text=>ime.send("Input.insertText",{text});
+  const run=text=>page.locator(".layout-run-text").filter({hasText:text}).first();
+  async function start(text) {
+    const line=run(text);
+    await expect(line).toBeVisible();
+    await expect.poll(async()=>{
+      const box=await line.boundingBox();
+      if (!box) return false;
+      await page.mouse.click(box.x+2,box.y+box.height/2);
+      return page.evaluate(()=>document.activeElement?.tagName==="TEXTAREA");
+    }).toBe(true);
+    await page.keyboard.press("Home");
+  }
+  await page.goto("/");
+  await page.locator("input[type=file]").first().setInputFiles("fixtures/docx/korean-official-doc.docx");
+  await start("본 문서는");
+  await update("ㅎ");
+  await update("하");
+  await update("한");
+  for (const key of ["ArrowLeft","ArrowRight","Backspace"]) await page.keyboard.press(key);
+  await update("");
+  await expect(run("본 문서는")).toHaveText(/^본 문서는/);
+  await expect(page.getByText("저장하지 않은 변경 있음",{exact:true})).toHaveCount(0);
+  await page.keyboard.press("Shift+ArrowRight");
+  await update("ㅎ");
+  await update("하");
+  await update("한");
+  await expect(page.getByText("저장하지 않은 변경 있음",{exact:true})).toHaveCount(0);
+  await commit("한");
+  await expect(run("한 문서는")).toBeVisible();
+  await page.keyboard.press("Control+z");
+  await expect(run("본 문서는")).toBeVisible();
+  await page.keyboard.press("Control+y");
+  await expect(run("한 문서는")).toBeVisible();
+  await start("주보 편집");
+  await update("ㅍ");
+  await update("표");
+  await commit("표");
+  await expect(run("표주보 편집")).toBeVisible();
+  const button=name=>page.getByRole("button",{name,exact:true});
+  await button("파일").click();
+  const download=page.waitForEvent("download");
+  await button("편집본 저장").click();
+  const bytes=await readFile(await (await download).path());
+  const xml=strFromU8(unzipSync(bytes)["word/document.xml"]);
+  expect(xml).toContain("한 문서는");
+  expect(xml).toContain("표주보 편집");
+  expect(xml).not.toContain("한한 문서는");
+  await page.goto("/");
+  await page.locator("input[type=file]").first().setInputFiles({name:"ime.docx",mimeType:"application/octet-stream",buffer:bytes});
+  await expect(run("한 문서는")).toBeVisible();
+  await expect(run("표주보 편집")).toBeVisible();
+  expect(errors).toEqual([]);
+});

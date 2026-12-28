@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 338,
-  "implementationRate": 37.3,
+  "contractCount": 348,
+  "implementationRate": 37.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1120,
+    "implemented": 1130,
     "roundtripTested": 920,
-    "unitTested": 200,
+    "unitTested": 210,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 710,
+    "adapter": 720,
     "extend-engine": 20,
-    "unknown": 1790,
+    "unknown": 1780,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 200,
-    "proposed": 1790,
+    "unit-tested": 210,
+    "proposed": 1780,
     "unsupported": 30,
     "specified": 10
   },
@@ -2065,6 +2065,86 @@
       "title": "연속 공백",
       "priority": "P0",
       "capability": "native",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-261",
+      "title": "조합 시작",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-262",
+      "title": "조합 업데이트",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-263",
+      "title": "조합 확정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-264",
+      "title": "조합 취소",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-265",
+      "title": "조합 중 방향키",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-266",
+      "title": "조합 중 백스페이스",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-267",
+      "title": "선택 영역 조합 치환",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-268",
+      "title": "표 셀 조합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-269",
+      "title": "머리글 조합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-270",
+      "title": "텍스트 상자 조합",
+      "priority": "P0",
+      "capability": "adapter",
       "status": "unit-tested",
       "verified": false
     },
