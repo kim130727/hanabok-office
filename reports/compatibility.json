@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 298,
-  "implementationRate": 36,
+  "contractCount": 308,
+  "implementationRate": 36.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1080,
+    "implemented": 1090,
     "roundtripTested": 920,
-    "unitTested": 160,
+    "unitTested": 170,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 680,
+    "adapter": 690,
     "extend-engine": 20,
-    "unknown": 1830,
+    "unknown": 1820,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1830,
+    "proposed": 1820,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 160
+    "unit-tested": 170
   },
   "contracts": [
     {
@@ -1503,6 +1503,86 @@
     {
       "id": "CORE-270",
       "title": "연결 재시도 backoff",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-271",
+      "title": "유휴 사용자 접속 만료",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-272",
+      "title": "동일 사용자 다중 창",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-273",
+      "title": "참가자 표시 이름 변경",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-274",
+      "title": "커서 색상 할당",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-275",
+      "title": "원격 선택 해제",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-276",
+      "title": "접속 끊긴 사용자 제거",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-277",
+      "title": "서버 승인 전 로컬 변경 표시",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-278",
+      "title": "잘못된 원격 메시지 거부",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-279",
+      "title": "세션 버전 불일치 알림",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-280",
+      "title": "동기화 상태 상세 표시",
       "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",

@@ -90,3 +90,4 @@ export type { ApprovalCopy, ApprovalRecord, OfficeApprovalPort } from "./adapter
 export { applyCommandGroup, searchRibbon } from "./adapters/office/commandRouting";
 
 export * from "./adapters/office/concurrentEdits";
+export * from "./adapters/office/collaboration";

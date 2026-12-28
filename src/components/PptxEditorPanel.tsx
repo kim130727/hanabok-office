@@ -235,7 +235,7 @@ export default function PptxEditorPanel({
     setMessage,
     failed,
     setFailed,
-    saving,
+    saving, dirty,
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
@@ -806,6 +806,7 @@ export default function PptxEditorPanel({
       )}
 
       <OfficeStatusBar
+        sync={{documentId:doc.id, version:doc.version, dirty, saving, failed}}
         storageLabel="워크스페이스"
         engineLabel="BetterOffice PPTX WASM (Apache-2.0)"
         version={doc.version}

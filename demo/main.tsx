@@ -23,6 +23,18 @@ function DemoApp() {
   const mockApi = useMemo(() => {
     const instance = createMockOfficeInstance();
     const port = instance.getPort(role);
+    if (new URLSearchParams(location.search).get("simulatePresence") === "1") {
+      port.collaboration = {
+        subscribe(documentId, receive) {
+          const member = {userId:"sample", name:"참가자", idleMs:0};
+          receive({documentId, version:1, sequence:1, participants:[
+            {...member, sessionId:"one", role:"editor", selection:"A1:B3"},
+            {...member, sessionId:"two", role:"viewer", selection:null},
+          ]});
+          return () => {};
+        },
+      };
+    }
     // Opt-in race simulation for the in-memory demo only.
     const race = new URLSearchParams(window.location.search).get("simulateConflict");
     if (role === "editor" && race) {

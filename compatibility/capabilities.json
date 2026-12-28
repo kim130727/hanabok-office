@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 680,
+      "adapter": 690,
       "extend-engine": 20,
-      "unknown": 1830,
+      "unknown": 1820,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1830,
+      "proposed": 1820,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 160
+      "unit-tested": 170
     }
   },
   "groups": [
@@ -12925,19 +12925,27 @@
       ],
       "ooxmlHints": "협업 포트; 보안 및 세션 정책",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/collaboration.ts",
+          "src/adapters/office/storage.ts",
+          "src/components/CollaborationStatus.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "호스트 협업 세션과 유휴 만료, 참가자별 상태 및 로컬 변경 표시"
       },
       "featureCount": 10,
       "featureIds": [

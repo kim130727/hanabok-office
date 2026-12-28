@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-271~280 협업 세션)
+
+- **완료** — [협업 세션 상태 연동](../docs/하나복오피스_협업_세션_상태_연동.md)을 DOCX·XLSX·PPTX 상태 표시줄에 적용했다. 사용자별 여러 창, 이름·권한·선택·색상, 유휴 만료와 연결 해제, 메시지 검증과 버전 불일치, 저장 전 로컬 변경을 표시한다.
+- **검증** — 타입 검사, npm test 126건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 계약 308건, 릴리스 게이트 11건, 매핑 생성과 일치 검사 통과. 빌드에 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge XLSX 2건 통과. 웹 데모에서 같은 사용자의 두 창, Enter로 상세 열기, 읽기 전용 창의 선택 해제와 편집 창의 선택 범위, 저장 후 버전 불일치를 확인했다. 데스크톱 미리보기에서 협업 구독 없이 로컬 저장 상태를 확인했다. [웹](../verification/ribbon-snapshots/demo/collaboration.png) · [웹 480px](../verification/ribbon-snapshots/demo/collaboration-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/collaboration.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/collaboration-narrow.png)
+- **미확인** — 모의 스냅샷으로 검증했다. 실제 다중 사용자 호스트, 설치형 Windows 앱, 기준 Office 재열기와 DOCX·PPTX 협업 화면은 미검증이다. 원격 커서 색상과 위치는 상태 표시줄에서 제공한다.
+- **다음** — CORE-281~290 WASM 및 성능.
+
 ## 2026-12-28 진행 현황 (postech · CORE-261~270 동시 편집 충돌)
 
 - **완료** — [동시 편집 충돌과 원격 메시지](../docs/하나복오피스_동시_편집_충돌과_원격_메시지.md)에 문단·셀·개체·슬라이드 편집 비교, 원격 메시지 중복 제거와 순서 복원, 원본 조회 재시도 정책을 정리했다. 호스트가 전달한 충돌 코드를 버전 비교 창과 감사 이벤트에 연결했다.

@@ -10,6 +10,7 @@ import type {
 } from "../../types/office";
 
 export interface OfficeStorageAdapter {
+  collaboration?: import("./collaboration").OfficeCollaborationPort;
   session?: import("./session").OfficeSessionController | null;
   /** Opt in with a stable, tenant- and user-specific browser storage namespace. */
   recoveryScope?: string;

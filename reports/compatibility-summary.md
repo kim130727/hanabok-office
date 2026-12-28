@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 298건
-- **기능 구현률 (참고 지표)**: 36% (1080 / 3000)
+- **상세 계약(Contract) 작성 수**: 308건
+- **기능 구현률 (참고 지표)**: 36.3% (1090 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1830 | 61.0% |
-| `adapter` | 680 | 22.7% |
+| `unknown` | 1820 | 60.7% |
+| `adapter` | 690 | 23.0% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1830 | 61.0% |
+| `proposed` | 1820 | 60.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 160 | 5.3% |
+| `unit-tested` | 170 | 5.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -225,6 +225,16 @@
 | `CORE-268` | 중복 원격 메시지 제거 | P2 | `adapter` | `unit-tested` | No |
 | `CORE-269` | 역순 메시지 처리 | P2 | `adapter` | `unit-tested` | No |
 | `CORE-270` | 연결 재시도 backoff | P2 | `adapter` | `unit-tested` | No |
+| `CORE-271` | 유휴 사용자 접속 만료 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-272` | 동일 사용자 다중 창 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-273` | 참가자 표시 이름 변경 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-274` | 커서 색상 할당 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-275` | 원격 선택 해제 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-276` | 접속 끊긴 사용자 제거 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-277` | 서버 승인 전 로컬 변경 표시 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-278` | 잘못된 원격 메시지 거부 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-279` | 세션 버전 불일치 알림 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-280` | 동기화 상태 상세 표시 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

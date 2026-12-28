@@ -975,3 +975,50 @@ test("CORE-261~270 원본 읽기 재시도는 지수 지연과 횟수 제한, �
   controller.abort();
   await assert.rejects(pending,{name:"AbortError"});
 });
+
+const { createOfficePresence } = await loadTs("../src/adapters/office/collaboration.ts");
+const editorWindow = {sessionId:"a",userId:"user",name:"참가자",role:"editor",selection:"A1",idleMs:0};
+const viewerWindow = {...editorWindow,sessionId:"b",role:"viewer",idleMs:119000};
+const presencePacket = (sequence, ...participants) => ({documentId:42,version:1,sequence,participants});
+
+test("CORE-271~280 창별 권한, 유휴 만료, 재정렬 후 색상과 이름 및 선택 변경", () => {
+  let now = 0;
+  const session = createOfficePresence(42,1,()=>now);
+  const first = session.receive(presencePacket(1,viewerWindow,editorWindow));
+  assert.deepEqual(first.members.map(m=>m.role),["editor","viewer"]);
+  assert.notEqual(first.members[0].color,first.members[1].color);
+  now = 1000;
+  assert.deepEqual(session.expire().members.map(m=>m.sessionId),["a"]);
+  const renamed = {...editorWindow,name:"수정한 이름",role:"viewer",selection:null};
+  const second = session.receive(presencePacket(2,renamed,{...viewerWindow,idleMs:120000}));
+  assert.equal(second.members.length,1);
+  assert.equal(second.members[0].color,first.members[0].color);
+  assert.equal(second.members[0].name,renamed.name);
+  assert.equal(second.members[0].selection,null);
+  assert.equal(second.members[0].role,"viewer");
+  assert.deepEqual(session.receive(presencePacket(3)).members,[]);
+  now += 120000;
+  assert.equal(session.expire().members.length,0);
+});
+
+test("CORE-271~280 다른 문서와 이전 순번 격리, 비정상 메시지 및 버전 불일치 후 복구", () => {
+  const session = createOfficePresence(42,1);
+  const before = session.receive(presencePacket(1,editorWindow));
+  assert.equal(session.receive({...presencePacket(10),documentId:2}),before);
+  assert.equal(session.receive(presencePacket(0)),before);
+  for (const invalid of [null,{},presencePacket(4,editorWindow,editorWindow),presencePacket(-1),
+    ...[{name:" "},{name:"x\n"},{role:"owner"},{selection:{}},{idleMs:-1},{sessionId:""}]
+      .map(fields=>presencePacket(4,{...editorWindow,...fields}))]) {
+    const state = session.receive(invalid);
+    assert.equal(state.status,"invalid");
+    assert.equal(state.sequence,1);
+    assert.equal(state.members.length,0);
+  }
+  const mismatch = session.receive({...presencePacket(2,editorWindow),version:2});
+  assert.equal(mismatch.status,"mismatch");
+  assert.equal(mismatch.members.length,0);
+  assert.equal(session.receive(presencePacket(3,editorWindow)).status,"online");
+  assert.deepEqual(session.disconnect().members,[]);
+  assert.equal(session.receive(presencePacket(3,editorWindow)).status,"offline");
+  assert.equal(session.receive(presencePacket(4,viewerWindow)).status,"online");
+});

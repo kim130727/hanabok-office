@@ -116,7 +116,7 @@ export default function DocxEditorPanel({
     setMessage,
     failed,
     setFailed,
-    saving,
+    saving, dirty,
     markDirty,
     autoSaveEnabled,
     setAutoSaveEnabled,
@@ -544,6 +544,7 @@ export default function DocxEditorPanel({
       )}
 
       <OfficeStatusBar
+        sync={{documentId:doc.id, version:doc.version, dirty, saving, failed}}
         storageLabel="워크스페이스"
         engineLabel="BetterOffice DOCX WASM (Apache-2.0)"
         version={doc.version}

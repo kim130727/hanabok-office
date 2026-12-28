@@ -1,3 +1,4 @@
+import { CollaborationStatus, type CollaborationStatusProps } from "./CollaborationStatus";
 import { useRibbonHints } from "./useOfficeFocus";
 import { composing, disabledReason, searchRibbon } from "../adapters/office/commandRouting";
 import { VersionComparison, type VersionPort } from "./VersionComparison";
@@ -893,6 +894,7 @@ function RibbonSection({ label, children }: { label: string; children: React.Rea
 }
 
 export function OfficeStatusBar({
+  sync,
   engineLabel,
   version,
   canEdit,
@@ -900,6 +902,7 @@ export function OfficeStatusBar({
   extraText,
   onZoom,
 }: {
+  sync?: CollaborationStatusProps;
   engineLabel: string;
   version: number;
   canEdit: boolean;
@@ -935,6 +938,7 @@ export function OfficeStatusBar({
         )}
         <span className="text-emerald-700 font-medium">{storageLabel}</span>
       </div>
+      {sync && <CollaborationStatus key={sync.documentId + ":" + sync.version} {...sync} />}
     </div>
   );
 }
