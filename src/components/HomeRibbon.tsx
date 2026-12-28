@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -289,6 +289,7 @@ export function HomeRibbon(props: HomeProps) {
     </Group>}
     {doc && <Group title="스타일">
       <RibbonMenu label="스타일 목록" face={<span className="truncate">{activeStyle}</span>} disabled={locked} className="hb-style-trigger">
+        {props.onStyles && <button type="button" className="hb-key" disabled={locked} data-command="docx.311" onClick={props.onStyles}><Settings2/>스타일 관리</button>}
         {list("paragraphStyle")}
       </RibbonMenu>
     </Group>}

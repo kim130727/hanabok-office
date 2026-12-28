@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 388,
-  "implementationRate": 39,
+  "contractCount": 398,
+  "implementationRate": 39.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1170,
+    "implemented": 1180,
     "roundtripTested": 920,
-    "unitTested": 250,
+    "unitTested": 260,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 760,
+    "adapter": 770,
     "extend-engine": 20,
-    "unknown": 1740,
+    "unknown": 1730,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 250,
-    "proposed": 1740,
+    "unit-tested": 260,
+    "proposed": 1730,
     "unsupported": 30,
     "specified": 10
   },
@@ -2463,6 +2463,86 @@
     {
       "id": "DOCX-310",
       "title": "고급 문자 서식 지우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-311",
+      "title": "문단·문자 연결 스타일",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-312",
+      "title": "표 스타일 연결",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-313",
+      "title": "목록 스타일 연결",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-314",
+      "title": "기본 문자 스타일",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-315",
+      "title": "기본 표 스타일",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-316",
+      "title": "스타일 순환 참조 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-317",
+      "title": "스타일 ID 이름 충돌",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-318",
+      "title": "스타일 숨김 플래그",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-319",
+      "title": "빠른 스타일 순서",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-320",
+      "title": "사용 중 스타일 필터",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

@@ -1,3 +1,5 @@
+import {DocxStylePane} from "./DocxStylePane";
+import {readStyleModel} from "../adapters/office/docxStyleModel";
 import {TypographyDialog} from "./TypographyDialog";
 import {ScriptFontDialog} from "./ScriptFontDialog";
 import {scriptFontSource} from "../adapters/office/scriptFontCopy";
@@ -213,6 +215,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [styleSource,setStyleSource]=useState<ReturnType<typeof readStyleModel> | null>(null);
+  useEffect(()=>setStyleSource(null),[docBytes,canEdit]);
   const [scriptFonts,setScriptFonts] = useState<{mode:"fonts"|"typography";source:ReturnType<typeof scriptFontSource>} | null>(null);
   const FontDialog=scriptFonts?.mode==="typography"?TypographyDialog:ScriptFontDialog;
   useEffect(()=>setScriptFonts(null),[docBytes,canEdit]);
@@ -418,7 +422,18 @@ export default function DocxEditorPanel({
           requestAnimationFrame(()=>editorApiRef.current?.focus());
         }}
         save={bytes=>{ setScriptFonts(null); void write("copy",bytes); }} />}
+      {styleSource && canEdit && <DocxStylePane source={styleSource} close={()=>{
+        setStyleSource(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setStyleSource(null); void write("copy",bytes); }} />}
       <OfficeRibbon
+        onStyles={async ()=>{
+          if (!canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (bytes) setStyleSource(readStyleModel(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
         onScriptFonts={async mode=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;

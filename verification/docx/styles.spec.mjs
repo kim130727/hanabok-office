@@ -1,0 +1,95 @@
+import {test,expect} from "@playwright/test";
+import {readFile} from "node:fs/promises";
+import {strFromU8,strToU8,unzipSync,zipSync} from "fflate";
+
+test("DOCX-311~320 스타일 연결·충돌·순환과 사본 재열기",async ({page},info)=>{
+  test.setTimeout(180000);
+  page.setDefaultTimeout(18000);
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.route(/^https?:/,r=>new URL(r.request().url()).hostname==="127.0.0.1"?r.continue():r.abort());
+  const parts=unzipSync(await readFile("fixtures/docx/korean-official-doc.docx"));
+  const styles="word/styles.xml", doc="word/document.xml";
+  const extra='<w:style w:type="paragraph" w:styleId="Sample"><w:name w:val="예제"/><w:basedOn w:val="Normal"/><w:rPr><w:color w:val="FF0000"/></w:rPr></w:style>'+
+    '<w:style w:type="character" w:styleId="Inline"><w:name w:val="문자 예제"/></w:style>'+
+    '<w:style w:type="table" w:styleId="GridSample"><w:name w:val="표 예제"/><w:basedOn w:val="TableNormal"/></w:style>';
+  parts[styles]=strToU8(strFromU8(parts[styles]).replace("</w:styles>",extra+"</w:styles>"));
+  parts[doc]=strToU8(strFromU8(parts[doc]).replace("<w:body>",'<w:body><w:p><w:pPr><w:pStyle w:val="Sample"/></w:pPr><w:r><w:rPr><w:color w:val="123456"/></w:rPr><w:t>직접 서식</w:t></w:r></w:p>'));
+  const button=name=>page.getByRole("button",{name,exact:true});
+  const pane=page.getByRole("dialog",{name:"스타일 관리"});
+  const field=name=>pane.getByLabel(name,{exact:true});
+  const style=field("문서 스타일");
+  const save=button("스타일 적용 사본 저장");
+  async function open(){
+    await button("스타일 목록").click();
+    await button("스타일 관리").click();
+    await expect(pane).toBeVisible();
+  }
+  async function load(buffer){
+    await page.goto("/",{waitUntil:"domcontentloaded",timeout:75000});
+    await page.locator("input[type=file]").first().setInputFiles({name:"styles.docx",mimeType:"application/octet-stream",buffer});
+    await expect(page.locator(".layout-run-text").filter({hasText:"직접 서식"}).first()).toBeVisible({timeout:75000});
+    await open();
+    await expect(pane.getByRole("alert")).toHaveCount(0);
+  }
+  await load(Buffer.from(zipSync(parts)));
+  await field("스타일 검색").fill("예제");
+  await expect(style.locator("option")).toHaveCount(3);
+  await field("스타일 검색").fill("");
+  await style.selectOption("Normal");
+  await field("기준 스타일").selectOption("Sample");
+  await expect(pane.getByRole("alert")).toContainText("순환");
+  await expect(save).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await open();
+  await style.selectOption("Sample");
+  await field("스타일 이름").fill("Normal");
+  await expect(pane.getByRole("alert")).toContainText("충돌");
+  await field("스타일 이름").fill("설교 본문");
+  await field("연결 스타일").selectOption("Inline");
+  await field("목록 연결").selectOption("1");
+  await field("빠른 스타일").check();
+  await field("순서").fill("0");
+  await field("표 스타일").selectOption("GridSample");
+  await style.selectOption("Inline");
+  await expect(field("연결 스타일")).toHaveValue("Sample");
+  await field("기본 문자 스타일").check();
+  await field("숨김").check();
+  await style.selectOption("GridSample");
+  await field("기본 표 스타일").check();
+  await field("스타일 필터").selectOption("used");
+  await style.selectOption("Sample");
+  await expect(pane).toContainText("직접 문자 서식 1곳");
+  await expect(pane).toContainText("글자색 예시 · 123456 (직접 지정)");
+  await expect(save).toBeEnabled();
+  const prefix="verification/ribbon-snapshots/"+info.project.name+"/docx-styles";
+  await pane.screenshot({path:prefix+".png"});
+  await page.setViewportSize({width:480,height:740});
+  expect(await pane.evaluate(p=>p.scrollWidth<=p.clientWidth)).toBe(true);
+  await pane.screenshot({path:prefix+"-narrow.png"});
+  const download=page.waitForEvent("download");
+  await save.click();
+  const bytes=await readFile(await (await download).path());
+  const result=unzipSync(bytes);
+  const body=strFromU8(result[doc]), xml=strFromU8(result[styles]);
+  expect(body).toContain('<w:color w:val="123456"');
+  expect(body).toContain('<w:tblStyle w:val="GridSample"');
+  for(const tag of ["link","hidden","uiPriority","qFormat","numId"]) expect(xml).toContain("<w:"+tag+" ");
+  expect(xml).toContain('w:val="설교 본문"');
+  await page.setViewportSize({width:1440,height:900});
+  await expect(page.getByText("v1",{exact:true}).first()).toBeVisible();
+  await load(bytes);
+  await field("스타일 필터").selectOption("quick");
+  await expect(style.locator("option").first()).toHaveAttribute("value","Sample");
+  await style.selectOption("Sample");
+  await expect(field("목록 연결")).toHaveValue("1");
+  await expect(field("연결 스타일")).toHaveValue("Inline");
+  await expect(field("표 스타일")).toHaveValue("GridSample");
+  await field("스타일 필터").selectOption("hidden");
+  await style.selectOption("Inline");
+  await expect(field("기본 문자 스타일")).toBeChecked();
+  await field("스타일 필터").selectOption("all");
+  await style.selectOption("GridSample");
+  await expect(field("기본 표 스타일")).toBeChecked();
+  expect(errors).toEqual([]);
+});

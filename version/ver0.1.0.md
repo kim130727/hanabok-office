@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · DOCX-311~320 스타일 참조 그래프)
+
+- **완료** — [스타일 참조와 사본 관리](../docs/하나복오피스_DOCX_스타일_참조와_사본_관리.md)를 홈 스타일 목록에 연결했다. 상속 경로, 문단·문자 연결, 본문 표와 목록 참조, 기본 문자·표 스타일, 숨김과 빠른 순서, 사용 중 필터를 제공한다. 순환 참조와 ID·이름 충돌을 검사하고 직접 글자색의 출처를 표시한다.
+- **검증** — 타입 검사, npm test 대상 152건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 398건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기 스타일·조판 검사 총 4건 통과. 검색, 선택, Esc 취소, 잘못된 참조 차단, 직접 서식과 원본 버전 보존, 사본 XML 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-styles.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-styles-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-styles.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-styles-narrow.png)
+- **제한과 미확인** — 변경은 사본에 반영한다. 머리글·각주 등의 사용량, 조건부 표 서식 계산은 제외했다. Windows 설치판 및 기준 Word에서의 실제 조판은 미검증이다.
+- **다음** — DOCX-321~330 문서 기본 스타일.
+
 ## 2026-12-28 진행 현황 (postech · DOCX-301~310 고급 문자 조판)
 
 - **완료** — [고급 문자 조판과 사본 저장](../docs/하나복오피스_DOCX_고급_문자_조판과_사본_저장.md)을 홈 글꼴 목록에 연결했다. 선택 또는 커서 구간의 자간·커닝·장평·기준선·언어를 지정하고 지울 수 있다. ASCII와 대응 전각 문자 및 공백의 변환은 명시적으로 선택한 사본에만 적용한다.
