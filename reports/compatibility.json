@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 268,
-  "implementationRate": 35,
+  "contractCount": 278,
+  "implementationRate": 35.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1050,
+    "implemented": 1060,
     "roundtripTested": 920,
-    "unitTested": 130,
+    "unitTested": 140,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 650,
+    "adapter": 660,
     "extend-engine": 20,
-    "unknown": 1860,
+    "unknown": 1850,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1860,
+    "proposed": 1850,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 130
+    "unit-tested": 140
   },
   "contracts": [
     {
@@ -1263,6 +1263,86 @@
     {
       "id": "CORE-240",
       "title": "명령 실행 취소 트랜잭션 합치기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-241",
+      "title": "탭 순서",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-242",
+      "title": "포커스 링",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-243",
+      "title": "대화상자 포커스 가두기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-244",
+      "title": "대화상자 종료 후 포커스 복구",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-245",
+      "title": "입력 오류 안내",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-246",
+      "title": "툴팁 키보드 접근",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-247",
+      "title": "상태 알림 읽기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-248",
+      "title": "스케일 200% 화면",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-249",
+      "title": "고대비 상태 아이콘",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-250",
+      "title": "모션 감소 설정",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

@@ -1,3 +1,4 @@
+import { useModalFocus } from "./useOfficeFocus";
 import { useEffect, useRef, useState } from "react";
 import type { OfficeDocumentItem } from "../types/office";
 import { conflictReason, type ConflictEvent } from "../adapters/office/versionConflict";
@@ -46,11 +47,7 @@ export function VersionComparison({port, snapshot}: {port:VersionPort; snapshot:
   const [copyId, setCopyId] = useState<number>();
   const [error, setError] = useState("");
   const {doc, bytes, reason} = snapshot;
-  useEffect(() => {
-    const el = dialog.current!;
-    el.showModal();
-    return () => el.close();
-  }, []);
+  useModalFocus(dialog);
   useEffect(() => {
     let active = true;
     preview(bytes, doc).then(text => { if (active) setMine(text); })

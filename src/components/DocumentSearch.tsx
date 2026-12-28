@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { ChevronLeft, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 import { defaultQuery, type DocumentQuery, type searchDocuments } from "../adapters/office/documentSearch";
 
@@ -12,6 +13,7 @@ const button = field + " inline-flex items-center gap-1.5 font-semibold hover:bg
 const formats = ["DOCX","XLSX","PPTX","HWP","HWPX","PDF","HTML","MD","TXT"];
 
 export function DocumentSearch({query:q, result:r, update}: Props) {
+  const errorId=useId();
   const count = [q.author,q.department,q.from,q.to,q.starred].filter(Boolean).length;
   return <div role="search" aria-label="문서 검색" className="space-y-2">
     <div className="flex flex-wrap items-center gap-2">
@@ -63,11 +65,11 @@ export function DocumentSearch({query:q, result:r, update}: Props) {
           </select>
         </label>
         <label className="grid min-w-0 gap-1">수정 시작일
-          <input className={field} type="date" data-command-id="core.205" aria-invalid={r.invalidRange}
+          <input className={field} type="date" data-command-id="core.205" aria-invalid={r.invalidRange} aria-describedby={r.invalidRange?errorId:undefined}
             value={q.from} onChange={e=>update({from:e.target.value})}/>
         </label>
         <label className="grid min-w-0 gap-1">수정 종료일
-          <input className={field} type="date" aria-invalid={r.invalidRange}
+          <input className={field} type="date" aria-invalid={r.invalidRange} aria-describedby={r.invalidRange?errorId:undefined}
             value={q.to} onChange={e=>update({to:e.target.value})}/>
         </label>
         <label className="inline-flex items-center gap-2 self-end py-2">
@@ -76,7 +78,7 @@ export function DocumentSearch({query:q, result:r, update}: Props) {
         </label>
       </div>
     </details>
-    {r.invalidRange && <p role="alert" className="text-xs text-rose-700">수정 종료일을 시작일과 같거나 늦게 지정하세요.</p>}
+    {r.invalidRange && <p id={errorId} role="alert" className="text-xs text-rose-700">수정 종료일을 시작일과 같거나 늦게 지정하세요.</p>}
     <nav aria-label="검색 결과 페이지" data-command-id="core.210" className="flex flex-wrap gap-2 items-center text-xs">
       <span aria-live="polite" className="mr-auto text-slate-600">
         {r.total ? (r.start+1)+"–"+(r.start+r.rows.length)+" / " : ""}{r.total}건

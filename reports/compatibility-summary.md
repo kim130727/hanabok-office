@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 268건
-- **기능 구현률 (참고 지표)**: 35% (1050 / 3000)
+- **상세 계약(Contract) 작성 수**: 278건
+- **기능 구현률 (참고 지표)**: 35.3% (1060 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1860 | 62.0% |
-| `adapter` | 650 | 21.7% |
+| `unknown` | 1850 | 61.7% |
+| `adapter` | 660 | 22.0% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1860 | 62.0% |
+| `proposed` | 1850 | 61.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 130 | 4.3% |
+| `unit-tested` | 140 | 4.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -195,6 +195,16 @@
 | `CORE-238` | IME 중 단축키 무시 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-239` | 텍스트 입력 중 단축키 분리 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-240` | 명령 실행 취소 트랜잭션 합치기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-241` | 탭 순서 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-242` | 포커스 링 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-243` | 대화상자 포커스 가두기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-244` | 대화상자 종료 후 포커스 복구 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-245` | 입력 오류 안내 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-246` | 툴팁 키보드 접근 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-247` | 상태 알림 읽기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-248` | 스케일 200% 화면 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-249` | 고대비 상태 아이콘 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-250` | 모션 감소 설정 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

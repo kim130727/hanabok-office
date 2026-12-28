@@ -219,3 +219,52 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* CORE-241~250: keyboard focus stays visible on light and dark surfaces. */
+.hanabok-office-root :is(button,input,select,textarea,summary,a[href],[tabindex]):focus-visible {
+  outline: 2px solid #124b93;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+  scroll-margin: 6px;
+}
+.hanabok-office-root [data-ribbon-header] :focus-visible {
+  outline-color: white;
+  box-shadow: 0 0 0 2px #124b93;
+}
+.hanabok-office-root .hb-keyboard-hint {
+  position: fixed;
+  z-index: 100;
+  max-width: min(22rem, 95vw);
+  overflow-wrap: anywhere;
+  background: #102442;
+  color: white;
+  border: 1px solid white;
+  padding: 5px 9px;
+  font-size: 0.8125rem;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.hanabok-office-root dialog :is(input,select,textarea) { max-width: 100%; }
+.hanabok-office-root dialog { overflow-wrap: anywhere; }
+.hanabok-office-root [data-ribbon-header] > div { max-width: 100%; }
+@media (forced-colors: active) {
+  .hanabok-office-root :focus-visible { outline: 3px solid Highlight !important; }
+  .hanabok-office-root [aria-pressed="true"] {
+    border: 2px solid Highlight;
+    text-decoration: underline;
+  }
+  .hanabok-office-root [data-office-status] svg,
+  .hanabok-office-root [role="alert"] svg {
+    color: CanvasText;
+    stroke: currentColor;
+  }
+  .hanabok-office-root [aria-invalid="true"] { border: 2px dashed CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hanabok-office-root, .hanabok-office-root * {
+    scroll-behavior: auto !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

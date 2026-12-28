@@ -1,3 +1,4 @@
+import { useModalFocus } from "./useOfficeFocus";
 import { useEffect, useRef, useState } from "react";
 import type { Properties } from "../adapters/office/documentProperties";
 
@@ -15,14 +16,13 @@ export function DocumentProperties({ port, canEdit, close }: { port: PropertiesP
   const [model, setModel] = useState<Properties>();
   const [error, setError] = useState("");
   const initial = useRef(port);
+  useModalFocus(dialog);
   useEffect(() => {
-    const el = dialog.current!;
-    el.showModal();
     let stale = false;
     initial.current.load().then(value => {
       if (!stale) setModel(value);
     }).catch(e => { if (!stale) setError(e.message); });
-    return () => { stale = true; el.close(); };
+    return () => { stale = true; };
   }, []);
   const ready = !!model;
   useEffect(() => { if (ready) dialog.current?.querySelector("input")?.focus(); }, [ready]);

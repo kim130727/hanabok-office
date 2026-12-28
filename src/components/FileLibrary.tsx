@@ -1,6 +1,7 @@
+import { useModalFocus } from "./useOfficeFocus";
 import { DocumentSearch } from "./DocumentSearch";
 import { defaultQuery, localDay, searchDocuments, type DocumentQuery } from "../adapters/office/documentSearch";
-import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
+import {useId, useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {FolderOpen, Trash2, Star, Clock, History, FolderPlus} from "lucide-react";
 import {changeFiles, editFolder, folderPath, initialLibrary, recentDocuments, removeFolder,
   type FileOperation, type LibraryState} from "../adapters/office/fileLibrary";
@@ -99,13 +100,11 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
   const all = rows.length>0 && selected.length===rows.length;
   const rowKey = rows.map(d=>d.id).join(",");
   useEffect(()=>setChecked([]),[view,folder,rowKey,query]);
+  useModalFocus(dialog,!!modal);
+  const errorId=useId();
   useEffect(()=>{
-    const el=dialog.current;
-    if (!el || !modal) return;
-    el.showModal();
-    el.querySelector<HTMLElement>("input,select,button")?.focus();
-    return ()=>el.close();
-  },[modal]);
+    if(error) dialog.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  },[error]);
 
   function show(kind:DialogKind, docs=selected) {
     setError(""); setNotice("");
@@ -170,7 +169,7 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
     </div>}
     <DocumentSearch query={query} result={result} update={patch=>{setNotice("");setChecked([]);updateQuery(patch);}}/>
     {library.warning && <p role="alert">{library.warning}</p>}
-    {notice && <p role="status" className="text-xs text-slate-700">{notice}</p>}
+    <div role="status" aria-atomic="true" className="text-xs text-slate-700 empty:hidden">{notice}</div>
     {!readOnly && rows.length>0 && <div className="flex items-center flex-wrap gap-2 bg-slate-50 rounded-lg px-3 py-2">
       <label className="inline-flex items-center gap-2 text-xs font-semibold mr-auto">
         <input type="checkbox" aria-label="표시된 문서 전체 선택" checked={all}
@@ -229,14 +228,14 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
             {kind==="forget" && <p>원본은 전체 문서에 남습니다.</p>}
           </>}
         {(kind==="create"||kind==="edit"||kind==="tag") && <label className="block">{kind==="tag"?"태그 (쉼표로 구분)":"폴더 이름"}
-          <input className={field+" block w-full mt-1"} value={text} onChange={e=>setText(e.target.value)} required={kind!=="tag"}/>
+          <input className={field+" block w-full mt-1"} aria-invalid={!!error} aria-describedby={error?errorId:undefined} value={text} onChange={e=>{setError("");setText(e.target.value);}} required={kind!=="tag"}/>
         </label>}
         {(kind==="create"||kind==="edit"||kind==="move") && <label className="block">{kind==="move"?"대상 폴더":"상위 폴더"}
-          <select data-command-id="core.193" className={field+" block w-full mt-1"} value={destination} onChange={e=>setDestination(e.target.value)}>
+          <select aria-invalid={kind==="move" && !!error} aria-describedby={kind==="move" && error?errorId:undefined} data-command-id="core.193" className={field+" block w-full mt-1"} value={destination} onChange={e=>setDestination(e.target.value)}>
             <option value="">{kind==="move"?"미분류":"최상위"}</option>{options}
           </select>
         </label>}
-        {error && <p role="alert" className="text-rose-700">{error}</p>}
+        {error && <p id={errorId} role="alert" className="text-rose-700">{error}</p>}
         <footer className="flex justify-end gap-2">
           {kind!=="history" && <button type="button" className={btn} disabled={busy} onClick={()=>setModal(null)}>취소</button>}
           <button type="submit" disabled={busy} className={kind==="purge"||kind==="remove"?danger:primary}>

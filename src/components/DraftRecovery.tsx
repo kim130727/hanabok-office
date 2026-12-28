@@ -1,3 +1,4 @@
+import { useModalFocus } from "./useOfficeFocus";
 import { useEffect, useRef, useState } from "react";
 import { delays, listDrafts, removeDraft, type RecoveryDraft } from "../adapters/office/recovery";
 
@@ -22,14 +23,13 @@ export function DraftRecovery({port, close}: {port: RecoveryPort; close: () => v
   const [allowed, setAllowed] = useState(false);
   const row = rows[index];
 
+  useModalFocus(dialog);
   useEffect(() => {
-    const el = dialog.current!;
-    el.showModal();
     let active = true;
     listDrafts(port.scope).then(data => {
       if (active) setRows(data);
     }).catch(() => setError("이 기기의 초안을 읽을 수 없습니다.")).finally(() => setBusy(false));
-    return () => { active = false; el.close(); };
+    return () => { active = false; };
   }, [port.scope]);
 
   useEffect(() => {

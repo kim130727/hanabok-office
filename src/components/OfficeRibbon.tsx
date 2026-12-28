@@ -1,3 +1,4 @@
+import { useRibbonHints } from "./useOfficeFocus";
 import { composing, disabledReason, searchRibbon } from "../adapters/office/commandRouting";
 import { VersionComparison, type VersionPort } from "./VersionComparison";
 import { DraftRecovery, type RecoveryPort } from "./DraftRecovery";
@@ -348,6 +349,7 @@ export function OfficeRibbon({
 
   const searchResults = searchRibbon([...allActions,["실행 취소","undo",null],["다시 실행","redo",null]],term);
   const ribbonRoot=useRef<HTMLDivElement>(null);
+  useRibbonHints(ribbonRoot);
   const latestRequest=useRef(0);
   useEffect(()=>{
     setFailure("");
@@ -705,7 +707,7 @@ export function OfficeRibbon({
         {failure}
       </span>
     ) : (
-      <div className="text-[11px] text-white/85 flex items-center gap-1.5 min-w-0">
+      <div role={statusTone==="error"?"alert":"status"} aria-atomic="true" data-office-status={statusTone} className="text-[11px] text-white/85 flex items-center gap-1.5 min-w-0">
         {statusTone === "working" ? (
           <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-200 shrink-0" />
         ) : statusTone === "error" ? (
@@ -725,7 +727,7 @@ export function OfficeRibbon({
       {showRecovery && recovery && <DraftRecovery key={recovery.scope} port={recovery} close={() => setShowRecovery(false)} />}
       {showProperties && properties && <DocumentProperties port={properties} canEdit={canEdit} close={() => setShowProperties(false)} />}
       {/* 1단: 하나복 네이비(#1b3c73) MS Office 스타일 탭 스트립 + 빠른 실행(저장/실행취소/다시실행) + 명령 검색 */}
-      <div className="bg-[#1b3c73] text-white px-2.5 pt-1 flex flex-wrap items-center justify-between gap-2">
+      <div data-ribbon-header className="bg-[#1b3c73] text-white px-2.5 pt-1 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {/* 빠른 실행 도구 모음 (Quick Access) */}
           <div className="flex items-center gap-0.5 pb-1 pr-1.5 border-r border-white/20">
@@ -773,12 +775,26 @@ export function OfficeRibbon({
           </div>
 
           {/* MS Office 스타일 리본 탭 */}
-          <div className="flex flex-wrap items-center gap-0.5">
+          <div role="group" aria-label="리본 탭" className="flex flex-wrap items-center gap-0.5"
+            onKeyDown={event=>{
+              if(event.nativeEvent.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+              const keys=["ArrowLeft","ArrowRight","Home","End"];
+              if(!keys.includes(event.key)) return;
+              event.preventDefault();
+              event.stopPropagation();
+              const buttons=Array.from(event.currentTarget.querySelectorAll("button"));
+              const index=buttons.indexOf(event.target as HTMLButtonElement);
+              const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:
+                (index+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
+              buttons[next]?.focus();
+            }}>
             {tabs.map((t) => {
               const active = !term && activeTab === t.key && ribbonExpanded;
               return (
                 <button
                   key={t.key}
+                  aria-pressed={active}
+                  tabIndex={t.key===activeTab || (!tabs.some(tab=>tab.key===activeTab) && t.key==="home") ? 0 : -1}
                   type="button"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => selectTab(t.key)}
@@ -797,7 +813,7 @@ export function OfficeRibbon({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 pb-1">
+        <div className="flex flex-wrap min-w-0 items-center gap-2 pb-1">
           {engineKey && (
             <div className="relative flex items-center">
               <Search className="w-3 h-3 text-white/70 absolute left-2 pointer-events-none" />

@@ -1,3 +1,4 @@
+import { useModalFocus } from "./useOfficeFocus";
 import { useRef, useState } from "react";
 import { LayoutTemplate } from "lucide-react";
 import { buildBoundOfficeBinary, prepareTemplateBindings, type BuildBoundParams } from "../adapters/office/templateBinder";
@@ -23,6 +24,8 @@ function download(name:string,blob:Blob){
 
 export function TemplateGenerator(){
   const dialog=useRef<HTMLDialogElement>(null);
+  const [open,setOpen]=useState(false);
+  useModalFocus(dialog,open);
   const [fields,setFields]=useState(initial);
   const [type,setType]=useState<keyof typeof commands>("DOCX");
   const [title,setTitle]=useState("행사 계획서");
@@ -59,13 +62,13 @@ export function TemplateGenerator(){
   }
   return <>
     <button type="button" className={button+" inline-flex items-center gap-1 text-xs"} data-command-id="core.221"
-      onClick={()=>dialog.current?.showModal()}><LayoutTemplate size={15}/>템플릿 작성</button>
+      onClick={()=>setOpen(true)}><LayoutTemplate size={15}/>템플릿 작성</button>
     <dialog ref={dialog} aria-label="템플릿 작성" className="m-auto rounded-xl w-full max-w-3xl max-h-[90vh] text-left overflow-auto p-4 bg-white text-slate-800 backdrop:bg-slate-950/40"
-      onCancel={e=>{if(busy)e.preventDefault();}}>
+      onCancel={e=>{e.preventDefault();if(!busy)setOpen(false);}}>
       <form onChange={clear} onSubmit={e=>{e.preventDefault();void generate();}} className="space-y-3 text-xs">
         <div className="flex justify-between items-center">
           <h2 className="font-bold text-base text-blue-950">템플릿 작성</h2>
-          <button type="button" className={button} disabled={busy} onClick={()=>dialog.current?.close()}>닫기</button>
+          <button type="button" className={button} disabled={busy} onClick={()=>setOpen(false)}>닫기</button>
         </div>
         <p>현재 창에서 새 파일을 만듭니다. 입력값이 비어 있으면 기본값을 사용합니다.</p>
         <fieldset disabled={busy} className="space-y-3 min-w-0">

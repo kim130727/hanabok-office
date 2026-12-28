@@ -1,3 +1,5 @@
+import { useModalFocus } from "./useOfficeFocus";
+import { useId } from "react";
 import { TemplateGenerator } from "./TemplateGenerator";
 import { ApprovalHistory } from "./ApprovalHistory";
 import type { OfficeApprovalPort } from "../adapters/office/approval";
@@ -167,6 +169,12 @@ function WorkspaceContent({
 
   // 새 문서 생성 모달
   const [createOpen, setCreateOpen] = useState(false);
+  const createDialog=useRef<HTMLDialogElement>(null);
+  const titleInput=useRef<HTMLInputElement>(null);
+  const createId=useId();
+  const [createError,setCreateError]=useState("");
+  const [creating,setCreating]=useState(false);
+  useModalFocus(createDialog,createOpen);
   const [newTitle, setNewTitle] = useState("");
   const [newDocType, setNewDocType] = useState<OfficeDocType>("DOCX");
   const [newDocxPreset, setNewDocxPreset] = useState<DocxPresetKey>("blank");
@@ -303,11 +311,19 @@ function WorkspaceContent({
     } else if (docType === "HWP") {
       setNewDocType("HWPX");
     }
+    setCreateError("");
     setCreateOpen(true);
   };
 
   const handleCreateDoc = async () => {
-    if (!newTitle.trim()) return;
+    if (creating) return;
+    if (!newTitle.trim()) {
+      setCreateError("문서 제목을 입력하세요.");
+      titleInput.current?.focus();
+      return;
+    }
+    setCreateError("");
+    setCreating(true);
     try {
       const deptId =
         newVisibility === "DEPARTMENT" && departments[0] ? departments[0].department_id : null;
@@ -358,7 +374,9 @@ function WorkspaceContent({
       await refreshDocuments();
       await handleOpenDoc(res.document.id);
     } catch (err) {
-      setListError(err instanceof Error ? err.message : "문서 생성에 실패했습니다.");
+      setCreateError(err instanceof Error ? err.message : "문서 생성에 실패했습니다.");
+    } finally {
+      setCreating(false);
     }
   };
 
@@ -1112,13 +1130,14 @@ function WorkspaceContent({
 
         {/* 새 문서 생성 모달 */}
         {createOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+          <dialog ref={createDialog} aria-label="새 문서 만들기" onCancel={e=>{e.preventDefault();if(!creating)setCreateOpen(false);}}
+            className="m-auto max-w-lg w-[94vw] max-h-[90dvh] overflow-auto bg-white rounded-2xl shadow-xl backdrop:bg-slate-900/40">
+            <div className="p-4 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold text-slate-900">새 문서 만들기</h2>
                 <button
                   type="button"
-                  onClick={() => setCreateOpen(false)}
+                  aria-label="새 문서 창 닫기" disabled={creating} onClick={() => setCreateOpen(false)}
                   className="p-1 text-slate-400 hover:text-slate-600"
                 >
                   <X className="w-5 h-5" />
@@ -1129,17 +1148,20 @@ function WorkspaceContent({
                   <label className="block text-sm font-medium text-slate-700 mb-1">문서 제목</label>
                   <input
                     type="text"
+                    data-initial-focus ref={titleInput} required aria-label="문서 제목"
+                    aria-invalid={!!createError && !newTitle.trim()} aria-describedby={createError?createId:undefined}
                     value={newTitle}
-                    onChange={(e) => setNewTitle(e.target.value)}
+                    onChange={(e) => {setNewTitle(e.target.value);setCreateError("");}}
                     placeholder="예: 2026년 청년부 수련회 계획서"
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                {createError && <p id={createId} role="alert" className="text-sm text-rose-700">{createError}</p>}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">문서 형식</label>
                     <select
-                      value={newDocType}
+                      aria-label="문서 형식" value={newDocType}
                       onChange={(e) => setNewDocType(e.target.value as OfficeDocType)}
                       className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
                     >
@@ -1155,7 +1177,7 @@ function WorkspaceContent({
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">공개 범위</label>
                     <select
-                      value={newVisibility}
+                      aria-label="공개 범위" value={newVisibility}
                       onChange={(e) =>
                         setNewVisibility(e.target.value as "PRIVATE" | "DEPARTMENT" | "OFFICIAL")
                       }
@@ -1178,7 +1200,7 @@ function WorkspaceContent({
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {DOCX_PRESETS.map((preset) => (
                           <button
-                            key={preset.key}
+                            key={preset.key} aria-pressed={newDocxPreset===preset.key}
                             type="button"
                             onClick={() => {
                               setNewDocxPreset(preset.key);
@@ -1248,7 +1270,7 @@ function WorkspaceContent({
                     <div>
                       <input
                         type="text"
-                        value={newDocxFootnote}
+                        aria-label="각주 내용" value={newDocxFootnote}
                         onChange={(e) => setNewDocxFootnote(e.target.value)}
                         placeholder="각주 내용 (선택 · 입력 시 word/footnotes.xml 자동 생성)"
                         className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs"
@@ -1264,7 +1286,7 @@ function WorkspaceContent({
                     <div className="grid grid-cols-2 gap-2">
                       {PPTX_PRESETS.map((preset) => (
                         <button
-                          key={preset.key}
+                          key={preset.key} aria-pressed={newPptxPreset===preset.key}
                           type="button"
                           onClick={() => setNewPptxPreset(preset.key)}
                           className={`p-2 rounded-[4px] border text-left transition-colors ${
@@ -1292,7 +1314,7 @@ function WorkspaceContent({
                     <label className="block text-sm font-medium text-slate-700 mb-1">초기 내용</label>
                     <textarea
                       rows={4}
-                      value={newContent}
+                      aria-label="초기 내용" value={newContent}
                       onChange={(e) => setNewContent(e.target.value)}
                       placeholder="문서 초안을 입력하세요..."
                       className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
@@ -1303,21 +1325,21 @@ function WorkspaceContent({
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setCreateOpen(false)}
+                  disabled={creating} onClick={() => setCreateOpen(false)}
                   className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium"
                 >
                   취소
                 </button>
                 <button
                   type="button"
-                  onClick={() => void handleCreateDoc()}
+                  disabled={creating} onClick={() => void handleCreateDoc()}
                   className="px-4 py-2 rounded-[3px] bg-[#1b3c73] text-white text-sm font-semibold hover:bg-[#142d57] transition-colors"
                 >
-                  생성
+                  {creating?"생성 중…":"생성"}
                 </button>
               </div>
             </div>
-          </div>
+          </dialog>
         )}
         {/* CORE-03: 버전 히스토리 조회 및 이전 버전 복원 드로어 */}
         {historyDoc && (

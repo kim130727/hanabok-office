@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useModalFocus } from "./useOfficeFocus";
+import { useRef, useState } from "react";
 import { GitCompare, History, RotateCcw, X } from "lucide-react";
 import { MAX_SNAPSHOTS_PER_DOC, decodeBase64ToBytes, type LocalRevisionSnapshot } from "../adapters/office/localWorkspaceMeta";
 import {
@@ -50,11 +51,7 @@ export function VersionHistoryDrawer({
   const [target,setTarget] = useState<number|null>(null);
   const pages = Math.max(1,Math.ceil(revisions.length/5));
   const current = Math.min(page,pages);
-  useEffect(()=>{
-    const el=dialog.current!;
-    el.showModal();
-    return ()=>el.close();
-  },[]);
+  useModalFocus(dialog);
   const [comparingVersion, setComparingVersion] = useState<number | null>(null);
   const [diffResult, setDiffResult] = useState<{ version: number; diff: DocxDiffResult } | null>(null);
   const currentSnapshot = revisions.find((r) => r.version === doc.version)?.snapshot;
