@@ -64,6 +64,13 @@ for (const [engine, file] of Object.entries({
     await button("하나복 도구").click();
     await expect(home.locator(".hb-extras")).toBeVisible();
     await page.keyboard.press("Escape");
+    // Google Docs-style compact header collapse: hides upper menu/workspace bar while keeping pill toolbar visible.
+    const expandedY = (await home.boundingBox()).y;
+    await page.getByRole("button", { name: "메뉴 숨기기", exact: true }).click();
+    await expect(home).toBeVisible();
+    expect((await home.boundingBox()).y).toBeLessThan(expandedY - 20);
+    await page.getByRole("button", { name: "메뉴 표시", exact: true }).click();
+    expect((await home.boundingBox()).y).toBeGreaterThanOrEqual(expandedY - 1);
     if (engine === "docx") {
       const height = (await home.boundingBox()).height;
       for (const [tab, label] of Object.entries({

@@ -5,6 +5,7 @@ import "./style.css";
 import { OfficeStorage, createStorageFromPort } from "../../src/adapters/office/storage";
 import type { OfficeFilePort } from "../../src/contracts/ports";
 import type { OfficeDocType, OfficeDocumentItem } from "../../src/types/office";
+import hanabokLogoMark from "../../src/assets/hanabok-logo-mark.png";
 
 const DocxEditorPanel = lazy(() => import("../../src/components/DocxEditorPanel"));
 const SpreadsheetPanel = lazy(() => import("../../src/components/SpreadsheetPanel"));
@@ -116,7 +117,12 @@ function DesktopApp() {
     return (
       <div className="hanabok-office-root h-dvh flex flex-col items-center justify-center bg-slate-50 p-6">
         <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 p-8 shadow-xs space-y-5 text-center">
-          <div>
+          <div className="flex flex-col items-center">
+            <img
+              src={hanabokLogoMark}
+              alt="하나복오피스 로고"
+              className="h-12 w-auto object-contain mb-2"
+            />
             <span className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 text-xs font-bold">
               하나복오피스 Desktop v{typeof __OFFICE_VERSION__ !== "undefined" ? __OFFICE_VERSION__ : "0.1.0"}
             </span>

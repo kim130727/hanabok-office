@@ -2,7 +2,7 @@ import { DocxRibbon } from "./DocxRibbon";
 import { XlsxRibbon } from "./XlsxRibbon";
 import { PptxRibbon } from "./PptxRibbon";
 import { HomeRibbon, ShapeGallery } from "./HomeRibbon";
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import {
   AlignCenter,
   AlignJustify,
@@ -75,6 +75,13 @@ import {
   type RibbonLayoutGroup,
 } from "../adapters/office/ribbonLayouts";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
+
+export interface WorkspaceChromeContextValue {
+  chromeCollapsed: boolean;
+  setChromeCollapsed: (next: boolean | ((prev: boolean) => boolean)) => void;
+}
+
+export const WorkspaceChromeContext = createContext<WorkspaceChromeContextValue | null>(null);
 
 export interface OfficeRibbonProps {
   docTypeBadge: string;
@@ -287,7 +294,10 @@ export function OfficeRibbon({
   compact = false,
 }: OfficeRibbonProps) {
   const [activeTab, setActiveTab] = useState<string>("home");
-  const [ribbonExpanded, setRibbonExpanded] = useState(true);
+  const workspaceChrome = useContext(WorkspaceChromeContext);
+  const [localCollapsed, setLocalCollapsed] = useState(false);
+  const headerCollapsed = workspaceChrome ? workspaceChrome.chromeCollapsed : localCollapsed;
+  const setHeaderCollapsed = workspaceChrome ? workspaceChrome.setChromeCollapsed : setLocalCollapsed;
   const [query, setQuery] = useState("");
   const [failure, setFailure] = useState("");
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -353,7 +363,6 @@ export function OfficeRibbon({
     setQuery("");
     setFailure("");
     setActiveTab(tab);
-    setRibbonExpanded(true);
   };
 
   const renderActionButton = (action: RibbonAction, variant: "compact" | "large" | "style-card") => {
@@ -484,10 +493,10 @@ export function OfficeRibbon({
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
       locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} />
   ) : (
-    <div className="px-3 py-1.5 bg-[#f8fafc] border-t border-slate-200 flex items-stretch gap-2 overflow-x-auto min-h-[66px]">
+    <div className="hb-home">
       {term ? (
         <RibbonSection label={`"${query.trim()}" 검색 결과`}>
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex items-center gap-1">
             {searchResults.map((action) => renderActionButton(action, "compact"))}
             {searchResults.length === 0 && (
               <span className="text-xs text-slate-500 px-1">일치하는 명령이 없습니다.</span>
@@ -495,9 +504,9 @@ export function OfficeRibbon({
           </div>
         </RibbonSection>
       ) : activeTab === "file" ? (
-        <div className="flex items-stretch gap-2">
+        <div className="flex items-center gap-1">
           <RibbonSection label="문서 작업">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               {onCreateNew && (
                 <RibbonButton icon={<FilePlus2 className="w-3.5 h-3.5" />} label="새 문서" onClick={onCreateNew} />
               )}
@@ -520,7 +529,7 @@ export function OfficeRibbon({
           </RibbonSection>
 
           <RibbonSection label="내보내기 · 관리">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               {onRename && (
                 <RibbonButton
                   icon={<Pencil className="w-3.5 h-3.5" />}
@@ -538,7 +547,7 @@ export function OfficeRibbon({
               {downloadUrl && (
                 <a
                   href={downloadUrl}
-                  className="px-2.5 py-1 rounded-[4px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-2 py-0.5 h-[26px] rounded-[4px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1"
                 >
                   <Download className="w-3.5 h-3.5" />
                   원본 다운로드
@@ -572,12 +581,12 @@ export function OfficeRibbon({
           </RibbonSection>
         </div>
       ) : activeLayoutTab ? (
-        <div className="flex items-stretch gap-2">
+        <div className="flex items-center gap-1">
           {activeLayoutTab.groups.map((grp) => renderLayoutGroup(grp))}
         </div>
       ) : activeTab === "review" ? (
         <RibbonSection label="검토·서식">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <RibbonButton
               icon={<FileCheck2 className="w-3.5 h-3.5" />}
               label="원본 서식 검증"
@@ -603,9 +612,9 @@ export function OfficeRibbon({
         </RibbonSection>
       ) : (
         /* Non-BetterOffice engines (HWP / HTML / MD / PDF) fallback Home tab */
-        <div className="flex items-stretch gap-2">
+        <div className="flex items-center gap-1">
           <RibbonSection label="문서">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               <RibbonButton
                 icon={<Save className="w-3.5 h-3.5" />}
                 label={saving ? "저장 중..." : "저장"}
@@ -626,7 +635,7 @@ export function OfficeRibbon({
             </div>
           </RibbonSection>
           <RibbonSection label="편집">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               <RibbonButton
                 icon={<Undo2 className="w-3.5 h-3.5" />}
                 label="실행 취소"
@@ -653,7 +662,7 @@ export function OfficeRibbon({
           )}
           {extraControls && (
             <RibbonSection label="도구">
-              <div className="flex items-center gap-1.5">{extraControls}</div>
+              <div className="flex items-center gap-1">{extraControls}</div>
             </RibbonSection>
           )}
         </div>
@@ -663,147 +672,164 @@ export function OfficeRibbon({
 
   const statusIndicator =
     failure && statusTone !== "error" ? (
-      <span role="alert" className="text-[11px] text-amber-200 font-medium">
+      <span role="alert" className="text-[11px] text-amber-700 font-medium">
         {failure}
       </span>
     ) : (
-      <div className="text-[11px] text-white/85 flex items-center gap-1.5 min-w-0">
+      <div className="text-[11px] text-slate-600 flex items-center gap-1 min-w-0">
         {statusTone === "working" ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-200 shrink-0" />
+          <Loader2 className="w-3 h-3 animate-spin text-[#1b3c73] shrink-0" />
         ) : statusTone === "error" ? (
-          <ShieldAlert className="w-3.5 h-3.5 text-rose-300 shrink-0" />
+          <ShieldAlert className="w-3 h-3 text-rose-600 shrink-0" />
         ) : (
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+          <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
         )}
-        <span className={`truncate max-w-[200px] ${statusTone === "error" ? "text-rose-200 font-medium" : ""}`}>
+        <span className={`truncate max-w-[160px] ${statusTone === "error" ? "text-rose-700 font-medium" : ""}`}>
           {statusMessage}
         </span>
       </div>
     );
 
   return (
-    <div className="border-b border-slate-200 select-none shrink-0">
-      {/* 1단: 하나복 네이비(#1b3c73) MS Office 스타일 탭 스트립 + 빠른 실행(저장/실행취소/다시실행) + 명령 검색 */}
-      <div className="bg-[#1b3c73] text-white px-2.5 pt-1 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-          {/* 빠른 실행 도구 모음 (Quick Access) */}
-          <div className="flex items-center gap-0.5 pb-1 pr-1.5 border-r border-white/20">
+    <div className="select-none shrink-0 bg-[#f9fbfd]" data-header-collapsed={headerCollapsed ? "true" : "false"}>
+      {/* 1단: Google Docs 스타일 초슬림 메뉴 바 (헤더 접기 시 숨김) */}
+      {!headerCollapsed && (
+        <div className="bg-[#f9fbfd] border-b border-[#e8edf5] px-2.5 h-[30px] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            {/* 문서 배지 및 제목 */}
+            <div className="flex items-center gap-1.5 pr-1.5 border-r border-[#dce3ee] shrink-0">
+              <span className={`px-1.5 py-0.5 rounded-[3px] text-white text-[10px] font-bold tracking-wide leading-none shrink-0 ${badgeColorClass}`}>
+                {docTypeBadge}
+              </span>
+              <h2 className="font-semibold text-slate-800 text-[12px] truncate max-w-[150px]" title={title}>
+                {title}
+              </h2>
+              <span className="text-[10px] text-slate-400 shrink-0">v{version}</span>
+            </div>
+
+            {/* 메뉴 탭 (파일 · 홈 · 삽입 · 디자인 · 레이아웃 · 검토 · 보기) */}
+            <div className="flex items-center gap-0.5 overflow-x-auto">
+              {tabs.map((t) => {
+                const active = !term && activeTab === t.key;
+                const contextual = t.key === "table" || t.key === "picture";
+                return (
+                  <button
+                    key={t.key}
+                    type="button"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => selectTab(t.key)}
+                    className={`px-2 py-0.5 text-[12px] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap leading-5 ${
+                      active
+                        ? "bg-[#e8f0fe] text-[#1b3c73] font-semibold"
+                        : contextual
+                        ? "bg-[#edf2fa] text-[#1b3c73] font-medium hover:bg-[#dce7fb]"
+                        : "bg-transparent text-slate-700 font-medium hover:bg-[#e8eef7] hover:text-[#1b3c73]"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {engineKey && (
+              <div className="relative flex items-center">
+                <Search className="w-3 h-3 text-slate-400 absolute left-2 pointer-events-none" />
+                <input
+                  type="search"
+                  aria-label="편집 명령 검색"
+                  placeholder="어떤 작업을 원하시나요?"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setFailure("");
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setQuery("");
+                  }}
+                  className="w-36 h-[22px] rounded-full border border-transparent bg-[#edf2fa] text-slate-800 placeholder:text-slate-500 pl-6 pr-2 text-[11px] focus:bg-white focus:border-[#1b3c73]/40 focus:outline-none transition-colors"
+                />
+              </div>
+            )}
+
+            {statusIndicator}
+
+            {!compact && (
+              <button
+                onClick={onClose}
+                className="p-1 rounded text-slate-500 hover:bg-[#e8eef7] hover:text-slate-800 cursor-pointer"
+                aria-label="문서 닫기"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 2단: Google Docs 스타일 단일 행 필(Pill) 툴바 — 상단 메뉴 접힘 시에도 항상 유지 */}
+      <div className="hb-pill-wrap">
+        <div className="hb-pill-bar">
+          {/* 좌측 고정 빠른 실행 (저장 · 실행 취소 · 다시 실행) */}
+          <div className="flex items-center gap-0.5 shrink-0">
             <button
               type="button"
               disabled={!canSave}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={onSave}
               title="저장 (Ctrl+S)"
               aria-label="빠른 저장"
-              className="p-1 rounded hover:bg-white/15 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+              className="hb-key"
             >
               <Save className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               disabled={!canUndo}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => void run("실행 취소", "undo")}
               title="실행 취소 (Ctrl+Z)"
               aria-label="빠른 실행 취소"
-              className="p-1 rounded hover:bg-white/15 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+              className="hb-key"
             >
               <Undo2 className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               disabled={!canRedo}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => void run("다시 실행", "redo")}
               title="다시 실행 (Ctrl+Y)"
               aria-label="빠른 다시 실행"
-              className="p-1 rounded hover:bg-white/15 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+              className="hb-key"
             >
               <Redo2 className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* 문서 배지 및 제목 */}
-          <div className="flex items-center gap-1.5 pb-1 pr-1">
-            <span className={`px-1.5 py-0.5 rounded-[3px] text-white text-[10px] font-bold tracking-wide shrink-0 ${badgeColorClass}`}>
-              {docTypeBadge}
-            </span>
-            <h2 className="font-semibold text-white text-xs truncate max-w-[160px]" title={title}>
-              {title}
-            </h2>
-            <span className="text-[10px] text-white/60 shrink-0">v{version}</span>
-          </div>
+          <span className="hb-pill-divider" aria-hidden="true" />
 
-          {/* MS Office 스타일 리본 탭 */}
-          <div className="flex flex-wrap items-center gap-0.5">
-            {tabs.map((t) => {
-              const active = !term && activeTab === t.key && ribbonExpanded;
-              return (
-                <button
-                  key={t.key}
-                  type="button"
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => selectTab(t.key)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-t-[4px] transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[#f8fafc] text-[#1b3c73] relative z-10"
-                      : t.isFile
-                      ? "bg-[#142d57] text-white/95 hover:bg-[#102447]"
-                      : "bg-transparent text-white/85 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+          {/* 중앙 단일 행 탭 도구 영역 */}
+          {ribbonPanel}
 
-        <div className="flex items-center gap-2 pb-1">
-          {engineKey && (
-            <div className="relative flex items-center">
-              <Search className="w-3 h-3 text-white/70 absolute left-2 pointer-events-none" />
-              <input
-                type="search"
-                aria-label="편집 명령 검색"
-                placeholder="어떤 작업을 원하시나요?"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setFailure("");
-                  if (event.target.value) setRibbonExpanded(true);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") setQuery("");
-                }}
-                className="w-40 rounded-[3px] border border-white/25 bg-white/10 text-white placeholder:text-white/65 pl-6 pr-2 py-0.5 text-xs focus:bg-white focus:text-slate-900 focus:placeholder:text-slate-400 focus:outline-none transition-colors"
-              />
-            </div>
-          )}
+          <span className="hb-pill-divider" aria-hidden="true" />
 
-          {statusIndicator}
-
+          {/* 우측 고정 헤더/메뉴 접기·펼치기 (Google Docs 스타일 ^ / v) */}
           <button
             type="button"
-            onClick={() => setRibbonExpanded((v) => !v)}
-            className="p-1 rounded hover:bg-white/15 text-white/80 hover:text-white cursor-pointer"
-            title={ribbonExpanded ? "리본 접기" : "리본 펼치기"}
-            aria-label={ribbonExpanded ? "리본 접기" : "리본 펼치기"}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => setHeaderCollapsed((v) => !v)}
+            className="hb-key shrink-0"
+            title={headerCollapsed ? "메뉴 표시" : "메뉴 숨기기"}
+            aria-label={headerCollapsed ? "메뉴 표시" : "메뉴 숨기기"}
+            aria-expanded={!headerCollapsed}
           >
-            {ribbonExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {headerCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
           </button>
-
-          {!compact && (
-            <button
-              onClick={onClose}
-              className="p-1 rounded text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
-              aria-label="문서 닫기"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
         </div>
       </div>
-
-      {/* 2단: 펼쳐진 MS Office 2단 그룹형 리본 패널 */}
-      {(ribbonExpanded || Boolean(term)) && ribbonPanel}
 
       <div className="sr-only">{engineLabel}</div>
     </div>
@@ -811,16 +837,13 @@ export function OfficeRibbon({
 }
 
 /**
- * MS Office 스타일 하단 중앙 그룹명 라벨 + 세로 구분선 섹션.
+ * 단일 행 필 툴바용 섹션 구분자 (그룹명은 aria-label로 접근성 유지).
  */
 function RibbonSection({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="inline-flex flex-col justify-between pr-2.5 border-r border-slate-200/90 last:border-r-0 last:pr-0 shrink-0">
-      <div className="flex-1 flex items-center">{children}</div>
-      <div className="text-[10px] font-medium text-slate-500 text-center mt-1 leading-none tracking-tight">
-        {label}
-      </div>
-    </div>
+    <section className="hb-group" aria-label={label}>
+      <div className="hb-tools">{children}</div>
+    </section>
   );
 }
 
@@ -895,12 +918,12 @@ function RibbonButton({
       title={title}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
-      className={`px-2.5 py-1 rounded-[4px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
+      className={`px-2 h-[26px] rounded-[4px] text-[12px] font-medium inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
         primary
           ? "bg-[#1b3c73] hover:bg-[#142d57] text-white disabled:opacity-40"
           : danger
           ? "border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 disabled:opacity-40"
-          : "border border-slate-200 bg-white hover:bg-[#f0f4fa] hover:border-[#1b3c73]/40 hover:text-[#1b3c73] text-slate-700 disabled:opacity-40"
+          : "border border-[#cfd9e8] bg-white hover:bg-[#dce7fb] hover:border-[#1b3c73]/40 hover:text-[#1b3c73] text-slate-700 disabled:opacity-40"
       } ${disabled || !onClick ? "cursor-not-allowed" : "cursor-pointer"}`}
     >
       {icon}

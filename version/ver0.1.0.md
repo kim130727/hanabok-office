@@ -1,8 +1,20 @@
 # 하나복오피스 (`@hanabok/office`) v0.1.0 개발 내역
 
-- **작성일**: 2026-12-27
+- **작성일**: 2026-12-28
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
+
+## 2026-12-28 진행 현황 (Google Docs/Sheets/Slides 스타일 상단 레이아웃 전면 압축 — DOCX·XLSX·PPTX 공통)
+
+- **완료**
+  - [ribbon.css](../src/styles/ribbon.css): 기존 2단 그룹형 리본(약 96px, 하단 그룹명 라벨 포함)을 Google Docs/Sheets/Slides 스타일 단일 행 필(Pill) 툴바(`#edf2fa`, 높이 36px, 세로 구분선, 하단 라벨 제거)로 전면 재설계하고 `1440px`·`1024px`·`960px` 폭에서 가로 넘침 없이 적응하는 컨테이너 쿼리를 적용했다.
+  - [OfficeRibbon.tsx](../src/components/OfficeRibbon.tsx): 상단 네이비 탭 바를 초슬림 라이트 메뉴 바(`30px`)로 압축하고, 빠른 실행(저장·실행 취소·다시 실행)과 우측 `메뉴 숨기기/표시(^/v)` 버튼을 필 툴바 양 끝에 고정했다. `메뉴 숨기기` 클릭 시 상단 메뉴 바와 워크스페이스 탭 바만 접히고 단일 행 툴바(`~44px`)는 그대로 유지되도록 `WorkspaceChromeContext`를 연동했다.
+  - [HomeRibbon.tsx](../src/components/HomeRibbon.tsx): DOCX(스타일 드롭다운·글꼴·글자 크기·서식·정렬·줄간격·목록·찾기/바꾸기/전체선택), XLSX(클립보드·글꼴·색상/테두리·가로/세로 맞춤·병합·표시 형식), PPTX(슬라이드·글꼴·정렬·도형/윤곽선/배치) 3종 홈 툴바를 모두 단일 행 압축 레이아웃으로 재구성했다. 비-홈 탭(`DocxRibbon`·`XlsxRibbon`·`PptxRibbon`·`파일` 탭)도 동일한 36px 단일 행 높이로 통일했다.
+  - [HanabokOfficeWorkspace.tsx](../src/components/HanabokOfficeWorkspace.tsx): 문서 편집 중에는 기존 대형 글로벌 헤더(`56px`)와 멀티 탭 바(`36px`)를 단일 초슬림 `30px` 워크스페이스 탭 바로 통합하고, `메뉴 숨기기` 시 완전히 숨겨 상단 점유 높이를 웹 기준 약 `224px → 104px`(확장) / `~44px`(접힘)로 대폭 축소했다. 또한 임시 SVG 엠블럼을 [hanabok logo.jpg](../design/hanabok%20logo.jpg)에서 추출한 투명 배경 공식 로고([hanabok-logo-mark.png](../src/assets/hanabok-logo-mark.png))로 교체하고 [desktop/web/main.tsx](../desktop/web/main.tsx) 및 [demo/index.html](../demo/index.html) 파비콘까지 일괄 적용했다.
+  - [ribbon.visual.spec.mjs](../verification/ribbon.visual.spec.mjs): DOCX·XLSX·PPTX 3종에 대해 `메뉴 숨기기/표시` 접힘 동작과 상단 높이 축소 검증을 추가하고 웹·데스크톱 스냅샷을 갱신했다.
+- **검증** — UI 매핑 검증(`generate-ui-mappings.mjs --check`), 타입 검사(`tsc --noEmit`), 자동 테스트 88/88, 패키지·데모·데스크톱 빌드, `npm pack --dry-run`(52개 파일), Playwright 시각 회귀·문맥 탭·읽기 전용·헤더 접힘·스크롤 테스트 12/12(웹·데스크톱 번들) 통과.
+- **미확인** — 설치형 Windows WebView2 실기 및 HWPX/PDF 편집기 상단 접힘 조합은 추가 확인이 필요하다.
+- **다음 작업** — 사용자 확인 후 후속 UI 세부 조정 및 커밋·푸시 승인을 진행한다.
 
 ## 2026-12-27 진행 현황 (DOCX 한글 기울임 렌더링 화질 저하 원인 제거 및 HiDPI 오버레이 전환)
 

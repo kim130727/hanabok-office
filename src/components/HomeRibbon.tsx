@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import {
-  AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpToLine,
+  AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpDown, ArrowUpToLine,
   Bold, CaseSensitive, ChevronDown, ClipboardPaste, Copy, Eraser, Grid2X2, Highlighter,
   IndentDecrease, IndentIncrease, Italic, Layers, List, ListOrdered, PaintBucket,
   Paintbrush, PanelTop, Plus, Replace, Scissors, Search, Shapes, Strikethrough,
-  Subscript, Superscript, TextCursorInput, Trash2, Underline, WrapText, type LucideIcon,
+  Subscript, Superscript, TextCursorInput, TextSelect, Trash2, Underline, WrapText, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
 import type { RibbonAction } from "../adapters/office/ribbonCommands";
@@ -23,7 +23,7 @@ const icons: Record<string, LucideIcon> = {
   superscript: Superscript, subscript: Subscript, clearFormatting: Eraser,
   copy: Copy, cut: Scissors, paste: ClipboardPaste, paintFormat: Paintbrush,
   bulletList: List, numberedList: ListOrdered, indent: IndentIncrease, outdent: IndentDecrease,
-  find: Search, findReplace: Search, replace: Replace, insertSlide: Plus, duplicateSlide: Copy,
+  find: Search, findReplace: Search, replace: Replace, selectAll: TextSelect, insertSlide: Plus, duplicateSlide: Copy,
   deleteSlide: Trash2, textWrapping: WrapText, clearContents: Eraser,
 };
 const align: Record<string, LucideIcon> = {
@@ -220,7 +220,7 @@ const outlines: Record<string, string> = {
 
 export function ShapeGallery({ actions, adapter, locked, run, className }: Tools & { className?: string }) {
   const shapes = actions.filter(([,id,args]) => id === "tool" && String((args as {value:string}).value).startsWith("shape:"));
-  return <RibbonMenu label="도형 선택" face={<><Shapes />도형</>} disabled={locked} className={className}>
+  return <RibbonMenu label="도형 선택" face={<><Shapes /><span className="hb-hide-narrow">도형</span></>} disabled={locked} className={className}>
     <div className="hb-shapes">{shapes.map(([label,id,args]) =>
       <button type="button" className="hb-key" key={label} disabled={!adapter.canExecute(id,args)}
         onClick={() => void run(label,id,args)}>
@@ -264,59 +264,72 @@ export function HomeRibbon(props: HomeProps) {
   const tools = byId("tool");
   const tool = (value: string) => tools.find(([, ,args]) => args && typeof args === "object" && "value" in args && args.value === value)!;
   const styles = byId("paragraphStyle");
-  const edit = <>{button("findReplace","찾기")}{button("clearContents","지우기")}</>;
+  const activeStyle = styles.find(([, id, args]) => adapter.getCommandState(id, args).active)?.[0] ?? "본문";
+  const menuIcon = (name: string, face: ReactNode, ...ids: string[]) => <RibbonMenu label={name} face={face}
+    disabled={!ids.flatMap(byId).some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
+    {list(...ids)}
+  </RibbonMenu>;
   return <div className="hb-home" data-engine={engine} onKeyDown={moveFocus}
     onMouseDown={e => { if ((e.target as Element).closest("button")) e.preventDefault(); }}>
     <Group title="클립보드">
-      <div className="hb-row">
-        <div className="hb-stack">{button("paste","붙여넣기",ClipboardPaste,"hb-paste")}
-          <RibbonMenu label="붙여넣기 옵션" disabled={locked}>{list("paste",sheet ? "pastePlainText" : "pasteAsPlainText")}</RibbonMenu>
-        </div>
-        <div className="hb-stack">{button("cut")}{button("copy")}</div>
-        {sheet && button("paintFormat")}
+      <div className="hb-split">
+        {button("paste", "", ClipboardPaste, "hb-paste")}
+        <RibbonMenu label="붙여넣기 옵션" disabled={locked} className="hb-arrow">{list("paste", sheet ? "pastePlainText" : "pasteAsPlainText")}</RibbonMenu>
       </div>
+      {button("cut")}{button("copy")}
+      {sheet && button("paintFormat", undefined, undefined, "hb-hide-narrow")}
     </Group>
-    {slides && <Group title="슬라이드"><div className="hb-row">
-      {button("insertSlide","새 슬라이드",PanelTop,"hb-large")}
-      <div className="hb-stack">{button("duplicateSlide")}{button("deleteSlide")}</div>
-    </div></Group>}
+    {slides && <Group title="슬라이드">
+      {button("insertSlide", "", PanelTop)}
+      {button("duplicateSlide")}
+      {button("deleteSlide")}
+    </Group>}
+    {doc && <Group title="스타일">
+      <RibbonMenu label="스타일 목록" face={<span className="truncate">{activeStyle}</span>} disabled={locked} className="hb-style-trigger">
+        {list("paragraphStyle")}
+      </RibbonMenu>
+    </Group>}
     <Group title="글꼴">
-      <div className="hb-row"><Field {...props}/><Field {...props} size/>
-        {doc ? button("clearFormatting") : byId("fontSizeStep").map((a,i) => key(a,undefined,i ? "A−" : "A+"))}
-      </div>
-      <div className="hb-row">
-        {button("bold")}{button("italic")}{button("underline")}{button("strikethrough")}
-        {doc && <>{button("superscript")}{button("subscript")}</>}
-        {sheet && <RibbonMenu label="테두리" face={<Grid2X2/>} disabled={locked}>
+      <Field {...props}/>
+      <Field {...props} size/>
+      {!doc && byId("fontSizeStep").map((a,i) => key(a,undefined,i ? "A−" : "A+","hb-hide-narrow"))}
+      {button("bold")}{button("italic")}{button("underline")}{button("strikethrough")}
+      {doc && <>{button("superscript", undefined, undefined, "hb-hide-narrow")}{button("subscript", undefined, undefined, "hb-hide-narrow")}</>}
+      {tint("textColor","글자색")}
+      {doc && tint("highlightColor","형광펜")}
+      {doc && button("clearFormatting")}
+      {sheet && <>
+        {tint("fillColor","채우기 색")}
+        <RibbonMenu label="테두리" face={<Grid2X2/>} disabled={locked}>
           {list("borderPreset")}<strong>선 종류</strong>{list("borderStyle")}
-        </RibbonMenu>}
-        {tint("textColor","글자색")}
-        {doc && tint("highlightColor","형광펜")}
-        {sheet && <>{tint("fillColor","채우기 색")}{tint("borderColor","테두리 색")}</>}
-      </div>
+        </RibbonMenu>
+        {tint("borderColor","테두리 색")}
+      </>}
     </Group>
     <Group title={sheet ? "맞춤" : "단락"}>
-      {doc && <div className="hb-row">{button("bulletList")}{button("numberedList")}
-        {button("outdent")}{button("indent")}{button("paragraphSpacingDialog","간격")}</div>}
-      {sheet && <div className="hb-row">{byId("verticalAlignment").map((a,i) =>
-        key(a,[ArrowUpToLine,AlignCenter,ArrowDownToLine][i]))}{button("textWrapping")}</div>}
-      <div className="hb-row">{alignment}
-        {doc && menu("줄간격","lineSpacing")}{sheet && menu("병합","merge")}</div>
+      {alignment}
+      {sheet && byId("verticalAlignment").map((a,i) => key(a,[ArrowUpToLine,AlignCenter,ArrowDownToLine][i]))}
+      {sheet && button("textWrapping")}
+      {sheet && menu("병합","merge")}
+      {doc && <>
+        {menuIcon("줄간격", <ArrowUpDown />, "lineSpacing")}
+        {button("bulletList")}{button("numberedList")}
+        {button("outdent", undefined, undefined, "hb-hide-narrow")}{button("indent", undefined, undefined, "hb-hide-narrow")}
+      </>}
     </Group>
-    {doc && <Group title="스타일"><div className="hb-row">
-      <div className="hb-previews">{styles.slice(0,3).map((a,i) => key(a,undefined,a[0],"hb-preview hb-level"+i))}</div>
-      <RibbonMenu label="스타일 목록" face={<span className="hb-small">스타일</span>} disabled={locked}>{list("paragraphStyle")}</RibbonMenu>
-    </div></Group>}
-    {sheet && <Group title="표시 형식">{menu("숫자 형식","numberFormat")}
-      <div className="hb-row">{byId("decimalPlaces").map((a,i) => key(a,undefined,i ? ".0−" : ".00+"))}</div>
+    {sheet && <Group title="표시 형식">
+      {menu("숫자 형식","numberFormat")}
+      {byId("decimalPlaces").map((a,i) => key(a,undefined,i ? ".0−" : ".00+","hb-hide-narrow"))}
     </Group>}
     {slides ? <Group title="그리기·정렬">
-      <div className="hb-row">{key(tool("select"),TextCursorInput)}{key(tool("textBox"),CaseSensitive)}
-        <ShapeGallery {...props}/></div>
-      <div className="hb-row">{tint("shapeFill","도형 채우기")}{tint("shapeStrokeColor","윤곽선")}
-        <RibbonMenu label="배치 순서" face={<Layers/>} disabled={locked}>{list("zOrder")}</RibbonMenu>{button("deleteObject","",Trash2)}</div>
+      {key(tool("select"),TextCursorInput)}{key(tool("textBox"),CaseSensitive)}
+      <ShapeGallery {...props}/>
+      {tint("shapeFill","도형 채우기")}{tint("shapeStrokeColor","윤곽선")}
+      <RibbonMenu label="배치 순서" face={<Layers/>} disabled={locked}>{list("zOrder")}</RibbonMenu>
+      {button("deleteObject","",Trash2)}
     </Group> : <Group title="편집">
-      {doc ? <><div className="hb-row">{button("find","찾기")}{button("replace","바꾸기")}</div>{button("selectAll")}</> : edit}
+      {doc ? <>{button("find","")}{button("replace","")}{button("selectAll","")}</>
+        : <>{button("findReplace","")}{button("clearContents","")}</>}
     </Group>}
     {extras && <Group title="하나복"><RibbonMenu label="하나복 도구" face="도구" className="hb-extra">
       <div className="hb-extras" onClick={e => e.stopPropagation()}>{extras}</div>

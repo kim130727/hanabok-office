@@ -71,6 +71,8 @@ import type {
   OfficeDocumentItem,
 } from "../types/office";
 import { TemplatesWorkspace } from "./TemplatesWorkspace";
+import { WorkspaceChromeContext } from "./OfficeRibbon";
+import hanabokLogoMark from "../assets/hanabok-logo-mark.png";
 
 const HwpEditorPanel = lazy(() => import("./HwpEditorPanel"));
 const DocxEditorPanel = lazy(() => import("./DocxEditorPanel"));
@@ -161,6 +163,7 @@ export function HanabokOfficeWorkspace({
 
   const [openTabs, setOpenTabs] = useState<OpenTab[]>([]);
   const [activeTabId, setActiveTabId] = useState<number | null>(null);
+  const [chromeCollapsed, setChromeCollapsed] = useState(false);
   const [textSaveMessage, setTextSaveMessage] = useState("");
 
   // 새 문서 생성 모달
@@ -181,6 +184,7 @@ export function HanabokOfficeWorkspace({
   const [uploadError, setUploadError] = useState("");
 
   const openedDoc = openTabs.find((t) => t.doc.id === activeTabId) || null;
+  const isEditingDoc = Boolean(openedDoc && section === "documents");
 
   const refreshDocuments = useCallback(async () => {
     setLoadingList(true);
@@ -623,206 +627,308 @@ export function HanabokOfficeWorkspace({
 
   return (
     <OfficeStorage.Provider value={api}>
-      <div className="hanabok-office-root flex flex-col h-full min-h-0 bg-[#f7f6f2]">
-        {/* 메인 화이트 네비게이션 헤더 (hanabok_design.png 브랜드 구조 반영) */}
-        <div className="bg-white border-b border-[#e5e4de] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-5 min-w-0">
-            <button
-              type="button"
-              onClick={() => {
-                setSection("documents");
-                setActiveTabId(null);
-              }}
-              className="flex items-center gap-2.5 text-left group shrink-0"
-              aria-label="하나복오피스 홈으로 이동"
-            >
-              {/* 하나님나라복음 DNA NETWORK 시그니처 웨이브 엠블럼 */}
-              <svg
-                width="34"
-                height="26"
-                viewBox="0 0 40 30"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <path
-                  d="M4 22C9 8 20 3 34 6C23 8 15 14 11 24C8 24.5 5.5 23.8 4 22Z"
-                  fill="#21579a"
-                />
-                <path
-                  d="M8 25C14 13 24 8 36 10C26 12 19 17 15 26C12 26.5 9.8 26 8 25Z"
-                  fill="#44b592"
-                />
-                <path
-                  d="M2 23.5C7 26.5 14 27 22 24.5C15 28.5 7.5 28 2 23.5Z"
-                  fill="#1b3c73"
-                />
-              </svg>
-              <div className="leading-tight">
-                <div className="text-[15px] font-bold text-[#1b3c73] tracking-tight group-hover:text-[#21579a] transition-colors">
-                  하나복오피스
+      <WorkspaceChromeContext.Provider value={{ chromeCollapsed, setChromeCollapsed }}>
+        <div className="hanabok-office-root flex flex-col h-full min-h-0 bg-[#f7f6f2]">
+          <input
+            ref={uploadInputRef}
+            type="file"
+            accept=".docx,.xlsx,.pptx,.hwp,.hwpx,.pdf,.html,.md,.txt"
+            onChange={(e) => void handleUploadFile(e)}
+            className="hidden"
+          />
+
+          {/* 문서 편집 중: Google Docs/Sheets/Slides 스타일 초슬림 단일 30px 탭 바 (헤더 접기 시 완전 숨김) */}
+          {isEditingDoc ? (
+            !chromeCollapsed && (
+              <div className="bg-[#f0f4f9] border-b border-[#dfe6f0] px-2 h-[30px] flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-1 min-w-0 overflow-x-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChromeCollapsed(false);
+                      setSection("documents");
+                      setActiveTabId(null);
+                    }}
+                    className="p-1 rounded hover:bg-[#dfe7f5] inline-flex items-center shrink-0 transition-colors"
+                    title="하나복오피스 문서함으로 이동"
+                    aria-label="하나복오피스 홈으로 이동"
+                  >
+                    <img
+                      src={hanabokLogoMark}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-[18px] w-auto object-contain shrink-0"
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChromeCollapsed(false);
+                      setActiveTabId(null);
+                    }}
+                    className="px-2 py-0.5 text-[11px] font-semibold rounded-[4px] bg-white/70 hover:bg-white text-[#4b4940] hover:text-[#1b3c73] border border-[#dce3ee] inline-flex items-center gap-1 shrink-0 transition-colors"
+                  >
+                    <FolderOpen className="w-3 h-3" />
+                    문서 목록
+                  </button>
+
+                  {openTabs.map((tab) => {
+                    const active = tab.doc.id === activeTabId;
+                    return (
+                      <div
+                        key={tab.doc.id}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded-[4px] border shrink-0 max-w-52 transition-colors ${
+                          active
+                            ? "bg-white border-[#cfd9e8] text-[#1b3c73] font-semibold shadow-2xs"
+                            : "bg-transparent border-transparent text-slate-600 hover:bg-white/60"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveTabId(tab.doc.id)}
+                          className="inline-flex items-center gap-1 truncate"
+                        >
+                          <span className={`px-1 py-0.25 rounded text-[9px] font-bold leading-tight ${badgeClass(tab.doc.doc_type)}`}>
+                            {tab.doc.doc_type}
+                          </span>
+                          <span className="truncate">{tab.doc.title}</span>
+                          <span className="text-[10px] text-slate-400">v{tab.doc.version}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleOpenHistory(tab.doc)}
+                          title="버전 기록 조회 및 복원"
+                          aria-label="버전 기록"
+                          className="p-0.5 rounded hover:bg-slate-200/80 text-slate-500"
+                        >
+                          <History className="w-2.5 h-2.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleReloadLatest(tab.doc.id)}
+                          title="최신 버전 다시 불러오기"
+                          className="p-0.5 rounded hover:bg-slate-200/80 text-slate-400 hover:text-slate-700"
+                        >
+                          <RefreshCw className="w-2.5 h-2.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCloseTab(tab.doc.id)}
+                          aria-label={`${tab.doc.title} 탭 닫기`}
+                          className="p-0.5 rounded hover:bg-slate-200/80 text-slate-400 hover:text-slate-700"
+                        >
+                          <X className="w-2.5 h-2.5" />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
-                <div className="text-[9px] font-medium tracking-[0.14em] text-[#7a7768] uppercase">
-                  DNA NETWORK OFFICE
+
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => uploadInputRef.current?.click()}
+                    title="로컬 파일 열기"
+                    aria-label="로컬 파일 열기"
+                    className="px-2 py-0.5 rounded-[4px] border border-[#d6deeb] bg-white hover:bg-[#e8eef7] text-slate-700 text-[11px] font-medium inline-flex items-center gap-1 transition-colors"
+                  >
+                    <Upload className="w-3 h-3" />
+                    <span className="hidden sm:inline">열기</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openCreateModal("DOCX")}
+                    title="새 문서 만들기"
+                    className="px-2 py-0.5 rounded-[4px] bg-[#1b3c73] hover:bg-[#142d57] text-white text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
+                  >
+                    <Plus className="w-3 h-3" />
+                    <span className="hidden sm:inline">새 문서</span>
+                  </button>
                 </div>
               </div>
-            </button>
-
-            <nav aria-label="오피스 주 메뉴" className="flex items-center gap-1 sm:gap-2 text-[13px]">
-              <button
-                type="button"
-                onClick={() => {
-                  setSection("documents");
-                  setActiveTabId(null);
-                }}
-                className={`px-3 py-1.5 font-semibold border-b-2 transition-colors ${
-                  section === "documents" && activeTabId === null
-                    ? "border-[#1b3c73] text-[#1b3c73]"
-                    : "border-transparent text-[#4b4940] hover:text-[#1b3c73]"
-                }`}
-              >
-                문서함
-              </button>
-              {templatesApi && (
-                <button
-                  type="button"
-                  onClick={() => setSection("templates")}
-                  className={`px-3 py-1.5 font-semibold border-b-2 inline-flex items-center gap-1.5 transition-colors ${
-                    section === "templates"
-                      ? "border-[#1b3c73] text-[#1b3c73]"
-                      : "border-transparent text-[#4b4940] hover:text-[#1b3c73]"
-                  }`}
-                >
-                  <LayoutTemplate className="w-3.5 h-3.5" />
-                  템플릿 · 바인딩
-                </button>
-              )}
-              <span className="hidden md:inline text-[#d8d6cc] mx-1">|</span>
-              <button
-                type="button"
-                onClick={() => openCreateModal("HWPX")}
-                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#1b3c73] transition-colors"
-              >
-                한글
-              </button>
-              <button
-                type="button"
-                onClick={() => openCreateModal("DOCX")}
-                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#21579a] transition-colors"
-              >
-                워드
-              </button>
-              <button
-                type="button"
-                onClick={() => openCreateModal("XLSX")}
-                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#2e8b6e] transition-colors"
-              >
-                엑셀
-              </button>
-              <button
-                type="button"
-                onClick={() => openCreateModal("PPTX")}
-                className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#c9565b] transition-colors"
-              >
-                PPT
-              </button>
-            </nav>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              ref={uploadInputRef}
-              type="file"
-              accept=".docx,.xlsx,.pptx,.hwp,.hwpx,.pdf,.html,.md,.txt"
-              onChange={(e) => void handleUploadFile(e)}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => uploadInputRef.current?.click()}
-              className="px-3.5 py-2 rounded-[3px] border border-[#d6d4ca] bg-white hover:bg-[#f7f6f2] text-[#3a3830] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              로컬 파일 열기
-            </button>
-            <button
-              type="button"
-              onClick={() => openCreateModal("DOCX")}
-              className="px-4 py-2 rounded-[3px] bg-[#1b3c73] hover:bg-[#142d57] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              새 문서 만들기
-            </button>
-          </div>
-        </div>
-
-        {/* 열린 문서 멀티 탭 바 */}
-        {section === "documents" && openTabs.length > 0 && (
-          <div className="bg-[#efeee8] border-b border-[#e0dfd7] px-3 pt-1.5 flex items-center gap-1 overflow-x-auto shrink-0">
-            <button
-              type="button"
-              onClick={() => setActiveTabId(null)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-t-[4px] border border-b-0 inline-flex items-center gap-1.5 shrink-0 transition-colors ${
-                activeTabId === null
-                  ? "bg-white border-[#dfddd4] text-[#1b3c73]"
-                  : "bg-[#e6e4dc] border-transparent text-[#56533e] hover:text-[#1b3c73]"
-              }`}
-            >
-              <FolderOpen className="w-3.5 h-3.5" />
-              문서 목록
-            </button>
-            {openTabs.map((tab) => {
-              const active = tab.doc.id === activeTabId;
-              return (
-                <div
-                  key={tab.doc.id}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-t-[4px] border border-b-0 shrink-0 max-w-56 transition-colors ${
-                    active
-                      ? "bg-white border-[#dfddd4] text-[#1b3c73] font-semibold"
-                      : "bg-[#e6e4dc] border-transparent text-[#56533e] hover:bg-[#dedcd2]"
-                  }`}
-                >
+            )
+          ) : (
+            <>
+              {/* 문서함 / 템플릿 목록 화면: 메인 화이트 네비게이션 헤더 */}
+              <div className="bg-white border-b border-[#e5e4de] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-5 min-w-0">
                   <button
                     type="button"
-                    onClick={() => setActiveTabId(tab.doc.id)}
-                    className="inline-flex items-center gap-1.5 truncate"
+                    onClick={() => {
+                      setSection("documents");
+                      setActiveTabId(null);
+                    }}
+                    className="flex items-center gap-2.5 text-left group shrink-0"
+                    aria-label="하나복오피스 홈으로 이동"
                   >
-                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeClass(tab.doc.doc_type)}`}>
-                      {tab.doc.doc_type}
-                    </span>
-                    <span className="truncate">{tab.doc.title}</span>
-                    <span className="text-[10px] text-slate-400">v{tab.doc.version}</span>
+                    {/* 하나님나라복음 DNA NETWORK 공식 로고 */}
+                    <img
+                      src={hanabokLogoMark}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-[30px] w-auto object-contain shrink-0"
+                    />
+                    <div className="leading-tight">
+                      <div className="text-[15px] font-bold text-[#1b3c73] tracking-tight group-hover:text-[#21579a] transition-colors">
+                        하나복오피스
+                      </div>
+                      <div className="text-[9px] font-medium tracking-[0.14em] text-[#7a7768] uppercase">
+                        DNA NETWORK OFFICE
+                      </div>
+                    </div>
+                  </button>
+
+                  <nav aria-label="오피스 주 메뉴" className="flex items-center gap-1 sm:gap-2 text-[13px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSection("documents");
+                        setActiveTabId(null);
+                      }}
+                      className={`px-3 py-1.5 font-semibold border-b-2 transition-colors ${
+                        section === "documents" && activeTabId === null
+                          ? "border-[#1b3c73] text-[#1b3c73]"
+                          : "border-transparent text-[#4b4940] hover:text-[#1b3c73]"
+                      }`}
+                    >
+                      문서함
+                    </button>
+                    {templatesApi && (
+                      <button
+                        type="button"
+                        onClick={() => setSection("templates")}
+                        className={`px-3 py-1.5 font-semibold border-b-2 inline-flex items-center gap-1.5 transition-colors ${
+                          section === "templates"
+                            ? "border-[#1b3c73] text-[#1b3c73]"
+                            : "border-transparent text-[#4b4940] hover:text-[#1b3c73]"
+                        }`}
+                      >
+                        <LayoutTemplate className="w-3.5 h-3.5" />
+                        템플릿 · 바인딩
+                      </button>
+                    )}
+                    <span className="hidden md:inline text-[#d8d6cc] mx-1">|</span>
+                    <button
+                      type="button"
+                      onClick={() => openCreateModal("HWPX")}
+                      className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#1b3c73] transition-colors"
+                    >
+                      한글
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openCreateModal("DOCX")}
+                      className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#21579a] transition-colors"
+                    >
+                      워드
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openCreateModal("XLSX")}
+                      className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#2e8b6e] transition-colors"
+                    >
+                      엑셀
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openCreateModal("PPTX")}
+                      className="hidden md:inline-flex px-2.5 py-1.5 font-medium text-[#4b4940] hover:text-[#c9565b] transition-colors"
+                    >
+                      PPT
+                    </button>
+                  </nav>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => uploadInputRef.current?.click()}
+                    className="px-3.5 py-2 rounded-[3px] border border-[#d6d4ca] bg-white hover:bg-[#f7f6f2] text-[#3a3830] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    로컬 파일 열기
                   </button>
                   <button
                     type="button"
-                    onClick={() => void handleOpenHistory(tab.doc)}
-                    title="버전 기록 조회 및 복원"
-                    aria-label="버전 기록"
-                    className="p-0.5 rounded hover:bg-slate-200 text-slate-500"
+                    onClick={() => openCreateModal("DOCX")}
+                    className="px-4 py-2 rounded-[3px] bg-[#1b3c73] hover:bg-[#142d57] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
                   >
-                    <History className="w-3 h-3" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleReloadLatest(tab.doc.id)}
-                    title="최신 버전 다시 불러오기"
-                    className="p-0.5 rounded hover:bg-slate-200 text-slate-400 hover:text-slate-700"
-                  >
-                    <RefreshCw className="w-3 h-3" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleCloseTab(tab.doc.id)}
-                    aria-label={`${tab.doc.title} 탭 닫기`}
-                    className="p-0.5 rounded hover:bg-slate-200 text-slate-400 hover:text-slate-700"
-                  >
-                    <X className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
+                    새 문서 만들기
                   </button>
                 </div>
-              );
-            })}
-          </div>
-        )}
+              </div>
+
+              {/* 열린 문서 멀티 탭 바 (문서함 보기 상태에서 열린 탭이 있을 때) */}
+              {section === "documents" && openTabs.length > 0 && (
+                <div className="bg-[#efeee8] border-b border-[#e0dfd7] px-3 pt-1.5 flex items-center gap-1 overflow-x-auto shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTabId(null)}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-t-[4px] border border-b-0 inline-flex items-center gap-1.5 shrink-0 transition-colors ${
+                      activeTabId === null
+                        ? "bg-white border-[#dfddd4] text-[#1b3c73]"
+                        : "bg-[#e6e4dc] border-transparent text-[#56533e] hover:text-[#1b3c73]"
+                    }`}
+                  >
+                    <FolderOpen className="w-3.5 h-3.5" />
+                    문서 목록
+                  </button>
+                  {openTabs.map((tab) => {
+                    const active = tab.doc.id === activeTabId;
+                    return (
+                      <div
+                        key={tab.doc.id}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-t-[4px] border border-b-0 shrink-0 max-w-56 transition-colors ${
+                          active
+                            ? "bg-white border-[#dfddd4] text-[#1b3c73] font-semibold"
+                            : "bg-[#e6e4dc] border-transparent text-[#56533e] hover:bg-[#dedcd2]"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActiveTabId(tab.doc.id)}
+                          className="inline-flex items-center gap-1.5 truncate"
+                        >
+                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeClass(tab.doc.doc_type)}`}>
+                            {tab.doc.doc_type}
+                          </span>
+                          <span className="truncate">{tab.doc.title}</span>
+                          <span className="text-[10px] text-slate-400">v{tab.doc.version}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleOpenHistory(tab.doc)}
+                          title="버전 기록 조회 및 복원"
+                          aria-label="버전 기록"
+                          className="p-0.5 rounded hover:bg-slate-200 text-slate-500"
+                        >
+                          <History className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleReloadLatest(tab.doc.id)}
+                          title="최신 버전 다시 불러오기"
+                          className="p-0.5 rounded hover:bg-slate-200 text-slate-400 hover:text-slate-700"
+                        >
+                          <RefreshCw className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCloseTab(tab.doc.id)}
+                          aria-label={`${tab.doc.title} 탭 닫기`}
+                          className="p-0.5 rounded hover:bg-slate-200 text-slate-400 hover:text-slate-700"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
 
         {/* 본문 영역 */}
         <div
@@ -1605,6 +1711,7 @@ export function HanabokOfficeWorkspace({
           />
         )}
       </div>
+      </WorkspaceChromeContext.Provider>
     </OfficeStorage.Provider>
   );
 }
