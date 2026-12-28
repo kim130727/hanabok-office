@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./verification",
-  testMatch: ["ribbon.visual.spec.mjs", "xlsx-scroll.spec.mjs"],
+  testMatch: ["ribbon.visual.spec.mjs", "xlsx-scroll.spec.mjs", "ooxml-open.spec.mjs"],
   workers: 1,
   timeout: 60000,
   expect: { timeout: 20000, toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled" } },

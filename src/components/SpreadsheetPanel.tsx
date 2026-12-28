@@ -194,7 +194,10 @@ export default function SpreadsheetPanel({
           const out = await wb.xlsx.writeBuffer();
           bytes = new Uint8Array(out);
         } else {
-          bytes = new Uint8Array(buffer);
+          if (cancelled) return;
+          const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
+          if (cancelled) return;
+          bytes = validateOfficeOpen(buffer, "xlsx");
         }
 
         if (!cancelled) {

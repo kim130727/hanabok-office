@@ -4,7 +4,7 @@
   "priority": "P0",
   "status": "unit-tested",
   "capability": "adapter",
-  "scope": "OOXML 검증 도구에서 동일 엔트리 중복 거부",
+  "scope": "웹·데스크톱의 기존 문서 열기 및 OOXML 검증 도구에서 동일 엔트리 중복 거부",
   "out_of_scope": [
     "ZIP64 4GB 초과 아카이브"
   ],
@@ -31,7 +31,8 @@
     "동일 엔트리 중복 거부"
   ],
   "ensure": [
-    "오류 시 원본을 수정하지 않고 ZIP_DUPLICATE 진단"
+    "오류 시 원본을 수정하지 않고 ZIP_DUPLICATE 진단",
+    "검사 실패 시 편집기에 원본 바이트를 전달하지 않음"
   ],
   "failures": {
     "invalid_input": "ZIP_DUPLICATE"
@@ -53,10 +54,13 @@
     "engineVersion": "@hanabok/office@0.1.0",
     "referenceOfficeBuild": null,
     "hanabokFiles": [
-      "verification/ooxml-inspector.mjs"
+      "verification/ooxml-inspector.mjs",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/adapters/office/validateOfficeOpen.ts"
     ],
     "testFiles": [
-      "tests/compatibility-verification.test.mjs"
+      "tests/compatibility-verification.test.mjs",
+      "verification/ooxml-open.spec.mjs"
     ]
   }
 }

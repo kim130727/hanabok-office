@@ -1,3 +1,4 @@
+import { zipSync } from "fflate";
 import CRC32 from "crc-32";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -86,6 +87,19 @@ test("CORE-101~107 ZIP names, integrity and independent limits", () => {
   assert.equal(readZipEntries(zip, { maxEntries: 2, maxTotalUncompressedBytes: 6, maxCompressionRatio: 1 }).entries.size, 2);
   zip[zip.indexOf("xyz")] ^= 1;
   assert.throws(() => inspectOoxmlPackage(zip), /ZIP_CRC: b.bin/);
+});
+
+test("CORE-104 bounded streaming checks actual output and Uint8Array offsets", () => {
+  const data = Uint8Array.from({ length: 512 * 1024 }, (_, i) => (i * i + (i >>> 8)) % 251);
+  const archive = zipSync({ "media.bin": data });
+  const padded = new Uint8Array(archive.length + 16);
+  padded.set(archive, 8);
+  const bytes = padded.subarray(8, 8 + archive.length);
+  assert.deepEqual(readZipEntries(bytes).readEntryBytes("media.bin"), Buffer.from(data));
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const directory = view.getUint32(bytes.length - 6, true);
+  view.setUint32(directory + 24, 32, true);
+  assert.throws(() => readZipEntries(bytes).readEntryBytes("media.bin"), /ZIP_BOMB_GUARD/);
 });
 
 test("CORE-108~110 OPC relative targets, scoped IDs and required content types", () => {

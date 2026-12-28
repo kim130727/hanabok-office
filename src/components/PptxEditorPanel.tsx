@@ -429,7 +429,10 @@ export default function PptxEditorPanel({
           });
           bytes = (await pptx.write({ outputType: "uint8array" })) as Uint8Array;
         } else {
-          bytes = new Uint8Array(buffer);
+          if (cancelled) return;
+          const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
+          if (cancelled) return;
+          bytes = validateOfficeOpen(buffer, "pptx");
         }
 
         if (!cancelled) {

@@ -12131,9 +12131,10 @@
       "evidence": {
         "sdkCommands": [],
         "hanabokFiles": [
-          "verification/ooxml-inspector.mjs"
+          "src/adapters/office/ooxmlPackage.js",
+          "src/adapters/office/validateOfficeOpen.ts"
         ],
-        "notes": "검증 도구의 ZIP·OPC 경계 검사. 편집기 열기 및 기준 Office 검증 제외"
+        "notes": "웹·데스크톱 기존 문서 열기와 검증 도구의 ZIP·OPC 검사. 기준 Office 미검증"
       },
       "featureCount": 10,
       "featureIds": [

@@ -184,7 +184,10 @@ export default function DocxEditorPanel({
           const blob = await Packer.toBlob(blank);
           bytes = new Uint8Array(await blob.arrayBuffer());
         } else {
-          bytes = new Uint8Array(buffer);
+          if (cancelled) return;
+          const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
+          if (cancelled) return;
+          bytes = validateOfficeOpen(buffer, "docx");
         }
 
         if (!cancelled) {
