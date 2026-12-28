@@ -115,6 +115,7 @@ export function createStorageFromPort(
         ...currentDoc,
         version: saved.version,
         remote_etag: saved.etag,
+        content_sha256: saved.sha256 ?? "",
         file_size: bytes.byteLength,
         updated_at: new Date().toISOString(),
       };

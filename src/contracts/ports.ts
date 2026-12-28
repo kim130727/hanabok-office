@@ -46,5 +46,5 @@ export interface PaymentsPort {
 // The host maps its own numeric document ID or a local file handle to this session.
 export interface OfficeFilePort {
   read(): Promise<{ buffer: ArrayBuffer; etag: string }>;
-  save(bytes: Uint8Array, expectedEtag: string): Promise<{ version: number; etag: string }>;
+  save(bytes: Uint8Array, expectedEtag: string): Promise<{ version: number; etag: string; sha256?: string }>;
 }

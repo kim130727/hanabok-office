@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { FolderOpen, FilePlus2 } from "lucide-react";
 import "./style.css";
 import { OfficeStorage, createStorageFromPort } from "../../src/adapters/office/storage";
-import type { OfficeFilePort } from "../../src/contracts/ports";
+import { createMemoryOfficeFilePort } from "../../src/adapters/office/saveIntegrity";
 import type { OfficeDocType, OfficeDocumentItem } from "../../src/types/office";
 
 const DocxEditorPanel = lazy(() => import("../../src/components/DocxEditorPanel"));
@@ -55,23 +55,6 @@ function makeLocalDoc(title: string, docType: OfficeDocType, size: number): Offi
   };
 }
 
-function createLocalMemoryPort(initialBytes: Uint8Array): OfficeFilePort {
-  let data = new Uint8Array(initialBytes);
-  let version = 1;
-  return {
-    async read() {
-      return { buffer: data.slice().buffer, etag: String(version) };
-    },
-    async save(bytes, expectedEtag) {
-      if (expectedEtag && expectedEtag !== String(version)) {
-        throw new Error("파일이 외부에서 변경되었습니다 (CONFLICT). 다른 이름으로 저장하세요.");
-      }
-      data = new Uint8Array(bytes);
-      version += 1;
-      return { version, etag: String(version) };
-    },
-  };
-}
 
 function DesktopApp() {
   const [session, setSession] = useState<{
@@ -93,7 +76,7 @@ function DesktopApp() {
     setError("");
     const title = dot > 0 ? name.slice(0, dot) : name;
     const doc = makeLocalDoc(title, docType, bytes.byteLength);
-    const port = createLocalMemoryPort(bytes);
+    const port = createMemoryOfficeFilePort(bytes);
     const storage = createStorageFromPort(doc, port);
     const textContent = ["HTML", "MD", "TXT"].includes(docType)
       ? new TextDecoder().decode(bytes)

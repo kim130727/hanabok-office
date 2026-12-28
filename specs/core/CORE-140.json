@@ -1,0 +1,67 @@
+{
+  "id": "CORE-140",
+  "title": "최신 버전 확인",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "Firestore 데모 어댑터에서 저장 직전 updateTime 조건으로 동시 수정 충돌 차단",
+  "out_of_scope": [
+    "운영 호스트의 영구 저장 보장",
+    "실제 Firebase 서비스 인증"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/commit",
+      "clause": "Firestore REST v1 Commit / Write.currentDocument"
+    }
+  ],
+  "input": {
+    "document": "UTF-8 text or binary",
+    "version": "expected ETag"
+  },
+  "require": [
+    "Web Crypto SHA-256",
+    "Firestore commit 및 updateTime"
+  ],
+  "behavior": [
+    "저장 직전 updateTime 조건으로 동시 수정 충돌 차단"
+  ],
+  "ensure": [
+    "검증 실패를 저장 성공으로 보고하지 않음"
+  ],
+  "failures": {
+    "conflict": "CONFLICT",
+    "integrity": "무결성 오류 시 본문 반환 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "모의 Firestore 저장·재조회"
+  },
+  "tests": [
+    "CORE-131~140"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "demo/adapters/firebaseOfficeAdapter.ts",
+      "src/adapters/office/saveIntegrity.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs"
+    ]
+  }
+}

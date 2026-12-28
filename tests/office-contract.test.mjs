@@ -57,6 +57,22 @@ test("office demo keeps a private byte copy and rejects a stale save", async () 
   assert.deepEqual(new Uint8Array((await file.read()).buffer), Uint8Array.of(2));
 });
 
+test("CORE-131~140 memory snapshots verify hashes and serialize concurrent writes", async () => {
+  const file = createOfficeDemo(Uint8Array.of(0));
+  const bytes = new TextEncoder().encode("abc");
+  const saved = await Promise.all([file.save(bytes, "1"), file.save(bytes, "1")]);
+  assert.deepEqual(saved[0], saved[1]);
+  assert.equal(saved[0].version, 2);
+  assert.equal(saved[0].sha256, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  const attempts = await Promise.allSettled([file.save(Uint8Array.of(1), "2"), file.save(Uint8Array.of(2), "2")]);
+  assert.equal(attempts.filter(a => a.status === "fulfilled").length, 1);
+  assert.equal((await file.read()).etag, "3");
+  const drafts = createMemoryDraftStore();
+  await drafts.saveDraft({docId: 1, content: "new", synced: false});
+  await drafts.markSynced(1, "v2", "old");
+  assert.equal((await drafts.getDraft(1)).synced, false);
+});
+
 test("hostHttpAdapter sends X-Expected-ETag and surfaces 409 CONFLICT as OfficeHttpError", async () => {
   const captured = [];
   const fakeFetch = async (url, init = {}) => {
@@ -114,6 +130,8 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
 
   const store = new Map(); // Firestore path -> document
   const authHeadersSeen = [];
+  let commits = 0;
+  let fault = "";
 
   const fakeFetch = async (url, init = {}) => {
     const u = String(url);
@@ -149,6 +167,26 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
       });
     }
 
+    if (u.includes("/documents:commit") && method === "POST") {
+      const { writes } = JSON.parse(init.body);
+      const staged = new Map(store);
+      const updateTime = new Date(++commits * 1000).toISOString();
+      for (const [i, write] of writes.entries()) {
+        const path = (write.update?.name ?? write.delete).split("/documents/")[1];
+        if (i === 1 && fault === "interrupt") return new Response(null, { status: 503 });
+        const pre = write.currentDocument;
+        if (pre && ((pre.exists === false && store.has(path)) ||
+            (pre.updateTime && (fault === "race" || store.get(path)?.updateTime !== pre.updateTime)))) {
+          return Response.json({ error: { status: "FAILED_PRECONDITION" } }, { status: 400 });
+        }
+        if (write.delete) staged.delete(path);
+        else staged.set(path, { ...write.update, updateTime });
+      }
+      store.clear();
+      for (const [key, value] of staged) store.set(key, value);
+      if (fault === "lost-response") throw new Error("lost response");
+      return Response.json({ commitTime: updateTime });
+    }
     const pathPart = u.split("/documents/")[1].split("?")[0];
     if (method === "PATCH") {
       const body = JSON.parse(init.body);
@@ -161,6 +199,11 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
     }
     if (method === "GET") {
       if (store.has(pathPart)) {
+        if (fault === "corrupt-read" && pathPart.endsWith("/chunks/0")) {
+          const damaged = structuredClone(store.get(pathPart));
+          damaged.fields.sha256.stringValue = "damaged";
+          return Response.json(damaged);
+        }
         return new Response(JSON.stringify(store.get(pathPart)), { status: 200 });
       }
       // 컬렉션 목록 조회
@@ -240,6 +283,64 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
   const loaded = await api.getDocumentBytes(docxDoc.id);
   assert.deepEqual(new Uint8Array(loaded.buffer), payloadBytes);
 
+  // CORE-131~140: hashes, ordering, rollback, stale version, ambiguous acknowledgement.
+  const key = "hanabok_office_documents/" + docxDoc.id;
+  const first = key + "/chunks/0";
+  const firstDoc = structuredClone(store.get(first));
+  const meta = store.get(key).fields;
+  assert.match(savedBin.content_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(meta.commit_marker.stringValue, "2:" + meta.chunk_count.integerValue + ":" + savedBin.content_sha256);
+  for (const [field, value, code] of [
+    ["index", {integerValue:"1"}, "CHUNK_ORDER"],
+    ["version", {integerValue:"1"}, "CHUNK_VERSION"],
+    ["sha256", {stringValue:"wrong"}, "CHUNK_HASH"],
+    ["byte_length", {integerValue:"0"}, "CHUNK_LENGTH"],
+  ]) {
+    store.get(first).fields[field] = value;
+    await assert.rejects(api.getDocumentBytes(docxDoc.id), e => e.code === code);
+    store.set(first, structuredClone(firstDoc));
+  }
+  store.delete(first);
+  await assert.rejects(api.getDocumentBytes(docxDoc.id), e => e.code === "CHUNK_MISSING");
+  store.set(first, firstDoc);
+  const checksum = meta.content_sha256.stringValue;
+  const marker = meta.commit_marker.stringValue;
+  meta.content_sha256.stringValue = "0".repeat(64);
+  await assert.rejects(api.getDocumentBytes(docxDoc.id), e => e.code === "COMMIT_MARKER");
+  meta.commit_marker.stringValue = marker.replace(checksum, meta.content_sha256.stringValue);
+  await assert.rejects(api.getDocumentBytes(docxDoc.id), e => e.code === "FILE_HASH");
+  meta.content_sha256.stringValue = checksum;
+  meta.commit_marker.stringValue = marker;
+  const snapshot = structuredClone(store);
+  for (const mode of ["interrupt", "race"]) {
+    fault = mode;
+    await assert.rejects(api.saveDocumentBytes(docxDoc.id, Uint8Array.of(1, 2), {expectedEtag:"v2"}),
+      e => mode === "race" ? e.code === "CONFLICT" : e.status === 503);
+    assert.deepEqual(store, snapshot);
+    assert.equal((await draftStore.getDraft(docxDoc.id)).synced, false);
+  }
+  fault = "lost-response";
+  const next = Uint8Array.of(4, 5, 6);
+  await assert.rejects(api.saveDocumentBytes(docxDoc.id, next, {expectedEtag:"v2"}), /lost response/);
+  const attempts = commits;
+  fault = "";
+  const replay = await api.saveDocumentBytes(docxDoc.id, next, {expectedEtag:"v2"});
+  assert.equal(replay.document.version, 3);
+  assert.equal(commits, attempts);
+  assert.equal((await draftStore.getDraft(docxDoc.id)).synced, true);
+  assert.deepEqual(new Uint8Array((await api.getDocumentBytes(docxDoc.id)).buffer), next);
+
+  fault = "corrupt-read";
+  await assert.rejects(api.updateDocument(created.id, {content:"검증용",expected_etag:"v2"}), e => e.code === "CHUNK_HASH");
+  assert.equal((await draftStore.getDraft(created.id)).synced, false);
+  fault = "";
+  const confirmed = await api.updateDocument(created.id, {content:"검증용",expected_etag:"v2"});
+  assert.equal(confirmed.document.version, 3);
+  assert.equal((await draftStore.getDraft(created.id)).synced, true);
+  const renamed = await api.updateDocument(created.id, {title:"제목만 변경", expected_etag:"v3"});
+  assert.equal(renamed.document.content_sha256, confirmed.document.content_sha256);
+  assert.equal((await api.getDocument(created.id)).text_content, "검증용");
+
   // 목록 조회 시 생성한 문서들이 모두 반환되는지 검증
   const listed = await api.listDocuments();
   assert.equal(listed.documents.length, 2);
@@ -267,6 +368,23 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
     api.saveDocumentBytes(docxDoc.id, Uint8Array.of(9), { expectedEtag: "v1" }),
     (err) => err.status === 409 && err.code === "CONFLICT",
   );
+
+  // Legacy chunks retain their old shape until the next successful content commit.
+  const legacyKey = "hanabok_office_documents/" + created.id;
+  const legacy = store.get(legacyKey);
+  delete legacy.fields.commit_marker;
+  delete legacy.fields.content_sha256;
+  for (let i = 0; i < Number(legacy.fields.chunk_count.integerValue); i++) {
+    delete store.get(legacyKey + "/chunks/" + i).fields.sha256;
+  }
+  assert.equal((await api.getDocument(created.id)).text_content, "검증용");
+  const previousTime = legacy.updateTime;
+  delete legacy.updateTime;
+  await assert.rejects(api.updateDocument(created.id, {title:"충돌"}), e => e.code === "MISSING_UPDATE_TIME");
+  legacy.updateTime = previousTime;
+  const upgraded = await api.updateDocument(created.id, {content:"새 본문", expected_etag:"v3"});
+  assert.match(upgraded.document.content_sha256, /^[0-9a-f]{64}$/);
+  assert.equal((await api.getDocument(created.id)).text_content, "새 본문");
 
   // 4) 삭제 시 청크 및 임시 저장본 함께 제거 검증
   await api.deleteDocument(created.id);

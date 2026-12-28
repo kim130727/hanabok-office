@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 540,
+      "adapter": 550,
       "extend-engine": 20,
-      "unknown": 1970,
+      "unknown": 1960,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1970,
+      "proposed": 1960,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 20
+      "unit-tested": 30
     }
   },
   "groups": [
@@ -12256,19 +12256,22 @@
       ],
       "ooxmlHints": "OfficeFilePort; 원자적 저장 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/saveIntegrity.ts",
+          "demo/adapters/firebaseOfficeAdapter.ts"
+        ],
+        "notes": "메모리 포트 무결성 및 모의 Firestore 원자적 저장 검증. 운영 호스트 미검증"
       },
       "featureCount": 10,
       "featureIds": [

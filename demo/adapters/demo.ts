@@ -1,5 +1,5 @@
 // Memory-only demo. Never include this module in a product's published exports.
-import type { LinkReviewPort, LinkState, MembersPort, MyMember, OfficeFilePort, Payable, PaymentsPort } from "../../src/contracts/ports";
+import type { LinkReviewPort, LinkState, MembersPort, MyMember, Payable, PaymentsPort } from "../../src/contracts/ports";
 
 export function createMembersDemo() {
   let member: MyMember = {
@@ -67,16 +67,4 @@ export function createPaymentsDemo(): PaymentsPort {
   };
 }
 
-export function createOfficeDemo(initial: Uint8Array): OfficeFilePort {
-  let data = new Uint8Array(initial);
-  let version = 1;
-  return {
-    async read() { return { buffer: data.slice().buffer, etag: String(version) }; },
-    async save(bytes, expectedEtag) {
-      if (expectedEtag !== String(version)) throw new Error("CONFLICT");
-      data = new Uint8Array(bytes);
-      version++;
-      return { version, etag: String(version) };
-    },
-  };
-}
+export { createMemoryOfficeFilePort as createOfficeDemo } from "../../src/adapters/office/saveIntegrity";

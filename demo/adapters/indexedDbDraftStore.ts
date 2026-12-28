@@ -24,7 +24,7 @@ export interface DraftStore {
   saveDraft(record: DraftRecord): Promise<void>;
   getDraft(docId: number): Promise<DraftRecord | null>;
   listDrafts(options?: { unsyncedOnly?: boolean }): Promise<DraftRecord[]>;
-  markSynced(docId: number, etag: string): Promise<void>;
+  markSynced(docId: number, etag: string, expectedContent?: string): Promise<void>;
   deleteDraft(docId: number): Promise<void>;
   clearAll(): Promise<void>;
 }
@@ -48,9 +48,9 @@ export function createMemoryDraftStore(): DraftStore {
       const filtered = options.unsyncedOnly ? all.filter((r) => !r.synced) : all;
       return filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     },
-    async markSynced(docId, etag) {
+    async markSynced(docId, etag, expectedContent) {
       const existing = map.get(docId);
-      if (existing) {
+      if (existing && (expectedContent === undefined || existing.content === expectedContent)) {
         map.set(docId, {
           ...existing,
           baseEtag: etag,
@@ -141,16 +141,21 @@ export function createIndexedDbDraftStore(dbName = DEFAULT_DB_NAME): DraftStore 
       return filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     },
 
-    async markSynced(docId, etag) {
+    async markSynced(docId, etag, expectedContent) {
       const db = await getDb();
-      if (!db) return fallback.markSynced(docId, etag);
-      const existing = await this.getDraft(docId);
-      if (!existing) return;
-      await this.saveDraft({
-        ...existing,
-        baseEtag: etag,
-        synced: true,
-        updatedAt: new Date().toISOString(),
+      if (!db) return fallback.markSynced(docId, etag, expectedContent);
+      // Compare and acknowledge in one transaction so a newer draft stays unsynced.
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(tx.error ?? new Error("초안 동기화 실패"));
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get(docId);
+        req.onsuccess = () => {
+          const existing = req.result as DraftRecord | undefined;
+          if (!existing || (expectedContent !== undefined && existing.content !== expectedContent)) return;
+          store.put({ ...existing, baseEtag: etag, synced: true, updatedAt: new Date().toISOString() });
+        };
       });
     },
 

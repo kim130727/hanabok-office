@@ -381,11 +381,12 @@ export function createMockOfficeInstance(): MockOfficeInstance {
               ...entry.meta,
               version: saved.version,
               remote_etag: saved.etag,
+              content_sha256: saved.sha256 ?? "",
               file_size: bytes.byteLength,
               updated_at: new Date().toISOString(),
             };
           } catch (err) {
-            if (err instanceof Error && err.message === "CONFLICT") {
+            if (err instanceof Error && err.message.startsWith("CONFLICT")) {
               throw new Error(
                 "버전 충돌(409 CONFLICT): 다른 사용자가 먼저 저장했습니다. 편집본을 보관한 뒤 상단 새로고침으로 최신본을 확인하세요.",
               );
@@ -475,12 +476,12 @@ export function createMockOfficeInstance(): MockOfficeInstance {
             version: saved.version,
             remote_etag: saved.etag,
             file_size: bytes.byteLength,
-            content_sha256: `demo-sha-${id}-v${saved.version}`,
+            content_sha256: saved.sha256 ?? "",
             updated_at: new Date().toISOString(),
           };
           return { document: { ...entry.meta } };
         } catch (err) {
-          if (err instanceof Error && err.message === "CONFLICT") {
+          if (err instanceof Error && err.message.startsWith("CONFLICT")) {
             throw new Error(
               "버전 충돌(409 CONFLICT): 다른 사용자가 문서를 먼저 저장했습니다. 현재 편집본을 사본으로 다운로드한 뒤 최신본을 다시 불러오세요.",
             );
@@ -655,6 +656,7 @@ export function createMockOfficeInstance(): MockOfficeInstance {
       ...entry.meta,
       version: saved.version,
       remote_etag: saved.etag,
+      content_sha256: saved.sha256 ?? "",
       updated_at: new Date().toISOString(),
     };
     return { ...entry.meta };

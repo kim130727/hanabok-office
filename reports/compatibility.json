@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 158,
-  "implementationRate": 31.3,
+  "contractCount": 168,
+  "implementationRate": 31.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 940,
+    "implemented": 950,
     "roundtripTested": 920,
-    "unitTested": 20,
+    "unitTested": 30,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 540,
+    "adapter": 550,
     "extend-engine": 20,
-    "unknown": 1970,
+    "unknown": 1960,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1970,
+    "proposed": 1960,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 20
+    "unit-tested": 30
   },
   "contracts": [
     {
@@ -386,6 +386,86 @@
       "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-131",
+      "title": "저장 전 파일 해시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-132",
+      "title": "저장 후 파일 해시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-133",
+      "title": "청크 순서 검증",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-134",
+      "title": "청크 해시 검증",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-135",
+      "title": "청크 누락 탐지",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-136",
+      "title": "중간 저장 실패 롤백",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-137",
+      "title": "신규 버전 commit marker",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-138",
+      "title": "부분 업로드 정리",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-139",
+      "title": "중복 요청 idempotency",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-140",
+      "title": "최신 버전 확인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
       "verified": false
     },
     {
