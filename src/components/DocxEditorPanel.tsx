@@ -1,3 +1,4 @@
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
@@ -251,7 +252,7 @@ export default function DocxEditorPanel({
       const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.docx$/i, "")}.md`;
+      link.download = downloadName(doc.title.replace(/\.docx$/i, ""), "md");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       setStatsOpen(false);
@@ -269,7 +270,7 @@ export default function DocxEditorPanel({
       const url = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.docx$/i, "")}.txt`;
+      link.download = downloadName(doc.title.replace(/\.docx$/i, ""), "txt");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       setStatsOpen(false);

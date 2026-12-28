@@ -7,6 +7,7 @@
  *  - Macro / OLE detection (CORE-069)
  *  - Format root parts (DOCX / XLSX / PPTX)
  */
+import { safeLink, rasterPixels, totalPixels } from "./inputSafety.js";
 import { Inflate } from "fflate";
 import CRC32 from "crc-32";
 import { SaxesParser } from "saxes";
@@ -163,6 +164,26 @@ export function readZipEntries(input, overrides = {}) {
   return { entries, readEntryBytes };
 }
 
+function checkXml(text, name, errors) {
+  if (text.includes("\0") || /<!DOCTYPE\b|<!ENTITY\b/i.test(text)) {
+    errors.push("XML_SECURITY: Forbidden declaration or encoding in " + name);
+    return false;
+  }
+  let depth = 0;
+  const parser = new SaxesParser();
+  parser.on("opentag", () => {
+    if (++depth > 128) throw new Error("XML_DEPTH");
+  });
+  parser.on("closetag", () => depth--);
+  try {
+    parser.write(text).close();
+    return true;
+  } catch (error) {
+    errors.push((error.message === "XML_DEPTH" ? "XML_DEPTH" : "INVALID_XML") + ": " + name);
+    return false;
+  }
+}
+
 function parseMetadata(xml, name, errors) {
   const tags = [];
   const parser = new SaxesParser({ xmlns: true });
@@ -185,7 +206,7 @@ function parseMetadata(xml, name, errors) {
   return tags;
 }
 
-function checkContentTypes(tags, partNames, errors) {
+function checkContentTypes(tags, partNames, errors, types) {
   const defaults = new Map(), overrides = new Map();
   for (const { kind, attrs } of tags) {
     const isDefault = kind === "Default";
@@ -207,6 +228,7 @@ function checkContentTypes(tags, partNames, errors) {
     if (name.endsWith("/") || name === "[Content_Types].xml") continue;
     const ext = name.split("/").at(-1).split(".").pop().toLowerCase();
     const type = overrides.get("/" + name) ?? defaults.get(ext);
+    if (type) types.set(name, type.toLowerCase());
     const expected = required.has(name) ? "application/vnd.openxmlformats-officedocument." + required.get(name) + ".main+xml"
       : ext === "rels" ? "application/vnd.openxmlformats-package.relationships+xml" : null;
     if (!type || (expected && type !== expected)) errors.push("CONTENT_TYPE: Missing or invalid type for " + name);
@@ -235,15 +257,30 @@ export function inspectOoxmlPackage(input, expectedFormat) {
   if (!hasContentTypes) errors.push("Missing required OPC part: [Content_Types].xml");
   if (!hasRootRels) errors.push("Missing required OPC part: _rels/.rels");
 
-  // CORE-066: Basic XXE / DOCTYPE guard on XML parts
+  // Validate parts before passing them to an editor or an image decoder.
+  let pixels = totalPixels;
+  const relationParts = new Map();
+  const types = new Map();
+  const checkedImages = new Set();
+  if (hasContentTypes) {
+    const name = "[Content_Types].xml";
+    const manifest = decoder.decode(readEntryBytes(name));
+    if (checkXml(manifest, name, errors)) checkContentTypes(parseMetadata(manifest, name, errors), partNames, errors, types);
+  }
   for (const name of partNames) {
+    if (name === "[Content_Types].xml") continue;
     const bytes = readEntryBytes(name);
-    if (name.endsWith(".xml") || name.endsWith(".rels")) {
+    const type = types.get(name) ?? "";
+    if (/\.(xml|rels|vml|svg)$/i.test(name) || /[+/]xml$/.test(type)) {
       const text = decoder.decode(bytes);
-      if (name === "[Content_Types].xml") checkContentTypes(parseMetadata(text, name, errors), partNames, errors);
-      if (/<!DOCTYPE\b|<!ENTITY\b/i.test(text)) {
-        errors.push(`XML_SECURITY: Forbidden DOCTYPE/ENTITY declaration in "${name}"`);
-      }
+      if (!checkXml(text, name, errors)) continue;
+      if (/\.rels$/i.test(name)) relationParts.set(name, parseMetadata(text, name, errors));
+    }
+    if (/\.(png|jpe?g|gif|bmp)$/i.test(name) || type.startsWith("image/")) {
+      checkedImages.add(name);
+      const count = rasterPixels(bytes, name.slice(name.lastIndexOf(".")+1).toLowerCase());
+      if (!count || count > pixels) errors.push("IMAGE_LIMIT: " + name);
+      else pixels -= count;
     }
   }
 
@@ -258,11 +295,9 @@ export function inspectOoxmlPackage(input, expectedFormat) {
   const relationships = [];
   const danglingTargets = [];
   let totalRelationships = 0;
-  for (const name of partNames) {
-    if (!name.endsWith(".rels")) continue;
-    const xml = decoder.decode(readEntryBytes(name));
+  for (const [name, tags] of relationParts) {
     const ids = new Set();
-    for (const { kind, attrs } of parseMetadata(xml, name, errors)) {
+    for (const { kind, attrs } of tags) {
       if (kind !== "Relationship") continue;
       const rel = { id: attrs.Id, target: attrs.Target, targetMode: attrs.TargetMode };
       if (!rel.id?.trim() || ids.has(rel.id)) errors.push("REL_ID: Missing or duplicate ID in " + name);
@@ -273,10 +308,15 @@ export function inspectOoxmlPackage(input, expectedFormat) {
           ? rel.target : resolveRelTarget(name, rel.target) });
       if (rel.targetMode === "External") {
         securityFlags.externalRelationships.push({ relsPath: name, target: rel.target });
+        if (!/^http:\/\/(?:schemas\.openxmlformats\.org\/officeDocument\/2006|purl\.oclc\.org\/ooxml\/officeDocument)\/relationships\/hyperlink$/.test(attrs.Type) ||
+            !safeLink(rel.target)) errors.push("EXTERNAL_REL: " + name);
         continue;
       }
+      if ((rel.targetMode && rel.targetMode !== "Internal") || /^[a-z][a-z0-9+.-]*:|\\/i.test(rel.target))
+        errors.push("EXTERNAL_REL: " + name);
       if (rel.target?.startsWith("#")) continue;
       const resolved = resolveRelTarget(name, (rel.target ?? "").split("#")[0]);
+      if (attrs.Type?.endsWith("/image") && !checkedImages.has(resolved)) errors.push("IMAGE_LIMIT: " + name);
       if (!rel.target || rel.target.startsWith("//") || !entries.has(resolved) || resolved.endsWith("/")) {
         danglingTargets.push({ relsPath: name, target: rel.target, resolved });
         errors.push(`DANGLING_REL: "${name}" -> "${rel.target}" (resolved "${resolved}" not found)`);

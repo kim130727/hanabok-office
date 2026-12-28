@@ -1,3 +1,4 @@
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import { RhwpOfficeAdapter } from "../adapters/office/rhwpAdapter";
@@ -232,7 +233,7 @@ export default function HwpEditorPanel({
                 const ext = doc.doc_type === "HWP" ? "hwp" : "hwpx";
                 const link = document.createElement("a");
                 const url = URL.createObjectURL(new Blob([new Uint8Array(buffer)]));
-                link.download = doc.title.toLowerCase().endsWith(`.${ext}`) ? doc.title : `${doc.title}.${ext}`;
+                link.download = downloadName(doc.title, ext);
                 link.href = url;
                 link.click();
                 setTimeout(() => URL.revokeObjectURL(url), 30000);
@@ -245,7 +246,7 @@ export default function HwpEditorPanel({
           const bytes = await adapter.saveBytes(ext);
           const link = document.createElement("a");
           const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)]));
-          link.download = doc.title.toLowerCase().endsWith(`.${ext}`) ? doc.title : `${doc.title}.${ext}`;
+          link.download = downloadName(doc.title, ext);
           link.href = url;
           link.click();
           setTimeout(() => URL.revokeObjectURL(url), 30000);

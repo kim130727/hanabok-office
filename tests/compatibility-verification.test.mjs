@@ -1565,3 +1565,52 @@ test("CORE-111~120 round trip diagnoses losses without rejecting prefix or ID ch
   assert.match(compare(make(doc.replace("</w:document>", ext + "</w:document>"))).errors.join(), /EXT_URI_COLLISION/);
   assert.deepEqual(inspectMarkup('<root><extLst><ext uri="u"/></extLst><extLst><ext uri="u"/></extLst></root>').errors, []);
 });
+
+test("CORE-186~189 XML 구조·외부 관계·그림 크기를 편집기 로드 전에 검사한다", () => {
+  const types = '<Types><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  function inspect(body, rel = "", extra = {}) {
+    return inspectOoxmlPackage(buildStoredZip({
+      "[Content_Types].xml":types,
+      "_rels/.rels":'<Relationships><Relationship Id="a" Target="word/document.xml"/></Relationships>',
+      "word/document.xml":body,
+      "word/_rels/document.xml.rels":"<Relationships>"+rel+"</Relationships>",
+      ...extra,
+    }),"docx");
+  }
+  const link = '<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org/" TargetMode="External"/>';
+  assert.deepEqual(inspect("<doc/>",link).errors,[]);
+  assert.match(inspect("<doc/>",link.replace("hyperlink","image")).errors.join(),/EXTERNAL_REL/);
+  assert.match(inspect("<doc/>",link.replace("https://example.org/","file:local")).errors.join(),/EXTERNAL_REL/);
+  assert.match(inspect("<!DOCTYPE doc><doc/>").errors.join(),/XML_SECURITY/);
+  assert.match(inspect("<doc/>","",{"custom/other.XML":"<!DOCTYPE a><a/>"}).errors.join(),/XML_SECURITY/);
+  const tree = n=>"<a>".repeat(n)+"</a>".repeat(n);
+  assert.deepEqual(inspect(tree(128)).errors,[]);
+  assert.match(inspect(tree(129)).errors.join(),/XML_DEPTH/);
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=","base64");
+  assert.deepEqual(inspect("<doc/>","",{"word/media/small.png":png}).errors,[]);
+  png.writeUInt32BE(8193,16);
+  assert.match(inspect("<doc/>","",{"word/media/big.png":png}).errors.join(),/IMAGE_LIMIT/);
+});
+
+test("CORE-183~185·189~190 허용 링크·인라인 그림과 다운로드 이름 경계", async () => {
+  const {safeLink, inlineImagePixels, downloadName, rasterPixels} = await import("../src/adapters/office/inputSafety.js");
+  assert.equal(safeLink("https://example.org/문서"),true);
+  assert.equal(safeLink("mailto:test@example.org"),true);
+  for (const uri of ["javascript:void(0)","file:local","//example.org","data:text/plain,a"]) assert.equal(safeLink(uri),false);
+  const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+  assert.equal(inlineImagePixels("data:image/png;base64,"+png),1);
+  assert.equal(inlineImagePixels("data:image/jpeg;base64,"+png),0);
+  assert.equal(inlineImagePixels("data:image/svg+xml;base64,"+png),0);
+  assert.equal(inlineImagePixels("https://example.org/image.png"),0);
+  const data = Buffer.from(png,"base64");
+  data.writeUInt32BE(4096,16);
+  data.writeUInt32BE(4097,20);
+  assert.equal(rasterPixels(data,"png"),0);
+  assert.equal(downloadName("주보.DOCX","docx"),"주보.docx");
+  assert.equal(downloadName("CON. ","pdf"),"_CON.pdf");
+  assert.equal(downloadName("file","exe"),"file.bin");
+  assert.equal(downloadName("...","csv"),"document.csv");
+  assert.equal(downloadName("가","xlsx"),"가.xlsx");
+  assert.doesNotMatch(downloadName("../문서\\a:\u202e?.pptx","pptx"),/[\\/:?\u202e]/);
+  assert.ok(downloadName("한".repeat(300),"docx").length<=85);
+});

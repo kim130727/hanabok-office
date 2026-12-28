@@ -1,3 +1,4 @@
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -136,7 +137,7 @@ export default function SpreadsheetPanel({
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${doc.title.replace(/\.xlsx$/i, "")}.csv`;
+      link.download = downloadName(doc.title.replace(/\.xlsx$/i, ""), "csv");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       setMessage("CSV 내보내기 완료 (UTF-8 BOM)");

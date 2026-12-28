@@ -59,7 +59,13 @@ export async function validateOfficeOpen(buffer: ArrayBuffer, format: Format, si
   } catch (error) {
     signal.throwIfAborted();
     const code = error instanceof Error ? error.message.split(":")[0] : "";
-    const reason = code === "ZIP_BOMB_GUARD"
+    const reason = code === "EXTERNAL_REL"
+      ? "자동으로 불러올 수 없는 외부 연결이 있습니다."
+      : code === "XML_DEPTH" || code === "XML_SECURITY"
+      ? "허용하지 않는 XML 선언 또는 중첩 구조입니다."
+      : code === "IMAGE_LIMIT"
+      ? "그림 형식 또는 크기가 허용 범위를 벗어났습니다."
+      : code === "ZIP_BOMB_GUARD"
       ? "압축 해제 안전 한도를 초과했습니다."
       : code === "FORMAT_MISMATCH"
         ? "확장자와 실제 문서 형식이 다릅니다."

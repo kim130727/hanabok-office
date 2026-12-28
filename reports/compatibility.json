@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 208,
-  "implementationRate": 33,
+  "contractCount": 218,
+  "implementationRate": 33.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 990,
+    "implemented": 1000,
     "roundtripTested": 920,
-    "unitTested": 70,
+    "unitTested": 80,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 590,
+    "adapter": 600,
     "extend-engine": 20,
-    "unknown": 1920,
+    "unknown": 1910,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1920,
+    "proposed": 1910,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 70
+    "unit-tested": 80
   },
   "contracts": [
     {
@@ -783,6 +783,86 @@
     {
       "id": "CORE-180",
       "title": "권한 철회 시 저장 중단",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-181",
+      "title": "HTML 스크립트 제거",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-182",
+      "title": "HTML 이벤트 속성 제거",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-183",
+      "title": "javascript 링크 차단",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-184",
+      "title": "data URL 형식 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-185",
+      "title": "원격 그림 자동 다운로드 차단",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-186",
+      "title": "외부 OOXML 관계 확인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-187",
+      "title": "XML DTD 차단",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-188",
+      "title": "XML 과도 깊이 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-189",
+      "title": "이미지 디코딩 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-190",
+      "title": "파일 다운로드 이름 정규화",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

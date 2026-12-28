@@ -1,3 +1,4 @@
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useEffect, useState } from "react";
 import { Download, Loader2, X } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
@@ -74,7 +75,7 @@ export default function PdfPreviewPanel({
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={workspaceApi.getDownloadUrl?.(doc.id) || blobUrl || "#"}
-            download={workspaceApi.getDownloadUrl?.(doc.id) ? undefined : `${doc.title}.pdf`}
+            download={workspaceApi.getDownloadUrl?.(doc.id) ? undefined : downloadName(doc.title, "pdf")}
             className="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-xs font-medium inline-flex items-center gap-1"
           >
             <Download className="w-3.5 h-3.5" />

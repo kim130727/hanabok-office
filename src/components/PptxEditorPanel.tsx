@@ -1,3 +1,4 @@
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/pptx-i18n/ko";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -265,7 +266,7 @@ export default function PptxEditorPanel({
       const link = document.createElement("a");
       link.href = url;
       const suffix = pdfSlidesPerPage === 1 ? "" : `_유인물${pdfSlidesPerPage}장`;
-      link.download = `${doc.title.replace(/\.pptx$/i, "")}${suffix}.pdf`;
+      link.download = downloadName(`${doc.title.replace(/\.pptx$/i, "")}${suffix}`, "pdf");
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       setMessage(`PDF 내보내기 완료 (${total}장 · ${pdfSlidesPerPage}장/쪽)`);
@@ -604,7 +605,7 @@ export default function PptxEditorPanel({
                             const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
                             const link = document.createElement("a");
                             link.href = url;
-                            link.download = `${doc.title.replace(/\.pptx$/i, "")}_대본.md`;
+                            link.download = downloadName(`${doc.title.replace(/\.pptx$/i, "")}_대본`, "md");
                             link.click();
                             setTimeout(() => URL.revokeObjectURL(url), 15000);
                             setMessage("발표 대본(.md) 내보내기 완료");

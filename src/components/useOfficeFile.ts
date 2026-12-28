@@ -1,3 +1,4 @@
+import { downloadName } from "../adapters/office/inputSafety.js";
 import { checkOriginal, conflictReason, saveSeparate, type ConflictEvent } from "../adapters/office/versionConflict";
 import { fileSha256 } from "../adapters/office/saveIntegrity";
 import { matchesDraft, stageDraft, removeDraft, type RecoveryDraft } from "../adapters/office/recovery";
@@ -23,7 +24,7 @@ export interface UseOfficeFileShortcuts {
 function download(data: Binary, title: string, extension: string) {
   const link = document.createElement("a");
   const url = URL.createObjectURL(new Blob([new Uint8Array(data)]));
-  link.download = title.toLowerCase().endsWith("." + extension) ? title : title + "." + extension;
+  link.download = downloadName(title, extension);
   link.href = url;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
