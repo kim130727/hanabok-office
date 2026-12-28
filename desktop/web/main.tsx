@@ -1,4 +1,6 @@
-import { StrictMode, Suspense, lazy, useState, type ChangeEvent } from "react";
+import { changeFiles } from "../../src/adapters/office/fileLibrary";
+import { FileLibrary, useFileLibrary } from "../../src/components/FileLibrary";
+import { StrictMode, useRef, Suspense, lazy, useState, type ChangeEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { FolderOpen, FilePlus2 } from "lucide-react";
 import "./style.css";
@@ -56,16 +58,27 @@ function makeLocalDoc(title: string, docType: OfficeDocType, size: number): Offi
 }
 
 
-function DesktopApp() {
-  const [session, setSession] = useState<{
+type LocalSession = {
     doc: OfficeDocumentItem;
     storage: ReturnType<typeof createStorageFromPort>;
     textContent: string;
-  } | null>(null);
+};
+
+function DesktopApp() {
+  const [session,setSession] = useState<LocalSession|null>(null);
+  const [files,setFiles] = useState<LocalSession[]>([]);
+  const nextId = useRef(1);
+  const library = useFileLibrary();
+  const canEdit = new URLSearchParams(window.location.search).get("readonly") !== "1";
+  function open(item:LocalSession) {
+    setTextStatus("");
+    library.opened(item.doc.id);
+    setSession(item);
+  }
   const [textStatus, setTextStatus] = useState("");
   const [error, setError] = useState("");
 
-  const openLocalBytes = (name: string, bytes: Uint8Array) => {
+  const openLocalBytes = (name: string, bytes: Uint8Array, openNow=true) => {
     const dot = name.lastIndexOf(".");
     const ext = dot >= 0 ? name.slice(dot).toLowerCase() : "";
     const docType = EXT_MAP[ext];
@@ -76,20 +89,25 @@ function DesktopApp() {
     setError("");
     const title = dot > 0 ? name.slice(0, dot) : name;
     const doc = makeLocalDoc(title, docType, bytes.byteLength);
+    doc.id = nextId.current++;
     const port = createMemoryOfficeFilePort(bytes);
     const storage = createStorageFromPort(doc, port);
     storage.recoveryScope = "desktop-local";
     const textContent = ["HTML", "MD", "TXT"].includes(docType)
       ? new TextDecoder().decode(bytes)
       : "";
-    setSession({ doc, storage, textContent });
+    const item={doc,storage,textContent};
+    setFiles(prev=>[item,...prev]);
+    if (openNow) open(item);
   };
 
   const handleFileInput = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const selected=Array.from(e.target.files??[]);
     e.target.value = "";
-    if (!file) return;
-    openLocalBytes(file.name, new Uint8Array(await file.arrayBuffer()));
+    for (const file of selected) {
+      try { openLocalBytes(file.name,new Uint8Array(await file.arrayBuffer()),selected.length===1); }
+      catch { setError(file.name+" 파일을 읽을 수 없습니다."); }
+    }
   };
 
   const handleCreateBlank = (docType: OfficeDocType) => {
@@ -98,15 +116,15 @@ function DesktopApp() {
 
   if (!session) {
     return (
-      <div className="hanabok-office-root h-dvh flex flex-col items-center justify-center bg-slate-50 p-6">
-        <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 p-8 shadow-xs space-y-5 text-center">
+      <div className="hanabok-office-root h-dvh overflow-y-auto flex flex-col items-center bg-slate-50 p-4 sm:p-6">
+        <div className="max-w-lg w-full shrink-0 my-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5 text-center">
           <div>
             <span className="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 text-xs font-bold">
               하나복오피스 Desktop v{typeof __OFFICE_VERSION__ !== "undefined" ? __OFFICE_VERSION__ : "0.1.0"}
             </span>
             <h1 className="text-xl font-bold text-slate-900 mt-3">오프라인 로컬 문서 편집기</h1>
             <p className="text-xs text-slate-600 mt-1">
-              네트워크 없이 로컬 파일을 열어 편집하고 사본을 저장합니다.
+              파일 하나를 선택하면 바로 열리고, 여러 개를 선택하면 현재 창의 파일함에 추가됩니다.
             </p>
           </div>
 
@@ -121,7 +139,7 @@ function DesktopApp() {
               <FolderOpen className="w-4 h-4" />
               로컬 파일 열기 (.docx, .xlsx, .pptx, .hwpx, .pdf, .html, .md)
               <input
-                type="file"
+                type="file" multiple
                 accept=".docx,.xlsx,.pptx,.hwp,.hwpx,.pdf,.html,.md,.txt"
                 onChange={(e) => void handleFileInput(e)}
                 className="hidden"
@@ -143,12 +161,25 @@ function DesktopApp() {
             </div>
           </div>
         </div>
+        {files.length>0 && <div className="w-full max-w-4xl shrink-0 mt-5 p-4 bg-white border border-slate-200 rounded-xl">
+          <h2 className="font-bold">현재 창의 파일함</h2>
+          <p className="text-xs text-slate-600 my-3">창을 닫거나 새로고침하면 목록과 사본이 사라집니다. 디스크 원본은 변경되지 않습니다.</p>
+          <FileLibrary local library={library} readOnly={!canEdit} documents={files.map(item=>item.doc)}
+            onOpen={id=>{const item=files.find(f=>f.doc.id===id); if(item)open(item);}}
+            onTrash={async(op,ids)=>{
+              library.commit(s=>changeFiles(s,op,ids));
+              if(op==="purge") setFiles(prev=>prev.filter(item=>!ids.includes(item.doc.id)));
+              return ids.length+"건 처리";
+            }}/>
+        </div>}
       </div>
     );
   }
 
-  const close = () => setSession(null);
-  const canEdit = new URLSearchParams(window.location.search).get("readonly") !== "1";
+  const close = () => {
+    setFiles(prev=>prev.map(item=>item.doc.id===session.doc.id ? session : item));
+    setSession(null);
+  };
 
   return (
     <OfficeStorage.Provider value={session.storage}>

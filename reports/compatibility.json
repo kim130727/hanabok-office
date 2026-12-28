@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 218,
-  "implementationRate": 33.3,
+  "contractCount": 228,
+  "implementationRate": 33.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1000,
+    "implemented": 1010,
     "roundtripTested": 920,
-    "unitTested": 80,
+    "unitTested": 90,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 600,
+    "adapter": 610,
     "extend-engine": 20,
-    "unknown": 1910,
+    "unknown": 1900,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1910,
+    "proposed": 1900,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 80
+    "unit-tested": 90
   },
   "contracts": [
     {
@@ -863,6 +863,86 @@
     {
       "id": "CORE-190",
       "title": "파일 다운로드 이름 정규화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-191",
+      "title": "폴더 이름 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-192",
+      "title": "폴더 중첩 생성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-193",
+      "title": "폴더 순환 이동 거부",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-194",
+      "title": "폴더 삭제 확인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-195",
+      "title": "문서 폴더 다중 이동",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-196",
+      "title": "문서 다중 휴지통",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-197",
+      "title": "문서 다중 복원",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-198",
+      "title": "휴지통 영구삭제 확인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-199",
+      "title": "최근 목록 제거",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-200",
+      "title": "태그 메타데이터",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

@@ -50,6 +50,10 @@ export interface OfficeWorkspacePort extends OfficeStorageAdapter {
     },
   ): Promise<{ document: OfficeDocumentItem }>;
   deleteDocument(id: number): Promise<{ ok: boolean }>;
+  /** Implement all three when deleteDocument moves documents to host-managed trash. */
+  listTrash?(): Promise<{ documents: OfficeDocumentItem[] }>;
+  restoreDocument?(id: number): Promise<void>;
+  purgeDocument?(id: number): Promise<{ ok: boolean }>;
   uploadDocument(payload: {
     file: File;
     title?: string;

@@ -768,3 +768,51 @@ test("CORE-173~177 Firebase 갱신 중 로그아웃하면 지연 응답이 세�
   assert.equal(calls,1);
   assert.equal(auth.getCurrentUser(),null);
 });
+
+const library = await loadTs("../src/adapters/office/fileLibrary.ts");
+
+test("CORE-191~194 기존 분류 이전·중첩 이동·이름 변경·삭제",()=>{
+  let state=library.initialLibrary(["교육","재정"],{1:"교육"},{2:{trashedAt:"2026-12-28"}});
+  assert.equal(state.trash[2],"2026-12-28");
+  state=library.editFolder(state,"","주보","f1");
+  state=library.editFolder(state,"f1","교육부","f2");
+  assert.equal(library.folderPath(state.folders,"f3"),"재정 / 교육부 / 주보");
+  assert.equal(state.assigned[1],"f1");
+  assert.throws(()=>library.editFolder(state,"f2","재정","f3"),/하위/);
+  assert.throws(()=>library.editFolder(state,"f1","교육부","f1"),/자기/);
+  assert.throws(()=>library.editFolder(state,""," 주보 ","f1"),/같은/);
+  assert.throws(()=>library.editFolder(state,"","a/b",""),/경로/);
+  assert.throws(()=>library.removeFolder(state,"f1"),/하위/);
+  state=library.removeFolder(library.removeFolder(state,"f3"),"f1");
+  assert.equal(state.assigned[1],undefined);
+  assert.deepEqual(state.history[0].ids,[1]);
+  assert.equal(state.history[0].detail,"재정 / 교육부");
+});
+
+test("CORE-195~200 일괄 이동·휴지통 부분 실패·복원과 태그 보존",async()=>{
+  let state=library.initialLibrary(["교육"],{},{});
+  state=library.changeFiles(state,"move",[1,2],"f1");
+  state=library.changeFiles(state,"tag",[2]," 예배 , 공지 , 예배");
+  state=library.changeFiles(state,"trash",[1,2]);
+  const calls=[];
+  const result=await library.applyToFiles([1,2,1],async id=>{
+    calls.push(id);
+    if (id===2) throw new Error("권한 없음");
+  });
+  assert.deepEqual(calls,[1,2]);
+  assert.deepEqual(result.failed,[2]);
+  state=library.changeFiles(state,"purge",result.succeeded);
+  assert.equal(state.assigned[1],undefined);
+  assert.ok(state.trash[2]);
+  state=library.changeFiles(state,"restore",[2]);
+  assert.equal(state.assigned[2],"f1");
+  assert.deepEqual(state.tags[2],["예배","공지"]);
+  assert.throws(()=>library.changeFiles(state,"tag",[2],"a".repeat(31)),/30/);
+  state=library.changeFiles(state,"forget",[2]);
+  const documents=[{id:2,updated_at:"2026-12-28"}];
+  assert.deepEqual(library.recentDocuments(state,documents),[]);
+  assert.equal(state.assigned[2],"f1");
+  assert.equal(state.history[0].action,"최근 목록 제거");
+  state.recent[2]="2026-12-29";
+  assert.deepEqual(library.recentDocuments(state,documents),documents);
+});

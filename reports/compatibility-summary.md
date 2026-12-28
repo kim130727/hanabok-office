@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 218건
-- **기능 구현률 (참고 지표)**: 33.3% (1000 / 3000)
+- **상세 계약(Contract) 작성 수**: 228건
+- **기능 구현률 (참고 지표)**: 33.7% (1010 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1910 | 63.7% |
-| `adapter` | 600 | 20.0% |
+| `unknown` | 1900 | 63.3% |
+| `adapter` | 610 | 20.3% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1910 | 63.7% |
+| `proposed` | 1900 | 63.3% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 80 | 2.7% |
+| `unit-tested` | 90 | 3.0% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -145,6 +145,16 @@
 | `CORE-188` | XML 과도 깊이 제한 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-189` | 이미지 디코딩 제한 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-190` | 파일 다운로드 이름 정규화 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-191` | 폴더 이름 변경 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-192` | 폴더 중첩 생성 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-193` | 폴더 순환 이동 거부 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-194` | 폴더 삭제 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-195` | 문서 폴더 다중 이동 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-196` | 문서 다중 휴지통 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-197` | 문서 다중 복원 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-198` | 휴지통 영구삭제 확인 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-199` | 최근 목록 제거 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-200` | 태그 메타데이터 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

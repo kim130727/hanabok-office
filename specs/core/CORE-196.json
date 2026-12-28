@@ -1,0 +1,69 @@
+{
+  "id": "CORE-196",
+  "title": "문서 다중 휴지통",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "파일함 관리와 최근 변경 기록",
+  "out_of_scope": [
+    "Windows 디스크 원본 삭제",
+    "기기 간 태그·폴더 동기화"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "clause": "Modal dialog keyboard interaction"
+    }
+  ],
+  "input": {
+    "document": "OfficeDocumentItem",
+    "scope": "웹 계정 또는 Windows 로컬 창"
+  },
+  "require": [
+    "파일함 사용 권한"
+  ],
+  "behavior": [
+    "선택한 문서만 확인 후 휴지통 이동"
+  ],
+  "ensure": [
+    "문서 식별자와 파일함 변경 기록 유지"
+  ],
+  "failures": {
+    "invalid": "중복 이름·순환 이동·하위 폴더 삭제 거부",
+    "partial": "실패한 항목 유지"
+  },
+  "io": {
+    "formats": [
+      ".txt",
+      ".docx",
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "웹 파일함 새로고침 및 데스크톱 창 내부 이동·복원"
+  },
+  "tests": [
+    "CORE-191~200"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/fileLibrary.ts",
+      "src/components/FileLibrary.tsx",
+      "src/components/HanabokOfficeWorkspace.tsx",
+      "desktop/web/main.tsx"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs",
+      "verification/file-library.spec.mjs"
+    ]
+  }
+}
