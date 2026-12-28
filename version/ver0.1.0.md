@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-251~260 PDF 출력 상세)
+
+- **완료** — [슬라이드 PDF 출력과 인쇄](../docs/하나복오피스_슬라이드_PDF_출력과_인쇄.md)에 PPTX 제목·작성자·주제, 렌더링용 글꼴 임베딩 표시와 대체 기록, 용지·순서·배율·품질, 진행률과 취소를 추가했다. 생성한 PDF의 쪽 수와 크기를 검사한 뒤 다운로드를 제공한다. 설정 변경과 닫기 시 임시 URL을 해제한다. HWP/HWPX는 팝업 차단을 안내하고 미리보기에서 Ctrl+P로 인쇄한다.
+- **검증** — 타입 검사, npm test 121건, 패키지·데모·데스크톱 빌드 및 npm pack --dry-run 통과. 계약 288건, 릴리스 게이트 11건, 매핑 생성과 일치 검사 통과. 빌드에 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 2건 통과. Noto Sans KR을 불러올 수 없는 환경에서 김정철고딕으로 재시도했다. 잘못된 범위, 출력 취소, 역순 2장 유인물, 다운로드 후 Letter 용지·메타데이터, 이전 URL 해제를 확인했다. [웹](../verification/ribbon-snapshots/demo/pdf-output.png) · [웹 좁은 화면](../verification/ribbon-snapshots/demo/pdf-output-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/pdf-output.png) · [데스크톱 좁은 화면](../verification/ribbon-snapshots/desktop/pdf-output-narrow.png)
+- **미확인** — 이미지 기반 출력으로 텍스트 검색과 글꼴 파일 포함은 지원하지 않는다. 대용량 실문서 부하, HWP 인쇄 창, 물리 프린터, 설치형 Windows 앱과 기준 Office 대조는 미검증이다.
+- **다음** — CORE-261~270 동시 편집 충돌.
+
 ## 2026-12-28 진행 현황 (postech · CORE-241~250 접근성 및 포커스)
 
 - **완료** — 리본 탭 방향키 이동, 키보드 포커스 링, 도움말과 Escape 닫기, 상태 알림을 추가했다. 웹 새 문서 창을 기본 대화상자로 전환하고 파일함·버전·템플릿·문서 정보·초안 복구에서 초점 순환과 호출 요소 복귀를 공통 처리한다. 입력 오류와 설명을 연결하고 강제 색상과 모션 감소 설정을 반영했다.

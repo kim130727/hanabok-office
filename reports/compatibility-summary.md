@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 278건
-- **기능 구현률 (참고 지표)**: 35.3% (1060 / 3000)
+- **상세 계약(Contract) 작성 수**: 288건
+- **기능 구현률 (참고 지표)**: 35.7% (1070 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1850 | 61.7% |
-| `adapter` | 660 | 22.0% |
+| `unknown` | 1840 | 61.3% |
+| `adapter` | 670 | 22.3% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1850 | 61.7% |
+| `proposed` | 1840 | 61.3% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 140 | 4.7% |
+| `unit-tested` | 150 | 5.0% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -205,6 +205,16 @@
 | `CORE-248` | 스케일 200% 화면 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-249` | 고대비 상태 아이콘 | P1 | `adapter` | `unit-tested` | No |
 | `CORE-250` | 모션 감소 설정 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-251` | PDF 메타데이터 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-252` | 글꼴 임베딩 허용 확인 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-253` | 글꼴 대체 기록 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-254` | PDF 페이지 크기 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-255` | PDF 페이지 순서 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-256` | 인쇄 배율 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-257` | 프린터 오류 안내 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-258` | 출력 취소 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-259` | 부분 출력 파일 정리 | P1 | `adapter` | `unit-tested` | No |
+| `CORE-260` | 대용량 PDF 진행 표시 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

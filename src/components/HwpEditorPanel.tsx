@@ -163,18 +163,21 @@ export default function HwpEditorPanel({
     const adapter = adapterRef.current;
     if (!adapter) return;
     setMessage("인쇄 / PDF 미리보기 생성 중...");
+    const win=window.open("about:blank","_blank");
+    if(!win){
+      setMessage("인쇄 창이 차단되었습니다. 팝업을 허용한 뒤 다시 시도하세요.");
+      return;
+    }
+    win.opener=null;
     try {
       const htmlBlob = await adapter.export("pdf");
-      const url = URL.createObjectURL(htmlBlob);
-      const win = window.open(url, "_blank", "noopener,noreferrer");
-      if (win) {
-        win.addEventListener("load", () => {
-          win.print();
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
-        });
-      }
-      setMessage("인쇄/PDF 창을 열었습니다.");
+      if(win.closed){setMessage("인쇄를 취소했습니다.");return;}
+      const url=URL.createObjectURL(htmlBlob);
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      win.location.replace(url);
+      setMessage("미리보기 창에서 Ctrl+P로 인쇄하세요. 인쇄되지 않으면 프린터 연결과 대기열을 확인하세요.");
     } catch (err) {
+      win.close();
       setMessage(err instanceof Error ? err.message : "PDF 내보내기에 실패했습니다.");
     }
   };

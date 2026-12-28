@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 278,
-  "implementationRate": 35.3,
+  "contractCount": 288,
+  "implementationRate": 35.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1060,
+    "implemented": 1070,
     "roundtripTested": 920,
-    "unitTested": 140,
+    "unitTested": 150,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 660,
+    "adapter": 670,
     "extend-engine": 20,
-    "unknown": 1850,
+    "unknown": 1840,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1850,
+    "proposed": 1840,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 140
+    "unit-tested": 150
   },
   "contracts": [
     {
@@ -1343,6 +1343,86 @@
     {
       "id": "CORE-250",
       "title": "모션 감소 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-251",
+      "title": "PDF 메타데이터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-252",
+      "title": "글꼴 임베딩 허용 확인",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-253",
+      "title": "글꼴 대체 기록",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-254",
+      "title": "PDF 페이지 크기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-255",
+      "title": "PDF 페이지 순서",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-256",
+      "title": "인쇄 배율",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-257",
+      "title": "프린터 오류 안내",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-258",
+      "title": "출력 취소",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-259",
+      "title": "부분 출력 파일 정리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-260",
+      "title": "대용량 PDF 진행 표시",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

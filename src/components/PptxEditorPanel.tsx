@@ -1,10 +1,12 @@
+import {PdfOutputDialog} from "./PdfOutputDialog";
+import {embeddingPolicy} from "../adapters/office/pdfOutput";
 import { editorShortcut } from "../adapters/office/commandRouting";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/pptx-i18n/ko";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PptxEditor, type PptxAsyncEditorApi } from "@betteroffice/pptx-react";
-import { resolveMetricCompatFace } from "@betteroffice/fonts";
+import { loadBundledFontBytes, resolveMetricCompatFace } from "@betteroffice/fonts";
 import { FileDown, ListTree, Loader2, Play, StickyNote } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
@@ -14,7 +16,6 @@ import {
   exportPptxOutlineScript,
   extractPptxHyperlinks,
   extractPptxOutline,
-  parseSlideRange,
   type PptxAltTextAudit,
   type PptxDeckStats,
   type PptxMotionAudit,
@@ -46,12 +47,18 @@ interface PptxFontRegistrar {
  * BetterOffice PPTX WASM(@betteroffice/fonts-cjk 미설치 환경)에서 한글 폰트 로드 실패를 막기 위해
  * 김정철고딕/명조 OTF 바이트를 기본·폴백 폰트로 등록한다.
  */
-async function registerKimjungchulOnPptx(target: PptxFontRegistrar): Promise<void> {
+async function registerKimjungchulOnPptx(target: PptxFontRegistrar, log?:Set<string>): Promise<void> {
   const [gothicReg, gothicBold, myungjoReg] = await Promise.all([
     loadKimjungchulFontBytes("gothic", false),
     loadKimjungchulFontBytes("gothic", true),
     loadKimjungchulFontBytes("myungjo", false),
   ]);
+  if(log){
+    log.add("김정철고딕 보통 · "+embeddingPolicy(gothicReg));
+    log.add("김정철고딕 굵게 · "+embeddingPolicy(gothicBold));
+    log.add("김정철명조 · "+embeddingPolicy(myungjoReg));
+    if(gothicReg) log.add("기본 대체 글꼴 등록 · 김정철고딕");
+  }
   const registerPair = async (family: string, reg: Uint8Array | null, bold: Uint8Array | null) => {
     if (reg) {
       await target.registerFont({ family, bold: false, italic: false, bytes: reg.slice() });
@@ -155,129 +162,73 @@ export default function PptxEditorPanel({
 
   useEffect(() => disposeSlideshowHandle, [disposeSlideshowHandle]);
 
-  // PPTX-02: 전체 슬라이드를 PNG(2x)로 렌더링해 pdf-lib로 PDF 생성·다운로드
-  const handleExportFullPdf = useCallback(async () => {
-    const api = editorApiRef.current;
-    if (!api || exportingPdf) return;
-    setExportingPdf(true);
-    setMessage("전체 슬라이드를 PDF로 변환하는 중...");
-    let pres: PresentationHandle | null = null;
+  const handleExportFullPdf = () => {
+    if(editorApiRef.current) setExportingPdf(true);
+  };
+
+  async function preparePdf(signal:AbortSignal) {
+    const api=editorApiRef.current;
+    if(!api) throw new Error("편집기 준비 후 다시 시도하세요.");
+    const [bytes,mod]=await Promise.all([api.save(),import("@betteroffice/pptx")]);
+    signal.throwIfAborted();
+    await mod.initWasm();
+    signal.throwIfAborted();
+    const opened=mod.openPresentation(bytes);
     try {
-      const [bytes, pptxMod, { PDFDocument }] = await Promise.all([
-        api.save(),
-        import("@betteroffice/pptx"),
-        import("pdf-lib"),
-      ]);
-      await pptxMod.initWasm();
-      const opened = pptxMod.openPresentation(bytes);
-      pres = opened;
-      await registerKimjungchulOnPptx(opened);
-      const snap = opened.snapshot();
-      const total = snap.slides.length;
-      if (!total) {
-        throw new Error("내보낼 슬라이드가 없습니다.");
-      }
-      const pdfDoc = await PDFDocument.create();
-      const slideW = snap.widthEmu > 0 ? snap.widthEmu / 12700 : 720;
-      const slideH = snap.heightEmu > 0 ? snap.heightEmu / 12700 : 405;
-      const aspect = slideW / slideH;
-
-      const targetIndices = parseSlideRange(pdfSlideRange, total);
-      if (!targetIndices.length) {
-        throw new Error(`유효한 슬라이드 범위(1~${total})를 입력해 주세요.`);
-      }
-
-      const embedded: Awaited<ReturnType<typeof pdfDoc.embedPng>>[] = [];
-      for (let k = 0; k < targetIndices.length; k++) {
-        const slideIdx = targetIndices[k];
-        setMessage(`PDF 변환 중... (${k + 1} / ${targetIndices.length} 슬라이드)`);
-        const pngBytes = await renderSlidePng(opened, slideIdx);
-        embedded.push(await pdfDoc.embedPng(pngBytes));
-      }
-
-      if (pdfSlidesPerPage === 1) {
-        for (const img of embedded) {
-          const page = pdfDoc.addPage([slideW, slideH]);
-          page.drawImage(img, { x: 0, y: 0, width: slideW, height: slideH });
-        }
-      } else if (pdfSlidesPerPage === 2) {
-        // A4 세로 유인물 (1페이지당 2슬라이드)
-        const a4W = 595.28;
-        const a4H = 841.89;
-        const margin = 36;
-        const gap = 24;
-        const slotW = a4W - margin * 2;
-        const slotH = (a4H - margin * 2 - gap) / 2;
-        for (let i = 0; i < embedded.length; i += 2) {
-          const page = pdfDoc.addPage([a4W, a4H]);
-          for (let j = 0; j < 2 && i + j < embedded.length; j++) {
-            const drawW = Math.min(slotW, slotH * aspect);
-            const drawH = drawW / aspect;
-            const x = margin + (slotW - drawW) / 2;
-            const y = a4H - margin - (j + 1) * slotH - j * gap + (slotH - drawH) / 2;
-            page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
+      const fonts=new Set<string>();
+      const seen=new Set<string>();
+      let koreanFallback=false;
+      await registerKimjungchulOnPptx(opened,fonts);
+      const snap=opened.snapshot();
+      return {
+        fonts,count:snap.slides.length,width:snap.widthEmu>0?snap.widthEmu/12700:720,
+        height:snap.heightEmu>0?snap.heightEmu/12700:405,
+        dispose:()=>opened.dispose(),
+        async render(index:number,quality:1|2) {
+          try {
+            const scan=await mod.fontPreflight(bytes,index);
+            if(!scan.complete) fonts.add("일부 글꼴 규칙 확인 불가");
+            for(const face of scan.faces) {
+              signal.throwIfAborted();
+              const key=JSON.stringify([face.family,face.bold,face.italic]);
+              if(seen.has(key)) continue;
+              seen.add(key);
+              const replacement=resolveMetricCompatFace(face.family,face.bold,face.italic);
+              if(!replacement || replacement.family===face.family) continue;
+              try {
+                const data=new Uint8Array(await loadBundledFontBytes(replacement));
+                await opened.registerFont({...face,bytes:data});
+                fonts.add(face.family+" → "+replacement.family+" · "+embeddingPolicy(data));
+              } catch {
+                fonts.add(face.family+" · 호환 글꼴 등록 실패");
+              }
+            }
+          } catch {fonts.add("일부 슬라이드 글꼴 확인 불가");}
+          signal.throwIfAborted();
+          const render=()=>opened.renderPng({slide:index},{scale:quality,background:"slide",signal});
+          try {
+            return await render();
+          } catch(error) {
+            if(koreanFallback || !(error instanceof Error) ||
+              !/Noto Sans KR .*could not load/.test(error.message)) throw error;
+            signal.throwIfAborted();
+            const normal=await loadKimjungchulFontBytes("gothic",false);
+            const bold=await loadKimjungchulFontBytes("gothic",true);
+            if(!normal) throw new Error("한국어 대체 글꼴을 불러오지 못했습니다. 글꼴 파일을 확인하세요.");
+            for(const weight of [false,true]){
+              opened.registerFallbackFont({family:"Noto Sans KR",bold:weight,bytes:weight && bold?bold:normal});
+            }
+            koreanFallback=true;
+            fonts.add("Noto Sans KR → 김정철고딕 · 한국어 대체 글꼴");
+            return render();
           }
-        }
-      } else if (pdfSlidesPerPage === 4) {
-        // A4 가로 유인물 (1페이지당 4슬라이드 2×2)
-        const a4W = 841.89;
-        const a4H = 595.28;
-        const margin = 32;
-        const gap = 20;
-        const slotW = (a4W - margin * 2 - gap) / 2;
-        const slotH = (a4H - margin * 2 - gap) / 2;
-        for (let i = 0; i < embedded.length; i += 4) {
-          const page = pdfDoc.addPage([a4W, a4H]);
-          for (let j = 0; j < 4 && i + j < embedded.length; j++) {
-            const col = j % 2;
-            const row = Math.floor(j / 2);
-            const drawW = Math.min(slotW, slotH * aspect);
-            const drawH = drawW / aspect;
-            const x = margin + col * (slotW + gap) + (slotW - drawW) / 2;
-            const y = a4H - margin - (row + 1) * slotH - row * gap + (slotH - drawH) / 2;
-            page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
-          }
-        }
-      } else {
-        // PPTX-246: A4 세로 유인물 6장 (2열 × 3행)
-        const a4W = 595.28;
-        const a4H = 841.89;
-        const margin = 28;
-        const gap = 14;
-        const slotW = (a4W - margin * 2 - gap) / 2;
-        const slotH = (a4H - margin * 2 - gap * 2) / 3;
-        for (let i = 0; i < embedded.length; i += 6) {
-          const page = pdfDoc.addPage([a4W, a4H]);
-          for (let j = 0; j < 6 && i + j < embedded.length; j++) {
-            const col = j % 2;
-            const row = Math.floor(j / 2);
-            const drawW = Math.min(slotW, slotH * aspect);
-            const drawH = drawW / aspect;
-            const x = margin + col * (slotW + gap) + (slotW - drawW) / 2;
-            const y = a4H - margin - (row + 1) * slotH - row * gap + (slotH - drawH) / 2;
-            page.drawImage(embedded[i + j], { x, y, width: drawW, height: drawH });
-          }
-        }
-      }
-
-      const pdfBytes = await pdfDoc.save();
-      const copy = new Uint8Array(pdfBytes.byteLength);
-      copy.set(pdfBytes);
-      const url = URL.createObjectURL(new Blob([copy], { type: "application/pdf" }));
-      const link = document.createElement("a");
-      link.href = url;
-      const suffix = pdfSlidesPerPage === 1 ? "" : `_유인물${pdfSlidesPerPage}장`;
-      link.download = downloadName(`${doc.title.replace(/\.pptx$/i, "")}${suffix}`, "pdf");
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
-      setMessage(`PDF 내보내기 완료 (${total}장 · ${pdfSlidesPerPage}장/쪽)`);
-    } catch (err) {
-      reportError(err);
-    } finally {
-      pres?.dispose();
-      setExportingPdf(false);
+        },
+      };
+    } catch(error) {
+      opened.dispose();
+      throw error;
     }
-  }, [doc.title, exportingPdf, pdfSlideRange, pdfSlidesPerPage]);
+  }
 
   const {
     message,
@@ -466,6 +417,10 @@ export default function PptxEditorPanel({
           : "bg-white rounded-2xl border-2 border-amber-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {exportingPdf && <PdfOutputDialog initial={{
+        title:doc.title.replace(/\.pptx$/i,""),author:"",subject:"",paper:"auto",scale:100,
+        reverse:false,range:pdfSlideRange,perPage:pdfSlidesPerPage,quality:2,
+      }} prepare={preparePdf} close={()=>setExportingPdf(false)}/>}
       <OfficeRibbon
         versions={versions}
         recovery={recovery}
@@ -476,9 +431,9 @@ export default function PptxEditorPanel({
         version={doc.version}
         engineLabel="BetterOffice PPTX WASM (0.6.1)"
         canEdit={canEdit}
-        saving={saving || exportingPdf}
+        saving={saving}
         loading={loading || !commands}
-        statusTone={failed ? "error" : loading || saving || exportingPdf || !commands ? "working" : "ok"}
+        statusTone={failed ? "error" : loading || saving || !commands ? "working" : "ok"}
         statusMessage={message}
         commandAdapter={commands}
         onDownload={() => void write("original")}
@@ -522,7 +477,7 @@ export default function PptxEditorPanel({
                 disabled={!commands || exportingPdf}
                 onClick={() => void handleExportFullPdf()}
                 className="px-2 py-1 hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1 disabled:opacity-40"
-                title="전체 슬라이드를 PDF로 저장 (Ctrl+P)"
+                title="PDF 출력 설정 (Ctrl+P)"
               >
                 <FileDown className="w-3.5 h-3.5" />
                 PDF
