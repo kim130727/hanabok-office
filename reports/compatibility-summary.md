@@ -1,39 +1,42 @@
 # 하나복오피스 호환성 현황 리포트 (자동 생성)
 
-- **기준 명세**: `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` (v2.0)
-- **실사 기준일**: 2026-12-26
-- **총 분류 / 기능 수**: 100개 분류 / 1000개 기능
-- **상세 계약(Contract) 작성 수**: 128건
-- **기능 구현률 (참고 지표)**: 91% (910 / 1000)
-- **기준 Office 검증률**: 0% (0 / 1000, 미시험 1000 · 미지원 30 · 보존 전용 50)
+- **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
+- **실사 기준일**: 2026-12-28
+- **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
+- **상세 계약(Contract) 작성 수**: 138건
+- **기능 구현률 (참고 지표)**: 30.7% (920 / 3000)
+- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
 
 | 제품 | 기능 수 | 기반 엔진 |
 |---|---:|---|
-| DOCX | 250 | `@betteroffice/docx-react@0.6.1 + docx@9.x` |
-| XLSX | 400 | `@betteroffice/xlsx-react@0.6.1 + exceljs@4.x` |
-| PPTX | 250 | `@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x` |
-| CORE | 100 | `@hanabok/office@0.1.0` |
+| DOCX | 700 | `@betteroffice/docx-react@0.6.1 + docx@9.x` |
+| XLSX | 1300 | `@betteroffice/xlsx-react@0.6.1 + exceljs@4.x` |
+| PPTX | 700 | `@betteroffice/pptx-react@0.6.1 + pptxgenjs@4.x + pdf-lib@1.x` |
+| CORE | 300 | `@hanabok/office@0.1.0` |
 
 ## 2. 엔진 능력(Capability) 분포
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 510 | 51.0% |
-| `native` | 410 | 41.0% |
-| `unsupported` | 30 | 3.0% |
-| `preserve-only` | 30 | 3.0% |
-| `extend-engine` | 20 | 2.0% |
+| `unknown` | 1990 | 66.3% |
+| `adapter` | 520 | 17.3% |
+| `native` | 410 | 13.7% |
+| `unsupported` | 30 | 1.0% |
+| `preserve-only` | 30 | 1.0% |
+| `extend-engine` | 20 | 0.7% |
 
 ## 3. 완료 단계(Status) 분포
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 910 | 91.0% |
-| `preserve-only` | 50 | 5.0% |
-| `unsupported` | 30 | 3.0% |
-| `specified` | 10 | 1.0% |
+| `proposed` | 1990 | 66.3% |
+| `roundtrip-tested` | 910 | 30.3% |
+| `preserve-only` | 50 | 1.7% |
+| `unsupported` | 30 | 1.0% |
+| `specified` | 10 | 0.3% |
+| `unit-tested` | 10 | 0.3% |
 
 ## 4. 상세 계약(Contract) 목록
 
@@ -52,6 +55,16 @@
 | `CORE-094` | Office 재열기 | P0 | `adapter` | `specified` | No |
 | `CORE-098` | 성능 벤치마크 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-100` | 회귀 배포 게이트 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-101` | 중복 ZIP 엔트리 거부 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-102` | CRC 오류 탐지 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-103` | ZIP 엔트리 개수 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-104` | 총 압축해제 크기 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-105` | 압축 비율 제한 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-106` | 파일명 경로 정규화 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-107` | 절대 경로 엔트리 차단 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-108` | 관계 상대 경로 해석 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-109` | 관계 ID 중복 검사 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-110` | 필수 콘텐츠 타입 검사 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

@@ -1,0 +1,62 @@
+{
+  "id": "CORE-108",
+  "title": "관계 상대 경로 해석",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "OOXML 검증 도구에서 소유 파트 기준 상대 경로 해석과 루트 이탈 차단",
+  "out_of_scope": [
+    "ZIP64 4GB 초과 아카이브"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 OPC / Relationships (.rels)"
+    }
+  ],
+  "input": {
+    "zipBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "ZIP32"
+  ],
+  "behavior": [
+    "소유 파트 기준 상대 경로 해석과 루트 이탈 차단"
+  ],
+  "ensure": [
+    "오류 시 원본을 수정하지 않고 DANGLING_REL 진단"
+  ],
+  "failures": {
+    "invalid_input": "DANGLING_REL"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "CORE-108~110"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/ooxml-inspector.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

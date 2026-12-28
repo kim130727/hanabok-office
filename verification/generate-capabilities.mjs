@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Parses `docs/하나복오피스_1000기능_호환성_명세_v2.0.md` and combines it with the
+ * Parses `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` and combines it with the
  * audited BetterOffice 0.6.1 / hanabok-office capability map to generate
  * `compatibility/capabilities.json`.
  */
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SPEC_PATH = path.join(ROOT, "docs", "하나복오피스_1000기능_호환성_명세_v2.0.md");
+const SPEC_PATH = path.join(ROOT, "docs", "하나복오피스_3000기능_장기개발설계서_v3.0.md");
 const OUT_PATH = path.join(ROOT, "compatibility", "capabilities.json");
 
 const ENGINE_VERSIONS = {
@@ -132,11 +132,12 @@ const GROUP_AUDIT = {
   "CORE-G07": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/components/OfficeRibbon.tsx", "src/components/HanabokOfficeWorkspace.tsx", "verification/ooxml-inspector.mjs"], notes: "읽기 전용 차단, DOMPurify 정제, 매크로/OLE/XXE/경로탈출 보안 검사 라운드트립 검증 완료" },
   "CORE-G08": { capability: "extend-engine", status: "specified", axes: { read: false, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["src/adapters/office/hostHttpAdapter.ts"], notes: "실시간 공동편집(Yjs/Yrs) P2 계약(CORE-071) 확정, v0.1.0은 ETag 409 동시성 방어" },
   "CORE-G09": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: false, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["src/styles/office.css", "src/adapters/office/kimjungchulFontProvider.ts"], notes: "김정철서체 로컬 한글 폴백, .hanabok-office-root 스타일 격리 라운드트립 검증 완료" },
+  "CORE-G11": { capability: "adapter", status: "unit-tested", axes: { read: true, edit: false, write: false, render: false, verified: false }, sdkCommands: [], hanabokFiles: ["verification/ooxml-inspector.mjs"], notes: "검증 도구의 ZIP·OPC 경계 검사. 편집기 열기 및 기준 Office 검증 제외" },
   "CORE-G10": { capability: "adapter", status: "roundtrip-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: [], hanabokFiles: ["specs/contract.schema.json", "verification/validate-contracts.mjs", "verification/ooxml-inspector.mjs", "verification/release-gate.mjs", "tests/compatibility-verification.test.mjs"], notes: "계약 스키마·capabilities.json·OOXML 무결성·10종 회귀 배포 게이트 자동 검증 완료" },
 };
 
 function parseSpec(md) {
-  const groupRegex = /^###\s+((?:DOCX|XLSX|PPTX|CORE)-G\d+)\.\s+(.+?)\s+\(((?:DOCX|XLSX|PPTX|CORE)-\d{3}~\d{3})\)\r?\n([\s\S]*?)(?=^###\s+(?:DOCX|XLSX|PPTX|CORE)-G\d+\.|^##\s+\d+\.|(?![\s\S]))/gm;
+  const groupRegex = /^#{3,4}\s+((?:DOCX|XLSX|PPTX|CORE)-G\d+)\.\s+(.+?)\s+\(((?:DOCX|XLSX|PPTX|CORE)-\d{3,4}~\d{3,4})\)\r?\n([\s\S]*?)(?=^#{3,4}\s+(?:DOCX|XLSX|PPTX|CORE)-G\d+\.|^##\s+\d+\.|(?![\s\S]))/gm;
   const groups = [];
   let match;
   while ((match = groupRegex.exec(md)) !== null) {
@@ -144,10 +145,10 @@ function parseSpec(md) {
     const product = groupId.split("-")[0];
     const priorityMatch = body.match(/\*\*우선순위:\*\*\s*(P[012])/);
     const refMatch = body.match(/\*\*참조 후보:\*\*\s*(.+)/);
-    const hintMatch = body.match(/\*\*구조\/계약 조사 (?:후보|키워드):\*\*\s*(.+)/);
+    const hintMatch = body.match(/\*\*(?:구조\/계약 )?조사 (?:후보|키워드):\*\*\s*(.+)/);
 
     const featureRows = [];
-    const rowRegex = /^\|\s*((?:DOCX|XLSX|PPTX|CORE)-\d{3})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/gm;
+    const rowRegex = /^\|\s*((?:DOCX|XLSX|PPTX|CORE)-\d{3,4})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/gm;
     let row;
     while ((row = rowRegex.exec(body)) !== null) {
       featureRows.push({
@@ -192,6 +193,7 @@ function parseSpec(md) {
 
 const md = fs.readFileSync(SPEC_PATH, "utf8");
 const groups = parseSpec(md);
+if (groups.length !== 300 || groups.some(g => g.featureCount !== 10)) throw new Error("Incomplete v3 catalog");
 
 const summary = {
   totalGroups: groups.length,
@@ -211,9 +213,9 @@ for (const g of groups) {
 
 const payload = {
   schemaVersion: "1.0.0",
-  specVersion: "v2.0",
-  specSource: "docs/하나복오피스_1000기능_호환성_명세_v2.0.md",
-  auditedAt: "2026-12-26",
+  specVersion: "v3.0",
+  specSource: "docs/하나복오피스_3000기능_장기개발설계서_v3.0.md",
+  auditedAt: "2026-12-28",
   engines: ENGINE_VERSIONS,
   summary,
   groups,

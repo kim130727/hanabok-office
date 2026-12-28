@@ -1,44 +1,47 @@
 {
   "schemaVersion": "1.0.0",
-  "specVersion": "v2.0",
-  "auditedAt": "2026-12-26",
-  "totalGroups": 100,
-  "totalFeatures": 1000,
-  "contractCount": 128,
-  "implementationRate": 91,
+  "specVersion": "v3.0",
+  "auditedAt": "2026-12-28",
+  "totalGroups": 300,
+  "totalFeatures": 3000,
+  "contractCount": 138,
+  "implementationRate": 30.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 910,
+    "implemented": 920,
     "roundtripTested": 910,
-    "unitTested": 0,
+    "unitTested": 10,
     "compatibilityVerified": 0,
-    "untested": 1000,
+    "untested": 3000,
     "unsupported": 30,
     "preserveOnly": 50
   },
   "byProduct": {
-    "DOCX": 250,
-    "XLSX": 400,
-    "PPTX": 250,
-    "CORE": 100
+    "DOCX": 700,
+    "XLSX": 1300,
+    "PPTX": 700,
+    "CORE": 300
   },
   "byPriority": {
-    "P0": 430,
-    "P1": 410,
-    "P2": 160
+    "P0": 670,
+    "P1": 1580,
+    "P2": 750
   },
   "byCapability": {
     "native": 410,
-    "adapter": 510,
+    "adapter": 520,
     "extend-engine": 20,
+    "unknown": 1990,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 910,
     "preserve-only": 50,
+    "proposed": 1990,
     "unsupported": 30,
-    "specified": 10
+    "specified": 10,
+    "unit-tested": 10
   },
   "contracts": [
     {
@@ -140,6 +143,86 @@
     {
       "id": "CORE-100",
       "title": "회귀 배포 게이트",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-101",
+      "title": "중복 ZIP 엔트리 거부",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-102",
+      "title": "CRC 오류 탐지",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-103",
+      "title": "ZIP 엔트리 개수 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-104",
+      "title": "총 압축해제 크기 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-105",
+      "title": "압축 비율 제한",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-106",
+      "title": "파일명 경로 정규화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-107",
+      "title": "절대 경로 엔트리 차단",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-108",
+      "title": "관계 상대 경로 해석",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-109",
+      "title": "관계 ID 중복 검사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-110",
+      "title": "필수 콘텐츠 타입 검사",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

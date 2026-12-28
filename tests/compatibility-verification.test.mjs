@@ -1,3 +1,4 @@
+import CRC32 from "crc-32";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -6,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
-import { inspectOoxmlPackage } from "../verification/ooxml-inspector.mjs";
+import { inspectOoxmlPackage, readZipEntries } from "../verification/ooxml-inspector.mjs";
 import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
 import { runReleaseGate } from "../verification/release-gate.mjs";
@@ -34,6 +35,8 @@ function buildStoredZip(files) {
     lfh.writeUInt16LE(20, 4);
     lfh.writeUInt16LE(0, 6);
     lfh.writeUInt16LE(0, 8); // store
+    const crc = CRC32.buf(dataBuf) >>> 0;
+    lfh.writeUInt32LE(crc, 14);
     lfh.writeUInt32LE(dataBuf.length, 18);
     lfh.writeUInt32LE(dataBuf.length, 22);
     lfh.writeUInt16LE(nameBuf.length, 26);
@@ -45,6 +48,7 @@ function buildStoredZip(files) {
     cdh.writeUInt16LE(20, 4);
     cdh.writeUInt16LE(20, 6);
     cdh.writeUInt16LE(0, 10); // store
+    cdh.writeUInt32LE(crc, 16);
     cdh.writeUInt32LE(dataBuf.length, 20);
     cdh.writeUInt32LE(dataBuf.length, 24);
     cdh.writeUInt16LE(nameBuf.length, 28);
@@ -66,20 +70,54 @@ function buildStoredZip(files) {
   return Buffer.concat([...localParts, cdBuf, eocd]);
 }
 
-test("compatibility/capabilities.json covers all 100 groups and 1,000 unique features", () => {
+
+test("CORE-101~107 ZIP names, integrity and independent limits", () => {
+  const zip = buildStoredZip({ "a.bin": "abc", "b.bin": "xyz" });
+  const duplicate = Buffer.from(zip.toString("latin1").replaceAll("b.bin", "a.bin"), "latin1");
+  assert.throws(() => readZipEntries(duplicate), /ZIP_DUPLICATE/);
+  assert.throws(() => readZipEntries(buildStoredZip({ "a/b": "", "a/./b": "" })), /ZIP_DUPLICATE/);
+  for (const path of ["/root", "C:/root", "./D:/root", "../root"]) {
+    assert.throws(() => readZipEntries(buildStoredZip({ [path]: "" })), /ZIP_PATH_TRAVERSAL/);
+  }
+  assert.equal(readZipEntries(buildStoredZip({ "a//b": "ok" })).readEntryBytes("a/b").toString(), "ok");
+  for (const limits of [{ maxEntries: 1 }, { maxTotalUncompressedBytes: 5 }, { maxCompressionRatio: 0.9 }]) {
+    assert.throws(() => readZipEntries(zip, limits), /ZIP_BOMB_GUARD/);
+  }
+  assert.equal(readZipEntries(zip, { maxEntries: 2, maxTotalUncompressedBytes: 6, maxCompressionRatio: 1 }).entries.size, 2);
+  zip[zip.indexOf("xyz")] ^= 1;
+  assert.throws(() => inspectOoxmlPackage(zip), /ZIP_CRC: b.bin/);
+});
+
+test("CORE-108~110 OPC relative targets, scoped IDs and required content types", () => {
+  const types = '<Types><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  const inspect = (target, extra = "", manifest = types) => inspectOoxmlPackage(buildStoredZip({
+    "[Content_Types].xml": manifest,
+    "_rels/.rels": '<Relationships><Relationship Id="a" Target="/word/document.xml"/></Relationships>',
+    "word/document.xml": "<doc/>",
+    "word/_rels/document.xml.rels": "<Relationships><Relationship Id='a' Target='" + target + "'/>" + extra + "</Relationships>",
+    "shared/info.xml": "<info/>",
+  }), "docx");
+  assert.deepEqual(inspect("../shared/info.xml#section").errors, []);
+  assert.equal(inspect("../../shared/info.xml").danglingTargets.length, 1);
+  assert.match(inspect("document.xml", '<Relationship Id="a" TargetMode="External" Target="https://example.org"/>').errors.join(), /REL_ID/);
+  assert.match(inspect("document.xml", "", types.replace("document.main", "wrong.main")).errors.join(), /CONTENT_TYPE/);
+  assert.match(inspect("document.xml", "", "<Types/>").errors.join(), /CONTENT_TYPE/);
+});
+
+test("compatibility/capabilities.json covers all 300 groups and 3,000 unique features", () => {
   const result = validateCapabilities();
   assert.equal(result.ok, true, result.errors.join("\n"));
-  assert.equal(result.featureIds.size, 1000);
+  assert.equal(result.featureIds.size, 3000);
   assert.deepEqual(result.summary.byProduct, {
-    DOCX: 250,
-    XLSX: 400,
-    PPTX: 250,
-    CORE: 100,
+    DOCX: 700,
+    XLSX: 1300,
+    PPTX: 700,
+    CORE: 300,
   });
   assert.deepEqual(result.summary.byPriority, {
-    P0: 430,
-    P1: 410,
-    P2: 160,
+    P0: 670,
+    P1: 1580,
+    P2: 750,
   });
 });
 

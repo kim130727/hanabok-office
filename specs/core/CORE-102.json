@@ -1,0 +1,62 @@
+{
+  "id": "CORE-102",
+  "title": "CRC 오류 탐지",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "OOXML 검증 도구에서 CRC32 대조",
+  "out_of_scope": [
+    "ZIP64 4GB 초과 아카이브"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 2 OPC / ZIP physical mapping"
+    }
+  ],
+  "input": {
+    "zipBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "ZIP32"
+  ],
+  "behavior": [
+    "CRC32 대조"
+  ],
+  "ensure": [
+    "오류 시 원본을 수정하지 않고 ZIP_CRC 진단"
+  ],
+  "failures": {
+    "invalid_input": "ZIP_CRC"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "CORE-101~107"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/ooxml-inspector.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}
