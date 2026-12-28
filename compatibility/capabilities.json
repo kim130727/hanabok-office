@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 520,
+      "adapter": 530,
       "extend-engine": 20,
-      "unknown": 1990,
+      "unknown": 1980,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 910,
       "preserve-only": 50,
-      "proposed": 1990,
+      "proposed": 1980,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 10
+      "unit-tested": 20
     }
   },
   "groups": [
@@ -12164,10 +12164,10 @@
       ],
       "ooxmlHints": "OPC; ECMA-376 Part 3/4",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
         "write": false,
         "render": false,
@@ -12175,8 +12175,11 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "verification/markup-compatibility.mjs",
+          "verification/roundtrip-comparator.mjs"
+        ],
+        "notes": "구조 검증 도구의 마크업 분기 해석 및 손실 진단. 편집 엔진 보존·복원과 기준 Office 검증 제외"
       },
       "featureCount": 10,
       "featureIds": [

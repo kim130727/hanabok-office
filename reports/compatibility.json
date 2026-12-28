@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 138,
-  "implementationRate": 30.7,
+  "contractCount": 148,
+  "implementationRate": 31,
   "verificationRate": 0,
   "counts": {
-    "implemented": 920,
+    "implemented": 930,
     "roundtripTested": 910,
-    "unitTested": 10,
+    "unitTested": 20,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 520,
+    "adapter": 530,
     "extend-engine": 20,
-    "unknown": 1990,
+    "unknown": 1980,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 910,
     "preserve-only": 50,
-    "proposed": 1990,
+    "proposed": 1980,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 10
+    "unit-tested": 20
   },
   "contracts": [
     {
@@ -223,6 +223,86 @@
     {
       "id": "CORE-110",
       "title": "필수 콘텐츠 타입 검사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-111",
+      "title": "mc:Ignorable 보존",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-112",
+      "title": "mc:AlternateContent 선택",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-113",
+      "title": "mc:Fallback 읽기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-114",
+      "title": "미지원 속성 보존",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-115",
+      "title": "미지원 파트 관계 보존",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-116",
+      "title": "사용하지 않는 파트 정리 정책",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-117",
+      "title": "Strict 네임스페이스 해석",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-118",
+      "title": "Transitional 네임스페이스 해석",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-119",
+      "title": "혼합 규격 경고",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-120",
+      "title": "확장 URI 충돌 검사",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",

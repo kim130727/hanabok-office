@@ -9,6 +9,7 @@ import { createRequire } from "node:module";
 
 import { validateCapabilities, validateContracts } from "../verification/validate-contracts.mjs";
 import { inspectOoxmlPackage, readZipEntries } from "../verification/ooxml-inspector.mjs";
+import { inspectMarkup } from "../verification/markup-compatibility.mjs";
 import { compareOoxmlRoundTrip } from "../verification/roundtrip-comparator.mjs";
 import { compareXlsxCalculations } from "../verification/calculation-comparator.mjs";
 import { runReleaseGate } from "../verification/release-gate.mjs";
@@ -1505,4 +1506,51 @@ test("Compatibility totals use feature status and Excel oracle covers both IF br
   const { runOracleBaselineCheck } = await import("../verification/office-oracle/run-oracle-check.mjs");
   const xlsx = runOracleBaselineCheck().results.find(r => r.id === "golden-xlsx");
   assert.equal(xlsx.calcDetail, "5/5 matched");
+});
+
+const mc = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+const wordNs = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const strictNs = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
+test("CORE-111~120 select first supported Choice and read only active fallback", () => {
+  const xml = '<m:AlternateContent xmlns:m="' + mc + '" xmlns:a="urn:a" xmlns:b="urn:b">' +
+    '<m:Choice Requires="a b">both</m:Choice><m:Choice Requires="a">first</m:Choice>' +
+    '<m:Choice Requires="a">second</m:Choice><m:Fallback><t><![CDATA[대체]]></t></m:Fallback></m:AlternateContent>';
+  assert.deepEqual(inspectMarkup(xml, new Set(["urn:a"])).selections, [{ branch: "Choice", text: "first" }]);
+  assert.equal(inspectMarkup(xml, new Set(["urn:a", "urn:b"])).selections[0].text, "both");
+  assert.deepEqual(inspectMarkup(xml).selections, [{ branch: "Fallback", text: "대체" }]);
+  assert.ok(inspectMarkup(xml.replace("a b", "missing")).errors.includes("MC_REQUIRES"));
+  assert.ok(inspectMarkup(xml.replace(/<m:Fallback>.*<\/m:Fallback>/, "")).errors.includes("MC_NO_BRANCH"));
+});
+
+test("CORE-111~120 round trip diagnoses losses without rejecting prefix or ID changes", () => {
+  const doc = '<w:document xmlns:w="' + wordNs + '" xmlns:m="' + mc + '" xmlns:x="urn:vendor" m:Ignorable="x"><w:p x:id="7"/></w:document>';
+  const rel = '<Relationship Id="r1" Type="urn:custom" Target="extra.xml"/>';
+  function make(body = doc, link = rel, extra = true) {
+    return buildStoredZip({
+      "[Content_Types].xml": '<Types><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+      "_rels/.rels": '<Relationships><Relationship Id="root" Type="main" Target="word/document.xml"/></Relationships>',
+      "word/document.xml": body,
+      "word/_rels/document.xml.rels": "<Relationships>" + link + "</Relationships>",
+      ...(extra ? { "word/extra.xml": '<s:p xmlns:s="' + strictNs + '"/>' } : {}),
+    });
+  }
+  const before = make();
+  const compare = (after, options) => compareOoxmlRoundTrip(before, after, options);
+  const same = compare(make(doc.replace("xmlns:x", "xmlns:v").replace('="x"', '="v"').replace("x:id", "v:id"),
+    rel.replace("r1", "r2").replace("extra.xml", "/word/extra.xml")));
+  assert.deepEqual(same.errors, []);
+  assert.deepEqual(same.warnings, ["MIXED_CONFORMANCE"]);
+  assert.deepEqual(same.markup.families.sort(), ["Strict", "Transitional"]);
+  assert.match(compare(make(doc.replace(' m:Ignorable="x"', ""))).errors.join(), /MC_IGNORABLE_LOSS/);
+  assert.match(compare(make(doc.replace('x:id="7"', 'x:id="8"'))).errors.join(), /MC_ATTRIBUTE_LOSS/);
+  assert.match(compare(make(doc, "")).errors.join(), /RELATIONSHIP_LOSS/);
+  assert.match(compare(make(doc, "", false)).errors.join(), /SILENT_PART_LOSS/);
+  assert.match(compare(make(doc, ""), { allowedRemovedParts: ["word/_rels/document.xml.rels"] }).errors.join(), /RELATIONSHIP_LOSS/);
+  const policy = { allowedRemovedParts: ["word/extra.xml"] };
+  assert.deepEqual(compare(make(doc, "", false), policy).errors, []);
+  assert.match(compare(make(doc, rel, false), policy).errors.join(), /DANGLING_REL/);
+  const ext = '<w:extLst><w:ext uri="u"/><w:ext uri="u"/></w:extLst>';
+  assert.match(compare(make(doc.replace("</w:document>", ext + "</w:document>"))).errors.join(), /EXT_URI_COLLISION/);
+  assert.deepEqual(inspectMarkup('<root><extLst><ext uri="u"/></extLst><extLst><ext uri="u"/></extLst></root>').errors, []);
 });

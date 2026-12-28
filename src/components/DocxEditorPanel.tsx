@@ -133,7 +133,7 @@ export default function DocxEditorPanel({
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
     savedVersion.current = null;
-    let cancelled = false;
+    const controller = new AbortController();
     const loadDocx = async () => {
       setFailed(false);
       setDocBytes(null);
@@ -145,7 +145,7 @@ export default function DocxEditorPanel({
         void workspaceApi
           .getOnlyOfficeConfig(doc.id)
           .then((cfg) => {
-            if (!cancelled) setOnlyOfficeReady(Boolean(cfg.configured));
+            if (!controller.signal.aborted) setOnlyOfficeReady(Boolean(cfg.configured));
           })
           .catch(() => {});
 
@@ -153,7 +153,7 @@ export default function DocxEditorPanel({
           workspaceApi.getDocumentBytes(doc.id),
           createKimjungchulMeasurementProvider(),
         ]);
-        if (!cancelled) setFontProvider(provider);
+        if (!controller.signal.aborted) setFontProvider(provider);
         let bytes: Uint8Array;
         if (buffer.byteLength === 0) {
           const { Document, Packer, Paragraph, TextRun } = await import("docx");
@@ -184,27 +184,27 @@ export default function DocxEditorPanel({
           const blob = await Packer.toBlob(blank);
           bytes = new Uint8Array(await blob.arrayBuffer());
         } else {
-          if (cancelled) return;
+          if (controller.signal.aborted) return;
           const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
-          if (cancelled) return;
-          bytes = validateOfficeOpen(buffer, "docx");
+          if (controller.signal.aborted) return;
+          bytes = await validateOfficeOpen(buffer, "docx", controller.signal);
         }
 
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setDocBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           reportError(err);
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
     void loadDocx();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [doc.id, doc.version]);
 

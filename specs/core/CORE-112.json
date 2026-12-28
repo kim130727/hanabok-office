@@ -1,0 +1,64 @@
+{
+  "id": "CORE-112",
+  "title": "mc:AlternateContent 선택",
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "OOXML 구조 검증 도구에서 요구 네임스페이스를 모두 지원하는 첫 Choice 분기 선택",
+  "out_of_scope": [
+    "편집 엔진의 렌더링 및 자동 복원",
+    "실제 Office 저장 결과 인증"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "ECMA-376 Part 3 Markup Compatibility and Extensibility"
+    }
+  ],
+  "input": {
+    "zipBuffer": "Uint8Array | Buffer"
+  },
+  "require": [
+    "ZIP32"
+  ],
+  "behavior": [
+    "요구 네임스페이스를 모두 지원하는 첫 Choice 분기 선택"
+  ],
+  "ensure": [
+    "입력 버퍼를 변경하지 않고 검사 결과 반환"
+  ],
+  "failures": {
+    "diagnostic": "MC_REQUIRES"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "N/A"
+  },
+  "tests": [
+    "CORE-111~120"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "verification/markup-compatibility.mjs",
+      "verification/roundtrip-comparator.mjs"
+    ],
+    "testFiles": [
+      "tests/compatibility-verification.test.mjs"
+    ]
+  }
+}

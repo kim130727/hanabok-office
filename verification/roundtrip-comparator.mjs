@@ -8,6 +8,7 @@
  *  - Reports added, removed, and modified parts cleanly.
  */
 import crypto from "node:crypto";
+import { compareMarkup } from "./markup-compatibility.mjs";
 import { inspectOoxmlPackage, readZipEntries } from "./ooxml-inspector.mjs";
 
 function sha256(buf) {
@@ -71,7 +72,11 @@ export function compareOoxmlRoundTrip(beforeBuf, afterBuf, options = {}) {
     errors.push(`UNEXPECTED_ADDED_PARTS: ${addedParts.join(", ")}`);
   }
 
+  const markup = compareMarkup(beforeReport, afterReport, allowedRemoved, new Set(options.supportedNamespaces));
+  errors.push(...markup.errors);
   return {
+    markup,
+    warnings: markup.warnings,
     ok: errors.length === 0,
     format: afterReport.detectedFormat,
     beforePartCount: beforeParts.size,

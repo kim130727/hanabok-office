@@ -173,7 +173,7 @@ export default function SpreadsheetPanel({
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
     savedVersion.current = null;
-    let cancelled = false;
+    const controller = new AbortController();
     const loadXlsx = async () => {
       setFailed(false);
       setFileBytes(null);
@@ -194,27 +194,27 @@ export default function SpreadsheetPanel({
           const out = await wb.xlsx.writeBuffer();
           bytes = new Uint8Array(out);
         } else {
-          if (cancelled) return;
+          if (controller.signal.aborted) return;
           const { validateOfficeOpen } = await import("../adapters/office/validateOfficeOpen");
-          if (cancelled) return;
-          bytes = validateOfficeOpen(buffer, "xlsx");
+          if (controller.signal.aborted) return;
+          bytes = await validateOfficeOpen(buffer, "xlsx", controller.signal);
         }
 
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           reportError(err);
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
     void loadXlsx();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [doc.id, doc.version]);
 

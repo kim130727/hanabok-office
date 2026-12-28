@@ -213,7 +213,7 @@ function checkContentTypes(tags, partNames, errors) {
   }
 }
 
-function resolveRelTarget(relsPath, target) {
+export function resolveRelTarget(relsPath, target) {
   if (target.startsWith("/")) return normalizePath(target.slice(1));
   // e.g. "_rels/.rels" -> base ""
   // e.g. "word/_rels/document.xml.rels" -> base "word"
@@ -255,6 +255,7 @@ export function inspectOoxmlPackage(input, expectedFormat) {
   };
 
   // Validate all internal relationships resolve to existing ZIP entries
+  const relationships = [];
   const danglingTargets = [];
   let totalRelationships = 0;
   for (const name of partNames) {
@@ -267,6 +268,9 @@ export function inspectOoxmlPackage(input, expectedFormat) {
       if (!rel.id?.trim() || ids.has(rel.id)) errors.push("REL_ID: Missing or duplicate ID in " + name);
       ids.add(rel.id);
       totalRelationships++;
+      relationships.push({ source: name, type: attrs.Type, mode: rel.targetMode ?? "Internal",
+        target: rel.targetMode === "External" || !rel.target || rel.target.startsWith("#")
+          ? rel.target : resolveRelTarget(name, rel.target) });
       if (rel.targetMode === "External") {
         securityFlags.externalRelationships.push({ relsPath: name, target: rel.target });
         continue;
@@ -303,6 +307,7 @@ export function inspectOoxmlPackage(input, expectedFormat) {
     detectedFormat,
     partCount: partNames.length,
     totalRelationships,
+    relationships,
     danglingTargets,
     securityFlags,
     errors,
