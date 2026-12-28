@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · DOCX-271~280 양방향 및 세로 조판)
+
+- **완료** — [양방향과 세로 조판](../docs/하나복오피스_DOCX_양방향과_세로_조판.md)을 기존 레이아웃의 문단 방향 메뉴에 연결했다. 단순 본문 문단과 글자 구간에 방향을 지정하고 혼합 문자와 목록, 세로 라틴 회전·세움을 미리 본 뒤 DOCX 사본에 적용한다. 취소 시 설정을 폐기한다.
+- **검증** — 타입 검사, npm test 137건, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 358건과 릴리스 게이트 12건(기준 Office는 dry-run), 리본 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기 각 4건 통과. 키보드 선택과 취소, 내려받은 문서의 방향·목록 속성과 재열기 설정을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-direction.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-direction-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-direction.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-direction-narrow.png)
+- **미확인** — 대화상자와 사본에 한정한다. 실제 목록 번호 모양, 스타일 상속, 캔버스 전체 재조판 및 커서 위치, Windows 설치판과 기준 Word 호환성은 미검증이다.
+- **다음** — DOCX-281~290 밑줄 세부 형식.
+
 ## 2026-12-28 진행 현황 (postech · DOCX-261~270 한글 IME 세부 동작)
 
 - **완료** — [한글 조합과 영역별 입력](../docs/하나복오피스_DOCX_한글_조합과_영역별_입력.md)에 본문과 표 셀의 조합 처리, 방향키·삭제 키 중복 동작 방지, 자동 저장 보류 및 선택 치환을 정리했다. 단순 머리글과 텍스트 상자에 전용 입력란을 추가하고 저장 전 원문을 대조한다.

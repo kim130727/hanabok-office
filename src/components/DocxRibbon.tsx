@@ -10,6 +10,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onDirection?: () => void;
   actions: RibbonAction[];
   adapter: ChurchOfficeCommandAdapter;
   locked: boolean;
@@ -17,7 +18,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -36,8 +37,11 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run }: Props) 
   }
   function menu(label: string, Icon: LucideIcon, choices: RibbonAction[]) {
     return <RibbonMenu label={label} face={<><Icon/>{label}</>} className={tab === "table" ? "" : "hb-docx-menu"}
-      disabled={!choices.some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
+      disabled={!(onDirection && choices.some(a=>a[1]==="setRtl") && !locked) && !choices.some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
       {choices.map(a => item(a))}
+      {onDirection && choices.some(a=>a[1]==="setRtl") &&
+        <button type="button" className="hb-key" data-command="docx.271" disabled={locked}
+          onClick={onDirection}><Settings2/>글자 방향과 세로쓰기</button>}
     </RibbonMenu>;
   }
   const breaks = <div className="hb-row">

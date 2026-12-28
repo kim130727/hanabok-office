@@ -1,0 +1,81 @@
+{
+  "id": "DOCX-273",
+  "title": "아랍어 혼합 숫자",
+  "scope": "레이아웃의 문단 방향 메뉴에서 단순 본문 조판 미리보기와 사본 내보내기",
+  "out_of_scope": [
+    "전체 페이지 재조판",
+    "복합 필드와 보호된 문서",
+    "상속 스타일 방향 계산"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3 Paragraphs and Rich Formatting",
+      "qnames": [
+        "w:p",
+        "w:r",
+        "w:t",
+        "w:bidi",
+        "w:rtl",
+        "w:textDirection"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "العربية (123) שלום ABC"
+  },
+  "require": [
+    "편집 가능한 DOCX 단순 본문 문단"
+  ],
+  "behavior": [
+    "아랍어와 숫자를 유니코드 논리 순서로 유지한다"
+  ],
+  "ensure": [
+    "취소 시 원본과 편집 상태 보존",
+    "문자 논리 순서 유지"
+  ],
+  "failures": {
+    "invalid": "지원되는 문단이 없으면 내보내기 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본 XML의 방향과 목록 속성 확인 후 재열기하여 조판 대화상자에서 확인"
+  },
+  "tests": [
+    "DOCX-271~280"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxDirection.ts",
+      "src/adapters/office/directionSegments.ts",
+      "src/components/DocxDirectionDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/direction.test.mjs",
+      "verification/docx/direction.spec.mjs"
+    ]
+  }
+}

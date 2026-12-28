@@ -1,3 +1,5 @@
+import { DocxDirectionDialog } from "./DocxDirectionDialog";
+import { directionDocument, type DirectionDocument } from "../adapters/office/docxDirection";
 import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
@@ -206,6 +208,8 @@ export default function DocxEditorPanel({
     }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
   }
 
+  const [direction,setDirection] = useState<DirectionDocument | null>(null);
+  useEffect(()=>setDirection(null),[docBytes,canEdit]);
   const serialize = useCallback(async () => {
     const api = editorApiRef.current;
     await api?.flushPendingInput();
@@ -392,7 +396,21 @@ export default function DocxEditorPanel({
           : "bg-white rounded-2xl border-2 border-blue-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {direction && canEdit && <DocxDirectionDialog source={direction}
+        close={()=>setDirection(null)} save={bytes=>{
+          setDirection(null);
+          void write("copy",bytes);
+        }} />}
       <OfficeRibbon
+        onDirection={async ()=>{
+          if (!canEdit || saving) return;
+          try {
+            const bytes = await serialize();
+            if (bytes) setDirection(directionDocument(new Uint8Array(bytes)));
+          } catch (error) {
+            reportError(error);
+          }
+        }}
         versions={versions}
         recovery={recovery}
         properties={properties}

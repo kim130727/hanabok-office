@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 348,
-  "implementationRate": 37.7,
+  "contractCount": 358,
+  "implementationRate": 38,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1130,
+    "implemented": 1140,
     "roundtripTested": 920,
-    "unitTested": 210,
+    "unitTested": 220,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 720,
+    "adapter": 730,
     "extend-engine": 20,
-    "unknown": 1780,
+    "unknown": 1770,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 210,
-    "proposed": 1780,
+    "unit-tested": 220,
+    "proposed": 1770,
     "unsupported": 30,
     "specified": 10
   },
@@ -2144,6 +2144,86 @@
       "id": "DOCX-270",
       "title": "텍스트 상자 조합",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-271",
+      "title": "RTL 문단",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-272",
+      "title": "RTL 런",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-273",
+      "title": "아랍어 혼합 숫자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-274",
+      "title": "히브리어 혼합 라틴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-275",
+      "title": "동아시아 세로쓰기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-276",
+      "title": "세로쓰기 라틴 회전",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-277",
+      "title": "미러링 괄호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-278",
+      "title": "양방향 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-279",
+      "title": "양방향 목록",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-280",
+      "title": "방향 전환 내보내기",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

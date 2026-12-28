@@ -9,6 +9,7 @@
 @source "../../src/components/DocumentProperties.tsx";
 @source "../../src/components/OfficeRibbon.tsx";
 @source "../../src/components/PdfOutputDialog.tsx";
+@source "../../src/components/DocxDirectionDialog.tsx";
 @source "../../src/components/*Panel.tsx";
 @import "../../src/styles/office.css";
 

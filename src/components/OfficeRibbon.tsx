@@ -117,6 +117,7 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
+  onDirection?: () => void;
   extraControls?: React.ReactNode;
   compact?: boolean;
   unsaved?: boolean;
@@ -303,6 +304,7 @@ export function OfficeRibbon({
   onRename,
   onDelete,
   onClose,
+  onDirection,
   extraControls,
   compact = false,
   unsaved = false,
@@ -516,7 +518,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
