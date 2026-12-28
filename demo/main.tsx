@@ -1,3 +1,4 @@
+import { createDemoApprovals } from "./adapters/demoApprovals";
 import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import "./demo.css";
@@ -49,11 +50,14 @@ function DemoApp() {
     }) };
   }, [firebaseConfig, mockApi, actor]);
 
+  const approvals=useMemo(()=>isFirebaseMode ? undefined : createDemoApprovals(mockApi,
+    new URLSearchParams(location.search).get("simulateApproval")==="approved"),[isFirebaseMode,mockApi]);
+
   return (
     <div className="h-dvh w-screen flex flex-col overflow-hidden bg-[#f7f6f2]">
       <main className="flex-1 min-h-0 overflow-hidden">
         <HanabokOfficeWorkspace
-          api={api}
+          api={api} approvalPort={approvals}
           libraryReadOnly={!actor.canEdit}
           fullScreen
           host={{

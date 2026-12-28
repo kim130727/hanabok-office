@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 620,
+      "adapter": 630,
       "extend-engine": 20,
-      "unknown": 1890,
+      "unknown": 1880,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1890,
+      "proposed": 1880,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 100
+      "unit-tested": 110
     }
   },
   "groups": [
@@ -12634,19 +12634,27 @@
       ],
       "ooxmlHints": "버전·전자결재 호스트 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/localWorkspaceMeta.ts",
+          "src/components/VersionHistoryDrawer.tsx",
+          "src/components/HanabokOfficeWorkspace.tsx",
+          "desktop/web/main.tsx",
+          "src/adapters/office/approval.ts",
+          "src/components/ApprovalHistory.tsx",
+          "demo/adapters/demoApprovals.ts"
+        ],
+        "notes": "로컬 버전 관리 및 웹 호스트 결재 고정본과 취소 정책"
       },
       "featureCount": 10,
       "featureIds": [

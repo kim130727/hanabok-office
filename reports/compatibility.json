@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 238,
-  "implementationRate": 34,
+  "contractCount": 248,
+  "implementationRate": 34.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1020,
+    "implemented": 1030,
     "roundtripTested": 920,
-    "unitTested": 100,
+    "unitTested": 110,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 620,
+    "adapter": 630,
     "extend-engine": 20,
-    "unknown": 1890,
+    "unknown": 1880,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1890,
+    "proposed": 1880,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 100
+    "unit-tested": 110
   },
   "contracts": [
     {
@@ -1023,6 +1023,86 @@
     {
       "id": "CORE-210",
       "title": "검색 페이지네이션",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-211",
+      "title": "버전 이름 메모",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-212",
+      "title": "버전 목록 페이지네이션",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-213",
+      "title": "버전 파일 다운로드",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-214",
+      "title": "버전 이력 보존 한도",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-215",
+      "title": "복원 사유 기록",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-216",
+      "title": "상신 전 문서 해시 고정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-217",
+      "title": "상신 중 편집 분리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-218",
+      "title": "결재 대기 표시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-219",
+      "title": "결재 취소 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-220",
+      "title": "승인 문서 읽기 전용 미리보기",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

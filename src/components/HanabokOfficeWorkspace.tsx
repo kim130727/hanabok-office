@@ -1,3 +1,5 @@
+import { ApprovalHistory } from "./ApprovalHistory";
+import type { OfficeApprovalPort } from "../adapters/office/approval";
 import { FileLibrary, useFileLibrary } from "./FileLibrary";
 import { applyToFiles, changeFiles } from "../adapters/office/fileLibrary";
 import {
@@ -72,6 +74,7 @@ const OnlyOfficePanel = lazy(() => import("./OnlyOfficePanel"));
 
 export interface HanabokOfficeWorkspaceProps {
   api: OfficeWorkspacePort;
+  approvalPort?: OfficeApprovalPort;
   libraryReadOnly?: boolean;
   templatesApi?: OfficeTemplatesPort;
   host?: HostContext;
@@ -125,7 +128,7 @@ export function HanabokOfficeWorkspace(props: HanabokOfficeWorkspaceProps) {
 }
 
 function WorkspaceContent({
-  cacheScope,
+  cacheScope, approvalPort,
   libraryReadOnly = false,
   api,
   templatesApi,
@@ -138,7 +141,7 @@ function WorkspaceContent({
   getApprovalUrl,
 }: HanabokOfficeWorkspaceProps & {cacheScope: string}) {
   const {
-    saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots,
+    updateRevisionMemo, saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots,
   } = useMemo(() => createWorkspaceMeta(cacheScope), [cacheScope]);
   const [section, setSection] = useState<"documents" | "templates">("documents");
   const library = useFileLibrary(cacheScope);
@@ -147,6 +150,7 @@ function WorkspaceContent({
   const requestSequence = useRef(0);
 
   // CORE-03: 버전 히스토리 드로어 상태
+  const [historyEditable,setHistoryEditable]=useState(false);
   const [historyDoc, setHistoryDoc] = useState<OfficeDocumentItem | null>(null);
   const [historyRevisions, setHistoryRevisions] = useState<MergedRevisionEntry[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
@@ -481,6 +485,7 @@ function WorkspaceContent({
 
   // CORE-03: 버전 히스토리 열기 및 복원
   const handleOpenHistory = async (doc: OfficeDocumentItem) => {
+    setHistoryEditable(false);
     setHistoryDoc(doc);
     setHistoryLoading(true);
     setHistoryRevisions([]);
@@ -489,6 +494,8 @@ function WorkspaceContent({
         api.getDocument(doc.id),
         listRevisionSnapshots(doc.id),
       ]);
+      setHistoryEditable(detail.can_edit && !libraryReadOnly);
+      setHistoryDoc(detail.document);
       const mergedMap = new Map<number, MergedRevisionEntry>();
       for (const rev of detail.revisions ?? []) {
         mergedMap.set(rev.version_number, {
@@ -517,22 +524,23 @@ function WorkspaceContent({
     }
   };
 
-  const handleRestoreVersion = async (snapshot: LocalRevisionSnapshot) => {
-    if (!historyDoc) return;
+  const handleRestoreVersion = async (snapshot: LocalRevisionSnapshot, reason:string) => {
+    if (!historyDoc || !historyEditable || !reason.trim()) return;
+    const note = "v"+snapshot.version+"에서 복원 · "+reason;
     setRestoringVersion(snapshot.version);
     try {
       let savedDoc: OfficeDocumentItem;
       if (snapshot.encoding === "utf8") {
         const res = await api.updateDocument(historyDoc.id, {
           content: snapshot.content,
-          note: `v${snapshot.version}에서 복원`,
+          note, expected_etag:historyDoc.remote_etag,
         });
         savedDoc = res.document;
         updateTab(historyDoc.id, (t) => ({ ...t, doc: savedDoc, content: snapshot.content }));
       } else {
         const bytes = decodeBase64ToBytes(snapshot.content);
         const res = await api.saveDocumentBytes(historyDoc.id, bytes, {
-          note: `v${snapshot.version}에서 복원`,
+          note, expectedEtag:historyDoc.remote_etag,
         });
         savedDoc = res.document;
         updateTab(historyDoc.id, (t) => ({ ...t, doc: savedDoc }));
@@ -541,7 +549,7 @@ function WorkspaceContent({
         docId: savedDoc.id,
         version: savedDoc.version,
         fileSize: snapshot.fileSize,
-        note: `v${snapshot.version}에서 복원`,
+        note,
         createdAt: savedDoc.updated_at,
         encoding: snapshot.encoding,
         content: snapshot.content,
@@ -1312,13 +1320,24 @@ function WorkspaceContent({
         {/* CORE-03: 버전 히스토리 조회 및 이전 버전 복원 드로어 */}
         {historyDoc && (
           <VersionHistoryDrawer
+            key={historyDoc.id+":"+historyDoc.version}
             doc={historyDoc}
+            canEdit={historyEditable}
+            onMemo={async (snapshot,memo)=>{
+              if (!historyEditable) throw new Error("읽기 전용");
+              await updateRevisionMemo(snapshot,memo);
+              setHistoryRevisions(rows=>rows.map(row=>row.snapshot===snapshot
+                ? {...row,snapshot:{...snapshot,memo:memo.trim()}} : row));
+            }}
             revisions={historyRevisions}
             loading={historyLoading}
             restoringVersion={restoringVersion}
             onRestore={handleRestoreVersion}
             onClose={() => setHistoryDoc(null)}
-          />
+          >
+            {approvalPort && !historyLoading && <ApprovalHistory port={approvalPort} api={api}
+              doc={historyDoc} editable={historyEditable}/>}
+          </VersionHistoryDrawer>
         )}
       </div>
     </OfficeStorage.Provider>

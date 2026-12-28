@@ -857,3 +857,49 @@ test("CORE-201~210 권한별 검색, 현지 날짜, 정렬과 페이지 경계",
   assert.deepEqual(ids({page:99,size:5}),[6]);
   assert.deepEqual(ids({}),[10,2,3,4,5,6]);
 });
+
+test("CORE-211~215 메모와 복원 사유 보존, 문서별 최신 15건",async()=>{
+  const {createWorkspaceMeta}=await loadTs("../src/adapters/office/localWorkspaceMeta.ts");
+  const meta=createWorkspaceMeta("history-test");
+  const record={docId:42,createdAt:"2026-12-28",encoding:"utf8",fileSize:1,note:"복원 · 사유",content:"a"};
+  for(let version=1;version<=17;version++) await meta.saveRevisionSnapshot({...record,version});
+  const rows=await meta.listRevisionSnapshots(42);
+  assert.equal(rows.length,15);
+  assert.equal(rows.at(-1).version,3);
+  await meta.updateRevisionMemo(rows[0]," 검토본 ");
+  await meta.saveRevisionSnapshot({...record,version:17,note:"열기"});
+  const [saved]=await meta.listRevisionSnapshots(42);
+  assert.equal(saved.memo,"검토본");
+  assert.equal(saved.note,record.note);
+  await assert.rejects(meta.updateRevisionMemo({...saved,version:1},"만료"),/변경/);
+  await meta.deleteRevisionSnapshots(42);
+});
+
+test("CORE-216~220 고정본 무결성, 변경·중복 상신 거부 및 취소 정책",async()=>{
+  const {freezeApproval,verifyApproval}=await loadTs("../src/adapters/office/approval.ts");
+  const {createDemoApprovals}=await loadTs("../demo/adapters/demoApprovals.ts");
+  const instance=createMockOfficeInstance();
+  const api=instance.getPort("editor");
+  const {document:doc}=await api.createDocument({title:"검토",doc_type:"TXT",content:"원본",visibility:"PRIVATE"});
+  const port=createDemoApprovals(api);
+  const copy=await freezeApproval(api,doc);
+  await assert.rejects(freezeApproval(instance.getPort("viewer"),doc));
+  await port.submit(copy);
+  await assert.rejects(port.submit(copy));
+  const pending=await port.get(doc.id);
+  await api.updateDocument(doc.id,{content:"변경",expected_etag:doc.remote_etag});
+  await assert.rejects(freezeApproval(api,doc));
+  assert.equal(new TextDecoder().decode((await verifyApproval(pending,doc.id)).bytes),"원본");
+  pending.bytes[0]^=1;
+  await assert.rejects(verifyApproval(pending,doc.id));
+  await assert.rejects(port.cancel(doc.id,"다른 요청"));
+  await port.cancel(doc.id,pending.id);
+  assert.equal(await port.get(doc.id),null);
+  await assert.rejects(port.submit(copy));
+  const approved=createDemoApprovals(api,true);
+  await approved.submit(await freezeApproval(api,(await api.getDocument(doc.id)).document));
+  const record=await approved.get(doc.id);
+  assert.equal(record.status,"approved");
+  assert.equal(record.canCancel,false);
+  await assert.rejects(approved.cancel(doc.id,record.id));
+});

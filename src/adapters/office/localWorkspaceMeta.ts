@@ -12,6 +12,7 @@ export interface LocalRevisionSnapshot {
   version: number;
   fileSize: number;
   note: string;
+  memo?: string;
   createdAt: string;
   encoding: "utf8" | "base64";
   content: string;
@@ -25,7 +26,7 @@ export interface TrashedDocMeta {
 const DB_NAME = "hanabok_office_revisions";
 const STORE_NAME = "revisions";
 const DB_VERSION = 1;
-const MAX_SNAPSHOTS_PER_DOC = 15;
+export const MAX_SNAPSHOTS_PER_DOC = 15;
 
 const FOLDERS_KEY = "hanabok_office_folders_v1";
 const DOC_FOLDER_MAP_KEY = "hanabok_office_doc_folders_v1";
@@ -94,6 +95,38 @@ function runIdb<T>(
 
 export function createWorkspaceMeta(scope = "") {
   const prefix = scope ? JSON.stringify([scope]) + ":" : "";
+  async function writeSnapshot(record: LocalRevisionSnapshot, memoOnly = false) {
+    const db = await openRevisionDb();
+    function merge(old?: LocalRevisionSnapshot) {
+      if (memoOnly) {
+        if (!old || old.content !== record.content || old.encoding !== record.encoding)
+          throw new Error("버전이 변경되었습니다. 기록을 다시 열어 주세요.");
+        return {...old, memo:record.memo?.trim().slice(0,100)};
+      }
+      return old && old.content === record.content && old.encoding === record.encoding
+        ? {...record, memo:old.memo, note:old.note} : record;
+    }
+    if (!db) {
+      memorySnapshots.set(record.key, merge(memorySnapshots.get(record.key)));
+      return;
+    }
+    await new Promise<void>((resolve,reject)=>{
+      const tx=db.transaction(STORE_NAME,"readwrite");
+      const store=tx.objectStore(STORE_NAME);
+      const get=store.get(record.key);
+      get.onsuccess=()=>{
+        try { store.put(merge(get.result)); }
+        catch(error) { reject(error); tx.abort(); }
+      };
+      tx.oncomplete=()=>resolve();
+      tx.onabort=()=>reject(tx.error ?? new Error("버전 저장 실패"));
+    });
+  }
+
+  async function updateRevisionMemo(snapshot: LocalRevisionSnapshot, memo: string) {
+    await writeSnapshot({...snapshot, key:prefix + snapshot.docId + ":" + snapshot.version, memo},true);
+  }
+
   async function saveRevisionSnapshot(
     snapshot: Omit<LocalRevisionSnapshot, "key">,
   ): Promise<void> {
@@ -101,19 +134,16 @@ export function createWorkspaceMeta(scope = "") {
       ...snapshot,
       key: prefix + `${snapshot.docId}:${snapshot.version}`,
     };
+    await writeSnapshot(record);
     const db = await openRevisionDb();
-    if (!db) {
-      memorySnapshots.set(record.key, record);
-      return;
-    }
-    await runIdb(db, "readwrite", (store) => store.put(record));
 
     // 문서당 최대 MAX_SNAPSHOTS_PER_DOC 개만 유지
     const existing = await listRevisionSnapshots(snapshot.docId);
     if (existing.length > MAX_SNAPSHOTS_PER_DOC) {
       const stale = existing.slice(MAX_SNAPSHOTS_PER_DOC);
       for (const item of stale) {
-        await runIdb(db, "readwrite", (store) => store.delete(item.key)).catch(() => {});
+        if (db) await runIdb(db, "readwrite", (store) => store.delete(item.key));
+        else memorySnapshots.delete(item.key);
       }
     }
   }
@@ -187,7 +217,7 @@ export function createWorkspaceMeta(scope = "") {
   function saveTrashMap(map: Record<string, TrashedDocMeta>): void {
     writeJsonStorage(TRASH_KEY + prefix, map);
   }
-  return { saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots, loadFolders, saveFolders, loadDocFolderMap, saveDocFolderMap, loadTrashMap, saveTrashMap };
+  return { updateRevisionMemo, saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots, loadFolders, saveFolders, loadDocFolderMap, saveDocFolderMap, loadTrashMap, saveTrashMap };
 }
 
 export const { saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots, loadFolders, saveFolders, loadDocFolderMap, saveDocFolderMap, loadTrashMap, saveTrashMap } = createWorkspaceMeta();

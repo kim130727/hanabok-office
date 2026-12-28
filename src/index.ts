@@ -82,3 +82,5 @@ export { default as PptxEditorPanel, type PptxEditorPanelProps } from "./compone
 export { default as HwpEditorPanel, type HwpEditorPanelProps } from "./components/HwpEditorPanel";
 export { default as PdfPreviewPanel, type PdfPreviewPanelProps } from "./components/PdfPreviewPanel";
 export { default as OnlyOfficePanel, type OnlyOfficePanelProps } from "./components/OnlyOfficePanel";
+
+export type { ApprovalCopy, ApprovalRecord, OfficeApprovalPort } from "./adapters/office/approval";
