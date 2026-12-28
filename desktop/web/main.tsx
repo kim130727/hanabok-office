@@ -1,3 +1,4 @@
+import { TemplateGenerator } from "../../src/components/TemplateGenerator";
 import { VersionHistoryDrawer } from "../../src/components/VersionHistoryDrawer";
 import { MAX_SNAPSHOTS_PER_DOC, encodeBytesToBase64, decodeBase64ToBytes, type LocalRevisionSnapshot } from "../../src/adapters/office/localWorkspaceMeta";
 import { changeFiles } from "../../src/adapters/office/fileLibrary";
@@ -165,6 +166,7 @@ function DesktopApp() {
               />
             </label>
 
+            {canEdit && <TemplateGenerator/>}
             <div className="grid grid-cols-3 gap-2 pt-2">
               {(["DOCX", "XLSX", "PPTX"] as OfficeDocType[]).map((t) => (
                 <button

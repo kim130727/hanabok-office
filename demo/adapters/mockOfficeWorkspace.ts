@@ -14,7 +14,7 @@ import type {
 } from "../../src/types/office";
 import {
   buildBoundOfficeBinary,
-  resolveFieldBindings,
+  prepareTemplateBindings,
 } from "../../src/adapters/office/templateBinder";
 import type {
   OfficeTemplatesPort,
@@ -604,7 +604,10 @@ export function createMockOfficeInstance(): MockOfficeInstance {
             Object.values(payload.data_json).find((v) => typeof v === "string" && v.trim()) ||
               `${tpl.name} 작성본`,
           );
-        const bindings = resolveFieldBindings(payload.data_json, tpl.latest_version.bindings_json);
+        const prepared=prepareTemplateBindings({docType:tpl.doc_type,schemaJson:tpl.latest_version.schema_json,
+          bindingsJson:tpl.latest_version.bindings_json,dataJson:payload.data_json});
+        const bindings=Object.fromEntries(prepared.report.map(row=>[row.target,row.formattedValue]));
+        payload={...payload,data_json:prepared.values};
         let createdDoc: OfficeDocumentItem | null = null;
 
         if (payload.create_office_document !== false) {

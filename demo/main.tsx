@@ -58,6 +58,7 @@ function DemoApp() {
       <main className="flex-1 min-h-0 overflow-hidden">
         <HanabokOfficeWorkspace
           api={api} approvalPort={approvals}
+          templatesApi={!isFirebaseMode && actor.canEdit ? mockApi : undefined}
           libraryReadOnly={!actor.canEdit}
           fullScreen
           host={{

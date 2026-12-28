@@ -1,3 +1,4 @@
+import { TemplateGenerator } from "./TemplateGenerator";
 import { ApprovalHistory } from "./ApprovalHistory";
 import type { OfficeApprovalPort } from "../adapters/office/approval";
 import { FileLibrary, useFileLibrary } from "./FileLibrary";
@@ -1053,6 +1054,7 @@ function WorkspaceContent({
                   </div>
                 )}
 
+                {!libraryReadOnly && <TemplateGenerator/>}
                 {loadingList ? (
                   <div className="py-10 text-center text-sm text-slate-500">문서 목록을 불러오는 중...</div>
                 ) : <FileLibrary library={library} documents={documents} remoteTrash={remoteTrash}

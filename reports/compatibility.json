@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 248,
-  "implementationRate": 34.3,
+  "contractCount": 258,
+  "implementationRate": 34.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1030,
+    "implemented": 1040,
     "roundtripTested": 920,
-    "unitTested": 110,
+    "unitTested": 120,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 630,
+    "adapter": 640,
     "extend-engine": 20,
-    "unknown": 1880,
+    "unknown": 1870,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1880,
+    "proposed": 1870,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 110
+    "unit-tested": 120
   },
   "contracts": [
     {
@@ -1103,6 +1103,86 @@
     {
       "id": "CORE-220",
       "title": "승인 문서 읽기 전용 미리보기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-221",
+      "title": "사용자 필드 정의",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-222",
+      "title": "필수 바인딩 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-223",
+      "title": "기본값 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-224",
+      "title": "날짜 형식 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-225",
+      "title": "통화 형식 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-226",
+      "title": "숫자 형식 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-227",
+      "title": "XLSX 이름 범위 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-228",
+      "title": "DOCX 콘텐츠 컨트롤 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-229",
+      "title": "PPTX 자리표시자 바인딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-230",
+      "title": "바인딩 보고서 생성",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

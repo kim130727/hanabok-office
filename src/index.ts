@@ -48,6 +48,8 @@ export {
   bindingKindLabel,
   bindingPlaceholderForDocType,
   buildBoundOfficeBinary,
+  prepareTemplateBindings,
+  type BuildBoundParams,
   defaultBindingKindForDocType,
   formatBoundValue,
   resolveFieldBindings,

@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "./main.tsx";
 @source "../../src/components/FileLibrary.tsx";
+@source "../../src/components/TemplateGenerator.tsx";
 @source "../../src/components/VersionHistoryDrawer.tsx";
 @source "../../src/components/DocumentSearch.tsx";
 @source "../../src/components/VersionComparison.tsx";

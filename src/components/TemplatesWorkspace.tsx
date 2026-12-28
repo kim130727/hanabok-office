@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, ExternalLink, FileText, LayoutTemplate, Plus, Send, Trash2, Wrench } from "lucide-react";
 import type { OfficeTemplatesPort } from "../adapters/office/storage";
 import {
+  prepareTemplateBindings,
   bindingKindLabel,
   bindingPlaceholderForDocType,
   defaultBindingKindForDocType,
@@ -108,21 +109,11 @@ export function TemplatesWorkspace({
     setFormError("");
     setFormMessage("");
 
-    const props = selectedTemplate.latest_version.schema_json.properties;
-    const dataJson: Record<string, unknown> = {};
-    for (const [key, prop] of Object.entries(props)) {
-      const raw = formValues[key];
-      if (raw === "" || raw === undefined) continue;
-      if (prop.type === "integer") {
-        dataJson[key] = Number(raw);
-      } else if (prop.type === "boolean") {
-        dataJson[key] = raw === "true";
-      } else {
-        dataJson[key] = raw;
-      }
-    }
-
     try {
+      const {values:dataJson}=prepareTemplateBindings({
+        docType:selectedTemplate.doc_type,schemaJson:selectedTemplate.latest_version.schema_json,
+        bindingsJson:selectedTemplate.latest_version.bindings_json,dataJson:formValues,
+      });
       const res = await workspaceApi.createSubmission({
         template_version_id: selectedTemplate.latest_version.id,
         department_id: formDepartmentId ? Number(formDepartmentId) : null,
@@ -150,7 +141,10 @@ export function TemplatesWorkspace({
 
     for (const f of builderFields) {
       const key = f.key.trim();
-      if (!key) continue;
+      if (!key || key in properties || (f.required && !f.hwpBinding.trim())) {
+        setBuilderError("필드 키와 필수 바인딩 대상을 입력하고 중복 키를 확인하세요.");
+        return;
+      }
       if (f.required) required.push(key);
 
       if (f.fieldType === "integer" || f.fieldType === "currency") {
@@ -540,7 +534,7 @@ export function TemplatesWorkspace({
                         {isReq && <span className="text-rose-600 ml-1">*</span>}
                         {binding && (
                           <span className="ml-2 text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">
-                            누름틀: {binding}
+                            연결 대상 {binding}
                           </span>
                         )}
                       </label>

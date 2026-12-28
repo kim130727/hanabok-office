@@ -1,0 +1,69 @@
+{
+  "id": "CORE-230",
+  "title": "바인딩 보고서 생성",
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "웹 및 데스크톱 새 OOXML 문서 생성",
+  "out_of_scope": [
+    "기존 원본 파일의 제자리 치환",
+    "호스트 영구 저장"
+  ],
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "clause": "Part 1: w:sdt, definedName, p:ph"
+    }
+  ],
+  "input": {
+    "document": "BuildBoundParams",
+    "scope": "웹 및 데스크톱 새 OOXML 문서 생성"
+  },
+  "require": [
+    "문서 작성 권한과 입력 스키마"
+  ],
+  "behavior": [
+    "대상·값 출처·표시값을 화면과 JSON으로 제공"
+  ],
+  "ensure": [
+    "표시값과 연결 대상 일치"
+  ],
+  "failures": {
+    "invalid": "유효하지 않은 필드나 대상은 생성 전 오류 표시"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "import": false,
+    "export": true,
+    "roundtrip": "생성 파일의 XML 확인 및 XLSX 재열기"
+  },
+  "tests": [
+    "CORE-221~230"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/templateBinder.ts",
+      "src/components/TemplateGenerator.tsx",
+      "src/components/TemplatesWorkspace.tsx",
+      "src/components/HanabokOfficeWorkspace.tsx",
+      "desktop/web/main.tsx"
+    ],
+    "testFiles": [
+      "tests/template-binding.test.mjs",
+      "verification/template-binding.spec.mjs"
+    ]
+  }
+}
