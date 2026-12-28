@@ -1,7 +1,8 @@
+import { structureDiff } from "./evidence.mjs";
 import { compareOoxmlRoundTrip } from "./roundtrip-comparator.mjs";
 import { test, expect } from "@playwright/test";
 import { zipSync, unzipSync, strFromU8, strToU8 } from "fflate";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 for (const [format, file] of Object.entries({
   docx: "korean-official-doc.docx",
@@ -9,7 +10,7 @@ for (const [format, file] of Object.entries({
   pptx: "worship-slides.pptx",
 })) {
   for (const corrupt of [false, true]) {
-    test(format + (corrupt ? " CRC 오류 차단" : " 정상 문서 열기"), async ({ page }) => {
+    test(format + (corrupt ? " CRC 오류 차단" : " 정상 문서 열기"), async ({ page }, info) => {
       await page.route(/^https?:/, route =>
         new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
       const workers = [];
@@ -37,6 +38,9 @@ for (const [format, file] of Object.entries({
         await page.getByRole("button", {name:"편집본 저장", exact:true}).click();
         const bytes = await readFile(await (await download).path());
         const diff = compareOoxmlRoundTrip(buffer, bytes, {expectedFormat: format});
+        const diffPath = info.outputPath("ooxml-diff.json");
+        await writeFile(diffPath, JSON.stringify(structureDiff(diff),null,2));
+        await info.attach("ooxml-diff.json", {path:diffPath, contentType:"application/json"});
         expect(diff.errors).toEqual([]);
         await page.getByRole("button", { name: "빠른 저장", exact: true }).click();
         await expect(page.getByText("v2", { exact: true }).first()).toBeVisible();

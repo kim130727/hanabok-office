@@ -9,6 +9,16 @@
 @source "../../src/components/DocumentProperties.tsx";
 @source "../../src/components/OfficeRibbon.tsx";
 @source "../../src/components/PdfOutputDialog.tsx";
+@source "../../src/components/DocxDirectionDialog.tsx";
+@source "../../src/components/ScriptFontDialog.tsx";
+@source "../../src/components/TypographyDialog.tsx";
+@source "../../src/components/DocxStylePane.tsx";
+@source "../../src/components/DocxDefaults.tsx";
+@source "../../src/components/DocxListDialog.tsx";
+@source "../../src/components/DocxSpacingDialog.tsx";
+@source "../../src/components/DocxTabsDialog.tsx";
+@source "../../src/components/DocxPageDialog.tsx";
+@source "../../src/components/DocxLineDialog.tsx";
 @source "../../src/components/*Panel.tsx";
 @import "../../src/styles/office.css";
 

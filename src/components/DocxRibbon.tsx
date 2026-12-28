@@ -10,6 +10,9 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onLineNumbers?: ()=>void;
+  onPageLayout?: ()=>void;
+  onDirection?: () => void;
   actions: RibbonAction[];
   adapter: ChurchOfficeCommandAdapter;
   locked: boolean;
@@ -17,7 +20,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -36,8 +39,11 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run }: Props) 
   }
   function menu(label: string, Icon: LucideIcon, choices: RibbonAction[]) {
     return <RibbonMenu label={label} face={<><Icon/>{label}</>} className={tab === "table" ? "" : "hb-docx-menu"}
-      disabled={!choices.some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
+      disabled={!(onDirection && choices.some(a=>a[1]==="setRtl") && !locked) && !choices.some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
       {choices.map(a => item(a))}
+      {onDirection && choices.some(a=>a[1]==="setRtl") &&
+        <button type="button" className="hb-key" data-command="docx.271" disabled={locked}
+          onClick={onDirection}><Settings2/>글자 방향과 세로쓰기</button>}
     </RibbonMenu>;
   }
   const breaks = <div className="hb-row">
@@ -67,7 +73,14 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run }: Props) 
         <Group title="페이지 배경">{key("watermark",FileText)}</Group>
       </>;
       case "layout": return <>
-        <Group title="페이지 설정"><div className="hb-row">{key("pageSetup",Settings2)}{breaks}</div></Group>
+        <Group title="페이지 설정"><div className="hb-row">{key("pageSetup",Settings2)}
+          {onPageLayout && <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.361"
+            onClick={onPageLayout}><Grid2X2/>격자와 제본</button>}
+          {breaks}</div></Group>
+        {onLineNumbers && <Group title="줄 번호">
+          <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.371"
+            onClick={onLineNumbers}><ListTree/>줄 번호 설정</button>
+        </Group>}
         <Group title="단락"><div className="hb-row">{key("outdent",IndentDecrease,false)}{key("indent",IndentIncrease,false)}</div>
           {key("paragraphSpacingDialog",Pilcrow,false)}</Group>
         <Group title="방향">{menu("문단 방향",TextCursorInput,options("setLtr","setRtl"))}</Group>

@@ -6,6 +6,47 @@
 const OBLIQUE_SKEW = -0.21; // ~12deg synthetic oblique
 const KOREAN_RE = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
 
+// Some bundled fonts have no glyph for decomposed Hangul, combining marks or
+// supplementary characters. Paint the affected run using browser font fallback
+// within its original layout box, leaving the worker canvas and document untouched.
+const complexText = /[\u1100-\u11ff\u{10000}-\u{10ffff}\u0300-\u036f]/u;
+const combiningOnly = /^\p{M}+$/u;
+
+function previewText(run: HTMLElement) {
+  let text = run.textContent ?? "";
+  // The layout mirror can put a combining accent in a zero-width run of its own.
+  let next = run.nextElementSibling;
+  while (next instanceof HTMLElement && next.matches(".layout-run-text") &&
+    combiningOnly.test(next.textContent ?? "") && next.offsetWidth === 0) {
+    text += next.textContent;
+    next = next.nextElementSibling;
+  }
+  return text;
+}
+
+function drawUnicodeRun(ctx: CanvasRenderingContext2D, run: HTMLElement, text: string,
+  x: number, y: number, w: number, h: number, background: string) {
+  const style = getComputedStyle(run);
+  const size = parseFloat(style.fontSize);
+  if (!size || run.dir === "rtl" || !text.trim()) return false;
+  ctx.font = style.fontStyle + " " + style.fontWeight + " " + size + 'px ' +
+    style.fontFamily + ', "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "SimSun-ExtB"';
+  const advance = ctx.measureText(text).width;
+  if (!advance) return false;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x,y,w,h);
+  ctx.clip();
+  ctx.fillStyle = background;
+  ctx.fillRect(x,y,w,h);
+  ctx.fillStyle = run.style.color || "#111";
+  ctx.translate(x,y + h * 0.79);
+  ctx.scale(w / advance,1);
+  ctx.fillText(text,0,0);
+  ctx.restore();
+  return true;
+}
+
 let sampleCanvas: HTMLCanvasElement | null = null;
 let sampleCtx: CanvasRenderingContext2D | null = null;
 
@@ -74,8 +115,9 @@ export function updateDocxItalicPreview(root: HTMLElement) {
     }
 
     const existingOverlay = page.querySelector<HTMLCanvasElement>("canvas[data-hb-oblique]");
-    const runs = Array.from(page.querySelectorAll<HTMLElement>('.layout-run-text[style*="italic"]'))
-      .filter(run => run.style.fontStyle === "italic" && KOREAN_RE.test(run.textContent ?? ""));
+    const runs = Array.from(page.querySelectorAll<HTMLElement>(".layout-run-text"))
+      .filter(run => complexText.test(previewText(run)) ||
+        (run.style.fontStyle === "italic" && KOREAN_RE.test(run.textContent ?? "")));
 
     if (!runs.length) {
       existingOverlay?.remove();
@@ -147,6 +189,13 @@ export function updateDocxItalicPreview(root: HTMLElement) {
 
       ctx.save();
       ctx.scale(outScale, outScale);
+
+      const text = previewText(run);
+      if (complexText.test(text)) {
+        if (drawUnicodeRun(ctx,run,text,x,y,w,h,bg)) drawnCount++;
+        ctx.restore();
+        continue;
+      }
 
       // Cover the upright Korean glyphs on the untouched source canvas.
       ctx.fillStyle = bg;

@@ -21,6 +21,8 @@ export interface UseOfficeFileShortcuts {
   onReplace?: () => void;
   /** 자동 저장 디바운스 지연 시간(ms, 기본 8000ms) */
   autoSaveDelayMs?: number;
+  composing?: boolean;
+  prepareEdit?: (data: Uint8Array) => Uint8Array;
 }
 
 function download(data: Binary, title: string, extension: string) {
@@ -96,6 +98,8 @@ export function useOfficeFile(
     async (mode: "save" | "copy" | "original" | "compare", supplied?: Binary, isAuto = false, restore?: RecoveryDraft) => {
       if (restore && (pending.current || !scope || (dirty && (restore.key !== session.current || restore.revision !== editRevision.current)))) throw new Error("현재 변경 사항을 먼저 저장하세요.");
       if (pending.current || (!canEdit && mode !== "original")) return;
+      if (isAuto && optionsRef.current.composing) return;
+      const prepareEdit = optionsRef.current.prepareEdit;
       if (mode === "save") clearAutoSaveTimer();
       const autoStart = isAuto ? performance.now() : null;
       pending.current = true;
@@ -125,6 +129,7 @@ export function useOfficeFile(
             mode === "original" ? "아직 저장된 원본이 없습니다." : "파일을 생성하지 못했습니다.",
           );
         }
+        if (mode !== "original" && !restore && prepareEdit) data = prepareEdit(new Uint8Array(data));
         if (mode !== "original" && draft?.id === current.id && draft.version === current.version) {
           const { applyProperties } = await import("../adapters/office/documentProperties");
           data = applyProperties(new Uint8Array(data), draft.model);
@@ -256,7 +261,7 @@ export function useOfficeFile(
   }, [scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, write]);
 
   useEffect(() => {
-    if (!autoSaveEnabled || comparison) {
+    if (!autoSaveEnabled || comparison || options.composing) {
       clearAutoSaveTimer();
     } else if (dirty && stagedRevision.current !== editRevision.current && canEdit && !pending.current && !failed) {
       const delay = scope && !navigator.onLine ? seconds * 1000 : optionsRef.current.autoSaveDelayMs ?? 8000;
@@ -267,7 +272,7 @@ export function useOfficeFile(
       }, delay);
     }
     return clearAutoSaveTimer;
-  }, [comparison, scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
+  }, [options.composing, comparison, scope, seconds, autoSaveEnabled, canEdit, clearAutoSaveTimer, dirty, failed, saving, write]);
 
   const editorRoot = useRef<HTMLElement>(null);
   // CORE-02: 표준 키보드 단축키 (Ctrl/Cmd + S / P / F / H) 통일

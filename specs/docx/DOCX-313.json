@@ -1,0 +1,79 @@
+{
+  "id": "DOCX-313",
+  "title": "목록 스타일 연결",
+  "scope": "홈 스타일 관리 창에서 본문 스타일 관계 점검 및 사본 저장",
+  "out_of_scope": [
+    "머리글·각주 사용량",
+    "조건부 표 서식 계산",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.7 Styles",
+      "qnames": [
+        "w:style",
+        "w:styleId",
+        "w:numId"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/styles.xml",
+        "word/numbering.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "직접 서식"
+  },
+  "require": [
+    "스타일 정의가 있는 편집 가능한 DOCX"
+  ],
+  "behavior": [
+    "문단과 번호 스타일에서 기존 목록 번호를 참조한다"
+  ],
+  "ensure": [
+    "스타일 ID와 본문 직접 서식 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "스타일 관리 사본 XML과 다시 연 문서의 참조 관계 확인"
+  },
+  "tests": [
+    "DOCX-311~320"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxStyleGraph.ts",
+      "src/adapters/office/docxStyleModel.ts",
+      "src/components/DocxStylePane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/styles.test.mjs",
+      "verification/docx/styles.spec.mjs"
+    ]
+  }
+}

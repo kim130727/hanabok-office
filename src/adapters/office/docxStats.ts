@@ -11,34 +11,56 @@ export interface DocxTextStats {
   charsWithoutSpaces: number;
 }
 
+const segmenter = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter("ko", {granularity:"grapheme"}) : null;
+
+export function docxDeletionRange(text: string, start: number, end: number, backward: boolean) {
+  if (!segmenter || !Number.isInteger(start) || !Number.isInteger(end) ||
+      start < 0 || end < start || end > text.length) return null;
+  const segments = segmenter.segment(text);
+  const point = start === end && backward ? start - 1 : start;
+  const first = segments.containing(point);
+  const last = start === end ? first : segments.containing(end - 1);
+  if (!first || !last) return null;
+  const from = first.index, to = last.index + last.segment.length;
+  // Keep ordinary deletion and already aligned selections on the native path.
+  if (start === end ? to - from === 1 : from === start && to === end) return null;
+  return {from, to};
+}
+
+function paragraphText(body: string): string {
+  const runs: string[] = [];
+  // Paragraph tab-stop definitions are not body tab characters.
+  const content = body.replace(/<w:pPr\b(?![^>]*\/>)[^>]*>[\s\S]*?<\/w:pPr>/g, "");
+  for (const match of content.matchAll(/<w:t\b(?![^>]*\/>)[^>]*>([\s\S]*?)<\/w:t>|<w:(tab|br|cr)\b[^>]*\/>/g)) {
+    runs.push(match[2] ? match[2] === "tab" ? "\t" : "\n" : decodeXmlEntities(match[1]));
+  }
+  return runs.join("");
+}
+
 function decodeXmlEntities(str: string): string {
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, "&");
+  const named: Record<string,string> = {lt:"<",gt:">",quot:'"',apos:"'",amp:"&"};
+  return str.replace(/&(lt|gt|quot|apos|amp|#x[\da-fA-F]+|#\d+);/g, (entity, key: string) => {
+    if (!key.startsWith("#")) return named[key];
+    const value = Number(key.startsWith("#x") ? "0" + key.slice(1) : key.slice(1));
+    return value > 0x10ffff || (value >= 0xd800 && value <= 0xdfff) ? entity : String.fromCodePoint(value);
+  });
 }
 
 export function computeDocxStatsFromXml(documentXml: string): DocxTextStats {
   const paragraphs: string[] = [];
-  const pRegex = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
-  let pm: RegExpExecArray | null;
-  while ((pm = pRegex.exec(documentXml)) !== null) {
-    const body = pm[1];
-    const runs: string[] = [];
-    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
-    let tm: RegExpExecArray | null;
-    while ((tm = tRegex.exec(body)) !== null) {
-      runs.push(decodeXmlEntities(tm[1]));
-    }
-    const text = runs.join("");
-    if (text.trim().length > 0) paragraphs.push(text);
+  for (const p of documentXml.matchAll(/<w:p\b[^>]*?(?:\/>|>([\s\S]*?)<\/w:p>)/g)) {
+    const text = paragraphText(p[1] ?? "");
+    if (text.length > 0) paragraphs.push(text);
   }
 
   const joined = paragraphs.join("\n");
-  const charsWithSpaces = [...joined.replace(/\n/g, "")].length;
-  const charsWithoutSpaces = [...joined.replace(/\s+/g, "")].length;
+  let charsWithSpaces = 0, charsWithoutSpaces = 0;
+  for (const item of segmenter?.segment(joined) ?? joined) {
+    const glyph = typeof item === "string" ? item : item.segment;
+    if (!/^[\r\n]+$/.test(glyph)) charsWithSpaces++;
+    if (!/^\s+$/.test(glyph)) charsWithoutSpaces++;
+  }
   const trimmed = joined.trim();
   const words = trimmed.length === 0 ? 0 : trimmed.split(/\s+/).filter(Boolean).length;
 
@@ -90,13 +112,7 @@ export function extractMarkdownFromDocxXml(documentXml: string): string {
   let pm: RegExpExecArray | null;
   while ((pm = pRegex.exec(documentXml)) !== null) {
     const body = pm[1];
-    const runs: string[] = [];
-    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
-    let tm: RegExpExecArray | null;
-    while ((tm = tRegex.exec(body)) !== null) {
-      runs.push(decodeXmlEntities(tm[1]));
-    }
-    const text = runs.join("").trim();
+    const text = paragraphText(body).trim();
     if (!text) continue;
     const styleMatch = body.match(/w:pStyle\s+w:val="([^"]+)"/);
     const style = styleMatch?.[1] ?? "";
@@ -174,17 +190,8 @@ export async function exportDocxToPlainText(docxBytes: Uint8Array): Promise<stri
   const xml = await readDocumentXmlFromZip(docxBytes);
   if (!xml) return "";
   const lines: string[] = [];
-  const pRegex = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
-  let pm: RegExpExecArray | null;
-  while ((pm = pRegex.exec(xml)) !== null) {
-    const tRegex = /<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g;
-    const runs: string[] = [];
-    let tm: RegExpExecArray | null;
-    while ((tm = tRegex.exec(pm[1])) !== null) {
-      runs.push(decodeXmlEntities(tm[1]));
-    }
-    const line = runs.join("");
-    if (line.trim().length > 0) lines.push(line);
+  for (const p of xml.matchAll(/<w:p\b[^>]*?(?:\/>|>([\s\S]*?)<\/w:p>)/g)) {
+    lines.push(paragraphText(p[1] ?? ""));
   }
   return lines.join("\n") + "\n";
 }

@@ -1,0 +1,80 @@
+{
+  "id": "DOCX-306",
+  "title": "기준선 양수 이동",
+  "scope": "홈 글꼴 목록에서 커서 구간 또는 단일 본문 문단의 선택 영역에 고급 조판을 지정하고 사본 저장",
+  "out_of_scope": [
+    "표, 개체와 여러 문단에 걸친 선택",
+    "상속 스타일 계산",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.2 Run Properties",
+      "qnames": [
+        "w:r",
+        "w:rPr",
+        "w:t",
+        "w:position"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "AV 12가나다"
+  },
+  "require": [
+    "편집 가능한 DOCX 단순 본문"
+  ],
+  "behavior": [
+    "양수 기준선 이동으로 글자를 올림"
+  ],
+  "ensure": [
+    "선택 외부 구간과 지정하지 않은 속성 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "DOCX 사본의 자간·장평·기준선과 언어, 문자 폭 변환 및 서식 지우기 확인"
+  },
+  "tests": [
+    "DOCX-301~310"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxTypography.ts",
+      "src/adapters/office/typographyCopy.ts",
+      "src/adapters/office/scriptFontCopy.ts",
+      "src/adapters/office/docxRunCopy.ts",
+      "src/components/TypographyDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/typography.test.mjs",
+      "verification/docx/typography.spec.mjs"
+    ]
+  }
+}

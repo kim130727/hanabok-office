@@ -1,3 +1,4 @@
+import { randomSequence } from "./evidence.mjs";
 import { test, expect } from "@playwright/test";
 import ExcelJS from "exceljs/dist/exceljs.min.js";
 
@@ -5,7 +6,7 @@ const cycles = Number(process.env.OFFICE_PERF_CYCLES ?? 1);
 const local = route => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort();
 
 for (const [format,file] of Object.entries({docx:"korean-official-doc.docx",xlsx:"budget-summary.xlsx",pptx:"worship-slides.pptx"})) {
-  test("CORE-281~283 " + format, async ({page,context},info) => {
+  test(({docx:"CORE-281",xlsx:"CORE-282",pptx:"CORE-283"})[format] + " " + format, async ({page,context},info) => {
     const engines = new Set();
     context.on("request", request => {
       const match = /\/(docx|xlsx|pptx)[^/]*\.wasm/.exec(request.url());
@@ -42,17 +43,19 @@ test("CORE-286~290 스크롤, 자동 저장 및 반복 열기",async ({page,cont
     const grid = page.getByTestId("xlsx-scroll");
     await grid.locator("canvas[data-painted-sheet]").waitFor();
     await page.evaluate(()=>performance.clearMeasures("hanabok.autosave.XLSX"));
-    const frames = await grid.evaluate(async el=>{
+    const random = randomSequence();
+    const steps = Array.from({length:61},()=>60+Math.floor(random()*41));
+    const frames = await grid.evaluate(async (el, steps)=>{
       let last;
       const gaps = [];
       for (let i=0;i<=60;i++) {
         const t = await new Promise(requestAnimationFrame);
         if (last !== undefined) gaps.push(t-last);
         last = t;
-        el.scrollTop += 80;
+        el.scrollTop += steps[i];
       }
       return {scroll:el.scrollTop,ms:Math.round(gaps.reduce((a,b)=>a+b,0)),max:Math.round(Math.max(...gaps))};
-    });
+    }, steps);
     expect(frames.scroll).toBeGreaterThan(0);
     await page.evaluate(()=>{
       window.tasks = [];

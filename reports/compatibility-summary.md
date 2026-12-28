@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 318건
-- **기능 구현률 (참고 지표)**: 36.7% (1100 / 3000)
+- **상세 계약(Contract) 작성 수**: 458건
+- **기능 구현률 (참고 지표)**: 41.3% (1240 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1810 | 60.3% |
-| `adapter` | 700 | 23.3% |
-| `native` | 410 | 13.7% |
+| `unknown` | 1670 | 55.7% |
+| `adapter` | 830 | 27.7% |
+| `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1810 | 60.3% |
+| `proposed` | 1670 | 55.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 180 | 6.0% |
+| `unit-tested` | 320 | 10.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -245,6 +245,16 @@
 | `CORE-288` | 큰 문서 스크롤 프레임 측정 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-289` | 자동 저장 메인 스레드 정체 측정 | P0 | `adapter` | `unit-tested` | No |
 | `CORE-290` | 브라우저 장시간 세션 안정성 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-291` | 문서 fixture 익명화 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-292` | 기준 Office 버전 기록 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-293` | 폰트 파일 버전 고정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-294` | 로캘 시간대 고정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-295` | 비교 허용오차 명시 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-296` | 무작위 시드 고정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-297` | 실패 스크린샷 기록 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-298` | OOXML 구조 diff 보고 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-299` | 실패 기능 ID 자동 연결 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-300` | 회귀 테스트 변경 승인 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |
@@ -275,6 +285,136 @@
 | `DOCX-246` | 단어 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-247` | 문자 수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-250` | 문서 비교 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-251` | 한글 완성형 | P0 | `native` | `unit-tested` | No |
+| `DOCX-252` | 한글 자모 결합 | P0 | `native` | `unit-tested` | No |
+| `DOCX-253` | 이모지 ZWJ | P0 | `native` | `unit-tested` | No |
+| `DOCX-254` | 이모지 피부톤 | P0 | `native` | `unit-tested` | No |
+| `DOCX-255` | 서로게이트 쌍 | P0 | `native` | `unit-tested` | No |
+| `DOCX-256` | 결합 악센트 | P0 | `native` | `unit-tested` | No |
+| `DOCX-257` | 한글·영문 혼합 | P0 | `native` | `unit-tested` | No |
+| `DOCX-258` | 탭 문자 | P0 | `native` | `unit-tested` | No |
+| `DOCX-259` | 줄 끝 공백 | P0 | `native` | `unit-tested` | No |
+| `DOCX-260` | 연속 공백 | P0 | `native` | `unit-tested` | No |
+| `DOCX-261` | 조합 시작 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-262` | 조합 업데이트 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-263` | 조합 확정 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-264` | 조합 취소 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-265` | 조합 중 방향키 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-266` | 조합 중 백스페이스 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-267` | 선택 영역 조합 치환 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-268` | 표 셀 조합 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-269` | 머리글 조합 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-270` | 텍스트 상자 조합 | P0 | `adapter` | `unit-tested` | No |
+| `DOCX-271` | RTL 문단 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-272` | RTL 런 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-273` | 아랍어 혼합 숫자 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-274` | 히브리어 혼합 라틴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-275` | 동아시아 세로쓰기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-276` | 세로쓰기 라틴 회전 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-277` | 미러링 괄호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-278` | 양방향 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-279` | 양방향 목록 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-280` | 방향 전환 내보내기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-281` | 단일 밑줄 렌더 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-282` | 단어만 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-283` | 이중 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-284` | 굵은 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-285` | 점선 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-286` | 긴 파선 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-287` | 물결 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-288` | 이중 물결 밑줄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-289` | 밑줄 테마색 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-290` | 혼합 밑줄 상태 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-291` | ascii 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-292` | hAnsi 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-293` | eastAsia 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-294` | cs 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-295` | 테마 major 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-296` | 테마 minor 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-297` | 복합 스크립트 크기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-298` | 복합 스크립트 굵게 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-299` | 복합 스크립트 기울임 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-300` | 글꼴 이름 별칭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-301` | 글자 압축 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-302` | 글자 확장 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-303` | 최소 커닝 크기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-304` | 좁은 장평 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-305` | 넓은 장평 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-306` | 기준선 양수 이동 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-307` | 기준선 음수 이동 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-308` | 런별 언어 태그 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-309` | 전각·반각 폭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-310` | 고급 문자 서식 지우기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-311` | 문단·문자 연결 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-312` | 표 스타일 연결 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-313` | 목록 스타일 연결 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-314` | 기본 문자 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-315` | 기본 표 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-316` | 스타일 순환 참조 거부 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-317` | 스타일 ID 이름 충돌 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-318` | 스타일 숨김 플래그 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-319` | 빠른 스타일 순서 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-320` | 사용 중 스타일 필터 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-321` | 기본 글자 크기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-322` | 기본 문단 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-323` | 기본 글꼴 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-324` | 기본 줄 높이 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-325` | 정의되지 않은 스타일 fallback | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-326` | 잠재 스타일 활성 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-327` | 스타일 목록 우선순위 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-328` | 스타일 잠금 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-329` | 서식 제한 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-330` | 스타일 갤러리 사용자 지정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-331` | 번호 1부터 시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-332` | 사용자 시작 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-333` | 상위 수준 재시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-334` | 다단계 법률 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-335` | 그림 글머리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-336` | 사용자 기호 글머리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-337` | 번호 접두사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-338` | 번호 접미사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-339` | 번호 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-340` | 목록 텍스트 탭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-341` | 같은 스타일 간격 억제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-342` | 자동 문단 앞 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-343` | 자동 문단 뒤 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-344` | 절대 줄 높이 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-345` | 최소 줄 높이 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-346` | 줄 간격 배수 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-347` | 문단 격자 맞춤 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-348` | 라인 간격 예외 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-349` | 문단 음수 들여쓰기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-350` | 여백 내 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-351` | 사용자 탭 추가 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-352` | 탭 위치 수정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-353` | 개별 탭 삭제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-354` | 상속 탭 지우기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-355` | 기본 탭 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-356` | 막대 탭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-357` | 점 채움 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-358` | 파선 채움 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-359` | 밑줄 채움 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-360` | 소수점 기준 로캘 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-361` | 책 접기 여백 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-362` | 제본 위치 우측 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-363` | 상단 제본 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-364` | 첫 장 별도 여백 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-365` | 문서 격자 문자 피치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-366` | 문서 격자 줄 피치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-367` | 세로 위 맞춤 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-368` | 세로 가운데 맞춤 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-369` | 세로 아래 맞춤 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-370` | 세로 분산 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-371` | 전체 문서 줄 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-372` | 구역별 줄 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-373` | 페이지별 줄 번호 재시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-374` | 연속 줄 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-375` | 시작 번호 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-376` | 번호 증가 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-377` | 본문과 번호 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-378` | 문단 줄 번호 숨기기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-379` | 줄 번호 인쇄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-380` | 표 및 각주 제외 정책 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

@@ -1,0 +1,76 @@
+{
+  "id": "DOCX-345",
+  "title": "최소 줄 높이",
+  "scope": "홈 줄간격 메뉴에서 연속 본문 문단의 상세 설정과 사본 저장",
+  "out_of_scope": [
+    "표·개체·추적 변경 구간",
+    "문서 격자 신규 생성",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.1 Paragraphs",
+      "qnames": [
+        "w:pPr",
+        "w:spacing"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "연속 본문 문단"
+  },
+  "require": [
+    "단순 본문 문단이 있는 편집 가능한 DOCX"
+  ],
+  "behavior": [
+    "최소 줄 높이를 포인트 단위로 지정한다"
+  ],
+  "ensure": [
+    "선택 범위 밖 문단과 기존 글자 서식 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "문단 속성 XML 및 다시 연 사본의 줄 높이와 들여쓰기 확인"
+  },
+  "tests": [
+    "DOCX-341~350"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxSpacing.ts",
+      "src/adapters/office/docxSpacingXml.ts",
+      "src/components/DocxSpacingDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/spacing.test.mjs",
+      "verification/docx/spacing.spec.mjs"
+    ]
+  }
+}

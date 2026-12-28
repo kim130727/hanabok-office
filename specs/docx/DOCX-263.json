@@ -1,0 +1,75 @@
+{
+  "id": "DOCX-263",
+  "title": "조합 확정",
+  "scope": "한글 IME와 문서 영역별 편집",
+  "out_of_scope": [
+    "OS별 후보 창 좌표 검증",
+    "복합 필드 직접 수정"
+  ],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.1.22 p / §17.3.2.25 r / §17.3.3.31 t",
+      "qnames": [
+        "w:p",
+        "w:r",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "조합 확정"
+  },
+  "require": [
+    "편집 권한 및 브라우저 IME 이벤트"
+  ],
+  "behavior": [
+    "확정한 음절을 한 번만 반영하고 본문에서 한번에 실행 취소한다"
+  ],
+  "ensure": [
+    "조합 중 자동 저장 보류"
+  ],
+  "failures": {
+    "invalid": "기준 영역이 변경되면 영역별 입력 저장 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "편집본의 대상 영역 확인 및 재열기"
+  },
+  "tests": [
+    "DOCX-261~270"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxIme.ts",
+      "src/adapters/office/docxStories.ts",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/docx/ime.test.mjs",
+      "verification/docx/ime.spec.mjs",
+      "verification/docx/ime-stories.spec.mjs"
+    ]
+  }
+}

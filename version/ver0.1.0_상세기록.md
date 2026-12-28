@@ -4,6 +4,119 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-29 진행 현황 (postech · DOCX-371~380 줄 번호)
+
+- **완료** — 레이아웃 → 줄 번호에 [줄 번호 설정과 인쇄](../docs/하나복오피스_DOCX_줄_번호와_인쇄.md)를 추가했다. 전체 또는 구역별로 연속·페이지별·구역별 번호, 시작 번호, 표시 간격과 본문 거리를 설정해 사본에 기록한다. 선택 문단은 집계에서 제외할 수 있고 표는 한 줄로 센다. 표 안과 각주에는 번호를 표시하지 않는다.
+- **검증** — 타입 검사, npm test 대상 177건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 458건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,240/3,000개(41.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 줄 번호와 기존 페이지 설정 검사 총 4건 통과. Enter 진입과 Esc 취소, 문단 숨김과 복원, 자동 줄바꿈, 페이지 전환 시 문단 선택, PDF 쪽 수와 첫 번호 세 개, 구역·표·각주 보존과 사본 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-line-numbers.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-line-numbers-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-line-numbers.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-line-numbers-narrow.png)
+- **제한과 미확인** — 인쇄용 PDF는 전체 페이지와 본문 줄이 확인될 때 화면 이미지에 줄 번호를 텍스트로 추가한다. 텍스트가 그려지지 않은 빈 문단은 집계에서 빠질 수 있다. Windows 설치판, 기준 Word의 조판 및 실물 인쇄는 미검증이다.
+- **다음** — DOCX-381~390 구역별 속성.
+
+## 2026-12-29 진행 현황 (postech · DOCX-361~370 페이지 격자와 제본)
+
+- **완료** — 레이아웃 → 페이지 설정에 [격자와 제본](../docs/하나복오피스_DOCX_페이지_격자와_제본.md)을 추가했다. 책 접기와 맞쪽 여백, 우측·상단 제본, 첫 장 구역 나누기, 문자·줄 피치, 위·가운데·아래·분산 맞춤을 사본에 기록한다. 제본 방식은 문서 전체에 적용하고 구역별 여백과 세로 맞춤은 선택한 범위에만 적용한다.
+- **검증** — 타입 검사, npm test 대상 173건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 448건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,230/3,000개(41%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기의 페이지 설정과 탭 정지점 검사 총 4건 통과. 키보드 진입, Esc 취소, 본문 영역이 사라지는 입력 차단, 첫 구역과 다음 구역의 서로 다른 여백, 피치·제본 설정, 사본 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-page-layout.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-page-layout-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-page-layout.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-page-layout-narrow.png)
+- **제한과 미확인** — 첫 장의 마지막 문단을 사용자가 선택한다. 화면에는 본문 영역과 격자 예시를 표시하며, Windows 설치판·기준 Word의 자동 페이지 나눔과 프린터 책자 출력은 미검증이다.
+- **다음** — DOCX-371~380 줄 번호.
+
+## 2026-12-29 진행 현황 (postech · DOCX-351~360 탭 정지점)
+
+- **완료** — 홈 → 단락 → 줄간격에 [탭 정지점과 채움선](../docs/하나복오피스_DOCX_탭_정지점과_채움선.md)을 연결했다. 탭 추가·이동·개별 삭제, 상속 해제와 복원, 막대 탭, 점·파선·밑줄 채움선을 문단별로 지정한다. 기본 탭 간격과 소수 구분자는 문서 전체 설정으로 분리했다.
+- **검증** — 타입 검사, npm test 대상 169건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 438건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,220/3,000개(40.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 탭 정지점과 문단 간격 검사 총 4건 통과. 키보드 진입, Esc 취소, 위치 중복 차단, 같은 스타일의 다른 문단과 본문 탭·숫자 보존, 설정 부품 생성, 사본 재열기 및 상속 복원을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-tabs.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-tabs-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-tabs.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-tabs-narrow.png)
+- **제한과 미확인** — 단순 본문 문단을 대상으로 한다. 로캘은 문서의 소수 구분자에만 반영한다. Windows 설치판 및 기준 Word에서 실제 정지점과 채움선 길이, 인쇄 상태는 미검증이다.
+- **다음** — DOCX-361~370 페이지 격자와 제본.
+
+## 2026-12-29 진행 현황 (postech · DOCX-341~350 문단 간격 세부 규칙)
+
+- **완료** — 홈 → 단락 → 줄간격에 [문단 간격 세부 설정](../docs/하나복오피스_DOCX_문단_간격과_들여쓰기.md)을 연결했다. 같은 스타일 간격 억제, 문단 앞뒤 자동 간격, 고정·최소·배수 줄 높이, 격자 맞춤, 음수 들여쓰기와 여백 내 정렬을 사본에 적용한다. DOCX-348은 줄 높이를 직접 지정한 문단에서 그 값만 유지하는 옵션으로 구현했다.
+- **검증** — 타입 검사, npm test 대상 164건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 428건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,210/3,000개(40.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 문단 간격 및 고급 목록 검사 총 4건 통과. 키보드 진입, Esc 취소, 잘못된 값 차단, 직접 지정한 15.5pt와 범위 밖 문단 보존, 1.25배 적용 및 재열기, 최소·고정 높이 저장을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-spacing.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-spacing-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-spacing.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-spacing-narrow.png)
+- **제한과 미확인** — 연속된 단순 본문 문단을 대상으로 한다. 표·개체·변경 추적 및 구역 경계를 가로지르지 않으며 기존 격자에 대한 맞춤만 지정한다. Windows 설치판 및 기준 Word의 실제 조판은 미검증이다.
+- **다음** — DOCX-351~360 탭 정지점.
+
+## 2026-12-29 진행 현황 (postech · DOCX-331~340 고급 목록 번호)
+
+- **완료** — 홈 → 번호 매기기 옵션에 [고급 목록 번호와 글머리](../docs/하나복오피스_DOCX_고급_목록_번호와_글머리.md)를 연결했다. 수준별 시작 번호와 재시작 기준, 다단계 법률 번호, PNG·기호 글머리, 접두사와 접미사, 번호 정렬 및 텍스트 탭을 설정한다. 공통 번호 정의를 보존하고 선택한 목록에만 덮어쓰기를 기록해 사본을 저장한다.
+- **검증** — 타입 검사, npm test 대상 160건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 418건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,200/3,000개(40%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 목록 및 문서 기본값 검사 총 4건 통과. 방향키·Enter 진입과 Esc 취소, 여러 수준 변경, 원본 버전 및 공유 목록 보존, PNG와 관계 정보, 사본 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-lists.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-lists-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-lists.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-lists-narrow.png)
+- **제한과 미확인** — 기존 목록의 같은 수준 전체에 적용한다. 중간 문단에서의 목록 분할은 제외했다. Windows 설치판 및 기준 Word에서의 실제 번호 갱신과 그림 렌더링은 미검증이다.
+- **다음** — DOCX-341~350 문단 간격 세부 규칙.
+
+## 2026-12-29 진행 현황 (postech · DOCX-321~330 문서 기본 스타일)
+
+- **완료** — 홈 → 스타일 목록 → 스타일 관리에 [문서 기본값과 스타일 갤러리](../docs/하나복오피스_DOCX_문서_기본값과_스타일_갤러리.md)를 추가했다. 기본 글꼴·글자 크기·문단 간격·줄 높이, 누락된 본문 참조의 선택적 해제, 잠재 스타일 활성화, 갤러리 순서와 표시, 스타일 잠금과 사본 서식 제한을 지원한다.
+- **검증** — 타입 검사와 npm test 대상 156건을 순차 실행하고 패키지·데모·데스크톱 빌드와 npm pack --dry-run을 통과했다. 계약 408건, 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 기존 스타일 및 새 기본값 검사 총 4건 통과. Esc 취소, 원본 버전 유지, 직접 지정한 크기와 기존 스타일 보존, 사본 재열기 후 잠금·우선순위 및 서식 제한 XML 위치를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-defaults.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-defaults-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-defaults.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-defaults-narrow.png)
+- **제한과 미확인** — 서식 제한은 설정 부품이 있는 사본에 암호 없이 기록한다. 제한 사본에서는 스타일 관리가 차단된다. Windows 설치판과 기준 Word에서의 실제 조판 및 서식 제한 동작은 미검증이다.
+- **다음** — DOCX-331~340 고급 목록 번호.
+
+## 2026-12-28 진행 현황 (postech · DOCX-311~320 스타일 참조 그래프)
+
+- **완료** — [스타일 참조와 사본 관리](../docs/하나복오피스_DOCX_스타일_참조와_사본_관리.md)를 홈 스타일 목록에 연결했다. 상속 경로, 문단·문자 연결, 본문 표와 목록 참조, 기본 문자·표 스타일, 숨김과 빠른 순서, 사용 중 필터를 제공한다. 순환 참조와 ID·이름 충돌을 검사하고 직접 글자색의 출처를 표시한다.
+- **검증** — 타입 검사, npm test 대상 152건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 398건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기 스타일·조판 검사 총 4건 통과. 검색, 선택, Esc 취소, 잘못된 참조 차단, 직접 서식과 원본 버전 보존, 사본 XML 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-styles.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-styles-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-styles.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-styles-narrow.png)
+- **제한과 미확인** — 변경은 사본에 반영한다. 머리글·각주 등의 사용량, 조건부 표 서식 계산은 제외했다. Windows 설치판 및 기준 Word에서의 실제 조판은 미검증이다.
+- **다음** — DOCX-321~330 문서 기본 스타일.
+
+## 2026-12-28 진행 현황 (postech · DOCX-301~310 고급 문자 조판)
+
+- **완료** — [고급 문자 조판과 사본 저장](../docs/하나복오피스_DOCX_고급_문자_조판과_사본_저장.md)을 홈 글꼴 목록에 연결했다. 선택 또는 커서 구간의 자간·커닝·장평·기준선·언어를 지정하고 지울 수 있다. ASCII와 대응 전각 문자 및 공백의 변환은 명시적으로 선택한 사본에만 적용한다.
+- **검증** — 타입 검사, npm test 대상 146건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 388건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 조판·글꼴·밑줄 검사 6건 통과. 키보드 선택, 3pt 올림과 1.5pt 내림의 좌표, 사본 XML, 재열기·재저장 및 지우기 후 글꼴과 밑줄 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-typography.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-typography-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-typography.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-typography-narrow.png)
+- **제한과 미확인** — 단순 본문 한 문단 대상이다. 가나 폭 변환, 상속 스타일 계산은 제외했다. 실제 글꼴별 커닝과 줄바꿈, Windows 설치판 및 기준 Word 일치는 미검증이다.
+- **다음** — DOCX-311~320 스타일 참조 그래프.
+
+## 2026-12-28 진행 현황 (postech · DOCX-291~300 스크립트별 글꼴)
+
+- **완료** — [스크립트별 글꼴과 사본 저장](../docs/하나복오피스_DOCX_스크립트별_글꼴과_사본_저장.md)을 홈 글꼴 목록에 연결했다. 본문 선택 또는 커서 구간의 네 글꼴, 제목·본문 테마, 별칭과 복합 문자 크기·굵게·기울임을 사본에 반영한다. 밑줄과 글꼴의 선택 범위 분할 처리를 공통화했다.
+- **검증** — 타입 검사, npm test 대상 142건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 378건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 글꼴 및 밑줄 검사 총 4건 통과. 취소 후 키보드 선택, 직접 지정과 테마 전환, 원본 버전 유지, 사본 재열기·재저장 XML을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-script-fonts.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-script-fonts-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-script-fonts.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-script-fonts-narrow.png)
+- **제한과 미확인** — 단순 본문 한 문단을 대상으로 한다. 상속 서식 계산, 운영체제별 글꼴 대체, Windows 설치판과 기준 Word의 실제 조판 일치는 미검증이다.
+- **다음** — DOCX-301~310 고급 문자 조판.
+
+## 2026-12-28 진행 현황 (postech · DOCX-281~290 밑줄 세부 형식)
+
+- **완료** — [선택 영역 밑줄과 테마색](../docs/하나복오피스_DOCX_선택_영역_밑줄과_테마색.md)을 홈의 기본 밑줄 옆에 연결했다. 사본에 8종의 밑줄과 강조 테마색을 지정하고 혼합 상태를 표시한다. 편집기에서 사본을 읽을 때 저장 콜백이 원본 버전을 올리는 문제를 수정했다.
+- **검증** — 타입 검사, npm test 대상 139건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 368건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 데모 빌드는 프로세스 메모리 한도 조정 후 통과했고 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 8종 선택 범위와 저장 XML, 강조 2, 원본 버전 유지, 사본 재열기 후 혼합 표시와 480px 키보드 조작을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-underline.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-underline-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-underline.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-underline-narrow.png)
+- **제한과 미확인** — 편집기 직접 적용 실험에서 이중 밑줄이 XML에 남지 않아 세부 형식은 단순 본문 한 문단의 사본 저장으로 제공한다. 스타일 상속, 실제 캔버스와 기준 Word의 선 모양 일치, Windows 설치판은 미검증이다.
+- **다음** — DOCX-291~300 스크립트별 글꼴.
+
+## 2026-12-28 진행 현황 (postech · DOCX-271~280 양방향 및 세로 조판)
+
+- **완료** — [양방향과 세로 조판](../docs/하나복오피스_DOCX_양방향과_세로_조판.md)을 기존 레이아웃의 문단 방향 메뉴에 연결했다. 단순 본문 문단과 글자 구간에 방향을 지정하고 혼합 문자와 목록, 세로 라틴 회전·세움을 미리 본 뒤 DOCX 사본에 적용한다. 취소 시 설정을 폐기한다.
+- **검증** — 타입 검사, npm test 137건, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 358건과 릴리스 게이트 12건(기준 Office는 dry-run), 리본 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기 각 4건 통과. 키보드 선택과 취소, 내려받은 문서의 방향·목록 속성과 재열기 설정을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-direction.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-direction-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-direction.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-direction-narrow.png)
+- **미확인** — 대화상자와 사본에 한정한다. 실제 목록 번호 모양, 스타일 상속, 캔버스 전체 재조판 및 커서 위치, Windows 설치판과 기준 Word 호환성은 미검증이다.
+- **다음** — DOCX-281~290 밑줄 세부 형식.
+
+## 2026-12-28 진행 현황 (postech · DOCX-261~270 한글 IME 세부 동작)
+
+- **완료** — [한글 조합과 영역별 입력](../docs/하나복오피스_DOCX_한글_조합과_영역별_입력.md)에 본문과 표 셀의 조합 처리, 방향키·삭제 키 중복 동작 방지, 자동 저장 보류 및 선택 치환을 정리했다. 단순 머리글과 텍스트 상자에 전용 입력란을 추가하고 저장 전 원문을 대조한다.
+- **검증** — 타입 검사, npm test 135건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 348건, 릴리스 게이트 12건(기준 Office는 dry-run), 매핑 생성 및 일치 검사 통과. 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — npm run test:docx Edge 6건 통과. 조합 취소 직후 선택 치환, 실행 취소·다시 실행, 표 셀 입력, 전용 입력란 편집 및 저장한 XML과 재열기 결과를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-ime.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-ime-narrow.png) · [데스크톱 미리보기](../verification/ribbon-snapshots/desktop/docx-ime.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-ime-narrow.png)
+- **미확인** — Edge CDP로 조합을 재현했다. 실제 Windows IME 후보 창 위치, 자모 단위 삭제, 설치형 앱과 기준 Word 재열기는 미검증이다. 머리글·텍스트 상자의 캔버스 직접 편집과 복합 필드 수정은 지원 범위에서 제외했다.
+- **다음** — DOCX-271~280 양방향 및 세로 조판.
+
+## 2026-12-28 진행 현황 (postech · DOCX-251~260 유니코드 문자 입력)
+
+- **완료** — [유니코드 입력과 삭제](../docs/하나복오피스_DOCX_유니코드_입력과_삭제.md)에 한글·분해 자모, 이모지 ZWJ와 피부톤, 보조 평면 문자, 결합 악센트 및 한영 혼합 입력 처리를 정리했다. 글자 경계에 맞춰 삭제하고 글자 수를 계산한다. 일반 텍스트 추출 시 탭·연속 공백·문단 끝 공백을 유지한다. 일부 글자가 빈칸으로 보이던 미리보기에는 브라우저 대체 글꼴을 적용했다.
+- **검증** — 타입 검사, npm test 133건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 338건, 릴리스 게이트 12건, 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다. 기존 기준 목록을 변경하지 않고 DOCX 확장 검사를 추가했다.
+- **화면 검증** — npm run test:docx Edge 2건 통과. 연속 Backspace 및 Delete, 편집본 다운로드·재열기·재저장 후 두 파일의 문자 순서와 탭·공백을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-unicode.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-unicode-narrow.png) · [데스크톱 미리보기](../verification/ribbon-snapshots/desktop/docx-unicode.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-unicode-narrow.png)
+- **미확인** — 입력 위치가 바뀌면 대기 중이던 삭제를 취소한다. 대체 글꼴별 커서 정밀도, 실제 한글 IME, 설치형 앱과 기준 Microsoft Office 재열기는 미검증이다.
+- **다음** — DOCX-261~270 한글 IME 세부 동작.
+
+## 2026-12-28 진행 현황 (postech · CORE-291~300 검증 증거 관리)
+
+- **완료** — [회귀 검증 증거와 기준 변경](../docs/하나복오피스_회귀_검증_증거와_기준_변경.md)에 합성 문서 메타데이터 정리, 기준 Office와 기존 캡처 구분, 글꼴·로캘·시간대·오차·시드 고정, 실패 스크린샷 및 기능 ID와 OOXML 구조 차이 기록을 연결했다. 85개 파일의 초기 기준을 기록했다. [검사 결과](../reports/regression-evidence.json)
+- **검증** — 타입 검사, npm test 131건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 328건, 릴리스 게이트 12건, 매핑 생성과 일치 검사 통과. 500 kB 초과 청크 경고가 남았다. 별도 복사본에서 검사 파일 변경과 승인 대기 후보를 감지했다.
+- **화면 검증** — 의도한 실패에서 화면과 기능 ID를 확인했다. Edge 첫 실행에서 데스크톱 DOCX 캔버스 연결이 20초를 초과했다. 같은 제한으로 웹·데스크톱 미리보기 전체 재실행 30건을 통과했고 세 형식의 편집본 구조 비교 JSON 6개를 확인했다.
+- **미확인** — 기준 Microsoft 365 재열기, 설치형 앱과 부하 시 DOCX 초기화 안정성은 추가 검증 대상이다. 익명화는 합성 문서의 지정된 메타데이터에 한정한다. 승인자 신원 확인은 저장소 리뷰에서 수행한다.
+- **통합** — 원격 postech의 d7c124d 리본 변경과 개발 기록을 보존하고 통합된 테스트 3개와 화면 기준 42개의 해시를 초기 목록에 반영했다.
+- **다음** — DOCX 확장 기능의 P0 항목과 초기화 지연을 점검한다.
+
 ## 2026-12-28 진행 현황 (main · postech 병합)
 
 - **완료** — main의 공식 로고와 접이식 메뉴에 postech의 명령 검색, 키보드 탐색, 버전 비교, 초안 복구, 문서 정보와 미저장 문서 닫기 확인을 통합했다. 좁은 화면에서는 검색과 상태를 다음 줄로 배치한다.

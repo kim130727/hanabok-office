@@ -1,0 +1,74 @@
+{
+  "id": "DOCX-253",
+  "title": "이모지 ZWJ",
+  "scope": "DOCX 본문 유니코드 입력, 삭제와 텍스트 추출",
+  "out_of_scope": [
+    "OS별 IME 조합",
+    "다른 문단에 걸친 선택 범위 보정"
+  ],
+  "priority": "P0",
+  "status": "unit-tested",
+  "capability": "native",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.3.1.22 p / §17.3.2.25 r / §17.3.3.31 t",
+      "qnames": [
+        "w:p",
+        "w:r",
+        "w:t",
+        "w:tab"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "이모지 ZWJ"
+  },
+  "require": [
+    "입력 가능한 본문과 Intl.Segmenter"
+  ],
+  "behavior": [
+    "ZWJ 시퀀스 전체를 한 글자로 삭제"
+  ],
+  "ensure": [
+    "유니코드 정규화 없이 코드 순서 보존"
+  ],
+  "failures": {
+    "invalid": "읽기 전용 및 조합 중 삭제 보정 생략"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "다운로드한 편집본을 다시 열고 재저장하여 word/document.xml에서 문자 순서와 탭 및 공백 확인"
+  },
+  "tests": [
+    "DOCX-251~260"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/components/DocxEditorPanel.tsx",
+      "src/adapters/office/docxStats.ts",
+      "src/components/docxItalicPreview.ts"
+    ],
+    "testFiles": [
+      "tests/docx/unicode.test.mjs",
+      "verification/docx/unicode.spec.mjs"
+    ]
+  }
+}

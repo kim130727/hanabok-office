@@ -3,7 +3,7 @@ import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpDown, ArrowUpToLine,
   Bold, CaseSensitive, ChevronDown, ClipboardPaste, Copy, Eraser, Grid2X2, Highlighter,
   IndentDecrease, IndentIncrease, Italic, Layers, List, ListOrdered, PaintBucket,
-  Paintbrush, PanelTop, Plus, Replace, Scissors, Search, Shapes, Strikethrough,
+  Paintbrush, PanelTop, Plus, Replace, Scissors, Search, Settings2, Shapes, Strikethrough,
   Subscript, Superscript, TextCursorInput, TextSelect, Trash2, Underline, WrapText, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -58,8 +58,8 @@ export function moveFocus(event: KeyboardEvent<HTMLElement>) {
 }
 
 // The top layer escapes both the horizontal ribbon scroller and editor stacking contexts.
-export function RibbonMenu({ label, children, face, disabled, className = "" }: {
-  label: string; children: ReactNode; face?: ReactNode; disabled?: boolean; className?: string;
+export function RibbonMenu({ label, children, face, disabled, onShow, className = "" }: {
+  onShow?: ()=>void; label: string; children: ReactNode; face?: ReactNode; disabled?: boolean; className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -81,6 +81,7 @@ export function RibbonMenu({ label, children, face, disabled, className = "" }: 
     const menu = ref.current!;
     if (menu.matches(":popover-open")) return menu.hidePopover();
     const rect = trigger.current!.getBoundingClientRect();
+    onShow?.();
     menu.showPopover();
     menu.scrollTop = 0;
     menu.style.left = Math.max(4, Math.min(rect.left, innerWidth - menu.offsetWidth - 6)) + "px";
@@ -125,7 +126,7 @@ export function Group({ title, children }: { title: string; children: ReactNode 
   </section>;
 }
 
-function Field({ adapter, run, locked, size = false }: Pick<Tools, "adapter" | "run" | "locked"> & { size?: boolean }) {
+function Field({ adapter, run, locked, size = false, onScriptFonts }: Pick<Tools, "adapter" | "run" | "locked"> & { size?: boolean; onScriptFonts?: (mode:'fonts'|'typography')=>void }) {
   const id = size ? "fontSize" : "fontFamily";
   const label = size ? "글자 크기" : "글꼴";
   const options = size ? ["8","9","10","10.5","11","12","14","16","18","20","24","28","32","36","48","72"]
@@ -158,6 +159,8 @@ function Field({ adapter, run, locked, size = false }: Pick<Tools, "adapter" | "
         }
       }} />
     <RibbonMenu label={label + " 목록"} disabled={locked || !state.enabled}>
+      {!size && onScriptFonts && <button type="button" className="hb-key" data-command="docx.291" disabled={locked} onClick={()=>onScriptFonts("fonts")}><Settings2/>스크립트별 글꼴</button>}
+      {!size && onScriptFonts && <button type="button" className="hb-key" data-command="docx.301" disabled={locked} onClick={()=>onScriptFonts("typography")}><Settings2/>고급 문자 조판</button>}
       {options.filter(v => size || v.toLowerCase().includes(draft?.toLowerCase() ?? "")).map(v =>
         <button type="button" key={v} className="hb-key" aria-pressed={current === v}
           style={size ? undefined : { fontFamily: v }} onClick={() => commit(v)}>{v}</button>)}
@@ -265,10 +268,6 @@ export function HomeRibbon(props: HomeProps) {
   const tool = (value: string) => tools.find(([, ,args]) => args && typeof args === "object" && "value" in args && args.value === value)!;
   const styles = byId("paragraphStyle");
   const activeStyle = styles.find(([, id, args]) => adapter.getCommandState(id, args).active)?.[0] ?? "본문";
-  const menuIcon = (name: string, face: ReactNode, ...ids: string[]) => <RibbonMenu label={name} face={face}
-    disabled={!ids.flatMap(byId).some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
-    {list(...ids)}
-  </RibbonMenu>;
   return <div className="hb-home" data-engine={engine} onKeyDown={moveFocus}
     onMouseDown={e => { if ((e.target as Element).closest("button")) e.preventDefault(); }}>
     <Group title="클립보드">
@@ -286,6 +285,7 @@ export function HomeRibbon(props: HomeProps) {
     </Group>}
     {doc && <Group title="스타일">
       <RibbonMenu label="스타일 목록" face={<span className="truncate">{activeStyle}</span>} disabled={locked} className="hb-style-trigger">
+        {props.onStyles && <button type="button" className="hb-key" disabled={locked} data-command="docx.311" onClick={props.onStyles}><Settings2/>스타일 관리</button>}
         {list("paragraphStyle")}
       </RibbonMenu>
     </Group>}
@@ -293,7 +293,7 @@ export function HomeRibbon(props: HomeProps) {
       <Field {...props}/>
       <Field {...props} size/>
       {!doc && byId("fontSizeStep").map((a,i) => key(a,undefined,i ? "A−" : "A+","hb-hide-narrow"))}
-      {button("bold")}{button("italic")}{button("underline")}{button("strikethrough")}
+      {button("bold")}{button("italic")}{button("underline")}{doc && props.underlineMenu}{button("strikethrough")}
       {doc && <>{button("superscript", undefined, undefined, "hb-hide-narrow")}{button("subscript", undefined, undefined, "hb-hide-narrow")}</>}
       {tint("textColor","글자색")}
       {doc && tint("highlightColor","형광펜")}
@@ -312,8 +312,22 @@ export function HomeRibbon(props: HomeProps) {
       {sheet && button("textWrapping")}
       {sheet && menu("병합","merge")}
       {doc && <>
-        {menuIcon("줄간격", <ArrowUpDown />, "lineSpacing")}
-        {button("bulletList")}{button("numberedList")}
+        <RibbonMenu label="줄간격" face={<ArrowUpDown />} disabled={locked || (!props.onSpacing && !byId("lineSpacing").some(([,id,args])=>adapter.canExecute(id,args)))}>
+          {list("lineSpacing")}
+          {props.onSpacing && <button type="button" className="hb-key" data-command="docx.341" onClick={()=>props.onSpacing?.("spacing")}>
+            <Settings2/>문단 간격 세부 설정
+          </button>}
+          {props.onSpacing && <button type="button" className="hb-key" data-command="docx.351" onClick={()=>props.onSpacing?.("tabs")}>
+            <Settings2/>탭 정지점
+          </button>}
+        </RibbonMenu>
+        {button("bulletList")}
+        <div className="hb-split">
+          {button("numberedList")}
+          {props.onLists && <RibbonMenu label="번호 매기기 옵션" disabled={locked}>
+            <button type="button" className="hb-key" data-command="docx.331" onClick={props.onLists}><ListOrdered/>고급 목록 번호</button>
+          </RibbonMenu>}
+        </div>
         {button("outdent", undefined, undefined, "hb-hide-narrow")}{button("indent", undefined, undefined, "hb-hide-narrow")}
       </>}
     </Group>

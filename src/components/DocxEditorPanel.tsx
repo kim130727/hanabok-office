@@ -1,9 +1,31 @@
+import {DocxLineDialog} from "./DocxLineDialog";
+import {lineSource,type LineSource} from "../adapters/office/docxLinesXml";
+import {lineFrames,type Frames} from "../adapters/office/docxLinePrint";
+import {DocxPageDialog} from "./DocxPageDialog";
+import {pageSource,type PageSource} from "../adapters/office/docxPageXml";
+import {DocxTabsDialog} from "./DocxTabsDialog";
+import {tabSource,type TabSource} from "../adapters/office/docxTabsXml";
+import {DocxSpacingDialog} from "./DocxSpacingDialog";
+import {spacingSource,type SpacingSource} from "../adapters/office/docxSpacingXml";
+import {DocxListDialog} from "./DocxListDialog";
+import {readLists,type ListSource} from "../adapters/office/docxListXml";
+import {DocxStylePane} from "./DocxStylePane";
+import {readStyleModel} from "../adapters/office/docxStyleModel";
+import {TypographyDialog} from "./TypographyDialog";
+import {ScriptFontDialog} from "./ScriptFontDialog";
+import {scriptFontSource} from "../adapters/office/scriptFontCopy";
+import {underlineRange} from "../adapters/office/docxUnderline";
+import { DocxUnderline } from "./DocxUnderline";
+import { DocxDirectionDialog } from "./DocxDirectionDialog";
+import { directionDocument, type DirectionDocument } from "../adapters/office/docxDirection";
 import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createDocxIme, type DocxStoryField } from "../adapters/office/docxIme";
+import { applyStoryFields, readStoryFields } from "../adapters/office/docxStories";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
@@ -12,6 +34,7 @@ import { useOfficeStorage } from "../adapters/office/storage";
 import {
   auditDocxStructure,
   computeDocxTextStats,
+  docxDeletionRange,
   exportDocxToMarkdown,
   exportDocxToPlainText,
   extractDocxHeadings,
@@ -111,7 +134,125 @@ export default function DocxEditorPanel({
   const [docHeadings, setDocHeadings] = useState<DocxHeadingItem[]>([]);
   const [docAudit, setDocAudit] = useState<DocxStructureAudit | null>(null);
 
-  const serialize = useCallback(async () => editorApiRef.current?.save(), []);
+  const ime = useMemo(() => createDocxIme<EventTarget>(), [docBytes,canEdit]);
+  const [composing,setComposing] = useState(false);
+  const stories = useMemo(() => ({
+    fields: docBytes ? readStoryFields(docBytes) : [],
+    changes: new Map<DocxStoryField,string>(),
+  }), [docBytes]);
+  useEffect(() => { setComposing(false); }, [ime]);
+
+  function startComposition(target: EventTarget) {
+    if (!canEdit) return;
+    invalidateCaret();
+    ime.start(target);
+    setComposing(true);
+  }
+
+  function finishComposition(target: EventTarget) {
+    if (ime.finish(target)) {
+      setComposing(false);
+      refreshPreview();
+    }
+  }
+
+  function changeStory(field: DocxStoryField, value: string) {
+    if (!canEdit || (stories.changes.get(field) ?? field.text) === value) return;
+    if (value === field.text) stories.changes.delete(field);
+    else stories.changes.set(field,value);
+    markDirty();
+  }
+
+  // The worker exposes caret context asynchronously. Serialize repeated deletes and
+  // discard late responses after a focus, pointer, composition or input change.
+  const deleteQueue = useRef(Promise.resolve());
+  const inputGeneration = useRef(0);
+  const invalidateCaret = () => { inputGeneration.current++; };
+
+  function handleBodyKey(event: React.KeyboardEvent) {
+    if (ime.active() && (event.key.startsWith("Arrow") || event.key === "Backspace" || event.key === "Delete")) {
+      // Let the platform IME consume candidate navigation without moving the document caret.
+      // A raw delete (unlike an IME Process key) would edit the backing textarea
+      // without notifying the editor of compositionend.
+      if (event.nativeEvent.isComposing && event.keyCode !== 229 &&
+          (event.key === "Backspace" || event.key === "Delete")) event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (!event.isTrusted) return;
+    const api = editorApiRef.current;
+    const target = event.target;
+    const key = event.key;
+    if (!canEdit || !api || !(target instanceof HTMLTextAreaElement) ||
+        (key !== "Backspace" && key !== "Delete") || event.defaultPrevented ||
+        ime.active() || event.nativeEvent.isComposing || event.keyCode === 229 || event.ctrlKey ||
+        event.metaKey || event.altKey || event.shiftKey) {
+      invalidateCaret();
+      return;
+    }
+    const generation = inputGeneration.current;
+    const current = () => generation === inputGeneration.current && editorApiRef.current === api &&
+      target.isConnected && target.ownerDocument.activeElement === target;
+    const press = (name: string, shiftKey = false) => target.dispatchEvent(
+      new KeyboardEvent("keydown", {key:name, code:name, shiftKey, bubbles:true, cancelable:true}),
+    );
+    event.preventDefault();
+    event.stopPropagation();
+    deleteQueue.current = deleteQueue.current.then(async () => {
+      if (!current()) return;
+      const info = await api.readSelectionInfo();
+      if (!current()) return;
+      if (info && !info.selectedText) {
+        const text = info.before + info.after;
+        const caret = info.before.length;
+        const backward = key === "Backspace";
+        const range = docxDeletionRange(text, caret, caret, backward);
+        if (range) {
+          // Bound synthetic key events for pathological combining-mark sequences.
+          if (range.to - range.from > 256) {
+            setMessage("결합 문자가 너무 깁니다. 범위를 선택한 뒤 삭제하세요.");
+            return;
+          }
+          const left = Array.from(text.slice(range.from, caret)).length;
+          const right = Array.from(text.slice(caret, range.to)).length;
+          // Move out of a partially traversed cluster before selecting the whole glyph.
+          for (let i = 0; i < (backward ? right : left); i++)
+            press(backward ? "ArrowRight" : "ArrowLeft");
+          for (let i = 0; i < left + right; i++)
+            press(backward ? "ArrowLeft" : "ArrowRight", true);
+        }
+      }
+      press(key);
+    }).catch(() => { if (current()) setMessage("문자 위치를 확인하지 못했습니다. 다시 시도하세요."); });
+  }
+
+  const [lines,setLines]=useState<{source:LineSource;layout:Frames}|null>(null);
+  useEffect(()=>setLines(null),[docBytes,canEdit]);
+  const [pageSettings,setPageSettings]=useState<PageSource|null>(null);
+  useEffect(()=>setPageSettings(null),[docBytes,canEdit]);
+  const [tabs,setTabs]=useState<TabSource|null>(null);
+  useEffect(()=>setTabs(null),[docBytes,canEdit]);
+  const [paragraphSpacing,setSpacingSource]=useState<SpacingSource|null>(null);
+  useEffect(()=>setSpacingSource(null),[docBytes,canEdit]);
+  const [listSource,setListSource]=useState<ListSource|null>(null);
+  useEffect(()=>setListSource(null),[docBytes,canEdit]);
+  const [styleSource,setStyleSource]=useState<ReturnType<typeof readStyleModel> | null>(null);
+  useEffect(()=>setStyleSource(null),[docBytes,canEdit]);
+  const [scriptFonts,setScriptFonts] = useState<{mode:"fonts"|"typography";source:ReturnType<typeof scriptFontSource>} | null>(null);
+  const FontDialog=scriptFonts?.mode==="typography"?TypographyDialog:ScriptFontDialog;
+  useEffect(()=>setScriptFonts(null),[docBytes,canEdit]);
+  const [direction,setDirection] = useState<DirectionDocument | null>(null);
+  useEffect(()=>setDirection(null),[docBytes,canEdit]);
+  // BetterOffice also emits onSave when save() is used to read a snapshot.
+  const snapshotDepth = useRef(0);
+  const serialize = useCallback(async () => {
+    const api = editorApiRef.current;
+    await api?.flushPendingInput();
+    if (api !== editorApiRef.current) throw new Error("문서가 변경되었습니다.");
+    snapshotDepth.current++;
+    try { return await api?.save(); }
+    finally { snapshotDepth.current--; }
+  }, []);
   const {
     message,
     setMessage,
@@ -127,6 +268,8 @@ export default function DocxEditorPanel({
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
+    composing,
+    prepareEdit: stories.fields.length ? data => applyStoryFields(data,stories.changes) : undefined,
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("find", null),
     onReplace: () => {
@@ -290,7 +433,111 @@ export default function DocxEditorPanel({
           : "bg-white rounded-2xl border-2 border-blue-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {direction && canEdit && <DocxDirectionDialog source={direction}
+        close={()=>setDirection(null)} save={bytes=>{
+          setDirection(null);
+          void write("copy",bytes);
+        }} />}
+      {scriptFonts && canEdit && <FontDialog source={scriptFonts.source} close={()=>{
+          setScriptFonts(null);
+          requestAnimationFrame(()=>editorApiRef.current?.focus());
+        }}
+        save={bytes=>{ setScriptFonts(null); void write("copy",bytes); }} />}
+      {styleSource && canEdit && <DocxStylePane source={styleSource} close={()=>{
+        setStyleSource(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setStyleSource(null); void write("copy",bytes); }} />}
+      {listSource && canEdit && <DocxListDialog source={listSource} close={()=>{
+        setListSource(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setListSource(null); void write("copy",bytes); }} />}
+      {paragraphSpacing && canEdit && <DocxSpacingDialog source={paragraphSpacing} close={()=>{
+        setSpacingSource(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setSpacingSource(null); void write("copy",bytes); }} />}
+      {tabs && canEdit && <DocxTabsDialog source={tabs} close={()=>{
+        setTabs(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{ setTabs(null); void write("copy",bytes); }} />}
+      {pageSettings && canEdit && <DocxPageDialog source={pageSettings} close={()=>{
+        setPageSettings(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setPageSettings(null); void write("copy",bytes);}} />}
+      {lines && canEdit && <DocxLineDialog {...lines} title={doc.title} close={()=>{
+        setLines(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setLines(null); void write("copy",bytes);}} />}
       <OfficeRibbon
+        onLineNumbers={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (!bytes || api!==editorApiRef.current || !canvasRoot.current) return;
+            const source=lineSource(new Uint8Array(bytes));
+            setLines({source,layout:lineFrames(source,canvasRoot.current,api.getTotalPages())});
+          } catch (error) { reportError(error); }
+        }}
+        onPageLayout={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current) setPageSettings(pageSource(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
+        onSpacing={async mode=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const range=await underlineRange(api,true).catch(()=>undefined);
+            const bytes=await serialize();
+            if (!bytes || api!==editorApiRef.current) return;
+            const selection=range?.story==="body"?range:undefined;
+            if (mode==="tabs") setTabs(tabSource(new Uint8Array(bytes),selection));
+            else setSpacingSource(spacingSource(new Uint8Array(bytes),selection));
+          } catch (error) { reportError(error); }
+        }}
+        onLists={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const range=await underlineRange(api,true).catch(()=>undefined);
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current)
+              setListSource(readLists(new Uint8Array(bytes),range?.story==="body"?range:undefined));
+          } catch (error) { reportError(error); }
+        }}
+        onStyles={async ()=>{
+          if (!canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (bytes) setStyleSource(readStyleModel(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
+        onScriptFonts={async mode=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const range=await underlineRange(api,true);
+            const bytes=await serialize();
+            const read=await api.readParagraphs({paraIds:[range.paraId],view:"accepted"});
+            if (!bytes || !read.ok || read.version!==range.version || api!==editorApiRef.current)
+              throw Error("문서가 변경되었습니다. 다시 선택하세요.");
+            setScriptFonts({mode,source:scriptFontSource(new Uint8Array(bytes),range)});
+          } catch (error) { reportError(error); }
+        }}
+        underlineMenu={<DocxUnderline serialize={serialize} api={editorApiRef.current} disabled={!canEdit || saving || !commands}
+          mixed={!!commands?.getCommandState("underline",null).mixed} report={reportError} copy={bytes=>void write("copy",bytes)} />}
+        onDirection={async ()=>{
+          if (!canEdit || saving) return;
+          try {
+            const bytes = await serialize();
+            if (bytes) setDirection(directionDocument(new Uint8Array(bytes)));
+          } catch (error) {
+            reportError(error);
+          }
+        }}
         versions={versions}
         recovery={recovery}
         properties={properties}
@@ -315,7 +562,7 @@ export default function DocxEditorPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        unsaved={dirty}
+        unsaved={dirty || composing}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <BiblicalLanguagePopover
@@ -506,13 +753,53 @@ export default function DocxEditorPanel({
         }
       />
 
+      {canEdit && !loading && stories.fields.length > 0 && (
+        <details key={doc.id} className="shrink-0 border-b border-slate-200 bg-slate-50 text-xs text-slate-800">
+          <summary className="cursor-pointer px-3 py-1.5 font-semibold text-blue-900">머리글·텍스트 상자 편집</summary>
+          <div className="max-h-36 overflow-auto space-y-2 px-3 pb-2">
+            <p>저장 후 문서를 다시 열어 이 입력란에서 변경 내용을 확인하세요.</p>
+            {stories.fields.map((field,i) => (
+              <label key={field.part+":"+field.index+":"+field.text} className="flex items-center gap-2">
+                <span className="shrink-0">{field.box ? "텍스트 상자" : "머리글"} {i+1}</span>
+                <input type="text" className="min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 py-1"
+                  defaultValue={field.text}
+                  onCompositionStart={e=>startComposition(e.currentTarget)}
+                  onCompositionEnd={e=>{
+                    finishComposition(e.currentTarget);
+                    changeStory(field,e.currentTarget.value);
+                  }}
+                  onBlur={e=>{
+                    finishComposition(e.currentTarget);
+                    changeStory(field,e.currentTarget.value);
+                  }}
+                  onChange={e=>{ if (!ime.active()) changeStory(field,e.currentTarget.value); }}
+                />
+              </label>
+            ))}
+          </div>
+        </details>
+      )}
+
       {loading || !docBytes ? (
         <div className="flex-1 min-h-0 p-12 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           {message}
         </div>
       ) : (
-        <div ref={canvasRoot} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
+        <div ref={canvasRoot}
+          onKeyDownCapture={handleBodyKey}
+          onPointerDownCapture={invalidateCaret}
+          onBlurCapture={e => { invalidateCaret(); finishComposition(e.target); }}
+          onCompositionStartCapture={e => startComposition(e.target)}
+          onCompositionUpdateCapture={e => { if (!ime.active()) startComposition(e.target); }}
+          onCompositionEndCapture={e => finishComposition(e.target)}
+          onInputCapture={e => {
+            invalidateCaret();
+            // Chromium may cancel a composition with a final input only.
+            if ((e.nativeEvent as InputEvent).isComposing === false) finishComposition(e.target);
+          }}
+          onPasteCapture={invalidateCaret}
+          className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
             key={engine.attempt}
             className="w-full h-full"
@@ -529,8 +816,8 @@ export default function DocxEditorPanel({
             readOnly={!canEdit}
             mode={canEdit ? "editing" : "viewing"}
             downloadOnSave={false}
-            onDocumentChange={() => {
-              markDirty();
+            onDocumentChange={({version}) => {
+              if (ime.changed(version)) markDirty();
               refreshPreview();
             }}
             onReady={(api) => {
@@ -539,7 +826,7 @@ export default function DocxEditorPanel({
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-docx", api.commands));
             }}
-            onSave={(buf) => void write("save", buf)}
+            onSave={(buf) => { if (!snapshotDepth.current) void write("save", buf); }}
             onError={engine.onError}
           />
         </div>

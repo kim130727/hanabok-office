@@ -117,6 +117,11 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
+  onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
+  underlineMenu?: React.ReactNode;
+  onLineNumbers?: ()=>void;
+  onPageLayout?: ()=>void;
+  onDirection?: () => void;
   extraControls?: React.ReactNode;
   compact?: boolean;
   unsaved?: boolean;
@@ -303,6 +308,14 @@ export function OfficeRibbon({
   onRename,
   onDelete,
   onClose,
+  onSpacing,
+  onLists,
+  onStyles,
+  onScriptFonts,
+  underlineMenu,
+  onLineNumbers,
+  onPageLayout,
+  onDirection,
   extraControls,
   compact = false,
   unsaved = false,
@@ -516,7 +529,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
@@ -528,7 +541,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
-      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} />
+      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} onStyles={onStyles} />
   ) : (
     <div className="hb-home">
       {term ? (

@@ -1,0 +1,76 @@
+{
+  "id": "DOCX-336",
+  "title": "사용자 기호 글머리",
+  "scope": "홈 번호 매기기 옵션에서 기존 DOCX 목록의 수준별 설정 및 사본 저장",
+  "out_of_scope": [
+    "문단 중간에서 새 목록 분할",
+    "그림의 외부 링크",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.9 Numbering",
+      "qnames": [
+        "w:lvlOverride",
+        "w:lvlText"
+      ],
+      "parts": [
+        "word/numbering.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "목록 수준"
+  },
+  "require": [
+    "번호 정의가 있는 편집 가능한 DOCX"
+  ],
+  "behavior": [
+    "사용자 기호를 글머리로 지정한다"
+  ],
+  "ensure": [
+    "공유 번호 원형과 다른 목록, 본문 직접 서식 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "목록 사본의 수준별 XML 및 다시 연 문서의 번호와 설정 확인"
+  },
+  "tests": [
+    "DOCX-331~340"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxListLevels.ts",
+      "src/adapters/office/docxListXml.ts",
+      "src/components/DocxListDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/lists.test.mjs",
+      "verification/docx/lists.spec.mjs"
+    ]
+  }
+}

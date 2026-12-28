@@ -3,6 +3,7 @@
  * Generates deterministic golden OOXML fixtures under `fixtures/` for
  * automated OPC integrity, XML structure, and round-trip regression testing.
  */
+import { anonymizeGeneratedFixture } from "./evidence.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -106,7 +107,7 @@ async function generateDocxFixture() {
 
   const outPath = path.join(ROOT, "fixtures", "docx", "korean-official-doc.docx");
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, await Packer.toBuffer(doc));
+  fs.writeFileSync(outPath, anonymizeGeneratedFixture(await Packer.toBuffer(doc)));
   return outPath;
 }
 
@@ -143,7 +144,7 @@ async function generateXlsxFixture() {
 
   const outPath = path.join(ROOT, "fixtures", "xlsx", "budget-summary.xlsx");
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, Buffer.from(await wb.xlsx.writeBuffer()));
+  fs.writeFileSync(outPath, anonymizeGeneratedFixture(Buffer.from(await wb.xlsx.writeBuffer())));
   return outPath;
 }
 
@@ -195,7 +196,7 @@ async function generatePptxFixture() {
 
   const outPath = path.join(ROOT, "fixtures", "pptx", "worship-slides.pptx");
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, await pptx.write({ outputType: "nodebuffer" }));
+  fs.writeFileSync(outPath, anonymizeGeneratedFixture(await pptx.write({ outputType: "nodebuffer" })));
   return outPath;
 }
 

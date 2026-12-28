@@ -1,0 +1,75 @@
+{
+  "id": "DOCX-326",
+  "title": "잠재 스타일 활성",
+  "scope": "홈 스타일 관리 창에서 문서 기본값과 갤러리 편집 및 사본 저장",
+  "out_of_scope": [
+    "머리글·각주 사용량",
+    "조건부 표 서식 계산",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.7 Styles",
+      "qnames": [
+        "w:lsdException"
+      ],
+      "parts": [
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "직접 서식"
+  },
+  "require": [
+    "스타일 정의가 있는 편집 가능한 DOCX"
+  ],
+  "behavior": [
+    "잠재 스타일을 문단 또는 문자 스타일로 활성화한다"
+  ],
+  "ensure": [
+    "스타일 ID와 본문 직접 서식 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "스타일 관리 사본 XML과 다시 연 문서의 참조 관계 확인"
+  },
+  "tests": [
+    "DOCX-321~330"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxStyleGraph.ts",
+      "src/adapters/office/docxStyleModel.ts",
+      "src/adapters/office/docxStyleDefaults.ts",
+      "src/adapters/office/styleDefaultsXml.ts",
+      "src/components/DocxStylePane.tsx",
+      "src/components/DocxDefaults.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/defaults.test.mjs",
+      "verification/docx/defaults.spec.mjs"
+    ]
+  }
+}

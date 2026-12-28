@@ -357,3 +357,7 @@
     display: none;
   }
 }
+
+.hanabok-office-root .hb-key.hb-underline-options { min-width: 16px; width: 16px; padding: 0; margin-left: -2px; }
+.hanabok-office-root .hb-underline-themes { display:flex; gap:2px; }
+.hanabok-office-root .hb-underline-themes .hb-key { text-decoration:underline; }
