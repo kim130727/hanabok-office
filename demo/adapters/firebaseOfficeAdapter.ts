@@ -376,7 +376,6 @@ export function createFirebaseOfficeAdapter(
       );
     }
   };
-  const draftStore = config.draftStore ?? createIndexedDbDraftStore(`hanabok_office_drafts_${config.projectId}`);
   const actor = config.actor ?? {
     id: 1,
     username: "firebase_preview",
@@ -387,6 +386,9 @@ export function createFirebaseOfficeAdapter(
     if (!canEdit) throw new FirebaseOfficeError("읽기 전용 계정입니다.", 403, "FORBIDDEN");
   }
   const ownerUid = config.ownerUid?.trim() || actor.username;
+  const draftStore = config.draftStore ?? createIndexedDbDraftStore(
+    "hanabok_office_drafts_" + JSON.stringify([config.projectId, ownerUid]),
+  );
 
   const notifyDraftChange = () => {
     config.onDraftChange?.();
@@ -401,6 +403,7 @@ export function createFirebaseOfficeAdapter(
   const authHeaders = async (): Promise<Record<string, string>> => {
     const headers: Record<string, string> = {};
     const token = await config.getIdToken?.();
+    if (config.getIdToken && !token?.trim()) throw new FirebaseOfficeError("로그인이 필요합니다.", 401, "UNAUTHENTICATED");
     if (token) headers.Authorization = `Bearer ${token}`;
     return headers;
   };

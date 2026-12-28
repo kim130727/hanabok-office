@@ -11,19 +11,10 @@ import {
   createFirebaseOfficeAdapter,
   readFirebaseConfigFromEnv,
 } from "./adapters/firebaseOfficeAdapter";
-import { createIndexedDbDraftStore } from "./adapters/indexedDbDraftStore";
 
 function DemoApp() {
   const firebaseConfig = useMemo(() => readFirebaseConfigFromEnv(import.meta.env), []);
   const isFirebaseMode = Boolean(firebaseConfig);
-
-  const draftStore = useMemo(
-    () =>
-      createIndexedDbDraftStore(
-        firebaseConfig ? `hanabok_office_drafts_${firebaseConfig.projectId}` : "hanabok_office_drafts_demo",
-      ),
-    [firebaseConfig],
-  );
 
   const role = new URLSearchParams(window.location.search).get("readonly") === "1" ? "viewer" : "editor";
   const actor = DEMO_USERS[role];
@@ -55,9 +46,8 @@ function DemoApp() {
         display_name: actor.display_name,
       },
       canEdit: actor.canEdit,
-      draftStore,
     }) };
-  }, [firebaseConfig, mockApi, actor, draftStore]);
+  }, [firebaseConfig, mockApi, actor]);
 
   return (
     <div className="h-dvh w-screen flex flex-col overflow-hidden bg-[#f7f6f2]">

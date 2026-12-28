@@ -10,6 +10,7 @@ import type {
 } from "../../types/office";
 
 export interface OfficeStorageAdapter {
+  session?: import("./session").OfficeSessionController | null;
   /** Opt in with a stable, tenant- and user-specific browser storage namespace. */
   recoveryScope?: string;
   onVersionConflict?(event: import("./versionConflict").ConflictEvent): void | Promise<void>;
@@ -85,6 +86,7 @@ export interface OfficeTemplatesPort {
   }>;
 }
 
+export const OfficeCacheScope = createContext("");
 export const OfficeStorage = createContext<OfficeStorageAdapter | null>(null);
 
 export function useOfficeStorage(): OfficeStorageAdapter {

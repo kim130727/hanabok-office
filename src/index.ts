@@ -3,6 +3,9 @@ import "./styles/office.css";
 // 공통 계약 인터페이스 (contracts/v1 사본)
 export type { HostContext, OfficeFilePort } from "./contracts/ports";
 
+export { createOfficeSession, type OfficeSessionController, type SessionState, type SessionEnd } from "./adapters/office/session";
+export type { OfficeSession } from "./serverAccess";
+
 // 오피스 타입
 export type {
   DepartmentMembershipInfo,

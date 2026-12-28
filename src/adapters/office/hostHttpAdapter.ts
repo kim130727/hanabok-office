@@ -1,3 +1,5 @@
+import type { OfficeSession } from "../../serverAccess";
+import type { OfficeSessionController } from "./session";
 /**
  * Hanabok Office — 실제 호스트(saenuree3 Django) 연동 HTTP 어댑터
  *
@@ -29,6 +31,9 @@ export class OfficeHttpError extends Error {
 
 export interface HostHttpAdapterOptions {
   baseUrl?: string;
+  /** null is signed out. Omission preserves host-managed cookie authentication. */
+  session?: OfficeSessionController | null;
+  refreshSession?: (signal: AbortSignal) => Promise<OfficeSession | null>;
   getCsrfToken?: () => string;
   fetchImpl?: typeof fetch;
 }
@@ -60,8 +65,62 @@ export function createHostOfficeAdapter(
   options: HostHttpAdapterOptions = {},
 ): OfficeWorkspacePort & OfficeTemplatesPort {
   const base = (options.baseUrl ?? "").replace(/\/$/, "");
-  const doFetch = options.fetchImpl ?? fetch.bind(globalThis);
-  const csrf = () => options.getCsrfToken?.() || readCookie("csrftoken");
+  const transport = options.fetchImpl ?? fetch.bind(globalThis);
+  const session = options.session;
+  let refreshing: Promise<boolean> | undefined;
+  let generation = 0;
+
+  function checkSession() {
+    if (session === null || session?.signal.aborted)
+      throw new OfficeHttpError("인증이 종료되었습니다. 다시 로그인해 주세요.", 401, "SESSION_ENDED");
+  }
+
+  async function send<T>(url: string, init: RequestInit, decode: (response: Response) => Promise<T>): Promise<T> {
+    checkSession();
+    const read = !init.method || init.method === "GET" || init.method === "HEAD";
+    const headers = {...init.headers as Record<string,string>};
+    if (!read) {
+      const token = (options.getCsrfToken?.() ?? readCookie("csrftoken")).trim();
+      if (!token) throw new OfficeHttpError("CSRF 토큰을 확인할 수 없습니다.", 403, "CSRF_REQUIRED");
+      headers["X-CSRFToken"] = token;
+    }
+    const request = () => {
+      checkSession();
+      return transport(url, {...init, headers, signal:session?.signal, credentials:"include", cache:"no-store", redirect:"error"});
+    };
+    const before = generation;
+    let response = await request();
+    checkSession();
+    if (response.status === 401 && read && session && options.refreshSession) {
+      if (before === generation) {
+        refreshing ??= Promise.resolve().then(() => {
+          checkSession();
+          return options.refreshSession!(session.signal);
+        }).then(next => {
+          const valid = session.verify(next);
+          if (valid) generation++;
+          return valid;
+        }).catch(() => {
+          session.end("expired");
+          return false;
+        }).finally(() => { refreshing = undefined; });
+        await refreshing;
+      }
+      checkSession();
+      response = await request();
+      checkSession();
+    }
+    if (!response.ok) {
+      const error = await parseErrorResponse(response, "요청 실패");
+      if (response.status === 401) session?.end("expired");
+      if (response.status === 403 && ["PERMISSION_REVOKED", "PERMISSIONS_CHANGED"].includes(error.code ?? ""))
+        session?.end("permissions-changed");
+      throw error;
+    }
+    const result = await decode(response);
+    checkSession();
+    return result;
+  }
 
   async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
     const method = (init.method || "GET").toUpperCase();
@@ -70,22 +129,16 @@ export function createHostOfficeAdapter(
     };
     if (method !== "GET" && method !== "HEAD") {
       headers["Content-Type"] = headers["Content-Type"] || "application/json";
-      headers["X-CSRFToken"] = csrf();
     }
 
-    const res = await doFetch(`${base}${path}`, {
-      credentials: "include",
-      ...init,
-      headers,
-    });
-    if (!res.ok) {
-      throw await parseErrorResponse(res, "요청 실패");
-    }
-    return (await res.json()) as T;
+    return send(base + path, {...init, headers}, res => res.json() as Promise<T>);
   }
 
   return {
+    session,
+    recoveryScope: session?.scope,
     getDownloadUrl(id: number) {
+      if (session !== undefined) return undefined;
       return `${base}/api/v1/documents/${id}/download/`;
     },
 
@@ -131,45 +184,33 @@ export function createHostOfficeAdapter(
       if (payload.visibility) form.append("visibility", payload.visibility);
       if (payload.department_id) form.append("department_id", String(payload.department_id));
 
-      const res = await doFetch(`${base}/api/v1/documents/upload/`, {
+      return send(`${base}/api/v1/documents/upload/`, {
         method: "POST",
-        credentials: "include",
-        headers: { "X-CSRFToken": csrf() },
         body: form,
-      });
-      if (!res.ok) throw await parseErrorResponse(res, "업로드 실패");
-      return (await res.json()) as { document: OfficeDocumentItem };
+      }, res => res.json() as Promise<{ document: OfficeDocumentItem }>);
     },
 
     async getDocumentBytes(id: number) {
-      const res = await doFetch(`${base}/api/v1/documents/${id}/content/`, {
-        credentials: "include",
-      });
-      if (!res.ok) throw await parseErrorResponse(res, "문서 바이너리 로드 실패");
-      return {
+      return send(`${base}/api/v1/documents/${id}/content/`, {}, async res => ({
         buffer: await res.arrayBuffer(),
         etag: res.headers.get("ETag") || "",
-      };
+      }));
     },
 
     async saveDocumentBytes(id: number, bytes: Uint8Array, saveOptions = {}) {
       const headers: Record<string, string> = {
         "Content-Type": "application/octet-stream",
-        "X-CSRFToken": csrf(),
       };
       if (saveOptions.expectedEtag) headers["X-Expected-ETag"] = saveOptions.expectedEtag;
       if (saveOptions.note) headers["X-Save-Note"] = encodeURIComponent(saveOptions.note);
 
       const copy = new Uint8Array(bytes.byteLength);
       copy.set(bytes);
-      const res = await doFetch(`${base}/api/v1/documents/${id}/content/`, {
+      return send(`${base}/api/v1/documents/${id}/content/`, {
         method: "PUT",
-        credentials: "include",
         headers,
         body: new Blob([copy], { type: "application/octet-stream" }),
-      });
-      if (!res.ok) throw await parseErrorResponse(res, "저장 실패");
-      return (await res.json()) as { document: OfficeDocumentItem };
+      }, res => res.json() as Promise<{ document: OfficeDocumentItem }>);
     },
 
     getOnlyOfficeConfig(id: number) {

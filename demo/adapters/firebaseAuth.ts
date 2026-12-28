@@ -105,6 +105,9 @@ export function createFirebaseAuthClient(options: FirebaseAuthOptions): Firebase
 
   let currentUser: FirebaseAuthUser | null = loadStored();
 
+  let generation = 0;
+  let pendingRefresh: {user: FirebaseAuthUser; token: Promise<string>} | undefined;
+
   const persist = (user: FirebaseAuthUser | null) => {
     currentUser = user;
     if (storage) {
@@ -116,7 +119,7 @@ export function createFirebaseAuthClient(options: FirebaseAuthOptions): Firebase
       }
     }
     for (const listener of listeners) {
-      listener(user);
+      try { listener(user); } catch { /* Other subscribers still receive the change. */ }
     }
   };
 
@@ -163,11 +166,12 @@ export function createFirebaseAuthClient(options: FirebaseAuthOptions): Firebase
       body: body.toString(),
     });
     if (!res.ok) {
-      persist(null);
       throw new Error("세션이 만료되었습니다. 다시 로그인해 주세요.");
     }
     const data = (await res.json()) as RefreshResponse;
     const expiresInSec = Number(data.expires_in || "3600");
+    if (currentUser !== user || data.user_id !== user.uid || !data.id_token || !data.refresh_token ||
+        !Number.isFinite(expiresInSec) || expiresInSec <= 0) throw new Error("세션 갱신을 확인하지 못했습니다.");
     const refreshed: FirebaseAuthUser = {
       ...user,
       idToken: data.id_token,
@@ -188,42 +192,61 @@ export function createFirebaseAuthClient(options: FirebaseAuthOptions): Firebase
       if (Date.now() + EXPIRY_BUFFER_MS < currentUser.expiresAt) {
         return currentUser.idToken;
       }
-      const refreshed = await refreshIdToken(currentUser);
-      return refreshed.idToken;
+      const user = currentUser;
+      if (pendingRefresh?.user !== user) {
+        const token = refreshIdToken(user).then(next => {
+          if (currentUser !== next) throw new Error("로그인 계정이 변경되었습니다.");
+          return next.idToken;
+        }).catch(error => {
+          if (currentUser === user) persist(null);
+          throw error;
+        }).finally(() => {
+          if (pendingRefresh?.user === user) pendingRefresh = undefined;
+        });
+        pendingRefresh = {user, token};
+      }
+      return pendingRefresh.token;
     },
 
     async signInWithEmail(email, password) {
+      const attempt = ++generation;
       const data = await postIdentity("accounts:signInWithPassword", {
         email: email.trim(),
         password,
         returnSecureToken: true,
       });
+      if (attempt !== generation) throw new Error("로그인 요청이 취소되었습니다.");
       const user = toUser(data, false);
       persist(user);
       return user;
     },
 
     async signUpWithEmail(email, password) {
+      const attempt = ++generation;
       const data = await postIdentity("accounts:signUp", {
         email: email.trim(),
         password,
         returnSecureToken: true,
       });
+      if (attempt !== generation) throw new Error("로그인 요청이 취소되었습니다.");
       const user = toUser(data, false);
       persist(user);
       return user;
     },
 
     async signInAnonymously() {
+      const attempt = ++generation;
       const data = await postIdentity("accounts:signUp", {
         returnSecureToken: true,
       });
+      if (attempt !== generation) throw new Error("로그인 요청이 취소되었습니다.");
       const user = toUser(data, true);
       persist(user);
       return user;
     },
 
     signOut() {
+      generation++;
       persist(null);
     },
 

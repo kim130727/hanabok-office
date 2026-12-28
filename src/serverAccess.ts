@@ -6,6 +6,7 @@ export interface OfficeSession {
   organizationId: number;
   userId: number;
   permissionVersion: number;
+  expiresAt?: number; // Host-verified Unix milliseconds
 }
 
 export interface OfficeMembership extends OfficeSession {
@@ -70,13 +71,22 @@ function creation(member: OfficeMembership, visibility: string, department?: num
 }
 
 /** Bind once per authenticated session. A changed permission version requires a fresh session. */
-export function createAuthorizedWorkspace(identity: OfficeSession, transaction: OfficeTransactionRunner) {
-  const { organizationId, userId, permissionVersion } = identity;
-  function run<T>(action: (tx: OfficeAccessTransaction, member: OfficeMembership) => Promise<T>) {
+export function createAuthorizedWorkspace(identity: OfficeSession | null, transaction: OfficeTransactionRunner) {
+  const { organizationId, userId, permissionVersion, expiresAt } = identity ?? {organizationId:0,userId:0,permissionVersion:-1};
+  function checkSession() {
+    if (!identity || (expiresAt !== undefined && (!Number.isFinite(expiresAt) || Date.now() >= expiresAt)))
+      throw Object.assign(new Error("로그인이 필요합니다."), {status:401});
+  }
+  async function run<T>(action: (tx: OfficeAccessTransaction, member: OfficeMembership) => Promise<T>) {
+    checkSession();
     return transaction(async tx => {
       requireAccess(validId(userId) && validId(organizationId) && Number.isSafeInteger(permissionVersion) && permissionVersion >= 0);
       const member = await tx.member(userId);
-      requireAccess(active(member, organizationId, userId) && member.permissionVersion === permissionVersion);
+      if (!active(member, organizationId, userId))
+        throw Object.assign(new Error("사용 권한이 철회되었습니다."), {status:403, code:"PERMISSION_REVOKED"});
+      if (member.permissionVersion !== permissionVersion)
+        throw Object.assign(new Error("권한이 변경되었습니다. 다시 인증해 주세요."), {status:403, code:"PERMISSIONS_CHANGED"});
+      checkSession();
       return action(tx, member);
     });
   }
@@ -85,6 +95,7 @@ export function createAuthorizedWorkspace(identity: OfficeSession, transaction: 
       requireAccess(validId(id), 404);
       const doc = await tx.access(id);
       requireAccess(visible(member, doc, id, trash), 404);
+      checkSession();
       return action(tx, member, doc);
     });
   }
@@ -155,6 +166,7 @@ export function createAuthorizedWorkspace(identity: OfficeSession, transaction: 
         const target = await tx.member(nextOwner);
         requireAccess(active(target, organizationId, nextOwner) && editor(target) &&
           visible(target, {...doc, ownerId:nextOwner}, id));
+        checkSession();
         await tx.transfer(id, nextOwner);
       });
     },

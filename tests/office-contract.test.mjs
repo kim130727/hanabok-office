@@ -570,12 +570,12 @@ test("CORE-161~170 조직·부서·역할·승인·링크·권한 갱신 경계"
   await assert.rejects(admin.approveDocument(12),e=>e.status===403);
   assert.deepEqual((await admin.listDocuments({scope:"mine"})).documents,[]);
   members.get(1).permissionVersion++;
-  await assert.rejects(owner.getDocumentBytes(11),e=>e.status===403);
+  await assert.rejects(owner.getDocumentBytes(11),e=>e.status===403 && e.code==="PERMISSIONS_CHANGED");
   await assert.rejects(owner.listDocuments(),e=>e.status===403);
   const renewed=client(1);
   await renewed.getDocumentBytes(11);
   members.get(1).active=false;
-  await assert.rejects(renewed.saveDocumentBytes(11,Uint8Array.of(9)),e=>e.status===403);
+  await assert.rejects(renewed.saveDocumentBytes(11,Uint8Array.of(9)),e=>e.status===403 && e.code==="PERMISSION_REVOKED");
   assert.deepEqual(calls.at(-1),["read",11]);
 });
 
@@ -622,4 +622,149 @@ test("CORE-167 Firebase 읽기 전용 어댑터는 변경 요청을 보내지 �
   for (const method of ["createDocument","uploadDocument","updateDocument","saveDocumentBytes","deleteDocument","syncLocalDraft"])
     await assert.rejects(api[method](1,{}),e=>e.status===403);
   assert.equal(requests,0);
+});
+
+const {createOfficeSession} = await loadTs("../src/adapters/office/session.ts");
+const sessionIdentity = {organizationId:7, userId:3, permissionVersion:2};
+
+test("CORE-171~172 인증 전 목록·본문·다운로드 차단, 만료 세션 차단", async () => {
+  let count = 0;
+  const api = createHostOfficeAdapter({session:null, fetchImpl:async()=>{count++;}});
+  const anonymous = createAuthorizedWorkspace(null, async()=>{count++;});
+  const expired = createAuthorizedWorkspace({...sessionIdentity, expiresAt:Date.now()-1}, async()=>{count++;});
+  for (const port of [api, anonymous, expired]) {
+    await assert.rejects(port.listDocuments(), e=>e.status===401);
+    await assert.rejects(port.getDocumentBytes(1), e=>e.status===401);
+  }
+  assert.equal(api.getDownloadUrl(1), undefined);
+  const fb = createFirebaseOfficeAdapter({projectId:"test", apiKey:"test",getIdToken:async()=>null,
+    draftStore:createMemoryDraftStore(),fetchImpl:async()=>{count++;}});
+  await assert.rejects(fb.getDocumentBytes(1), e=>e.status===401);
+  await assert.rejects(fb.listDocuments(), e=>e.status===401);
+  assert.equal(count,0);
+});
+
+test("CORE-173~174 동시 401 조회는 단일 갱신 후 한 번만 재시도한다", async () => {
+  const session=createOfficeSession(sessionIdentity);
+  let refreshes=0, calls=0;
+  const api=createHostOfficeAdapter({session,
+    refreshSession:async()=>{refreshes++;return sessionIdentity;},
+    fetchImpl:async url=>{
+      calls++;
+      if (calls<=2) return new Response(null,{status:401});
+      return url.endsWith("/content/") ? new Response(Uint8Array.of(42)) : Response.json({documents:[]});
+    }});
+  const [list,file]=await Promise.all([api.listDocuments(),api.getDocumentBytes(1)]);
+  assert.equal(refreshes,1);
+  assert.equal(calls,4);
+  assert.deepEqual(list.documents,[]);
+  assert.equal(new Uint8Array(file.buffer)[0],42);
+  assert.equal(session.getState(),"active");
+  for (const fail of [async()=>null,async()=>{throw new Error("offline");},async()=>sessionIdentity]) {
+    let attempts=0;
+    const failed=createOfficeSession(sessionIdentity);
+    const port=createHostOfficeAdapter({session:failed,refreshSession:fail,fetchImpl:async()=>{
+      attempts++;return new Response(null,{status:401});
+    }});
+    await assert.rejects(port.listDocuments(),e=>e.status===401);
+    assert.equal(failed.getState(),"expired");
+    await assert.rejects(port.getDocumentBytes(1),e=>e.status===401);
+    assert.ok(attempts<=2);
+  }
+});
+
+test("CORE-175~177 로그아웃 시 진행 중인 요청 종료·계정별 초안과 로컬 버전 격리", async () => {
+  const {createWorkspaceMeta}=await loadTs("../src/adapters/office/localWorkspaceMeta.ts");
+  const session=createOfficeSession(sessionIdentity);
+  const other=createOfficeSession({...sessionIdentity,userId:4});
+  const events=[];
+  const unsubscribe=session.subscribe(()=>events.push(session.getState()));
+  let finish, signal;
+  const api=createHostOfficeAdapter({session,fetchImpl:async (url,init)=>{
+    signal=init.signal;
+    return new Promise(resolve=>{finish=resolve;});
+  }});
+  const pending=api.getDocumentBytes(1);
+  const mine=createWorkspaceMeta(api.recoveryScope);
+  const theirs=createWorkspaceMeta(other.scope);
+  assert.notEqual(api.recoveryScope,other.scope);
+  assert.notEqual(api.recoveryScope,createOfficeSession({...sessionIdentity,organizationId:8}).scope);
+  await mine.saveRevisionSnapshot({docId:1,version:1,content:"A"});
+  await theirs.saveRevisionSnapshot({docId:1,version:1,content:"B"});
+  session.end();
+  session.end("expired");
+  finish(new Response("late"));
+  await assert.rejects(pending,e=>e.status===401);
+  assert.equal(signal.aborted,true);
+  assert.deepEqual(events,["logout"]);
+  unsubscribe();
+  await assert.rejects(api.listDocuments(),e=>e.status===401);
+  assert.deepEqual((await theirs.listRevisionSnapshots(1)).map(x=>x.content),["B"]);
+  await theirs.deleteRevisionSnapshots(1);
+  const next=createWorkspaceMeta(createOfficeSession(sessionIdentity).scope);
+  assert.deepEqual((await next.listRevisionSnapshots(1)).map(x=>x.content),["A"]);
+  assert.deepEqual(await createWorkspaceMeta().listRevisionSnapshots(1),[]);
+});
+
+test("CORE-178 변경 요청은 CSRF 필수, 인증 실패 후 저장 자동 재전송 금지", async () => {
+  let calls=0, refreshes=0;
+  const session=createOfficeSession(sessionIdentity);
+  const api=createHostOfficeAdapter({session,getCsrfToken:()=>"  ",fetchImpl:async()=>{calls++;}});
+  for (const op of [api.createDocument({}),api.deleteDocument(1),api.updateDocument(1,{title:"변경"}),
+    api.uploadDocument({file:new File(["a"],"a.txt")}),api.saveDocumentBytes(1,Uint8Array.of(1)),
+    api.createTemplate({}),api.createSubmission({})]) {
+    await assert.rejects(op,e=>e.code==="CSRF_REQUIRED");
+  }
+  assert.equal(calls,0);
+  const port=createHostOfficeAdapter({session,getCsrfToken:()=>"test",
+    refreshSession:async()=>{refreshes++;return sessionIdentity;},
+    fetchImpl:async(url,init)=>{
+      assert.equal(init.headers["X-CSRFToken"],"test");
+      assert.equal(init.redirect,"error");
+      calls++;
+      return new Response(null,{status:401});
+    }});
+  await assert.rejects(port.saveDocumentBytes(7,Uint8Array.of(1)),e=>e.status===401);
+  assert.equal(calls,1);
+  assert.equal(refreshes,0);
+  assert.equal(session.getState(),"expired");
+});
+
+test("CORE-179~180 계정 변경 및 권한 상향 재인증, 권한 철회 시 추가 저장 중단", async () => {
+  for (const change of [{permissionVersion:3},{organizationId:8},{userId:9}]) {
+    const session=createOfficeSession(sessionIdentity);
+    let count=0;
+    const api=createHostOfficeAdapter({session,refreshSession:async()=>({...sessionIdentity,...change}),
+      fetchImpl:async()=>{count++;return new Response(null,{status:401});}});
+    await assert.rejects(api.listDocuments(),e=>e.status===401);
+    assert.equal(count,1);
+    assert.equal(session.getState(),change.permissionVersion ? "permissions-changed" : "account-changed");
+  }
+  const session=createOfficeSession(sessionIdentity);
+  let count=0;
+  const api=createHostOfficeAdapter({session,getCsrfToken:()=>"test",fetchImpl:async()=>{
+    count++;return Response.json({code:"PERMISSION_REVOKED"},{status:403});
+  }});
+  await assert.rejects(api.saveDocumentBytes(4,Uint8Array.of(2)),e=>e.status===403);
+  assert.equal(session.getState(),"permissions-changed");
+  await assert.rejects(api.saveDocumentBytes(4,Uint8Array.of(3)),e=>e.status===401);
+  assert.equal(count,1);
+});
+
+test("CORE-173~177 Firebase 갱신 중 로그아웃하면 지연 응답이 세션을 되살리지 않는다", async () => {
+  let finish, calls=0;
+  const auth=createFirebaseAuthClient({projectId:"demo",apiKey:"test",storage:null,fetchImpl:async url=>{
+    if (url.includes("securetoken.")) {
+      calls++;
+      return new Promise(resolve=>{finish=resolve;});
+    }
+    return Response.json({localId:"u1",idToken:"initial",refreshToken:"old",expiresIn:"1"});
+  }});
+  await auth.signInAnonymously();
+  const tokens=Promise.allSettled([auth.getValidIdToken(),auth.getValidIdToken()]);
+  auth.signOut();
+  finish(Response.json({user_id:"u1",id_token:"late",refresh_token:"new",expires_in:"3600"}));
+  assert.deepEqual((await tokens).map(t=>t.status),["rejected","rejected"]);
+  assert.equal(calls,1);
+  assert.equal(auth.getCurrentUser(),null);
 });

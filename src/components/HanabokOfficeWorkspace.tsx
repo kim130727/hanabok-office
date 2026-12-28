@@ -2,6 +2,8 @@ import {
   Suspense,
   lazy,
   useCallback,
+  useSyncExternalStore,
+  useMemo,
   useEffect,
   useRef,
   useState,
@@ -31,6 +33,7 @@ import {
 } from "lucide-react";
 import {
   OfficeStorage,
+  OfficeCacheScope,
   type OfficeTemplatesPort,
   type OfficeWorkspacePort,
 } from "../adapters/office/storage";
@@ -46,16 +49,8 @@ import {
 } from "../adapters/office/pptxPresets";
 import {
   decodeBase64ToBytes,
-  deleteRevisionSnapshots,
   encodeBytesToBase64,
-  listRevisionSnapshots,
-  loadDocFolderMap,
-  loadFolders,
-  loadTrashMap,
-  saveDocFolderMap,
-  saveFolders,
-  saveRevisionSnapshot,
-  saveTrashMap,
+  createWorkspaceMeta,
   type LocalRevisionSnapshot,
   type TrashedDocMeta,
 } from "../adapters/office/localWorkspaceMeta";
@@ -129,7 +124,24 @@ function badgeClass(docType: OfficeDocType): string {
   }
 }
 
-export function HanabokOfficeWorkspace({
+const noSessionSubscription = () => () => {};
+const unmanaged = () => "active" as const;
+
+export function HanabokOfficeWorkspace(props: HanabokOfficeWorkspaceProps) {
+  const {api, host} = props;
+  const session = api.session;
+  const state = useSyncExternalStore(session?.subscribe ?? noSessionSubscription,
+    session?.getState ?? unmanaged, session?.getState ?? unmanaged);
+  if (session === null || state !== "active") return null;
+  const scope = session?.scope ?? api.recoveryScope ??
+    (host ? JSON.stringify(["workspace",host.church.id,host.user?.id]) : "");
+  return <OfficeCacheScope.Provider value={scope}>
+    <WorkspaceContent key={scope} {...props} cacheScope={scope} />
+  </OfficeCacheScope.Provider>;
+}
+
+function WorkspaceContent({
+  cacheScope,
   api,
   templatesApi,
   host,
@@ -139,7 +151,11 @@ export function HanabokOfficeWorkspace({
   onSubmitApproval,
   onSubmitTemplateApproval,
   getApprovalUrl,
-}: HanabokOfficeWorkspaceProps) {
+}: HanabokOfficeWorkspaceProps & {cacheScope: string}) {
+  const {
+    saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots, loadFolders,
+    saveFolders, loadDocFolderMap, saveDocFolderMap, loadTrashMap, saveTrashMap,
+  } = useMemo(() => createWorkspaceMeta(cacheScope), [cacheScope]);
   const [section, setSection] = useState<"documents" | "templates">("documents");
   const [libraryView, setLibraryView] = useState<"all" | "recent" | "starred" | "trash">("all");
   const [folders, setFolders] = useState<string[]>(() => loadFolders());

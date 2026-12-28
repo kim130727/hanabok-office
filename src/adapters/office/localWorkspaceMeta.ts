@@ -92,95 +92,102 @@ function runIdb<T>(
   });
 }
 
-export async function saveRevisionSnapshot(
-  snapshot: Omit<LocalRevisionSnapshot, "key">,
-): Promise<void> {
-  const record: LocalRevisionSnapshot = {
-    ...snapshot,
-    key: `${snapshot.docId}:${snapshot.version}`,
-  };
-  const db = await openRevisionDb();
-  if (!db) {
-    memorySnapshots.set(record.key, record);
-    return;
-  }
-  await runIdb(db, "readwrite", (store) => store.put(record));
+export function createWorkspaceMeta(scope = "") {
+  const prefix = scope ? JSON.stringify([scope]) + ":" : "";
+  async function saveRevisionSnapshot(
+    snapshot: Omit<LocalRevisionSnapshot, "key">,
+  ): Promise<void> {
+    const record: LocalRevisionSnapshot = {
+      ...snapshot,
+      key: prefix + `${snapshot.docId}:${snapshot.version}`,
+    };
+    const db = await openRevisionDb();
+    if (!db) {
+      memorySnapshots.set(record.key, record);
+      return;
+    }
+    await runIdb(db, "readwrite", (store) => store.put(record));
 
-  // 문서당 최대 MAX_SNAPSHOTS_PER_DOC 개만 유지
-  const existing = await listRevisionSnapshots(snapshot.docId);
-  if (existing.length > MAX_SNAPSHOTS_PER_DOC) {
-    const stale = existing.slice(MAX_SNAPSHOTS_PER_DOC);
-    for (const item of stale) {
+    // 문서당 최대 MAX_SNAPSHOTS_PER_DOC 개만 유지
+    const existing = await listRevisionSnapshots(snapshot.docId);
+    if (existing.length > MAX_SNAPSHOTS_PER_DOC) {
+      const stale = existing.slice(MAX_SNAPSHOTS_PER_DOC);
+      for (const item of stale) {
+        await runIdb(db, "readwrite", (store) => store.delete(item.key)).catch(() => {});
+      }
+    }
+  }
+
+  async function listRevisionSnapshots(docId: number): Promise<LocalRevisionSnapshot[]> {
+    const db = await openRevisionDb();
+    let items: LocalRevisionSnapshot[];
+    if (!db) {
+      items = Array.from(memorySnapshots.values()).filter((s) => s.docId === docId);
+    } else {
+      const start = prefix + docId + ":";
+      items = await runIdb<LocalRevisionSnapshot[]>(db, "readonly", (store) =>
+        store.getAll(IDBKeyRange.bound(start, start + "\uffff")),
+      );
+    }
+    return items.filter(item => item.key === prefix + `${docId}:${item.version}`).sort((a, b) => b.version - a.version);
+  }
+
+  async function deleteRevisionSnapshots(docId: number): Promise<void> {
+    const items = await listRevisionSnapshots(docId);
+    const db = await openRevisionDb();
+    if (!db) {
+      for (const item of items) memorySnapshots.delete(item.key);
+      return;
+    }
+    for (const item of items) {
       await runIdb(db, "readwrite", (store) => store.delete(item.key)).catch(() => {});
     }
   }
-}
 
-export async function listRevisionSnapshots(docId: number): Promise<LocalRevisionSnapshot[]> {
-  const db = await openRevisionDb();
-  let items: LocalRevisionSnapshot[];
-  if (!db) {
-    items = Array.from(memorySnapshots.values()).filter((s) => s.docId === docId);
-  } else {
-    items = await runIdb<LocalRevisionSnapshot[]>(db, "readonly", (store) =>
-      store.index("docId").getAll(docId),
-    );
+  function readJsonStorage<T>(key: string, fallback: T): T {
+    if (typeof window === "undefined") return fallback;
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as T) : fallback;
+    } catch {
+      return fallback;
+    }
   }
-  return items.sort((a, b) => b.version - a.version);
-}
 
-export async function deleteRevisionSnapshots(docId: number): Promise<void> {
-  const items = await listRevisionSnapshots(docId);
-  const db = await openRevisionDb();
-  if (!db) {
-    for (const item of items) memorySnapshots.delete(item.key);
-    return;
+  function writeJsonStorage(key: string, value: unknown): void {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // ignore storage quota errors
+    }
   }
-  for (const item of items) {
-    await runIdb(db, "readwrite", (store) => store.delete(item.key)).catch(() => {});
+
+  function loadFolders(): string[] {
+    const stored = readJsonStorage<string[] | null>(FOLDERS_KEY + prefix, null);
+    return stored && Array.isArray(stored) ? stored : [...DEFAULT_FOLDERS];
   }
-}
 
-function readJsonStorage<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
-  try {
-    const raw = window.localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
+  function saveFolders(folders: string[]): void {
+    writeJsonStorage(FOLDERS_KEY + prefix, folders);
   }
-}
 
-function writeJsonStorage(key: string, value: unknown): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // ignore storage quota errors
+  function loadDocFolderMap(): Record<string, string> {
+    return readJsonStorage<Record<string, string>>(DOC_FOLDER_MAP_KEY + prefix, {});
   }
+
+  function saveDocFolderMap(map: Record<string, string>): void {
+    writeJsonStorage(DOC_FOLDER_MAP_KEY + prefix, map);
+  }
+
+  function loadTrashMap(): Record<string, TrashedDocMeta> {
+    return readJsonStorage<Record<string, TrashedDocMeta>>(TRASH_KEY + prefix, {});
+  }
+
+  function saveTrashMap(map: Record<string, TrashedDocMeta>): void {
+    writeJsonStorage(TRASH_KEY + prefix, map);
+  }
+  return { saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots, loadFolders, saveFolders, loadDocFolderMap, saveDocFolderMap, loadTrashMap, saveTrashMap };
 }
 
-export function loadFolders(): string[] {
-  const stored = readJsonStorage<string[] | null>(FOLDERS_KEY, null);
-  return stored && Array.isArray(stored) ? stored : [...DEFAULT_FOLDERS];
-}
-
-export function saveFolders(folders: string[]): void {
-  writeJsonStorage(FOLDERS_KEY, folders);
-}
-
-export function loadDocFolderMap(): Record<string, string> {
-  return readJsonStorage<Record<string, string>>(DOC_FOLDER_MAP_KEY, {});
-}
-
-export function saveDocFolderMap(map: Record<string, string>): void {
-  writeJsonStorage(DOC_FOLDER_MAP_KEY, map);
-}
-
-export function loadTrashMap(): Record<string, TrashedDocMeta> {
-  return readJsonStorage<Record<string, TrashedDocMeta>>(TRASH_KEY, {});
-}
-
-export function saveTrashMap(map: Record<string, TrashedDocMeta>): void {
-  writeJsonStorage(TRASH_KEY, map);
-}
+export const { saveRevisionSnapshot, listRevisionSnapshots, deleteRevisionSnapshots, loadFolders, saveFolders, loadDocFolderMap, saveDocFolderMap, loadTrashMap, saveTrashMap } = createWorkspaceMeta();

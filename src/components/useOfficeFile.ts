@@ -2,11 +2,11 @@ import { checkOriginal, conflictReason, saveSeparate, type ConflictEvent } from 
 import { fileSha256 } from "../adapters/office/saveIntegrity";
 import { matchesDraft, stageDraft, removeDraft, type RecoveryDraft } from "../adapters/office/recovery";
 import type { Properties } from "../adapters/office/documentProperties";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useOfficeStorage } from "../adapters/office/storage";
+import { useContext, useMemo, useCallback, useEffect, useRef, useState } from "react";
+import { OfficeCacheScope, useOfficeStorage } from "../adapters/office/storage";
 import {
   encodeBytesToBase64,
-  saveRevisionSnapshot,
+  createWorkspaceMeta,
 } from "../adapters/office/localWorkspaceMeta";
 import type { OfficeDocumentItem } from "../types/office";
 
@@ -45,6 +45,8 @@ export function useOfficeFile(
   const [autoSaveEnabled, setAutoSaveEnabled] = useState(true);
   const [lastSavedAt, setLastSavedAt] = useState("");
 
+  const cacheScope = useContext(OfficeCacheScope) || workspaceApi.recoveryScope;
+  const {saveRevisionSnapshot} = useMemo(() => createWorkspaceMeta(cacheScope), [cacheScope]);
   const scope = canEdit && workspaceApi.recoveryScope;
   const [seconds, setSeconds] = useState(8);
   const [warning, setWarning] = useState("");
@@ -225,7 +227,7 @@ export function useOfficeFile(
         setSaving(false);
       }
     },
-    [scope, dirty, canEdit, clearAutoSaveTimer, format, onUpdated, reportError, serialize, workspaceApi],
+    [saveRevisionSnapshot, scope, dirty, canEdit, clearAutoSaveTimer, format, onUpdated, reportError, serialize, workspaceApi],
   );
 
   const markDirty = useCallback(() => {

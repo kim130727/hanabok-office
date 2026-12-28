@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 198,
-  "implementationRate": 32.7,
+  "contractCount": 208,
+  "implementationRate": 33,
   "verificationRate": 0,
   "counts": {
-    "implemented": 980,
+    "implemented": 990,
     "roundtripTested": 920,
-    "unitTested": 60,
+    "unitTested": 70,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 580,
+    "adapter": 590,
     "extend-engine": 20,
-    "unknown": 1930,
+    "unknown": 1920,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1930,
+    "proposed": 1920,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 60
+    "unit-tested": 70
   },
   "contracts": [
     {
@@ -703,6 +703,86 @@
     {
       "id": "CORE-170",
       "title": "휴지통 권한 검사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-171",
+      "title": "미인증 목록 접근",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-172",
+      "title": "미인증 파일 접근",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-173",
+      "title": "만료 토큰 갱신",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-174",
+      "title": "토큰 갱신 실패 처리",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-175",
+      "title": "로그아웃 초안 정책",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-176",
+      "title": "다른 계정 전환 시 캐시 분리",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-177",
+      "title": "인증 상태 변경 알림",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-178",
+      "title": "요청 CSRF 정책",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-179",
+      "title": "권한 상향 시 재검증",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-180",
+      "title": "권한 철회 시 저장 중단",
       "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
