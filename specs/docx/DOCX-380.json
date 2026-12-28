@@ -1,0 +1,79 @@
+{
+  "id": "DOCX-380",
+  "title": "표 및 각주 제외 정책",
+  "scope": "레이아웃 줄 번호 설정에서 본문과 구역별 번호를 편집하고 DOCX 사본 또는 인쇄용 PDF 저장",
+  "out_of_scope": [
+    "표 안과 각주 번호 매기기",
+    "물리 프린터 출력",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/overview",
+      "clause": "ECMA-376 Part 1 §17.6.8 lnNumType",
+      "qnames": [
+        "w:sectPr",
+        "w:lnNumType"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/footnotes.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "여러 줄에 걸친 본문 문단"
+  },
+  "require": [
+    "보호되지 않은 DOCX"
+  ],
+  "behavior": [
+    "표 내부·각주에는 번호를 표시하지 않고 표 한 개를 한 줄로 센다"
+  ],
+  "ensure": [
+    "본문 텍스트와 지정 범위 밖 구역 및 각주 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "줄 번호 XML과 문단 숨김 및 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-371~380"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxLineNumbers.ts",
+      "src/adapters/office/docxLinesXml.ts",
+      "src/adapters/office/docxLinePrint.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/components/DocxLineDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/line-numbers.test.mjs",
+      "verification/docx/line-numbers.spec.mjs"
+    ]
+  }
+}

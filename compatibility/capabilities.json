@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 820,
+      "adapter": 830,
       "extend-engine": 20,
-      "unknown": 1680,
+      "unknown": 1670,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 310,
-      "proposed": 1680,
+      "unit-tested": 320,
+      "proposed": 1670,
       "unsupported": 30,
       "specified": 10
     }
@@ -1818,19 +1818,28 @@
       ],
       "ooxmlHints": "w:sectPr,w:lnNumType",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxLineNumbers.ts",
+          "src/adapters/office/docxLinesXml.ts",
+          "src/adapters/office/docxLinePrint.ts",
+          "src/adapters/office/docxPageXml.ts",
+          "src/components/DocxLineDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "전체·구역별 줄 번호, 페이지 재시작 및 문단 숨김, 인쇄용 PDF와 표·각주 제외"
       },
       "featureCount": 10,
       "featureIds": [

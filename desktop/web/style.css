@@ -18,6 +18,7 @@
 @source "../../src/components/DocxSpacingDialog.tsx";
 @source "../../src/components/DocxTabsDialog.tsx";
 @source "../../src/components/DocxPageDialog.tsx";
+@source "../../src/components/DocxLineDialog.tsx";
 @source "../../src/components/*Panel.tsx";
 @import "../../src/styles/office.css";
 

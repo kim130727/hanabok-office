@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 448,
-  "implementationRate": 41,
+  "contractCount": 458,
+  "implementationRate": 41.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1230,
+    "implemented": 1240,
     "roundtripTested": 920,
-    "unitTested": 310,
+    "unitTested": 320,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 820,
+    "adapter": 830,
     "extend-engine": 20,
-    "unknown": 1680,
+    "unknown": 1670,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 310,
-    "proposed": 1680,
+    "unit-tested": 320,
+    "proposed": 1670,
     "unsupported": 30,
     "specified": 10
   },
@@ -2943,6 +2943,86 @@
     {
       "id": "DOCX-370",
       "title": "세로 분산",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-371",
+      "title": "전체 문서 줄 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-372",
+      "title": "구역별 줄 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-373",
+      "title": "페이지별 줄 번호 재시작",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-374",
+      "title": "연속 줄 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-375",
+      "title": "시작 번호 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-376",
+      "title": "번호 증가 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-377",
+      "title": "본문과 번호 거리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-378",
+      "title": "문단 줄 번호 숨기기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-379",
+      "title": "줄 번호 인쇄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-380",
+      "title": "표 및 각주 제외 정책",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

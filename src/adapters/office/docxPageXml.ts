@@ -33,6 +33,10 @@ function ensure(parent:Element,name:string,order=sectionOrder) {
   return parent.insertBefore(parent.ownerDocument.createElementNS(W,"w:"+name),next??null);
 }
 
+export function ensureSectionProperty(section:Element,name:string) {
+  return ensure(section,name);
+}
+
 function normalSize(styles?:Element) {
   const candidates=children(styles,"style").filter(s=>attr(s,"type")==="paragraph");
   const normal=candidates.find(s=>["1","on","true"].includes(attr(s,"default")))??candidates.find(s=>attr(s,"styleId")==="Normal");
@@ -41,7 +45,7 @@ function normalSize(styles?:Element) {
   return size>0 && Number.isFinite(size)?size:11;
 }
 
-function sectionNodes(body:Element) {
+export function sectionNodes(body:Element) {
   const breaks=children(body,"p").flatMap(p=>children(child(p,"pPr"),"sectPr"));
   return [...breaks,child(body,"sectPr")];
 }

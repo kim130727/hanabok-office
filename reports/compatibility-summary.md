@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 448건
-- **기능 구현률 (참고 지표)**: 41% (1230 / 3000)
+- **상세 계약(Contract) 작성 수**: 458건
+- **기능 구현률 (참고 지표)**: 41.3% (1240 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1680 | 56.0% |
-| `adapter` | 820 | 27.3% |
+| `unknown` | 1670 | 55.7% |
+| `adapter` | 830 | 27.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1680 | 56.0% |
+| `proposed` | 1670 | 55.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 310 | 10.3% |
+| `unit-tested` | 320 | 10.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -405,6 +405,16 @@
 | `DOCX-368` | 세로 가운데 맞춤 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-369` | 세로 아래 맞춤 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-370` | 세로 분산 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-371` | 전체 문서 줄 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-372` | 구역별 줄 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-373` | 페이지별 줄 번호 재시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-374` | 연속 줄 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-375` | 시작 번호 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-376` | 번호 증가 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-377` | 본문과 번호 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-378` | 문단 줄 번호 숨기기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-379` | 줄 번호 인쇄 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-380` | 표 및 각주 제외 정책 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
