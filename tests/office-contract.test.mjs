@@ -216,6 +216,12 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
           docs.push(v);
         }
       }
+      if (fault === "pages" || fault === "repeat") {
+        const token = new URL(u).searchParams.get("pageToken");
+        if (token) assert.equal(token, "next+/=");
+        return Response.json({documents: token ? docs.slice(1) : docs.slice(0,1),
+          nextPageToken: token && fault === "pages" ? undefined : "next+/="});
+      }
       return new Response(JSON.stringify({ documents: docs }), { status: 200 });
     }
     return new Response(null, { status: 200 });
@@ -272,6 +278,7 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
   // 3) 바이너리(DOCX) 저장 & 불러오기 + 409 CONFLICT 검증
   const { document: docxDoc } = await api.createDocument({
     title: "예산안",
+    department_id: 2,
     doc_type: "DOCX",
     visibility: "PRIVATE",
   });
@@ -347,7 +354,12 @@ test("firebaseOfficeAdapter operates on Spark plan without Storage, chunks JSON 
   const listed = await api.listDocuments();
   assert.equal(listed.documents.length, 2);
   assert.ok(listed.documents.some((d) => d.id === created.id));
-  assert.ok(listed.documents.some((d) => d.id === docxDoc.id));
+  assert.equal(listed.documents.find(d => d.id === docxDoc.id).department.id, 2);
+  fault = "pages";
+  assert.deepEqual((await api.listDocuments()).documents, listed.documents);
+  fault = "repeat";
+  await assert.rejects(api.listDocuments(), /반복/);
+  fault = "";
 
   // 용량 한도 초과 시 413 PAYLOAD_TOO_LARGE 검증
   const strictApi = createFirebaseOfficeAdapter({
@@ -815,4 +827,33 @@ test("CORE-195~200 일괄 이동·휴지통 부분 실패·복원과 태그 보�
   assert.equal(state.history[0].action,"최근 목록 제거");
   state.recent[2]="2026-12-29";
   assert.deepEqual(library.recentDocuments(state,documents),documents);
+});
+
+test("CORE-201~210 권한별 검색, 현지 날짜, 정렬과 페이지 경계", async () => {
+  const {defaultQuery,searchDocuments}=await loadTs("../src/adapters/office/documentSearch.ts");
+  const instance=createMockOfficeInstance();
+  const admin=instance.getPort("admin"), viewer=instance.getPort("viewer");
+  const {document:hidden}=await admin.createDocument({title:"비공개계획",doc_type:"TXT",visibility:"PRIVATE",content:"본문"});
+  const visible=(await viewer.listDocuments()).documents;
+  const result=searchDocuments(visible,{...defaultQuery,title:hidden.title});
+  assert.equal(result.total,0);
+  assert.ok(!result.authors.some(([id])=>id===hidden.created_by.id));
+  const docs=[10,2,3,4,5,6].map(i=>({...visible[0],id:i,title:"계획ABC"+i,
+    doc_type:i===3?"TXT":"MD",is_starred:i<=4,file_size:i*100,
+    updated_at:new Date(2026,11,i,23,59,59).toISOString()}));
+  const run=patch=>searchDocuments(docs,{...defaultQuery,...patch});
+  const ids=patch=>run(patch).rows.map(d=>d.id);
+  assert.deepEqual(ids({title:"  획abc ".normalize("NFD"),format:"HTML,MD,TXT",
+    author:String(docs[0].created_by.id),department:String(docs[0].department.id),
+    from:"2026-12-03",to:"2026-12-04",starred:true}),[3,4]);
+  assert.deepEqual(ids({format:"TXT"}),[3]);
+  assert.deepEqual(ids({department:"none"}),[]);
+  assert.deepEqual(ids({author:"9999"}),[]);
+  assert.equal(run({from:"2026-12-03",to:"2026-12-02"}).invalidRange,true);
+  for(const key of ["title","size","date"]){
+    assert.deepEqual(ids({order:key+"-asc"}),[2,3,4,5,6,10]);
+    assert.deepEqual(ids({order:key+"-desc"}),[10,6,5,4,3,2]);
+  }
+  assert.deepEqual(ids({page:99,size:5}),[6]);
+  assert.deepEqual(ids({}),[10,2,3,4,5,6]);
 });

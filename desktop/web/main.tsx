@@ -2,7 +2,7 @@ import { changeFiles } from "../../src/adapters/office/fileLibrary";
 import { FileLibrary, useFileLibrary } from "../../src/components/FileLibrary";
 import { StrictMode, useRef, Suspense, lazy, useState, type ChangeEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { FolderOpen, FilePlus2 } from "lucide-react";
+import { FolderOpen, FilePlus2, Star } from "lucide-react";
 import "./style.css";
 import { OfficeStorage, createStorageFromPort } from "../../src/adapters/office/storage";
 import { createMemoryOfficeFilePort } from "../../src/adapters/office/saveIntegrity";
@@ -165,6 +165,12 @@ function DesktopApp() {
           <h2 className="font-bold">현재 창의 파일함</h2>
           <p className="text-xs text-slate-600 my-3">창을 닫거나 새로고침하면 목록과 사본이 사라집니다. 디스크 원본은 변경되지 않습니다.</p>
           <FileLibrary local library={library} readOnly={!canEdit} documents={files.map(item=>item.doc)}
+            actions={doc=><button type="button" aria-label="즐겨찾기" aria-pressed={doc.is_starred}
+              className={"p-2 rounded hover:bg-slate-100 "+(doc.is_starred?"text-amber-500":"text-slate-500")}
+              onClick={()=>setFiles(prev=>prev.map(item=>item.doc.id===doc.id
+                ? {...item,doc:{...item.doc,is_starred:!item.doc.is_starred}} : item))}>
+              <Star size={16} fill={doc.is_starred?"currentColor":"none"}/>
+            </button>}
             onOpen={id=>{const item=files.find(f=>f.doc.id===id); if(item)open(item);}}
             onTrash={async(op,ids)=>{
               library.commit(s=>changeFiles(s,op,ids));
@@ -177,7 +183,7 @@ function DesktopApp() {
   }
 
   const close = () => {
-    setFiles(prev=>prev.map(item=>item.doc.id===session.doc.id ? session : item));
+    setFiles(prev=>prev.map(item=>item.doc.id===session.doc.id ? {...session,doc:{...session.doc,is_starred:item.doc.is_starred}} : item));
     setSession(null);
   };
 

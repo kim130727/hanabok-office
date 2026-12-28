@@ -1,3 +1,5 @@
+import { DocumentSearch } from "./DocumentSearch";
+import { defaultQuery, localDay, searchDocuments, type DocumentQuery } from "../adapters/office/documentSearch";
 import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {FolderOpen, Trash2, Star, Clock, History, FolderPlus} from "lucide-react";
 import {changeFiles, editFolder, folderPath, initialLibrary, recentDocuments, removeFolder,
@@ -36,7 +38,14 @@ export function useFileLibrary(scope?: string) {
   },[commit]);
   const [view,setView] = useState<"all"|"recent"|"starred"|"trash">("all");
   const [folder,setFolder] = useState("");
-  return {data,commit,opened,warning,view,setView,folder,setFolder};
+  const [query,setQuery] = useState(defaultQuery);
+  const updateQuery = useCallback((patch: Partial<DocumentQuery>) => {
+    setQuery(current=>({...current,...patch,page:patch.page ?? 1}));
+  }, []);
+  return {data,commit,opened,warning,view,folder,query,updateQuery,
+    setView(next:typeof view) { setView(next); updateQuery({}); },
+    setFolder(id:string) { setFolder(id); updateQuery({}); },
+  };
 }
 
 type Props = {
@@ -75,13 +84,21 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
   const remote = new Set(remoteTrash);
   const trashed = documents.filter(d=>remote.has(d.id)||data.trash[d.id]);
   const active = documents.filter(d=>!remote.has(d.id)&&!data.trash[d.id]);
-  let rows = trash ? trashed : active.filter(d=>!folder || data.assigned[d.id]===folder);
-  if (view==="recent") rows=recentDocuments(data,rows);
-  if (view==="starred") rows=rows.filter(d=>d.is_starred);
+  const {query,updateQuery} = library;
+  const result = useMemo(()=>{
+    let source = trash ? trashed : active.filter(d=>!folder || data.assigned[d.id]===folder);
+    if (view==="recent") source=recentDocuments(data,source);
+    if (view==="starred") source=source.filter(d=>d.is_starred);
+    return searchDocuments(source,query);
+  },[documents,remoteTrash,folder,view,data,query]);
+  const {rows} = result;
+  useEffect(()=>{
+    if (result.page !== query.page) updateQuery({page:result.page});
+  },[result.page,query.page,updateQuery]);
   const selected = rows.filter(d=>checked.includes(d.id));
   const all = rows.length>0 && selected.length===rows.length;
   const rowKey = rows.map(d=>d.id).join(",");
-  useEffect(()=>setChecked([]),[view,folder,rowKey]);
+  useEffect(()=>setChecked([]),[view,folder,rowKey,query]);
   useEffect(()=>{
     const el=dialog.current;
     if (!el || !modal) return;
@@ -131,7 +148,7 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
   return <section aria-label="파일함" className="min-w-0 space-y-3 text-sm text-slate-800">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="inline-flex flex-wrap rounded-lg bg-slate-100 p-1 gap-1">
-        {tabs.map(([id,label,Icon,count])=>local && id==="starred"?null:<button key={id} type="button"
+        {tabs.map(([id,label,Icon,count])=> <button key={id} type="button"
           aria-pressed={view===id} onClick={()=>{setView(id);setFolder("");setNotice("");}}
           className={"inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 font-semibold text-xs "+(view===id?"bg-white text-[#1b3c73] shadow-sm":"text-slate-600")}>
           <Icon size={14}/>{label}{count!==null && " ("+count+")"}
@@ -151,6 +168,7 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
         </>}
       </>}
     </div>}
+    <DocumentSearch query={query} result={result} update={patch=>{setNotice("");setChecked([]);updateQuery(patch);}}/>
     {library.warning && <p role="alert">{library.warning}</p>}
     {notice && <p role="status" className="text-xs text-slate-700">{notice}</p>}
     {!readOnly && rows.length>0 && <div className="flex items-center flex-wrap gap-2 bg-slate-50 rounded-lg px-3 py-2">
@@ -163,7 +181,7 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
       {trash ? <>
         <button className={btn} data-command-id="core.197" disabled={!selected.length} onClick={()=>show("restore")}>선택 복원</button>
         <button className={btn} data-command-id="core.198" onClick={()=>show("purge",selected.length?selected:rows)}>
-          {selected.length?"선택 영구 삭제":"표시된 휴지통 비우기"}</button>
+          {selected.length?"선택 영구 삭제":"현재 페이지 영구 삭제"}</button>
       </> : <>
         <button className={btn} data-command-id="core.195" disabled={!selected.length} onClick={()=>show("move")}>폴더 이동</button>
         <button className={btn} data-command-id="core.200" disabled={selected.length!==1} onClick={()=>show("tag")}>태그 편집</button>
@@ -172,13 +190,13 @@ export function FileLibrary({library,documents,onOpen,onTrash,actions,remoteTras
       </>}
     </div>}
     <div className="divide-y divide-slate-200">
-      {!rows.length && <p className="text-center py-8 text-slate-500">표시할 문서가 없습니다.</p>}
+      {!rows.length && <p className="text-center py-8 text-slate-500">표시할 문서가 없습니다. 검색 조건이나 폴더를 확인하세요.</p>}
       {rows.map(d=><div key={d.id} className={"flex flex-wrap items-center gap-3 py-3 px-2 "+(checked.includes(d.id)?"bg-blue-50":"")}>
         {!readOnly && <input type="checkbox" aria-label={d.title+" 선택"} checked={checked.includes(d.id)}
           onChange={e=>setChecked(e.target.checked?[...checked,d.id]:checked.filter(id=>id!==d.id))}/>}
         <div className="flex-1 min-w-[140px] break-all">
           <button className="text-left font-semibold hover:text-blue-700" disabled={trash} onClick={()=>onOpen(d.id)}>{d.title}</button>
-          <p className="mt-1 text-xs text-slate-500">{d.doc_type} · v{d.version} · {Math.ceil(d.file_size/1024)} KB · {d.created_by.display_name}</p>
+          <p className="mt-1 text-xs text-slate-500">{d.doc_type} · v{d.version} · {d.file_size<1024 ? d.file_size+" B" : Math.ceil(d.file_size/1024)+" KB"} · {d.created_by.display_name}{d.department ? " · "+d.department.name : ""} · {localDay(d.updated_at)}</p>
           {data.tags[d.id]?.map(tag=><span key={tag} className="inline-block mr-1 mt-1 px-2 py-0.5 bg-teal-50 rounded text-xs text-teal-800">#{tag}</span>)}
         </div>
         {!trash && <select aria-label={d.title+" 폴더 지정"} disabled={readOnly} className={field+" w-36"} value={data.assigned[d.id]??""}

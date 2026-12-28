@@ -23,7 +23,6 @@ import {
   Plus,
   Presentation,
   RefreshCw,
-  Search,
   Star,
   Upload,
   X,
@@ -91,18 +90,6 @@ interface OpenTab {
   useOnlyOffice?: boolean;
 }
 
-type FilterKey = "all" | "HWP,HWPX" | "DOCX" | "XLSX" | "PPTX" | "PDF" | "HTML,MD,TXT";
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "전체" },
-  { key: "DOCX", label: "워드 (DOCX)" },
-  { key: "XLSX", label: "엑셀 (XLSX)" },
-  { key: "PPTX", label: "PPT (PPTX)" },
-  { key: "HWP,HWPX", label: "한글 (HWP/HWPX)" },
-  { key: "PDF", label: "PDF" },
-  { key: "HTML,MD,TXT", label: "HTML/MD" },
-];
-
 function badgeClass(docType: OfficeDocType): string {
   switch (docType) {
     case "DOCX":
@@ -165,8 +152,6 @@ function WorkspaceContent({
   const [historyLoading, setHistoryLoading] = useState(false);
   const [restoringVersion, setRestoringVersion] = useState<number | null>(null);
 
-  const [filter, setFilter] = useState<FilterKey>("all");
-  const [searchQuery, setSearchQuery] = useState("");
   const [documents, setDocuments] = useState<OfficeDocumentItem[]>([]);
   const [loadingList, setLoadingList] = useState(true);
   const [listError, setListError] = useState("");
@@ -199,16 +184,11 @@ function WorkspaceContent({
     setLoadingList(true);
     setListError("");
     try {
-      const res = await api.listDocuments({
-        doc_type: filter === "all" ? undefined : filter,
-        q: searchQuery.trim() || undefined,
-      });
+      const res = await api.listDocuments();
       const trash = hostTrash && !libraryReadOnly ? await api.listTrash!().catch(() => null) : {documents:[]};
       if (request !== requestSequence.current) return;
       if (!trash) setListError("휴지통을 불러오지 못했습니다. 일반 문서만 표시합니다.");
-      const removed = (trash?.documents ?? []).filter(d=>
-        (filter==="all" || filter.split(",").includes(d.doc_type)) &&
-        d.title.toLowerCase().includes(searchQuery.trim().toLowerCase()));
+      const removed = trash?.documents ?? [];
       setRemoteTrash(removed.map(d=>d.id));
       setDocuments([...res.documents,...removed]);
     } catch (err) {
@@ -220,7 +200,7 @@ function WorkspaceContent({
     } finally {
       if (request === requestSequence.current) setLoadingList(false);
     }
-  }, [api, filter, searchQuery, hostTrash, libraryReadOnly]);
+  }, [api, hostTrash, libraryReadOnly]);
 
   // API 인스턴스(역할 전환/초기화)가 바뀌면 탭 상태를 비우고 목록 갱신
   useEffect(() => {
@@ -1054,35 +1034,6 @@ function WorkspaceContent({
 
               {/* 검색 & 형식 필터 + CORE-04 뷰 전환(전체/최근/즐겨찾기/휴지통) 및 폴더 분류 */}
               <section className="bg-white rounded-[6px] border border-[#e5e4de] p-4 sm:p-5 space-y-4 shadow-2xs">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#efeee8]">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {FILTERS.map((f) => (
-                      <button
-                        key={f.key}
-                        type="button"
-                        onClick={() => setFilter(f.key)}
-                        className={`px-3 py-1.5 rounded-[3px] text-xs font-semibold transition-colors ${
-                          filter === f.key
-                            ? "bg-[#1b3c73] text-white"
-                            : "bg-[#f3f2ec] text-[#4b4940] hover:bg-[#e6e4dc]"
-                        }`}
-                      >
-                        {f.label}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="relative w-full sm:w-64">
-                    <Search className="w-4 h-4 text-[#8c897a] absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="문서 제목 검색..."
-                      className="w-full pl-9 pr-3 py-1.5 rounded-[3px] border border-[#d6d4ca] text-xs bg-white focus:border-[#1b3c73]"
-                    />
-                  </div>
-                </div>
-
                 {uploadError && (
                   <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
                     {uploadError}
@@ -1103,6 +1054,7 @@ function WorkspaceContent({
                       type="button"
                       onClick={() => void handleToggleStar(doc)}
                       aria-label="즐겨찾기"
+                      aria-pressed={doc.is_starred}
                       className={`p-1.5 rounded hover:bg-slate-100 ${
                         doc.is_starred ? "text-amber-500" : "text-slate-400"
                       }`}

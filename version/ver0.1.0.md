@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-201~210 문서 검색)
+
+- **완료** — 웹과 Windows 파일함에 제목 부분 일치, 확장자·작성자·부서·수정 기간·즐겨찾기 필터, 크기·수정일·제목 양방향 정렬과 페이지 이동을 추가했다. 현재 보기에서 접근 가능한 문서로 선택지를 만들고 조건이나 페이지를 바꾸면 일괄 선택을 해제한다.
+- **저장 범위** — Firebase 데모에서 부서 ID를 보존하고 [Firestore 목록 API](https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/list)의 다음 페이지 토큰을 따라 목록을 조회한다. 반복 토큰은 오류로 처리한다. 검색 조건은 파일에 저장하지 않는다.
+- **검증** — typecheck, npm test 110건, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. UI 매핑 생성·일치 확인, 계약 238건, 릴리스 게이트 11건 통과. 데모와 데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge에서 검색 및 파일함 테스트 6건 통과. Tab·Enter, 선택 해제, 잘못된 기간 안내와 480px 배치를 확인했다. [웹](../verification/ribbon-snapshots/demo/search.png) · [웹 좁은 화면](../verification/ribbon-snapshots/demo/search-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/search.png) · [데스크톱 좁은 화면](../verification/ribbon-snapshots/desktop/search-narrow.png)
+- **미확인** — 호스트가 반환한 목록 안에서 검색한다. 실서비스 Firebase와 운영 호스트, 설치형 Windows 앱, 기준 Office 대조는 미검증이다.
+- **다음** — CORE-211~220 승인 및 이력.
+
 ## 2026-12-28 진행 현황 (postech · CORE-191~200 파일함 관리)
 
 - **완료** — [공통 파일함](../src/components/FileLibrary.tsx)에 중첩 폴더 생성·이름 변경·위치 이동·순환 이동 거부·삭제 확인을 추가했다. 기존 폴더 이름과 문서 연결은 고정 ID로 변환한다. 하위 폴더가 있는 경우 삭제를 차단하고 삭제한 폴더의 문서는 미분류로 보존한다.

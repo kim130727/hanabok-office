@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 610,
+      "adapter": 620,
       "extend-engine": 20,
-      "unknown": 1900,
+      "unknown": 1890,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1900,
+      "proposed": 1890,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 90
+      "unit-tested": 100
     }
   },
   "groups": [
@@ -12585,10 +12585,10 @@
       ],
       "ooxmlHints": "검색·문서함 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
         "write": false,
         "render": false,
@@ -12596,8 +12596,15 @@
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/documentSearch.ts",
+          "src/components/DocumentSearch.tsx",
+          "src/components/FileLibrary.tsx",
+          "src/components/HanabokOfficeWorkspace.tsx",
+          "desktop/web/main.tsx",
+          "demo/adapters/firebaseOfficeAdapter.ts"
+        ],
+        "notes": "열람 가능한 문서의 복합 검색·정렬·페이지 이동"
       },
       "featureCount": 10,
       "featureIds": [

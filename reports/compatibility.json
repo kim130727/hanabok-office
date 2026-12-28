@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 228,
-  "implementationRate": 33.7,
+  "contractCount": 238,
+  "implementationRate": 34,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1010,
+    "implemented": 1020,
     "roundtripTested": 920,
-    "unitTested": 90,
+    "unitTested": 100,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 610,
+    "adapter": 620,
     "extend-engine": 20,
-    "unknown": 1900,
+    "unknown": 1890,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1900,
+    "proposed": 1890,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 90
+    "unit-tested": 100
   },
   "contracts": [
     {
@@ -944,6 +944,86 @@
       "id": "CORE-200",
       "title": "태그 메타데이터",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-201",
+      "title": "제목 부분 일치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-202",
+      "title": "확장자 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-203",
+      "title": "작성자 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-204",
+      "title": "부서 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-205",
+      "title": "수정일 기간 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-206",
+      "title": "즐겨찾기 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-207",
+      "title": "파일 크기 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-208",
+      "title": "수정일 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-209",
+      "title": "제목 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-210",
+      "title": "검색 페이지네이션",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

@@ -1,0 +1,71 @@
+{
+  "id": "CORE-208",
+  "title": "수정일 정렬",
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "scope": "현재 파일함의 열람 가능한 문서 검색",
+  "out_of_scope": [
+    "본문 검색",
+    "호스트가 반환하지 않은 문서"
+  ],
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": false,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/list",
+      "clause": "pageToken"
+    }
+  ],
+  "input": {
+    "document": "OfficeDocumentItem[]",
+    "scope": "현재 폴더와 보기"
+  },
+  "require": [
+    "호스트가 허용한 문서 목록"
+  ],
+  "behavior": [
+    "수정 시각 양방향 정렬"
+  ],
+  "ensure": [
+    "원본 목록과 문서 내용 유지"
+  ],
+  "failures": {
+    "invalid": "기간 역전 안내 및 빈 결과",
+    "pagination": "반복 토큰 거부"
+  },
+  "io": {
+    "formats": [
+      ".txt",
+      ".docx",
+      ".xlsx"
+    ],
+    "import": true,
+    "export": false,
+    "roundtrip": "검색 조건은 세션 내 적용하며 원본은 변경하지 않음"
+  },
+  "tests": [
+    "CORE-201~210"
+  ],
+  "evidence": {
+    "engineVersion": "@hanabok/office@0.1.0",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/documentSearch.ts",
+      "src/components/DocumentSearch.tsx",
+      "src/components/FileLibrary.tsx",
+      "src/components/HanabokOfficeWorkspace.tsx",
+      "desktop/web/main.tsx",
+      "demo/adapters/firebaseOfficeAdapter.ts"
+    ],
+    "testFiles": [
+      "tests/office-contract.test.mjs",
+      "verification/document-search.spec.mjs"
+    ]
+  }
+}

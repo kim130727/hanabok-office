@@ -245,6 +245,7 @@ function encodeMetaFields(
     doc_type: { stringValue: doc.doc_type },
     mime_type: { stringValue: doc.mime_type },
     visibility: { stringValue: doc.visibility },
+    ...(doc.department ? { department_id: { integerValue: String(doc.department.id) } } : {}),
     owner_uid: { stringValue: meta.ownerUid },
     created_by_id: { integerValue: String(doc.created_by.id) },
     created_by_username: { stringValue: doc.created_by.username },
@@ -267,6 +268,10 @@ function encodeMetaFields(
 function strField(fields: Record<string, FirestoreValue> | undefined, key: string, fallback = ""): string {
   const v = fields?.[key];
   return v && "stringValue" in v ? v.stringValue : fallback;
+}
+
+function departmentFor(id?: number | null) {
+  return id ? { id, name: "부서", code: "" } : null;
 }
 
 function intField(fields: Record<string, FirestoreValue> | undefined, key: string, fallback = 0): number {
@@ -297,7 +302,7 @@ function decodeMetaDocument(raw: FirestoreDocument): StoredMetaRecord {
       username: strField(f, "created_by_username", "firebase_user"),
       display_name: strField(f, "created_by_display_name", "프리뷰 사용자"),
     },
-    department: null,
+    department: departmentFor(intField(f, "department_id")),
     storage_provider: "FIRESTORE",
     storage_folder_id: null,
     file_size: intField(f, "file_size", 0),
@@ -603,13 +608,20 @@ export function createFirebaseOfficeAdapter(
     draftStore,
 
     async listDocuments(params = {}) {
-      const url = withApiKey(`${firestoreBase}/${encodeURIComponent(collection)}?pageSize=200`);
-      const res = await fetchFn(url, { method: "GET", headers: await authHeaders() });
-      if (!res.ok) {
-        throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
-      }
-      const data = (await res.json()) as { documents?: FirestoreDocument[] };
-      let docs = (data.documents ?? []).map((d) => decodeMetaDocument(d).item);
+      const base = firestoreBase + "/" + encodeURIComponent(collection) + "?pageSize=200";
+      const pages = new Set<string>();
+      let token = "";
+      let docs: OfficeDocumentItem[] = [];
+      do {
+        const url = withApiKey(base + (token ? "&pageToken=" + encodeURIComponent(token) : ""));
+        const res = await fetchFn(url, { method:"GET", headers:await authHeaders() });
+        if (!res.ok) throw buildAuthErrorHint(res.status, "Firestore 문서 목록 조회");
+        const data = (await res.json()) as {documents?:FirestoreDocument[]; nextPageToken?:string};
+        for (const record of data.documents ?? []) docs.push(decodeMetaDocument(record).item);
+        token = data.nextPageToken ?? "";
+        if (token && pages.has(token)) throw new Error("문서 목록의 페이지가 반복되었습니다.");
+        if (token) pages.add(token);
+      } while (token);
 
       if (params.doc_type) {
         const types = new Set(params.doc_type.split(",").map((t) => t.trim().toUpperCase()));
@@ -668,7 +680,7 @@ export function createFirebaseOfficeAdapter(
         visibility,
         visibility_label: VISIBILITY_LABELS[visibility],
         created_by: actor,
-        department: null,
+        department: departmentFor(payload.department_id),
         storage_provider: "FIRESTORE",
         storage_folder_id: null,
         file_size: bytes.byteLength,
@@ -871,7 +883,7 @@ export function createFirebaseOfficeAdapter(
         visibility,
         visibility_label: VISIBILITY_LABELS[visibility],
         created_by: actor,
-        department: null,
+        department: departmentFor(payload.department_id),
         storage_provider: "FIRESTORE",
         storage_folder_id: null,
         file_size: bytes.byteLength,
