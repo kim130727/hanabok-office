@@ -1,3 +1,4 @@
+import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import { updateDocxItalicPreview } from "./docxItalicPreview";
@@ -132,6 +133,7 @@ export default function DocxEditorPanel({
       if (canEdit) void commands?.execute("replace", null);
     },
   });
+  const engine = useEngineLifecycle(docBytes, editorApiRef, reportError, setMessage);
 
   useEffect(() => {
     if (savedVersion.current === doc.version) return;
@@ -313,7 +315,7 @@ export default function DocxEditorPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        compact={fullScreen}
+        unsaved={dirty}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <BiblicalLanguagePopover
@@ -512,6 +514,7 @@ export default function DocxEditorPanel({
       ) : (
         <div ref={canvasRoot} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <DocxEditor
+            key={engine.attempt}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             documentBuffer={docBytes}
@@ -531,14 +534,13 @@ export default function DocxEditorPanel({
               refreshPreview();
             }}
             onReady={(api) => {
+              if (!engine.acceptReady()) return;
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-docx", api.commands));
             }}
             onSave={(buf) => void write("save", buf)}
-            onError={(err) => {
-              reportError(err);
-            }}
+            onError={engine.onError}
           />
         </div>
       )}

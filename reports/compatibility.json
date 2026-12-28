@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 308,
-  "implementationRate": 36.3,
+  "contractCount": 318,
+  "implementationRate": 36.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1090,
+    "implemented": 1100,
     "roundtripTested": 920,
-    "unitTested": 170,
+    "unitTested": 180,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,19 +29,19 @@
   },
   "byCapability": {
     "native": 410,
-    "adapter": 690,
+    "adapter": 700,
     "extend-engine": 20,
-    "unknown": 1820,
+    "unknown": 1810,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "proposed": 1820,
+    "proposed": 1810,
     "unsupported": 30,
     "specified": 10,
-    "unit-tested": 170
+    "unit-tested": 180
   },
   "contracts": [
     {
@@ -1584,6 +1584,86 @@
       "id": "CORE-280",
       "title": "동기화 상태 상세 표시",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-281",
+      "title": "DOCX 엔진 지연 로딩",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-282",
+      "title": "XLSX 엔진 지연 로딩",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-283",
+      "title": "PPTX 엔진 지연 로딩",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-284",
+      "title": "WASM 초기화 실패 재시도",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-285",
+      "title": "Worker 통신 타임아웃",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-286",
+      "title": "Worker 종료 핸들 해제",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-287",
+      "title": "문서 닫기 메모리 반환",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-288",
+      "title": "큰 문서 스크롤 프레임 측정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-289",
+      "title": "자동 저장 메인 스레드 정체 측정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "CORE-290",
+      "title": "브라우저 장시간 세션 안정성",
+      "priority": "P0",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

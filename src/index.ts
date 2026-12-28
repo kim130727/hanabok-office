@@ -78,9 +78,10 @@ export {
   TemplatesWorkspace,
   type TemplatesWorkspaceProps,
 } from "./components/TemplatesWorkspace";
-export { default as DocxEditorPanel, type DocxEditorPanelProps } from "./components/DocxEditorPanel";
-export { default as SpreadsheetPanel, type SpreadsheetPanelProps } from "./components/SpreadsheetPanel";
-export { default as PptxEditorPanel, type PptxEditorPanelProps } from "./components/PptxEditorPanel";
+export { DocxEditorPanel, SpreadsheetPanel, PptxEditorPanel } from "./components/LazyOfficePanels";
+export type { DocxEditorPanelProps } from "./components/DocxEditorPanel";
+export type { SpreadsheetPanelProps } from "./components/SpreadsheetPanel";
+export type { PptxEditorPanelProps } from "./components/PptxEditorPanel";
 export { default as HwpEditorPanel, type HwpEditorPanelProps } from "./components/HwpEditorPanel";
 export { default as PdfPreviewPanel, type PdfPreviewPanelProps } from "./components/PdfPreviewPanel";
 export { default as OnlyOfficePanel, type OnlyOfficePanelProps } from "./components/OnlyOfficePanel";

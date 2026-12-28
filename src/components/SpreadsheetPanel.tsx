@@ -1,3 +1,4 @@
+import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
@@ -100,6 +101,7 @@ export default function SpreadsheetPanel({
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),
   });
+  const engine = useEngineLifecycle(fileBytes, editorApiRef, reportError, setMessage);
 
   const handleTransformSheet = useCallback(
     async (action: XlsxTransformAction, label: string) => {
@@ -254,7 +256,7 @@ export default function SpreadsheetPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        compact={fullScreen}
+        unsaved={dirty}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2 relative">
             <BiblicalLanguagePopover
@@ -837,7 +839,7 @@ export default function SpreadsheetPanel({
           <XlsxEditor
             toolbar={<EditorToolbar.FormulaBar />}
             showSheetHeaders
-            key={`${doc.id}-${doc.version}-${sheetNonce}`}
+            key={`${doc.id}-${sheetNonce}-${engine.attempt}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             file={fileBytes}
@@ -847,14 +849,13 @@ export default function SpreadsheetPanel({
             downloadOnSave={false}
             onDocumentChange={() => markDirty()}
             onReady={(api) => {
+              if (!engine.acceptReady()) return;
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-xlsx", api.commands));
             }}
             onSave={(bytes) => void write("save", bytes)}
-            onError={(err) => {
-              reportError(err);
-            }}
+            onError={engine.onError}
           />
         </div>
       )}

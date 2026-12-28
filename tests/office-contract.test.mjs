@@ -1022,3 +1022,50 @@ test("CORE-271~280 다른 문서와 이전 순번 격리, 비정상 메시지 �
   assert.equal(session.receive(presencePacket(3,editorWindow)).status,"offline");
   assert.equal(session.receive(presencePacket(4,viewerWindow)).status,"online");
 });
+
+const { inspectWithWorker, InspectionTimeout, canRetryEngine } =
+  await loadTs("../src/adapters/office/engineLifecycle.ts");
+
+test("CORE-281~290 초기화 오류만 준비 전에 한 번 재시도한다", () => {
+  const error = new Error("WebAssembly.instantiate failed");
+  assert.equal(canRetryEngine(error,false,0),true);
+  assert.equal(canRetryEngine(error,false,1),false);
+  assert.equal(canRetryEngine(error,true,0),false);
+  assert.equal(canRetryEngine(new Error("Invalid file"),false,0),false);
+});
+
+test("CORE-281~290 응답, 오류, 시간 초과와 취소 모두 검사 Worker를 한 번 종료한다", async () => {
+  for (const mode of ["ok","fail","timeout","cancel","throw","invalid"]) {
+    let count = 0;
+    const controller = new AbortController();
+    const worker = {
+      terminate(){count++;},
+      postMessage(){
+        if (mode==="ok") this.onmessage({data:null});
+        if (mode==="fail") this.onmessageerror();
+        if (mode==="cancel") controller.abort();
+        if (mode==="throw") throw new Error("clone");
+        if (mode==="invalid") this.onmessage({data:42});
+      },
+    };
+    const result = inspectWithWorker(()=>worker,{},controller.signal,5);
+    if (mode==="ok") assert.equal(await result,null);
+    else if (mode==="timeout") await assert.rejects(result,InspectionTimeout);
+    else if (mode==="cancel") await assert.rejects(result,{name:"AbortError"});
+    else await assert.rejects(result);
+    assert.equal(count,1);
+    assert.equal(worker.onmessage,null);
+    assert.equal(worker.onmessageerror,null);
+    assert.equal(worker.onerror,null);
+  }
+});
+
+test("CORE-281~290 패키지와 워크스페이스는 편집기별 동적 import를 사용한다", async () => {
+  for (const file of ["LazyOfficePanels","HanabokOfficeWorkspace"]) {
+    const source = await readFile(new URL("../src/components/"+file+".tsx",import.meta.url),"utf8");
+    for (const panel of ["DocxEditorPanel","SpreadsheetPanel","PptxEditorPanel"])
+      assert.ok(source.includes('lazy(() => import("./'+panel+'"))'));
+  }
+  const entry = await readFile(new URL("../src/index.ts",import.meta.url),"utf8");
+  assert.doesNotMatch(entry,/default as (DocxEditorPanel|SpreadsheetPanel|PptxEditorPanel)/);
+});

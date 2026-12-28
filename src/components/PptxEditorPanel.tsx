@@ -1,3 +1,4 @@
+import { useEngineLifecycle } from "./useEngineLifecycle";
 import {PdfOutputDialog} from "./PdfOutputDialog";
 import {embeddingPolicy} from "../adapters/office/pdfOutput";
 import { editorShortcut } from "../adapters/office/commandRouting";
@@ -247,6 +248,7 @@ export default function PptxEditorPanel({
   } = useOfficeFile(doc, "PPTX", canEdit, serialize, onUpdated, {
     onPrint: () => void handleExportFullPdf(),
   });
+  const engine = useEngineLifecycle(fileBytes, editorApiRef, reportError, setMessage);
 
   const handleStartSlideshow = useCallback(async () => {
     const api = editorApiRef.current;
@@ -446,7 +448,7 @@ export default function PptxEditorPanel({
         onRename={onRename}
         onDelete={onDelete}
         onClose={onClose}
-        compact={fullScreen}
+        unsaved={dirty}
         extraControls={
           <div className="inline-flex items-center gap-2 ml-2">
             <BiblicalLanguagePopover
@@ -738,7 +740,7 @@ export default function PptxEditorPanel({
         >
           <PptxEditor
             showToolbar={false}
-            key={`${doc.id}-${mountNonce}`}
+            key={`${doc.id}-${mountNonce}-${engine.attempt}`}
             className="w-full h-full"
             style={{ width: "100%", height: "100%" }}
             file={fileBytes}
@@ -749,6 +751,7 @@ export default function PptxEditorPanel({
             downloadOnSave={false}
             onDocumentChange={() => markDirty()}
             onReady={(api) => {
+              if (!engine.acceptReady()) return;
               editorApiRef.current = api;
               setMessage("편집기 준비 완료");
               setCommands(createBetterOfficeCommandAdapter("betteroffice-pptx", api.commands));
@@ -759,9 +762,7 @@ export default function PptxEditorPanel({
                 .catch(() => {});
             }}
             onSave={(bytes) => void write("save", bytes)}
-            onError={(err) => {
-              reportError(err);
-            }}
+            onError={engine.onError}
           />
         </div>
       )}

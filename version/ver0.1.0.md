@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-28 진행 현황 (postech · CORE-281~290 WASM 및 성능)
+
+- **완료** — [엔진 수명과 성능 측정](../docs/하나복오피스_WASM_엔진_수명과_성능_측정.md)에 공개 패널의 지연 로딩, 준비 전 초기화 1회 재시도, 검사 Worker 30초 제한과 해제, XLSX 저장 시 편집기 유지, 자동 저장 구간 및 반복 측정 결과를 기록했다.
+- **검증** — 타입 검사, npm test 129건, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 318건, 릴리스 게이트 11건, 매핑 생성 및 일치 검사 통과. 500 kB 초과 청크 경고가 남았다.
+- **화면 검증** — Edge 30건 통과. 전체 화면에서 미저장 문서 닫기 취소, 저장 후 Enter로 닫기, 형식별 WASM 요청과 OOXML 저장을 확인했다. 96,000셀 XLSX를 각 환경에서 두 번 열고 닫은 뒤 Worker가 남지 않았다. [웹](../verification/ribbon-snapshots/demo/engine-close.png) · [웹 480px](../verification/ribbon-snapshots/demo/engine-close-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/engine-close.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/engine-close-narrow.png)
+- **미확인** — 자동 저장 구간 최장 작업 438ms와 두 번째 회차의 JS 힙 증가를 추가 분석해야 한다. 장시간 안정성, 실제 SDK 초기화 장애 복구, 설치형 Windows 앱과 기준 Office 재열기는 미검증이다.
+- **다음** — CORE-291~300 검증 증거 관리.
+
 ## 2026-12-28 진행 현황 (postech · CORE-271~280 협업 세션)
 
 - **완료** — [협업 세션 상태 연동](../docs/하나복오피스_협업_세션_상태_연동.md)을 DOCX·XLSX·PPTX 상태 표시줄에 적용했다. 사용자별 여러 창, 이름·권한·선택·색상, 유휴 만료와 연결 해제, 메시지 검증과 버전 불일치, 저장 전 로컬 변경을 표시한다.

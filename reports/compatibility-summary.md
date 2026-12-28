@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 308건
-- **기능 구현률 (참고 지표)**: 36.3% (1090 / 3000)
+- **상세 계약(Contract) 작성 수**: 318건
+- **기능 구현률 (참고 지표)**: 36.7% (1100 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1820 | 60.7% |
-| `adapter` | 690 | 23.0% |
+| `unknown` | 1810 | 60.3% |
+| `adapter` | 700 | 23.3% |
 | `native` | 410 | 13.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1820 | 60.7% |
+| `proposed` | 1810 | 60.3% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 170 | 5.7% |
+| `unit-tested` | 180 | 6.0% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -235,6 +235,16 @@
 | `CORE-278` | 잘못된 원격 메시지 거부 | P2 | `adapter` | `unit-tested` | No |
 | `CORE-279` | 세션 버전 불일치 알림 | P2 | `adapter` | `unit-tested` | No |
 | `CORE-280` | 동기화 상태 상세 표시 | P2 | `adapter` | `unit-tested` | No |
+| `CORE-281` | DOCX 엔진 지연 로딩 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-282` | XLSX 엔진 지연 로딩 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-283` | PPTX 엔진 지연 로딩 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-284` | WASM 초기화 실패 재시도 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-285` | Worker 통신 타임아웃 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-286` | Worker 종료 핸들 해제 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-287` | 문서 닫기 메모리 반환 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-288` | 큰 문서 스크롤 프레임 측정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-289` | 자동 저장 메인 스레드 정체 측정 | P0 | `adapter` | `unit-tested` | No |
+| `CORE-290` | 브라우저 장시간 세션 안정성 | P0 | `adapter` | `unit-tested` | No |
 | `DOCX-001` | 한글 본문 입력·UTF-8 직렬화 및 실행취소/다시실행 | P0 | `native` | `unit-tested` | No |
 | `DOCX-011` | 글꼴 선택 | P0 | `native` | `unit-tested` | No |
 | `DOCX-021` | 고급 문자 및 한글 조판 (자간 w:spacing · 장평 w:w) | P1 | `adapter` | `roundtrip-tested` | No |

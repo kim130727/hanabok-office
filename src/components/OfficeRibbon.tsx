@@ -112,6 +112,7 @@ export interface OfficeRibbonProps {
   onClose: () => void;
   extraControls?: React.ReactNode;
   compact?: boolean;
+  unsaved?: boolean;
 }
 
 /**
@@ -297,6 +298,7 @@ export function OfficeRibbon({
   onClose,
   extraControls,
   compact = false,
+  unsaved = false,
 }: OfficeRibbonProps) {
   const [showRecovery, setShowRecovery] = useState(false);
   const [showProperties, setShowProperties] = useState(false);
@@ -861,7 +863,10 @@ export function OfficeRibbon({
 
           {!compact && (
             <button
-              onClick={onClose}
+              disabled={saving}
+              onClick={() => {
+                if (!unsaved || window.confirm("저장하지 않은 변경 사항을 버리고 문서를 닫을까요?")) onClose();
+              }}
               className="p-1 rounded text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
               aria-label="문서 닫기"
             >

@@ -25,19 +25,19 @@
     },
     "byCapability": {
       "native": 410,
-      "adapter": 690,
+      "adapter": 700,
       "extend-engine": 20,
-      "unknown": 1820,
+      "unknown": 1810,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "proposed": 1820,
+      "proposed": 1810,
       "unsupported": 30,
       "specified": 10,
-      "unit-tested": 170
+      "unit-tested": 180
     }
   },
   "groups": [
@@ -12975,19 +12975,28 @@
       ],
       "ooxmlHints": "WASM/Worker; 성능 테스트 계약",
       "engine": "@hanabok/office@0.1.0",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
+        "read": true,
+        "edit": true,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/components/LazyOfficePanels.tsx",
+          "src/components/useEngineLifecycle.ts",
+          "src/adapters/office/engineLifecycle.ts",
+          "src/adapters/office/validateOfficeOpen.ts",
+          "src/components/useOfficeFile.ts",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/PptxEditorPanel.tsx"
+        ],
+        "notes": "엔진 지연 로딩, 검사 Worker 시간 제한과 해제, 스크롤·자동 저장·세션 성능 측정"
       },
       "featureCount": 10,
       "featureIds": [

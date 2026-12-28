@@ -1,24 +1,15 @@
+import { inspectWithWorker, InspectionTimeout } from "./engineLifecycle";
 import InspectionWorker from "./ooxmlInspection.worker?worker&inline";
 
 type Format = "docx" | "xlsx" | "pptx";
 
 async function inspect(buffer: ArrayBuffer, format: Format, signal: AbortSignal, original?: ArrayBuffer): Promise<string | null> {
   signal.throwIfAborted();
-  let worker: Worker | undefined;
-  let abort: (() => void) | undefined;
   try {
-    worker = new InspectionWorker({ name: "hanabok-ooxml" });
-    const active = worker;
-    return await new Promise<string | null>((resolve, reject) => {
-      abort = () => reject(signal.reason);
-      signal.addEventListener("abort", abort, { once: true });
-      active.onmessage = event => resolve(event.data);
-      active.onerror = event => { event.preventDefault(); reject(new Error("Worker unavailable")); };
-      active.onmessageerror = () => reject(new Error("Worker message error"));
-      // Keep the host's original buffer attached for editing and downloading.
-      active.postMessage({ buffer, format, original });
-    });
-  } catch {
+    return await inspectWithWorker(() => new InspectionWorker({name:"hanabok-ooxml"}),
+      {buffer, format, original}, signal);
+  } catch (error) {
+    if (error instanceof InspectionTimeout) throw error;
     signal.throwIfAborted();
     // Hosts may disable blob workers in their content security policy.
     if (original !== undefined) {
@@ -29,9 +20,6 @@ async function inspect(buffer: ArrayBuffer, format: Format, signal: AbortSignal,
     const { inspectOoxmlPackage } = await import("./ooxmlPackage.js");
     signal.throwIfAborted();
     return inspectOoxmlPackage(new Uint8Array(buffer), format).errors[0] ?? null;
-  } finally {
-    if (abort) signal.removeEventListener("abort", abort);
-    worker?.terminate();
   }
 }
 
@@ -42,6 +30,7 @@ export async function validateOfficeSave(original: ArrayBuffer, candidate: Array
     throw new Error(failure);
   } catch (error) {
     signal.throwIfAborted();
+    if (error instanceof InspectionTimeout) throw error;
     const loss = error instanceof Error && /^[A-Z_]+_LOSS\b/.test(error.message);
     throw new Error(loss
       ? "정보 손실 위험으로 저장 중단. 파일 메뉴에서 편집본을 따로 저장하세요."
@@ -58,6 +47,7 @@ export async function validateOfficeOpen(buffer: ArrayBuffer, format: Format, si
     throw new Error(failure);
   } catch (error) {
     signal.throwIfAborted();
+    if (error instanceof InspectionTimeout) throw error;
     const code = error instanceof Error ? error.message.split(":")[0] : "";
     const reason = code === "EXTERNAL_REL"
       ? "자동으로 불러올 수 없는 외부 연결이 있습니다."

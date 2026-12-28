@@ -97,6 +97,7 @@ export function useOfficeFile(
       if (restore && (pending.current || !scope || (dirty && (restore.key !== session.current || restore.revision !== editRevision.current)))) throw new Error("현재 변경 사항을 먼저 저장하세요.");
       if (pending.current || (!canEdit && mode !== "original")) return;
       if (mode === "save") clearAutoSaveTimer();
+      const autoStart = isAuto ? performance.now() : null;
       pending.current = true;
       setSaving(true);
       setFailed(false);
@@ -229,6 +230,11 @@ export function useOfficeFile(
         validation.current = null;
         pending.current = false;
         setSaving(false);
+        if (autoStart !== null && typeof performance.measure === "function") {
+          const name = "hanabok.autosave." + format;
+          performance.clearMeasures(name);
+          performance.measure(name, {start:autoStart});
+        }
       }
     },
     [saveRevisionSnapshot, scope, dirty, canEdit, clearAutoSaveTimer, format, onUpdated, reportError, serialize, workspaceApi],
