@@ -245,12 +245,12 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
-      {gallery&&canEdit&&gallery.api===editorApiRef.current&&<XlsxFunctionGallery dest={gallery.dest}
+      {gallery&&canEdit&&gallery.api===editorApiRef.current&&<XlsxFunctionGallery dest={gallery.dest} bytes={fileBytes}
         close={()=>{setGallery(null);gallery.api.focus();}}
-        apply={async(entry,args,replace)=>{
+        apply={async(entry,args,replace,phonetics)=>{
           const {api,dest}=gallery;
           if (!canEdit||saving||transforming||api!==editorApiRef.current) throw Error("편집 상태를 확인하세요.");
-          const message=await insertMath(api,dest,entry,args,replace);
+          const message=await insertMath(api,dest,entry,args,replace,phonetics);
           try {
             const read=await api.readCells({ranges:[dest.target]});
             if (read.ok) return message+" · "+dest.target.range.a1+" = "+read.ranges[0].cells[0][0].displayText;

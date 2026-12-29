@@ -53,7 +53,7 @@ export function XlsxRibbon({ tab, onMathFunctions, actions, adapter, locked, bus
       </>;
       case "formulas": return <Group title="함수">
         <button type="button" className="hb-key hb-large" disabled={locked} aria-haspopup="dialog"
-          onClick={onMathFunctions}><LayoutGrid/>수학 함수</button>
+          onClick={onMathFunctions}><LayoutGrid/>함수 모음</button>
       </Group>;
       case "review": return <>
         <Group title="검색">{key("findReplace", Search)}</Group>

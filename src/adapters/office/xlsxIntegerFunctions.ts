@@ -59,7 +59,19 @@ export const matrixFunctions=[
   {id:"xlsx.449",name:"MMULT",description:"첫 행렬의 열 수와 둘째 행렬의 행 수가 같아야 합니다.",arity:"product",example:"A2:B3, A2:B3"},
   {id:"xlsx.450",name:"MUNIT",description:"대각선이 1이고 나머지는 0인 단위행렬을 만듭니다.",arity:"dimension",example:"3"},
 ] as const;
-const functions=[...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+export const textFunctions=[
+  {id:"xlsx.451",name:"CHAR",description:"한국어 Windows 코드에 해당하는 문자를 구합니다.",arity:"one",example:"65"},
+  {id:"xlsx.452",name:"CODE",description:"첫 문자의 Windows 문자 코드를 구합니다.",arity:"text",example:'"가"'},
+  {id:"xlsx.453",name:"UNICHAR",description:"유니코드 번호를 문자로 바꿉니다.",arity:"one",example:"128512"},
+  {id:"xlsx.454",name:"UNICODE",description:"첫 문자의 유니코드 번호를 구합니다.",arity:"text",example:'"한글"'},
+  {id:"xlsx.455",name:"T",description:"텍스트만 반환합니다. 숫자나 논리값은 빈 문자열이 됩니다.",arity:"value",example:'"하나복"'},
+  {id:"xlsx.456",name:"NUMBERVALUE",description:"지정한 구분자에 맞춰 문자열을 숫자로 바꿉니다.",arity:"numberText",example:'"1.234,56", ",", "."'},
+  {id:"xlsx.457",name:"DOLLAR",description:"한국어 Excel 기준의 원화 금액 문자열로 바꿉니다.",arity:"currency",example:"1234.56"},
+  {id:"xlsx.458",name:"FIXED",description:"소수 자릿수와 천 단위 구분을 지정해 숫자를 문자열로 바꿉니다.",arity:"fixed",example:"1234.567, 2, FALSE"},
+  {id:"xlsx.459",name:"BAHTTEXT",description:"태국 바트 금액을 태국어로 적습니다.",arity:"one",example:"1234.56"},
+  {id:"xlsx.460",name:"PHONETIC",description:"셀이나 범위의 발음 정보를 읽습니다.",arity:"reference",example:"A2"},
+] as const;
+const functions=[...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -70,6 +82,8 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  value:"값 또는 셀 1개",reference:"셀 또는 범위 1개",numberText:"문자열, 소수점(선택), 천 단위 구분자(선택)",
+  currency:"금액, 소수 자릿수(기본 0)",fixed:"숫자, 자릿수(선택), 쉼표 생략 여부(선택)",
   none:"인수 없음",bounds:"하한, 상한",roman:"숫자와 선택 형식(0~4)",text:"큰따옴표로 묶은 문자열 또는 셀",
   base:"숫자, 진법(2~36), 최소 자릿수(선택)",radix:"문자열 또는 셀, 진법(2~36)",
   square:"정사각행렬 범위",product:"첫 행렬 범위, 둘째 행렬 범위",dimension:"크기(1~32 정수)",
@@ -108,6 +122,7 @@ function matrixRange(input:string) {
   const at=(ref:string,r:number,c:number)=>
     (ref.startsWith("$")?"$":"")+column(c)+(/\$\d+$/.test(ref)?"$":"")+r;
   return {a,b,rows:b.row-a.row+1,cols:b.col-a.col+1,
+    cell:(r:number,c:number)=>at(first,a.row+r,a.col+c),
     row:(i:number)=>at(first,a.row+i,a.col)+":"+at(last,a.row+i,b.col),
     col:(i:number)=>at(first,a.row,a.col+i)+":"+at(last,b.row,a.col+i)};
 }
@@ -163,9 +178,9 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
 
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
-export function mathPlan(entry:Entry,raw:string,address:string) {
+export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics) {
   const dest=point(address);
-  const parts=raw.split(",").map(s=>s.trim());
+  const parts=splitArguments(raw);
   const arity=entry.arity;
   if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");
   if (arity==="none") {
@@ -173,23 +188,25 @@ export function mathPlan(entry:Entry,raw:string,address:string) {
     return scalarPlan("RAND()",address);
   }
   const [min,max]=arity==="many"?[1,255]:
-    arity==="optional"||arity==="roman"?[1,2]:arity==="base"?[2,3]:
-    ["one","positive","unit","radians","square","dimension","text"].includes(arity)?[1,1]:[2,2];
+    arity==="numberText"||arity==="fixed"?[1,3]:
+    arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
+    ["one","positive","unit","radians","square","dimension","text","value","reference"].includes(arity)?[1,1]:[2,2];
   if (parts.some(s=>!s)||parts.length<min||parts.length>max)
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
   const args=parts.map(part=>{
-    if (/^"[^"\p{Cc}]{0,255}"$/u.test(part)) return part;
+    if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
+    if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
-    if (/^(TRUE|FALSE)$/.test(token)) return token;
+    if (arity!=="reference"&&/^(TRUE|FALSE)$/.test(token)) return token;
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(token)) {
       if (!Number.isFinite(Number(token))||token.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
         throw Error("숫자는 Excel의 정밀도 범위 안에서 유효 숫자 15자리까지 입력하세요.");
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"))
+    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (dest.row>=Math.min(a.row,b.row)&&dest.row<=Math.max(a.row,b.row)&&
@@ -197,9 +214,98 @@ export function mathPlan(entry:Entry,raw:string,address:string) {
       throw Error("결과 셀이 인수에 포함되어 순환 참조가 발생합니다.");
     return token;
   });
-  const formula=compatibleFormula(entry.name,args);
+  const formula=entry.name==="PHONETIC"&&phonetics?.size
+    ?phoneticFormula(args[0],phonetics):compatibleFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
   return scalarPlan(formula,address);
+}
+
+export type Phonetics=ReadonlyMap<string,{joined:string;reading:string}>;
+
+function phoneticFormula(ref:string,cells:Phonetics) {
+  const rect=matrixRange(ref);
+  const parts:string[]=[];
+  let annotated=false;
+  const quote=(s:string)=>{
+    if (s.length>255||/\p{Cc}/u.test(s)) throw Error("발음 정보가 수식 문자열 범위를 벗어납니다.");
+    return '"'+s.replaceAll('"','""')+'"';
+  };
+  if (rect.rows*rect.cols>128) throw Error("발음 정보가 있는 시트에서는 128셀 이하의 범위를 선택하세요.");
+  for (let r=0;r<rect.rows;r++) for (let c=0;c<rect.cols;c++) {
+    const addr=column(rect.a.col+c)+(rect.a.row+r);
+    const item=cells.get(addr);
+    const token=ref.includes(":")?rect.cell(r,c):ref;
+    const direct=`PHONETIC(${token})`;
+    if (!item) parts.push(direct);
+    else {
+      annotated=true;
+      // Check the flattened value before using the reading. Excel sees the base text
+      // and uses its native branch, as does the engine after a change to the cell.
+      parts.push(`IF(EXACT(${token},${quote(item.joined)}),${quote(item.reading)},${direct})`);
+    }
+  }
+  return annotated?parts.join("&"):`PHONETIC(${ref})`;
+}
+
+// Excel doubles a quote inside a string. A separator can itself be a comma.
+function splitArguments(raw:string) {
+  const parts:string[]=[];
+  let start=0,quoted=false;
+  for (let i=0;i<raw.length;i++) {
+    if (raw[i]==='"') {
+      if (quoted&&raw[i+1]==='"') i++;
+      else quoted=!quoted;
+    } else if (!quoted&&raw[i]===",") {
+      parts.push(raw.slice(start,i).trim());
+      start=i+1;
+    }
+  }
+  if (quoted) throw Error("문자열의 큰따옴표를 닫으세요.");
+  parts.push(raw.slice(start).trim());
+  return parts;
+}
+
+// Browsers expose the Korean Windows decoder but no corresponding TextEncoder.
+// Build a reverse lookup only for non-ASCII CODE literals, one lead byte at a time.
+let koreanCodes:Map<string,number>|undefined;
+function koreanCode(ch:string) {
+  const cp=ch.codePointAt(0)!;
+  if (cp<=128||cp===255) return cp;
+  if (!koreanCodes) {
+    const decoder=new TextDecoder("euc-kr");
+    koreanCodes=new Map([["€",0xa2e6],["®",0xa2e7]]);
+    const bytes=new Uint8Array(190*3);
+    for (let high=0x81;high<=0xfe;high++) {
+      for (let i=0;i<190;i++) {
+        bytes[i*3]=high;
+        bytes[i*3+1]=0x41+i;
+      }
+      decoder.decode(bytes).split("\0").forEach((s,i)=>{
+        if (s.length===1&&s!=="\ufffd"&&!koreanCodes!.has(s))
+          koreanCodes!.set(s,high*256+0x41+i);
+      });
+    }
+  }
+  return koreanCodes.get(ch)??63;
+}
+
+function koreanChar(code:number) {
+  if (code===128) return 128;
+  if (code>=129&&code<=254) return 32;
+  if (code===0xffff) return 0xf8f7;
+  if (code===0xa2e6) return 0x20ac;
+  if (code===0xa2e7) return 0xae;
+  if (code<0x8100||code>0xfeff) return;
+  const text=new TextDecoder("euc-kr").decode(Uint8Array.of(code>>8,code&255));
+  return text.length===1&&text!=="\ufffd"?text.charCodeAt(0):63;
+}
+
+function numberValueFormula(args:string[]) {
+  const [text,decimal='"."']=args;
+  const group=args[2]??(decimal==='","'?'"."':decimal.startsWith('"')?'","':`IF(${decimal}=",",".",",")`);
+  const number=`NUMBERVALUE(${text},${decimal},${group})`;
+  const misplaced=`IFERROR(FIND(${group},${text},FIND(${decimal},${text})+1),0)>0`;
+  return `IF(OR(${decimal}=${group},${misplaced}),VALUE("invalid"),IF(LEN(${text})=0,0,${number}))`;
 }
 
 // Keep references live when working around differences measured in BetterOffice 0.6.1.
@@ -208,6 +314,28 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
   const [n,k]=args;
   const x=Number(n),y=Number(k);
+  // Use Korean Windows examples as the reference profile. Retain the native
+  // branch in Excel and never replace a live cell reference with a literal.
+  if (name==="CODE"&&n.startsWith('"')) {
+    const ch=Array.from(n.slice(1,-1).replaceAll('""','"'))[0];
+    if (ch&&ch.codePointAt(0)!>=128)
+      return `IF(CODE("가")=45217,${direct},${koreanCode(ch)})`;
+  }
+  if (name==="CHAR") {
+    if (Number.isFinite(x)) {
+      const cp=koreanChar(Math.trunc(x));
+      if (cp!==undefined) return `IF(CODE("가")=45217,${direct},UNICHAR(${cp}))`;
+    } else if (!n.startsWith('"')) {
+      return `IF(INT(${n})=128,UNICHAR(128),IF(AND(INT(${n})>=129,INT(${n})<=254)," ",${direct}))`;
+    }
+  }
+  if (name==="UNICHAR"&&!(x>=0&&x<64976)) {
+    const i=`INT(${n})`;
+    return `IF(AND(${i}>=0,${i}<=1114111,OR(AND(${i}>=64976,${i}<=65007),MOD(${i},65536)>=65534)),NA(),${direct})`;
+  }
+  if (name==="NUMBERVALUE") return numberValueFormula(args);
+  if (name==="DOLLAR")
+    return `IF(LEFT(DOLLAR(0,0),1)="₩",${direct},IF(${n}+0<0,"-₩","₩")&FIXED(ABS(${n}),${k??"0"}))`;
   // Keep the original call for ordinary literals. References must follow later edits.
   // Excel overflows exp(|x|) for SINH/COSH and x² for ASINH/ACOSH.
   const magnitude=Math.abs(x);
@@ -254,10 +382,10 @@ export async function readDestination(api:Api,selection:XlsxPluginSelection) {
 }
 export type Destination=Awaited<ReturnType<typeof readDestination>>;
 
-export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string,replace:boolean) {
+export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string,replace:boolean,phonetics?:Phonetics) {
   const {target,version,cell}=dest;
   if (dest.occupied&&!replace) throw Error("기존 셀 내용을 바꿀지 확인하세요.");
-  const {range,formulas}=mathPlan(entry,raw,target.range.a1);
+  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics);
   const output={...target,range:{...target.range,a1:range}};
   let cells=[[{value:cell.value,formula:cell.formula}]];
   if (range!==target.range.a1) {

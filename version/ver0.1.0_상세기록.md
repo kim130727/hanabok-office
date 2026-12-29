@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-451~460 문자 변환 함수)
+
+- **개발** — 기존 수식 탭의 수학 함수를 함수 모음으로 바꾸고 [문자 변환](../docs/하나복오피스_XLSX_문자_변환_함수.md)에 CHAR, CODE, UNICHAR, UNICODE, T, NUMBERVALUE, DOLLAR, FIXED, BAHTTEXT, PHONETIC을 연결했다. 문자열 속 쉼표와 큰따옴표를 구분해 입력한다.
+- **계산과 저장** — 한국어 Excel 16.0 빌드 20729에서 원식과 갤러리 수식 164쌍을 비교했다. Rust·WASM에서 계산한 뒤 저장하고 다시 열어 한국어 문자 코드, 원화 형식, 구분자, 유니코드와 오류를 검증했다. 별도 예제에서 발음 정보가 있는 東京의 PHONETIC 결과가 トウキョウ로 일치했다. 셀 수정 후 재계산과 원래 발음 정보 보존을 확인했다.
+- **검증** — 타입 검사, npm test 대상 372건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 838건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,620/3,000개(54%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 16건 통과. 키보드 선택, 구분자 입력 및 따옴표 오류, 360px 폭, 한글 코드와 소수 결과 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-text.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-text-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-text.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-text-narrow.png)
+- **제한과 미확인** — 한글 코드 상수 보정은 갤러리에 적용한다. 비ASCII 셀 참조 및 확장 문자 코드는 환경별 차이가 남는다. 발음 정보가 있는 시트는 갤러리에서 PHONETIC을 128셀까지 받으며 원문과 발음이 수식에 포함될 수 있다. Windows 설치판 및 다른 Excel 지역 설정은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-461~470 문자 분리 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-441~450 난수·행렬 함수)
 
 - **개발** — [난수·행렬 함수](../docs/하나복오피스_XLSX_난수와_행렬_함수.md)를 기존 수학 함수 갤러리에 추가했다. RAND, RANDBETWEEN, ROMAN, ARABIC, BASE, DECIMAL, MDETERM, MINVERSE, MMULT, MUNIT를 지원한다.

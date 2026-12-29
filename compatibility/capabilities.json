@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 470,
+      "native": 480,
       "adapter": 1150,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1300,
+      "unknown": 1290,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 970,
+      "roundtrip-tested": 980,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1300,
+      "proposed": 1290,
       "specified": 10
     }
   },
@@ -5625,19 +5625,25 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/xlsxPhonetics.js"
+        ],
+        "notes": "함수 모음의 문자 변환 10종. 한국어 Excel 기준 코드페이지·유니코드·구분자·금액 문자열 비교. 한글 코드의 셀 참조에는 제약이 있다. PHONETIC 공유 문자열의 발음 정보를 비교했다."
       },
       "featureCount": 10,
       "featureIds": [

@@ -15,7 +15,7 @@ async function setup(page) {
   book.addWorksheet("다음").getCell("A1").value="원본";
   const fixture=await book.xlsx.writeBuffer();
   const button=name=>page.getByRole("button",{name,exact:true});
-  const pane=page.getByRole("dialog",{name:"수학 함수"});
+  const pane=page.getByRole("dialog",{name:"함수 모음"});
   const args=pane.getByLabel("함수 인수");
   const insert=button("수식 넣기");
   const nameBox=page.getByTestId("xlsx-name-box");
@@ -31,7 +31,7 @@ async function setup(page) {
     await nameBox.fill(address);
     await nameBox.press("Enter");
     await expect(nameBox).toHaveValue(address);
-    await button("수학 함수").press("Enter");
+    await button("함수 모음").press("Enter");
     await expect(button("SUMSQ")).toBeFocused();
     await expect(pane).toContainText("계산 · "+address);
   }
@@ -107,10 +107,10 @@ test("XLSX-405~410 기존 값 확인, 인수 제한과 나눗셈 오류 결과",
   expect(errors).toEqual([]);
 });
 
-test("XLSX-401~410 읽기 전용에서 수학 함수 입력 차단",async({page})=>{
+test("XLSX-401~410 읽기 전용에서 함수 모음 입력 차단",async({page})=>{
   const {errors,button,load}=await setup(page);
   await load(undefined,true);
-  await expect(button("수학 함수")).toBeDisabled();
+  await expect(button("함수 모음")).toBeDisabled();
   expect(errors).toEqual([]);
 });
 
@@ -299,6 +299,49 @@ test("XLSX-441~450 난수 인수, 행렬 전체 입력과 기존 셀 보호",asy
   await load(bytes);
   await open("E3");
   await expect(pane).toContainText("기존 내용 바꾸기 · =MMULT(A3:B3,B2:B3)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test("XLSX-451~460 문자 변환 선택, 구분자와 한글 코드 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("문자 변환").press("Enter");
+  await expect(button("CHAR")).toHaveAttribute("aria-pressed","true");
+  await button("CHAR").press("ArrowRight");
+  await expect(button("CODE")).toBeFocused();
+  await expect(pane).toContainText("한국어 Windows");
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 45217.00");
+  await button("닫기").click();
+  await open("D3");
+  await button("문자 변환").click();
+  await button("NUMBERVALUE").click();
+  await args.fill('"1.234,56');
+  await expect(insert).toBeDisabled();
+  await expect(pane.getByRole("alert")).toContainText("큰따옴표");
+  await args.fill('"1.234,56", ",", "."');
+  await expect(pane.locator("code")).toContainText('NUMBERVALUE("1.234,56",",",".")');
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-text";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D3 = 1234.56");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").result).toBe(45217);
+  expect(sheet.getCell("D3").result).toBeCloseTo(1234.56,10);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText('CODE("가")');
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
