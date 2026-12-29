@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1010,
+      "adapter": 1020,
       "extend-engine": 20,
-      "unknown": 1490,
+      "unknown": 1480,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 500,
-      "proposed": 1490,
+      "unit-tested": 510,
+      "proposed": 1480,
       "unsupported": 30,
       "specified": 10
     }
@@ -2814,19 +2814,31 @@
       ],
       "ooxmlHints": "w:instrText,w:bookmarkStart",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxIndex.ts",
+          "src/adapters/office/docxIndexXml.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/documentProperties.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxIndexDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "색인 표시와 범위·교차 참조, 언어별 생성 및 갱신, 인용 원본 연결과 참고문헌 보존"
       },
       "featureCount": 10,
       "featureIds": [

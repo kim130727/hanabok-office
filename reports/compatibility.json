@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 638,
-  "implementationRate": 47.3,
+  "contractCount": 648,
+  "implementationRate": 47.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1420,
+    "implemented": 1430,
     "roundtripTested": 920,
-    "unitTested": 500,
+    "unitTested": 510,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1010,
+    "adapter": 1020,
     "extend-engine": 20,
-    "unknown": 1490,
+    "unknown": 1480,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 500,
-    "proposed": 1490,
+    "unit-tested": 510,
+    "proposed": 1480,
     "unsupported": 30,
     "specified": 10
   },
@@ -4464,6 +4464,86 @@
       "id": "DOCX-560",
       "title": "수동 목차 편집",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-561",
+      "title": "색인 항목 표시",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-562",
+      "title": "하위 색인 항목",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-563",
+      "title": "교차 색인 참조",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-564",
+      "title": "색인 페이지 범위",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-565",
+      "title": "색인 알파벳 구분",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-566",
+      "title": "색인 정렬 로캘",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-567",
+      "title": "색인 생성",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-568",
+      "title": "색인 새로고침",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-569",
+      "title": "인용 원본 연결",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-570",
+      "title": "참고문헌 목록 보존",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onIndex?: ()=>void;
   onToc?: ()=>void;
   onAutoField?: (kind:AutoKind)=>void;
   onInfoField?: (kind:InfoKind)=>void;
@@ -43,7 +44,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -102,6 +103,7 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
             {key("insertTOC",ListTree)}
             {onToc&&<RibbonMenu label="목차 옵션" className="hb-arrow" disabled={locked}>
               <button type="button" aria-haspopup="dialog" onClick={onToc}><Settings2/>목차 설정</button>
+              {onIndex&&<button type="button" aria-haspopup="dialog" onClick={onIndex}><Settings2/>색인과 참고문헌</button>}
             </RibbonMenu>}
           </div>
           {onReferences&&<button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"

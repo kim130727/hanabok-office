@@ -7,3 +7,5 @@ export function readZipEntries(input: Uint8Array): {
   entries: Map<string, unknown>;
   readEntryBytes(name: string): Uint8Array | null;
 };
+
+export function resolveRelTarget(relsPath:string,target:string):string;

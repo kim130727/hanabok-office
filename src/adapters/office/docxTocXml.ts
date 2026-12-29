@@ -1,24 +1,11 @@
 import type {Properties} from "./documentProperties";
-import {fieldDocument} from "./docxFieldXml";
+import {add,fieldDocument,paragraphPages,run,wrap} from "./docxFieldXml";
 import {parse} from "./docxSettingsXml";
 import {W,attr,child,children,on,set,text,val} from "./docxTableXml";
 import {defaults,generate,leaders,readInstruction,type Draft,type Input,type Leader,type Row} from "./docxToc";
 
 const tag="Hanabok.TOC.1";
 const all=(p:Element,k:string)=>Array.from(p.getElementsByTagNameNS(W,k));
-function add(parent:Element,k:string,value?:string|number) {
-  const e=parent.appendChild(parent.ownerDocument.createElementNS(W,"w:"+k));
-  if (value!==undefined) set(e,"val",value);
-  return e;
-}
-function run(p:Element,label:string,size:number,bold:boolean) {
-  const r=add(p,"r"),pr=add(r,"rPr");
-  add(pr,"b",bold?1:0);
-  add(pr,"sz",size*2);
-  const t=add(r,"t");
-  t.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");
-  t.textContent=label;
-}
 function entry(content:Element,d:Draft,row:Row,width:number) {
   const p=add(content,"p"),pr=add(p,"pPr"),format=d.formats[row.level-1];
   add(pr,"pStyle","TOC"+row.level);
@@ -35,20 +22,6 @@ function entry(content:Element,d:Draft,row:Row,width:number) {
   }
   return p;
 }
-function wrap(rows:Element[],code:string,dirty:boolean) {
-  const p=rows[0],end=rows[rows.length-1];
-  const anchor=child(p,"pPr")!.nextSibling;
-  const insert=()=>p.insertBefore(p.ownerDocument.createElementNS(W,"w:r"),anchor);
-  const start=add(insert(),"fldChar");
-  set(start,"fldCharType","begin");
-  set(start,"dirty",dirty?"true":"false");
-  const instr=add(insert(),"instrText");
-  instr.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");
-  instr.textContent=" "+code+" ";
-  set(add(insert(),"fldChar"),"fldCharType","separate");
-  set(add(add(end,"r"),"fldChar"),"fldCharType","end");
-}
-
 function tocBlocks(body:Element) {
   return children(body,"sdt").filter(s=>val(child(s,"sdtPr"),"tag")===tag);
 }
@@ -88,20 +61,12 @@ function sources(paras:Element[],styles:Uint8Array|undefined,canvas:HTMLElement)
     const heading=/^(?:heading|제목)\s*([1-9])$/i.exec(name)??/^Heading([1-9])$/i.exec(id);
     defs.set(id,{name,level:depth?Number(depth)+1:Number(heading?.[1]??0)});
   }
-  const pages=new Map<number,{page:number;value:string}>();
-  for (const node of canvas.querySelectorAll<HTMLElement>(".layout-page-content > [data-block-id]")) {
-    const id=/^body:p(\d+)$/.exec(node.dataset.blockId??"");
-    if (!id) continue;
-    const i=Number(id[1]),page=Number(node.closest<HTMLElement>(".layout-page-mirror")?.dataset.pageIndex)+1;
-    if (!pages.has(i)&&page>0) pages.set(i,{page,value:node.textContent??""});
-  }
-  const normalize=(s:string)=>s.normalize().replace(/\s/g,"");
+  const pageFor=paragraphPages(canvas);
   return paras.map((p,i):Input=>{
     const pr=child(p,"pPr"),id=val(pr,"pStyle"),def=defs.get(id);
     const depth=val(pr,"outlineLvl");
     const level=depth?Number(depth)+1:def?.level??Number(/^Heading([1-9])$/i.exec(id)?.[1]??0);
-    const label=text(p).trim(),block=pages.get(i);
-    const page=block&&normalize(block.value).includes(normalize(label))?String(block.page):"?";
+    const label=text(p).trim(),page=pageFor(i,label);
     const codes=all(p,"fldSimple").map(e=>attr(e,"instr"));
     let code="";
     for (const node of all(p,"*")) {

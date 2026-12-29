@@ -94,3 +94,46 @@ export function fieldDocument<T>(bytes:Uint8Array,model:Properties,parseCode:(in
   }
   return {body,paras,found,blocked,write,copy,zip};
 }
+
+export function add(parent:Element,k:string,value?:string|number) {
+  const e=parent.appendChild(parent.ownerDocument.createElementNS(W,"w:"+k));
+  if (value!==undefined) set(e,"val",value);
+  return e;
+}
+export function run(p:Element,label:string,size:number,bold:boolean) {
+  const r=add(p,"r"),pr=add(r,"rPr");
+  add(pr,"b",bold?1:0);
+  add(pr,"sz",size*2);
+  const t=add(r,"t");
+  t.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");
+  t.textContent=label;
+}
+export function wrap(rows:Element[],code:string,dirty:boolean) {
+  const p=rows[0],end=rows[rows.length-1];
+  const anchor=child(p,"pPr")!.nextSibling;
+  const insert=()=>p.insertBefore(p.ownerDocument.createElementNS(W,"w:r"),anchor);
+  const start=add(insert(),"fldChar");
+  set(start,"fldCharType","begin");
+  set(start,"dirty",dirty?"true":"false");
+  const instr=add(insert(),"instrText");
+  instr.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");
+  instr.textContent=" "+code+" ";
+  set(add(insert(),"fldChar"),"fldCharType","separate");
+  set(add(add(end,"r"),"fldChar"),"fldCharType","end");
+}
+
+export function paragraphPages(canvas:HTMLElement) {
+  const pages=new Map<number,{page:number;value:string}>();
+  for (const node of canvas.querySelectorAll<HTMLElement>(".layout-page-content > [data-block-id]")) {
+    const id=/^body:p(\d+)$/.exec(node.dataset.blockId??"");
+    if (!id) continue;
+    const i=Number(id[1]),page=Number(node.closest<HTMLElement>(".layout-page-mirror")?.dataset.pageIndex)+1;
+    if (!pages.has(i)&&page>0) pages.set(i,{page,value:node.textContent??""});
+  }
+  const normalize=(s:string)=>s.normalize().replace(/\s/g,"");
+  return (i:number,label:string)=>{
+    const block=pages.get(i);
+    const page=block&&normalize(block.value).includes(normalize(label))?String(block.page):"?";
+    return page;
+  };
+}
