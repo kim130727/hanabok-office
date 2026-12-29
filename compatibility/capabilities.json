@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1090,
+      "adapter": 1100,
       "extend-engine": 20,
-      "unknown": 1410,
+      "unknown": 1400,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 580,
-      "proposed": 1410,
+      "unit-tested": 590,
+      "proposed": 1400,
       "unsupported": 30,
       "specified": 10
     }
@@ -3255,19 +3255,32 @@
       ],
       "ooxmlHints": "m:oMath,m:d,m:sSubSup",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxMath.ts",
+          "src/adapters/office/docxMathXml.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/documentProperties.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxMathGallery.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "좌우 첨자, 자동 크기 괄호, 분수선과 근호 차수, 텍스트 스타일 및 인라인·독립 수식의 OMML 저장과 재편집"
       },
       "featureCount": 10,
       "featureIds": [

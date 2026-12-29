@@ -3,6 +3,8 @@ export const templates={
   limit:["극한","lim","docx.634"],log:["로그","log","docx.635"],trig:["삼각함수","sin","docx.636"],
   delimiter:["괄호","(x)","docx.637"],accent:["악센트","x̂","docx.638"],
   system:["연립 수식","{ ⋮","docx.639"],array:["수식 배열","≡","docx.640"],
+  scripts:["상하 첨자","xᵢⁿ","docx.641"],prescripts:["좌측 첨자","₆¹²C","docx.642"],
+  fraction:["분수","⅔","docx.645"],radical:["근호","√x","docx.646"],text:["텍스트","Aa","docx.647"],
 } as const;
 export type Kind=keyof typeof templates;
 export const kinds=Object.keys(templates) as Kind[];
@@ -10,12 +12,16 @@ export const functions=["sin","cos","tan","cot","sec","csc","sinh","cosh","tanh"
 export const pairs=["()","[]","{}","⟨⟩","||","‖‖"];
 export const accents=["\u0302","\u0303","\u0305","\u0307","\u0308","\u20d7"];
 export const marks=["ˆ","˜","¯","˙","¨","→"];
-export type Formula={kind:Kind;body:string;lower:string;upper:string;symbol:string;rows:string[];align:boolean};
+export type Formula={kind:Kind;body:string;lower:string;upper:string;symbol:string;rows:string[];align:boolean;
+  noBar:boolean;hideDegree:boolean;style:"normal"|"p"|"i";grow:boolean;fence:string};
 export function sample(kind:Kind):Formula {
-  const body={integral:"f(x) dx",sum:"i",product:"aᵢ",limit:"f(x)",log:"x",trig:"θ",delimiter:"a + b",accent:"x",system:"",array:""}[kind];
-  const lower={integral:"0",sum:"i=1",product:"i=1",limit:"x→0",log:"2",trig:"",delimiter:"",accent:"",system:"",array:""}[kind];
+  const body={integral:"f(x) dx",sum:"i",product:"aᵢ",limit:"f(x)",log:"x",trig:"θ",delimiter:"a + b",accent:"x",system:"",array:"",
+    scripts:"x",prescripts:"C",fraction:"a + b",radical:"x",text:"속도"}[kind];
+  const lower={integral:"0",sum:"i=1",product:"i=1",limit:"x→0",log:"2",trig:"",delimiter:"",accent:"",system:"",array:"",
+    scripts:"i",prescripts:"6",fraction:"c",radical:"3",text:""}[kind];
   const symbol=kind==="trig"?functions[0]:kind==="accent"?accents[0]:kind==="delimiter"?pairs[0]:"";
-  return {kind,body,lower,upper:kind==="integral"?"1":"n",symbol,align:true,
+  return {kind,body,lower,upper:kind==="integral"?"1":kind==="prescripts"?"12":"n",symbol,align:true,
+    noBar:false,hideDegree:true,style:"normal",grow:false,fence:"",
     rows:kind==="system"?["x + y = 3","x − y = 1"]:["a = b + c","a − c = b"]};
 }
 export function splitRow(row:string,align:boolean) {
@@ -36,6 +42,14 @@ export function validate(f:Formula) {
     f.rows.forEach(row=>splitRow(row,f.align));
   } else if (!f.body.trim()) throw Error("수식 내용을 입력하세요.");
   else if (f.kind==="limit"&&!f.lower.trim()) throw Error("극한 조건을 입력하세요.");
+  if ((f.kind==="scripts"||f.kind==="prescripts")&&(!f.lower.trim()||!f.upper.trim()))
+    throw Error("아래 첨자와 위 첨자를 모두 입력하세요.");
+  if (f.kind==="fraction") {
+    if (!f.lower.trim()) throw Error("분모를 입력하세요.");
+    if (f.fence&&!pairs.includes(f.fence)) throw Error("분수의 괄호 쌍을 선택하세요.");
+  }
+  if (f.kind==="radical"&&!f.hideDegree&&!f.lower.trim()) throw Error("근호 차수를 입력하세요.");
+  if (f.kind==="text"&&!["normal","p","i"].includes(f.style)) throw Error("텍스트 스타일을 선택하세요.");
   const choices=f.kind==="trig"?functions:f.kind==="delimiter"?pairs:f.kind==="accent"?accents:null;
   if (choices&&!choices.includes(f.symbol)) throw Error("기호를 선택하세요.");
 }
@@ -43,12 +57,14 @@ export function validate(f:Formula) {
 export type Part={name:string;value?:string;txt?:string;items:Part[]};
 const node=(name:string,...items:Part[]):Part=>({name,items});
 const prop=(name:string,value:string):Part=>({name,value,items:[]});
-function run(txt:string,style?:"plain"|"align") {
-  const pr=style?[node("rPr",style==="plain"?prop("sty","p"):node("aln"))]:[];
+function run(txt:string,style?:Formula["style"]|"align") {
+  const pr=style?[node("rPr",style==="align"?node("aln"):style==="normal"?node("nor"):prop("sty",style))]:[];
   return node("r",...pr,{...node("t"),txt});
 }
 const arg=(name:string,s:string)=>node(name,...(s.trim()?[run(s)]:[]));
-const delimit=(begin:string,end:string,expression:Part)=>node("d",node("dPr",prop("begChr",begin),prop("endChr",end)),node("e",expression));
+const delimit=(begin:string,end:string,expression:Part,grow=false)=>
+  node("d",node("dPr",prop("begChr",begin),prop("endChr",end),
+    ...(grow?[prop("grow","1"),prop("shp","match")]:[])),node("e",expression));
 
 export function build(f:Formula):Part {
   validate(f);
@@ -61,12 +77,21 @@ export function build(f:Formula):Part {
     return math(node("nary",node("naryPr",...props),arg("sub",lower),arg("sup",upper),arg("e",body)));
   }
   if (kind==="limit"||kind==="log"||kind==="trig") {
-    const name=run(kind==="trig"?symbol:templates[kind][1],"plain");
+    const name=run(kind==="trig"?symbol:templates[kind][1],"p");
     const fn=kind==="limit"?node("limLow",node("e",name),arg("lim",lower)):
       kind==="log"&&lower.trim()?node("sSub",node("e",name),arg("sub",lower)):name;
     return math(node("func",node("fName",fn),arg("e",body)));
   }
-  if (kind==="delimiter") return math(delimit(symbol[0],symbol[1],run(body)));
+  if (kind==="delimiter") return math(delimit(symbol[0],symbol[1],run(body),f.grow));
+  if (kind==="scripts") return math(node("sSubSup",arg("e",body),arg("sub",lower),arg("sup",upper)));
+  if (kind==="prescripts") return math(node("sPre",arg("sub",lower),arg("sup",upper),arg("e",body)));
+  if (kind==="fraction") {
+    const frac=node("f",node("fPr",prop("type",f.noBar?"noBar":"bar")),arg("num",body),arg("den",lower));
+    return math(f.fence?delimit(f.fence[0],f.fence[1],frac,true):frac);
+  }
+  if (kind==="radical") return math(node("rad",node("radPr",prop("degHide",f.hideDegree?"1":"0")),
+    arg("deg",f.hideDegree?"":lower),arg("e",body)));
+  if (kind==="text") return math(run(body,f.style));
   if (kind==="accent") return math(node("acc",node("accPr",prop("chr",symbol)),arg("e",body)));
   const array=node("eqArr",...f.rows.map(row=>{
     const [left,right]=splitRow(row,f.align);
@@ -87,7 +112,26 @@ export function read(root:Part):Formula|undefined {
   if (!p) return;
   let f:Formula;
   const array=p.name==="d"?sub(sub(p,"e"),"eqArr"):sub(root,"eqArr");
-  if (array) {
+  const frac=p.name==="d"?sub(sub(p,"e"),"f"):sub(root,"f");
+  const pr=sub(p,"dPr");
+  const pair=(sub(pr,"begChr")?.value??"")+(sub(pr,"endChr")?.value??"");
+  if (frac) {
+    f=sample("fraction");
+    f.body=literal(sub(frac,"num"));f.lower=literal(sub(frac,"den"));
+    f.noBar=sub(sub(frac,"fPr"),"type")?.value==="noBar";
+    f.fence=pair;
+  } else if (p.name==="sSubSup"||p.name==="sPre") {
+    f=sample(p.name==="sPre"?"prescripts":"scripts");
+    f.lower=literal(sub(p,"sub"));f.upper=literal(sub(p,"sup"));
+  } else if (p.name==="rad") {
+    f=sample("radical");
+    f.hideDegree=sub(sub(p,"radPr"),"degHide")?.value==="1";
+    f.lower=literal(sub(p,"deg"));
+  } else if (p.name==="r") {
+    f=sample("text");f.body=literal(p);
+    const style=sub(sub(p,"rPr"),"sty")?.value;
+    f.style=style==="p"||style==="i"?style:"normal";
+  } else if (array) {
     f=sample(p.name==="d"?"system":"array");
     f.rows=array.items.map(literal);
     f.align=array.items.some(row=>row.items.some(r=>sub(sub(r,"rPr"),"aln")));
@@ -103,9 +147,8 @@ export function read(root:Part):Formula|undefined {
   } else if (p.name==="acc") {
     f=sample("accent");f.symbol=sub(sub(p,"accPr"),"chr")?.value??"";
   } else if (p.name==="d") {
-    const pr=sub(p,"dPr");
-    f=sample("delimiter");f.symbol=(sub(pr,"begChr")?.value??"")+(sub(pr,"endChr")?.value??"");
+    f=sample("delimiter");f.symbol=pair;f.grow=sub(pr,"grow")?.value==="1";
   } else return;
-  if (!array) f.body=literal(sub(p,"e"));
+  if (!array&&!frac&&p.name!=="r") f.body=literal(sub(p,"e"));
   try {return same(root,build(f))?f:undefined;} catch {return;}
 }

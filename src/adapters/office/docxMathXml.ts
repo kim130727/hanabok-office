@@ -8,6 +8,10 @@ import {build,read,templates,type Formula,type Part} from "./docxMath";
 const M="http://schemas.openxmlformats.org/officeDocument/2006/math";
 const XML="http://www.w3.org/XML/1998/namespace";
 const mathNodes=(root:Element)=>Array.from(root.getElementsByTagNameNS(M,"oMath"));
+function container(node:Element) {
+  const parent=node.parentElement;
+  return parent?.namespaceURI===M&&parent.localName==="oMathPara"?parent:node;
+}
 const unsupported="이 수식은 원래 구조와 서식을 보존하기 위해 보기만 지원합니다.";
 
 function encode(doc:Document,p:Part) {
@@ -41,7 +45,7 @@ export function mathSource(bytes:Uint8Array,model:Properties,paraId:string|null,
   if (original) {
     const prior=parse(readZipEntries(original).readEntryBytes(part)!,"document");
     const old=mathNodes(prior.documentElement);
-    if (old.length!==nodes.length||old.some((e,i)=>!e.isEqualNode(nodes[i])))
+    if (old.length!==nodes.length||old.some((e,i)=>!container(e).isEqualNode(container(nodes[i]))))
       throw Error("편집 중 기존 수식의 구조가 달라졌습니다. 원본에서 수식을 먼저 편집하세요.");
   }
   const current=paras.findIndex(p=>paraId&&p.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId")===paraId);
@@ -51,25 +55,42 @@ export function mathSource(bytes:Uint8Array,model:Properties,paraId:string|null,
   }));
   const initial=current>=0&&!paragraphs[current].disabled?current:paragraphs.findIndex(p=>!p.disabled);
   const entries=nodes.map((node,i)=>{
-    const parent=node.parentElement!;
-    const block=parent.namespaceURI===M&&parent.localName==="oMathPara";
-    const at=paras.indexOf(block?parent.parentElement!:parent);
+    const owner=container(node);
+    const block=owner!==node;
+    const at=paras.indexOf(owner.parentElement!);
     let formula:Formula|undefined;
     if (at>=0&&!blocked.has(at)) {
       try {formula=read(decode(node));} catch { /* Preserve foreign markup unchanged. */ }
     }
     const label=(i+1)+". "+(formula?templates[formula.kind][0]:"보존 전용")+" · "+(node.textContent??"").trim().slice(0,30);
-    return {formula,label};
+    return {formula,label,block};
   });
-  function save(target:number,at:number,formula:Formula) {
+  function save(target:number,at:number,formula:Formula,display=false) {
     if (target===-1) {
       if (!paragraphs[at]||paragraphs[at].disabled) throw Error("삽입할 일반 문단을 선택하세요.");
     } else if (!entries[target]?.formula) throw Error(unsupported);
     const tree=build(formula);
     return copy(root=>{
-      const math=encode(root.ownerDocument,tree);
-      if (target===-1) children(root,"p")[at].append(math);
-      else mathNodes(root)[target].replaceWith(math);
+      const doc=root.ownerDocument;
+      const math=encode(doc,tree);
+      if (target!==-1) {
+        mathNodes(root)[target].replaceWith(math);
+        return;
+      }
+      const anchor=children(root,"p")[at];
+      if (!display) {
+        anchor.append(math);
+        return;
+      }
+      const paragraph=doc.createElementNS(anchor.namespaceURI,"w:p");
+      const block=doc.createElementNS(M,"m:oMathPara");
+      const props=doc.createElementNS(M,"m:oMathParaPr");
+      const jc=doc.createElementNS(M,"m:jc");
+      jc.setAttributeNS(M,"m:val","center");
+      props.append(jc);
+      block.append(props,math);
+      paragraph.append(block);
+      anchor.after(paragraph);
     });
   }
   return {initial,paragraphs,entries,save};

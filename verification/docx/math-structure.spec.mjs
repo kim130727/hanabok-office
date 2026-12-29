@@ -150,3 +150,115 @@ test("DOCX-631~640 보호 문서에서 수식 편집 차단",async({page})=>{
   await expect(button("수식 갤러리")).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("DOCX-641~642 상하 첨자와 좌측 첨자 전환 및 재편집",async({page})=>{
+  const {fixture,open,pick,field,pane,download,save,errors}=await setup(page);
+  await open(fixture);
+  await pick("상하 첨자").press("Enter");
+  await field("수식 내용").fill("A");
+  await field("위 첨자").fill("14");
+  await field("아래 첨자").fill("");
+  await expect(save).toBeDisabled();
+  await field("아래 첨자").fill("7");
+  await expect(pane.locator("msubsup")).toHaveCount(1);
+  const first=await download();
+  expect(first.xml).toContain("<m:sSubSup><m:e>");
+  await open(first.bytes);
+  await field("편집 대상").selectOption("0");
+  await pick("좌측 첨자").click();
+  await expect(field("위 첨자")).toHaveValue("14");
+  await expect(pane.locator("mprescripts")).toHaveCount(1);
+  const second=await download();
+  expect(second.xml).toContain("<m:sPre><m:sub>");
+  expect(second.xml).not.toContain("m:sSubSup");
+  await open(second.bytes);
+  await field("편집 대상").selectOption("0");
+  await expect(field("아래 첨자")).toHaveValue("7");
+  await expect(field("수식 내용")).toHaveValue("A");
+  expect(errors).toEqual([]);
+});
+
+test("DOCX-643~645 자동 크기 괄호와 분수선, 독립 문단 재열기 및 360px",async({page},info)=>{
+  const {fixture,open,pick,field,pane,download,save,errors}=await setup(page);
+  await open(fixture);
+  await pick("분수").click();
+  await field("인라인 수식").press("ArrowRight");
+  await expect(field("독립 수식 문단")).toBeChecked();
+  await field("자동 크기 괄호").selectOption("()");
+  await field("분수선 숨기기").check();
+  await field("분자").fill("n");
+  await field("분모").fill("");
+  await expect(save).toBeDisabled();
+  await field("분모").fill("k");
+  await expect(pane.locator("mfrac")).toHaveAttribute("linethickness","0");
+  await expect(pane.locator('mo[stretchy="true"]')).toHaveCount(2);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/docx-math-expression";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(e=>e.scrollWidth<=e.clientWidth&&e.querySelector("math").getBoundingClientRect().bottom<=e.querySelector("footer").getBoundingClientRect().top)).toBe(true);
+  await pane.screenshot({path:path+"-narrow.png"});
+  const first=await download();
+  expect(first.xml).toMatch(/수식 위치<\/w:t><\/w:r><\/w:p><w:p><m:oMathPara[ >]/);
+  expect(first.xml).toContain('<m:jc m:val="center"/>');
+  expect(first.xml).toContain('</m:oMathPara></w:p><w:p><w:r><w:t>다음 문단');
+  expect(first.xml).toContain('<m:grow m:val="1"/><m:shp m:val="match"/>');
+  expect(first.xml).toContain('<m:type m:val="noBar"/>');
+  await page.setViewportSize({width:1440,height:900});
+  await open(first.bytes);
+  await field("편집 대상").selectOption("0");
+  await expect(pane).toContainText("기존 배치 유지 · 독립 수식 문단");
+  await expect(field("자동 크기 괄호")).toHaveValue("()");
+  await expect(field("분수선 숨기기")).toBeChecked();
+  await field("분수선 숨기기").uncheck();
+  const second=await download();
+  expect(second.xml).toContain('<m:type m:val="bar"/>');
+  expect(second.xml.match(/<m:oMathPara[ >]/g)).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
+test("DOCX-646 근호 차수 숨김과 표시",async({page})=>{
+  const {fixture,open,pick,field,pane,save,download,errors}=await setup(page);
+  await open(fixture);
+  await pick("근호").click();
+  await expect(field("근호 차수")).toBeDisabled();
+  await expect(pane.locator("msqrt")).toHaveCount(1);
+  const first=await download();
+  expect(first.xml).toContain('<m:degHide m:val="1"/></m:radPr><m:deg/>');
+  await open(first.bytes);
+  await field("편집 대상").selectOption("0");
+  await field("차수 숨기기").uncheck();
+  await expect(save).toBeDisabled();
+  await field("근호 차수").fill("3");
+  await expect(pane.locator("mroot")).toHaveCount(1);
+  const next=await download();
+  expect(next.xml).toContain('<m:degHide m:val="0"/></m:radPr><m:deg><m:r><m:t>3');
+  expect(errors).toEqual([]);
+});
+
+test("DOCX-647~650 인라인 텍스트 공백과 스타일을 보존하고 독립 수식 추가",async({page})=>{
+  const {fixture,open,pick,field,download,errors}=await setup(page);
+  await open(fixture);
+  await pick("텍스트").click();
+  await field("수식 내용").fill(" x < y & z ");
+  const first=await download();
+  expect(first.xml).toContain("수식 위치</w:t></w:r><m:oMath");
+  expect(first.xml).toContain('<m:nor/></m:rPr><m:t xml:space="preserve"> x &lt; y &amp; z ');
+  let current=first;
+  for(const style of ["p","i"]) {
+    await open(current.bytes);
+    await field("편집 대상").selectOption("0");
+    await expect(field("수식 내용")).toHaveValue(" x < y & z ");
+    await field("텍스트 스타일").selectOption(style);
+    current=await download();
+    expect(current.xml).toContain('<m:sty m:val="'+style+'"/>');
+  }
+  await open(current.bytes);
+  await field("독립 수식 문단").check();
+  await pick("괄호").click();
+  await field("괄호 자동 크기").check();
+  const next=await download();
+  expect(next.xml).toContain('<m:sty m:val="i"/>');
+  expect(next.xml).toContain('<m:grow m:val="1"/>');
+  expect(next.xml.match(/<m:oMath[ >]/g)).toHaveLength(2);
+  expect(errors).toEqual([]);
+});

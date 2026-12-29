@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 718,
-  "implementationRate": 50,
+  "contractCount": 728,
+  "implementationRate": 50.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1500,
+    "implemented": 1510,
     "roundtripTested": 920,
-    "unitTested": 580,
+    "unitTested": 590,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1090,
+    "adapter": 1100,
     "extend-engine": 20,
-    "unknown": 1410,
+    "unknown": 1400,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 580,
-    "proposed": 1410,
+    "unit-tested": 590,
+    "proposed": 1400,
     "unsupported": 30,
     "specified": 10
   },
@@ -5103,6 +5103,86 @@
     {
       "id": "DOCX-640",
       "title": "수식 배열 줄맞춤",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-641",
+      "title": "상하 첨자 동시",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-642",
+      "title": "좌측 첨자",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-643",
+      "title": "벌어진 괄호 자동 크기",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-644",
+      "title": "수식 분수 선 없음",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-645",
+      "title": "수식 누적 분수",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-646",
+      "title": "수식 루트 차수 숨김",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-647",
+      "title": "수식 텍스트 런",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-648",
+      "title": "수식 스타일 정상·기울임",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-649",
+      "title": "인라인 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-650",
+      "title": "독립 수식 문단",
       "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
