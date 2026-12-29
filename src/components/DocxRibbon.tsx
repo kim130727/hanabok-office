@@ -4,7 +4,7 @@ import {edges,sides,type Side} from "../adapters/office/docxBorders";
 ﻿import {
   ArrowLeft, ArrowRight, CheckCheck, Columns2, FileText, GalleryVerticalEnd,
   Grid2X2, LayoutGrid, Image, IndentDecrease, IndentIncrease, Link2, ListTree, MessageSquare,
-  PanelTop, Pilcrow, Printer, Replace, RotateCw, Search, Settings2, Split,
+  PanelRight, PanelTop, Pilcrow, Printer, Replace, RotateCw, Search, Settings2, Split,
   Table2, TextCursorInput, WrapText, X, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
@@ -15,6 +15,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onFormat?: (insert:boolean)=>void;
   onAnchor?: ()=>void;
   onWrap?: (mode?:WrapMode)=>void;
   onTableData?: ()=>void;
@@ -33,7 +34,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -73,7 +74,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
       case "insert": return <>
         <Group title="페이지">{breaks}</Group>
         <Group title="표">{menu("표 삽입", Table2, options("insertTable"))}</Group>
-        <Group title="일러스트">{key("insertImage",Image)}</Group>
+        <Group title="일러스트">{key("insertImage",Image)}
+          {onFormat&&<button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+            onClick={()=>onFormat(true)}><PanelRight/>그림 파일 삽입</button>}
+        </Group>
         <Group title="링크·참조"><div className="hb-row">
           {key("insertLink",Link2)}{key("insertTOC",ListTree)}
         </div></Group>
@@ -170,7 +174,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         </div>:menu("테두리",Grid2X2,table("border"))}</Group>
       </>;
       case "picture": return <>
-        <Group title="서식">{menu("회전·반전",RotateCw,options("imageTransform"))}</Group>
+        <Group title="서식">{menu("회전·반전",RotateCw,options("imageTransform"))}
+          {onFormat&&<button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+            onClick={()=>onFormat(false)}><PanelRight/>그림 서식</button>}
+        </Group>
         <Group title="감싸기">{onWrap?<div className="hb-split">
           <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
             onClick={()=>onWrap()}><WrapText/>그림 감싸기</button>

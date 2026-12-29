@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 558,
-  "implementationRate": 44.7,
+  "contractCount": 568,
+  "implementationRate": 45,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1340,
+    "implemented": 1350,
     "roundtripTested": 920,
-    "unitTested": 420,
+    "unitTested": 430,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 930,
+    "adapter": 940,
     "extend-engine": 20,
-    "unknown": 1570,
+    "unknown": 1560,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 420,
-    "proposed": 1570,
+    "unit-tested": 430,
+    "proposed": 1560,
     "unsupported": 30,
     "specified": 10
   },
@@ -3823,6 +3823,86 @@
     {
       "id": "DOCX-480",
       "title": "페이지 위치 고정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-481",
+      "title": "PNG 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-482",
+      "title": "JPEG 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-483",
+      "title": "GIF 정지 표현",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-484",
+      "title": "SVG 지원 표현",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-485",
+      "title": "EMF 보존 및 fallback",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-486",
+      "title": "가로 반전",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-487",
+      "title": "세로 반전",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-488",
+      "title": "자르기 좌우 비율",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-489",
+      "title": "자르기 상하 비율",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-490",
+      "title": "그림 재설정",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

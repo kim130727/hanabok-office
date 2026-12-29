@@ -27,6 +27,7 @@
 @source "../../src/components/DocxTableDataDialog.tsx";
 @source "../../src/components/DocxPictureWrapDialog.tsx";
 @source "../../src/components/DocxPictureAnchorDialog.tsx";
+@source "../../src/components/DocxPictureFormatPane.tsx";
 @source "../../src/components/DocxCellSizeDialog.tsx";
 @source "../../src/components/DocxSectionDialog.tsx";
 @source "../../src/components/*Panel.tsx";

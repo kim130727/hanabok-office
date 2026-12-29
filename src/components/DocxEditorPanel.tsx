@@ -1,3 +1,4 @@
+import {DocxPictureFormatPane} from "./DocxPictureFormatPane";
 import {DocxPictureAnchorDialog} from "./DocxPictureAnchorDialog";
 import {DocxPictureWrapDialog} from "./DocxPictureWrapDialog";
 import {pictureSource,type PictureSource,type PictureHit} from "../adapters/office/docxPictureWrapXml";
@@ -258,9 +259,9 @@ export default function DocxEditorPanel({
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
   const [pictureHit,setPictureHit]=useState<PictureHit|null>(null);
-  const [picture,setPicture]=useState<{source:PictureSource;anchor:boolean;mode?:WrapMode}|null>(null);
+  const [picture,setPicture]=useState<{source:PictureSource;panel:"wrap"|"anchor"|"format"|"insert";mode?:WrapMode}|null>(null);
   useEffect(()=>{setPictureHit(null);setPicture(null);},[docBytes,canEdit]);
-  async function openPicture(mode?:WrapMode,anchor=false) {
+  async function openPicture(mode?:WrapMode,panel:"wrap"|"anchor"|"format"|"insert"="wrap") {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
@@ -268,7 +269,7 @@ export default function DocxEditorPanel({
       const info=await api.readSelectionInfo();
       if (api!==editorApiRef.current) return;
       const bytes=await serialize();
-      if (bytes&&api===editorApiRef.current) setPicture({source:pictureSource(new Uint8Array(bytes),hit,info?.paraId??null),anchor,mode});
+      if (bytes&&api===editorApiRef.current) setPicture({source:pictureSource(new Uint8Array(bytes),hit,info?.paraId??null,panel==="format"||panel==="insert"),panel,mode});
     } catch(error) {reportError(error);}
   }
   function documentPointer(event:React.PointerEvent<HTMLDivElement>) {
@@ -525,7 +526,8 @@ export default function DocxEditorPanel({
     }
   };
 
-  const PictureDialog=picture?.anchor?DocxPictureAnchorDialog:DocxPictureWrapDialog;
+  const PictureDialog=picture?.panel==="format"||picture?.panel==="insert"?DocxPictureFormatPane:
+    picture?.panel==="anchor"?DocxPictureAnchorDialog:DocxPictureWrapDialog;
   return (
     <section ref={editorRoot} data-office-editor={doc.id}
       className={
@@ -615,7 +617,8 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onAnchor={()=>openPicture(undefined,true)} onWrap={openPicture} pictureHit={!!pictureHit}
+        onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
+        onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
         onTableStyle={()=>openTableSettings("style")}
         onBorders={side=>openTableSettings("border",side)}

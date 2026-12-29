@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-29 진행 현황 (postech · DOCX-481~490 그림 포맷과 변환)
+
+- **완료** — 그림 → 서식 → [그림 서식](../docs/하나복오피스_DOCX_그림_포맷과_변환.md)에서 가로·세로 반전과 네 방향 자르기를 편집하고 재설정할 수 있다. 삽입 탭에서도 패널을 열어 본문 문단 끝에 그림을 넣는다. PNG와 JPEG는 원본을 직접 표시하고 GIF와 SVG는 표시용 PNG를 생성한다. EMF는 함께 지정한 PNG를 사용한다.
+- **검증** — 타입 검사, npm test 대상 233건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 568건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 구현 현황은 1,350/3,000개(45.0%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 형식별 삽입, 자르기·반전 및 기존 그림 위치와 감싸기 총 8건 통과. Enter와 Esc, 잘못된 비율과 스크립트가 포함된 SVG 차단, 원본 이미지 바이트·관계·대체 PNG, 공유 그림 보존과 사본 재열기를 검사했다. [웹](../verification/ribbon-snapshots/demo/docx-picture-format.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-picture-format-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-picture-format.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-picture-format-narrow.png)
+- **제한과 미확인** — SVG는 기본 도형·글자만 지원하고 EMF를 직접 그리지는 않는다. 미리보기는 자르기·반전만 보여 주고 재설정도 두 서식만 해제한다. 실제 Word와 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-491~500 그림 효과.
+
 ## 2026-12-29 진행 현황 (postech · DOCX-471~480 그림 앵커 좌표)
 
 - **완료** — 그림 → 배치 → [그림 위치](../docs/하나복오피스_DOCX_그림_앵커_좌표.md)에서 가로 기준 네 가지와 세로 기준 세 가지, 음수를 포함한 pt 위치와 앵커 잠금을 편집한다. 텍스트와 함께 이동은 문단 또는 줄을, 페이지 위치 고정은 양쪽 축 모두 페이지를 기준으로 한다. 두 그림이 겹친 부분을 클릭하면 목록에서 대상을 직접 고른다.

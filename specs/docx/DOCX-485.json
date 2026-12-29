@@ -1,0 +1,89 @@
+{
+  "id": "DOCX-485",
+  "title": "EMF 보존 및 fallback",
+  "scope": "본문 문단 끝에 인라인 그림을 삽입하고 원본을 포함한 사본 저장",
+  "out_of_scope": [
+    "머리글·바닥글과 글상자, VML 그림",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.blip",
+      "clause": "ECMA-376 Part 1 §20.1 DrawingML",
+      "qnames": [
+        "w:drawing",
+        "pic:pic",
+        "a:blip",
+        "a14:imgLayer"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "[Content_Types].xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "같은 미디어를 공유하는 본문 그림 두 개와 형식별 시험 이미지"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "8MB 이하의 지원 그림 파일"
+  ],
+  "behavior": [
+    "EMF 원본과 지정한 PNG를 함께 저장한다"
+  ],
+  "ensure": [
+    "다른 그림, 미디어와 관계, 기존 크기와 위치 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "새 그림의 원본 바이트, 표시용 이미지와 관계 확인"
+  },
+  "tests": [
+    "DOCX-481~490"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxPictureFormat.ts",
+      "src/adapters/office/docxPictureMedia.ts",
+      "src/adapters/office/docxVector.js",
+      "src/adapters/office/docxPictureFormatXml.ts",
+      "src/adapters/office/docxPictureAnchor.ts",
+      "src/adapters/office/docxPictureWrap.ts",
+      "src/adapters/office/docxPictureWrapXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxPictureFormatPane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/picture-format.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/picture-format.spec.mjs"
+    ]
+  }
+}

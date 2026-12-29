@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 558건
-- **기능 구현률 (참고 지표)**: 44.7% (1340 / 3000)
+- **상세 계약(Contract) 작성 수**: 568건
+- **기능 구현률 (참고 지표)**: 45% (1350 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1570 | 52.3% |
-| `adapter` | 930 | 31.0% |
+| `unknown` | 1560 | 52.0% |
+| `adapter` | 940 | 31.3% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1570 | 52.3% |
+| `proposed` | 1560 | 52.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 420 | 14.0% |
+| `unit-tested` | 430 | 14.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -515,6 +515,16 @@
 | `DOCX-478` | 앵커 잠금 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-479` | 텍스트와 함께 이동 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-480` | 페이지 위치 고정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-481` | PNG 삽입 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-482` | JPEG 삽입 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-483` | GIF 정지 표현 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-484` | SVG 지원 표현 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-485` | EMF 보존 및 fallback | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-486` | 가로 반전 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-487` | 세로 반전 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-488` | 자르기 좌우 비율 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-489` | 자르기 상하 비율 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-490` | 그림 재설정 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

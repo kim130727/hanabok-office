@@ -1,6 +1,9 @@
+import {appendPicture,applyFormat,readFormat} from "./docxPictureFormatXml";
+import type {Format} from "./docxPictureFormat";
+import type {Asset} from "./docxPictureMedia";
 import {changes,horizontal,offset,vertical,type Placement} from "./docxPictureAnchor";
 import {zipSync} from "fflate";
-import {readZipEntries} from "./ooxmlPackage.js";
+import {inspectOoxmlPackage,readZipEntries} from "./ooxmlPackage.js";
 import {parse} from "./docxSettingsXml";
 import {W,part,child} from "./docxTableXml";
 import {changed,contour,distance,keys,modes,rectangle,sameShape,sides,validate,type Draft,type Mode,type Side} from "./docxPictureWrap";
@@ -109,7 +112,7 @@ function place(e:Element,initial:Placement,d:Placement) {
 }
 
 export type PictureHit={label:string;paragraph:string|null;ambiguous?:false}|{ambiguous:true};
-export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string|null) {
+export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string|null,allowInsert=false) {
   const zip=readZipEntries(bytes),doc=parse(zip.readEntryBytes(part)!,"document");
   const body=child(doc.documentElement,"body"),settings=zip.readEntryBytes("word/settings.xml");
   if (!body||settings&&parse(settings,"settings").getElementsByTagNameNS(W,"documentProtection").length||
@@ -117,7 +120,7 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
   const rel=zip.readEntryBytes("word/_rels/document.xml.rels");
   const links=rel?Array.from(parse(rel,"Relationships",rels).documentElement.children):[];
   const all=containers(body);
-  if (!all.length) throw Error("본문에 편집할 그림이 없습니다.");
+  if (!allowInsert&&!all.length) throw Error("본문에 편집할 그림이 없습니다.");
   const paragraphs=Array.from(body.children).filter(e=>e.namespaceURI===W&&e.localName==="p");
   const pictures=all.map((e,i)=>{
     const props=node(e,"docPr"),extent=node(e,"extent"),wrap=wrapping(e);
@@ -141,7 +144,7 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
       !node(e,"positionH")||!node(e,"positionV")||!wrap);
     const positionProblem=problem||(noMove?"이동이 제한된 그림입니다.":unsupported?"이 그림의 좌표 방식은 지원하지 않습니다.":"");
     if (!problem&&placement.locked) problem="잠긴 그림은 변경할 수 없습니다.";
-    return {label,name,cx,cy,problem,positionProblem,placement,href,inline,initial:read(e),unwrapped:inline||!wrap||wrap.localName==="wrapNone",
+    return {...readFormat(e),label,name,cx,cy,problem,positionProblem,placement,href,inline,initial:read(e),unwrapped:inline||!wrap||wrap.localName==="wrapNone",
       paraId:paragraph?.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId"),
       block:paragraph?"body:p"+paragraphs.indexOf(paragraph):"",base:inline?"열 · 문단":
         [node(e,"positionH"),node(e,"positionV")].map(p=>p?.getAttribute("relativeFrom")||"").join(" · ")};
@@ -154,14 +157,38 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
   const byBlock=byLabel.filter(i=>pictures[i].block===hit?.paragraph&&pictures[i].block!=="body:p-1");
   const selected=ambiguous?-1:byLabel.length===1?byLabel[0]:byId.length===1?byId[0]:byBlock.length===1?byBlock[0]:all.length===1&&!hit?.label?0:-1;
   function copyPicture(index:number,update:(e:Element)=>void) {
+    return saveDocument(root=>update(containers(root)[index]));
+  }
+  function saveDocument(update:(root:Element,files:Record<string,Uint8Array>)=>void) {
     const copy=doc.cloneNode(true) as XMLDocument;
-    update(containers(child(copy.documentElement,"body"))[index]);
     const files:Record<string,Uint8Array>=Object.create(null);
-    for (const k of zip.entries.keys()) files[k]=k===part?
-      new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(k)!;
+    for (const k of zip.entries.keys()) if (k!==part) files[k]=zip.readEntryBytes(k)!;
+    update(child(copy.documentElement,"body"),files);
+    files[part]=new TextEncoder().encode(new XMLSerializer().serializeToString(copy));
     return zipSync(files,{level:6});
   }
-  return {pictures,selected,
+  const currentParagraph=paragraphs.findIndex(p=>paraId&&p.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId")===paraId);
+  return {pictures,selected,currentParagraph,
+    paragraphs:allowInsert?paragraphs.map((p,i)=>(i+1)+". "+(p.textContent?.trim().slice(0,32)||"본문 문단")):[],
+    formatCopy(index:number,d:Format) {
+      const info=pictures[index];
+      if (!info||info.problem) throw Error(info?.problem||"그림을 선택하세요.");
+      return copyPicture(index,e=>applyFormat(e,d));
+    },
+    async insertCopy(index:number,asset:Asset,d:Format) {
+      if (!allowInsert||index<0||index>paragraphs.length||!Number.isInteger(index)) throw Error("삽입 위치를 선택하세요.");
+      const png=asset.kind==="png"||asset.kind==="jpeg"?undefined:new Uint8Array(await asset.display.arrayBuffer());
+      const bytes=saveDocument((root,files)=>{
+        const p=Array.from(root.children).filter(e=>e.namespaceURI===W&&e.localName==="p")[index]??
+          root.insertBefore(root.ownerDocument.createElementNS(W,"w:p"),child(root,"sectPr")??null);
+        if (p.getElementsByTagNameNS(W,"fldChar").length||p.getElementsByTagNameNS(W,"del").length)
+          throw Error("필드나 삭제 기록이 없는 문단을 선택하세요.");
+        appendPicture(p,files,asset,png,d);
+      });
+      const issue=inspectOoxmlPackage(bytes,"docx").errors[0];
+      if (issue) throw Error("그림을 추가한 사본의 구조와 이미지 한도를 확인하세요. "+issue);
+      return bytes;
+    },
     preview(index:number) {
       const path=pictures[index]?.href;
       if (!path||!/^media\/[^/\\]+\.(png|jpe?g)$/i.test(path)) return;
