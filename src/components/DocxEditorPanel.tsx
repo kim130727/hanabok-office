@@ -1,3 +1,6 @@
+import {DocxAutoFieldDialog} from "./DocxAutoFieldDialog";
+import {autoFieldSource,type AutoFieldSource} from "../adapters/office/docxAutoFieldXml";
+import type {AutoKind} from "../adapters/office/docxAutoFields";
 import {DocxInfoFieldDialog} from "./DocxInfoFieldDialog";
 import {infoFieldSource,type InfoFieldSource} from "../adapters/office/docxInfoFieldXml";
 import type {Kind as InfoKind} from "../adapters/office/docxInfoFields";
@@ -267,9 +270,11 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [autoField,setAutoField]=useState<{source:AutoFieldSource;kind:AutoKind}|null>(null);
+  useEffect(()=>setAutoField(null),[docBytes,canEdit]);
   const [infoField,setInfoField]=useState<{source:InfoFieldSource;kind:InfoKind}|null>(null);
   useEffect(()=>setInfoField(null),[docBytes,canEdit]);
-  async function openInfoField(kind:InfoKind) {
+  async function openField(request:{info:InfoKind}|{auto:AutoKind}) {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
@@ -278,8 +283,10 @@ export default function DocxEditorPanel({
       const model=await properties.load();
       if (api!==editorApiRef.current) return;
       const bytes=await serialize();
-      if (bytes&&api===editorApiRef.current&&canvasRoot.current)
-        setInfoField({source:infoFieldSource(new Uint8Array(bytes),model,doc.title,info?.paraId??null,canvasRoot.current,api.getTotalPages()),kind});
+      if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
+      const data=new Uint8Array(bytes);
+      if ("auto" in request) setAutoField({source:autoFieldSource(data,model,info??null),kind:request.auto});
+      else setInfoField({source:infoFieldSource(data,model,doc.title,info?.paraId??null,canvasRoot.current,api.getTotalPages()),kind:request.info});
     } catch(error) {reportError(error);}
   }
   const [references,setReferences]=useState<ReferenceSource|null>(null);
@@ -625,6 +632,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {autoField && canEdit && <DocxAutoFieldDialog {...autoField} close={()=>{
+        setAutoField(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setAutoField(null);void write("copy",bytes);}} />}
       {infoField && canEdit && <DocxInfoFieldDialog {...infoField} close={()=>{
         setInfoField(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -684,7 +695,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={openInfoField} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}

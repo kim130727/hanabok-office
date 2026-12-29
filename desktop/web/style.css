@@ -33,6 +33,7 @@
 @source "../../src/components/DocxShapeArrangeDialog.tsx";
 @source "../../src/components/DocxReferenceDialog.tsx";
 @source "../../src/components/DocxInfoFieldDialog.tsx";
+@source "../../src/components/DocxAutoFieldDialog.tsx";
 @source "../../src/components/DocxPictureSample.tsx";
 @source "../../src/components/DocxCellSizeDialog.tsx";
 @source "../../src/components/DocxSectionDialog.tsx";

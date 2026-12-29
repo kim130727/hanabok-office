@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 618,
-  "implementationRate": 46.7,
+  "contractCount": 628,
+  "implementationRate": 47,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1400,
+    "implemented": 1410,
     "roundtripTested": 920,
-    "unitTested": 480,
+    "unitTested": 490,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 990,
+    "adapter": 1000,
     "extend-engine": 20,
-    "unknown": 1510,
+    "unknown": 1500,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 480,
-    "proposed": 1510,
+    "unit-tested": 490,
+    "proposed": 1500,
     "unsupported": 30,
     "specified": 10
   },
@@ -4303,6 +4303,86 @@
     {
       "id": "DOCX-540",
       "title": "SECTIONPAGES",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-541",
+      "title": "DOCPROPERTY 사용자 속성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-542",
+      "title": "IF 조건 필드",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-543",
+      "title": "SEQ 재시작",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-544",
+      "title": "STYLEREF 제목 참조",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-545",
+      "title": "LISTNUM 번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-546",
+      "title": "NUMWORDS 단어 수",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-547",
+      "title": "NUMCHARS 문자 수",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-548",
+      "title": "QUOTE 텍스트",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-549",
+      "title": "HYPERLINK 필드",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-550",
+      "title": "FORMULA 표 계산",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

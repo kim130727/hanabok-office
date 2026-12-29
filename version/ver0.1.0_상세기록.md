@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-29 진행 현황 (postech · DOCX-541~550 계산 및 자동 필드)
+
+- **완료** — 삽입 → 필드 → [계산·자동](../docs/하나복오피스_DOCX_계산_및_자동_필드.md)에서 사용자 속성, IF, SEQ 재시작, STYLEREF, LISTNUM, NUMWORDS, NUMCHARS, QUOTE, HYPERLINK 및 표 수식을 지원한다. 문서 정보 필드와 읽기·사본 저장 코드를 공유하고 표 계산과 본문 통계는 기존 계산기를 사용한다.
+- **검증** — 타입 검사, npm test 대상 264건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 628건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,410/3,000개(47%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 계산 및 자동 필드, 문서 정보 필드와 상호 참조 총 18건 통과. 키보드 선택과 취소, 비교 결과 전환, 통계 필드 사본 재열기와 갱신, 링크 제한, 일반 셀 덮어쓰기와 순환 참조 차단, 표 수식 및 결과 저장을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-auto-fields.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-auto-fields-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-auto-fields.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-auto-fields-narrow.png)
+- **제한과 미확인** — IF는 직접 입력한 값, LISTNUM은 NumberDefault 첫 단계, 표 계산은 SUM·AVERAGE가 대상이다. 통계는 편집기 본문 집계 기준이다. 실제 Word에서의 필드 재계산과 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-551~560 자동 목차 심화.
+
 ## 2026-12-29 진행 현황 (postech · DOCX-531~540 문서 정보 필드)
 
 - **완료** — 삽입 → 필드 → [문서 정보](../docs/하나복오피스_DOCX_문서_정보_필드.md)에서 필드 10종을 삽입하거나 지원하는 단순·복합 필드의 기존 결과를 갱신한다. 속성 원본과 사용자의 속성 편집 내용을 기준으로 미리보기를 계산해 편집기가 임시 사본에 기록하는 변경 시각을 구분한다. 파일 경로 포함 옵션의 노출 가능성을 안내한다.

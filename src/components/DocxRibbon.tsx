@@ -1,3 +1,4 @@
+import {autoFields,autoKinds,type AutoKind} from "../adapters/office/docxAutoFields";
 import {fields as infoFields,kinds as infoKinds,type Kind as InfoKind} from "../adapters/office/docxInfoFields";
 import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
 import {actions as structureNames,commands as structureCommands,type Action as StructureAction} from "../adapters/office/docxStructure";
@@ -16,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onAutoField?: (kind:AutoKind)=>void;
   onInfoField?: (kind:InfoKind)=>void;
   onReferences?: ()=>void;
   onArrange?: ()=>void;
@@ -40,7 +42,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -107,6 +109,14 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
                 onClick={()=>onInfoField(kind)}>{infoFields[kind][0]} · {kind}</button>)}
             </RibbonMenu>
           </div>
+          {onAutoField&&<div className="hb-split">
+            <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+              onClick={()=>onAutoField("IF")}><FileText/>계산·자동</button>
+            <RibbonMenu label="계산 및 자동 필드 목록" className="hb-arrow" disabled={locked}>
+              {autoKinds.map(kind=><button key={kind} type="button" data-command={autoFields[kind][1]}
+                onClick={()=>onAutoField(kind)}>{autoFields[kind][0]} · {kind}</button>)}
+            </RibbonMenu>
+          </div>}
         </Group>}
         {onHeaders && <Group title="머리글">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.391"
