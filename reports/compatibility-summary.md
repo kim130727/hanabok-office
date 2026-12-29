@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 748건
-- **기능 구현률 (참고 지표)**: 51% (1530 / 3000)
+- **상세 계약(Contract) 작성 수**: 758건
+- **기능 구현률 (참고 지표)**: 51.3% (1540 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1380 | 46.0% |
-| `adapter` | 1120 | 37.3% |
+| `unknown` | 1370 | 45.7% |
+| `adapter` | 1130 | 37.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1380 | 46.0% |
+| `proposed` | 1370 | 45.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 610 | 20.3% |
+| `unit-tested` | 620 | 20.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -705,6 +705,16 @@
 | `DOCX-668` | 표 다음 빈 문단 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-669` | 구역 끝 페이지 계산 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-670` | 빈 마지막 페이지 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-671` | 문서 언어 지정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-672` | 선택 텍스트 언어 지정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-673` | 맞춤법 검사 제외 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-674` | 사용자 사전 추가 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-675` | 사용자 사전 제거 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-676` | 맞춤법 무시 1회 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-677` | 맞춤법 모두 무시 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-678` | 자동 고침 예외 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-679` | 스마트 따옴표 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-680` | 대문자 자동 고침 설정 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

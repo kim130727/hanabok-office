@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 748,
-  "implementationRate": 51,
+  "contractCount": 758,
+  "implementationRate": 51.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1530,
+    "implemented": 1540,
     "roundtripTested": 920,
-    "unitTested": 610,
+    "unitTested": 620,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1120,
+    "adapter": 1130,
     "extend-engine": 20,
-    "unknown": 1380,
+    "unknown": 1370,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 610,
-    "proposed": 1380,
+    "unit-tested": 620,
+    "proposed": 1370,
     "unsupported": 30,
     "specified": 10
   },
@@ -5343,6 +5343,86 @@
     {
       "id": "DOCX-670",
       "title": "빈 마지막 페이지 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-671",
+      "title": "문서 언어 지정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-672",
+      "title": "선택 텍스트 언어 지정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-673",
+      "title": "맞춤법 검사 제외",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-674",
+      "title": "사용자 사전 추가",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-675",
+      "title": "사용자 사전 제거",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-676",
+      "title": "맞춤법 무시 1회",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-677",
+      "title": "맞춤법 모두 무시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-678",
+      "title": "자동 고침 예외",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-679",
+      "title": "스마트 따옴표 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-680",
+      "title": "대문자 자동 고침 설정",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

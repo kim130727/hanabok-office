@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onLanguage?: ()=>void;
   onMath?: ()=>void;
   onProtection?: ()=>void;
   onMailMerge?: ()=>void;
@@ -51,7 +52,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -181,6 +182,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
           onClick={onControls}><PanelRight/>콘텐츠 컨트롤</button>
       </Group>;
       case "review": return <>
+        {onLanguage&&<Group title="언어">
+          <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked} data-command="docx.671"
+            onClick={onLanguage}><PanelRight/>언어 검사</button>
+        </Group>}
         <Group title="메모"><div className="hb-row">
           {key("commentsSidebar",MessageSquare)}
           {onComments&&<button type="button" className="hb-key" disabled={busy} aria-haspopup="dialog"

@@ -14,7 +14,7 @@ type Files=Record<string,Uint8Array>;
 export function addSettings(files:Files) {
   return addWordPart(files,"settings");
 }
-export function addWordPart(files:Files,kind:"settings"|"comments"|"glossaryDocument") {
+export function addWordPart(files:Files,kind:"settings"|"styles"|"comments"|"glossaryDocument") {
   const glossary=kind==="glossaryDocument";
   const target=glossary?"glossary/document.xml":kind+".xml";
   const path="word/"+target;
@@ -29,7 +29,7 @@ export function addWordPart(files:Files,kind:"settings"|"comments"|"glossaryDocu
   if (links.some(e=>e.getAttribute("Type")===relType) ||
       Array.from(types.documentElement.children).some(e=>e.getAttribute("PartName")==="/"+path))
     throw Error("기존 문서 구성 요소 연결을 확인하세요.");
-  const prefix=glossary?"rIdGlossary":kind==="settings"?"rIdSettings":"rIdComments";
+  const prefix=kind==="styles"?"rIdStyles":glossary?"rIdGlossary":kind==="settings"?"rIdSettings":"rIdComments";
   let i=1;
   while (links.some(e=>e.getAttribute("Id")===prefix+i)) i++;
   const rel=rels.createElementNS(relNs,"Relationship");
