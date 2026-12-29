@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 758,
-  "implementationRate": 51.3,
+  "contractCount": 768,
+  "implementationRate": 51.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1540,
+    "implemented": 1550,
     "roundtripTested": 920,
-    "unitTested": 620,
+    "unitTested": 630,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1130,
+    "adapter": 1140,
     "extend-engine": 20,
-    "unknown": 1370,
+    "unknown": 1360,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 620,
-    "proposed": 1370,
+    "unit-tested": 630,
+    "proposed": 1360,
     "unsupported": 30,
     "specified": 10
   },
@@ -5423,6 +5423,86 @@
     {
       "id": "DOCX-680",
       "title": "대문자 자동 고침 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-681",
+      "title": "대소문자 구분 찾기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-682",
+      "title": "단어 전체 일치 찾기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-683",
+      "title": "와일드카드 찾기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-684",
+      "title": "문단 기호 찾기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-685",
+      "title": "탭 문자 찾기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-686",
+      "title": "서식 조건 찾기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-687",
+      "title": "선택 영역 바꾸기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-688",
+      "title": "모두 바꾸기 개수",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-689",
+      "title": "머리글 찾기 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-690",
+      "title": "각주 찾기 선택",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

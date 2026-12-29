@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 758건
-- **기능 구현률 (참고 지표)**: 51.3% (1540 / 3000)
+- **상세 계약(Contract) 작성 수**: 768건
+- **기능 구현률 (참고 지표)**: 51.7% (1550 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1370 | 45.7% |
-| `adapter` | 1130 | 37.7% |
+| `unknown` | 1360 | 45.3% |
+| `adapter` | 1140 | 38.0% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1370 | 45.7% |
+| `proposed` | 1360 | 45.3% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 620 | 20.7% |
+| `unit-tested` | 630 | 21.0% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -715,6 +715,16 @@
 | `DOCX-678` | 자동 고침 예외 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-679` | 스마트 따옴표 설정 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-680` | 대문자 자동 고침 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-681` | 대소문자 구분 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-682` | 단어 전체 일치 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-683` | 와일드카드 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-684` | 문단 기호 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-685` | 탭 문자 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-686` | 서식 조건 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-687` | 선택 영역 바꾸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-688` | 모두 바꾸기 개수 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-689` | 머리글 찾기 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-690` | 각주 찾기 선택 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

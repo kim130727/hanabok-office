@@ -127,6 +127,7 @@ export interface OfficeRibbonProps {
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
   copyRestricted?: boolean;
+  onAdvancedFind?: ()=>void;
   onLanguage?: ()=>void;
   onMath?: ()=>void;
   onProtection?: ()=>void;
@@ -350,7 +351,7 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
-  copyRestricted, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
+  copyRestricted, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
   pictureHit,
   onTableData,
   onTableStyle,
@@ -588,7 +589,7 @@ export function OfficeRibbon({
     <PptxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
-    <HomeRibbon key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
+    <HomeRibbon onAdvancedFind={onAdvancedFind} key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
       locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} onStyles={onStyles} />
   ) : (
     <div className="hb-home">

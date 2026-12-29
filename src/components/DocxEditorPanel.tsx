@@ -1,3 +1,5 @@
+import {DocxFindPane} from "./DocxFindPane";
+import {findSource,type FindSource} from "../adapters/office/docxFindXml";
 import {DocxLanguagePane} from "./DocxLanguagePane";
 import {languageSource,type LanguageSource} from "../adapters/office/docxLanguageXml";
 import type {Preferences} from "../adapters/office/docxLanguage";
@@ -302,6 +304,8 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [find,setFind]=useState<FindSource|null>(null);
+  useEffect(()=>setFind(null),[docBytes,canEdit]);
   const [language,setLanguage]=useState<LanguageSource|null>(null);
   const languageScope=useContext(OfficeCacheScope)||workspaceApi.recoveryScope;
   const localLanguage=useRef<Preferences|null>(null);
@@ -316,17 +320,25 @@ export default function DocxEditorPanel({
   useEffect(()=>setComments(null),[docBytes,canComment]);
   const [revisions,setRevisions]=useState<RevisionSource|null>(null);
   useEffect(()=>setRevisions(null),[docBytes,canEdit]);
-  async function openReview(kind:"language"|"math"|"protection"|"revisions"|"comments"|"controls"|"mail") {
+  async function openReview(kind:"find"|"language"|"math"|"protection"|"revisions"|"comments"|"controls"|"mail") {
     const api=editorApiRef.current;
     if (!api||!docBytes||saving) return;
     try {
       // Keep the original markup, including revision types the editor cannot generate.
-      const selection=!guarded&&(kind==="comments"||kind==="controls"||kind==="language"||kind==="math")?await api.readSelectionInfo():null;
+      const selection=!guarded&&(kind==="comments"||kind==="controls"||kind==="find"||kind==="language"||kind==="math")?await api.readSelectionInfo():null;
       if (api!==editorApiRef.current) return;
       const live=!guarded&&(dirty||savedVersion.current!==null);
-      const model=live||kind==="controls"||kind==="mail"||kind==="language"||kind==="math"?await properties.load():null;
+      const model=live||kind==="controls"||kind==="mail"||kind==="find"||kind==="language"||kind==="math"?await properties.load():null;
       const bytes=live?await serialize():docBytes;
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
+      if (kind==="find") {
+        if (model&&canEdit) {
+          const data=new Uint8Array(bytes);
+          // Preview pending header edits. The shared copy path will write them exactly once.
+          setFind(findSource(data,model,selection,stories.changes.size?applyStoryFields(data,stories.changes):undefined));
+        }
+        return;
+      }
       if (kind==="language") {
         if (model&&canEdit) setLanguage(languageSource(new Uint8Array(bytes),model,selection));
         return;
@@ -772,6 +784,8 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {find&&canEdit&&<DocxFindPane source={find}
+        close={()=>setFind(null)} save={bytes=>{setFind(null);void write("copy",bytes);}}/>}
       {language&&canEdit&&<DocxLanguagePane source={language} scope={languageScope} memory={localLanguage}
         close={()=>setLanguage(null)} save={bytes=>{setLanguage(null);void write("copy",bytes);}}/>}
       {math&&canEdit&&<DocxMathGallery source={math} close={()=>{
@@ -976,6 +990,7 @@ export default function DocxEditorPanel({
           }
         }}
         copyRestricted={guarded}
+        onAdvancedFind={()=>openReview("find")}
         onLanguage={()=>openReview("language")}
         onMath={()=>openReview("math")}
         onProtection={()=>openReview("protection")}
