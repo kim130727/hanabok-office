@@ -36,7 +36,26 @@ export const trigFunctions=[
   {id:"xlsx.429",name:"CSC",description:"라디안으로 입력한 각도의 코시컨트를 구합니다.",arity:"radians",example:"1"},
   {id:"xlsx.430",name:"COTH",description:"쌍곡코탄젠트를 구합니다.",arity:"one",example:"1"},
 ] as const;
-const functions=[...integerFunctions,...roundingFunctions,...trigFunctions];
+export const hyperbolicFunctions=[
+  {id:"xlsx.431",name:"SINH",description:"쌍곡사인을 구합니다.",arity:"one",example:"1"},
+  {id:"xlsx.432",name:"COSH",description:"쌍곡코사인을 구합니다.",arity:"one",example:"1"},
+  {id:"xlsx.433",name:"TANH",description:"쌍곡탄젠트를 구합니다.",arity:"one",example:"1"},
+  {id:"xlsx.434",name:"ASINH",description:"역쌍곡사인을 구합니다.",arity:"one",example:"2"},
+  {id:"xlsx.435",name:"ACOSH",description:"1 이상인 수의 역쌍곡코사인을 구합니다.",arity:"one",example:"2"},
+  {id:"xlsx.436",name:"ATANH",description:"역쌍곡탄젠트를 구합니다.",arity:"one",example:"0.5"},
+  {id:"xlsx.437",name:"ACOTH",description:"절댓값이 1보다 큰 수의 역쌍곡코탄젠트를 구합니다.",arity:"one",example:"2"},
+  {id:"xlsx.438",name:"SECH",description:"쌍곡코사인의 역수를 구합니다.",arity:"one",example:"1"},
+  {id:"xlsx.439",name:"CSCH",description:"쌍곡사인의 역수를 구합니다. 0이면 #DIV/0!을 반환합니다.",arity:"one",example:"1"},
+] as const;
+const functions=[...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+
+// XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
+export function atanhBoundary(raw:string) {
+  const x=Number(raw.trim());
+  if (Number.isFinite(x)&&Math.abs(x)>=1)
+    return "이 값은 계산 범위를 벗어나 #NUM!을 반환합니다.";
+  return "−1보다 크고 1보다 작은 수를 입력하세요. 양 끝값은 제외합니다.";
+}
 export type Entry=typeof functions[number];
 export const argumentHelp={
   positive:"양수 또는 셀 1개",unit:"−1 이상 1 이하의 수 또는 셀 1개",
@@ -99,6 +118,22 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
   const [n,k]=args;
   const x=Number(n),y=Number(k);
+  // Keep the original call for ordinary literals. References must follow later edits.
+  // Excel overflows exp(|x|) for SINH/COSH and x² for ASINH/ACOSH.
+  const magnitude=Math.abs(x);
+  if ((name==="SINH"||name==="COSH")&&!(magnitude<=709.782712893384))
+    return `IF(ABS(${n})>709.782712893384,SQRT(-1),${direct})`;
+  if ((name==="SECH"||name==="CSCH")&&!(magnitude<2**27))
+    return `IF(ABS(${n})>=134217728,0,${direct})`;
+  // Reproduce Excel's logarithmic forms near zero and one, where cancellation
+  // changes the last digits. The normal branch still uses the native function.
+  if (name==="ASINH"&&!(magnitude>=0.001&&magnitude<=1e154))
+    return `IF(OR(ABS(${n})<0.001,ABS(${n})>1E+154),SIGN(${n})*LN(ABS(${n})+SQRT(${n}*${n}+1)),${direct})`;
+  if (name==="ACOSH"&&!(x<1||(x>=1.001&&x<=1e154)))
+    return `IF(AND(${n}+0>=1,OR(${n}+0<1.001,${n}+0>1E+154)),LN(${n}+SQRT(${n}*${n}-1)),${direct})`;
+  // Use odd symmetry to avoid loss of precision near -1.
+  if (name==="ATANH"&&!(x>=0))
+    return `IF(${n}+0<0,-ATANH(ABS(${n})),${direct})`;
   // Excel 16.0.20729 returns ±1 where the engine rejects |x| >= 2^27.
   // At this magnitude coth(x) rounds to sign(x) in double precision.
   if (name==="COTH"&&!(Math.abs(x)<2**27))

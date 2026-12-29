@@ -1,7 +1,7 @@
 import {strToU8,zipSync} from "fflate";
 import {readZipEntries} from "./ooxmlPackage.js";
 
-// WASM writes very large results as hundreds of decimal digits. Excel may
+// WASM writes very large or tiny results as hundreds of decimal digits. Excel may
 // reject the sheet before recalculating it. Only shorten numeric formula caches.
 export function normalizeXlsxFormulaCaches(bytes) {
   const zip=readZipEntries(bytes);
@@ -12,8 +12,8 @@ export function normalizeXlsxFormulaCaches(bytes) {
     const data=zip.readEntryBytes(name);
     if (!data || data[0]===0xff || data[0]===0xfe) continue;
     const xml=decoder.decode(data);
-    if (!/<v>-?\d{250}/.test(xml)) continue;
-    const fixed=xml.replace(/(<c\b([^>]*)>\s*<f\b[^>]*>[^<]*<\/f>\s*<v>)(-?\d{250,})(?=<\/v>)/g,
+    if (!/<v>-?(?:0\.)?\d{250}/.test(xml)) continue;
+    const fixed=xml.replace(/(<c\b([^>]*)>\s*<f\b[^>]*>[^<]*<\/f>\s*<v>)(-?(?:0\.)?\d{250,})(?=<\/v>)/g,
       (match,prefix,attrs,value)=>{
         const type=/\st\s*=\s*["']([^"']*)["']/.exec(attrs)?.[1];
         const number=Number(value);

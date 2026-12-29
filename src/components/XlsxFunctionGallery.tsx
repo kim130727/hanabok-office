@@ -1,10 +1,10 @@
 import {useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,type Entry,mathFormula,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,atanhBoundary,type Entry,mathFormula,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
-  {title:"삼각·로그",items:trigFunctions}];
+  {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({dest,close,apply}:{
   dest:Destination;close:()=>void;apply:(entry:Entry,args:string,replace:boolean)=>Promise<string>;
@@ -42,7 +42,7 @@ export function XlsxFunctionGallery({dest,close,apply}:{
         <p className="break-all">결과 셀 <strong className="ml-1 text-emerald-900">{dest.name} · {address}</strong></p>
         <div role="group" aria-label="함수 종류" className="flex gap-1 rounded-lg bg-slate-100 p-1">
           {groups.map(g=><button type="button" key={g.title} aria-pressed={group===g} disabled={busy||!!result}
-            className={"flex-1 rounded-md py-1.5 font-semibold "+(group===g?"bg-white text-emerald-900 shadow-sm":"text-slate-600")}
+            className={"flex-1 rounded-md py-1.5 text-xs font-semibold sm:text-sm "+(group===g?"bg-white text-emerald-900 shadow-sm":"text-slate-600")}
             onClick={()=>{if (group!==g) select(g.items[0]);}}>{g.title}</button>)}
         </div>
         <div role="group" aria-label={group.title+" 함수"} className="grid grid-cols-2 gap-1.5">
@@ -54,13 +54,18 @@ export function XlsxFunctionGallery({dest,close,apply}:{
               const step=({ArrowRight:1,ArrowLeft:-1,ArrowUp:-2,ArrowDown:2} as Record<string,number>)[e.key];
               if (!step) return;
               e.preventDefault();
-              const next=(i+step+group.items.length)%group.items.length;
+              const count=group.items.length;
+              // Wrap vertical navigation within the current column even with an odd last row.
+              const columnSize=Math.ceil((count-i%2)/2)*2;
+              const span=Math.abs(step)===2?columnSize:count;
+              const next=(i+step+span)%span;
               e.currentTarget.parentElement!.querySelectorAll("button")[next].focus();
               select(group.items[next]);
             }}>{item.name}</button>)}
         </div>
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
+          {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
           <label className="block text-xs text-slate-600">인수 · {argumentHelp[entry.arity]}
             <input aria-label="함수 인수" autoComplete="off" spellCheck={false} disabled={busy||!!result}

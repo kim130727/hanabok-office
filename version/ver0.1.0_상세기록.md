@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-431~440 쌍곡선 함수)
+
+- **개발** — [쌍곡선 함수](../docs/하나복오피스_XLSX_쌍곡선_함수.md) 9종을 수학 함수 갤러리에 연결하고 ATANH에서 양 끝값과 범위 밖의 숫자를 입력할 때 #NUM! 안내를 표시한다. 마지막 줄의 버튼이 하나일 때도 위아래 방향키로 같은 열을 순환한다.
+- **계산과 저장** — 독립된 Excel 16.0 빌드 20729에서 원식과 갤러리 수식 201쌍을 재계산했다. 갤러리의 Rust·WASM 계산과 저장 후 재열기에서 숫자 132건과 오류 69건이 일치했다. −1 부근의 ATANH와 큰 입력에서의 지수·제곱 계산 등을 보정했다. SECH(709), CSCH(-709)처럼 소수점 아래 수백 자리가 이어지는 수식 결과를 지수 표기로 저장해 Excel의 파일 열기 오류를 해결했다.
+- **검증** — 타입 검사, npm test 대상 364건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 818건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,600/3,000개(53.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 12건 통과. 키보드 이동, 선택, 360px 폭, ATANH 경계 안내, 오류 입력과 작은 값의 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-hyperbolic.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-hyperbolic-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-hyperbolic.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-hyperbolic-narrow.png)
+- **제한과 미확인** — 기존 문서와 수식 입력줄의 원식은 바꾸지 않아 경계값에서 차이가 남을 수 있다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 글꼴 경로를 실행 시점에 해석한다는 빌드 경고가 남았다.
+- **다음** — XLSX-441~450 난수·행렬 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-421~430 삼각·로그 함수)
 
 - **개발** — [삼각·로그 함수](../docs/하나복오피스_XLSX_삼각과_로그_함수.md) 10종을 기존 수학 함수 갤러리에 연결했다. 같은 시트의 숫자와 개별 셀, ATAN2의 x·y 순서와 인수 개수, 라디안 단위 및 범위를 안내한다. 선택한 셀의 수식과 결과를 Rust·WASM 엔진에서 계산하고 저장한다.

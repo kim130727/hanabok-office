@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 808,
-  "implementationRate": 53,
+  "contractCount": 818,
+  "implementationRate": 53.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1590,
-    "roundtripTested": 950,
+    "implemented": 1600,
+    "roundtripTested": 960,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 450,
+    "native": 460,
     "adapter": 1150,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1320,
+    "unknown": 1310,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 950,
+    "roundtrip-tested": 960,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1320,
+    "proposed": 1310,
     "specified": 10
   },
   "contracts": [
@@ -6504,6 +6504,86 @@
       "id": "XLSX-430",
       "title": "COTH",
       "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-431",
+      "title": "SINH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-432",
+      "title": "COSH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-433",
+      "title": "TANH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-434",
+      "title": "ASINH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-435",
+      "title": "ACOSH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-436",
+      "title": "ATANH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-437",
+      "title": "ACOTH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-438",
+      "title": "SECH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-439",
+      "title": "CSCH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-440",
+      "title": "ATANH 경계 정의역",
+      "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",
       "verified": false

@@ -1,10 +1,10 @@
-param([Parameter(Mandatory)][ValidateSet("rounding","trig")][string]$Group)
+param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic")][string]$Group)
 $ErrorActionPreference="Stop"
 # Use only the synthetic local workbook created immediately below.
 if ((Resolve-Path "$PSScriptRoot/../..").Path -ne $PWD.Path) {throw "Run from the project root"}
 node "verification/office-oracle/xlsx-$Group-cases.mjs"
 if ($LASTEXITCODE) {throw "Fixture creation failed"}
-$id=if ($Group -eq "trig") {421} else {411}
+$id=@{rounding=411;trig=421;hyperbolic=431}[$Group]
 $prefix=Join-Path $PWD "node_modules\.cache\hanabok-xlsx-$id"
 $baseline=(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases
 $differences=0
