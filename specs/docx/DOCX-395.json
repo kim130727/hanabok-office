@@ -1,0 +1,81 @@
+{
+  "id": "DOCX-395",
+  "title": "머리글 링크 변경",
+  "scope": "삽입 탭에서 구역과 쪽 유형을 선택해 머리글·바닥글을 편집하고 DOCX 사본 저장",
+  "out_of_scope": [
+    "중첩 필드 편집",
+    "기존 데이터 완전 삭제",
+    "기준 Word 렌더링 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.headerreference",
+      "clause": "ECMA-376 Part 1 §17.10 Headers and Footers",
+      "qnames": [
+        "w:headerReference",
+        "w:hyperlink"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "word/header1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "여러 구역에 걸친 본문"
+  },
+  "require": [
+    "보호되지 않은 DOCX"
+  ],
+  "behavior": [
+    "머리글 웹 링크를 변경하거나 이전 구역과의 연결을 편집한다"
+  ],
+  "ensure": [
+    "본문 텍스트와 지정 범위 밖 구역 및 각주 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "머리글·바닥글 관계, 대상 XML과 이미지 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-391~400"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxHeaderFooter.ts",
+      "src/adapters/office/docxHeaderXml.ts",
+      "src/adapters/office/docxHeaderContent.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/components/DocxHeaderDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/headers.test.mjs",
+      "verification/docx/headers.spec.mjs"
+    ]
+  }
+}

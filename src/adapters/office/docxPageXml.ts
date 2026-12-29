@@ -33,6 +33,10 @@ function ensure(parent:Element,name:string,order=sectionOrder) {
   return parent.insertBefore(parent.ownerDocument.createElementNS(W,"w:"+name),next??null);
 }
 
+export function ensureEvenAndOdd(settings:Element) {
+  return ensure(settings,"evenAndOddHeaders",settingsOrder);
+}
+
 export function ensureSectionProperty(section:Element,name:string) {
   return ensure(section,name);
 }

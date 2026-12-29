@@ -1,3 +1,5 @@
+import {DocxHeaderDialog} from "./DocxHeaderDialog";
+import {headerSource,type HeaderSource} from "../adapters/office/docxHeaderXml";
 import {DocxSectionDialog} from "./DocxSectionDialog";
 import {sectionSource,type SectionSource} from "../adapters/office/docxSectionXml";
 import {DocxLineDialog} from "./DocxLineDialog";
@@ -230,6 +232,8 @@ export default function DocxEditorPanel({
 
   const [sections,setSections]=useState<SectionSource|null>(null);
   useEffect(()=>setSections(null),[docBytes,canEdit]);
+  const [headers,setHeaders]=useState<HeaderSource|null>(null);
+  useEffect(()=>setHeaders(null),[docBytes,canEdit]);
   const [lines,setLines]=useState<{source:LineSource;layout:Frames}|null>(null);
   useEffect(()=>setLines(null),[docBytes,canEdit]);
   const [pageSettings,setPageSettings]=useState<PageSource|null>(null);
@@ -471,6 +475,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {headers && canEdit && <DocxHeaderDialog source={headers} close={()=>{
+        setHeaders(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setHeaders(null); void write("copy",bytes);}} />}
       {lines && canEdit && <DocxLineDialog {...lines} title={doc.title} close={()=>{
         setLines(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -482,6 +490,14 @@ export default function DocxEditorPanel({
           try {
             const bytes=await serialize();
             if (bytes && api===editorApiRef.current) setSections(sectionSource(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
+        onHeaders={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving) return;
+          try {
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current) setHeaders(headerSource(new Uint8Array(bytes),stories.changes));
           } catch (error) { reportError(error); }
         }}
         onLineNumbers={async ()=>{

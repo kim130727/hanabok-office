@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 468,
-  "implementationRate": 41.7,
+  "contractCount": 478,
+  "implementationRate": 42,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1250,
+    "implemented": 1260,
     "roundtripTested": 920,
-    "unitTested": 330,
+    "unitTested": 340,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 840,
+    "adapter": 850,
     "extend-engine": 20,
-    "unknown": 1660,
+    "unknown": 1650,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 330,
-    "proposed": 1660,
+    "unit-tested": 340,
+    "proposed": 1650,
     "unsupported": 30,
     "specified": 10
   },
@@ -3103,6 +3103,86 @@
     {
       "id": "DOCX-390",
       "title": "구역 재배치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-391",
+      "title": "머리글 이미지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-392",
+      "title": "바닥글 표",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-393",
+      "title": "머리글 필드",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-394",
+      "title": "바닥글 탭 배치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-395",
+      "title": "머리글 링크 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-396",
+      "title": "바닥글 링크 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-397",
+      "title": "첫 쪽 번호 숨김",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-398",
+      "title": "홀수 머리글 이미지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-399",
+      "title": "짝수 바닥글 문구",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-400",
+      "title": "구역별 머리글 제거",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

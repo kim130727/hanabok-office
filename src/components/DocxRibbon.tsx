@@ -11,6 +11,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 interface Props {
   tab: string;
   onSections?: ()=>void;
+  onHeaders?: ()=>void;
   onLineNumbers?: ()=>void;
   onPageLayout?: ()=>void;
   onDirection?: () => void;
@@ -21,7 +22,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -62,6 +63,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         <Group title="링크·참조"><div className="hb-row">
           {key("insertLink",Link2)}{key("insertTOC",ListTree)}
         </div></Group>
+        {onHeaders && <Group title="머리글">
+          <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.391"
+            onClick={onHeaders}><Settings2/>머리글·바닥글</button>
+        </Group>}
         <Group title="검토">{key("commentsSidebar",MessageSquare)}</Group>
       </>;
       case "design": return <>
