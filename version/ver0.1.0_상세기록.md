@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-461~470 문자 분리 함수)
+
+- **개발** — 수식 탭의 함수 모음에 [문자 분리](../docs/하나복오피스_XLSX_문자_분리_함수.md)를 추가했다. TEXTBEFORE, TEXTAFTER, TEXTSPLIT, ARRAYTOTEXT, VALUETOTEXT, ASC, DBCS, UPPER·LOWER, JIS, FINDB를 연결했다. TEXTSPLIT은 최대 32×32 범위를 미리 보여 주고, 참조 겹침·시트 경계·기존 내용을 검사한 뒤 셀별 수식을 한 번에 기록한다.
+- **계산과 저장** — 한국어 Excel 16.0 빌드 20729와 Rust·WASM에서 호환 수식 137건이 기대값과 일치했다. Excel 원식이 동작한 71건은 그 결과를 기준으로 삼았다. TEXTBEFORE, TEXTAFTER, TEXTSPLIT, JIS 원식 66건은 #NAME?을 반환해 명세 예제와 DBCS로 기대값을 정했다. 문자열 분리, 누락 인수, 끝 일치, 빈값, 채움, 한글 바이트 위치와 원본 셀 변경 후 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 375건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 848건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,630/3,000개(54.3%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 키보드 선택, 셀 참조 미리보기, 360px 폭, 네 셀의 분리 결과와 수식 저장·재열기 등 총 18건을 통과했다. [웹](../verification/ribbon-snapshots/demo/xlsx-split.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-split-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-split.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-split-narrow.png)
+- **제한과 미확인** — 분리 범위는 입력 시 고정된다. 문자 폭과 바이트 계산은 지역별 차이가 있을 수 있다. 원식 지원 Excel과 Windows 설치판은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-471~480 레거시 문자열·정규식 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-451~460 문자 변환 함수)
 
 - **개발** — 기존 수식 탭의 수학 함수를 함수 모음으로 바꾸고 [문자 변환](../docs/하나복오피스_XLSX_문자_변환_함수.md)에 CHAR, CODE, UNICHAR, UNICODE, T, NUMBERVALUE, DOLLAR, FIXED, BAHTTEXT, PHONETIC을 연결했다. 문자열 속 쉼표와 큰따옴표를 구분해 입력한다.

@@ -345,3 +345,39 @@ test("XLSX-451~460 문자 변환 선택, 구분자와 한글 코드 저장 및 �
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-461~470 분리 범위, 키보드 탐색, 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("문자 분리").press("Enter");
+  await expect(button("TEXTBEFORE")).toHaveAttribute("aria-pressed","true");
+  await button("TEXTBEFORE").press("ArrowDown");
+  await expect(button("TEXTSPLIT")).toBeFocused();
+  await args.fill('"가",,');
+  await expect(insert).toBeDisabled();
+  await args.fill('A1,"첫"');
+  await expect(pane).toContainText("D2:E2");
+  await args.fill('"가,나;다,라",",",";"');
+  await expect(pane).toContainText("D2:E3");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-split";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 가");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(["D2","E2","D3","E3"].map(a=>sheet.getCell(a).result)).toEqual(["가","나","다","라"]);
+  await load(bytes);
+  await open("E3");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =IFERROR(INDEX(TEXTSPLIT(");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

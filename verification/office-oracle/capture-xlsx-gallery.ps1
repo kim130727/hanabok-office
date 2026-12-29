@@ -1,10 +1,10 @@
-param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text")][string]$Group)
+param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split")][string]$Group)
 $ErrorActionPreference="Stop"
 # Use only the synthetic local workbook created immediately below.
 if ((Resolve-Path "$PSScriptRoot/../..").Path -ne $PWD.Path) {throw "Run from the project root"}
 node "verification/office-oracle/xlsx-$Group-cases.mjs"
 if ($LASTEXITCODE) {throw "Fixture creation failed"}
-$id=@{rounding=411;trig=421;hyperbolic=431;text=451}[$Group]
+$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461}[$Group]
 $prefix=Join-Path $PWD "node_modules\.cache\hanabok-xlsx-$id"
 $baseline=(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases
 $differences=0
@@ -29,13 +29,14 @@ try {
   $v=$cell.Value2
   if ($v -is [int]) {$v=$cell.Text}
   $original=$cases[$i].original
-  if ($cell.Formula -cne ('='+$original)) {throw "Unexpected formula $original"}
+  if ($cell.Formula.Replace("_xlfn.","") -cne ('='+$original)) {throw "Unexpected formula $original"}
   [void][Runtime.InteropServices.Marshal]::ReleaseComObject($cell)
   $cell=$sheet.Range('G'+($i+1))
   $gallery=$cell.Value2
   if ($gallery -is [int]) {$gallery=$cell.Text}
   $reference=$baseline[$i]
-  if ($original -cne $reference.formula -or !(Compare-Result $v $reference.excel) -or !(Compare-Result $v $gallery)) {
+  $native=if ($null -ne $reference.originalExcel) {$reference.originalExcel} else {$reference.excel}
+  if ($original -cne $reference.formula -or !(Compare-Result $v $native) -or !(Compare-Result $reference.excel $gallery)) {
     throw "Excel mismatch in $original (Excel $v, gallery $gallery, expected $($reference.excel))"
   }
   # Track known numerical differences separately. Never relax the comparison across the group.
@@ -43,7 +44,7 @@ try {
     if (!(Compare-Result $reference.wasm $cases[$i].result)) {throw "WASM baseline changed for $original"}
     $differences++
     Write-Output "Known difference $original Excel $v WASM $($cases[$i].result)" | Out-Host
-  } elseif (!(Compare-Result $v $cases[$i].result)) {
+  } elseif (!(Compare-Result $reference.excel $cases[$i].result)) {
     throw "Unexpected result in $original (Excel $v, gallery $gallery, WASM $($cases[$i].result))"
   }
   [void][Runtime.InteropServices.Marshal]::ReleaseComObject($cell)

@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 480,
+      "native": 490,
       "adapter": 1150,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1290,
+      "unknown": 1280,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 980,
+      "roundtrip-tested": 990,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1290,
+      "proposed": 1280,
       "specified": 10
     }
   },
@@ -5674,19 +5674,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "함수 모음에서 문자 분리·배열 텍스트·대소문자·전각·바이트 위치 처리. TEXTSPLIT은 고정 범위, JIS는 DBCS로 입력한다. 기준 Excel에서 일부 원식이 미지원이므로 호환 수식을 별도로 검증한다."
       },
       "featureCount": 10,
       "featureIds": [

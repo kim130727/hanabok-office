@@ -1,15 +1,15 @@
 import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
-import {useMemo,useRef,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
-  {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions}];
+  {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
-export function XlsxFunctionGallery({dest,bytes,close,apply}:{
-  dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
+export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
+  api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
 }) {
   const dialog=useRef<HTMLDialogElement>(null);
   useModalFocus(dialog);
@@ -26,10 +26,23 @@ export function XlsxFunctionGallery({dest,bytes,close,apply}:{
     try {return phoneticCells(bytes,dest.name);}
     catch {return null;}
   },[entry.name,bytes,dest.name]);
+  const ref=entry.arity==="split"?splitSource(args):null;
+  const [source,setSource]=useState<{ref:string;text?:string;error?:string}>();
+  useEffect(()=>{
+    if (!ref) return;
+    let active=true;
+    const timer=setTimeout(()=>{
+      readSplitSource(api,dest,ref).then(text=>{if (active) setSource({ref,text});})
+        .catch(e=>{if (active) setSource({ref,error:e.message});});
+    },150);
+    return ()=>{active=false;clearTimeout(timer);};
+  },[ref,api,dest]);
   let formula="",invalid="",range=address,first="";
   try {
     if (phonetics===null) throw Error("발음 정보를 읽을 수 없습니다.");
-    const plan=mathPlan(entry,args,address,phonetics);
+    if (ref&&source?.ref!==ref) throw Error("입력 셀을 확인하고 있습니다.");
+    if (ref&&source?.error) throw Error(source.error);
+    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined);
     formula=plan.formula;range=plan.range;first=plan.formulas[0][0];
   } catch(e) {invalid=(e as Error).message;}
   function select(item:Entry) {
@@ -51,13 +64,13 @@ export function XlsxFunctionGallery({dest,bytes,close,apply}:{
       </header>
       <div className="min-h-0 space-y-4 overflow-y-auto p-4">
         <p className="break-all">결과 셀 <strong className="ml-1 text-emerald-900">{dest.name} · {address}</strong></p>
-        <div role="group" aria-label="함수 종류" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1 sm:grid-cols-6">
+        <div role="group" aria-label="함수 종류" className="grid grid-cols-4 gap-1 rounded-lg bg-slate-100 p-1">
           {groups.map(g=><button type="button" key={g.title} aria-pressed={group===g} disabled={busy||!!result}
             className={"flex-1 rounded-md py-1.5 text-xs font-semibold sm:text-sm "+(group===g?"bg-white text-emerald-900 shadow-sm":"text-slate-600")}
             onClick={()=>{if (group!==g) select(g.items[0]);}}>{g.title}</button>)}
         </div>
         <div role="group" aria-label={group.title+" 함수"} className="grid grid-cols-2 gap-1.5">
-          {group.items.map((item,i)=><button key={item.id} type="button" data-command={item.id} data-initial-focus={i===0||undefined}
+          {group.items.map((item,i)=><button key={item.name} type="button" data-command={item.id} data-initial-focus={i===0||undefined}
             className={"rounded-md border px-1 py-2 text-left text-xs sm:px-2 sm:text-sm font-semibold "+(entry===item?
               "border-emerald-700 bg-emerald-50 text-emerald-900":"border-slate-200 hover:bg-slate-50")}
             aria-pressed={entry===item} disabled={busy||!!result} onClick={()=>select(item)}
@@ -77,6 +90,8 @@ export function XlsxFunctionGallery({dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
+          {entry.arity==="split"&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
+          {(entry.arity==="side"||entry.arity==="split")&&<p className="text-xs">일치 모드 1은 대소문자를 무시합니다. 선택 인수는 쉼표로 건너뛸 수 있습니다.</p>}
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
@@ -85,13 +100,13 @@ export function XlsxFunctionGallery({dest,bytes,close,apply}:{
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"
               value={args} onChange={e=>{change(e.target.value);fail("");}}/>
           </label>
-          <p className="text-xs leading-5 text-slate-500">{group.items===textFunctions?'문자열은 큰따옴표로 묶고 문자열 안의 큰따옴표는 두 번 입력하세요.':'예시를 수정하세요. 같은 시트의 셀 주소나 숫자를 쉼표로 구분합니다.'}</p></>}
+          <p className="text-xs leading-5 text-slate-500">{group.items===textFunctions||group.items===splitFunctions?'문자열은 큰따옴표로 묶고 문자열 안의 큰따옴표는 두 번 입력하세요.':'예시를 수정하세요. 같은 시트의 셀 주소나 숫자를 쉼표로 구분합니다.'}</p></>}
         </div>
         {!!formula&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
-        {!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {range!==address&&<div className="space-y-1 text-xs text-emerald-900">
+        {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
+        {(range!==address||entry.arity==="split"&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
           <p>결과 범위 <strong>{range}</strong> · 셀마다 수식을 넣습니다.</p>
-          <p className="break-all">첫 셀 수식 <code>={first}</code></p>
+          {entry.arity==="split"?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
           <p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>
         </div>}
         {dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">

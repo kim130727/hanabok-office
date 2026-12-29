@@ -245,7 +245,7 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
-      {gallery&&canEdit&&gallery.api===editorApiRef.current&&<XlsxFunctionGallery dest={gallery.dest} bytes={fileBytes}
+      {gallery&&canEdit&&gallery.api===editorApiRef.current&&<XlsxFunctionGallery api={gallery.api} dest={gallery.dest} bytes={fileBytes}
         close={()=>{setGallery(null);gallery.api.focus();}}
         apply={async(entry,args,replace,phonetics)=>{
           const {api,dest}=gallery;

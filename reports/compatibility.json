@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 838,
-  "implementationRate": 54,
+  "contractCount": 848,
+  "implementationRate": 54.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1620,
-    "roundtripTested": 980,
+    "implemented": 1630,
+    "roundtripTested": 990,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 480,
+    "native": 490,
     "adapter": 1150,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1290,
+    "unknown": 1280,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 980,
+    "roundtrip-tested": 990,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1290,
+    "proposed": 1280,
     "specified": 10
   },
   "contracts": [
@@ -6743,6 +6743,86 @@
     {
       "id": "XLSX-460",
       "title": "PHONETIC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-461",
+      "title": "TEXTBEFORE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-462",
+      "title": "TEXTAFTER",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-463",
+      "title": "TEXTSPLIT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-464",
+      "title": "ARRAYTOTEXT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-465",
+      "title": "VALUETOTEXT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-466",
+      "title": "ASC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-467",
+      "title": "DBCS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-468",
+      "title": "UPPER / LOWER",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-469",
+      "title": "JIS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-470",
+      "title": "FINDB",
       "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",

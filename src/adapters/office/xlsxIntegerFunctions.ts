@@ -71,7 +71,21 @@ export const textFunctions=[
   {id:"xlsx.459",name:"BAHTTEXT",description:"태국 바트 금액을 태국어로 적습니다.",arity:"one",example:"1234.56"},
   {id:"xlsx.460",name:"PHONETIC",description:"셀이나 범위의 발음 정보를 읽습니다.",arity:"reference",example:"A2"},
 ] as const;
-const functions=[...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+export const splitFunctions=[
+  {id:"xlsx.461",name:"TEXTBEFORE",description:"지정한 구분자 앞의 텍스트를 가져옵니다.",arity:"side",example:'"서울,부산,제주", ",", -1'},
+  {id:"xlsx.462",name:"TEXTAFTER",description:"지정한 구분자 뒤의 텍스트를 가져옵니다.",arity:"side",example:'"서울,부산,제주", ","'},
+  {id:"xlsx.463",name:"TEXTSPLIT",description:"구분자에 따라 텍스트를 여러 열과 행으로 나눕니다.",arity:"split",example:'"가,나;다,라", ",", ";"'},
+  {id:"xlsx.464",name:"ARRAYTOTEXT",description:"범위를 한 문자열로 바꿉니다. 형식 1은 행과 열을 구분합니다.",arity:"arrayText",example:"A2:B3, 1"},
+  {id:"xlsx.465",name:"VALUETOTEXT",description:"값을 텍스트로 변환합니다. 형식 1은 문자열에 큰따옴표를 붙입니다.",arity:"valueText",example:'"하나복", 1'},
+  {id:"xlsx.466",name:"ASC",description:"전각 문자를 반각 문자로 바꿉니다.",arity:"text",example:'"ＡＢＣ　１２３"'},
+  {id:"xlsx.467",name:"DBCS",description:"반각 문자를 전각 문자로 바꿉니다.",arity:"text",example:'"ABC 123"'},
+  {id:"xlsx.468",name:"UPPER",description:"문자열을 대문자로 변환합니다.",arity:"text",example:'"서울 Office"'},
+  {id:"xlsx.468",name:"LOWER",description:"문자열을 소문자로 변환합니다.",arity:"text",example:'"서울 Office"'},
+  {id:"xlsx.469",name:"JIS",description:"JIS 호환 이름으로 전각 변환을 요청합니다. DBCS로 저장합니다.",arity:"text",example:'"ABC 123"'},
+  {id:"xlsx.470",name:"FINDB",description:"첫 일치 위치를 바이트 단위로 구합니다. 첫 위치는 1입니다.",arity:"findBytes",example:'"글", "한글"'},
+] as const;
+
+const functions=[...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -82,6 +96,9 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  side:"텍스트, 구분자, 순번, 일치 모드, 끝 일치, 못 찾을 때 값",
+  split:"텍스트, 열 구분자, 행 구분자, 빈값 무시, 일치 모드, 채울 값",
+  arrayText:"범위, 형식(0 또는 1)",valueText:"값, 형식(0 또는 1)",findBytes:"찾을 텍스트, 대상, 시작 바이트(선택)",
   value:"값 또는 셀 1개",reference:"셀 또는 범위 1개",numberText:"문자열, 소수점(선택), 천 단위 구분자(선택)",
   currency:"금액, 소수 자릿수(기본 0)",fixed:"숫자, 자릿수(선택), 쉼표 생략 여부(선택)",
   none:"인수 없음",bounds:"하한, 상한",roman:"숫자와 선택 형식(0~4)",text:"큰따옴표로 묶은 문자열 또는 셀",
@@ -178,7 +195,7 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
 
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
-export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics) {
+export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string) {
   const dest=point(address);
   const parts=splitArguments(raw);
   const arity=entry.arity;
@@ -188,14 +205,17 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return scalarPlan("RAND()",address);
   }
   const [min,max]=arity==="many"?[1,255]:
+    arity==="side"||arity==="split"?[2,6]:arity==="findBytes"?[2,3]:
+    arity==="arrayText"||arity==="valueText"?[1,2]:
     arity==="numberText"||arity==="fixed"?[1,3]:
     arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
     ["one","positive","unit","radians","square","dimension","text","value","reference"].includes(arity)?[1,1]:[2,2];
-  if (parts.some(s=>!s)||parts.length<min||parts.length>max)
+  if (parts.some((s,i)=>!s&&!(arity==="side"&&i>=2||arity==="split"&&i>=1))||parts.length<min||parts.length>max)
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
-  const args=parts.map(part=>{
+  const args=parts.map((part,i)=>{
+    if (!part) return "";
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
@@ -206,7 +226,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"))
+    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (dest.row>=Math.min(a.row,b.row)&&dest.row<=Math.max(a.row,b.row)&&
@@ -214,6 +234,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       throw Error("결과 셀이 인수에 포함되어 순환 참조가 발생합니다.");
     return token;
   });
+  if (arity==="split") return splitPlan(args,address,sourceText);
   const formula=entry.name==="PHONETIC"&&phonetics?.size
     ?phoneticFormula(args[0],phonetics):compatibleFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
@@ -316,6 +337,19 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  if (name==="TEXTBEFORE"||name==="TEXTAFTER") return sideFormula(name==="TEXTBEFORE",args,direct);
+  if (name==="FINDB") return byteFormula(args,direct);
+  if (name==="JIS") return "DBCS("+n+")";
+  if (n.startsWith('"')) {
+    const s=literal(n);
+    if (name==="UPPER"&&s.includes("ß")) return 'IF(LENB("가")=2,'+direct+','+quoted(s.split("ß").map(t=>t.toUpperCase()).join("ß"))+')';
+    if (name==="LOWER"&&/[ẞİ]/.test(s)) return 'IF(LENB("가")=2,'+direct+','+quoted(s.replaceAll("İ","i").split("ẞ").map(t=>t.toLowerCase()).join("ẞ"))+')';
+    if ((name==="ASC"&&/[ァ-ヿ]/.test(s))||(name==="DBCS"&&/[｡-ﾟ]/.test(s))) {
+      const mapped=name==="ASC"?s.replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-65248)).replaceAll("　"," "):
+        s.replace(/[!-~]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+65248)).replaceAll(" ","　");
+      return 'IF(LENB("가")=2,'+direct+','+quoted(mapped)+')';
+    }
+  }
   if (name==="CODE"&&n.startsWith('"')) {
     const ch=Array.from(n.slice(1,-1).replaceAll('""','"'))[0];
     if (ch&&ch.codePointAt(0)!>=128)
@@ -370,7 +404,133 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   return direct;
 }
 
-type Api=Pick<XlsxAsyncEditorApi,"readCells"|"applyEdits">;
+
+const literal=(token:string)=>token.slice(1,-1).replaceAll('""','"');
+const quoted=(value:string)=>'"'+value.replaceAll('"','""')+'"';
+
+function flag(value:string) {
+  if (!value||value==="FALSE"||value==="0") return false;
+  if (value==="TRUE"||value==="1") return true;
+  throw Error("모드에는 0 또는 1, FALSE 또는 TRUE를 입력하세요.");
+}
+
+// The reference Excel build supports LET but not TEXTBEFORE / TEXTAFTER.
+// Keep references live, including a cell supplied as the missing-value argument.
+function sideFormula(before:boolean,args:string[],direct:string) {
+  const [text,sep,instance,mode,end,missing]=args;
+  const fold=flag(mode);
+  const edge=before?'IF(_n>0,_txt,"")':'IF(_n>0,"",_txt)';
+  const absent=missing||"NA()";
+  const fallback=flag(end)?'IF(ABS(_n)=_count+1,'+edge+','+absent+')':absent;
+  const found=before?"LEFT(_txt,_pos-1)":"MID(_txt,_pos+LEN(_del),LEN(_txt))";
+  const legacy='LET(_scan,'+(fold?"UPPER(_txt)":"_txt")+',_del,'+(fold?"UPPER(_sep)":"_sep")+
+    ',_count,(LEN(_scan)-LEN(SUBSTITUTE(_scan,_del,"")))/LEN(_del),'+
+    '_nth,IF(_n>0,_n,_count+1+_n),_pos,IFERROR(FIND(CHAR(1),SUBSTITUTE(_scan,_del,CHAR(1),_nth)),0),'+
+    'IF(_pos>0,IFERROR('+direct+','+found+'),'+fallback+'))';
+  return 'LET(_txt,'+text+'&"",_sep,'+sep+'&"",_n,TRUNC('+(instance||1)+'),'+
+    'IF(_n=0,VALUE("invalid"),IF(_txt="","",IF(ABS(_n)>LEN(_txt),VALUE("invalid"),'+
+    'IF(_sep="",'+(before?'IF(_n>0,"",_txt)':'IF(_n>0,_txt,"")')+','+legacy+')))))';
+}
+
+// Match spans in the normalized text, extract from the original. Mark the end of
+// each delimiter with CHAR(2) to keep positions stable for multi-character splits.
+function legacyToken(text:string,sep:string,index:number,ignore:boolean,fold:boolean) {
+  if (!sep) return text;
+  const scan=fold?"UPPER(_str)":"_str",del=fold?"UPPER(_sep)":"_sep";
+  return 'LET(_str,'+text+',_sep,'+sep+',_mark,CHAR(1)&REPT(CHAR(2),LEN(_sep)-1),'+
+    '_scan,SUBSTITUTE('+scan+','+del+',_mark),_p,SEQUENCE(LEN(_str)+1),'+
+    '_starts,FILTER(_p,(MID(_mark&_scan,_p,1)=CHAR(1))'+
+    (ignore?'*(_p<=LEN(_str))*(MID(_scan,_p,1)<>CHAR(1))':'')+'),'+
+    '_begin,INDEX(_starts,'+index+'),MID(_str,_begin,FIND(CHAR(1),_scan&CHAR(1),_begin)-_begin))';
+}
+
+function splitPlan(args:string[],address:string,sourceText?:string) {
+  const [input,col,row,ignoreArg,mode,padding]=args;
+  const ignore=flag(ignoreArg),fold=flag(mode);
+  const start=point(address);
+  const constant=input.startsWith('"');
+  if (!constant) point(input);
+  const text=constant?literal(input):sourceText;
+  if (text===undefined) throw Error("분리할 텍스트 셀을 확인하세요.");
+  if (text.length>4096||/[\x01\x02]/.test(text)) throw Error("제어 문자 없이 4096자까지 분리할 수 있습니다.");
+  if (!row&&!col) throw Error("열 또는 행 구분자가 필요합니다.");
+  function delimiter(token:string) {
+    if (!token) return;
+    if (!token.startsWith('"')||token==='""') throw Error("구분자는 큰따옴표로 묶은 문자열을 입력하세요.");
+    return new RegExp(literal(token).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),fold?"iu":"u");
+  }
+  const columns=delimiter(col),rows=delimiter(row);
+  const pieces=(s:string,re?:RegExp)=>{
+    const parts=re?s.split(re):[s];
+    return ignore?parts.filter(Boolean):parts;
+  };
+  const grid=pieces(text,rows).map(s=>pieces(s,columns));
+  const width=Math.max(0,...grid.map(r=>r.length));
+  if (!width) throw Error("분리할 값이 없습니다. 빈값 무시 옵션을 확인하세요.");
+  if (width>32||grid.length>32) throw Error("결과 범위는 32×32까지 지원합니다.");
+  const right=start.col+width-1,bottom=start.row+grid.length-1;
+  if (right>16384||bottom>1048576) throw Error("결과 범위가 시트를 벗어납니다.");
+  for (const token of [input,padding]) {
+    if (!token||!(/^\$?[A-Z]+\$?\d+$/.test(token))) continue;
+    const p=point(token);
+    if (p.col>=start.col&&p.col<=right&&p.row>=start.row&&p.row<=bottom)
+      throw Error("결과 범위가 입력 셀과 겹쳐 순환 참조가 발생합니다.");
+  }
+  const range=grid.length*width===1?address:address+":"+column(right)+bottom;
+  const formula="TEXTSPLIT("+args.join(",")+")";
+  const pad=padding||"NA()";
+  const formulas=grid.map((line,r)=>Array.from({length:width},(_,c)=>{
+    const token=legacyToken(legacyToken(input,row,r+1,ignore,fold),col,c+1,ignore,fold);
+    const fallback=constant?(line[c]===undefined?pad:quoted(line[c])):"IFERROR("+token+","+pad+")";
+    return "IFERROR(INDEX("+formula+","+(r+1)+","+(c+1)+"),"+fallback+")";
+  }));
+  return {formula,range,formulas};
+}
+
+export function splitSource(raw:string) {
+  try {
+    const ref=splitArguments(raw)[0].toUpperCase();
+    point(ref);
+    return ref.replaceAll("$","");
+  } catch {return null;}
+}
+
+export async function readSplitSource(api:Api,dest:Destination,a1:string) {
+  const result=await api.readCells({ranges:[{...dest.target,range:{kind:"a1",a1}}]});
+  if (!result.ok||result.version!==dest.version) throw Error("통합 문서가 변경되었습니다. 셀을 다시 선택하세요.");
+  const value=result.ranges[0].cells[0][0].value;
+  if (!("value" in value)||typeof value.value!=="string"||value.kind==="error") throw Error("분리할 텍스트가 있는 셀을 입력하세요.");
+  return value.value;
+}
+
+// FINDB uses double-byte positions in Korean Excel. Count the prefix in the
+// engine's single-byte mode, without copying referenced text into the formula.
+function byteFormula(args:string[],direct:string) {
+  const [needle,text,start]=args;
+  if (text.startsWith('"')&&!/[^\x00-\x7f]/.test(text)) return direct;
+  let result:string;
+  if (text.startsWith('"')&&needle.startsWith('"')&&(!start||Number.isFinite(Number(start)))) {
+    const chars=Array.from(literal(text));
+    const offset=Math.trunc(Number(start??1));
+    let bytes=1;
+    result='VALUE("invalid")';
+    for (let i=0;offset>0&&i<=chars.length;i++) {
+      if (bytes>=offset&&chars.slice(i).join("").startsWith(literal(needle))) {result=String(bytes);break;}
+      if (i<chars.length) bytes+=chars[i].codePointAt(0)!>127?2:1;
+    }
+  } else {
+    const length='IF(LEN(_prefix)=0,0,SUMPRODUCT(IF(UNICODE(MID(_prefix,SEQUENCE(LEN(_prefix)),1))>127,2,1)))';
+    // Map byte positions back to character positions. A second byte cannot
+    // start a match, so the next character is the first eligible candidate.
+    const offset=start?
+      'LET(_map,TEXTJOIN("",TRUE,IF(UNICODE(MID('+text+',SEQUENCE(LEN('+text+')),1))>127,"a_","a")),'+
+      'IF('+start+'>LEN(_map)+1,VALUE("invalid"),LEN(SUBSTITUTE(LEFT(_map,'+start+'-1),"_",""))+1))':"1";
+    result='LET(_prefix,LEFT('+text+',FIND('+needle+','+text+','+offset+')-1),1+'+length+')';
+  }
+  return 'IF(LENB("가")=2,'+direct+','+result+')';
+}
+
+export type Api=Pick<XlsxAsyncEditorApi,"readCells"|"applyEdits">;
 export async function readDestination(api:Api,selection:XlsxPluginSelection) {
   const target=selectedCell(selection);
   const read=await api.readCells({ranges:[target]});
@@ -385,7 +545,9 @@ export type Destination=Awaited<ReturnType<typeof readDestination>>;
 export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string,replace:boolean,phonetics?:Phonetics) {
   const {target,version,cell}=dest;
   if (dest.occupied&&!replace) throw Error("기존 셀 내용을 바꿀지 확인하세요.");
-  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics);
+  const ref=entry.arity==="split"?splitSource(raw):null;
+  const source=ref?await readSplitSource(api,dest,ref):undefined;
+  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics,source);
   const output={...target,range:{...target.range,a1:range}};
   let cells=[[{value:cell.value,formula:cell.formula}]];
   if (range!==target.range.a1) {
