@@ -1,3 +1,5 @@
+import {DocxPrintDialog} from "./DocxPrintDialog";
+import {printSource,type PrintSource} from "../adapters/office/docxPrintXml";
 import {DocxMathGallery} from "./DocxMathGallery";
 import {mathSource,type MathSource} from "../adapters/office/docxMathXml";
 import {DocxProtectionDialog,protectionLabel} from "./DocxProtectionDialog";
@@ -507,12 +509,36 @@ export default function DocxEditorPanel({
   } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
     composing,
     prepareEdit: stories.fields.length ? data => applyStoryFields(data,stories.changes) : undefined,
-    onPrint: () => void commands?.execute("print", null),
+    onPrint: openPrint,
     onFind: () => void commands?.execute("find", null),
     onReplace: () => {
       if (canEdit) void commands?.execute("replace", null);
     },
   });
+  const [printing,setPrinting]=useState<PrintSource|null>(null);
+  const openingPrint=useRef(false);
+  useEffect(()=>setPrinting(null),[docBytes,guarded,hostCanEdit]);
+  async function openPrint() {
+    const api=editorApiRef.current;
+    if (openingPrint.current||printing||!api||!docBytes) return;
+    if (guarded||saving||composing) {
+      reportError("문서 보호, 저장 또는 입력 상태를 확인하세요.");
+      return;
+    }
+    openingPrint.current=true;
+    try {
+      await api.flushPendingInput();
+      if (!commands?.canExecute("print",null)) throw Error("이 문서에서는 인쇄할 수 없습니다.");
+      const current=api.getCurrentPage(),total=api.getTotalPages();
+      const selection=await api.readSelectionInfo();
+      const live=canEdit&&(dirty||savedVersion.current!==null);
+      const data=live?await serialize():docBytes;
+      if (api!==editorApiRef.current||!data) return;
+      const bytes=new Uint8Array(data);
+      setPrinting(printSource(stories.changes.size?applyStoryFields(bytes,stories.changes):bytes,total,current,selection,live?docBytes:undefined));
+    } catch(e) {reportError(e instanceof Error?e.message:"인쇄 문서를 열 수 없습니다.");}
+    finally {openingPrint.current=false;}
+  }
   const engine = useEngineLifecycle(docBytes, editorApiRef, reportError, setMessage);
 
   useEffect(() => {
@@ -687,6 +713,11 @@ export default function DocxEditorPanel({
           : "bg-white rounded-2xl border-2 border-blue-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {printing&&!guarded&&<DocxPrintDialog source={printing} title={doc.title} close={()=>setPrinting(null)}
+        render={(bytes,ready,fail)=><DocxEditor documentBuffer={bytes} readOnly mode="viewing"
+          className="w-full h-full" style={{width:"100%",height:"100%"}} toolbar={null} i18n={ko}
+          fontFamilies={HANABOK_DOCX_FONTS} measurementFontProvider={fontProvider} downloadOnSave={false}
+          onReady={ready} onError={fail}/>}/>}
       {dialog&&<DocxProtectionDialog source={dialog} close={()=>{
         setDialog(null);requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} comments={()=>{setDialog(null);void openReview("comments");}}
@@ -946,7 +977,7 @@ export default function DocxEditorPanel({
         onDownload={() => void write("original")}
         onCopy={() => void write("copy")}
         onSave={() => void write("save")}
-        onPrint={() => void commands?.execute("print", null)}
+        onPrint={guarded?undefined:openPrint}
         onSubmitApproval={onSubmitApproval}
         onSwitchOnlyOffice={!guarded && onlyOfficeReady ? onSwitchOnlyOffice : undefined}
         onCreateNew={onCreateNew}
@@ -1206,6 +1237,7 @@ export default function DocxEditorPanel({
             measurementFontProvider={fontProvider}
             showRuler={true}
             toolbar={null}
+            onPrint={guarded?undefined:openPrint}
             onRenderedDomContextReady={refreshPreview}
             onFontsLoaded={refreshPreview}
             i18n={ko}

@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 728,
-  "implementationRate": 50.3,
+  "contractCount": 738,
+  "implementationRate": 50.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1510,
+    "implemented": 1520,
     "roundtripTested": 920,
-    "unitTested": 590,
+    "unitTested": 600,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1100,
+    "adapter": 1110,
     "extend-engine": 20,
-    "unknown": 1400,
+    "unknown": 1390,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 590,
-    "proposed": 1400,
+    "unit-tested": 600,
+    "proposed": 1390,
     "unsupported": 30,
     "specified": 10
   },
@@ -5184,6 +5184,86 @@
       "id": "DOCX-650",
       "title": "독립 수식 문단",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-651",
+      "title": "선택 문단 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-652",
+      "title": "현재 쪽 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-653",
+      "title": "쪽 범위 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-654",
+      "title": "홀수 쪽 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-655",
+      "title": "짝수 쪽 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-656",
+      "title": "역순 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-657",
+      "title": "한 장에 두 쪽",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-658",
+      "title": "주석 포함 출력",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-659",
+      "title": "숨김 텍스트 출력 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-660",
+      "title": "배경 그림 출력 선택",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

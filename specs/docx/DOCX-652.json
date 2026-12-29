@@ -1,0 +1,83 @@
+{
+  "id": "DOCX-652",
+  "title": "현재 쪽 출력",
+  "scope": "파일 탭 인쇄·PDF에서 출력할 내용을 골라 이미지 PDF 미리보기와 다운로드 제공",
+  "out_of_scope": [
+    "프린터 드라이버 직접 제어",
+    "실제 Word의 인쇄 일치",
+    "PDF 내 텍스트 검색과 편집"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/vba/api/word.document.printout",
+      "clause": "Word Document.PrintOut",
+      "qnames": [
+        "w:sectPr"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "현재 쪽, 문단과 쪽 범위, 홀짝, 순서와 추가 출력 설정"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "쪽 수와 인쇄할 쪽의 조판 결과 확인"
+  ],
+  "behavior": [
+    "인쇄를 열 때 편집기에 표시된 현재 쪽 번호를 출력한다"
+  ],
+  "ensure": [
+    "원본 DOCX와 편집 중인 값 유지",
+    "취소 및 설정 변경 시 기존 출력 링크 폐기"
+  ],
+  "failures": {
+    "invalid": "유효하지 않은 범위와 빈 결과, 조판 실패 시 PDF 제공 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".pdf"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "생성한 PDF를 다시 읽어 장수와 용지 크기, 이미지별 내용을 확인한다"
+  },
+  "tests": [
+    "DOCX-651~660"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + pdf-lib",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxPrint.ts",
+      "src/adapters/office/docxPrintXml.ts",
+      "src/adapters/office/docxPrintPdf.ts",
+      "src/adapters/office/docxLinePrint.ts",
+      "src/adapters/office/docxCommentPrint.ts",
+      "src/adapters/office/docxCommentsXml.ts",
+      "src/components/DocxPrintDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/OfficeRibbon.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/docx/print-detail.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/print-detail.spec.mjs"
+    ]
+  }
+}

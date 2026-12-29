@@ -21,6 +21,11 @@ export async function commentPdf(root:HTMLElement,total:number,items:CommentItem
     await image.embed();
     pdf.addPage([width,height]).drawImage(image,{x:0,y:0,width,height});
   }
+  await appendComments(pdf,items,signal);
+  return pdf.save();
+}
+
+export async function appendComments(pdf:import("pdf-lib").PDFDocument,items:CommentItem[],signal:AbortSignal) {
   if (items.length) {
     const sheet=document.createElement("canvas");
     sheet.width=1190;sheet.height=1684;
@@ -66,5 +71,4 @@ export async function commentPdf(root:HTMLElement,total:number,items:CommentItem
     await finish();
   }
   signal.throwIfAborted();
-  return pdf.save();
 }
