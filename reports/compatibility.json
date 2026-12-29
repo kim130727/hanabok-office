@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 478,
-  "implementationRate": 42,
+  "contractCount": 488,
+  "implementationRate": 42.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1260,
+    "implemented": 1270,
     "roundtripTested": 920,
-    "unitTested": 340,
+    "unitTested": 350,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 850,
+    "adapter": 860,
     "extend-engine": 20,
-    "unknown": 1650,
+    "unknown": 1640,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 340,
-    "proposed": 1650,
+    "unit-tested": 350,
+    "proposed": 1640,
     "unsupported": 30,
     "specified": 10
   },
@@ -3183,6 +3183,86 @@
     {
       "id": "DOCX-400",
       "title": "구역별 머리글 제거",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-401",
+      "title": "혼합 폭 셀",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-402",
+      "title": "백분율 셀 폭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-403",
+      "title": "고정 셀 폭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-404",
+      "title": "auto 셀 폭",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-405",
+      "title": "표 폭 초과 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-406",
+      "title": "행 높이 자동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-407",
+      "title": "행 최소 높이",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-408",
+      "title": "정확 행 높이",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-409",
+      "title": "표 셀 간격",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-410",
+      "title": "표 들여쓰기",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

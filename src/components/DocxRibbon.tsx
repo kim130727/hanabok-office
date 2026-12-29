@@ -11,6 +11,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 interface Props {
   tab: string;
   onSections?: ()=>void;
+  onCellSize?: ()=>void;
   onHeaders?: ()=>void;
   onLineNumbers?: ()=>void;
   onPageLayout?: ()=>void;
@@ -22,7 +23,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -119,6 +120,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         <Group title="셀"><div className="hb-row">
           {[...table("merge"),...table("split")].map(a => item(a,Split,"hb-large"))}
         </div></Group>
+        {onCellSize && <Group title="크기">
+          <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.401"
+            onClick={onCellSize}><Settings2/>셀 크기</button>
+        </Group>}
         <Group title="서식">{menu("테두리",Grid2X2,table("border"))}</Group>
       </>;
       case "picture": return <>

@@ -1,3 +1,5 @@
+import {DocxCellSizeDialog} from "./DocxCellSizeDialog";
+import {cellSizeSource,type CellSizeSource} from "../adapters/office/docxCellXml";
 import {DocxHeaderDialog} from "./DocxHeaderDialog";
 import {headerSource,type HeaderSource} from "../adapters/office/docxHeaderXml";
 import {DocxSectionDialog} from "./DocxSectionDialog";
@@ -232,6 +234,8 @@ export default function DocxEditorPanel({
 
   const [sections,setSections]=useState<SectionSource|null>(null);
   useEffect(()=>setSections(null),[docBytes,canEdit]);
+  const [cellSize,setCellSize]=useState<CellSizeSource|null>(null);
+  useEffect(()=>setCellSize(null),[docBytes,canEdit]);
   const [headers,setHeaders]=useState<HeaderSource|null>(null);
   useEffect(()=>setHeaders(null),[docBytes,canEdit]);
   const [lines,setLines]=useState<{source:LineSource;layout:Frames}|null>(null);
@@ -475,6 +479,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {cellSize && canEdit && <DocxCellSizeDialog source={cellSize} close={()=>{
+        setCellSize(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setCellSize(null); void write("copy",bytes);}} />}
       {headers && canEdit && <DocxHeaderDialog source={headers} close={()=>{
         setHeaders(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -490,6 +498,17 @@ export default function DocxEditorPanel({
           try {
             const bytes=await serialize();
             if (bytes && api===editorApiRef.current) setSections(sectionSource(new Uint8Array(bytes)));
+          } catch (error) { reportError(error); }
+        }}
+        onCellSize={async ()=>{
+          const api=editorApiRef.current;
+          if (!api || !canEdit || saving || !commands?.canExecute("tableAction","selectTable")) return;
+          try {
+            await api.flushPendingInput();
+            const selection=await api.readSelectionInfo();
+            if (api!==editorApiRef.current) return;
+            const bytes=await serialize();
+            if (bytes && api===editorApiRef.current) setCellSize(cellSizeSource(new Uint8Array(bytes),selection));
           } catch (error) { reportError(error); }
         }}
         onHeaders={async ()=>{
