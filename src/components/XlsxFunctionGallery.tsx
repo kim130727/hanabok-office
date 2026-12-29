@@ -1,9 +1,10 @@
 import {useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,type Entry,mathFormula,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,type Entry,mathFormula,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
-const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions}];
+const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
+  {title:"삼각·로그",items:trigFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({dest,close,apply}:{
   dest:Destination;close:()=>void;apply:(entry:Entry,args:string,replace:boolean)=>Promise<string>;
@@ -60,6 +61,7 @@ export function XlsxFunctionGallery({dest,close,apply}:{
         </div>
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
+          {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
           <label className="block text-xs text-slate-600">인수 · {argumentHelp[entry.arity]}
             <input aria-label="함수 인수" autoComplete="off" spellCheck={false} disabled={busy||!!result}
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"

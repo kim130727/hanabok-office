@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 798,
-  "implementationRate": 52.7,
+  "contractCount": 808,
+  "implementationRate": 53,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1580,
-    "roundtripTested": 940,
+    "implemented": 1590,
+    "roundtripTested": 950,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 440,
+    "native": 450,
     "adapter": 1150,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1330,
+    "unknown": 1320,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 940,
+    "roundtrip-tested": 950,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1330,
+    "proposed": 1320,
     "specified": 10
   },
   "contracts": [
@@ -6423,6 +6423,86 @@
     {
       "id": "XLSX-420",
       "title": "COMBINA",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-421",
+      "title": "LOG10",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-422",
+      "title": "ACOS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-423",
+      "title": "ASIN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-424",
+      "title": "ATAN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-425",
+      "title": "ATAN2",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-426",
+      "title": "COT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-427",
+      "title": "ACOT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-428",
+      "title": "SEC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-429",
+      "title": "CSC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-430",
+      "title": "COTH",
       "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",

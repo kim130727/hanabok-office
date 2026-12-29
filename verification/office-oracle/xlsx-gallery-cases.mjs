@@ -1,0 +1,44 @@
+import {openWorkbook} from "@betteroffice/xlsx";
+import {readFile,writeFile} from "node:fs/promises";
+import {normalizeXlsxFormulaCaches} from "../../src/adapters/office/xlsxFormulaCaches.js";
+import {importTsModule} from "../import-ts.mjs";
+import {mathWorkbook} from "./xlsx-integer-cases.mjs";
+
+export async function galleryFixture(group,exportName) {
+  const sdk=await importTsModule("src/adapters/office/xlsxIntegerFunctions.ts");
+  const baseline=JSON.parse(await readFile(new URL(`./xlsx-${group}-baseline.json`,import.meta.url),"utf8"));
+  const cases=baseline.cases.map((sample,i)=>{
+    const {formula}=sample;
+    const entry=sdk[exportName].find(e=>formula.startsWith(e.name+"("));
+    const args=formula.slice(formula.indexOf("(")+1,-1);
+    return {...sample,gallery:sdk.mathFormula(entry,args,"G"+(i+1))};
+  });
+  return {baseline,cases};
+}
+
+export async function galleryWorkbook(cases) {
+  const book=await mathWorkbook();
+  try {
+    const {sheets,version}=book.readCells({ranges:[]});
+    const target={sheetId:sheets[0].sheetId,range:{kind:"a1",a1:"F1:G"+cases.length}};
+    const result=book.applyEdits({expectVersion:version,steps:[{
+      op:"setFormulas",target,formulas:cases.map(c=>[c.formula,c.gallery]),
+    }]});
+    if (!result.ok) throw Error(JSON.stringify(result.failure));
+    const read=b=>b.readCells({ranges:[target]}).ranges[0].cells.map(([native,gallery])=>({
+      original:native.formula,formula:gallery.formula,result:gallery.value.value,
+    }));
+    const before=read(book);
+    const bytes=normalizeXlsxFormulaCaches(book.save());
+    const reopened=openWorkbook(bytes);
+    try {return {bytes,before,after:read(reopened)};}
+    finally {reopened.dispose();}
+  } finally {book.dispose();}
+}
+
+export async function writeGalleryWorkbook(cases,id) {
+  const {bytes,after}=await galleryWorkbook(cases);
+  const prefix="node_modules/.cache/hanabok-xlsx-"+id;
+  await writeFile(prefix+".xlsx",bytes);
+  await writeFile(prefix+".json",JSON.stringify(after));
+}

@@ -24,9 +24,24 @@ export const roundingFunctions=[
   {id:"xlsx.419",name:"COMBIN",description:"중복 없이 고르는 조합의 수를 구합니다.",arity:"choice",example:"5, 2"},
   {id:"xlsx.420",name:"COMBINA",description:"중복을 허용해 고르는 조합의 수를 구합니다.",arity:"choice",example:"3, 4"},
 ] as const;
-const functions=[...integerFunctions,...roundingFunctions];
+export const trigFunctions=[
+  {id:"xlsx.421",name:"LOG10",description:"양수의 상용로그(밑 10)를 구합니다.",arity:"positive",example:"1000"},
+  {id:"xlsx.422",name:"ACOS",description:"−1부터 1까지의 값에 대한 아크코사인을 라디안으로 구합니다.",arity:"unit",example:"0.5"},
+  {id:"xlsx.423",name:"ASIN",description:"−1부터 1까지의 값에 대한 아크사인을 라디안으로 구합니다.",arity:"unit",example:"-0.5"},
+  {id:"xlsx.424",name:"ATAN",description:"아크탄젠트를 라디안으로 구합니다.",arity:"one",example:"1"},
+  {id:"xlsx.425",name:"ATAN2",description:"원점에서 점 (x, y)로 향하는 각도를 라디안으로 구합니다.",arity:"coordinates",example:"3, 4"},
+  {id:"xlsx.426",name:"COT",description:"라디안으로 입력한 각도의 코탄젠트를 구합니다.",arity:"radians",example:"1"},
+  {id:"xlsx.427",name:"ACOT",description:"아크코탄젠트를 라디안으로 구합니다.",arity:"one",example:"-1"},
+  {id:"xlsx.428",name:"SEC",description:"라디안으로 입력한 각도의 시컨트를 구합니다.",arity:"radians",example:"1"},
+  {id:"xlsx.429",name:"CSC",description:"라디안으로 입력한 각도의 코시컨트를 구합니다.",arity:"radians",example:"1"},
+  {id:"xlsx.430",name:"COTH",description:"쌍곡코탄젠트를 구합니다.",arity:"one",example:"1"},
+] as const;
+const functions=[...integerFunctions,...roundingFunctions,...trigFunctions];
 export type Entry=typeof functions[number];
-export const argumentHelp={multiple:"숫자와 배수",optional:"숫자와 선택 사항인 배수(기본값 1)",choice:"전체 개수와 고를 개수",many:"숫자 또는 범위 1~255개",pair:"크기가 같은 두 범위",two:"분자와 분모",one:"숫자 또는 셀 1개"};
+export const argumentHelp={
+  positive:"양수 또는 셀 1개",unit:"−1 이상 1 이하의 수 또는 셀 1개",
+  coordinates:"x 좌표, y 좌표 순서",radians:"라디안 또는 셀 1개 (절댓값 2²⁷ 미만)",
+  multiple:"숫자와 배수",optional:"숫자와 선택 사항인 배수(기본값 1)",choice:"전체 개수와 고를 개수",many:"숫자 또는 범위 1~255개",pair:"크기가 같은 두 범위",two:"분자와 분모",one:"숫자 또는 셀 1개"};
 
 function point(ref:string) {
   const match=/^\$?([A-Z]{1,3})\$?([1-9]\d{0,6})$/.exec(ref);
@@ -51,8 +66,9 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
   const dest=point(address);
   const parts=raw.split(",").map(s=>s.trim());
   const arity=entry.arity;
+  const single=arity==="one"||arity==="positive"||arity==="unit"||arity==="radians";
   if (!functions.includes(entry)||raw.length>8190||parts.some(s=>!s)||
-      (arity==="many"?parts.length>255:arity==="optional"?parts.length>2:parts.length!==(arity==="one"?1:2)))
+      (arity==="many"?parts.length>255:arity==="optional"?parts.length>2:parts.length!==(single?1:2)))
     throw Error(argumentHelp[arity]+"를 쉼표로 구분해 입력하세요.");
   const args=parts.map(part=>{
     if (/^"[^"\p{Cc}]{0,255}"$/u.test(part)) return part;
@@ -83,6 +99,10 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
   const [n,k]=args;
   const x=Number(n),y=Number(k);
+  // Excel 16.0.20729 returns ±1 where the engine rejects |x| >= 2^27.
+  // At this magnitude coth(x) rounds to sign(x) in double precision.
+  if (name==="COTH"&&!(Math.abs(x)<2**27))
+    return `IF(ABS(${n})>=134217728,SIGN(${n}),${direct})`;
   if (name==="FLOOR") {
     if (Number.isInteger(x)&&Number.isInteger(y)&&y!==0) return direct;
     if (y>0) return `FLOOR.PRECISE(${n},${k})`;
