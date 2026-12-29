@@ -1,3 +1,5 @@
+import {DocxConversionPane,type Conversion} from "./DocxConversionPane";
+import {reviewDocument} from "../adapters/office/docxConversionXml";
 import {DocxFindPane} from "./DocxFindPane";
 import {findSource,type FindSource} from "../adapters/office/docxFindXml";
 import {DocxLanguagePane} from "./DocxLanguagePane";
@@ -304,6 +306,17 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [conversion,setConversion]=useState<Conversion|null>(null);
+  useEffect(()=>setConversion(null),[docBytes,canEdit,guarded]);
+  async function showConversion(mode:Conversion["mode"]) {
+    const api=editorApiRef.current;
+    if (!api||!docBytes||guarded||saving||(!canEdit&&mode!=="review")) return;
+    if (mode==="import") {setConversion({mode});return;}
+    try {
+      const bytes=dirty||savedVersion.current!==null?await serialize():docBytes;
+      if (bytes&&api===editorApiRef.current) setConversion({mode,...reviewDocument(new Uint8Array(bytes))});
+    } catch (err) {reportError(err);}
+  }
   const [find,setFind]=useState<FindSource|null>(null);
   useEffect(()=>setFind(null),[docBytes,canEdit]);
   const [language,setLanguage]=useState<LanguageSource|null>(null);
@@ -784,6 +797,8 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {conversion&&!guarded&&(canEdit||conversion.mode==="review")&&
+        <DocxConversionPane source={conversion} title={doc.title} close={()=>setConversion(null)}/>}
       {find&&canEdit&&<DocxFindPane source={find}
         close={()=>setFind(null)} save={bytes=>{setFind(null);void write("copy",bytes);}}/>}
       {language&&canEdit&&<DocxLanguagePane source={language} scope={languageScope} memory={localLanguage}
@@ -990,6 +1005,7 @@ export default function DocxEditorPanel({
           }
         }}
         copyRestricted={guarded}
+        onConversion={showConversion}
         onAdvancedFind={()=>openReview("find")}
         onLanguage={()=>openReview("language")}
         onMath={()=>openReview("math")}

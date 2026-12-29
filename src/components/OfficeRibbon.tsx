@@ -127,6 +127,7 @@ export interface OfficeRibbonProps {
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
   copyRestricted?: boolean;
+  onConversion?: (mode:"import"|"export"|"review")=>void;
   onAdvancedFind?: ()=>void;
   onLanguage?: ()=>void;
   onMath?: ()=>void;
@@ -351,7 +352,7 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
-  copyRestricted, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
+  copyRestricted, onConversion, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
   pictureHit,
   onTableData,
   onTableStyle,
@@ -578,7 +579,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onLanguage={onLanguage} onMath={onMath} onProtection={onProtection} onMailMerge={onMailMerge} onControls={onControls} onComments={onComments} onRevisions={onRevisions} onNotes={onNotes} onIndex={onIndex} onToc={onToc} onAutoField={onAutoField} onInfoField={onInfoField} onReferences={onReferences} onArrange={onArrange} onFloatingShape={onFloatingShape} onEffects={onEffects} onFormat={onFormat} onAnchor={onAnchor} onWrap={onWrap} onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onAccessibility={onConversion&&!copyRestricted?()=>onConversion("review"):undefined} onLanguage={onLanguage} onMath={onMath} onProtection={onProtection} onMailMerge={onMailMerge} onControls={onControls} onComments={onComments} onRevisions={onRevisions} onNotes={onNotes} onIndex={onIndex} onToc={onToc} onAutoField={onAutoField} onInfoField={onInfoField} onReferences={onReferences} onArrange={onArrange} onFloatingShape={onFloatingShape} onEffects={onEffects} onFormat={onFormat} onAnchor={onAnchor} onWrap={onWrap} onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
@@ -633,6 +634,14 @@ export function OfficeRibbon({
             </div>
           </RibbonSection>
 
+          {onConversion&&<RibbonSection label="변환">
+            <div className="flex items-center gap-1">
+              <RibbonButton command="docx.691" icon={<FileText size={14}/>} label="열기·가져오기"
+                disabled={busy||!canEdit||copyRestricted} onClick={()=>onConversion("import")}/>
+              <RibbonButton command="docx.697" icon={<Download size={14}/>} label="HTML 내보내기"
+                disabled={busy||!canEdit||copyRestricted} onClick={()=>onConversion("export")}/>
+            </div>
+          </RibbonSection>}
           <RibbonSection label="내보내기 · 관리">
             <div className="flex items-center gap-1">
               {onRename && (
@@ -1034,6 +1043,7 @@ export function OfficeStatusBar({
 }
 
 function RibbonButton({
+  command,
   icon,
   label,
   primary = false,
@@ -1042,6 +1052,7 @@ function RibbonButton({
   title,
   onClick,
 }: {
+  command?: string;
   icon: React.ReactNode;
   label: string;
   primary?: boolean;
@@ -1053,6 +1064,7 @@ function RibbonButton({
   return (
     <button
       type="button"
+      data-command={command}
       disabled={disabled || !onClick}
       title={title}
       onMouseDown={(event) => event.preventDefault()}

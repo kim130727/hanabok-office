@@ -46,6 +46,7 @@
 @source "../../src/components/DocxPrintDialog.tsx";
 @source "../../src/components/DocxLanguagePane.tsx";
 @source "../../src/components/DocxFindPane.tsx";
+@source "../../src/components/DocxConversionPane.tsx";
 @source "../../src/components/DocxPictureSample.tsx";
 @source "../../src/components/DocxCellSizeDialog.tsx";
 @source "../../src/components/DocxSectionDialog.tsx";

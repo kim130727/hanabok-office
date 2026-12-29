@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 768,
-  "implementationRate": 51.7,
+  "contractCount": 778,
+  "implementationRate": 52,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1550,
+    "implemented": 1560,
     "roundtripTested": 920,
-    "unitTested": 630,
+    "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1140,
+    "adapter": 1150,
     "extend-engine": 20,
-    "unknown": 1360,
     "unsupported": 30,
+    "unknown": 1350,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 630,
-    "proposed": 1360,
+    "unit-tested": 640,
     "unsupported": 30,
+    "proposed": 1350,
     "specified": 10
   },
   "contracts": [
@@ -5503,6 +5503,86 @@
     {
       "id": "DOCX-690",
       "title": "각주 찾기 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-691",
+      "title": "DOCX 템플릿 열기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-692",
+      "title": "DOCM 실행 없이 읽기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-693",
+      "title": "DOCM 매크로 파트 보존 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-694",
+      "title": "RTF 가져오기 제한",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-695",
+      "title": "TXT 가져오기 인코딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-696",
+      "title": "HTML 가져오기 정제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-697",
+      "title": "HTML 내보내기 의미 태그",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-698",
+      "title": "제목 수준 접근성 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-699",
+      "title": "표 헤더 접근성 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-700",
+      "title": "읽기 순서 검토",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

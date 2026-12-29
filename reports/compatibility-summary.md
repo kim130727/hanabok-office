@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 768건
-- **기능 구현률 (참고 지표)**: 51.7% (1550 / 3000)
+- **상세 계약(Contract) 작성 수**: 778건
+- **기능 구현률 (참고 지표)**: 52% (1560 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1360 | 45.3% |
-| `adapter` | 1140 | 38.0% |
+| `unknown` | 1350 | 45.0% |
+| `adapter` | 1150 | 38.3% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1360 | 45.3% |
+| `proposed` | 1350 | 45.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 630 | 21.0% |
+| `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -725,6 +725,16 @@
 | `DOCX-688` | 모두 바꾸기 개수 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-689` | 머리글 찾기 선택 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-690` | 각주 찾기 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-691` | DOCX 템플릿 열기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-692` | DOCM 실행 없이 읽기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-693` | DOCM 매크로 파트 보존 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-694` | RTF 가져오기 제한 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-695` | TXT 가져오기 인코딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-696` | HTML 가져오기 정제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-697` | HTML 내보내기 의미 태그 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-698` | 제목 수준 접근성 검사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-699` | 표 헤더 접근성 검사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-700` | 읽기 순서 검토 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
