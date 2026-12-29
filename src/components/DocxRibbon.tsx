@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onMath?: ()=>void;
   onProtection?: ()=>void;
   onMailMerge?: ()=>void;
   onControls?: ()=>void;
@@ -50,7 +51,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -133,6 +134,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
                 onClick={()=>onAutoField(kind)}>{autoFields[kind][0]} · {kind}</button>)}
             </RibbonMenu>
           </div>}
+        </Group>}
+        {onMath&&<Group title="수식">
+          <button type="button" className="hb-key hb-large" disabled={locked} aria-haspopup="dialog"
+            onClick={onMath}><LayoutGrid/>수식 갤러리</button>
         </Group>}
         {onHeaders && <Group title="머리글">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.391"

@@ -1,3 +1,5 @@
+import {DocxMathGallery} from "./DocxMathGallery";
+import {mathSource,type MathSource} from "../adapters/office/docxMathXml";
 import {DocxProtectionDialog,protectionLabel} from "./DocxProtectionDialog";
 import {protectionState,protectionSource,type ProtectionSource} from "../adapters/office/docxProtectionXml";
 import {permissions} from "../adapters/office/docxProtection";
@@ -294,6 +296,8 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [math,setMath]=useState<MathSource|null>(null);
+  useEffect(()=>setMath(null),[docBytes,canEdit]);
   const [mail,setMail]=useState<MailSource|null>(null);
   useEffect(()=>setMail(null),[docBytes,canEdit]);
   const [controls,setControls]=useState<ControlSource|null>(null);
@@ -302,17 +306,21 @@ export default function DocxEditorPanel({
   useEffect(()=>setComments(null),[docBytes,canComment]);
   const [revisions,setRevisions]=useState<RevisionSource|null>(null);
   useEffect(()=>setRevisions(null),[docBytes,canEdit]);
-  async function openReview(kind:"protection"|"revisions"|"comments"|"controls"|"mail") {
+  async function openReview(kind:"math"|"protection"|"revisions"|"comments"|"controls"|"mail") {
     const api=editorApiRef.current;
     if (!api||!docBytes||saving) return;
     try {
       // Keep the original markup, including revision types the editor cannot generate.
-      const selection=!guarded&&(kind==="comments"||kind==="controls")?await api.readSelectionInfo():null;
+      const selection=!guarded&&(kind==="comments"||kind==="controls"||kind==="math")?await api.readSelectionInfo():null;
       if (api!==editorApiRef.current) return;
       const live=!guarded&&(dirty||savedVersion.current!==null);
-      const model=live||kind==="controls"||kind==="mail"?await properties.load():null;
+      const model=live||kind==="controls"||kind==="mail"||kind==="math"?await properties.load():null;
       const bytes=live?await serialize():docBytes;
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
+      if (kind==="math") {
+        if (model&&canEdit) setMath(mathSource(new Uint8Array(bytes),model,selection?.paraId??null,live?docBytes:undefined));
+        return;
+      }
       if (kind==="protection") {
         setDialog(protectionSource(new Uint8Array(bytes),hostCanEdit,model?.coreXml));
         return;
@@ -717,6 +725,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {math&&canEdit&&<DocxMathGallery source={math} close={()=>{
+        setMath(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setMath(null);void write("copy",bytes);}} />}
       {mail&&canEdit&&<DocxMailPane source={mail} prepare={prepareCopy} close={()=>{
         setMail(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -915,6 +927,7 @@ export default function DocxEditorPanel({
           }
         }}
         copyRestricted={guarded}
+        onMath={()=>openReview("math")}
         onProtection={()=>openReview("protection")}
         versions={versions}
         recovery={recovery}

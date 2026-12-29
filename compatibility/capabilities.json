@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1080,
+      "adapter": 1090,
       "extend-engine": 20,
-      "unknown": 1420,
+      "unknown": 1410,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 570,
-      "proposed": 1420,
+      "unit-tested": 580,
+      "proposed": 1410,
       "unsupported": 30,
       "specified": 10
     }
@@ -3201,19 +3201,32 @@
       ],
       "ooxmlHints": "m:oMath,m:nary,m:func,m:eqArr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxMath.ts",
+          "src/adapters/office/docxMathXml.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/documentProperties.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxMathGallery.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "적분·합계·곱, 극한·로그·삼각함수, 괄호·악센트와 연립 수식 및 배열 정렬의 OMML 저장과 재편집"
       },
       "featureCount": 10,
       "featureIds": [

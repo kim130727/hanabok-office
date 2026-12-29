@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 708,
-  "implementationRate": 49.7,
+  "contractCount": 718,
+  "implementationRate": 50,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1490,
+    "implemented": 1500,
     "roundtripTested": 920,
-    "unitTested": 570,
+    "unitTested": 580,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1080,
+    "adapter": 1090,
     "extend-engine": 20,
-    "unknown": 1420,
+    "unknown": 1410,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 570,
-    "proposed": 1420,
+    "unit-tested": 580,
+    "proposed": 1410,
     "unsupported": 30,
     "specified": 10
   },
@@ -5024,6 +5024,86 @@
       "id": "DOCX-630",
       "title": "보호된 콘텐츠 복사 정책",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-631",
+      "title": "적분 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-632",
+      "title": "합계 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-633",
+      "title": "곱 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-634",
+      "title": "극한 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-635",
+      "title": "로그 함수 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-636",
+      "title": "삼각함수 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-637",
+      "title": "괄호 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-638",
+      "title": "악센트 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-639",
+      "title": "연립 수식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-640",
+      "title": "수식 배열 줄맞춤",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false
