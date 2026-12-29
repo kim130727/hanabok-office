@@ -1,0 +1,212 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "cases": [
+    {
+      "formula": "SUMSQ(3,4)",
+      "excel": 25
+    },
+    {
+      "formula": "SUMSQ(A1:A3)",
+      "excel": 50
+    },
+    {
+      "formula": "SUMSQ(\"3\",TRUE,2)",
+      "excel": 14
+    },
+    {
+      "formula": "SUMSQ(C1:C3)",
+      "excel": 9
+    },
+    {
+      "formula": "SUMSQ(1/0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SUMX2MY2(A1:A3,B1:B3)",
+      "excel": 36
+    },
+    {
+      "formula": "SUMX2MY2(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SUMX2MY2(C1:C3,B1:B3)",
+      "excel": 8
+    },
+    {
+      "formula": "SUMX2MY2(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SUMX2PY2(A1:A3,B1:B3)",
+      "excel": 64
+    },
+    {
+      "formula": "SUMX2PY2(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SUMX2PY2(C1:C3,B1:B3)",
+      "excel": 10
+    },
+    {
+      "formula": "SUMX2PY2(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SUMXMY2(A1:A3,B1:B3)",
+      "excel": 12
+    },
+    {
+      "formula": "SUMXMY2(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SUMXMY2(C1:C3,B1:B3)",
+      "excel": 4
+    },
+    {
+      "formula": "SUMXMY2(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "GCD(12,18,30)",
+      "excel": 6
+    },
+    {
+      "formula": "GCD(12.9,18.8)",
+      "excel": 6
+    },
+    {
+      "formula": "GCD(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "GCD(-1,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GCD(\"12\",6)",
+      "excel": 6
+    },
+    {
+      "formula": "GCD(A1:A3)",
+      "excel": 1
+    },
+    {
+      "formula": "GCD(9007199254740992,4)",
+      "excel": 2,
+      "excelFormula": "=GCD(9007199254740990,4)"
+    },
+    {
+      "formula": "LCM(4,6,10)",
+      "excel": 60
+    },
+    {
+      "formula": "LCM(4.9,6.4)",
+      "excel": 12
+    },
+    {
+      "formula": "LCM(0,4)",
+      "excel": 0
+    },
+    {
+      "formula": "LCM(-3,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "LCM(\"4\",6)",
+      "excel": 12
+    },
+    {
+      "formula": "LCM(A1:A3)",
+      "excel": 60
+    },
+    {
+      "formula": "LCM(9007199254740992,4)",
+      "excel": "#NUM!",
+      "excelFormula": "=LCM(9007199254740990,4)"
+    },
+    {
+      "formula": "QUOTIENT(-7,3)",
+      "excel": -2
+    },
+    {
+      "formula": "QUOTIENT(7,-3)",
+      "excel": -2
+    },
+    {
+      "formula": "QUOTIENT(2,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUOTIENT(\"7\",2)",
+      "excel": 3
+    },
+    {
+      "formula": "QUOTIENT(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SIGN(-3.2)",
+      "excel": -1
+    },
+    {
+      "formula": "SIGN(0)",
+      "excel": 0
+    },
+    {
+      "formula": "SIGN(2)",
+      "excel": 1
+    },
+    {
+      "formula": "SIGN(\"-5\")",
+      "excel": -1
+    },
+    {
+      "formula": "SIGN(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "EVEN(3.1)",
+      "excel": 4
+    },
+    {
+      "formula": "EVEN(-3)",
+      "excel": -4
+    },
+    {
+      "formula": "EVEN(0)",
+      "excel": 0
+    },
+    {
+      "formula": "EVEN(\"4.3\")",
+      "excel": 6
+    },
+    {
+      "formula": "EVEN(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ODD(-2.1)",
+      "excel": -3
+    },
+    {
+      "formula": "ODD(0)",
+      "excel": 1
+    },
+    {
+      "formula": "ODD(3)",
+      "excel": 3
+    },
+    {
+      "formula": "ODD(\"4.3\")",
+      "excel": 5
+    },
+    {
+      "formula": "ODD(\"abc\")",
+      "excel": "#VALUE!"
+    }
+  ]
+}

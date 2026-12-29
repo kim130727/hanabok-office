@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 778,
-  "implementationRate": 52,
+  "contractCount": 788,
+  "implementationRate": 52.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1560,
-    "roundtripTested": 920,
+    "implemented": 1570,
+    "roundtripTested": 930,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 420,
+    "native": 430,
     "adapter": 1150,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1350,
+    "unknown": 1340,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 920,
+    "roundtrip-tested": 930,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1350,
+    "proposed": 1340,
     "specified": 10
   },
   "contracts": [
@@ -6266,6 +6266,86 @@
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-401",
+      "title": "SUMSQ",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-402",
+      "title": "SUMX2MY2",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-403",
+      "title": "SUMX2PY2",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-404",
+      "title": "SUMXMY2",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-405",
+      "title": "GCD",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-406",
+      "title": "LCM",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-407",
+      "title": "QUOTIENT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-408",
+      "title": "SIGN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-409",
+      "title": "EVEN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-410",
+      "title": "ODD",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "verified": false
     }
   ]

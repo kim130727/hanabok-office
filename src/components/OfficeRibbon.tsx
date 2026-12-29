@@ -127,6 +127,7 @@ export interface OfficeRibbonProps {
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
   copyRestricted?: boolean;
+  onMathFunctions?: ()=>void;
   onConversion?: (mode:"import"|"export"|"review")=>void;
   onAdvancedFind?: ()=>void;
   onLanguage?: ()=>void;
@@ -352,7 +353,7 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
-  copyRestricted, onConversion, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
+  copyRestricted, onMathFunctions, onConversion, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
   pictureHit,
   onTableData,
   onTableStyle,
@@ -387,6 +388,7 @@ export function OfficeRibbon({
       : null;
 
   const layoutTabs = engineKey ? RIBBON_TAB_LAYOUTS[engineKey].filter(tab => {
+    if (tab.key === "formulas") return !!onMathFunctions;
     if (tab.key === "mailings") return !!onMailMerge;
     if (tab.key === "developer") return !!onControls;
     if (tab.key === "picture") return pictureHit || commandAdapter?.canExecute("imageTransform", { action: "flipH" });
@@ -583,7 +585,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
-    <XlsxRibbon key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <XlsxRibbon onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-pptx" && commandAdapter ? (

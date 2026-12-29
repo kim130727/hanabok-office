@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-401~410 수학 정수·제곱 함수)
+
+- **완료** — 수식 → 함수 → [수학 함수](../docs/하나복오피스_XLSX_수학_함수와_계산_검증.md)에 SUMSQ, SUMX2MY2, SUMX2PY2, SUMXMY2, GCD, LCM, QUOTIENT, SIGN, EVEN, ODD를 연결했다. 셀 선택과 시트 이름, 인수 예시와 수식 미리보기를 표시한다. 기존 내용 덮어쓰기는 확인을 받고 버전과 셀 내용이 일치할 때만 적용한다.
+- **Excel 대조** — BetterOffice 0.6.1 Rust·WASM에서 저장한 예제 51건을 별도 Excel 16.0.20729.20116에서 읽기 전용으로 열어 재계산했다. [기준 결과](../verification/office-oracle/xlsx-integer-baseline.json)의 숫자와 오류가 모두 일치했다. GCD와 LCM의 16자리 상수는 Excel에서 끝자리가 달라져 수식 원문과 Excel 표기를 함께 기록했다. 갤러리 숫자 상수는 유효 숫자 15자리로 제한한다.
+- **검증** — 타입 검사, npm test 대상 353건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 235개 파일 통과. 계약 검사 788건, 리본 매핑 생성과 일치 검사, 릴리스 검사 12건(공통 Office 기준은 모의 실행) 통과. 구현 지표는 1,570/3,000개(52.3%)다. 공통 리본 검사 기준은 유지하고 XLSX 전용 검사 명령을 추가했다. 읽기 전용 데모는 개인 문서에 접근하지 않고 공유 샘플을 사용한다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 함수 검사 6건과 스크롤 회귀 검사 4건 통과. 셀 선택 플러그인의 투명 레이어가 150% 확대에서 스크롤바를 반복 표시하는 문제를 수정했다. 작은 시트의 연속 높이 변경과 큰 시트의 두 축 스크롤·셀 드래그를 검증했다. 키보드 이동과 취소, 읽기 전용, 직접 순환 참조와 덮어쓰기 확인, 계산 오류, 선택 셀의 수식과 숫자 서식 및 다른 시트 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-integer.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-integer-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-integer.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-integer-narrow.png)
+- **제한과 미확인** — 갤러리는 같은 시트의 A1 주소와 범위 및 간단한 값만 받는다. 전체 Excel 호환성과 실제 Windows 설치판은 미검증이다. 글꼴 파일의 실행 시점 경로 해석과 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-411~420 반올림·조합 함수.
+
 ## 2026-12-30 진행 현황 (postech · DOCX-691~700 변환과 접근성)
 
 - **완료** — [변환과 접근성](../docs/하나복오피스_DOCX_변환과_접근성.md)에서 파일 → 열기·가져오기로 DOCX·DOTX 템플릿을 확인하고 DOCX 사본을 저장한다. DOCM은 본문과 표만 읽고 원본에 매크로와 서명을 보존한다. 기본 RTF 텍스트, 인코딩 선택이 가능한 TXT, 정제한 HTML을 가져온다. 파일 → HTML 내보내기에서 제목과 표 머리글의 의미를 유지한다. 검토 → 접근성 검사는 제목 수준 누락, 빈 제목, 표 머리글 누락과 빈 셀, 본문 읽기 순서를 표시한다.

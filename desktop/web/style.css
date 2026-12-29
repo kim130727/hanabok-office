@@ -8,6 +8,7 @@
 @source "../../src/components/DraftRecovery.tsx";
 @source "../../src/components/DocumentProperties.tsx";
 @source "../../src/components/OfficeRibbon.tsx";
+@source "../../src/components/XlsxFunctionGallery.tsx";
 @source "../../src/components/PdfOutputDialog.tsx";
 @source "../../src/components/DocxDirectionDialog.tsx";
 @source "../../src/components/ScriptFontDialog.tsx";

@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 420,
+      "native": 430,
       "adapter": 1150,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1350,
+      "unknown": 1340,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 920,
+      "roundtrip-tested": 930,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1350,
+      "proposed": 1340,
       "specified": 10
     }
   },
@@ -5385,19 +5385,26 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/adapters/office/ribbonLayouts.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/XlsxRibbon.tsx"
+        ],
+        "notes": "수식 탭 수학 함수 갤러리, 선택 셀을 버전과 함께 확인해 setFormulas로 입력. WASM 저장·재열기 및 Excel 예제 51건 값·오류 비교. 16자리 상수 두 건의 Excel 표기 차이 기록"
       },
       "featureCount": 10,
       "featureIds": [
