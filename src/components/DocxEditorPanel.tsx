@@ -1,3 +1,5 @@
+import {DocxTocDialog} from "./DocxTocDialog";
+import {tocSource,type TocSource} from "../adapters/office/docxTocXml";
 import {DocxAutoFieldDialog} from "./DocxAutoFieldDialog";
 import {autoFieldSource,type AutoFieldSource} from "../adapters/office/docxAutoFieldXml";
 import type {AutoKind} from "../adapters/office/docxAutoFields";
@@ -270,11 +272,13 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [toc,setToc]=useState<TocSource|null>(null);
+  useEffect(()=>setToc(null),[docBytes,canEdit]);
   const [autoField,setAutoField]=useState<{source:AutoFieldSource;kind:AutoKind}|null>(null);
   useEffect(()=>setAutoField(null),[docBytes,canEdit]);
   const [infoField,setInfoField]=useState<{source:InfoFieldSource;kind:InfoKind}|null>(null);
   useEffect(()=>setInfoField(null),[docBytes,canEdit]);
-  async function openField(request:{info:InfoKind}|{auto:AutoKind}) {
+  async function openField(request:{info:InfoKind}|{auto:AutoKind}|{toc:true}) {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
@@ -285,7 +289,8 @@ export default function DocxEditorPanel({
       const bytes=await serialize();
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
       const data=new Uint8Array(bytes);
-      if ("auto" in request) setAutoField({source:autoFieldSource(data,model,info??null),kind:request.auto});
+      if ("toc" in request) setToc(tocSource(data,model,canvasRoot.current,info?.paraId??null));
+      else if ("auto" in request) setAutoField({source:autoFieldSource(data,model,info??null),kind:request.auto});
       else setInfoField({source:infoFieldSource(data,model,doc.title,info?.paraId??null,canvasRoot.current,api.getTotalPages()),kind:request.info});
     } catch(error) {reportError(error);}
   }
@@ -632,6 +637,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {toc && canEdit && <DocxTocDialog source={toc} close={()=>{
+        setToc(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setToc(null);void write("copy",bytes);}} />}
       {autoField && canEdit && <DocxAutoFieldDialog {...autoField} close={()=>{
         setAutoField(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -695,7 +704,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}

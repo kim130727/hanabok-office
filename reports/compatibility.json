@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 628,
-  "implementationRate": 47,
+  "contractCount": 638,
+  "implementationRate": 47.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1410,
+    "implemented": 1420,
     "roundtripTested": 920,
-    "unitTested": 490,
+    "unitTested": 500,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1000,
+    "adapter": 1010,
     "extend-engine": 20,
-    "unknown": 1500,
+    "unknown": 1490,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 490,
-    "proposed": 1500,
+    "unit-tested": 500,
+    "proposed": 1490,
     "unsupported": 30,
     "specified": 10
   },
@@ -4383,6 +4383,86 @@
     {
       "id": "DOCX-550",
       "title": "FORMULA 표 계산",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-551",
+      "title": "목차 제목 포함",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-552",
+      "title": "목차 사용자 스타일 매핑",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-553",
+      "title": "목차 탭 채움선",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-554",
+      "title": "목차 쪽번호 숨김",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-555",
+      "title": "목차 레벨별 서식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-556",
+      "title": "목차 일부 수준 갱신",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-557",
+      "title": "목차 전체 갱신",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-558",
+      "title": "목차 앞뒤 문단 유지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-559",
+      "title": "표 목차 생성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-560",
+      "title": "수동 목차 편집",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
