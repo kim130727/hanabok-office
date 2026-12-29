@@ -1,0 +1,394 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "cases": [
+    {
+      "formula": "CEILING(4.3,2)",
+      "excel": 6
+    },
+    {
+      "formula": "CEILING(-4.3,2)",
+      "excel": -4
+    },
+    {
+      "formula": "CEILING(-4.3,-2)",
+      "excel": -6
+    },
+    {
+      "formula": "CEILING(4.3,-2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CEILING(4,2)",
+      "excel": 4
+    },
+    {
+      "formula": "CEILING(0.3,0.1)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "CEILING(0.300000000001,0.1)",
+      "excel": 0.4
+    },
+    {
+      "formula": "CEILING(-0.300000000001,0.1)",
+      "excel": -0.30000000000000004
+    },
+    {
+      "formula": "CEILING(5,0)",
+      "excel": 0
+    },
+    {
+      "formula": "CEILING(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "CEILING(0,-2)",
+      "excel": 0
+    },
+    {
+      "formula": "CEILING(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CEILING(A1,B2)",
+      "excel": 4
+    },
+    {
+      "formula": "FLOOR(4.3,2)",
+      "excel": 4
+    },
+    {
+      "formula": "FLOOR(-4.3,2)",
+      "excel": -6
+    },
+    {
+      "formula": "FLOOR(-4.3,-2)",
+      "excel": -4
+    },
+    {
+      "formula": "FLOOR(4.3,-2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FLOOR(4,2)",
+      "excel": 4
+    },
+    {
+      "formula": "FLOOR(0.3,0.1)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "FLOOR(0.300000000001,0.1)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "FLOOR(-0.300000000001,0.1)",
+      "excel": -0.4
+    },
+    {
+      "formula": "FLOOR(5,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FLOOR(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "FLOOR(0,-2)",
+      "excel": 0
+    },
+    {
+      "formula": "FLOOR(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FLOOR(A1,B2)",
+      "excel": 2
+    },
+    {
+      "formula": "CEILING.PRECISE(-4.3)",
+      "excel": -4
+    },
+    {
+      "formula": "CEILING.PRECISE(4.3)",
+      "excel": 5
+    },
+    {
+      "formula": "CEILING.PRECISE(-4.3,-2)",
+      "excel": -4
+    },
+    {
+      "formula": "CEILING.PRECISE(4.3,-2)",
+      "excel": 6
+    },
+    {
+      "formula": "CEILING.PRECISE(0.3,0.1)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "CEILING.PRECISE(5,0)",
+      "excel": 0
+    },
+    {
+      "formula": "CEILING.PRECISE(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "CEILING.PRECISE(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CEILING.PRECISE(A1,B2)",
+      "excel": 4
+    },
+    {
+      "formula": "FLOOR.PRECISE(-4.3)",
+      "excel": -5
+    },
+    {
+      "formula": "FLOOR.PRECISE(4.3)",
+      "excel": 4
+    },
+    {
+      "formula": "FLOOR.PRECISE(-4.3,-2)",
+      "excel": -6
+    },
+    {
+      "formula": "FLOOR.PRECISE(4.3,-2)",
+      "excel": 4
+    },
+    {
+      "formula": "FLOOR.PRECISE(0.3,0.1)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "FLOOR.PRECISE(5,0)",
+      "excel": 0
+    },
+    {
+      "formula": "FLOOR.PRECISE(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "FLOOR.PRECISE(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FLOOR.PRECISE(A1,B2)",
+      "excel": 2
+    },
+    {
+      "formula": "ISO.CEILING(-4.3)",
+      "excel": -4
+    },
+    {
+      "formula": "ISO.CEILING(4.3)",
+      "excel": 5
+    },
+    {
+      "formula": "ISO.CEILING(-4.3,-2)",
+      "excel": -4
+    },
+    {
+      "formula": "ISO.CEILING(4.3,-2)",
+      "excel": 6
+    },
+    {
+      "formula": "ISO.CEILING(0.3,0.1)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "ISO.CEILING(5,0)",
+      "excel": 0
+    },
+    {
+      "formula": "ISO.CEILING(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "ISO.CEILING(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISO.CEILING(A1,B2)",
+      "excel": 4
+    },
+    {
+      "formula": "MULTINOMIAL(2,3,4)",
+      "excel": 1259.999999999999
+    },
+    {
+      "formula": "MULTINOMIAL(A1:A3)",
+      "excel": 27719.999999999964
+    },
+    {
+      "formula": "MULTINOMIAL(0,0)",
+      "excel": 1
+    },
+    {
+      "formula": "MULTINOMIAL(2.9,3.1)",
+      "excel": 9.999999999999998
+    },
+    {
+      "formula": "MULTINOMIAL(-1,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "MULTINOMIAL(-0.5,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "MULTINOMIAL(\"abc\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "MULTINOMIAL(170,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FACT(5)",
+      "excel": 120
+    },
+    {
+      "formula": "FACT(0)",
+      "excel": 1
+    },
+    {
+      "formula": "FACT(3.9)",
+      "excel": 6
+    },
+    {
+      "formula": "FACT(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FACT(-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FACT(170)",
+      "excel": 7.257415615308004e+306
+    },
+    {
+      "formula": "FACT(171)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FACT(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FACTDOUBLE(6)",
+      "excel": 48
+    },
+    {
+      "formula": "FACTDOUBLE(7)",
+      "excel": 105
+    },
+    {
+      "formula": "FACTDOUBLE(0)",
+      "excel": 1
+    },
+    {
+      "formula": "FACTDOUBLE(-1)",
+      "excel": 1
+    },
+    {
+      "formula": "FACTDOUBLE(-2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FACTDOUBLE(-0.5)",
+      "excel": 1
+    },
+    {
+      "formula": "FACTDOUBLE(7.9)",
+      "excel": 105
+    },
+    {
+      "formula": "FACTDOUBLE(300)",
+      "excel": 8.154414069380598e+307
+    },
+    {
+      "formula": "FACTDOUBLE(301)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FACTDOUBLE(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "COMBIN(5,2)",
+      "excel": 10
+    },
+    {
+      "formula": "COMBIN(0,0)",
+      "excel": 1
+    },
+    {
+      "formula": "COMBIN(0,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBIN(3,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBIN(-2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBIN(5.9,2.8)",
+      "excel": 10
+    },
+    {
+      "formula": "COMBIN(1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBIN(\"abc\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "COMBIN(100,50)",
+      "excel": 1.0089134454556413e+29
+    },
+    {
+      "formula": "COMBINA(5,2)",
+      "excel": 15
+    },
+    {
+      "formula": "COMBINA(0,0)",
+      "excel": 1
+    },
+    {
+      "formula": "COMBINA(0,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBINA(3,4)",
+      "excel": 15
+    },
+    {
+      "formula": "COMBINA(-2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBINA(5.9,2.8)",
+      "excel": 15
+    },
+    {
+      "formula": "COMBINA(1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COMBINA(\"abc\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "COMBINA(100,50)",
+      "excel": 1.3419107273154626e+40
+    }
+  ]
+}

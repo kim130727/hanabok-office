@@ -12,8 +12,21 @@ export const integerFunctions=[
   {id:"xlsx.409",name:"EVEN",description:"0에서 멀어지는 방향으로 짝수까지 올림합니다.",arity:"one",example:"-3"},
   {id:"xlsx.410",name:"ODD",description:"0에서 멀어지는 방향으로 홀수까지 올림합니다.",arity:"one",example:"2.1"},
 ] as const;
-type Entry=typeof integerFunctions[number];
-export const argumentHelp={many:"숫자 또는 범위 1~255개",pair:"크기가 같은 두 범위",two:"분자와 분모",one:"숫자 또는 셀 1개"};
+export const roundingFunctions=[
+  {id:"xlsx.411",name:"CEILING",description:"지정한 배수로 올림합니다. 두 인수가 모두 음수면 0에서 멀어집니다.",arity:"multiple",example:"4.3, 2"},
+  {id:"xlsx.412",name:"FLOOR",description:"지정한 배수로 내림합니다. 두 인수가 모두 음수면 0에 가까워집니다.",arity:"multiple",example:"-4.3, 2"},
+  {id:"xlsx.413",name:"CEILING.PRECISE",description:"배수의 부호와 관계없이 큰 쪽으로 올림합니다.",arity:"optional",example:"-4.3, -2"},
+  {id:"xlsx.414",name:"FLOOR.PRECISE",description:"배수의 부호와 관계없이 작은 쪽으로 내림합니다.",arity:"optional",example:"-4.3"},
+  {id:"xlsx.415",name:"ISO.CEILING",description:"배수의 절댓값을 기준으로 큰 쪽으로 올림합니다.",arity:"optional",example:"-4.3, 2"},
+  {id:"xlsx.416",name:"MULTINOMIAL",description:"합의 계승을 각 수의 계승의 곱으로 나눕니다.",arity:"many",example:"2, 3, 4"},
+  {id:"xlsx.417",name:"FACT",description:"소수 부분을 버린 뒤 계승을 구합니다.",arity:"one",example:"5"},
+  {id:"xlsx.418",name:"FACTDOUBLE",description:"2씩 줄여 가며 곱한 이중 계승을 구합니다.",arity:"one",example:"7"},
+  {id:"xlsx.419",name:"COMBIN",description:"중복 없이 고르는 조합의 수를 구합니다.",arity:"choice",example:"5, 2"},
+  {id:"xlsx.420",name:"COMBINA",description:"중복을 허용해 고르는 조합의 수를 구합니다.",arity:"choice",example:"3, 4"},
+] as const;
+const functions=[...integerFunctions,...roundingFunctions];
+export type Entry=typeof functions[number];
+export const argumentHelp={multiple:"숫자와 배수",optional:"숫자와 선택 사항인 배수(기본값 1)",choice:"전체 개수와 고를 개수",many:"숫자 또는 범위 1~255개",pair:"크기가 같은 두 범위",two:"분자와 분모",one:"숫자 또는 셀 1개"};
 
 function point(ref:string) {
   const match=/^\$?([A-Z]{1,3})\$?([1-9]\d{0,6})$/.exec(ref);
@@ -38,8 +51,8 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
   const dest=point(address);
   const parts=raw.split(",").map(s=>s.trim());
   const arity=entry.arity;
-  if (!integerFunctions.includes(entry)||raw.length>8190||parts.some(s=>!s)||
-      (arity==="many"?parts.length>255:parts.length!==(arity==="one"?1:2)))
+  if (!functions.includes(entry)||raw.length>8190||parts.some(s=>!s)||
+      (arity==="many"?parts.length>255:arity==="optional"?parts.length>2:parts.length!==(arity==="one"?1:2)))
     throw Error(argumentHelp[arity]+"를 쉼표로 구분해 입력하세요.");
   const args=parts.map(part=>{
     if (/^"[^"\p{Cc}]{0,255}"$/u.test(part)) return part;
@@ -51,7 +64,7 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&(arity==="one"||arity==="two")))
+    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (dest.row>=Math.min(a.row,b.row)&&dest.row<=Math.max(a.row,b.row)&&
@@ -59,9 +72,29 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
       throw Error("결과 셀이 인수에 포함되어 순환 참조가 발생합니다.");
     return token;
   });
-  const formula=entry.name+"("+args.join(",")+")";
+  const formula=compatibleFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
   return formula;
+}
+
+// Keep references live when working around differences measured in BetterOffice 0.6.1.
+// Do not rewrite pre-existing formulas or expressions entered in the formula bar.
+function compatibleFormula(name:Entry["name"],args:string[]) {
+  const direct=name+"("+args.join(",")+")";
+  const [n,k]=args;
+  const x=Number(n),y=Number(k);
+  if (name==="FLOOR") {
+    if (Number.isInteger(x)&&Number.isInteger(y)&&y!==0) return direct;
+    if (y>0) return `FLOOR.PRECISE(${n},${k})`;
+    return `IF(${k}+0=0,IF(${n}+0=0,0,1/0),IF(${k}+0>0,FLOOR.PRECISE(${n},${k}),IF(${n}+0<0,CEILING.PRECISE(${n},${k}),${direct})))`;
+  }
+  if (name==="FACTDOUBLE"&&!(x>=0))
+    return `IF(AND(${n}+0>=-1,${n}+0<0),1,${direct})`;
+  if (name==="COMBINA"&&!(x>=y||x<1)) {
+    const a=`TRUNC(${n})`,b=`TRUNC(${k})`;
+    return `IF(AND(${a}>0,${b}>${a}),COMBIN(${a}+${b}-1,${b}),${direct})`;
+  }
+  return direct;
 }
 
 type Api=Pick<XlsxAsyncEditorApi,"readCells"|"applyEdits">;

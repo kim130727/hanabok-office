@@ -1,3 +1,4 @@
+import {normalizeXlsxFormulaCaches} from "../adapters/office/xlsxFormulaCaches.js";
 import {XlsxFunctionGallery} from "./XlsxFunctionGallery";
 import {insertMath,readDestination,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 import { useEngineLifecycle } from "./useEngineLifecycle";
@@ -108,6 +109,7 @@ export default function SpreadsheetPanel({
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
+    prepareEdit: normalizeXlsxFormulaCaches,
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),

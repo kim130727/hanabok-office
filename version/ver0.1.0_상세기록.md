@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-411~420 반올림·조합 함수)
+
+- **개발** — 수식 탭의 수학 함수에서 정수·제곱과 반올림·조합을 선택한다. 배수 선택 인수, 범위와 개별 셀, 순환 참조와 선택한 셀의 기존 내용을 검사한다. 미리보기 수식을 기존 Rust·WASM 엔진으로 계산한다.
+- **호환성** — Excel 16.0 빌드 20729의 97건과 비교해 차이가 있던 FLOOR, FACTDOUBLE, COMBINA의 5건을 갤러리에서 보정했다. 편집본의 큰 숫자 수식 캐시를 지수 표기로 기록해 FACT(170), FACTDOUBLE(300)이 든 문서를 Excel에서 열었다. 원식과 갤러리 수식을 독립 Excel 세션에서 재계산하고 WASM 재열기 결과와 비교했다. [예제와 재검증 방법](../docs/하나복오피스_XLSX_반올림과_조합_함수.md)
+- **검증** — 타입 검사, npm test 대상 357건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 798건, UI 매핑 갱신·대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표 1,580/3,000개(52.7%).
+- **화면** — 웹과 데스크톱 미리보기에서 총 8건을 통과했다. 키보드 이동과 선택, 360px 너비, 편집본 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-rounding.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-rounding-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-rounding.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-rounding-narrow.png)
+- **제한과 미확인** — 기존 수식과 수식 입력줄에서 직접 적은 수식에는 갤러리 보정을 적용하지 않는다. Windows 설치판과 다른 버전의 Excel은 미확인이다. 500 kB 초과 청크 및 글꼴 경로를 실행 시점에 해석한다는 빌드 경고가 남아 있다.
+- **다음** — XLSX-421~430 삼각·로그 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-401~410 수학 정수·제곱 함수)
 
 - **완료** — 수식 → 함수 → [수학 함수](../docs/하나복오피스_XLSX_수학_함수와_계산_검증.md)에 SUMSQ, SUMX2MY2, SUMX2PY2, SUMXMY2, GCD, LCM, QUOTIENT, SIGN, EVEN, ODD를 연결했다. 셀 선택과 시트 이름, 인수 예시와 수식 미리보기를 표시한다. 기존 내용 덮어쓰기는 확인을 받고 버전과 셀 내용이 일치할 때만 적용한다.

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 788,
-  "implementationRate": 52.3,
+  "contractCount": 798,
+  "implementationRate": 52.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1570,
-    "roundtripTested": 930,
+    "implemented": 1580,
+    "roundtripTested": 940,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 430,
+    "native": 440,
     "adapter": 1150,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1340,
+    "unknown": 1330,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 930,
+    "roundtrip-tested": 940,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1340,
+    "proposed": 1330,
     "specified": 10
   },
   "contracts": [
@@ -6343,6 +6343,86 @@
     {
       "id": "XLSX-410",
       "title": "ODD",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-411",
+      "title": "CEILING",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-412",
+      "title": "FLOOR",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-413",
+      "title": "CEILING.PRECISE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-414",
+      "title": "FLOOR.PRECISE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-415",
+      "title": "ISO.CEILING",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-416",
+      "title": "MULTINOMIAL",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-417",
+      "title": "FACT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-418",
+      "title": "FACTDOUBLE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-419",
+      "title": "COMBIN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-420",
+      "title": "COMBINA",
       "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",

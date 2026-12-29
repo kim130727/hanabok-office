@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 788건
-- **기능 구현률 (참고 지표)**: 52.3% (1570 / 3000)
+- **상세 계약(Contract) 작성 수**: 798건
+- **기능 구현률 (참고 지표)**: 52.7% (1580 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1340 | 44.7% |
+| `unknown` | 1330 | 44.3% |
 | `adapter` | 1150 | 38.3% |
-| `native` | 430 | 14.3% |
+| `native` | 440 | 14.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1340 | 44.7% |
-| `roundtrip-tested` | 930 | 31.0% |
+| `proposed` | 1330 | 44.3% |
+| `roundtrip-tested` | 940 | 31.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -830,3 +830,13 @@
 | `XLSX-408` | SIGN | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-409` | EVEN | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-410` | ODD | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-411` | CEILING | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-412` | FLOOR | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-413` | CEILING.PRECISE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-414` | FLOOR.PRECISE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-415` | ISO.CEILING | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-416` | MULTINOMIAL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-417` | FACT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-418` | FACTDOUBLE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-419` | COMBIN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-420` | COMBINA | P1 | `native` | `roundtrip-tested` | No |

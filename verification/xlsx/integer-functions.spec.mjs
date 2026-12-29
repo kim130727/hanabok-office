@@ -113,3 +113,45 @@ test("XLSX-401~410 읽기 전용에서 수학 함수 입력 차단",async({page}
   await expect(button("수학 함수")).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-411~420 함수 전환, 소수 배수와 큰 계승 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("반올림·조합").press("Enter");
+  await expect(button("CEILING")).toHaveAttribute("aria-pressed","true");
+  await button("CEILING").press("ArrowRight");
+  await expect(button("FLOOR")).toBeFocused();
+  await args.fill("0.3");
+  await expect(insert).toBeDisabled();
+  await args.fill("0.3,0.1");
+  await expect(pane.locator("code")).toHaveText("=FLOOR.PRECISE(0.3,0.1)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-rounding";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 0.30");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  await open("D3");
+  await button("반올림·조합").click();
+  await button("FACT").click();
+  await args.fill("170");
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D3 =");
+  await button("닫기").click();
+  const bytes=await download();
+  const xml=inspectOoxmlPackage(bytes,"xlsx").readPartText("xl/worksheets/sheet1.xml");
+  expect(xml).toMatch(/<f>FACT\(170\)<\/f><v>7\.\d+e\+306<\/v>/);
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  expect(book.getWorksheet("계산").getCell("D2").result).toBeCloseTo(0.3,12);
+  await load(bytes);
+  await open("D3");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =FACT(170)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});
