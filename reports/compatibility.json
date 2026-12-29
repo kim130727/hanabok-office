@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 498,
-  "implementationRate": 42.7,
+  "contractCount": 508,
+  "implementationRate": 43,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1280,
+    "implemented": 1290,
     "roundtripTested": 920,
-    "unitTested": 360,
+    "unitTested": 370,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 870,
+    "adapter": 880,
     "extend-engine": 20,
-    "unknown": 1630,
+    "unknown": 1620,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 360,
-    "proposed": 1630,
+    "unit-tested": 370,
+    "proposed": 1620,
     "unsupported": 30,
     "specified": 10
   },
@@ -3343,6 +3343,86 @@
     {
       "id": "DOCX-420",
       "title": "표 옆 문단 흐름",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-421",
+      "title": "위쪽 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-422",
+      "title": "아래쪽 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-423",
+      "title": "왼쪽 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-424",
+      "title": "오른쪽 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-425",
+      "title": "대각선 하향",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-426",
+      "title": "대각선 상향",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-427",
+      "title": "이중 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-428",
+      "title": "점선 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-429",
+      "title": "테마색 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-430",
+      "title": "인접 셀 테두리 충돌",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

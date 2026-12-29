@@ -13,6 +13,7 @@ const orders:Record<string,string[]>={
   tr:["tblPrEx","trPr","tc"],
   trPr:"cnfStyle divId gridBefore gridAfter wBefore wAfter cantSplit trHeight tblHeader tblCellSpacing jc hidden ins del trPrChange".split(" "),
   tc:["tcPr","p","tbl"],
+  tcBorders:"top left start bottom right end insideH insideV tl2br tr2bl".split(" "),
   tcPr:"cnfStyle tcW gridSpan hMerge vMerge tcBorders shd noWrap tcMar textDirection tcFitText vAlign hideMark headers cellIns cellDel cellMerge tcPrChange".split(" ")
 };
 function ensure(parent:Element,key:string) {

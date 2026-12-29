@@ -1,3 +1,4 @@
+import {edges,sides,type Side} from "../adapters/office/docxBorders";
 ﻿import {
   ArrowLeft, ArrowRight, CheckCheck, Columns2, FileText, GalleryVerticalEnd,
   Grid2X2, Image, IndentDecrease, IndentIncrease, Link2, ListTree, MessageSquare,
@@ -11,6 +12,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 interface Props {
   tab: string;
   onSections?: ()=>void;
+  onBorders?: (side:Side)=>void;
   onCellSize?: ()=>void;
   onFloatTable?: ()=>void;
   onHeaders?: ()=>void;
@@ -24,7 +26,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -129,7 +131,16 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.411"
             onClick={onFloatTable}><Settings2/>표 배치</button>
         </Group>}
-        <Group title="서식">{menu("테두리",Grid2X2,table("border"))}</Group>
+        <Group title="서식">{onBorders?<div className="hb-split">
+          <button type="button" className="hb-key" aria-label="셀 테두리" title="셀 테두리" disabled={locked}
+            data-command="docx.421" onClick={()=>onBorders("top")}><Grid2X2/>테두리</button>
+          <RibbonMenu label="테두리 옵션" className="hb-arrow" disabled={locked}>
+            {table("border").map(a=>item(a))}
+            <strong>셀 테두리 설정</strong>
+            {edges.map((side,i)=><button type="button" key={side} data-command={"docx."+(421+i)}
+              onClick={()=>onBorders(side)}>{sides[side]} 테두리</button>)}
+          </RibbonMenu>
+        </div>:menu("테두리",Grid2X2,table("border"))}</Group>
       </>;
       case "picture": return <>
         <Group title="서식">{menu("회전·반전",RotateCw,options("imageTransform"))}</Group>

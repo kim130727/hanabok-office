@@ -1,3 +1,4 @@
+import type {Side} from "../adapters/office/docxBorders";
 import { CollaborationStatus, type CollaborationStatusProps } from "./CollaborationStatus";
 import { useRibbonHints } from "./useOfficeFocus";
 import { composing, disabledReason, searchRibbon } from "../adapters/office/commandRouting";
@@ -120,6 +121,7 @@ export interface OfficeRibbonProps {
   onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
+  onBorders?: (side:Side)=>void;
   onCellSize?: ()=>void;
   tableHit?:boolean;
   onFloatTable?: ()=>void;
@@ -319,6 +321,7 @@ export function OfficeRibbon({
   onScriptFonts,
   underlineMenu,
   onSections,
+  onBorders,
   onCellSize,
   tableHit,
   onFloatTable,
@@ -539,7 +542,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (

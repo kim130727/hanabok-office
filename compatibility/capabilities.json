@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 870,
+      "adapter": 880,
       "extend-engine": 20,
-      "unknown": 1630,
+      "unknown": 1620,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 360,
-      "proposed": 1630,
+      "unit-tested": 370,
+      "proposed": 1620,
       "unsupported": 30,
       "specified": 10
     }
@@ -2070,19 +2070,29 @@
       ],
       "ooxmlHints": "w:tblBorders,w:tcBorders,w:shd",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxBorders.ts",
+          "src/adapters/office/docxBorderXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxCellXml.ts",
+          "src/adapters/office/docxCellSize.ts",
+          "src/components/DocxBorderDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "셀의 네 변과 두 대각선, 선 종류와 문서 테마색 지정 및 인접 셀 충돌 비교"
       },
       "featureCount": 10,
       "featureIds": [

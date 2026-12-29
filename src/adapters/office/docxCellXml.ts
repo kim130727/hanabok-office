@@ -21,7 +21,7 @@ type Selection={paraId:string|null;paragraphText:string};
 type Location={table:number;row:number;cell:number};
 
 function readTable(tbl:Element,s:Element|undefined,topBind:boolean,index:number,selection:Selection|null,
-  matches:Location[],ids:Location[]):SizeTable {
+  matches:Location[],ids:Location[],borders:boolean):SizeTable {
   const props=child(tbl,"tblPr"),m=child(s,"pgMar"),cols=child(s,"cols");
   const body=count(child(s,"pgSz"),"w",11906)-count(m,"left",1440)-count(m,"right",1440)-(topBind?0:count(m,"gutter",0));
   const n=count(cols,"num",1);
@@ -33,8 +33,9 @@ function readTable(tbl:Element,s:Element|undefined,topBind:boolean,index:number,
   const grid=children(child(tbl,"tblGrid"),"gridCol").map(col=>count(col,"w",0));
   if (!grid.length||grid.some(w=>!Number.isInteger(w)||w<0)||!(page>0&&preferred>0))
     throw Error("표 격자와 구역 너비를 확인하세요.");
-  if (child(props,"tblpPr")||children(tbl,"tr").length!==tbl.getElementsByTagNameNS(W,"tr").length)
-    throw Error("부동 표와 중첩 표는 크기 편집을 지원하지 않습니다.");
+  if (borders&&on(child(props,"bidiVisual"))) throw Error("오른쪽에서 왼쪽으로 배치된 표는 지원하지 않습니다.");
+  if ((!borders&&child(props,"tblpPr"))||children(tbl,"tr").length!==tbl.getElementsByTagNameNS(W,"tr").length)
+    throw Error(borders?"중첩 표는 지원하지 않습니다.":"부동 표와 중첩 표는 크기 편집을 지원하지 않습니다.");
   const active=new Map<number,Cell>();
   const rows=children(tbl,"tr").map((tr,row)=>{
     const pr=child(tr,"trPr"),h=child(pr,"trHeight");
@@ -84,14 +85,14 @@ function readTable(tbl:Element,s:Element|undefined,topBind:boolean,index:number,
     title:rows[0].cells.map(c=>c.text).join(" ").trim().slice(0,32)||"빈 표",problem:""};
 }
 
-export function cellSizeSource(bytes:Uint8Array,selection:Selection|null) {
+export function tableDocument(bytes:Uint8Array,selection:Selection|null,borders:boolean) {
   const zip=readZipEntries(bytes),doc=parse(zip.readEntryBytes(part)!,"document");
   const body=child(doc.documentElement,"body"),data=zip.readEntryBytes("word/settings.xml");
   const settings=data?parse(data,"settings"):undefined;
   if (!body||settings?.getElementsByTagNameNS(W,"documentProtection").length||
       ["permStart","sectPrChange","tblPrChange","tblGridChange","trPrChange","tcPrChange","cellIns","cellDel","cellMerge"]
         .some(k=>doc.getElementsByTagNameNS(W,k).length))
-    throw Error("보호 문서 또는 표·구역 변경 이력이 있는 문서에서는 크기를 변경할 수 없습니다.");
+    throw Error("보호 문서 또는 표·구역 변경 이력이 있는 문서에서는 표를 변경할 수 없습니다.");
   const sections=sectionNodes(body);
   const tables:SizeTable[]=[],matches:Location[]=[],ids:Location[]=[];
   let section=0;
@@ -100,7 +101,7 @@ export function cellSizeSource(bytes:Uint8Array,selection:Selection|null) {
     if (e.localName==="p"&&child(child(e,"pPr"),"sectPr")) section++;
     if (e.localName!=="tbl") continue;
     try {
-      tables.push(readTable(e,sections[section],on(child(settings?.documentElement,"gutterAtTop")),tables.length,selection,matches,ids));
+      tables.push(readTable(e,sections[section],on(child(settings?.documentElement,"gutterAtTop")),tables.length,selection,matches,ids,borders));
     } catch(err) {
       tables.push({rows:[],grid:[],page:0,preferred:0,gap:0,indent:0,layout:"",title:"편집 제한",problem:(err as Error).message});
     }
@@ -116,38 +117,47 @@ export function cellSizeSource(bytes:Uint8Array,selection:Selection|null) {
       .flatMap(tbl=>Array.from(tbl.getElementsByTagNameNS(W,"p")));
     if (paragraphs.filter(p=>text(p)===selection?.paragraphText).length===1) selected=matches[0];
   }
+  return {tables,selected,zip,elements:children(body,"tbl"),
+    copy(index:number,apply:(table:Element)=>void) {
+      const copy=doc.cloneNode(true) as XMLDocument;
+      apply(children(child(copy.documentElement,"body"),"tbl")[index]);
+      const files:Record<string,Uint8Array>=Object.create(null);
+      for (const key of zip.entries.keys()) files[key]=key===part?
+        new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
+      return zipSync(files,{level:6});
+    }};
+}
+
+export function cellSizeSource(bytes:Uint8Array,selection:Selection|null) {
+  const {tables,selected,copy}=tableDocument(bytes,selection,false);
   return {tables,selected,
     createCopy(index:number,d:SizeDraft) {
       const info=tables[index];
       if (!info) throw Error("표를 선택하세요.");
       const plan=sizePlan(info,d);
-      const copy=doc.cloneNode(true) as XMLDocument;
-      const tbl=children(child(copy.documentElement,"body"),"tbl")[index];
-      if (d.policy||d.gap!==""||d.indent!=="") {
-        const props=ensure(tbl,"tblPr");
-        if (d.policy) set(ensure(props,"tblLayout"),"type",d.policy);
-        if (d.gap!=="") fixed(props,"tblCellSpacing",plan.gap);
-        if (d.indent!=="") fixed(props,"tblInd",plan.indent);
-      }
-      children(tbl,"tr").forEach((tr,i)=>{
-        const height=d.rows[i];
-        if (height) {
-          const h=ensure(ensure(tr,"trPr"),"trHeight");
-          set(h,"hRule",height.type);
-          set(h,"val",encodeSize(height,true));
+      return copy(index,tbl=>{
+        if (d.policy||d.gap!==""||d.indent!=="") {
+          const props=ensure(tbl,"tblPr");
+          if (d.policy) set(ensure(props,"tblLayout"),"type",d.policy);
+          if (d.gap!=="") fixed(props,"tblCellSpacing",plan.gap);
+          if (d.indent!=="") fixed(props,"tblInd",plan.indent);
         }
-        children(tr,"tc").forEach((tc,j)=>{
-          const width=d.cells[info.rows[i].cells[j].key];
-          if (!width) return;
-          const w=ensure(ensure(tc,"tcPr"),"tcW");
-          set(w,"type",width.type);
-          set(w,"w",encodeSize(width));
+        children(tbl,"tr").forEach((tr,i)=>{
+          const height=d.rows[i];
+          if (height) {
+            const h=ensure(ensure(tr,"trPr"),"trHeight");
+            set(h,"hRule",height.type);
+            set(h,"val",encodeSize(height,true));
+          }
+          children(tr,"tc").forEach((tc,j)=>{
+            const width=d.cells[info.rows[i].cells[j].key];
+            if (!width) return;
+            const w=ensure(ensure(tc,"tcPr"),"tcW");
+            set(w,"type",width.type);
+            set(w,"w",encodeSize(width));
+          });
         });
       });
-      const files:Record<string,Uint8Array>=Object.create(null);
-      for (const key of zip.entries.keys()) files[key]=key===part?
-        new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
-      return zipSync(files,{level:6});
     }};
 }
 export type CellSizeSource=ReturnType<typeof cellSizeSource>;
