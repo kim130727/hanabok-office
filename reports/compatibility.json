@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 658,
-  "implementationRate": 48,
+  "contractCount": 668,
+  "implementationRate": 48.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1440,
+    "implemented": 1450,
     "roundtripTested": 920,
-    "unitTested": 520,
+    "unitTested": 530,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1030,
+    "adapter": 1040,
     "extend-engine": 20,
-    "unknown": 1470,
+    "unknown": 1460,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 520,
-    "proposed": 1470,
+    "unit-tested": 530,
+    "proposed": 1460,
     "unsupported": 30,
     "specified": 10
   },
@@ -4623,6 +4623,86 @@
     {
       "id": "DOCX-580",
       "title": "각주 존재 쪽 재조판",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-581",
+      "title": "변경 추적 작성자 구분",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-582",
+      "title": "변경 추적 타임스탬프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-583",
+      "title": "추적 표 행 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-584",
+      "title": "추적 표 행 삭제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-585",
+      "title": "추적 셀 병합",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-586",
+      "title": "추적 문단 나누기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-587",
+      "title": "추적 문단 병합",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-588",
+      "title": "추적 스타일 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-589",
+      "title": "특정 작성자 변경 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-590",
+      "title": "변경 목록 탐색",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1030,
+      "adapter": 1040,
       "extend-engine": 20,
-      "unknown": 1470,
+      "unknown": 1460,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 520,
-      "proposed": 1470,
+      "unit-tested": 530,
+      "proposed": 1460,
       "unsupported": 30,
       "specified": 10
     }
@@ -2921,19 +2921,32 @@
       ],
       "ooxmlHints": "w:ins,w:del,w:rPrChange,w:tblPrChange",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxRevisions.ts",
+          "src/adapters/office/docxRevisionsXml.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/documentProperties.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/docxTableTextXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxRevisionPane.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "작성자별 변경 목록과 시각, 행·셀·문단·스타일 추적 및 선택한 변경의 승인·거부"
       },
       "featureCount": 10,
       "featureIds": [

@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onRevisions?: ()=>void;
   onNotes?: ()=>void;
   onIndex?: ()=>void;
   onToc?: ()=>void;
@@ -45,7 +46,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -166,6 +167,8 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         <Group title="메모">{key("commentsSidebar",MessageSquare)}</Group>
         <Group title="변경 내용 탐색"><div className="hb-row">
           {key("reviewPrevious",ArrowLeft)}{key("reviewNext",ArrowRight)}
+          {onRevisions&&<button type="button" className="hb-key" disabled={busy} aria-haspopup="dialog"
+            data-command="docx.590" onClick={onRevisions}><PanelRight/>변경 목록</button>}
         </div></Group>
         <Group title="변경 내용 처리"><div className="hb-row">
           {key("reviewAccept",CheckCheck)}{key("reviewReject",X)}
