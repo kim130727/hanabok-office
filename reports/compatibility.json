@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 648,
-  "implementationRate": 47.7,
+  "contractCount": 658,
+  "implementationRate": 48,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1430,
+    "implemented": 1440,
     "roundtripTested": 920,
-    "unitTested": 510,
+    "unitTested": 520,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1020,
+    "adapter": 1030,
     "extend-engine": 20,
-    "unknown": 1480,
+    "unknown": 1470,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 510,
-    "proposed": 1480,
+    "unit-tested": 520,
+    "proposed": 1470,
     "unsupported": 30,
     "specified": 10
   },
@@ -4544,6 +4544,86 @@
       "id": "DOCX-570",
       "title": "참고문헌 목록 보존",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-571",
+      "title": "각주 구분선",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-572",
+      "title": "각주 연속 구분선",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-573",
+      "title": "각주 이어짐 안내",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-574",
+      "title": "본문 참조 위첨자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-575",
+      "title": "각주 번호 시작값",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-576",
+      "title": "각주 사용자 기호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-577",
+      "title": "미주 번호 시작값",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-578",
+      "title": "미주 구분선",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-579",
+      "title": "각주 긴 문단 분할",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-580",
+      "title": "각주 존재 쪽 재조판",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

@@ -21,7 +21,7 @@ const settingsOrder=("writeProtection view zoom removePersonalInformation remove
   "formsDesign attachedTemplate linkStyles stylePaneFormatFilter stylePaneSortMethod documentType mailMerge revisionView "+
   "trackRevisions doNotTrackMoves doNotTrackFormatting documentProtection autoFormatOverride styleLockTheme styleLockQFSet "+
   "defaultTabStop autoHyphenation consecutiveHyphenLimit hyphenationZone doNotHyphenateInCaps showEnvelope summaryLength "+
-  "clickAndTypeStyle defaultTableStyle evenAndOddHeaders bookFoldRevPrinting bookFoldPrinting bookFoldPrintingSheets").split(" ");
+  "clickAndTypeStyle defaultTableStyle evenAndOddHeaders bookFoldRevPrinting bookFoldPrinting bookFoldPrintingSheets drawingGridHorizontalSpacing drawingGridVerticalSpacing displayHorizontalDrawingGridEvery displayVerticalDrawingGridEvery doNotUseMarginsForDrawingGridOrigin drawingGridHorizontalOrigin drawingGridVerticalOrigin doNotShadeFormData noPunctuationKerning characterSpacingControl printTwoOnOne strictFirstAndLastChars noLineBreaksAfter noLineBreaksBefore savePreviewPicture doNotValidateAgainstSchema saveInvalidXml ignoreMixedContent alwaysShowPlaceholderText doNotDemarcateInvalidXml saveXmlDataOnly useXSLTWhenSaving saveThroughXslt showXMLTags alwaysMergeEmptyNamespace updateFields hdrShapeDefaults footnotePr endnotePr").split(" ");
 
 function ensure(parent:Element,name:string,order=sectionOrder) {
   const old=child(parent,name);
@@ -35,6 +35,10 @@ function ensure(parent:Element,name:string,order=sectionOrder) {
 
 export function ensureEvenAndOdd(settings:Element) {
   return ensure(settings,"evenAndOddHeaders",settingsOrder);
+}
+
+export function ensureNoteSettings(settings:Element,name:string) {
+  return ensure(settings,name,settingsOrder);
 }
 
 export function ensureSectionProperty(section:Element,name:string) {

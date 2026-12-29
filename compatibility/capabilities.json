@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1020,
+      "adapter": 1030,
       "extend-engine": 20,
-      "unknown": 1480,
+      "unknown": 1470,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 510,
-      "proposed": 1480,
+      "unit-tested": 520,
+      "proposed": 1470,
       "unsupported": 30,
       "specified": 10
     }
@@ -2867,19 +2867,32 @@
       ],
       "ooxmlHints": "w:footnotePr,w:endnotePr,w:separator",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxNotes.ts",
+          "src/adapters/office/docxNotesXml.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/documentProperties.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/docxPageXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxNotesDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "각주와 미주의 구분선·시작 번호, 본문 참조와 사용자 기호, 긴 문단 분할과 재조판"
       },
       "featureCount": 10,
       "featureIds": [

@@ -64,12 +64,12 @@ export function fieldDocument<T>(bytes:Uint8Array,model:Properties,parseCode:(in
     throw Error("보호 또는 변경 추적 중인 문서는 필드를 편집할 수 없습니다.");
   const paras=children(body,"p");
   const {found,blocked}=scan(paras,parseCode);
-  function copy(change:(target:Element)=>void) {
+  function copy(change:(target:Element,files:Record<string,Uint8Array>)=>void) {
     const copy=doc.cloneNode(true) as XMLDocument;
-    change(child(copy.documentElement,"body")!);
     const files:Record<string,Uint8Array>=Object.create(null);
-    for (const key of zip.entries.keys()) files[key]=key===part?
-      new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
+    for (const key of zip.entries.keys()) if (key!==part) files[key]=zip.readEntryBytes(key)!;
+    change(child(copy.documentElement,"body")!,files);
+    files[part]=new TextEncoder().encode(new XMLSerializer().serializeToString(copy));
     // The worker stamps dcterms:modified on every snapshot. Keep the saved properties
     // until the normal write path applies any pending user edits.
     if (files["docProps/core.xml"]) files["docProps/core.xml"]=new TextEncoder().encode(model.coreXml);

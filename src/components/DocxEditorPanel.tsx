@@ -1,3 +1,5 @@
+import {DocxNotesDialog} from "./DocxNotesDialog";
+import {noteSource,type NoteSource} from "../adapters/office/docxNotesXml";
 import {DocxIndexDialog} from "./DocxIndexDialog";
 import {indexSource,type IndexSource} from "../adapters/office/docxIndexXml";
 import {DocxTocDialog} from "./DocxTocDialog";
@@ -274,6 +276,8 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [notes,setNotes]=useState<NoteSource|null>(null);
+  useEffect(()=>setNotes(null),[docBytes,canEdit]);
   const [indexData,setIndexData]=useState<IndexSource|null>(null);
   useEffect(()=>setIndexData(null),[docBytes,canEdit]);
   const [toc,setToc]=useState<TocSource|null>(null);
@@ -282,7 +286,7 @@ export default function DocxEditorPanel({
   useEffect(()=>setAutoField(null),[docBytes,canEdit]);
   const [infoField,setInfoField]=useState<{source:InfoFieldSource;kind:InfoKind}|null>(null);
   useEffect(()=>setInfoField(null),[docBytes,canEdit]);
-  async function openField(request:{info:InfoKind}|{auto:AutoKind}|{toc:true}|{index:true}) {
+  async function openField(request:{info:InfoKind}|{auto:AutoKind}|{toc:true}|{index:true}|{notes:true}) {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
@@ -293,7 +297,8 @@ export default function DocxEditorPanel({
       const bytes=await serialize();
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
       const data=new Uint8Array(bytes);
-      if ("index" in request) setIndexData(indexSource(data,model,canvasRoot.current,info?.paraId??null));
+      if ("notes" in request) setNotes(noteSource(data,model,canvasRoot.current));
+      else if ("index" in request) setIndexData(indexSource(data,model,canvasRoot.current,info?.paraId??null));
       else if ("toc" in request) setToc(tocSource(data,model,canvasRoot.current,info?.paraId??null));
       else if ("auto" in request) setAutoField({source:autoFieldSource(data,model,info??null),kind:request.auto});
       else setInfoField({source:infoFieldSource(data,model,doc.title,info?.paraId??null,canvasRoot.current,api.getTotalPages()),kind:request.info});
@@ -642,6 +647,18 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {notes && canEdit && <DocxNotesDialog source={notes} close={()=>{
+        setNotes(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setNotes(null);void write("copy",bytes);}}
+        render={(bytes,page,ready,fail)=><DocxEditor documentBuffer={bytes} readOnly mode="viewing"
+          className="w-full h-full" style={{width:"100%",height:"100%"}} toolbar={null} i18n={ko}
+          fontFamilies={HANABOK_DOCX_FONTS} measurementFontProvider={fontProvider} downloadOnSave={false}
+          onReady={api=>{
+            const count=api.getTotalPages();
+            ready(count);
+            if (page>1&&count) api.scrollToPage(Math.min(count,page));
+          }} onError={()=>fail("사본을 다시 조판할 수 없습니다.")}/>} />}
       {indexData && canEdit && <DocxIndexDialog source={indexData} close={()=>{
         setIndexData(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -713,7 +730,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onIndex={()=>openField({index:true})} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onIndex={()=>openField({index:true})} onNotes={()=>openField({notes:true})} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
