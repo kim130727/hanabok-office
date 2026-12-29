@@ -121,6 +121,8 @@ export interface OfficeRibbonProps {
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
   onCellSize?: ()=>void;
+  tableHit?:boolean;
+  onFloatTable?: ()=>void;
   onHeaders?: ()=>void;
   onLineNumbers?: ()=>void;
   onPageLayout?: ()=>void;
@@ -318,6 +320,8 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onCellSize,
+  tableHit,
+  onFloatTable,
   onHeaders,
   onLineNumbers,
   onPageLayout,
@@ -346,7 +350,7 @@ export function OfficeRibbon({
 
   const layoutTabs = engineKey ? RIBBON_TAB_LAYOUTS[engineKey].filter(tab => {
     if (tab.key === "picture") return commandAdapter?.canExecute("imageTransform", { action: "flipH" });
-    if (tab.key === "table") return commandAdapter?.canExecute("tableAction", "selectTable");
+    if (tab.key === "table") return tableHit || commandAdapter?.canExecute("tableAction", "selectTable");
     return true;
   }) : null;
   const lostContext = (activeTab === "table" || activeTab === "picture")
@@ -535,7 +539,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onCellSize={onCellSize} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (

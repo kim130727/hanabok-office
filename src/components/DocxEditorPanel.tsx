@@ -1,3 +1,5 @@
+import {DocxFloatTableDialog} from "./DocxFloatTableDialog";
+import {floatSource,type FloatSource} from "../adapters/office/docxFloatXml";
 import {DocxCellSizeDialog} from "./DocxCellSizeDialog";
 import {cellSizeSource,type CellSizeSource} from "../adapters/office/docxCellXml";
 import {DocxHeaderDialog} from "./DocxHeaderDialog";
@@ -236,6 +238,41 @@ export default function DocxEditorPanel({
   useEffect(()=>setSections(null),[docBytes,canEdit]);
   const [cellSize,setCellSize]=useState<CellSizeSource|null>(null);
   useEffect(()=>setCellSize(null),[docBytes,canEdit]);
+  // When a floating table overlaps a preceding paragraph the worker may
+  // place its caret in the paragraph. Keep placement reachable from the
+  // table text that was hit, without enabling structural edits on the body.
+  const [tableHit,setTableHit]=useState<string|null>(null);
+  useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  function tablePointer(event:React.PointerEvent<HTMLDivElement>) {
+    invalidateCaret();
+    setTableHit(null);
+    if (!canEdit || event.button!==0) return;
+    const page=(event.target as Element).closest(".canvas-page");
+    if (!page) return;
+    const runs=page.querySelectorAll(".layout-page-content > .layout-table .layout-run-text");
+    for (const run of runs) {
+      const box=run.getBoundingClientRect();
+      if (event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) continue;
+      setTableHit(run.closest(".layout-paragraph")?.textContent??"");
+      break;
+    }
+  }
+  async function openTableSettings(mode:"size"|"placement") {
+    const api=editorApiRef.current;
+    const inTable=commands?.canExecute("tableAction","selectTable");
+    if (!api || !canEdit || saving || (!inTable&&(mode==="size"||tableHit===null))) return;
+    try {
+      await api.flushPendingInput();
+      const selection=inTable?await api.readSelectionInfo():{paraId:null,paragraphText:tableHit??""};
+      if (api!==editorApiRef.current) return;
+      const bytes=await serialize();
+      if (!bytes || api!==editorApiRef.current) return;
+      if (mode==="size") setCellSize(cellSizeSource(new Uint8Array(bytes),selection));
+      else setFloatTable(floatSource(new Uint8Array(bytes),selection));
+    } catch (error) { reportError(error); }
+  }
+  const [floatTable,setFloatTable]=useState<FloatSource|null>(null);
+  useEffect(()=>setFloatTable(null),[docBytes,canEdit]);
   const [headers,setHeaders]=useState<HeaderSource|null>(null);
   useEffect(()=>setHeaders(null),[docBytes,canEdit]);
   const [lines,setLines]=useState<{source:LineSource;layout:Frames}|null>(null);
@@ -483,6 +520,10 @@ export default function DocxEditorPanel({
         setCellSize(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setCellSize(null); void write("copy",bytes);}} />}
+      {floatTable && canEdit && <DocxFloatTableDialog source={floatTable} close={()=>{
+        setFloatTable(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setFloatTable(null); void write("copy",bytes);}} />}
       {headers && canEdit && <DocxHeaderDialog source={headers} close={()=>{
         setHeaders(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -500,17 +541,9 @@ export default function DocxEditorPanel({
             if (bytes && api===editorApiRef.current) setSections(sectionSource(new Uint8Array(bytes)));
           } catch (error) { reportError(error); }
         }}
-        onCellSize={async ()=>{
-          const api=editorApiRef.current;
-          if (!api || !canEdit || saving || !commands?.canExecute("tableAction","selectTable")) return;
-          try {
-            await api.flushPendingInput();
-            const selection=await api.readSelectionInfo();
-            if (api!==editorApiRef.current) return;
-            const bytes=await serialize();
-            if (bytes && api===editorApiRef.current) setCellSize(cellSizeSource(new Uint8Array(bytes),selection));
-          } catch (error) { reportError(error); }
-        }}
+        tableHit={tableHit!==null}
+        onCellSize={()=>openTableSettings("size")}
+        onFloatTable={()=>openTableSettings("placement")}
         onHeaders={async ()=>{
           const api=editorApiRef.current;
           if (!api || !canEdit || saving) return;
@@ -838,8 +871,8 @@ export default function DocxEditorPanel({
         </div>
       ) : (
         <div ref={canvasRoot}
-          onKeyDownCapture={handleBodyKey}
-          onPointerDownCapture={invalidateCaret}
+          onKeyDownCapture={e=>{setTableHit(null);handleBodyKey(e);}}
+          onPointerDownCapture={tablePointer}
           onBlurCapture={e => { invalidateCaret(); finishComposition(e.target); }}
           onCompositionStartCapture={e => startComposition(e.target)}
           onCompositionUpdateCapture={e => { if (!ime.active()) startComposition(e.target); }}

@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 860,
+      "adapter": 870,
       "extend-engine": 20,
-      "unknown": 1640,
+      "unknown": 1630,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 350,
-      "proposed": 1640,
+      "unit-tested": 360,
+      "proposed": 1630,
       "unsupported": 30,
       "specified": 10
     }
@@ -2019,19 +2019,29 @@
       ],
       "ooxmlHints": "w:tblPr,w:tblpPr,w:tblOverlap",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxFloatTable.ts",
+          "src/adapters/office/docxFloatXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/docxPageXml.ts",
+          "src/components/DocxFloatTableDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "표의 인라인·부동 전환, 페이지·여백·문단 기준 위치, 감싸기 간격, 겹침 방지와 앵커 이동"
       },
       "featureCount": 10,
       "featureIds": [

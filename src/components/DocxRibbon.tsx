@@ -12,6 +12,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onCellSize?: ()=>void;
+  onFloatTable?: ()=>void;
   onHeaders?: ()=>void;
   onLineNumbers?: ()=>void;
   onPageLayout?: ()=>void;
@@ -23,7 +24,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -123,6 +124,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         {onCellSize && <Group title="크기">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.401"
             onClick={onCellSize}><Settings2/>셀 크기</button>
+        </Group>}
+        {onFloatTable && <Group title="배치">
+          <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.411"
+            onClick={onFloatTable}><Settings2/>표 배치</button>
         </Group>}
         <Group title="서식">{menu("테두리",Grid2X2,table("border"))}</Group>
       </>;

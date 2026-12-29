@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 488,
-  "implementationRate": 42.3,
+  "contractCount": 498,
+  "implementationRate": 42.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1270,
+    "implemented": 1280,
     "roundtripTested": 920,
-    "unitTested": 350,
+    "unitTested": 360,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 860,
+    "adapter": 870,
     "extend-engine": 20,
-    "unknown": 1640,
+    "unknown": 1630,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 350,
-    "proposed": 1640,
+    "unit-tested": 360,
+    "proposed": 1630,
     "unsupported": 30,
     "specified": 10
   },
@@ -3263,6 +3263,86 @@
     {
       "id": "DOCX-410",
       "title": "표 들여쓰기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-411",
+      "title": "인라인 표",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-412",
+      "title": "부동 표",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-413",
+      "title": "표 텍스트 감싸기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-414",
+      "title": "표 가로 절대 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-415",
+      "title": "표 세로 절대 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-416",
+      "title": "표 기준 페이지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-417",
+      "title": "표 기준 여백",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-418",
+      "title": "표 겹침 방지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-419",
+      "title": "표 앵커 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-420",
+      "title": "표 옆 문단 흐름",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
