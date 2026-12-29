@@ -1,3 +1,4 @@
+import {DocxShapeArrangeDialog} from "./DocxShapeArrangeDialog";
 import {DocxShapeGallery} from "./DocxShapeGallery";
 import {shapeSource,type ShapeSource} from "../adapters/office/docxFloatingShapeXml";
 import {DocxPictureEffectsGallery} from "./DocxPictureEffectsGallery";
@@ -263,14 +264,18 @@ export default function DocxEditorPanel({
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
   const [shapes,setShapes]=useState<ShapeSource|null>(null);
   useEffect(()=>setShapes(null),[docBytes,canEdit]);
-  async function openShapes() {
+  const [arranging,setArranging]=useState(false);
+  async function openShapes(arrange=false) {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
       const info=await api.readSelectionInfo();
       if (api!==editorApiRef.current) return;
       const bytes=await serialize();
-      if (bytes&&api===editorApiRef.current) setShapes(shapeSource(new Uint8Array(bytes),info?.paraId??null,docBytes));
+      if (bytes&&api===editorApiRef.current) {
+        setShapes(shapeSource(new Uint8Array(bytes),info?.paraId??null,docBytes));
+        setArranging(arrange);
+      }
     } catch(error) {reportError(error);}
   }
   const [pictureHit,setPictureHit]=useState<PictureHit|null>(null);
@@ -541,6 +546,7 @@ export default function DocxEditorPanel({
     }
   };
 
+  const ShapeDialog=arranging?DocxShapeArrangeDialog:DocxShapeGallery;
   const PictureDialog=picture?.panel==="effects"?DocxPictureEffectsGallery:
     picture?.panel==="format"||picture?.panel==="insert"?DocxPictureFormatPane:
     picture?.panel==="anchor"?DocxPictureAnchorDialog:DocxPictureWrapDialog;
@@ -586,7 +592,7 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
-      {shapes && canEdit && <DocxShapeGallery source={shapes} close={()=>{
+      {shapes && canEdit && <ShapeDialog source={shapes} close={()=>{
         setShapes(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setShapes(null);void write("copy",bytes);}} />}
@@ -637,7 +643,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={openShapes} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}

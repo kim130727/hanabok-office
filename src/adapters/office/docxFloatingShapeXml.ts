@@ -1,3 +1,4 @@
+import {arrangement,type Arrangement} from "./docxShapeLayoutXml";
 import {zipSync} from "fflate";
 import {readZipEntries} from "./ooxmlPackage.js";
 import {parse} from "./docxSettingsXml";
@@ -136,20 +137,29 @@ export function shapeSource(bytes:Uint8Array,paraId:string|null,original:Uint8Ar
       new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
     return zipSync(files,{level:6});
   }
+  function reservedIds() {
+    const ids=new Set<number>();
+    function collect(root:XMLDocument) {
+      for (const e of Array.from(root.getElementsByTagNameNS(wp,"docPr"))) ids.add(Number(e.getAttribute("id")));
+    }
+
+    for (const key of zip.entries.keys()) {
+      const name=/^word\/(header|footer)\d*\.xml$/i.exec(key);
+      if (name) collect(parse(zip.readEntryBytes(key)!,name[1].toLowerCase()==="header"?"hdr":"ftr"));
+    }
+    return ids;
+  }
+  const reserved=reservedIds();
   return {
+    layout:()=>arrangement(body,reserved),
+    arrangeCopy:(state:Arrangement)=>save(root=>state.write(root)),
     boxes,selected:selected<0?paragraphs.length:selected,
     paragraphs:paragraphs.map((p,i)=>(i+1)+". "+(text(p).trim().slice(0,32)||"본문 문단")),
     create(index:number,d:Shape) {
       if (!Number.isInteger(index)||index<0||index>paragraphs.length) throw Error("기준 문단을 고르세요.");
-      const ids=new Set<number>();
-      function collect(root:XMLDocument) {
-        for (const e of Array.from(root.getElementsByTagNameNS(wp,"docPr"))) ids.add(Number(e.getAttribute("id")));
-      }
-      collect(doc);
-      for (const key of zip.entries.keys()) {
-        const name=/^word\/(header|footer)\d*\.xml$/i.exec(key);
-        if (name) collect(parse(zip.readEntryBytes(key)!,name[1].toLowerCase()==="header"?"hdr":"ftr"));
-      }
+      const ids=new Set(reserved);
+      for (const e of Array.from(doc.getElementsByTagNameNS("*","*")))
+        if (e.localName==="docPr"||e.localName==="cNvPr") ids.add(Number(e.getAttribute("id")));
       let id=1;
       while (ids.has(id)) id++;
       return save(root=>{

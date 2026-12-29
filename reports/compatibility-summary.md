@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 588건
-- **기능 구현률 (참고 지표)**: 45.7% (1370 / 3000)
+- **상세 계약(Contract) 작성 수**: 598건
+- **기능 구현률 (참고 지표)**: 46% (1380 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1540 | 51.3% |
-| `adapter` | 960 | 32.0% |
+| `unknown` | 1530 | 51.0% |
+| `adapter` | 970 | 32.3% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1540 | 51.3% |
+| `proposed` | 1530 | 51.0% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 450 | 15.0% |
+| `unit-tested` | 460 | 15.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -545,6 +545,16 @@
 | `DOCX-508` | 텍스트 상자 연결 보존 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-509` | 텍스트 상자 수직 정렬 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-510` | 텍스트 상자 여백 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-511` | 도형 다중 선택 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-512` | 도형 그룹화 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-513` | 도형 그룹 해제 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-514` | 앞으로 한 단계 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-515` | 뒤로 한 단계 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-516` | 맨 앞으로 배치 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-517` | 맨 뒤로 배치 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-518` | 가로 정렬 다중 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-519` | 세로 정렬 다중 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-520` | 선택 창 탐색 | P2 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

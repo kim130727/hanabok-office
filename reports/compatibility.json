@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 588,
-  "implementationRate": 45.7,
+  "contractCount": 598,
+  "implementationRate": 46,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1370,
+    "implemented": 1380,
     "roundtripTested": 920,
-    "unitTested": 450,
+    "unitTested": 460,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 960,
+    "adapter": 970,
     "extend-engine": 20,
-    "unknown": 1540,
+    "unknown": 1530,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 450,
-    "proposed": 1540,
+    "unit-tested": 460,
+    "proposed": 1530,
     "unsupported": 30,
     "specified": 10
   },
@@ -4063,6 +4063,86 @@
     {
       "id": "DOCX-510",
       "title": "텍스트 상자 여백",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-511",
+      "title": "도형 다중 선택",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-512",
+      "title": "도형 그룹화",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-513",
+      "title": "도형 그룹 해제",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-514",
+      "title": "앞으로 한 단계",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-515",
+      "title": "뒤로 한 단계",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-516",
+      "title": "맨 앞으로 배치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-517",
+      "title": "맨 뒤로 배치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-518",
+      "title": "가로 정렬 다중 도형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-519",
+      "title": "세로 정렬 다중 도형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-520",
+      "title": "선택 창 탐색",
       "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",

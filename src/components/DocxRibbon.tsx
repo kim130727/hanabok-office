@@ -15,6 +15,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onArrange?: ()=>void;
   onFloatingShape?: ()=>void;
   onEffects?: ()=>void;
   onFormat?: (insert:boolean)=>void;
@@ -36,7 +37,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -81,8 +82,13 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
             onClick={()=>onFormat(true)}><PanelRight/>그림 파일 삽입</button>}
         </Group>
         {onFloatingShape&&<Group title="도형">
-          <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
-            onClick={onFloatingShape}><LayoutGrid/>부동 도형</button>
+          <div className="hb-split">
+            <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+              onClick={onFloatingShape}><LayoutGrid/>부동 도형</button>
+            {onArrange&&<RibbonMenu label="도형 배열" className="hb-arrow" disabled={locked}>
+              <button type="button" data-command="docx.520" onClick={onArrange}>선택 창</button>
+            </RibbonMenu>}
+          </div>
         </Group>}
         <Group title="링크·참조"><div className="hb-row">
           {key("insertLink",Link2)}{key("insertTOC",ListTree)}
