@@ -85,7 +85,11 @@ function readTable(tbl:Element,s:Element|undefined,topBind:boolean,index:number,
     title:rows[0].cells.map(c=>c.text).join(" ").trim().slice(0,32)||"빈 표",problem:""};
 }
 
-export function tableDocument(bytes:Uint8Array,selection:Selection|null,borders:boolean) {
+export function structureGrid(tbl:Element) {
+  return readTable(tbl,undefined,false,0,null,[],[],true);
+}
+
+export function tableDocument(bytes:Uint8Array,selection:Selection|null,borders:boolean,allowEmpty=false) {
   const zip=readZipEntries(bytes),doc=parse(zip.readEntryBytes(part)!,"document");
   const body=child(doc.documentElement,"body"),data=zip.readEntryBytes("word/settings.xml");
   const settings=data?parse(data,"settings"):undefined;
@@ -106,7 +110,7 @@ export function tableDocument(bytes:Uint8Array,selection:Selection|null,borders:
       tables.push({rows:[],grid:[],page:0,preferred:0,gap:0,indent:0,layout:"",title:"편집 제한",problem:(err as Error).message});
     }
   }
-  if (!tables.length) throw Error("본문 표 안에 커서를 놓으세요.");
+  if (!tables.length&&!allowEmpty) throw Error("본문 표 안에 커서를 놓으세요.");
   // A duplicate inside a skipped or nested table must not redirect the edit
   // to the only matching cell in an editable table.
   let selected=ids.length===1?ids[0]:undefined;
@@ -117,15 +121,18 @@ export function tableDocument(bytes:Uint8Array,selection:Selection|null,borders:
       .flatMap(tbl=>Array.from(tbl.getElementsByTagNameNS(W,"p")));
     if (paragraphs.filter(p=>text(p)===selection?.paragraphText).length===1) selected=matches[0];
   }
-  return {tables,selected,zip,elements:children(body,"tbl"),
+  function copyBody(apply:(body:Element)=>void,styles?:XMLDocument) {
+    const copy=doc.cloneNode(true) as XMLDocument;
+    apply(child(copy.documentElement,"body"));
+    const files:Record<string,Uint8Array>=Object.create(null);
+    for (const key of zip.entries.keys()) files[key]=key===part?
+      new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
+    if (styles) files["word/styles.xml"]=new TextEncoder().encode(new XMLSerializer().serializeToString(styles));
+    return zipSync(files,{level:6});
+  }
+  return {tables,selected,zip,body,copyBody,elements:children(body,"tbl"),
     copy(index:number,apply:(table:Element)=>void,styles?:XMLDocument) {
-      const copy=doc.cloneNode(true) as XMLDocument;
-      apply(children(child(copy.documentElement,"body"),"tbl")[index]);
-      const files:Record<string,Uint8Array>=Object.create(null);
-      for (const key of zip.entries.keys()) files[key]=key===part?
-        new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
-      if (styles) files["word/styles.xml"]=new TextEncoder().encode(new XMLSerializer().serializeToString(styles));
-      return zipSync(files,{level:6});
+      return copyBody(b=>apply(children(b,"tbl")[index]),styles);
     }};
 }
 

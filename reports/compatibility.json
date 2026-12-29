@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 518,
-  "implementationRate": 43.3,
+  "contractCount": 528,
+  "implementationRate": 43.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1300,
+    "implemented": 1310,
     "roundtripTested": 920,
-    "unitTested": 380,
+    "unitTested": 390,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 890,
+    "adapter": 900,
     "extend-engine": 20,
-    "unknown": 1610,
+    "unknown": 1600,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 380,
-    "proposed": 1610,
+    "unit-tested": 390,
+    "proposed": 1600,
     "unsupported": 30,
     "specified": 10
   },
@@ -3503,6 +3503,86 @@
     {
       "id": "DOCX-440",
       "title": "밴드 크기 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-441",
+      "title": "행 복제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-442",
+      "title": "열 복제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-443",
+      "title": "셀 영역 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-444",
+      "title": "행 전체 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-445",
+      "title": "열 전체 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-446",
+      "title": "표 전체 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-447",
+      "title": "표 나누기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-448",
+      "title": "표 결합",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-449",
+      "title": "텍스트를 표로 변환",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-450",
+      "title": "표를 텍스트로 변환",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

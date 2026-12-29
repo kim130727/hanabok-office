@@ -13,7 +13,7 @@ function activeRegions(flags:Look,d:Design):Record<Region,boolean> {
     nwCell:flags.firstRow&&flags.firstColumn,seCell:flags.lastRow&&flags.lastColumn
   };
 }
-function readDesign(tbl:Element,style?:Element):Design {
+export function readDesign(tbl:Element,style?:Element):Design {
   const pr=child(tbl,"tblPr"),options=child(pr,"tblLook");
   const size=(key:string)=>val(pr,key)||val(child(style,"tblPr"),key)||"1";
   const d:Design={fills:{},rows:size("tblStyleRowBandSize"),cols:size("tblStyleColBandSize"),keep:{}};
@@ -89,6 +89,23 @@ function writeLook(e:Element,flags:Look) {
   set(e,"val",mask(flags,attr(e,"val")));
   for (const k of lookKeys) set(e,k,Number(flags[k]));
 }
+export function writeFlags(tbl:Element,d:Design,plan:ReturnType<typeof layout>,flags:Look) {
+  children(tbl,"tr").forEach((tr,i)=>{
+    const options=child(child(tr,"tblPrEx"),"tblLook");
+    if (options) writeLook(options,flags);
+    const rowBits=rowFlags(d,i,plan.length);
+    cnf(ensure(ensure(tr,"trPr"),"cnfStyle"),rowBits);
+    children(tr,"tc").forEach((tc,j)=>{
+      const bits=plan[i][j].bits;
+      cnf(ensure(ensure(tc,"tcPr"),"cnfStyle"),bits);
+      for (const p of children(tc,"p")) {
+        const current=child(child(p,"pPr"),"cnfStyle");
+        if (current) cnf(current,bits);
+      }
+    });
+  });
+}
+
 export function tableStyleSource(bytes:Uint8Array,selection:Parameters<typeof tableDocument>[1]) {
   const {tables,elements,selected,zip,copy}=tableDocument(bytes,selection,true);
   const data=zip.readEntryBytes("word/styles.xml");
@@ -120,20 +137,7 @@ export function tableStyleSource(bytes:Uint8Array,selection:Parameters<typeof ta
         set(ensure(pr,"tblStyleRowBandSize"),"val",d.rows);
         set(ensure(pr,"tblStyleColBandSize"),"val",d.cols);
         writeLook(ensure(pr,"tblLook"),flags);
-        children(tbl,"tr").forEach((tr,i)=>{
-          const options=child(child(tr,"tblPrEx"),"tblLook");
-          if (options) writeLook(options,flags);
-          const rowBits=rowFlags(d,i,plan.length);
-          cnf(ensure(ensure(tr,"trPr"),"cnfStyle"),rowBits);
-          children(tr,"tc").forEach((tc,j)=>{
-            const bits=plan[i][j].bits;
-            cnf(ensure(ensure(tc,"tcPr"),"cnfStyle"),bits);
-            for (const p of children(tc,"p")) {
-              const current=child(child(p,"pPr"),"cnfStyle");
-              if (current) cnf(current,bits);
-            }
-          });
-        });
+        writeFlags(tbl,d,plan,flags);
       },next);
     }};
 }

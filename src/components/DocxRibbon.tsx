@@ -1,3 +1,4 @@
+import {actions as structureNames,commands as structureCommands,type Action as StructureAction} from "../adapters/office/docxStructure";
 import {edges,sides,type Side} from "../adapters/office/docxBorders";
 ﻿import {
   ArrowLeft, ArrowRight, CheckCheck, Columns2, FileText, GalleryVerticalEnd,
@@ -12,6 +13,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 interface Props {
   tab: string;
   onSections?: ()=>void;
+  onStructure?: (action:StructureAction)=>void;
   onTableStyle?: ()=>void;
   onBorders?: (side:Side)=>void;
   onCellSize?: ()=>void;
@@ -27,7 +29,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -48,6 +50,9 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
     return <RibbonMenu label={label} face={<><Icon/>{label}</>} className={tab === "table" ? "" : "hb-docx-menu"}
       disabled={!(onDirection && choices.some(a=>a[1]==="setRtl") && !locked) && !choices.some(([,id,args,view]) => !(view ? busy : locked) && adapter.canExecute(id,args))}>
       {choices.map(a => item(a))}
+      {onStructure && choices.some(a=>a[1]==="insertTable") &&
+        <button type="button" className="hb-key" data-command="docx.449" disabled={locked}
+          onClick={()=>onStructure("from")}>{structureNames.from}</button>}
       {onDirection && choices.some(a=>a[1]==="setRtl") &&
         <button type="button" className="hb-key" data-command="docx.271" disabled={locked}
           onClick={onDirection}><Settings2/>글자 방향과 세로쓰기</button>}
@@ -119,7 +124,16 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         <Group title="출력">{key("print",Printer)}</Group>
       </>;
       case "table": return <>
-        <Group title="구조">{menu("선택",Table2,table("select"))}</Group>
+        <Group title="구조">{menu("선택",Table2,table("select"))}
+          {onStructure&&adapter.canExecute("tableAction","selectTable")&&<div className="hb-split">
+            <button type="button" className="hb-key" data-command="docx.443" disabled={locked}
+              onClick={()=>onStructure("range")}><Table2/>표 구조</button>
+            <RibbonMenu label="표 구조 옵션" className="hb-arrow" disabled={locked}>
+              {structureCommands.map((k,i)=><button type="button" key={k} data-command={"docx."+(441+i)}
+                onClick={()=>onStructure(k)}>{structureNames[k]}</button>)}
+            </RibbonMenu>
+          </div>}
+        </Group>
         <Group title="행·열">{menu("삽입",PanelTop,table("add"))}{menu("삭제",X,table("delete"))}</Group>
         <Group title="셀"><div className="hb-row">
           {[...table("merge"),...table("split")].map(a => item(a,Split,"hb-large"))}
