@@ -15,6 +15,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onReferences?: ()=>void;
   onArrange?: ()=>void;
   onFloatingShape?: ()=>void;
   onEffects?: ()=>void;
@@ -37,7 +38,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -92,6 +93,8 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         </Group>}
         <Group title="링크·참조"><div className="hb-row">
           {key("insertLink",Link2)}{key("insertTOC",ListTree)}
+          {onReferences&&<button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+            onClick={onReferences}><Settings2/>상호 참조</button>}
         </div></Group>
         {onHeaders && <Group title="머리글">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.391"

@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 970,
+      "adapter": 980,
       "extend-engine": 20,
-      "unknown": 1530,
+      "unknown": 1520,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 460,
-      "proposed": 1530,
+      "unit-tested": 470,
+      "proposed": 1520,
       "unsupported": 30,
       "specified": 10
     }
@@ -2600,19 +2600,30 @@
       ],
       "ooxmlHints": "w:bookmarkStart,w:hyperlink,w:fldChar",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxReferences.ts",
+          "src/adapters/office/docxReferenceXml.ts",
+          "src/adapters/office/inputSafety.js",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxReferenceDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "이메일·제목 링크, 파일 경로 차단, 북마크 범위·이름·삭제, REF·PAGEREF·NOTEREF 사본 저장과 누락 대상 검사"
       },
       "featureCount": 10,
       "featureIds": [

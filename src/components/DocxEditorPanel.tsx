@@ -1,3 +1,5 @@
+import {DocxReferenceDialog} from "./DocxReferenceDialog";
+import {referenceSource,type ReferenceSource} from "../adapters/office/docxReferenceXml";
 import {DocxShapeArrangeDialog} from "./DocxShapeArrangeDialog";
 import {DocxShapeGallery} from "./DocxShapeGallery";
 import {shapeSource,type ShapeSource} from "../adapters/office/docxFloatingShapeXml";
@@ -262,6 +264,19 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [references,setReferences]=useState<ReferenceSource|null>(null);
+  useEffect(()=>setReferences(null),[docBytes,canEdit]);
+  async function openReferences() {
+    const api=editorApiRef.current;
+    if (!api||!canEdit||saving) return;
+    try {
+      const info=await api.readSelectionInfo();
+      if (api!==editorApiRef.current) return;
+      const bytes=await serialize();
+      if (bytes&&api===editorApiRef.current&&canvasRoot.current)
+        setReferences(referenceSource(new Uint8Array(bytes),info?.paraId??null,canvasRoot.current,api.getTotalPages()));
+    } catch(error) {reportError(error);}
+  }
   const [shapes,setShapes]=useState<ShapeSource|null>(null);
   useEffect(()=>setShapes(null),[docBytes,canEdit]);
   const [arranging,setArranging]=useState(false);
@@ -592,6 +607,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {references && canEdit && <DocxReferenceDialog source={references} close={()=>{
+        setReferences(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setReferences(null);void write("copy",bytes);}} />}
       {shapes && canEdit && <ShapeDialog source={shapes} close={()=>{
         setShapes(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -643,7 +662,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}

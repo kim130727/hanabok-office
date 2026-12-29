@@ -1,0 +1,84 @@
+{
+  "id": "DOCX-521",
+  "title": "이메일 링크",
+  "scope": "본문 문단의 링크와 북마크, 참조 필드를 편집하고 사본 저장",
+  "out_of_scope": [
+    "로컬 파일과 네트워크 경로 열기",
+    "외부 문서의 참조 편집",
+    "Word 필드 전체 재계산 및 사용자 지정 번호"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.hyperlink?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17.16.22 hyperlink",
+      "qnames": [
+        "w:hyperlink",
+        "r:id"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "제목과 각주, 중첩 북마크, 참조 필드 및 누락된 대상"
+  },
+  "require": [
+    "보호 또는 변경 추적 중이 아닌 DOCX",
+    "시작과 끝이 일치하는 북마크"
+  ],
+  "behavior": [
+    "단일 이메일 주소를 검증한 뒤 표시 문구와 mailto 관계를 추가한다"
+  ],
+  "ensure": [
+    "기존 그림과 미디어, 각주 본문과 관련 없는 필드 유지",
+    "취소하면 원본과 편집 상태 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "저장한 사본의 관계·앵커·필드 결과와 재열기 후 대상 일치 확인"
+  },
+  "tests": [
+    "DOCX-521~530"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxReferences.ts",
+      "src/adapters/office/docxReferenceXml.ts",
+      "src/adapters/office/inputSafety.js",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxReferenceDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/references.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/references.spec.mjs"
+    ]
+  }
+}

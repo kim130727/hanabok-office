@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 598건
-- **기능 구현률 (참고 지표)**: 46% (1380 / 3000)
+- **상세 계약(Contract) 작성 수**: 608건
+- **기능 구현률 (참고 지표)**: 46.3% (1390 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1530 | 51.0% |
-| `adapter` | 970 | 32.3% |
+| `unknown` | 1520 | 50.7% |
+| `adapter` | 980 | 32.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1530 | 51.0% |
+| `proposed` | 1520 | 50.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 460 | 15.3% |
+| `unit-tested` | 470 | 15.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -555,6 +555,16 @@
 | `DOCX-518` | 가로 정렬 다중 도형 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-519` | 세로 정렬 다중 도형 | P2 | `adapter` | `unit-tested` | No |
 | `DOCX-520` | 선택 창 탐색 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-521` | 이메일 링크 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-522` | 파일 링크 안전 확인 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-523` | 페이지 내 제목 링크 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-524` | 북마크 이름 변경 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-525` | 북마크 삭제 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-526` | 북마크 중첩 범위 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-527` | REF 텍스트 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-528` | PAGEREF 쪽번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-529` | NOTEREF 각주 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-530` | 상호 참조 대상 삭제 오류 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 598,
-  "implementationRate": 46,
+  "contractCount": 608,
+  "implementationRate": 46.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1380,
+    "implemented": 1390,
     "roundtripTested": 920,
-    "unitTested": 460,
+    "unitTested": 470,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 970,
+    "adapter": 980,
     "extend-engine": 20,
-    "unknown": 1530,
+    "unknown": 1520,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 460,
-    "proposed": 1530,
+    "unit-tested": 470,
+    "proposed": 1520,
     "unsupported": 30,
     "specified": 10
   },
@@ -4144,6 +4144,86 @@
       "id": "DOCX-520",
       "title": "선택 창 탐색",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-521",
+      "title": "이메일 링크",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-522",
+      "title": "파일 링크 안전 확인",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-523",
+      "title": "페이지 내 제목 링크",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-524",
+      "title": "북마크 이름 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-525",
+      "title": "북마크 삭제 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-526",
+      "title": "북마크 중첩 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-527",
+      "title": "REF 텍스트",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-528",
+      "title": "PAGEREF 쪽번호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-529",
+      "title": "NOTEREF 각주",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-530",
+      "title": "상호 참조 대상 삭제 오류",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false
