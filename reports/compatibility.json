@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 538,
-  "implementationRate": 44,
+  "contractCount": 548,
+  "implementationRate": 44.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1320,
+    "implemented": 1330,
     "roundtripTested": 920,
-    "unitTested": 400,
+    "unitTested": 410,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 910,
+    "adapter": 920,
     "extend-engine": 20,
-    "unknown": 1590,
+    "unknown": 1580,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 400,
-    "proposed": 1590,
+    "unit-tested": 410,
+    "proposed": 1580,
     "unsupported": 30,
     "specified": 10
   },
@@ -3663,6 +3663,86 @@
     {
       "id": "DOCX-460",
       "title": "표 셀 서식 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-461",
+      "title": "위아래 감싸기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-462",
+      "title": "through 감싸기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-463",
+      "title": "감싸기 좌측만",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-464",
+      "title": "감싸기 우측만",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-465",
+      "title": "큰 쪽 감싸기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-466",
+      "title": "상단 감싸기 거리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-467",
+      "title": "하단 감싸기 거리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-468",
+      "title": "좌측 감싸기 거리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-469",
+      "title": "우측 감싸기 거리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-470",
+      "title": "감싸기 윤곽 편집",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

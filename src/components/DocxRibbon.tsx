@@ -1,3 +1,4 @@
+import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
 import {actions as structureNames,commands as structureCommands,type Action as StructureAction} from "../adapters/office/docxStructure";
 import {edges,sides,type Side} from "../adapters/office/docxBorders";
 ﻿import {
@@ -14,6 +15,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onWrap?: (mode?:WrapMode)=>void;
   onTableData?: ()=>void;
   onTableStyle?: ()=>void;
   onBorders?: (side:Side)=>void;
@@ -30,7 +32,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -168,7 +170,16 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
       </>;
       case "picture": return <>
         <Group title="서식">{menu("회전·반전",RotateCw,options("imageTransform"))}</Group>
-        <Group title="배치">{wrapping}</Group>
+        <Group title="감싸기">{onWrap?<div className="hb-split">
+          <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+            onClick={()=>onWrap()}><WrapText/>그림 감싸기</button>
+          <RibbonMenu label="텍스트 배치" className="hb-arrow" disabled={locked}>
+            {options("imageWrap").map(a=>item(a))}
+            <strong>감싸기 설정</strong>
+            <button type="button" data-command="docx.461" onClick={()=>onWrap("wrapTopAndBottom")}>위아래 감싸기</button>
+            <button type="button" data-command="docx.462" onClick={()=>onWrap("wrapThrough")}>통과 감싸기</button>
+          </RibbonMenu>
+        </div>:wrapping}</Group>
         <Group title="속성">{key("imageProperties",Settings2)}</Group>
       </>;
     }

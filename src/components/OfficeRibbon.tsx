@@ -1,3 +1,4 @@
+import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
 import type {Action as StructureAction} from "../adapters/office/docxStructure";
 import type {Side} from "../adapters/office/docxBorders";
 import { CollaborationStatus, type CollaborationStatusProps } from "./CollaborationStatus";
@@ -123,6 +124,8 @@ export interface OfficeRibbonProps {
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onWrap?: (mode?:WrapMode)=>void;
+  pictureHit?:boolean;
   onTableData?: ()=>void;
   onTableStyle?: ()=>void;
   onBorders?: (side:Side)=>void;
@@ -326,6 +329,8 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
+  onWrap,
+  pictureHit,
   onTableData,
   onTableStyle,
   onBorders,
@@ -359,7 +364,7 @@ export function OfficeRibbon({
       : null;
 
   const layoutTabs = engineKey ? RIBBON_TAB_LAYOUTS[engineKey].filter(tab => {
-    if (tab.key === "picture") return commandAdapter?.canExecute("imageTransform", { action: "flipH" });
+    if (tab.key === "picture") return pictureHit || commandAdapter?.canExecute("imageTransform", { action: "flipH" });
     if (tab.key === "table") return tableHit || commandAdapter?.canExecute("tableAction", "selectTable");
     return true;
   }) : null;
@@ -549,7 +554,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onWrap={onWrap} onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (

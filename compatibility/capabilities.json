@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 910,
+      "adapter": 920,
       "extend-engine": 20,
-      "unknown": 1590,
+      "unknown": 1580,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 400,
-      "proposed": 1590,
+      "unit-tested": 410,
+      "proposed": 1580,
       "unsupported": 30,
       "specified": 10
     }
@@ -2281,19 +2281,29 @@
       ],
       "ooxmlHints": "wp:anchor,wp:wrapSquare,wp:wrapTight",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxPictureWrap.ts",
+          "src/adapters/office/docxPictureWrapXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxPictureWrapDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "그림 위아래·통과 감싸기, 본문 방향과 네 방향 거리, 밀착·통과 윤곽점 편집"
       },
       "featureCount": 10,
       "featureIds": [

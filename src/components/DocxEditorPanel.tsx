@@ -1,3 +1,6 @@
+import {DocxPictureWrapDialog} from "./DocxPictureWrapDialog";
+import {pictureSource,type PictureSource,type PictureHit} from "../adapters/office/docxPictureWrapXml";
+import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
 import {DocxTableDataDialog} from "./DocxTableDataDialog";
 import {tableDataSource,type TableDataSource} from "../adapters/office/docxTableDataXml";
 import {DocxStructureDialog} from "./DocxStructureDialog";
@@ -253,12 +256,35 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
-  function tablePointer(event:React.PointerEvent<HTMLDivElement>) {
+  const [pictureHit,setPictureHit]=useState<PictureHit|null>(null);
+  const [picture,setPicture]=useState<{source:PictureSource;mode?:WrapMode}|null>(null);
+  useEffect(()=>{setPictureHit(null);setPicture(null);},[docBytes,canEdit]);
+  async function openPicture(mode?:WrapMode) {
+    const api=editorApiRef.current;
+    if (!api||!canEdit||saving) return;
+    try {
+      const hit=pictureHit;
+      const info=await api.readSelectionInfo();
+      if (api!==editorApiRef.current) return;
+      const bytes=await serialize();
+      if (bytes&&api===editorApiRef.current) setPicture({source:pictureSource(new Uint8Array(bytes),hit,info?.paraId??null),mode});
+    } catch(error) {reportError(error);}
+  }
+  function documentPointer(event:React.PointerEvent<HTMLDivElement>) {
     invalidateCaret();
+    setPictureHit(null);
     setTableHit(null);
     if (!canEdit || event.button!==0) return;
     const page=(event.target as Element).closest(".canvas-page");
     if (!page) return;
+    // The worker paints into a canvas. Match the accessible image mirror
+    // instead of using a media ID which can be shared by several drawings.
+    for (const image of page.querySelectorAll(".layout-run-image")) {
+      const box=image.getBoundingClientRect();
+      if (event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) continue;
+      setPictureHit({label:image.getAttribute("aria-label")??"",paragraph:image.closest(".layout-paragraph")?.getAttribute("data-block-id")??null});
+      break;
+    }
     const runs=page.querySelectorAll(".layout-page-content > .layout-table .layout-run-text");
     for (const run of runs) {
       const box=run.getBoundingClientRect();
@@ -538,6 +564,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {picture && canEdit && <DocxPictureWrapDialog {...picture} close={()=>{
+        setPicture(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setPicture(null); void write("copy",bytes);}} />}
       {tableData && canEdit && <DocxTableDataDialog source={tableData} close={()=>{
         setTableData(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -581,6 +611,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
+        onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
         onTableStyle={()=>openTableSettings("style")}
         onBorders={side=>openTableSettings("border",side)}
@@ -913,8 +944,8 @@ export default function DocxEditorPanel({
         </div>
       ) : (
         <div ref={canvasRoot}
-          onKeyDownCapture={e=>{setTableHit(null);handleBodyKey(e);}}
-          onPointerDownCapture={tablePointer}
+          onKeyDownCapture={e=>{setTableHit(null);setPictureHit(null);handleBodyKey(e);}}
+          onPointerDownCapture={documentPointer}
           onBlurCapture={e => { invalidateCaret(); finishComposition(e.target); }}
           onCompositionStartCapture={e => startComposition(e.target)}
           onCompositionUpdateCapture={e => { if (!ime.active()) startComposition(e.target); }}

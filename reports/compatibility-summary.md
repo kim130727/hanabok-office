@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 538건
-- **기능 구현률 (참고 지표)**: 44% (1320 / 3000)
+- **상세 계약(Contract) 작성 수**: 548건
+- **기능 구현률 (참고 지표)**: 44.3% (1330 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1590 | 53.0% |
-| `adapter` | 910 | 30.3% |
+| `unknown` | 1580 | 52.7% |
+| `adapter` | 920 | 30.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1590 | 53.0% |
+| `proposed` | 1580 | 52.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 400 | 13.3% |
+| `unit-tested` | 410 | 13.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -495,6 +495,16 @@
 | `DOCX-458` | 표 수식 재계산 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-459` | 병합 셀 정렬 제한 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-460` | 표 셀 서식 복사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-461` | 위아래 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-462` | through 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-463` | 감싸기 좌측만 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-464` | 감싸기 우측만 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-465` | 큰 쪽 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-466` | 상단 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-467` | 하단 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-468` | 좌측 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-469` | 우측 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-470` | 감싸기 윤곽 편집 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
