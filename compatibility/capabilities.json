@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1070,
+      "adapter": 1080,
       "extend-engine": 20,
-      "unknown": 1430,
+      "unknown": 1420,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 560,
-      "proposed": 1430,
+      "unit-tested": 570,
+      "proposed": 1420,
       "unsupported": 30,
       "specified": 10
     }
@@ -3145,19 +3145,34 @@
       ],
       "ooxmlHints": "w:settings,w:documentProtection,w:permStart",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxProtection.ts",
+          "src/adapters/office/docxProtectionXml.ts",
+          "src/adapters/office/docxCommentsXml.ts",
+          "src/adapters/office/docxRevisions.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/styleDefaultsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxProtectionDialog.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "문서 보호 설정과 경고, 권한별 편집 및 복사 제한, 보호 보존과 무암호 해제 확인"
       },
       "featureCount": 10,
       "featureIds": [

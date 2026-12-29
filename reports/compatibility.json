@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 698,
-  "implementationRate": 49.3,
+  "contractCount": 708,
+  "implementationRate": 49.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1480,
+    "implemented": 1490,
     "roundtripTested": 920,
-    "unitTested": 560,
+    "unitTested": 570,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1070,
+    "adapter": 1080,
     "extend-engine": 20,
-    "unknown": 1430,
+    "unknown": 1420,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 560,
-    "proposed": 1430,
+    "unit-tested": 570,
+    "proposed": 1420,
     "unsupported": 30,
     "specified": 10
   },
@@ -4944,6 +4944,86 @@
       "id": "DOCX-620",
       "title": "레코드별 파일 저장",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-621",
+      "title": "서식 제한 보호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-622",
+      "title": "읽기 전용 보호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-623",
+      "title": "댓글만 허용 보호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-624",
+      "title": "추적 변경만 허용",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-625",
+      "title": "양식 채우기 제한",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-626",
+      "title": "편집 허용 영역",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-627",
+      "title": "보호 문서 열기 경고",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-628",
+      "title": "보호 속성 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-629",
+      "title": "지원 보호 해제 확인",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-630",
+      "title": "보호된 콘텐츠 복사 정책",
+      "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

@@ -25,6 +25,7 @@ export interface UseOfficeFileShortcuts {
   prepareEdit?: (data: Uint8Array) => Uint8Array;
 }
 
+export {download as downloadOfficeFile};
 function download(data: Binary, title: string, extension: string) {
   const link = document.createElement("a");
   const url = URL.createObjectURL(new Blob([new Uint8Array(data)]));

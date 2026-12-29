@@ -1,0 +1,88 @@
+{
+  "id": "DOCX-628",
+  "title": "보호 속성 보존",
+  "scope": "검토 탭의 문서 보호와 보호된 DOCX의 열기 및 사본 저장",
+  "out_of_scope": [
+    "문서 암호화와 암호 설정·해제",
+    "개인별 편집 허용 및 복합 범위 변경",
+    "운영체제 또는 외부 프로그램의 복사 제어"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.documentprotection?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17.15 Document Settings · documentProtection",
+      "qnames": [
+        "w:settings",
+        "w:documentProtection"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/settings.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "문서 보호 속성, 호스트 권한, 허용 문단 또는 양식, 내용과 작성자, 해제 확인"
+  },
+  "require": [
+    "문서 열기 권한",
+    "보호 설정과 변경 사본에는 호스트의 편집 권한 필요"
+  ],
+  "behavior": [
+    "허용된 변경을 사본으로 저장할 때 보호 설정 파일과 비대상 요소를 유지한다"
+  ],
+  "ensure": [
+    "보호된 원본 유지",
+    "알 수 없는 보호 설정은 편집과 해제 차단"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "보호 사본을 다시 열어 허용 동작을 확인하고 제한된 편집 후 보호 설정과 비대상 내용을 대조한다"
+  },
+  "tests": [
+    "DOCX-621~630"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxProtection.ts",
+      "src/adapters/office/docxProtectionXml.ts",
+      "src/adapters/office/docxCommentsXml.ts",
+      "src/adapters/office/docxRevisions.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/styleDefaultsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxProtectionDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/docx/protection.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/protection.spec.mjs"
+    ]
+  }
+}

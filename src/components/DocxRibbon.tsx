@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onProtection?: ()=>void;
   onMailMerge?: ()=>void;
   onControls?: ()=>void;
   onComments?: ()=>void;
@@ -49,7 +50,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -185,6 +186,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
           {onRevisions&&<button type="button" className="hb-key" disabled={busy} aria-haspopup="dialog"
             data-command="docx.590" onClick={onRevisions}><PanelRight/>변경 목록</button>}
         </div></Group>
+        {onProtection&&<Group title="보호">
+          <button type="button" className="hb-key" disabled={busy} aria-haspopup="dialog"
+            onClick={onProtection}><Settings2/>문서 보호</button>
+        </Group>}
         <Group title="변경 내용 처리"><div className="hb-row">
           {key("reviewAccept",CheckCheck)}{key("reviewReject",X)}
         </div></Group>

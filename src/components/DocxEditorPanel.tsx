@@ -1,3 +1,6 @@
+import {DocxProtectionDialog,protectionLabel} from "./DocxProtectionDialog";
+import {protectionState,protectionSource,type ProtectionSource} from "../adapters/office/docxProtectionXml";
+import {permissions} from "../adapters/office/docxProtection";
 import {DocxMailPane} from "./DocxMailPane";
 import {mailSource,type MailSource} from "../adapters/office/docxMailXml";
 import {DocxControlPane} from "./DocxControlPane";
@@ -70,7 +73,7 @@ import { DocxDirectionDialog } from "./DocxDirectionDialog";
 import { directionDocument, type DirectionDocument } from "../adapters/office/docxDirection";
 import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
-import { useOfficeFile } from "./useOfficeFile";
+import { downloadOfficeFile,useOfficeFile } from "./useOfficeFile";
 import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
 import { createDocxIme, type DocxStoryField } from "../adapters/office/docxIme";
@@ -130,7 +133,7 @@ const HANABOK_DOCX_FONTS = [
  */
 export default function DocxEditorPanel({
   document: doc,
-  canEdit,
+  canEdit:hostCanEdit,
   fullScreen = false,
   onUpdated,
   onSubmitApproval,
@@ -170,6 +173,12 @@ export default function DocxEditorPanel({
   const [commands, setCommands] = useState<ChurchOfficeCommandAdapter | null>(null);
 
   const [docBytes, setDocBytes] = useState<Uint8Array | null>(null);
+  const protection=useMemo(()=>docBytes?protectionState(docBytes):null,[docBytes]);
+  const guarded=!!protection?.active;
+  const canEdit=hostCanEdit&&!guarded;
+  const canComment=canEdit||!!protection&&permissions(protection,hostCanEdit).comment;
+  const [dialog,setDialog]=useState<ProtectionSource|null>(null);
+  useEffect(()=>setDialog(null),[docBytes,hostCanEdit]);
   const [fontProvider, setFontProvider] = useState<BundledFontProvider | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [onlyOfficeReady, setOnlyOfficeReady] = useState(false);
@@ -290,20 +299,24 @@ export default function DocxEditorPanel({
   const [controls,setControls]=useState<ControlSource|null>(null);
   useEffect(()=>setControls(null),[docBytes,canEdit]);
   const [comments,setComments]=useState<CommentSource|null>(null);
-  useEffect(()=>setComments(null),[docBytes,canEdit]);
+  useEffect(()=>setComments(null),[docBytes,canComment]);
   const [revisions,setRevisions]=useState<RevisionSource|null>(null);
   useEffect(()=>setRevisions(null),[docBytes,canEdit]);
-  async function openReview(kind:"revisions"|"comments"|"controls"|"mail") {
+  async function openReview(kind:"protection"|"revisions"|"comments"|"controls"|"mail") {
     const api=editorApiRef.current;
     if (!api||!docBytes||saving) return;
     try {
       // Keep the original markup, including revision types the editor cannot generate.
-      const selection=kind==="comments"||kind==="controls"?await api.readSelectionInfo():null;
+      const selection=!guarded&&(kind==="comments"||kind==="controls")?await api.readSelectionInfo():null;
       if (api!==editorApiRef.current) return;
-      const live=dirty||savedVersion.current!==null;
+      const live=!guarded&&(dirty||savedVersion.current!==null);
       const model=live||kind==="controls"||kind==="mail"?await properties.load():null;
       const bytes=live?await serialize():docBytes;
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
+      if (kind==="protection") {
+        setDialog(protectionSource(new Uint8Array(bytes),hostCanEdit,model?.coreXml));
+        return;
+      }
       if (kind==="mail") {
         if (model&&canEdit) setMail(mailSource(new Uint8Array(bytes),model));
         return;
@@ -312,7 +325,7 @@ export default function DocxEditorPanel({
         if (model&&canEdit) setControls(controlSource(new Uint8Array(bytes),model,selection?.paraId??null));
         return;
       }
-      if (kind==="comments") setComments(commentSource(new Uint8Array(bytes),canEdit,selection,model?.coreXml,live?docBytes:undefined));
+      if (kind==="comments") setComments(commentSource(new Uint8Array(bytes),canComment,selection,model?.coreXml,live?docBytes:undefined));
       else setRevisions(revisionSource(new Uint8Array(bytes),canvasRoot.current,canEdit,model?.coreXml));
     } catch(error) {reportError(error);}
   }
@@ -641,18 +654,35 @@ export default function DocxEditorPanel({
     }
   };
 
+  function protectedCopy(bytes:Uint8Array) {
+    if (hostCanEdit&&guarded) downloadOfficeFile(bytes,doc.title.replace(/\.docx$/i,"")+" (사본)","docx");
+    else if (canEdit) void write("copy",bytes);
+  }
+  function blockCopy(e:React.SyntheticEvent) {
+    if (!guarded) return;
+    e.preventDefault();e.stopPropagation();
+    setMessage("보호 문서의 본문 복사가 제한됩니다.");
+  }
   const ShapeDialog=arranging?DocxShapeArrangeDialog:DocxShapeGallery;
   const PictureDialog=picture?.panel==="effects"?DocxPictureEffectsGallery:
     picture?.panel==="format"||picture?.panel==="insert"?DocxPictureFormatPane:
     picture?.panel==="anchor"?DocxPictureAnchorDialog:DocxPictureWrapDialog;
   return (
     <section ref={editorRoot} data-office-editor={doc.id}
+      onCopyCapture={blockCopy} onCutCapture={blockCopy} onDragStartCapture={blockCopy}
+      onKeyDownCapture={e=>{
+        if ((e.ctrlKey||e.metaKey)&&["c","x","insert"].includes(e.key.toLowerCase())) blockCopy(e);
+      }}
       className={
         fullScreen
           ? "bg-white flex flex-col flex-1 min-h-0 h-full w-full overflow-hidden"
           : "bg-white rounded-2xl border-2 border-blue-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {dialog&&<DocxProtectionDialog source={dialog} close={()=>{
+        setDialog(null);requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} comments={()=>{setDialog(null);void openReview("comments");}}
+        save={bytes=>{setDialog(null);protectedCopy(bytes);}}/>}
       {direction && canEdit && <DocxDirectionDialog source={direction}
         close={()=>setDirection(null)} save={bytes=>{
           setDirection(null);
@@ -703,7 +733,7 @@ export default function DocxEditorPanel({
           const api=editorApiRef.current;
           if (!api||!canvasRoot.current) throw Error("편집기가 준비되지 않았습니다.");
           return commentPdf(canvasRoot.current,api.getTotalPages(),items,signal);
-        }} save={bytes=>{setComments(null);if (canEdit) void write("copy",bytes);}} />}
+        }} save={bytes=>{setComments(null);if (canComment) protectedCopy(bytes);}} />}
       {revisions&&<DocxRevisionPane source={revisions} close={()=>{
         setRevisions(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -884,6 +914,8 @@ export default function DocxEditorPanel({
             reportError(error);
           }
         }}
+        copyRestricted={guarded}
+        onProtection={()=>openReview("protection")}
         versions={versions}
         recovery={recovery}
         properties={properties}
@@ -903,7 +935,7 @@ export default function DocxEditorPanel({
         onSave={() => void write("save")}
         onPrint={() => void commands?.execute("print", null)}
         onSubmitApproval={onSubmitApproval}
-        onSwitchOnlyOffice={onlyOfficeReady ? onSwitchOnlyOffice : undefined}
+        onSwitchOnlyOffice={!guarded && onlyOfficeReady ? onSwitchOnlyOffice : undefined}
         onCreateNew={onCreateNew}
         onRename={onRename}
         onDelete={onDelete}
@@ -1004,14 +1036,14 @@ export default function DocxEditorPanel({
                     <div className="pt-2 border-t border-slate-100 flex gap-1.5">
                       <button
                         type="button"
-                        onClick={() => void handleExportMarkdown()}
+                        disabled={guarded} onClick={() => void handleExportMarkdown()}
                         className="flex-1 px-2 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-[11px]"
                       >
                         MD 내보내기
                       </button>
                       <button
                         type="button"
-                        onClick={() => void handleExportText()}
+                        disabled={guarded} onClick={() => void handleExportText()}
                         className="flex-1 px-2 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-[11px]"
                       >
                         TXT 내보내기
@@ -1126,6 +1158,11 @@ export default function DocxEditorPanel({
         </details>
       )}
 
+      {guarded&&protection&&<div role="status" data-command="docx.627" className="flex flex-wrap items-center gap-2 bg-amber-50 px-4 py-2 text-xs text-amber-950">
+        <strong>보호 문서 · {protectionLabel(protection)}</strong>
+        <span>직접 편집과 본문 복사가 제한됩니다.</span>
+        <button className="font-semibold underline" disabled={saving||!commands} onClick={()=>void openReview("protection")}>보호 설정 확인</button>
+      </div>}
       {loading || !docBytes ? (
         <div className="flex-1 min-h-0 p-12 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -1184,7 +1221,7 @@ export default function DocxEditorPanel({
         engineLabel="BetterOffice DOCX WASM (Apache-2.0)"
         version={doc.version}
         canEdit={canEdit}
-        extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
+        extraText={guarded?"보호 문서 · 원본 유지":autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
         onZoom={(scale) => {
           void commands?.execute("zoom", { scale });
           refreshPreview();

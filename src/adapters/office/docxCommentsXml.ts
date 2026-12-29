@@ -1,3 +1,5 @@
+import {permissions} from "./docxProtection";
+import {protectionState} from "./docxProtectionXml";
 import {zipSync} from "fflate";
 import {readZipEntries,resolveRelTarget} from "./ooxmlPackage.js";
 import {parse,addWordPart} from "./docxSettingsXml";
@@ -142,7 +144,8 @@ export function commentSource(bytes:Uint8Array,canEdit:boolean,selection:Selecti
   const doc=parse(zip.readEntryBytes(part)!,"document"),body=child(doc.documentElement,"body")!;
   const settings=zip.readEntryBytes("word/settings.xml");
   const rules=settings?parse(settings,"settings").documentElement:undefined;
-  const editable=canEdit&&!child(rules,"documentProtection")&&!on(child(rules,"trackRevisions"))&&!all(body,"permStart").length;
+  const commentsOnly=canEdit&&!!child(rules,"documentProtection")&&permissions(protectionState(bytes),canEdit).comment;
+  const editable=commentsOnly||canEdit&&!child(rules,"documentProtection")&&!on(child(rules,"trackRevisions"))&&!all(body,"permStart").length;
   const relBytes=zip.readEntryBytes(rels);
   const links=relBytes?Array.from(parse(relBytes,"Relationships",relNs).documentElement.children):[];
   const targets=links.filter(e=>e.getAttribute("Type")===commentRel);
@@ -179,7 +182,7 @@ export function commentSource(bytes:Uint8Array,canEdit:boolean,selection:Selecti
     }
     return {id,parent,author:attr(c,"author"),date:attr(c,"date"),
       message:all(c,"p").map(text).join("\n"),location:"위치 정보 없음",quote:"",...loc,
-      deletable:!!loc&&!parent&&loc.anchor.end>loc.anchor.start&&anchors.starts.has(id)&&anchors.ends.has(id)};
+      deletable:!commentsOnly&&!!loc&&!parent&&loc.anchor.end>loc.anchor.start&&anchors.starts.has(id)&&anchors.ends.has(id)};
   });
   const {paragraphs,cells}=blocks(body);
   const labels=paragraphs.map(text);
@@ -193,7 +196,7 @@ export function commentSource(bytes:Uint8Array,canEdit:boolean,selection:Selecti
   if (first<0) first=Math.max(0,paragraphs.findIndex(simple));
   const draft:Draft={mode:end>start?"range":"point",first,last:first,start,end,cell:0,author:"",message:""};
   function save(d:Draft|string) {
-    if (!editable) throw Error("보호 또는 변경 추적 중인 문서의 댓글은 변경할 수 없습니다.");
+    if (!editable||commentsOnly&&typeof d==="string") throw Error("보호 또는 변경 추적 중인 문서의 댓글은 변경할 수 없습니다.");
     if (new Set(ids.map(Number)).size!==ids.length||anchors.duplicate.size) throw Error("중복된 댓글 번호를 확인하세요.");
     if (original) {
       const prior=readZipEntries(original);
