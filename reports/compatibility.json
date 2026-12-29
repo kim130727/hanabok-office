@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 608,
-  "implementationRate": 46.3,
+  "contractCount": 618,
+  "implementationRate": 46.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1390,
+    "implemented": 1400,
     "roundtripTested": 920,
-    "unitTested": 470,
+    "unitTested": 480,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 980,
+    "adapter": 990,
     "extend-engine": 20,
-    "unknown": 1520,
+    "unknown": 1510,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 470,
-    "proposed": 1520,
+    "unit-tested": 480,
+    "proposed": 1510,
     "unsupported": 30,
     "specified": 10
   },
@@ -4223,6 +4223,86 @@
     {
       "id": "DOCX-530",
       "title": "상호 참조 대상 삭제 오류",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-531",
+      "title": "DOCPROPERTY",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-532",
+      "title": "FILENAME 경로 옵션",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-533",
+      "title": "AUTHOR",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-534",
+      "title": "TITLE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-535",
+      "title": "SUBJECT",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-536",
+      "title": "SAVEDATE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-537",
+      "title": "CREATEDATE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-538",
+      "title": "PRINTDATE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-539",
+      "title": "SECTION",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-540",
+      "title": "SECTIONPAGES",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

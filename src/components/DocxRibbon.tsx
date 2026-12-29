@@ -1,3 +1,4 @@
+import {fields as infoFields,kinds as infoKinds,type Kind as InfoKind} from "../adapters/office/docxInfoFields";
 import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
 import {actions as structureNames,commands as structureCommands,type Action as StructureAction} from "../adapters/office/docxStructure";
 import {edges,sides,type Side} from "../adapters/office/docxBorders";
@@ -15,6 +16,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onInfoField?: (kind:InfoKind)=>void;
   onReferences?: ()=>void;
   onArrange?: ()=>void;
   onFloatingShape?: ()=>void;
@@ -38,7 +40,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -96,6 +98,16 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
           {onReferences&&<button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
             onClick={onReferences}><Settings2/>상호 참조</button>}
         </div></Group>
+        {onInfoField&&<Group title="필드">
+          <div className="hb-split">
+            <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+              onClick={()=>onInfoField("DOCPROPERTY")}><FileText/>문서 정보</button>
+            <RibbonMenu label="문서 정보 필드 목록" className="hb-arrow" disabled={locked}>
+              {infoKinds.map(kind=><button key={kind} type="button" data-command={infoFields[kind][1]}
+                onClick={()=>onInfoField(kind)}>{infoFields[kind][0]} · {kind}</button>)}
+            </RibbonMenu>
+          </div>
+        </Group>}
         {onHeaders && <Group title="머리글">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.391"
             onClick={onHeaders}><Settings2/>머리글·바닥글</button>

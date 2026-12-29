@@ -1,0 +1,87 @@
+{
+  "id": "DOCX-536",
+  "title": "SAVEDATE",
+  "scope": "본문 문단 끝에 문서 정보 필드를 삽입하거나 지원하는 기존 필드의 결과를 갱신하고 사본 저장",
+  "out_of_scope": [
+    "로컬 경로 조회",
+    "잠금·중첩 필드 편집",
+    "Word의 실제 재조판과 자동 갱신"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.simplefield?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17.16.19 fldSimple",
+      "qnames": [
+        "w:fldSimple",
+        "w:instrText",
+        "w:fldChar",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml",
+        "docProps/core.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "기본·사용자 지정 속성, 분할 필드, 잠긴 필드와 구역 나누기가 있는 문서"
+  },
+  "require": [
+    "보호 또는 변경 추적 중이 아닌 DOCX",
+    "편집 가능한 본문 문단"
+  ],
+  "behavior": [
+    "문서의 마지막 수정일을 표시한다",
+    "현재 결과와 갱신 표시를 기록한다"
+  ],
+  "ensure": [
+    "기존 속성과 미디어 및 잠금 필드 유지",
+    "취소하면 원본과 편집 상태 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본의 필드 코드·저장 결과와 갱신 표시를 확인하고 재열기 후 기존 필드의 결과를 갱신"
+  },
+  "tests": [
+    "DOCX-531~540"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxInfoFields.ts",
+      "src/adapters/office/docxInfoFieldXml.ts",
+      "src/adapters/office/documentProperties.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxInfoFieldDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/info-fields.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/info-fields.spec.mjs"
+    ]
+  }
+}
