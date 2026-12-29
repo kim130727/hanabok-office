@@ -1,3 +1,5 @@
+import {DocxTableStyleDialog} from "./DocxTableStyleDialog";
+import {tableStyleSource,type TableStyleSource} from "../adapters/office/docxTableStyleXml";
 import {DocxBorderDialog} from "./DocxBorderDialog";
 import {borderSource,type BorderSource} from "../adapters/office/docxBorderXml";
 import type {Side} from "../adapters/office/docxBorders";
@@ -262,7 +264,9 @@ export default function DocxEditorPanel({
   }
   const [borders,setBorders]=useState<{source:BorderSource;side:Side}|null>(null);
   useEffect(()=>setBorders(null),[docBytes,canEdit]);
-  async function openTableSettings(mode:"size"|"placement"|"border",side:Side="top") {
+  const [tableStyle,setTableStyle]=useState<TableStyleSource|null>(null);
+  useEffect(()=>setTableStyle(null),[docBytes,canEdit]);
+  async function openTableSettings(mode:"size"|"placement"|"border"|"style",side:Side="top") {
     const api=editorApiRef.current;
     const inTable=commands?.canExecute("tableAction","selectTable");
     if (!api || !canEdit || saving || (!inTable&&(mode!=="placement"||tableHit===null))) return;
@@ -274,6 +278,7 @@ export default function DocxEditorPanel({
       if (!bytes || api!==editorApiRef.current) return;
       if (mode==="size") setCellSize(cellSizeSource(new Uint8Array(bytes),selection));
       else if (mode==="border") setBorders({source:borderSource(new Uint8Array(bytes),selection),side});
+      else if (mode==="style") setTableStyle(tableStyleSource(new Uint8Array(bytes),selection));
       else setFloatTable(floatSource(new Uint8Array(bytes),selection));
     } catch (error) { reportError(error); }
   }
@@ -522,6 +527,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {tableStyle && canEdit && <DocxTableStyleDialog source={tableStyle} close={()=>{
+        setTableStyle(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setTableStyle(null); void write("copy",bytes);}} />}
       {borders && canEdit && <DocxBorderDialog {...borders} close={()=>{
         setBorders(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -552,6 +561,7 @@ export default function DocxEditorPanel({
           } catch (error) { reportError(error); }
         }}
         tableHit={tableHit!==null}
+        onTableStyle={()=>openTableSettings("style")}
         onBorders={side=>openTableSettings("border",side)}
         onCellSize={()=>openTableSettings("size")}
         onFloatTable={()=>openTableSettings("placement")}

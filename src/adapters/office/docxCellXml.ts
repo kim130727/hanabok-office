@@ -118,12 +118,13 @@ export function tableDocument(bytes:Uint8Array,selection:Selection|null,borders:
     if (paragraphs.filter(p=>text(p)===selection?.paragraphText).length===1) selected=matches[0];
   }
   return {tables,selected,zip,elements:children(body,"tbl"),
-    copy(index:number,apply:(table:Element)=>void) {
+    copy(index:number,apply:(table:Element)=>void,styles?:XMLDocument) {
       const copy=doc.cloneNode(true) as XMLDocument;
       apply(children(child(copy.documentElement,"body"),"tbl")[index]);
       const files:Record<string,Uint8Array>=Object.create(null);
       for (const key of zip.entries.keys()) files[key]=key===part?
         new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(key)!;
+      if (styles) files["word/styles.xml"]=new TextEncoder().encode(new XMLSerializer().serializeToString(styles));
       return zipSync(files,{level:6});
     }};
 }

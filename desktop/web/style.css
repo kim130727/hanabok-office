@@ -22,6 +22,7 @@
 @source "../../src/components/DocxHeaderDialog.tsx";
 @source "../../src/components/DocxFloatTableDialog.tsx";
 @source "../../src/components/DocxBorderDialog.tsx";
+@source "../../src/components/DocxTableStyleDialog.tsx";
 @source "../../src/components/DocxCellSizeDialog.tsx";
 @source "../../src/components/DocxSectionDialog.tsx";
 @source "../../src/components/*Panel.tsx";

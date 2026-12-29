@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 508건
-- **기능 구현률 (참고 지표)**: 43% (1290 / 3000)
+- **상세 계약(Contract) 작성 수**: 518건
+- **기능 구현률 (참고 지표)**: 43.3% (1300 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1620 | 54.0% |
-| `adapter` | 880 | 29.3% |
+| `unknown` | 1610 | 53.7% |
+| `adapter` | 890 | 29.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1620 | 54.0% |
+| `proposed` | 1610 | 53.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 370 | 12.3% |
+| `unit-tested` | 380 | 12.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -465,6 +465,16 @@
 | `DOCX-428` | 점선 테두리 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-429` | 테마색 테두리 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-430` | 인접 셀 테두리 충돌 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-431` | 첫 열 강조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-432` | 마지막 열 강조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-433` | 마지막 행 강조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-434` | 홀수 행 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-435` | 짝수 행 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-436` | 홀수 열 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-437` | 짝수 열 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-438` | 왼쪽 위 모서리 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-439` | 오른쪽 아래 모서리 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-440` | 밴드 크기 설정 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

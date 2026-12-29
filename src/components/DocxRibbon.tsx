@@ -1,7 +1,7 @@
 import {edges,sides,type Side} from "../adapters/office/docxBorders";
 ﻿import {
   ArrowLeft, ArrowRight, CheckCheck, Columns2, FileText, GalleryVerticalEnd,
-  Grid2X2, Image, IndentDecrease, IndentIncrease, Link2, ListTree, MessageSquare,
+  Grid2X2, LayoutGrid, Image, IndentDecrease, IndentIncrease, Link2, ListTree, MessageSquare,
   PanelTop, Pilcrow, Printer, Replace, RotateCw, Search, Settings2, Split,
   Table2, TextCursorInput, WrapText, X, type LucideIcon,
 } from "lucide-react";
@@ -12,6 +12,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 interface Props {
   tab: string;
   onSections?: ()=>void;
+  onTableStyle?: ()=>void;
   onBorders?: (side:Side)=>void;
   onCellSize?: ()=>void;
   onFloatTable?: ()=>void;
@@ -26,7 +27,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -130,6 +131,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         {onFloatTable && <Group title="배치">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.411"
             onClick={onFloatTable}><Settings2/>표 배치</button>
+        </Group>}
+        {onTableStyle && <Group title="디자인">
+          <button type="button" className="hb-key hb-large" disabled={locked} aria-haspopup="dialog"
+            onClick={onTableStyle}><LayoutGrid/>표 스타일</button>
         </Group>}
         <Group title="서식">{onBorders?<div className="hb-split">
           <button type="button" className="hb-key" aria-label="셀 테두리" title="셀 테두리" disabled={locked}
