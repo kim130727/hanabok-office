@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 578,
-  "implementationRate": 45.3,
+  "contractCount": 588,
+  "implementationRate": 45.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1360,
+    "implemented": 1370,
     "roundtripTested": 920,
-    "unitTested": 440,
+    "unitTested": 450,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 950,
+    "adapter": 960,
     "extend-engine": 20,
-    "unknown": 1550,
+    "unknown": 1540,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 440,
-    "proposed": 1550,
+    "unit-tested": 450,
+    "proposed": 1540,
     "unsupported": 30,
     "specified": 10
   },
@@ -3984,6 +3984,86 @@
       "id": "DOCX-500",
       "title": "그림 스타일 프리셋",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-501",
+      "title": "직선 도형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-502",
+      "title": "둥근 사각형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-503",
+      "title": "삼각형 도형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-504",
+      "title": "마름모 도형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-505",
+      "title": "말풍선 도형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-506",
+      "title": "블록 화살표",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-507",
+      "title": "자유형 경로",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-508",
+      "title": "텍스트 상자 연결 보존",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-509",
+      "title": "텍스트 상자 수직 정렬",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-510",
+      "title": "텍스트 상자 여백",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

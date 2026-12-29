@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 950,
+      "adapter": 960,
       "extend-engine": 20,
-      "unknown": 1550,
+      "unknown": 1540,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 440,
-      "proposed": 1550,
+      "unit-tested": 450,
+      "proposed": 1540,
       "unsupported": 30,
       "specified": 10
     }
@@ -2497,19 +2497,29 @@
       ],
       "ooxmlHints": "w:drawing,a:graphicData,w:txbxContent",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxFloatingShape.ts",
+          "src/adapters/office/docxFloatingShapeXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxShapeGallery.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "일곱 종류의 부동 도형 삽입과 자유형 점 편집, 연결 텍스트 상자 보존과 수직 정렬·여백 설정"
       },
       "featureCount": 10,
       "featureIds": [
