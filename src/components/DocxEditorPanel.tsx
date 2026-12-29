@@ -1,3 +1,5 @@
+import {DocxTableDataDialog} from "./DocxTableDataDialog";
+import {tableDataSource,type TableDataSource} from "../adapters/office/docxTableDataXml";
 import {DocxStructureDialog} from "./DocxStructureDialog";
 import {structureSource} from "../adapters/office/docxStructureXml";
 import type {Action as StructureAction} from "../adapters/office/docxStructure";
@@ -271,7 +273,9 @@ export default function DocxEditorPanel({
   useEffect(()=>setTableStyle(null),[docBytes,canEdit]);
   const [structure,setStructure]=useState<{source:ReturnType<typeof structureSource>;action:StructureAction}|null>(null);
   useEffect(()=>setStructure(null),[docBytes,canEdit]);
-  async function openTableSettings(mode:"size"|"placement"|"border"|"style"|"structure",side:Side="top",action:StructureAction="range") {
+  const [tableData,setTableData]=useState<TableDataSource|null>(null);
+  useEffect(()=>setTableData(null),[docBytes,canEdit]);
+  async function openTableSettings(mode:"size"|"placement"|"border"|"style"|"structure"|"data",side:Side="top",action:StructureAction="range") {
     const api=editorApiRef.current;
     const inTable=commands?.canExecute("tableAction","selectTable");
     if (!api || !canEdit || saving || (!inTable&&action!=="from"&&(mode!=="placement"||tableHit===null))) return;
@@ -285,6 +289,7 @@ export default function DocxEditorPanel({
       else if (mode==="border") setBorders({source:borderSource(new Uint8Array(bytes),selection),side});
       else if (mode==="style") setTableStyle(tableStyleSource(new Uint8Array(bytes),selection));
       else if (mode==="structure") setStructure({source:structureSource(new Uint8Array(bytes),selection),action});
+      else if (mode==="data") setTableData(tableDataSource(new Uint8Array(bytes),selection));
       else setFloatTable(floatSource(new Uint8Array(bytes),selection));
     } catch (error) { reportError(error); }
   }
@@ -533,6 +538,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {tableData && canEdit && <DocxTableDataDialog source={tableData} close={()=>{
+        setTableData(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} save={bytes=>{setTableData(null); void write("copy",bytes);}} />}
       {structure && canEdit && <DocxStructureDialog {...structure} close={()=>{
         setStructure(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -572,6 +581,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
+        onTableData={()=>openTableSettings("data")}
         onTableStyle={()=>openTableSettings("style")}
         onBorders={side=>openTableSettings("border",side)}
         onCellSize={()=>openTableSettings("size")}

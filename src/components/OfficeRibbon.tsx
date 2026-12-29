@@ -123,6 +123,7 @@ export interface OfficeRibbonProps {
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onTableData?: ()=>void;
   onTableStyle?: ()=>void;
   onBorders?: (side:Side)=>void;
   onCellSize?: ()=>void;
@@ -325,6 +326,7 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
+  onTableData,
   onTableStyle,
   onBorders,
   onCellSize,
@@ -547,7 +549,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (

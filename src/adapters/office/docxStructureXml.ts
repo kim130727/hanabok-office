@@ -63,17 +63,10 @@ function duplicateColumns(tbl:Element,t:SizeTable,r:Range) {
     }
   });
 }
-export function structureSource(bytes:Uint8Array,selection:Parameters<typeof tableDocument>[1]) {
-  const {body,copyBody,zip,elements,tables,selected}=tableDocument(bytes,selection,true,true);
+export function tableRefresher(zip:ReturnType<typeof tableDocument>["zip"]) {
   const data=zip.readEntryBytes("word/styles.xml");
   const styles=data?children(parse(data,"styles").documentElement,"style"):[];
-  const lines=Array.from(body.children).flatMap((p,i)=>p.namespaceURI===W&&p.localName==="p"?
-    [{i,label:plain(p).slice(0,50)||"빈 문단",id:p.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId")}]:[]);
-  const matches=lines.filter(l=>selection?.paraId?l.id===selection.paraId:
-    selection?.paragraphText&&plain(body.children[l.i])===selection.paragraphText);
-  const start=matches.length===1?matches[0].i:lines[0]?.i??-1;
-  const content=elements.map(tbl=>children(tbl,"tr").map(tr=>children(tr,"tc").map(tc=>children(tc,"p").map(plain).join("\n"))));
-  function refresh(tbl:Element) {
+  return (tbl:Element)=>{
     const grid=structureGrid(tbl),props=child(tbl,"tblPr");
     if (!child(props,"tblLook")&&!tbl.getElementsByTagNameNS(W,"cnfStyle").length) return;
     if (children(tbl,"tr").some(tr=>child(child(tr,"tblPrEx"),"tblLook")))
@@ -81,7 +74,17 @@ export function structureSource(bytes:Uint8Array,selection:Parameters<typeof tab
     const id=val(props,"tblStyle");
     const design=readDesign(tbl,styles.find(s=>attr(s,"type")==="table"&&attr(s,"styleId")===id));
     writeFlags(tbl,design,layout(grid,design),look(design));
-  }
+  };
+}
+export function structureSource(bytes:Uint8Array,selection:Parameters<typeof tableDocument>[1]) {
+  const {body,copyBody,zip,elements,tables,selected}=tableDocument(bytes,selection,true,true);
+  const refresh=tableRefresher(zip);
+  const lines=Array.from(body.children).flatMap((p,i)=>p.namespaceURI===W&&p.localName==="p"?
+    [{i,label:plain(p).slice(0,50)||"빈 문단",id:p.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId")}]:[]);
+  const matches=lines.filter(l=>selection?.paraId?l.id===selection.paraId:
+    selection?.paragraphText&&plain(body.children[l.i])===selection.paragraphText);
+  const start=matches.length===1?matches[0].i:lines[0]?.i??-1;
+  const content=elements.map(tbl=>children(tbl,"tr").map(tr=>children(tr,"tc").map(tc=>children(tc,"p").map(plain).join("\n"))));
   function inspect(index:number,d:Request) {
     if (d.action==="from") {
       const p=paragraphs(body,d.start,d.end,d.separator);

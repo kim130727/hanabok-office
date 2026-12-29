@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 528,
-  "implementationRate": 43.7,
+  "contractCount": 538,
+  "implementationRate": 44,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1310,
+    "implemented": 1320,
     "roundtripTested": 920,
-    "unitTested": 390,
+    "unitTested": 400,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 900,
+    "adapter": 910,
     "extend-engine": 20,
-    "unknown": 1600,
+    "unknown": 1590,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 390,
-    "proposed": 1600,
+    "unit-tested": 400,
+    "proposed": 1590,
     "unsupported": 30,
     "specified": 10
   },
@@ -3583,6 +3583,86 @@
     {
       "id": "DOCX-450",
       "title": "표를 텍스트로 변환",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-451",
+      "title": "표 행 텍스트 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-452",
+      "title": "표 행 숫자 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-453",
+      "title": "표 행 날짜 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-454",
+      "title": "다중 열 키 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-455",
+      "title": "표 헤더 제외 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-456",
+      "title": "표에 수식 SUM",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-457",
+      "title": "표에 수식 AVERAGE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-458",
+      "title": "표 수식 재계산",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-459",
+      "title": "병합 셀 정렬 제한",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-460",
+      "title": "표 셀 서식 복사",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

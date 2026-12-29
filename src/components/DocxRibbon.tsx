@@ -14,6 +14,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onTableData?: ()=>void;
   onTableStyle?: ()=>void;
   onBorders?: (side:Side)=>void;
   onCellSize?: ()=>void;
@@ -29,7 +30,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -145,6 +146,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         {onFloatTable && <Group title="배치">
           <button type="button" className="hb-key hb-large" disabled={locked} data-command="docx.411"
             onClick={onFloatTable}><Settings2/>표 배치</button>
+        </Group>}
+        {onTableData && <Group title="데이터">
+          <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+            onClick={onTableData}><Settings2/>표 데이터</button>
         </Group>}
         {onTableStyle && <Group title="디자인">
           <button type="button" className="hb-key hb-large" disabled={locked} aria-haspopup="dialog"
