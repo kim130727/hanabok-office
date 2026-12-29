@@ -23,6 +23,7 @@ export interface TrashedDocMeta {
   trashedAt: string;
 }
 
+const hostPackage = typeof __HANABOK_HOST_PACKAGE__ !== "undefined" && __HANABOK_HOST_PACKAGE__;
 const DB_NAME = "hanabok_office_revisions";
 const STORE_NAME = "revisions";
 const DB_VERSION = 1;
@@ -56,10 +57,10 @@ export function decodeBase64ToBytes(base64: string): Uint8Array {
 
 const memorySnapshots = new Map<string, LocalRevisionSnapshot>();
 let dbPromise: Promise<IDBDatabase> | null = null;
-let useMemoryFallback = typeof indexedDB === "undefined";
+let useMemoryFallback = hostPackage || typeof indexedDB === "undefined";
 
 function openRevisionDb(): Promise<IDBDatabase | null> {
-  if (useMemoryFallback) return Promise.resolve(null);
+  if (hostPackage || useMemoryFallback) return Promise.resolve(null);
   if (!dbPromise) {
     dbPromise = new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -175,7 +176,7 @@ export function createWorkspaceMeta(scope = "") {
   }
 
   function readJsonStorage<T>(key: string, fallback: T): T {
-    if (typeof window === "undefined") return fallback;
+    if (hostPackage || typeof window === "undefined") return fallback;
     try {
       const raw = window.localStorage.getItem(key);
       return raw ? (JSON.parse(raw) as T) : fallback;
@@ -185,7 +186,7 @@ export function createWorkspaceMeta(scope = "") {
   }
 
   function writeJsonStorage(key: string, value: unknown): void {
-    if (typeof window === "undefined") return;
+    if (hostPackage || typeof window === "undefined") return;
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
