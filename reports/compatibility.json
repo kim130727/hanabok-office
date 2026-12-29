@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 668,
-  "implementationRate": 48.3,
+  "contractCount": 678,
+  "implementationRate": 48.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1450,
+    "implemented": 1460,
     "roundtripTested": 920,
-    "unitTested": 530,
+    "unitTested": 540,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1040,
+    "adapter": 1050,
     "extend-engine": 20,
-    "unknown": 1460,
+    "unknown": 1450,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 530,
-    "proposed": 1460,
+    "unit-tested": 540,
+    "proposed": 1450,
     "unsupported": 30,
     "specified": 10
   },
@@ -4703,6 +4703,86 @@
     {
       "id": "DOCX-590",
       "title": "변경 목록 탐색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-591",
+      "title": "단일 삽입점 댓글",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-592",
+      "title": "문자 범위 댓글",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-593",
+      "title": "여러 문단 댓글",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-594",
+      "title": "표 셀 댓글",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-595",
+      "title": "댓글 중첩 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-596",
+      "title": "댓글 앵커 문자 삭제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-597",
+      "title": "댓글 작성자 변경 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-598",
+      "title": "댓글 시간 표시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-599",
+      "title": "댓글 인쇄 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-600",
+      "title": "댓글 미지원 확장 보존",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

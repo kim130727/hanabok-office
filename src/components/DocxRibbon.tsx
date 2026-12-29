@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onComments?: ()=>void;
   onRevisions?: ()=>void;
   onNotes?: ()=>void;
   onIndex?: ()=>void;
@@ -46,7 +47,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -164,7 +165,11 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         {options("imageWrap").some(([,id,args]) => adapter.canExecute(id,args)) && <Group title="그림">{wrapping}</Group>}
       </>;
       case "review": return <>
-        <Group title="메모">{key("commentsSidebar",MessageSquare)}</Group>
+        <Group title="메모"><div className="hb-row">
+          {key("commentsSidebar",MessageSquare)}
+          {onComments&&<button type="button" className="hb-key" disabled={busy} aria-haspopup="dialog"
+            onClick={onComments}><PanelRight/>댓글 관리</button>}
+        </div></Group>
         <Group title="변경 내용 탐색"><div className="hb-row">
           {key("reviewPrevious",ArrowLeft)}{key("reviewNext",ArrowRight)}
           {onRevisions&&<button type="button" className="hb-key" disabled={busy} aria-haspopup="dialog"

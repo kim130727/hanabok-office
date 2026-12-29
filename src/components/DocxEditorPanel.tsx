@@ -1,3 +1,6 @@
+import {DocxCommentPane} from "./DocxCommentPane";
+import {commentSource,type CommentSource} from "../adapters/office/docxCommentsXml";
+import {commentPdf} from "../adapters/office/docxCommentPrint";
 import {DocxRevisionPane} from "./DocxRevisionPane";
 import {revisionSource,type RevisionSource} from "../adapters/office/docxRevisionsXml";
 import {DocxNotesDialog} from "./DocxNotesDialog";
@@ -278,18 +281,23 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [comments,setComments]=useState<CommentSource|null>(null);
+  useEffect(()=>setComments(null),[docBytes,canEdit]);
   const [revisions,setRevisions]=useState<RevisionSource|null>(null);
   useEffect(()=>setRevisions(null),[docBytes,canEdit]);
-  async function openRevisions() {
+  async function openReview(kind:"revisions"|"comments") {
     const api=editorApiRef.current;
     if (!api||!docBytes||saving) return;
     try {
       // Keep the original markup, including revision types the editor cannot generate.
+      const selection=kind==="comments"?await api.readSelectionInfo():null;
+      if (api!==editorApiRef.current) return;
       const live=dirty||savedVersion.current!==null;
       const model=live?await properties.load():null;
       const bytes=live?await serialize():docBytes;
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
-      setRevisions(revisionSource(new Uint8Array(bytes),canvasRoot.current,canEdit,model?.coreXml));
+      if (kind==="comments") setComments(commentSource(new Uint8Array(bytes),canEdit,selection,model?.coreXml,live?docBytes:undefined));
+      else setRevisions(revisionSource(new Uint8Array(bytes),canvasRoot.current,canEdit,model?.coreXml));
     } catch(error) {reportError(error);}
   }
   const [notes,setNotes]=useState<NoteSource|null>(null);
@@ -663,6 +671,15 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {comments&&<DocxCommentPane source={comments} file={doc.title} close={()=>{
+        setComments(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} reveal={async id=>await editorApiRef.current?.scrollToComment(id)??false}
+        print={async(items,signal)=>{
+          const api=editorApiRef.current;
+          if (!api||!canvasRoot.current) throw Error("편집기가 준비되지 않았습니다.");
+          return commentPdf(canvasRoot.current,api.getTotalPages(),items,signal);
+        }} save={bytes=>{setComments(null);if (canEdit) void write("copy",bytes);}} />}
       {revisions&&<DocxRevisionPane source={revisions} close={()=>{
         setRevisions(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -757,7 +774,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onIndex={()=>openField({index:true})} onNotes={()=>openField({notes:true})} onRevisions={openRevisions} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onIndex={()=>openField({index:true})} onNotes={()=>openField({notes:true})} onRevisions={()=>openReview("revisions")} onComments={()=>openReview("comments")} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
