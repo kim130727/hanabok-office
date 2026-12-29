@@ -1,0 +1,57 @@
+name: Office web package
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      artifact:
+        value: ${{ jobs.check.outputs.artifact }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    outputs:
+      artifact: office-web-${{ github.run_attempt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release ancestry
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        run: |
+          set -eu
+          git merge-base --is-ancestor HEAD origin/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.16.0'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run verify:gate
+      - run: node_modules/.bin/tsc --strict --noEmit --skipLibCheck --target ES2022 scripts/automation/check-port.ts
+      - run: python3 -m unittest discover -s scripts/automation -v
+      - run: npm run build
+      - name: Inspect npm package and create manifest
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
+            args+=(--tag "$GITHUB_REF_NAME")
+          fi
+          python3 scripts/automation/package_release.py "$RUNNER_TEMP/release" "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        with:
+          name: office-web-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 2

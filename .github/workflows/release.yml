@@ -1,0 +1,74 @@
+name: Release Office web package
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: office-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'kim130727/hanabok-office' && !github.event.deleted && !github.event.forced
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.verify.outputs.artifact }}
+          path: release
+      - name: Publish a new version once
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          asset="hanabok-office-${tag#v}.tgz"
+          jq -e --arg tag "$tag" --arg sha "$GITHUB_SHA" --arg file "$asset" \
+            '.tag == $tag and .commit == $sha and .asset == $file and .product == "office"' release-manifest.json
+          test "$(sha256sum "$asset" | cut -d' ' -f1)" = "$(jq -r .sha256 release-manifest.json)"
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object)
+          if [[ $(jq -r .type <<< "$ref") == tag ]]; then
+            ref=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$(jq -r .sha <<< "$ref")" --jq .object)
+          fi
+          jq -e --arg sha "$GITHUB_SHA" '.type == "commit" and .sha == $sha' <<< "$ref"
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$existing"; then
+            echo "::error::Release or draft already exists. Investigate without replacing assets."
+            exit 1
+          fi
+          gh release create "$tag" "$asset" release-manifest.json --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Office $tag" --generate-notes
+
+  notify:
+    needs: publish
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        id: app
+        with:
+          app-id: ${{ vars.HANABOK_APP_ID }}
+          private-key: ${{ secrets.HANABOK_APP_PRIVATE_KEY }}
+          owner: kim130727
+          repositories: saenuree3
+          permission-contents: write
+      - name: Notify host without republishing
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          jq -n --arg tag "$GITHUB_REF_NAME" --arg repo "$GITHUB_REPOSITORY" \
+            '{event_type:"hanabok_product_released",client_payload:{product:"office",tag:$tag,repository:$repo}}' |
+            gh api --method POST repos/kim130727/saenuree3/dispatches --input -
