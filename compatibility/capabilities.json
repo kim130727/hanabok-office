@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1050,
+      "adapter": 1060,
       "extend-engine": 20,
-      "unknown": 1450,
+      "unknown": 1440,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 540,
-      "proposed": 1450,
+      "unit-tested": 550,
+      "proposed": 1440,
       "unsupported": 30,
       "specified": 10
     }
@@ -3032,19 +3032,34 @@
       ],
       "ooxmlHints": "w:sdt,w:sdtPr,w:sdtEndPr",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxControls.ts",
+          "src/adapters/office/docxControlsXml.ts",
+          "src/adapters/office/docxControlParts.ts",
+          "src/adapters/office/docxFieldXml.ts",
+          "src/adapters/office/documentProperties.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxTableTextXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/adapters/office/ribbonLayouts.ts",
+          "src/components/DocxControlPane.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "텍스트 컨트롤과 반복 섹션의 입력 정책·잠금·식별자 관리와 XML 매핑 누락 안내"
       },
       "featureCount": 10,
       "featureIds": [

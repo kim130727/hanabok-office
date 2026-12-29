@@ -37,6 +37,7 @@ export const RIBBON_TAB_LAYOUTS: Record<RibbonEngineKey, readonly RibbonTabSpec[
     { key: "layout", label: "레이아웃", groups: [] },
     { key: "review", label: "검토", groups: [] },
     { key: "view", label: "보기", groups: [] },
+    { key: "developer", label: "개발", groups: [] },
   ],
 
   "betteroffice-xlsx": [

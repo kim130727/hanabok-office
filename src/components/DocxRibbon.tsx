@@ -17,6 +17,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onControls?: ()=>void;
   onComments?: ()=>void;
   onRevisions?: ()=>void;
   onNotes?: ()=>void;
@@ -47,7 +48,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -164,6 +165,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
         <Group title="방향">{menu("문단 방향",TextCursorInput,options("setLtr","setRtl"))}</Group>
         {options("imageWrap").some(([,id,args]) => adapter.canExecute(id,args)) && <Group title="그림">{wrapping}</Group>}
       </>;
+      case "developer": return <Group title="컨트롤">
+        <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+          onClick={onControls}><PanelRight/>콘텐츠 컨트롤</button>
+      </Group>;
       case "review": return <>
         <Group title="메모"><div className="hb-row">
           {key("commentsSidebar",MessageSquare)}

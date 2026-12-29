@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 678,
-  "implementationRate": 48.7,
+  "contractCount": 688,
+  "implementationRate": 49,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1460,
+    "implemented": 1470,
     "roundtripTested": 920,
-    "unitTested": 540,
+    "unitTested": 550,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1050,
+    "adapter": 1060,
     "extend-engine": 20,
-    "unknown": 1450,
+    "unknown": 1440,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 540,
-    "proposed": 1450,
+    "unit-tested": 550,
+    "proposed": 1440,
     "unsupported": 30,
     "specified": 10
   },
@@ -4783,6 +4783,86 @@
     {
       "id": "DOCX-600",
       "title": "댓글 미지원 확장 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-601",
+      "title": "컨트롤 placeholder",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-602",
+      "title": "컨트롤 기본값",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-603",
+      "title": "필수 입력 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-604",
+      "title": "길이 제한 제품 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-605",
+      "title": "중복 태그 경고",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-606",
+      "title": "읽기 전용 컨트롤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-607",
+      "title": "컨트롤 내부만 편집",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-608",
+      "title": "컨트롤 삭제 허용 설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-609",
+      "title": "반복 섹션 컨트롤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-610",
+      "title": "XML 매핑 누락 처리",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",
