@@ -1,3 +1,4 @@
+import {physicalSections,type PageMap} from "./docxPageFlow";
 import type {Properties} from "./documentProperties";
 import {child,text} from "./docxTableXml";
 import {fieldDocument} from "./docxFieldXml";
@@ -19,14 +20,15 @@ function readValues(model:Properties,filename:string):Values {
   return {filename,title,subject,author,properties,CREATEDATE:created,SAVEDATE:modified,PRINTDATE:printed};
 }
 
-function sections(paras:Element[],canvas:HTMLElement,total:number) {
+function sections(paras:Element[],canvas:HTMLElement,total:number,map?:PageMap) {
   let count=1;
   const indices=paras.map(p=>{
     const section=count;
     if (child(child(p,"pPr"),"sectPr")) count++;
     return section;
   });
-  const pages=Array.from(canvas.querySelectorAll<HTMLElement>(".canvas-page .layout-page-mirror"),mirror=>{
+  const physical=map&&physicalSections(map,total,indices,count);
+  const pages=physical??Array.from(canvas.querySelectorAll<HTMLElement>(".canvas-page .layout-page-mirror"),mirror=>{
     const page=Number(mirror.dataset.pageIndex);
     const sections:number[]=[];
     for (const block of mirror.querySelectorAll<HTMLElement>(".layout-page-content > [data-block-id]")) {
@@ -42,9 +44,9 @@ function sections(paras:Element[],canvas:HTMLElement,total:number) {
 
 export type Draft={at:number;code:InfoCode;existing:number};
 
-export function infoFieldSource(bytes:Uint8Array,model:Properties,filename:string,paraId:string|null,canvas:HTMLElement,total:number) {
+export function infoFieldSource(bytes:Uint8Array,model:Properties,filename:string,paraId:string|null,canvas:HTMLElement,total:number,map?:PageMap) {
   const {paras,found,blocked,write}=fieldDocument(bytes,model,parseCode);
-  const values=readValues(model,filename),layout=sections(paras,canvas,total);
+  const values=readValues(model,filename),layout=sections(paras,canvas,total,map);
   const paragraphs=paras.map((p,i)=>(i+1)+". "+(text(p).trim().slice(0,40)||"본문 문단")+" · "+layout[i].section+"구역");
   const selected=paras.findIndex(p=>paraId&&p.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId")===paraId);
   function preview(d:Draft) {

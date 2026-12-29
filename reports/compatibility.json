@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 738,
-  "implementationRate": 50.7,
+  "contractCount": 748,
+  "implementationRate": 51,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1520,
+    "implemented": 1530,
     "roundtripTested": 920,
-    "unitTested": 600,
+    "unitTested": 610,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1110,
+    "adapter": 1120,
     "extend-engine": 20,
-    "unknown": 1390,
+    "unknown": 1380,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 600,
-    "proposed": 1390,
+    "unit-tested": 610,
+    "proposed": 1380,
     "unsupported": 30,
     "specified": 10
   },
@@ -5263,6 +5263,86 @@
     {
       "id": "DOCX-660",
       "title": "배경 그림 출력 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-661",
+      "title": "긴 단어 줄바꿈",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-662",
+      "title": "긴 URL 줄바꿈",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-663",
+      "title": "줄바꿈 불가 공백",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-664",
+      "title": "줄바꿈 불가 하이픈",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-665",
+      "title": "소프트 하이픈",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-666",
+      "title": "한글 조사 줄바꿈",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-667",
+      "title": "이미지 인라인 줄높이",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-668",
+      "title": "표 다음 빈 문단",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-669",
+      "title": "구역 끝 페이지 계산",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-670",
+      "title": "빈 마지막 페이지 정책",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

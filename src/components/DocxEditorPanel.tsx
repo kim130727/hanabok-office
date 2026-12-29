@@ -1,3 +1,4 @@
+import {pageMap} from "../adapters/office/docxPageFlowXml";
 import {DocxPrintDialog} from "./DocxPrintDialog";
 import {printSource,type PrintSource} from "../adapters/office/docxPrintXml";
 import {DocxMathGallery} from "./DocxMathGallery";
@@ -364,7 +365,11 @@ export default function DocxEditorPanel({
       else if ("index" in request) setIndexData(indexSource(data,model,canvasRoot.current,info?.paraId??null));
       else if ("toc" in request) setToc(tocSource(data,model,canvasRoot.current,info?.paraId??null));
       else if ("auto" in request) setAutoField({source:autoFieldSource(data,model,info??null),kind:request.auto});
-      else setInfoField({source:infoFieldSource(data,model,doc.title,info?.paraId??null,canvasRoot.current,api.getTotalPages()),kind:request.info});
+      else {
+        const map=await pageMap(api);
+        if (api!==editorApiRef.current||!canvasRoot.current) return;
+        setInfoField({source:infoFieldSource(data,model,doc.title,info?.paraId??null,canvasRoot.current,api.getTotalPages(),map),kind:request.info});
+      }
     } catch(error) {reportError(error);}
   }
   const [references,setReferences]=useState<ReferenceSource|null>(null);

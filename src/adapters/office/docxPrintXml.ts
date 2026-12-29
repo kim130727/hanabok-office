@@ -1,3 +1,4 @@
+import {preparePageFlow} from "./docxPageFlowXml";
 import {zipSync} from "fflate";
 import {readZipEntries} from "./ooxmlPackage.js";
 import {parse} from "./docxSettingsXml";
@@ -107,6 +108,7 @@ export function printSource(bytes:Uint8Array,total:number,current:number,selecti
         }
       }
       prepareStory(root,hidden,o);
+      if (path===part) preparePageFlow(root);
       if (path===part&&o.comments) {
         children(child(root,"body"),"p").forEach((p,i)=>{
           const ids=all(p,"commentReference").map(ref=>attr(ref,"id"));

@@ -7,7 +7,7 @@ import {updateDocxItalicPreview} from "../../components/docxItalicPreview";
 
 const delay=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
 type Prepared=ReturnType<PrintSource["prepare"]>;
-type Viewer=Pick<DocxEditorRef,"getTotalPages"|"scrollToPage">;
+type Viewer=Pick<DocxEditorRef,"whenLayoutComplete"|"scrollToPage">;
 
 async function frame(root:HTMLElement,viewer:Viewer,page:number,signal:AbortSignal) {
   viewer.scrollToPage(page);
@@ -38,12 +38,9 @@ export async function printPdf(root:HTMLElement,viewer:Viewer,data:Prepared,o:Pr
   current:number,signal:AbortSignal,progress:(message:string)=>void) {
   const {PDFDocument}=await import("pdf-lib");
   await document.fonts.ready;
-  for (let i=0;i<80&&!viewer.getTotalPages();i++) {
-    signal.throwIfAborted();
-    await delay(75);
-  }
+  const total=await viewer.whenLayoutComplete({timeoutMs:30000});
   signal.throwIfAborted();
-  const order=printOrder(o,viewer.getTotalPages(),current);
+  const order=printOrder(o,total,current);
   const pdf=await PDFDocument.create();
   const ids=new Set<string>();
   let sheet;

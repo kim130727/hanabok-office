@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 1110,
+      "adapter": 1120,
       "extend-engine": 20,
-      "unknown": 1390,
+      "unknown": 1380,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 600,
-      "proposed": 1390,
+      "unit-tested": 610,
+      "proposed": 1380,
       "unsupported": 30,
       "specified": 10
     }
@@ -3361,19 +3361,28 @@
       ],
       "ooxmlHints": "w:document,w:p,w:sectPr; 조판 엔진",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxPageFlow.ts",
+          "src/adapters/office/docxPageFlowXml.ts",
+          "src/adapters/office/docxPrintXml.ts",
+          "src/adapters/office/docxPrintPdf.ts",
+          "src/adapters/office/docxInfoFields.ts",
+          "src/adapters/office/docxInfoFieldXml.ts",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxPrintDialog.tsx"
+        ],
+        "notes": "긴 단어와 URL, 비분리 문자와 소프트 하이픈의 엔진 조판, 인쇄 사본의 조사·그림·표 뒤 빈 문단 처리와 물리 쪽 기반 구역 집계"
       },
       "featureCount": 10,
       "featureIds": [
