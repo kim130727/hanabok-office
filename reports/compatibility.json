@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 818,
-  "implementationRate": 53.3,
+  "contractCount": 828,
+  "implementationRate": 53.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1600,
-    "roundtripTested": 960,
+    "implemented": 1610,
+    "roundtripTested": 970,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 460,
+    "native": 470,
     "adapter": 1150,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1310,
+    "unknown": 1300,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 960,
+    "roundtrip-tested": 970,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1310,
+    "proposed": 1300,
     "specified": 10
   },
   "contracts": [
@@ -6584,6 +6584,86 @@
       "id": "XLSX-440",
       "title": "ATANH 경계 정의역",
       "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-441",
+      "title": "RAND",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-442",
+      "title": "RANDBETWEEN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-443",
+      "title": "ROMAN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-444",
+      "title": "ARABIC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-445",
+      "title": "BASE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-446",
+      "title": "DECIMAL",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-447",
+      "title": "MDETERM",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-448",
+      "title": "MINVERSE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-449",
+      "title": "MMULT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-450",
+      "title": "MUNIT",
+      "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",
       "verified": false

@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 460,
+      "native": 470,
       "adapter": 1150,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1310,
+      "unknown": 1300,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 960,
+      "roundtrip-tested": 970,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1310,
+      "proposed": 1300,
       "specified": 10
     }
   },
@@ -5578,19 +5578,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "난수·행렬 갤러리 10종. 난수는 범위와 정수 여부를 확인한다. 행렬 결과는 셀별 수식으로 분할하여 기존 데이터와 겹치지 않게 한 번에 입력한다."
       },
       "featureCount": 10,
       "featureIds": [

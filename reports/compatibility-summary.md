@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 818건
-- **기능 구현률 (참고 지표)**: 53.3% (1600 / 3000)
+- **상세 계약(Contract) 작성 수**: 828건
+- **기능 구현률 (참고 지표)**: 53.7% (1610 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1310 | 43.7% |
+| `unknown` | 1300 | 43.3% |
 | `adapter` | 1150 | 38.3% |
-| `native` | 460 | 15.3% |
+| `native` | 470 | 15.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1310 | 43.7% |
-| `roundtrip-tested` | 960 | 32.0% |
+| `proposed` | 1300 | 43.3% |
+| `roundtrip-tested` | 970 | 32.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -860,3 +860,13 @@
 | `XLSX-438` | SECH | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-439` | CSCH | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-440` | ATANH 경계 정의역 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-441` | RAND | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-442` | RANDBETWEEN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-443` | ROMAN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-444` | ARABIC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-445` | BASE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-446` | DECIMAL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-447` | MDETERM | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-448` | MINVERSE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-449` | MMULT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-450` | MUNIT | P1 | `native` | `roundtrip-tested` | No |

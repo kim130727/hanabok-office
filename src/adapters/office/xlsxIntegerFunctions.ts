@@ -47,7 +47,19 @@ export const hyperbolicFunctions=[
   {id:"xlsx.438",name:"SECH",description:"쌍곡코사인의 역수를 구합니다.",arity:"one",example:"1"},
   {id:"xlsx.439",name:"CSCH",description:"쌍곡사인의 역수를 구합니다. 0이면 #DIV/0!을 반환합니다.",arity:"one",example:"1"},
 ] as const;
-const functions=[...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+export const matrixFunctions=[
+  {id:"xlsx.441",name:"RAND",description:"0 이상 1 미만의 난수를 구합니다. 다시 계산하면 값이 바뀔 수 있습니다.",arity:"none",example:""},
+  {id:"xlsx.442",name:"RANDBETWEEN",description:"두 경곗값을 포함한 범위에서 정수 난수를 구합니다.",arity:"bounds",example:"1, 6"},
+  {id:"xlsx.443",name:"ROMAN",description:"0부터 3999까지의 수를 로마 숫자로 변환합니다.",arity:"roman",example:"499, 0"},
+  {id:"xlsx.444",name:"ARABIC",description:"로마 숫자를 아라비아 숫자로 변환합니다.",arity:"text",example:'"XIV"'},
+  {id:"xlsx.445",name:"BASE",description:"숫자를 지정한 진법의 문자열로 바꿉니다.",arity:"base",example:"255, 16, 4"},
+  {id:"xlsx.446",name:"DECIMAL",description:"지정한 진법의 수를 십진수로 바꿉니다.",arity:"radix",example:'"FF", 16'},
+  {id:"xlsx.447",name:"MDETERM",description:"정사각행렬의 행렬식을 구합니다.",arity:"square",example:"A2:B3"},
+  {id:"xlsx.448",name:"MINVERSE",description:"정사각행렬의 역행렬을 구합니다.",arity:"square",example:"A2:B3"},
+  {id:"xlsx.449",name:"MMULT",description:"첫 행렬의 열 수와 둘째 행렬의 행 수가 같아야 합니다.",arity:"product",example:"A2:B3, A2:B3"},
+  {id:"xlsx.450",name:"MUNIT",description:"대각선이 1이고 나머지는 0인 단위행렬을 만듭니다.",arity:"dimension",example:"3"},
+] as const;
+const functions=[...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -58,6 +70,9 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  none:"인수 없음",bounds:"하한, 상한",roman:"숫자와 선택 형식(0~4)",text:"큰따옴표로 묶은 문자열 또는 셀",
+  base:"숫자, 진법(2~36), 최소 자릿수(선택)",radix:"문자열 또는 셀, 진법(2~36)",
+  square:"정사각행렬 범위",product:"첫 행렬 범위, 둘째 행렬 범위",dimension:"크기(1~32 정수)",
   positive:"양수 또는 셀 1개",unit:"−1 이상 1 이하의 수 또는 셀 1개",
   coordinates:"x 좌표, y 좌표 순서",radians:"라디안 또는 셀 1개 (절댓값 2²⁷ 미만)",
   multiple:"숫자와 배수",optional:"숫자와 선택 사항인 배수(기본값 1)",choice:"전체 개수와 고를 개수",many:"숫자 또는 범위 1~255개",pair:"크기가 같은 두 범위",two:"분자와 분모",one:"숫자 또는 셀 1개"};
@@ -74,21 +89,96 @@ function point(ref:string) {
 export function selectedCell(selection:XlsxPluginSelection) {
   if (!selection?.cells||selection.chartId) throw Error("수식을 넣을 셀을 먼저 선택하세요.");
   const {row,col}=selection.cells.anchor;
+  return {sheetId:selection.sheetId,range:{kind:"a1" as const,a1:column(col+1)+(row+1)}};
+}
+
+function column(n:number) {
   let letters="";
-  for (let n=col+1;n>0;n=Math.floor((n-1)/26)) letters=String.fromCharCode(65+(n-1)%26)+letters;
-  return {sheetId:selection.sheetId,range:{kind:"a1" as const,a1:letters+(row+1)}};
+  for (;n>0;n=Math.floor((n-1)/26)) letters=String.fromCharCode(65+(n-1)%26)+letters;
+  return letters;
+}
+
+// Keep row and column anchoring when splitting MMULT into row-by-column products.
+function matrixRange(input:string) {
+  const parts=input.split(":");
+  if (parts.length>2) throw Error("같은 시트의 행렬 범위를 입력하세요.");
+  const first=parts[0],last=parts[1]??first;
+  const a=point(first),b=point(last);
+  if (a.col>b.col||a.row>b.row) throw Error("행렬은 왼쪽 위 셀부터 오른쪽 아래 셀까지 입력하세요.");
+  const at=(ref:string,r:number,c:number)=>
+    (ref.startsWith("$")?"$":"")+column(c)+(/\$\d+$/.test(ref)?"$":"")+r;
+  return {a,b,rows:b.row-a.row+1,cols:b.col-a.col+1,
+    row:(i:number)=>at(first,a.row+i,a.col)+":"+at(last,a.row+i,b.col),
+    col:(i:number)=>at(first,a.row,a.col+i)+":"+at(last,b.row,a.col+i)};
+}
+
+function matrixPlan(name:"MDETERM"|"MINVERSE"|"MMULT"|"MUNIT",args:string[],address:string) {
+  const start=point(address);
+  const source=name+"("+args.join(",")+")";
+  let rows=1,cols=1;
+  let element=(r:number,c:number)=>`INDEX(${source},${r+1},${c+1})`;
+  const inputs=[];
+  if (name==="MUNIT") {
+    const n=Number(args[0]);
+    if (!/^\d+$/.test(args[0])||n<1||n>32) throw Error("단위행렬 크기는 1~32 사이의 정수를 입력하세요.");
+    rows=cols=n;
+  } else {
+    const left=matrixRange(args[0]);
+    inputs.push(left);
+    if (name==="MMULT") {
+      const right=matrixRange(args[1]);
+      inputs.push(right);
+      if (left.cols!==right.rows) throw Error("첫 행렬의 열 수와 둘째 행렬의 행 수가 다릅니다.");
+      if (left.cols>256) throw Error("곱하는 행과 열의 길이는 256개까지 지원합니다.");
+      rows=left.rows;cols=right.cols;
+      element=(r,c)=>`MMULT(${left.row(r)},${right.col(c)})`;
+    } else {
+      if (left.rows!==left.cols) throw Error("행과 열의 수가 같은 정사각행렬을 입력하세요.");
+      if (name==="MINVERSE") {
+        if (left.rows>16) throw Error("역행렬은 16×16까지 지원합니다.");
+        rows=cols=left.rows;
+      } else if (left.rows>52) throw Error("행렬식은 52×52까지 지원합니다.");
+    }
+  }
+  // The pinned engine only returns the top-left element of array formulas.
+  // Bound work before allocating the grid, then submit all cells as one edit.
+  if (rows>32||cols>32) throw Error("결과 범위는 32×32까지 지원합니다.");
+  const bottom=start.row+rows-1,right=start.col+cols-1;
+  if (bottom>1048576||right>16384) throw Error("결과 범위가 시트를 벗어납니다.");
+  if (inputs.some(({a,b})=>a.row<=bottom&&b.row>=start.row&&a.col<=right&&b.col>=start.col))
+    throw Error("결과 범위가 입력 행렬과 겹쳐 순환 참조가 발생합니다.");
+  if (rows===1&&cols===1) return scalarPlan(source,address);
+  const range=address+":"+column(right)+bottom;
+  const formulas=Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>element(r,c)));
+  return {formula:source,range,formulas};
+}
+
+function scalarPlan(formula:string,address:string) {
+  return {formula,range:address,formulas:[[formula]]};
+}
+
+export function mathFormula(entry:Entry,raw:string,address:string) {
+  return mathPlan(entry,raw,address).formula;
 }
 
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
-export function mathFormula(entry:Entry,raw:string,address:string) {
+export function mathPlan(entry:Entry,raw:string,address:string) {
   const dest=point(address);
   const parts=raw.split(",").map(s=>s.trim());
   const arity=entry.arity;
-  const single=arity==="one"||arity==="positive"||arity==="unit"||arity==="radians";
-  if (!functions.includes(entry)||raw.length>8190||parts.some(s=>!s)||
-      (arity==="many"?parts.length>255:arity==="optional"?parts.length>2:parts.length!==(single?1:2)))
-    throw Error(argumentHelp[arity]+"를 쉼표로 구분해 입력하세요.");
+  if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");
+  if (arity==="none") {
+    if (raw.trim()) throw Error("RAND에는 인수가 없습니다.");
+    return scalarPlan("RAND()",address);
+  }
+  const [min,max]=arity==="many"?[1,255]:
+    arity==="optional"||arity==="roman"?[1,2]:arity==="base"?[2,3]:
+    ["one","positive","unit","radians","square","dimension","text"].includes(arity)?[1,1]:[2,2];
+  if (parts.some(s=>!s)||parts.length<min||parts.length>max)
+    throw Error(argumentHelp[arity]+"를 확인하세요.");
+  if (arity==="square"||arity==="product"||arity==="dimension")
+    return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
   const args=parts.map(part=>{
     if (/^"[^"\p{Cc}]{0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
@@ -109,7 +199,7 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
   });
   const formula=compatibleFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
-  return formula;
+  return scalarPlan(formula,address);
 }
 
 // Keep references live when working around differences measured in BetterOffice 0.6.1.
@@ -167,9 +257,24 @@ export type Destination=Awaited<ReturnType<typeof readDestination>>;
 export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string,replace:boolean) {
   const {target,version,cell}=dest;
   if (dest.occupied&&!replace) throw Error("기존 셀 내용을 바꿀지 확인하세요.");
-  const formula=mathFormula(entry,raw,target.range.a1);
-  const result=await api.applyEdits({expectVersion:version,steps:[{op:"setFormulas",target,formulas:[[formula]],
-    expect:{cells:[[{value:cell.value,formula:cell.formula}]]}}]});
+  const {range,formulas}=mathPlan(entry,raw,target.range.a1);
+  const output={...target,range:{...target.range,a1:range}};
+  let cells=[[{value:cell.value,formula:cell.formula}]];
+  if (range!==target.range.a1) {
+    const read=await api.readCells({ranges:[output]});
+    if (!read.ok) throw Error("결과 범위를 읽을 수 없습니다.");
+    const grid=read.ranges[0].cells;
+    if (grid.length!==formulas.length||grid.some(row=>row.length!==formulas[0].length))
+      throw Error("결과 범위 전체를 확인할 수 없습니다.");
+    cells=grid.map((row,r)=>row.map(({value,formula},c)=>{
+      if (!r&&!c) return {value:cell.value,formula:cell.formula};
+      if (value.kind!=="empty"||formula!==null)
+        throw Error("결과 범위 "+range+"에 기존 내용이 있습니다. 빈 범위를 선택하세요.");
+      return {value,formula};
+    }));
+  }
+  const result=await api.applyEdits({expectVersion:version,steps:[{op:"setFormulas",target:output,formulas,
+    expect:{cells}}]});
   if (!result.ok) {
     switch (result.failure.code) {
       case "stale-version": case "content-mismatch":throw Error("통합 문서가 변경되었습니다. 셀을 다시 선택하세요.");

@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-441~450 난수·행렬 함수)
+
+- **개발** — [난수·행렬 함수](../docs/하나복오피스_XLSX_난수와_행렬_함수.md)를 기존 수학 함수 갤러리에 추가했다. RAND, RANDBETWEEN, ROMAN, ARABIC, BASE, DECIMAL, MDETERM, MINVERSE, MMULT, MUNIT를 지원한다.
+- **계산과 저장** — 배열 수식의 첫 원소만 표시되는 엔진 동작을 고려해 행과 열의 곱 또는 INDEX로 모든 원소를 구한다. 입력과 출력의 겹침, 크기와 시트 경계, 기존 값과 수식, 문서 버전을 확인하고 한 번에 반영한다. 독립 Excel 16.0 빌드 20729에서 78건, 결과 셀 111개를 확인했다. 난수 6건은 범위와 정수 조건을 확인했고 나머지는 수치, 문자열, 오류 코드와 배열 원소를 비교했다.
+- **검증** — 타입 검사, npm test 대상 368건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 828건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,610/3,000개(53.7%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 총 14건 통과. 방향키 이동, 인수 없는 함수, 360px 폭, 행렬곱의 전체 결과와 숫자 서식, 기존 값 보호 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-matrix.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-matrix-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-matrix.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-matrix-narrow.png)
+- **제한과 미확인** — 결과 범위는 고정된다. 역행렬은 16×16까지, 행렬곱과 단위행렬의 출력은 32×32까지 지원한다. 난수 분포와 다른 Excel 버전 및 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-451~460 문자 변환 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-431~440 쌍곡선 함수)
 
 - **개발** — [쌍곡선 함수](../docs/하나복오피스_XLSX_쌍곡선_함수.md) 9종을 수학 함수 갤러리에 연결하고 ATANH에서 양 끝값과 범위 밖의 숫자를 입력할 때 #NUM! 안내를 표시한다. 마지막 줄의 버튼이 하나일 때도 위아래 방향키로 같은 열을 순환한다.
