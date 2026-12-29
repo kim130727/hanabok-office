@@ -124,6 +124,7 @@ export interface OfficeRibbonProps {
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onEffects?: ()=>void;
   onFormat?: (insert:boolean)=>void;
   onAnchor?: ()=>void;
   onWrap?: (mode?:WrapMode)=>void;
@@ -331,7 +332,7 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
-  onFormat, onAnchor, onWrap,
+  onEffects, onFormat, onAnchor, onWrap,
   pictureHit,
   onTableData,
   onTableStyle,
@@ -556,7 +557,7 @@ export function OfficeRibbon({
 
   const ribbonPanel = !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-docx" && commandAdapter ? (
-    <DocxRibbon onFormat={onFormat} onAnchor={onAnchor} onWrap={onWrap} onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <DocxRibbon onEffects={onEffects} onFormat={onFormat} onAnchor={onAnchor} onWrap={onWrap} onTableData={commandAdapter.canExecute("tableAction","selectTable")?onTableData:undefined} onStructure={onStructure} onTableStyle={commandAdapter.canExecute("tableAction","selectTable")?onTableStyle:undefined} onBorders={commandAdapter.canExecute("tableAction","selectTable")?onBorders:undefined} onCellSize={commandAdapter.canExecute("tableAction","selectTable")?onCellSize:undefined} onFloatTable={onFloatTable} onSections={onSections} onHeaders={onHeaders} onLineNumbers={onLineNumbers} onPageLayout={onPageLayout} onDirection={onDirection} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (

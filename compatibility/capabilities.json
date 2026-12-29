@@ -25,17 +25,17 @@
     },
     "byCapability": {
       "native": 420,
-      "adapter": 940,
+      "adapter": 950,
       "extend-engine": 20,
-      "unknown": 1560,
+      "unknown": 1550,
       "unsupported": 30,
       "preserve-only": 30
     },
     "byStatus": {
       "roundtrip-tested": 920,
       "preserve-only": 50,
-      "unit-tested": 430,
-      "proposed": 1560,
+      "unit-tested": 440,
+      "proposed": 1550,
       "unsupported": 30,
       "specified": 10
     }
@@ -2440,19 +2440,35 @@
       ],
       "ooxmlHints": "a:effectLst,a:ln,a:blip",
       "engine": "@betteroffice/docx-react@0.6.1 + docx@9.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "unit-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/docxPictureEffects.ts",
+          "src/adapters/office/docxPictureEffectsXml.ts",
+          "src/components/DocxPictureSample.tsx",
+          "src/adapters/office/docxPictureFormat.ts",
+          "src/adapters/office/docxPictureFormatXml.ts",
+          "src/adapters/office/docxPictureAnchor.ts",
+          "src/adapters/office/docxPictureWrap.ts",
+          "src/adapters/office/docxPictureWrapXml.ts",
+          "src/adapters/office/docxTableXml.ts",
+          "src/adapters/office/docxSettingsXml.ts",
+          "src/adapters/office/ooxmlPackage.js",
+          "src/components/DocxPictureEffectsGallery.tsx",
+          "src/components/DocxEditorPanel.tsx",
+          "src/components/DocxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "선택한 그림의 밝기·대비·회색조·흑백·두 색 조정, 내외부 그림자·광선·부드러운 가장자리와 그림 스타일 갤러리"
       },
       "featureCount": 10,
       "featureIds": [

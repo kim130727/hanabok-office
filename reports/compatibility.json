@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 568,
-  "implementationRate": 45,
+  "contractCount": 578,
+  "implementationRate": 45.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1350,
+    "implemented": 1360,
     "roundtripTested": 920,
-    "unitTested": 430,
+    "unitTested": 440,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 940,
+    "adapter": 950,
     "extend-engine": 20,
-    "unknown": 1560,
+    "unknown": 1550,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 430,
-    "proposed": 1560,
+    "unit-tested": 440,
+    "proposed": 1550,
     "unsupported": 30,
     "specified": 10
   },
@@ -3903,6 +3903,86 @@
     {
       "id": "DOCX-490",
       "title": "그림 재설정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-491",
+      "title": "밝기 조정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-492",
+      "title": "대비 조정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-493",
+      "title": "회색조",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-494",
+      "title": "흑백 이미지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-495",
+      "title": "색조 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-496",
+      "title": "외부 그림자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-497",
+      "title": "내부 그림자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-498",
+      "title": "광선 효과",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-499",
+      "title": "부드러운 가장자리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-500",
+      "title": "그림 스타일 프리셋",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

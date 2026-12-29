@@ -1,0 +1,90 @@
+{
+  "id": "DOCX-497",
+  "title": "내부 그림자",
+  "scope": "그림 효과 갤러리에서 선택한 본문 그림을 미리 보고 효과를 편집해 사본 저장",
+  "out_of_scope": [
+    "머리글·바닥글과 글상자, VML 그림",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.innershadow",
+      "clause": "ECMA-376 Part 1 §20.1 DrawingML",
+      "qnames": [
+        "w:drawing",
+        "pic:pic",
+        "a:effectLst",
+        "a:innerShdw"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "[Content_Types].xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "같은 미디어를 공유하는 본문 그림 두 개와 기존 자르기·반사 효과"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "효과 변경이 가능한 본문 DrawingML 그림"
+  ],
+  "behavior": [
+    "내부 그림자와 흐림 반경을 설정한다"
+  ],
+  "ensure": [
+    "다른 그림, 미디어와 관계, 기존 자르기·반전·반사 효과와 위치 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "두 번째 그림에 효과를 적용하고 사본을 다시 열어 설정과 효과 해제 후 원본 미디어 및 다른 그림 보존 확인"
+  },
+  "tests": [
+    "DOCX-491~500"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxPictureEffects.ts",
+      "src/adapters/office/docxPictureEffectsXml.ts",
+      "src/components/DocxPictureSample.tsx",
+      "src/adapters/office/docxPictureFormat.ts",
+      "src/adapters/office/docxPictureFormatXml.ts",
+      "src/adapters/office/docxPictureAnchor.ts",
+      "src/adapters/office/docxPictureWrap.ts",
+      "src/adapters/office/docxPictureWrapXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxPictureEffectsGallery.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/picture-effects.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/picture-effects.spec.mjs"
+    ]
+  }
+}

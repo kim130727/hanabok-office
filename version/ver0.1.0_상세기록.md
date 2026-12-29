@@ -4,6 +4,14 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-29 진행 현황 (postech · DOCX-491~500 그림 효과)
+
+- **완료** — 그림 → 효과 → [그림 효과](../docs/하나복오피스_DOCX_그림_효과.md)에서 밝기와 대비, 회색조, 흑백 기준, 두 가지 색, 내외부 그림자와 광선, 부드러운 가장자리를 조정한다. 효과 없음·선명하게·은빛·세피아·푸른 광선의 적용 결과를 선택한 그림으로 비교하고 사본에 저장한다.
+- **검증** — 타입 검사, npm test 대상 238건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 578건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 구현 현황은 1,360/3,000개(45.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 그림 효과와 기존 그림 포맷·위치·감싸기 총 12건 통과. Enter와 Esc, 방향키, 회색조와 흑백 픽셀, 사본을 다시 열어 효과 변경·해제, 복합 효과 보호를 확인했다. 원본 미디어와 관계, 같은 이미지를 공유하는 첫 그림, 기존 자르기·반전·반사와 그림자 거리를 보존했다. [웹](../verification/ribbon-snapshots/demo/docx-picture-effects.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-picture-effects-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-picture-effects.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-picture-effects-narrow.png)
+- **제한과 미확인** — 미리보기는 8MB 이하의 내부 PNG·JPEG를 사용한다. 그림자와 광선, 가장자리는 축소된 그림에 맞춘 예시다. 테마 기반 두 색과 복합 효과 그래프는 편집을 제한한다. 실제 Word와 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-501~510 부동 도형 종류.
+
 ## 2026-12-29 진행 현황 (postech · DOCX-481~490 그림 포맷과 변환)
 
 - **완료** — 그림 → 서식 → [그림 서식](../docs/하나복오피스_DOCX_그림_포맷과_변환.md)에서 가로·세로 반전과 네 방향 자르기를 편집하고 재설정할 수 있다. 삽입 탭에서도 패널을 열어 본문 문단 끝에 그림을 넣는다. PNG와 JPEG는 원본을 직접 표시하고 GIF와 SVG는 표시용 PNG를 생성한다. EMF는 함께 지정한 PNG를 사용한다.

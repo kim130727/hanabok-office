@@ -1,3 +1,5 @@
+import {applyEffects,readEffects} from "./docxPictureEffectsXml";
+import type {Effects} from "./docxPictureEffects";
 import {appendPicture,applyFormat,readFormat} from "./docxPictureFormatXml";
 import type {Format} from "./docxPictureFormat";
 import type {Asset} from "./docxPictureMedia";
@@ -144,7 +146,7 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
       !node(e,"positionH")||!node(e,"positionV")||!wrap);
     const positionProblem=problem||(noMove?"이동이 제한된 그림입니다.":unsupported?"이 그림의 좌표 방식은 지원하지 않습니다.":"");
     if (!problem&&placement.locked) problem="잠긴 그림은 변경할 수 없습니다.";
-    return {...readFormat(e),label,name,cx,cy,problem,positionProblem,placement,href,inline,initial:read(e),unwrapped:inline||!wrap||wrap.localName==="wrapNone",
+    return {...readFormat(e),effects:readEffects(e),label,name,cx,cy,problem,positionProblem,placement,href,inline,initial:read(e),unwrapped:inline||!wrap||wrap.localName==="wrapNone",
       paraId:paragraph?.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId"),
       block:paragraph?"body:p"+paragraphs.indexOf(paragraph):"",base:inline?"열 · 문단":
         [node(e,"positionH"),node(e,"positionV")].map(p=>p?.getAttribute("relativeFrom")||"").join(" · ")};
@@ -170,6 +172,11 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
   const currentParagraph=paragraphs.findIndex(p=>paraId&&p.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId")===paraId);
   return {pictures,selected,currentParagraph,
     paragraphs:allowInsert?paragraphs.map((p,i)=>(i+1)+". "+(p.textContent?.trim().slice(0,32)||"본문 문단")):[],
+    effectsCopy(index:number,d:Effects) {
+      const info=pictures[index];
+      if (!info||info.problem) throw Error(info?.problem||"그림을 선택하세요.");
+      return copyPicture(index,e=>applyEffects(e,d));
+    },
     formatCopy(index:number,d:Format) {
       const info=pictures[index];
       if (!info||info.problem) throw Error(info?.problem||"그림을 선택하세요.");

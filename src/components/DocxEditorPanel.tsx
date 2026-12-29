@@ -1,3 +1,4 @@
+import {DocxPictureEffectsGallery} from "./DocxPictureEffectsGallery";
 import {DocxPictureFormatPane} from "./DocxPictureFormatPane";
 import {DocxPictureAnchorDialog} from "./DocxPictureAnchorDialog";
 import {DocxPictureWrapDialog} from "./DocxPictureWrapDialog";
@@ -259,9 +260,9 @@ export default function DocxEditorPanel({
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
   const [pictureHit,setPictureHit]=useState<PictureHit|null>(null);
-  const [picture,setPicture]=useState<{source:PictureSource;panel:"wrap"|"anchor"|"format"|"insert";mode?:WrapMode}|null>(null);
+  const [picture,setPicture]=useState<{source:PictureSource;panel:"wrap"|"anchor"|"format"|"insert"|"effects";mode?:WrapMode}|null>(null);
   useEffect(()=>{setPictureHit(null);setPicture(null);},[docBytes,canEdit]);
-  async function openPicture(mode?:WrapMode,panel:"wrap"|"anchor"|"format"|"insert"="wrap") {
+  async function openPicture(mode?:WrapMode,panel:"wrap"|"anchor"|"format"|"insert"|"effects"="wrap") {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
@@ -526,7 +527,8 @@ export default function DocxEditorPanel({
     }
   };
 
-  const PictureDialog=picture?.panel==="format"||picture?.panel==="insert"?DocxPictureFormatPane:
+  const PictureDialog=picture?.panel==="effects"?DocxPictureEffectsGallery:
+    picture?.panel==="format"||picture?.panel==="insert"?DocxPictureFormatPane:
     picture?.panel==="anchor"?DocxPictureAnchorDialog:DocxPictureWrapDialog;
   return (
     <section ref={editorRoot} data-office-editor={doc.id}
@@ -617,6 +619,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
+        onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
