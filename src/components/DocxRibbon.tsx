@@ -15,6 +15,7 @@ interface Props {
   tab: string;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
+  onAnchor?: ()=>void;
   onWrap?: (mode?:WrapMode)=>void;
   onTableData?: ()=>void;
   onTableStyle?: ()=>void;
@@ -32,7 +33,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
+export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirection, onPageLayout, onSections, onCellSize, onStructure, onAnchor, onWrap, onTableData, onTableStyle, onBorders, onFloatTable, onHeaders, onLineNumbers }: Props) {
   const options = (...ids: string[]) => actions.filter(([,id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name,id,args,view] = action;
@@ -180,6 +181,10 @@ export function DocxRibbon({ tab, actions, adapter, locked, busy, run, onDirecti
             <button type="button" data-command="docx.462" onClick={()=>onWrap("wrapThrough")}>통과 감싸기</button>
           </RibbonMenu>
         </div>:wrapping}</Group>
+        {onAnchor&&<Group title="배치">
+          <button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
+            onClick={onAnchor}><Settings2/>그림 위치</button>
+        </Group>}
         <Group title="속성">{key("imageProperties",Settings2)}</Group>
       </>;
     }

@@ -1,3 +1,4 @@
+import {changes,horizontal,offset,vertical,type Placement} from "./docxPictureAnchor";
 import {zipSync} from "fflate";
 import {readZipEntries} from "./ooxmlPackage.js";
 import {parse} from "./docxSettingsXml";
@@ -74,12 +75,45 @@ function apply(e:Element,d:Draft,original:Draft) {
   else if (old!==wrap) old.replaceWith(wrap);
 }
 
-export type PictureHit={label:string;paragraph:string|null};
+function readPlacement(e:Element):Placement {
+  function axis(key:string,choices:typeof horizontal|typeof vertical) {
+    if (e.localName==="inline") return {base:key==="positionH"?"column":"paragraph",pt:"0"};
+    const pos=node(e,key),base=pos?.getAttribute("relativeFrom")??"";
+    const value=pos&&node(pos,"posOffset")?.textContent?.trim();
+    if (pos?.children.length===1&&Object.hasOwn(choices,base)&&value&&/^[+-]?\d+$/.test(value))
+      return {base,pt:String(Number(value)/12700)};
+    return {base:"",pt:"0"};
+  }
+  return {x:axis("positionH",horizontal),y:axis("positionV",vertical),
+    locked:["1","true","on"].includes(e.getAttribute("locked")??"")};
+}
+
+function place(e:Element,initial:Placement,d:Placement) {
+  const diff=changes(initial,d),inline=e.localName==="inline";
+  if (!inline&&!diff.x&&!diff.y&&!diff.locked) throw Error("그림 위치 설정을 변경하세요.");
+  const anchor=inline?floating(e):e;
+  if (inline) {
+    const wrap=make(anchor,"wrapSquare");
+    wrap.setAttribute("wrapText","bothSides");
+    anchor.insertBefore(wrap,node(anchor,"docPr")!);
+  }
+  if (diff.locked) anchor.setAttribute("locked",d.locked?"1":"0");
+  for (const key of ["x","y"] as const) {
+    if (!diff[key]) continue;
+    const pos=node(anchor,key==="x"?"positionH":"positionV")!;
+    pos.setAttribute("relativeFrom",d[key].base);
+    const value=make(anchor,"posOffset");
+    value.textContent=String(offset(d[key].pt));
+    pos.replaceChildren(value);
+  }
+}
+
+export type PictureHit={label:string;paragraph:string|null;ambiguous?:false}|{ambiguous:true};
 export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string|null) {
   const zip=readZipEntries(bytes),doc=parse(zip.readEntryBytes(part)!,"document");
   const body=child(doc.documentElement,"body"),settings=zip.readEntryBytes("word/settings.xml");
   if (!body||settings&&parse(settings,"settings").getElementsByTagNameNS(W,"documentProtection").length||
-      doc.getElementsByTagNameNS(W,"permStart").length) throw Error("보호된 문서는 그림 감싸기를 변경할 수 없습니다.");
+      doc.getElementsByTagNameNS(W,"permStart").length) throw Error("보호된 문서는 그림 설정을 변경할 수 없습니다.");
   const rel=zip.readEntryBytes("word/_rels/document.xml.rels");
   const links=rel?Array.from(parse(rel,"Relationships",rels).documentElement.children):[];
   const all=containers(body);
@@ -100,18 +134,33 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
     if (e.getElementsByTagNameNS(a,"graphicData")[0]?.getAttribute("uri")!==pic)
       problem="그룹으로 묶인 그림은 따로 편집할 수 없습니다.";
     if (!props||!(cx>0&&cy>0)||!id||!paragraph) problem="그림의 크기와 포함된 이미지 정보를 확인하세요.";
-    if (["1","true","on"].includes(e.getAttribute("locked")??"")) problem="잠긴 그림은 변경할 수 없습니다.";
-    const inline=e.localName==="inline";
-    return {label,name,cx,cy,problem,href,inline,initial:read(e),unwrapped:inline||!wrap||wrap.localName==="wrapNone",
+    const inline=e.localName==="inline",placement=readPlacement(e);
+    const noMove=["graphicFrameLocks","picLocks"].some(key=>Array.from(e.getElementsByTagNameNS(a,key))
+      .some(lock=>["1","true","on"].includes(lock.getAttribute("noMove")??"")));
+    const unsupported=!inline&&(["1","true","on"].includes(e.getAttribute("simplePos")??"")||
+      !node(e,"positionH")||!node(e,"positionV")||!wrap);
+    const positionProblem=problem||(noMove?"이동이 제한된 그림입니다.":unsupported?"이 그림의 좌표 방식은 지원하지 않습니다.":"");
+    if (!problem&&placement.locked) problem="잠긴 그림은 변경할 수 없습니다.";
+    return {label,name,cx,cy,problem,positionProblem,placement,href,inline,initial:read(e),unwrapped:inline||!wrap||wrap.localName==="wrapNone",
       paraId:paragraph?.getAttributeNS("http://schemas.microsoft.com/office/word/2010/wordml","paraId"),
       block:paragraph?"body:p"+paragraphs.indexOf(paragraph):"",base:inline?"열 · 문단":
         [node(e,"positionH"),node(e,"positionV")].map(p=>p?.getAttribute("relativeFrom")||"").join(" · ")};
   });
+  const ambiguous=hit?.ambiguous;
+  if (hit?.ambiguous) hit=null;
   const candidates=pictures.map((_,i)=>i);
   const byLabel=candidates.filter(i=>hit?.label&&[pictures[i].label,pictures[i].name].includes(hit.label));
   const byId=(byLabel.length?byLabel:candidates).filter(i=>paraId&&pictures[i].paraId===paraId);
   const byBlock=byLabel.filter(i=>pictures[i].block===hit?.paragraph&&pictures[i].block!=="body:p-1");
-  const selected=byLabel.length===1?byLabel[0]:byId.length===1?byId[0]:byBlock.length===1?byBlock[0]:all.length===1&&!hit?.label?0:-1;
+  const selected=ambiguous?-1:byLabel.length===1?byLabel[0]:byId.length===1?byId[0]:byBlock.length===1?byBlock[0]:all.length===1&&!hit?.label?0:-1;
+  function copyPicture(index:number,update:(e:Element)=>void) {
+    const copy=doc.cloneNode(true) as XMLDocument;
+    update(containers(child(copy.documentElement,"body"))[index]);
+    const files:Record<string,Uint8Array>=Object.create(null);
+    for (const k of zip.entries.keys()) files[k]=k===part?
+      new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(k)!;
+    return zipSync(files,{level:6});
+  }
   return {pictures,selected,
     preview(index:number) {
       const path=pictures[index]?.href;
@@ -124,12 +173,12 @@ export function pictureSource(bytes:Uint8Array,hit:PictureHit|null,paraId:string
       if (!info||info.problem) throw Error(info?.problem||"그림을 선택하세요.");
       validate(d);
       if (!info.unwrapped&&!changed(info.initial,d)) throw Error("감싸기 설정을 변경하세요.");
-      const copy=doc.cloneNode(true) as XMLDocument;
-      apply(containers(child(copy.documentElement,"body"))[index],d,info.initial);
-      const files:Record<string,Uint8Array>=Object.create(null);
-      for (const k of zip.entries.keys()) files[k]=k===part?
-        new TextEncoder().encode(new XMLSerializer().serializeToString(copy)):zip.readEntryBytes(k)!;
-      return zipSync(files,{level:6});
+      return copyPicture(index,e=>apply(e,d,info.initial));
+    },
+    placeCopy(index:number,d:Placement) {
+      const info=pictures[index];
+      if (!info||info.positionProblem) throw Error(info?.positionProblem||"그림을 선택하세요.");
+      return copyPicture(index,e=>place(e,info.placement,d));
     }};
 }
 export type PictureSource=ReturnType<typeof pictureSource>;

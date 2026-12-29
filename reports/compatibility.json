@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 548,
-  "implementationRate": 44.3,
+  "contractCount": 558,
+  "implementationRate": 44.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1330,
+    "implemented": 1340,
     "roundtripTested": 920,
-    "unitTested": 410,
+    "unitTested": 420,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 920,
+    "adapter": 930,
     "extend-engine": 20,
-    "unknown": 1580,
+    "unknown": 1570,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 410,
-    "proposed": 1580,
+    "unit-tested": 420,
+    "proposed": 1570,
     "unsupported": 30,
     "specified": 10
   },
@@ -3743,6 +3743,86 @@
     {
       "id": "DOCX-470",
       "title": "감싸기 윤곽 편집",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-471",
+      "title": "열 기준 가로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-472",
+      "title": "페이지 기준 가로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-473",
+      "title": "문자 기준 가로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-474",
+      "title": "여백 기준 가로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-475",
+      "title": "문단 기준 세로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-476",
+      "title": "줄 기준 세로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-477",
+      "title": "페이지 기준 세로 위치",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-478",
+      "title": "앵커 잠금",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-479",
+      "title": "텍스트와 함께 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-480",
+      "title": "페이지 위치 고정",
       "priority": "P1",
       "capability": "adapter",
       "status": "unit-tested",

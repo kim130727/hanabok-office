@@ -1,3 +1,4 @@
+import {DocxPictureAnchorDialog} from "./DocxPictureAnchorDialog";
 import {DocxPictureWrapDialog} from "./DocxPictureWrapDialog";
 import {pictureSource,type PictureSource,type PictureHit} from "../adapters/office/docxPictureWrapXml";
 import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
@@ -257,9 +258,9 @@ export default function DocxEditorPanel({
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
   const [pictureHit,setPictureHit]=useState<PictureHit|null>(null);
-  const [picture,setPicture]=useState<{source:PictureSource;mode?:WrapMode}|null>(null);
+  const [picture,setPicture]=useState<{source:PictureSource;anchor:boolean;mode?:WrapMode}|null>(null);
   useEffect(()=>{setPictureHit(null);setPicture(null);},[docBytes,canEdit]);
-  async function openPicture(mode?:WrapMode) {
+  async function openPicture(mode?:WrapMode,anchor=false) {
     const api=editorApiRef.current;
     if (!api||!canEdit||saving) return;
     try {
@@ -267,7 +268,7 @@ export default function DocxEditorPanel({
       const info=await api.readSelectionInfo();
       if (api!==editorApiRef.current) return;
       const bytes=await serialize();
-      if (bytes&&api===editorApiRef.current) setPicture({source:pictureSource(new Uint8Array(bytes),hit,info?.paraId??null),mode});
+      if (bytes&&api===editorApiRef.current) setPicture({source:pictureSource(new Uint8Array(bytes),hit,info?.paraId??null),anchor,mode});
     } catch(error) {reportError(error);}
   }
   function documentPointer(event:React.PointerEvent<HTMLDivElement>) {
@@ -279,12 +280,14 @@ export default function DocxEditorPanel({
     if (!page) return;
     // The worker paints into a canvas. Match the accessible image mirror
     // instead of using a media ID which can be shared by several drawings.
+    let hit:PictureHit|null=null;
     for (const image of page.querySelectorAll(".layout-run-image")) {
       const box=image.getBoundingClientRect();
       if (event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) continue;
-      setPictureHit({label:image.getAttribute("aria-label")??"",paragraph:image.closest(".layout-paragraph")?.getAttribute("data-block-id")??null});
-      break;
+      if (hit) {hit={ambiguous:true};break;}
+      hit={label:image.getAttribute("aria-label")??"",paragraph:image.closest(".layout-paragraph")?.getAttribute("data-block-id")??null};
     }
+    setPictureHit(hit);
     const runs=page.querySelectorAll(".layout-page-content > .layout-table .layout-run-text");
     for (const run of runs) {
       const box=run.getBoundingClientRect();
@@ -522,6 +525,7 @@ export default function DocxEditorPanel({
     }
   };
 
+  const PictureDialog=picture?.anchor?DocxPictureAnchorDialog:DocxPictureWrapDialog;
   return (
     <section ref={editorRoot} data-office-editor={doc.id}
       className={
@@ -564,7 +568,7 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
-      {picture && canEdit && <DocxPictureWrapDialog {...picture} close={()=>{
+      {picture && canEdit && <PictureDialog {...picture} close={()=>{
         setPicture(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setPicture(null); void write("copy",bytes);}} />}
@@ -611,7 +615,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onWrap={openPicture} pictureHit={!!pictureHit}
+        onAnchor={()=>openPicture(undefined,true)} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
         onTableStyle={()=>openTableSettings("style")}
         onBorders={side=>openTableSettings("border",side)}
