@@ -61,6 +61,8 @@ function isExternal(id: string): boolean {
 }
 
 export default defineConfig({
+  // Only the web library delegates durable storage to the host.
+  define: { __HANABOK_HOST_PACKAGE__: "true" },
   plugins: [externalizeOfficeFonts(), react(), tailwindcss()],
   // Keep each BetterOffice WASM worker URL relative to its package during dev.
   optimizeDeps: {

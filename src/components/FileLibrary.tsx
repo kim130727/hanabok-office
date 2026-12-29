@@ -9,10 +9,11 @@ import {createWorkspaceMeta, DEFAULT_FOLDERS} from "../adapters/office/localWork
 import type {OfficeDocumentItem} from "../types/office";
 
 export function useFileLibrary(scope?: string) {
-  const key = scope === undefined ? "" : "hanabok_library_v2:"+scope;
+  const hostPackage = typeof __HANABOK_HOST_PACKAGE__ !== "undefined" && __HANABOK_HOST_PACKAGE__;
+  const key = hostPackage || scope === undefined ? "" : "hanabok_library_v2:"+scope;
   const [warning,setWarning] = useState("");
   const [data,setData] = useState<LibraryState>(() => {
-    if (!key) return initialLibrary([...DEFAULT_FOLDERS],{},{});
+    if (hostPackage || !key) return initialLibrary([...DEFAULT_FOLDERS],{},{});
     try {
       const stored = localStorage.getItem(key);
       if (stored) {
@@ -29,11 +30,11 @@ export function useFileLibrary(scope?: string) {
     const next = update(current.current);
     current.current = next;
     setData(next);
-    if (key) {
+    if (!hostPackage && key) {
       try { localStorage.setItem(key,JSON.stringify(next)); setWarning(""); }
       catch { setWarning("저장 공간을 확인하세요. 이번 변경은 현재 창에서만 유지됩니다."); }
     }
-  },[key]);
+  },[hostPackage, key]);
   const opened = useCallback((id:number) => {
     commit(state=>({...state,recent:{...state.recent,[id]:new Date().toISOString()}}));
   },[commit]);

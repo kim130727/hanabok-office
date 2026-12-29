@@ -4,6 +4,12 @@ import package_release as release
 
 
 class ReleaseTest(unittest.TestCase):
+    def test_direct_storage_markers(self):
+        for code in (b"indexedDB.open('draft')", b"localStorage?.getItem('x')",
+                     b"localStorage['x']", b'import "firebase/auth"', b'import "@firebase/app"'):
+            self.assertTrue(release.STORAGE.search(code))
+        self.assertFalse(release.STORAGE.search(b"port.save(document)"))
+
     def test_matching_tag(self):
         release.check_version("0.1.1", "v0.1.1", "a" * 40)
         release.check_version("0.1.0", None, "a" * 40)

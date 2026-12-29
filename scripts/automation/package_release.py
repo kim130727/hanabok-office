@@ -50,6 +50,10 @@ def check_files(files):
                 "Unexpected distribution file")
 
 
+STORAGE = re.compile(rb"(?:indexedDB|localStorage)\s*(?:\?\.|\.|\[)|"
+                     rb"""(?:firebaseapp\.com|firestore\.googleapis\.com|["']@?firebase[/\"'])""", re.I)
+
+
 def inspect(asset, files, meta):
     seen = set()
     with tarfile.open(asset, "r:gz") as archive:
@@ -60,6 +64,9 @@ def inspect(asset, files, meta):
             seen.add(name)
             data = archive.extractfile(entry).read()
             require(not SECRET.search(data), "Possible credential in package")
+            if name.endswith(".js"):
+                require(not STORAGE.search(data),
+                        "Product must delegate persistent storage to the host")
             if name == "package.json":
                 require(json.loads(data) == meta, "Packed metadata changed")
             elif name == "dist/office.css":

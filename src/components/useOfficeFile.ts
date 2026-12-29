@@ -52,7 +52,7 @@ export function useOfficeFile(
 
   const cacheScope = useContext(OfficeCacheScope) || workspaceApi.recoveryScope;
   const {saveRevisionSnapshot} = useMemo(() => createWorkspaceMeta(cacheScope), [cacheScope]);
-  const scope = canEdit && workspaceApi.recoveryScope;
+  const scope = !(typeof __HANABOK_HOST_PACKAGE__ !== "undefined" && __HANABOK_HOST_PACKAGE__) && canEdit && workspaceApi.recoveryScope;
   const [seconds, setSeconds] = useState(8);
   const [warning, setWarning] = useState("");
   const session = useRef("");

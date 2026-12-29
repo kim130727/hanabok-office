@@ -26,6 +26,7 @@ export function draftWarning(size: number, estimate?: StorageEstimate) {
 }
 
 async function transaction<T>(scope: string, mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>) {
+  if (typeof __HANABOK_HOST_PACKAGE__ !== "undefined" && __HANABOK_HOST_PACKAGE__) throw new Error("Host storage required");
   if (!scope || typeof indexedDB === "undefined") throw new Error("이 환경에서는 기기 초안을 사용할 수 없습니다.");
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open("hanabok-recovery:" + scope, 1);
