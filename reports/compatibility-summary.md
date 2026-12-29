@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 688건
-- **기능 구현률 (참고 지표)**: 49% (1470 / 3000)
+- **상세 계약(Contract) 작성 수**: 698건
+- **기능 구현률 (참고 지표)**: 49.3% (1480 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1440 | 48.0% |
-| `adapter` | 1060 | 35.3% |
+| `unknown` | 1430 | 47.7% |
+| `adapter` | 1070 | 35.7% |
 | `native` | 420 | 14.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1440 | 48.0% |
+| `proposed` | 1430 | 47.7% |
 | `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 550 | 18.3% |
+| `unit-tested` | 560 | 18.7% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -645,6 +645,16 @@
 | `DOCX-608` | 컨트롤 삭제 허용 설정 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-609` | 반복 섹션 컨트롤 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-610` | XML 매핑 누락 처리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-611` | CSV 병합 소스 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-612` | XLSX 병합 소스 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-613` | 빈 필드 처리 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-614` | 숫자 병합 형식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-615` | 날짜 병합 형식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-616` | IF 병합 조건 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-617` | NEXT 레코드 이동 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-618` | 병합 미리보기 탐색 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-619` | 병합 대상 제외 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-620` | 레코드별 파일 저장 | P2 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |

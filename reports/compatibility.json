@@ -4,13 +4,13 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 688,
-  "implementationRate": 49,
+  "contractCount": 698,
+  "implementationRate": 49.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1470,
+    "implemented": 1480,
     "roundtripTested": 920,
-    "unitTested": 550,
+    "unitTested": 560,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
@@ -29,17 +29,17 @@
   },
   "byCapability": {
     "native": 420,
-    "adapter": 1060,
+    "adapter": 1070,
     "extend-engine": 20,
-    "unknown": 1440,
+    "unknown": 1430,
     "unsupported": 30,
     "preserve-only": 30
   },
   "byStatus": {
     "roundtrip-tested": 920,
     "preserve-only": 50,
-    "unit-tested": 550,
-    "proposed": 1440,
+    "unit-tested": 560,
+    "proposed": 1430,
     "unsupported": 30,
     "specified": 10
   },
@@ -4864,6 +4864,86 @@
       "id": "DOCX-610",
       "title": "XML 매핑 누락 처리",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-611",
+      "title": "CSV 병합 소스",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-612",
+      "title": "XLSX 병합 소스",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-613",
+      "title": "빈 필드 처리",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-614",
+      "title": "숫자 병합 형식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-615",
+      "title": "날짜 병합 형식",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-616",
+      "title": "IF 병합 조건",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-617",
+      "title": "NEXT 레코드 이동",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-618",
+      "title": "병합 미리보기 탐색",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-619",
+      "title": "병합 대상 제외",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "DOCX-620",
+      "title": "레코드별 파일 저장",
+      "priority": "P2",
       "capability": "adapter",
       "status": "unit-tested",
       "verified": false

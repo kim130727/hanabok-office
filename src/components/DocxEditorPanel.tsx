@@ -1,3 +1,5 @@
+import {DocxMailPane} from "./DocxMailPane";
+import {mailSource,type MailSource} from "../adapters/office/docxMailXml";
 import {DocxControlPane} from "./DocxControlPane";
 import {controlSource,type ControlSource} from "../adapters/office/docxControlsXml";
 import {DocxCommentPane} from "./DocxCommentPane";
@@ -283,23 +285,29 @@ export default function DocxEditorPanel({
   // table text that was hit, without enabling structural edits on the body.
   const [tableHit,setTableHit]=useState<string|null>(null);
   useEffect(()=>setTableHit(null),[docBytes,canEdit]);
+  const [mail,setMail]=useState<MailSource|null>(null);
+  useEffect(()=>setMail(null),[docBytes,canEdit]);
   const [controls,setControls]=useState<ControlSource|null>(null);
   useEffect(()=>setControls(null),[docBytes,canEdit]);
   const [comments,setComments]=useState<CommentSource|null>(null);
   useEffect(()=>setComments(null),[docBytes,canEdit]);
   const [revisions,setRevisions]=useState<RevisionSource|null>(null);
   useEffect(()=>setRevisions(null),[docBytes,canEdit]);
-  async function openReview(kind:"revisions"|"comments"|"controls") {
+  async function openReview(kind:"revisions"|"comments"|"controls"|"mail") {
     const api=editorApiRef.current;
     if (!api||!docBytes||saving) return;
     try {
       // Keep the original markup, including revision types the editor cannot generate.
-      const selection=kind!=="revisions"?await api.readSelectionInfo():null;
+      const selection=kind==="comments"||kind==="controls"?await api.readSelectionInfo():null;
       if (api!==editorApiRef.current) return;
       const live=dirty||savedVersion.current!==null;
-      const model=live||kind==="controls"?await properties.load():null;
+      const model=live||kind==="controls"||kind==="mail"?await properties.load():null;
       const bytes=live?await serialize():docBytes;
       if (!bytes||api!==editorApiRef.current||!canvasRoot.current) return;
+      if (kind==="mail") {
+        if (model&&canEdit) setMail(mailSource(new Uint8Array(bytes),model));
+        return;
+      }
       if (kind==="controls") {
         if (model&&canEdit) setControls(controlSource(new Uint8Array(bytes),model,selection?.paraId??null));
         return;
@@ -472,7 +480,7 @@ export default function DocxEditorPanel({
     setAutoSaveEnabled,
     versions, recovery, rememberOriginal,
     properties,
-    savedVersion,
+    savedVersion,prepareCopy,
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "DOCX", canEdit, serialize, onUpdated, {
@@ -679,6 +687,10 @@ export default function DocxEditorPanel({
         setSections(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setSections(null); void write("copy",bytes);}} />}
+      {mail&&canEdit&&<DocxMailPane source={mail} prepare={prepareCopy} close={()=>{
+        setMail(null);
+        requestAnimationFrame(()=>editorApiRef.current?.focus());
+      }} />}
       {controls&&canEdit&&<DocxControlPane source={controls} close={()=>{
         setControls(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
@@ -786,7 +798,7 @@ export default function DocxEditorPanel({
         }}
         tableHit={tableHit!==null}
         onStructure={action=>openTableSettings("structure","top",action)}
-        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onIndex={()=>openField({index:true})} onNotes={()=>openField({notes:true})} onRevisions={()=>openReview("revisions")} onComments={()=>openReview("comments")} onControls={canEdit?()=>openReview("controls"):undefined} onEffects={()=>openPicture(undefined,"effects")}
+        onFloatingShape={()=>openShapes()} onArrange={()=>openShapes(true)} onReferences={openReferences} onInfoField={info=>openField({info})} onAutoField={auto=>openField({auto})} onToc={()=>openField({toc:true})} onIndex={()=>openField({index:true})} onNotes={()=>openField({notes:true})} onRevisions={()=>openReview("revisions")} onComments={()=>openReview("comments")} onMailMerge={canEdit?()=>openReview("mail"):undefined} onControls={canEdit?()=>openReview("controls"):undefined} onEffects={()=>openPicture(undefined,"effects")}
         onFormat={insert=>openPicture(undefined,insert?"insert":"format")}
         onAnchor={()=>openPicture(undefined,"anchor")} onWrap={openPicture} pictureHit={!!pictureHit}
         onTableData={()=>openTableSettings("data")}
