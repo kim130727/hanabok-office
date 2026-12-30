@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-606",
+  "title": "FORECAST.ETS.CONFINT",
+  "scope": "수식 탭 함수 모음에서 현재 시트의 선택 셀에 FORECAST.ETS.CONFINT 입력과 결과 보존",
+  "out_of_scope": [
+    "갤러리에서 외부 통합 문서 참조, 이름 범위와 임의 사용자 정의 함수",
+    "전체 Excel 호환성 인증",
+    "WASM 셀에서 Excel과 동일한 ETS 계산"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/forecast-ets-confint-function",
+      "clause": "FORECAST.ETS.CONFINT function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "cellRef": "A1",
+    "args": "목표 시점, 값, 시간축, [신뢰수준, 주기, 보완, 집계]"
+  },
+  "require": [
+    "편집 가능한 셀",
+    "선택을 읽은 시점과 동일한 버전 및 셀 내용",
+    "기존 셀 내용 교체 확인"
+  ],
+  "behavior": [
+    "예측 신뢰구간의 반폭을 구합니다.",
+    "로컬 근삿값을 따로 표시하고 Excel 원식을 저장한다. Excel에서 원식을 다시 계산한다."
+  ],
+  "ensure": [
+    "대상 외 셀과 기존 서식 유지",
+    "한국어 Excel 16.0.20729의 결과와 반환형 비교"
+  ],
+  "failures": {
+    "invalid": "잘못된 인수 개수와 주소, 직접 순환 참조, 과도한 정밀도의 숫자 입력을 거부한다.",
+    "calculation": "값과 시간축의 크기가 다르면 입력 차단. WASM 셀은 #NAME?"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "재열기 후 셀 수식과 WASM의 #NAME? 표시를 확인하고 Excel 실측과 분리한다."
+  },
+  "tests": [
+    "XLSX-601~610"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxEtsPreview.ts",
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/forecast-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-forecast-cases.mjs",
+      "verification/office-oracle/capture-xlsx-gallery.ps1",
+      "verification/office-oracle/xlsx-forecast-baseline.json"
+    ]
+  }
+}

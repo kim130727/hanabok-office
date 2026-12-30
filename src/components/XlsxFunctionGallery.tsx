@@ -1,8 +1,9 @@
+import {estimateEts} from "../adapters/office/xlsxEtsPreview";
 import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -10,7 +11,7 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
   {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
-  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions}];
+  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -139,6 +140,14 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
     }
   }
+  const forecastGrid=entry.arity==="forecastGrid";
+  const ets=entry.arity==="ets";
+  if (forecastGrid) inputHint=entry.name==="FREQUENCY"?"마지막 행에는 가장 큰 상한을 초과한 개수가 표시됩니다.":
+    entry.name==="TREND"||entry.name==="GROWTH"?"관측 x를 생략하면 1부터 시작합니다. 절편을 제외하려면 FALSE를 입력하세요.":
+    "통계에 TRUE를 입력하면 5행에 계수와 통계량을 표시합니다. 계수는 x의 역순입니다.";
+  if (entry.name==="GAUSS") inputHint="평균에서 표준점수까지의 확률입니다. 음수이면 음의 값을 반환합니다.";
+  if (ets) inputHint=(entry.name.endsWith(".STAT")?"통계 번호 1~3 평활 계수, 4~7 오차, 8 시간 간격. ":"")+
+    (entry.name.endsWith(".SEASONALITY")?"":"주기 0 없음, 1 자동, 2 이상 직접 지정. ")+"보완 0은 0, 1은 보간값을 사용합니다. 집계 기본값은 평균입니다.";
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
     if (entry.name!=="PHONETIC"||!bytes) return;
@@ -170,6 +179,18 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined,dest,rangeRef||modes?source?.kinds:undefined);
     formula=plan.formula;range=plan.range;first=plan.formulas[0][0];
   } catch(e) {invalid=(e as Error).message;}
+  const [estimate,setEstimate]=useState<{formula:string;message:string}>();
+  useEffect(()=>{
+    if (!ets||!formula||result) return;
+    let active=true;
+    const timer=setTimeout(()=>{
+      readEtsInputs(api,dest,entry,args).then(estimateEts).then(value=>{
+        if (!Number.isFinite(value)) throw Error("계산 범위를 초과했습니다.");
+        if (active) setEstimate({formula,message:"로컬 근삿값 "+Number(value.toPrecision(8))});
+      }).catch(e=>{if (active) setEstimate({formula,message:"미리보기 불가 · "+e.message});});
+    },150);
+    return ()=>{active=false;clearTimeout(timer);};
+  },[api,dest,entry,args,ets,formula,result]);
   function select(item:Entry) {
     pick(item);change(item.example);confirm(false);fail("");
   }
@@ -196,7 +217,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         </div>
         <div role="group" aria-label={group.title+" 함수"} className="grid grid-cols-2 gap-1.5">
           {group.items.map((item,i)=><button key={item.name} type="button" data-command={item.id} data-initial-focus={i===0||undefined}
-            className={"rounded-md border px-1 py-2 text-left text-xs sm:px-2 sm:text-sm font-semibold "+(entry===item?
+            className={"min-w-0 break-all rounded-md border px-1 py-2 text-left text-xs sm:px-2 sm:text-sm font-semibold "+(entry===item?
               "border-emerald-700 bg-emerald-50 text-emerald-900":"border-slate-200 hover:bg-slate-50")}
             aria-pressed={entry===item} disabled={busy||!!result} onClick={()=>select(item)}
             onKeyDown={e=>{
@@ -215,7 +236,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
-          {(isArray||lambdaGrid||modes)&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
+          {(forecastGrid||isArray||lambdaGrid||modes)&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
           {entry.arity==="address"&&<p className="text-xs">행 1~1,048,576 · 열 1~16,384 · 기본값은 절대 주소와 A1 방식입니다.</p>}
           {entry.arity==="sheets"&&<p className="text-xs">숨겨진 시트도 셉니다.</p>}
           {group.items===calendarFunctions&&<div className="space-y-1 text-xs text-slate-600">
@@ -231,6 +252,10 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
           {ref&&entry.arity!=="split"&&<p className="text-xs text-amber-800">참조 원문과 결과를 수식에 포함합니다. 원문 변경 후 #N/A가 표시되면 다시 입력하세요.</p>}
           {entry.arity==="split"&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
           {(entry.arity==="side"||entry.arity==="split")&&<p className="text-xs">일치 모드 1은 대소문자를 무시합니다. 선택 인수는 쉼표로 건너뛸 수 있습니다.</p>}
+          {ets&&<div className="space-y-1 text-xs text-amber-800">
+            <p>셀에는 Excel 원식을 저장합니다. 여기서는 셀에 #NAME?이 표시되며 Excel에서 다시 계산됩니다.</p>
+            {formula&&!result&&<p aria-live="polite">{estimate?.formula===formula?estimate.message:"미리보기 계산 중…"} · Excel 결과와 다를 수 있습니다.</p>}
+          </div>}
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
@@ -243,9 +268,9 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         </div>
         {!!formula&&!isLambda&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {(range!==address||(isArray||isLambda||modes||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
+        {(range!==address||(forecastGrid||isArray||isLambda||modes||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
           <p>결과 범위 <strong>{range}</strong>{range!==address&&" · 셀마다 수식을 넣습니다."}</p>
-          {(isArray||isLambda||modes||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
+          {(forecastGrid||isArray||isLambda||modes||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
           {range!==address&&<p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>}
         </div>}
         {dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">

@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const forecastFunctions=[
+  {id:"xlsx.601",name:"TREND",description:"선형 추세에 맞춰 y값을 예측합니다.",arity:"forecastGrid",help:"관측 y, 관측 x(선택), 새 x(선택), 절편(선택)",example:"A2:A4, B2:B4, B2:B4"},
+  {id:"xlsx.602",name:"GROWTH",description:"지수 성장 곡선으로 y값을 예측합니다.",arity:"forecastGrid",help:"양수 y, 관측 x(선택), 새 x(선택), 절편(선택)",example:"A2:A4, B2:B4, 4"},
+  {id:"xlsx.603",name:"LINEST",description:"선형 회귀 계수와 통계량을 구합니다.",arity:"forecastGrid",help:"관측 y, 관측 x(선택), 절편(선택), 통계(선택)",example:"A2:A4, B2:B4, TRUE, TRUE"},
+  {id:"xlsx.604",name:"LOGEST",description:"지수 회귀 계수와 통계량을 구합니다.",arity:"forecastGrid",help:"양수 y, 관측 x(선택), 절편(선택), 통계(선택)",example:"A2:A4, B2:B4"},
+  {id:"xlsx.605",name:"FORECAST.ETS",description:"지수 평활법으로 미래 값을 예측합니다.",arity:"ets",help:"목표 시점, 값, 시간축, [주기, 보완, 집계]",example:"4, A2:A4, B2:B4, 0"},
+  {id:"xlsx.606",name:"FORECAST.ETS.CONFINT",description:"예측 신뢰구간의 반폭을 구합니다.",arity:"ets",help:"목표 시점, 값, 시간축, [신뢰수준, 주기, 보완, 집계]",example:"4, A2:A4, B2:B4, 95%, 0"},
+  {id:"xlsx.607",name:"FORECAST.ETS.SEASONALITY",description:"시계열에서 반복되는 주기의 길이를 구합니다.",arity:"ets",help:"값, 시간축, [보완, 집계]",example:"A2:A9, B2:B9"},
+  {id:"xlsx.608",name:"FORECAST.ETS.STAT",description:"예측 모형의 계수, 오차 또는 시간 간격을 구합니다.",arity:"ets",help:"값, 시간축, 통계 번호, [주기, 보완, 집계]",example:"A2:A4, B2:B4, 8"},
+  {id:"xlsx.609",name:"FREQUENCY",description:"구간별 도수와 마지막 상한을 넘는 개수를 구합니다.",arity:"forecastGrid",help:"데이터 범위, 구간 상한 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.610",name:"GAUSS",description:"표준정규분포에서 누적확률과 0.5의 차를 구합니다.",arity:"one",help:"표준점수 z",example:"1"},
+] as const;
+
 export const regressionFunctions=[
   {id:"xlsx.591",name:"CONFIDENCE.T",description:"t분포를 이용해 평균의 신뢰구간 반폭을 구합니다.",arity:"regression",required:3,help:"유의수준, 표본 표준편차, 표본 크기",example:"5%, 2, 10"},
   {id:"xlsx.592",name:"CORREL",description:"두 범위의 선형 상관계수를 구합니다.",arity:"regression",required:2,help:"첫째 범위, 둘째 범위",example:"A2:A4, B2:B4"},
@@ -250,7 +263,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -261,6 +274,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  forecastGrid:"예측 배열 인수",ets:"시계열 인수",
   regression:"상관 및 회귀 인수",inference:"검정 및 t분포 인수",discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
   rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
@@ -397,6 +411,92 @@ function arrayInput(token:string) {
   const rect=matrixRange(ref);
   if (rect.rows*rect.cols>1024) throw Error("입력 범위는 1,024셀까지 지원합니다.");
   return {...rect,ref};
+}
+
+function forecastNumber(token:string) {
+  return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(token)&&Number.isFinite(Number(token))&&
+    token.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length<=15;
+}
+
+function forecastGrid(name:string,parts:string[],address:string) {
+  const args=parts.map(s=>s.toUpperCase());
+  if (!args[0]||args.length>4||!args[args.length-1]) throw Error("범위와 선택 인수를 확인하세요.");
+  const source=name+"("+args.join(",")+")";
+  const y=arrayInput(args[0]),inputs=[y];
+  const index=(r:number,c:number)=>"INDEX("+source+","+(r+1)+","+(c+1)+")";
+  if (name==="FREQUENCY") {
+    if (args.length!==2) throw Error("데이터 범위와 구간 상한 범위를 입력하세요.");
+    const bins=arrayInput(args[1]);
+    return gridPlan(source,address,bins.rows*bins.cols+1,1,[y,bins],index);
+  }
+  if (y.rows>1&&y.cols>1) throw Error("관측 y는 한 행 또는 한 열로 입력하세요.");
+  const vertical=y.cols===1,count=y.rows*y.cols;
+  const variables=(input:typeof y)=>vertical?input.cols:input.rows;
+  const x=args[1]?arrayInput(args[1]):y;
+  if ((vertical?x.rows:x.cols)!==count) throw Error("관측 x와 y의 표본 수와 방향을 맞추세요.");
+  if (args[1]) inputs.push(x);
+  const width=variables(x);
+  if (width>16) throw Error("독립 변수는 최대 16개입니다.");
+  let rows=y.rows,cols=y.cols;
+  if (name==="LINEST"||name==="LOGEST") {
+    if (args[2]) flag(args[2]);
+    rows=flag(args[3])?5:1;
+    cols=width+1;
+  } else {
+    if (args[3]) flag(args[3]);
+    if (args[2]) {
+      const next=forecastNumber(args[2])?null:arrayInput(args[2]);
+      if (next) inputs.push(next);
+      if (width>1&&(!next||variables(next)!==width)) throw Error("새 x의 독립 변수 개수를 맞추세요.");
+      rows=next&&(width===1||vertical)?next.rows:1;
+      cols=next&&(width===1||!vertical)?next.cols:1;
+    }
+  }
+  return gridPlan(source,address,rows,cols,inputs,index);
+}
+
+function etsArguments(name:string,parts:string[]) {
+  const args=parts.map(s=>s.toUpperCase());
+  const season=name.endsWith(".SEASONALITY"),stat=name.endsWith(".STAT"),conf=name.endsWith(".CONFINT");
+  const first=season||stat?0:1,min=season?2:3,max=season?4:conf?7:6;
+  if (args.length<min||args.length>max||args.slice(0,min).some(s=>!s)||!args[args.length-1])
+    throw Error("시계열의 필수 인수와 선택 인수 순서를 확인하세요.");
+  const values=arrayInput(args[first]),timeline=arrayInput(args[first+1]);
+  if (values.rows!==timeline.rows||values.cols!==timeline.cols||values.rows>1&&values.cols>1)
+    throw Error("값과 시간축은 같은 크기의 한 행 또는 한 열로 입력하세요.");
+  const refs=new Map([[first,values],[first+1,timeline]]);
+  args.forEach((token,i)=>{
+    if (!token||refs.has(i)) return;
+    if (forecastNumber(conf&&i===3?token.replace(/%$/,""):token)) return;
+    point(token);
+    refs.set(i,arrayInput(token));
+  });
+  return {args,refs,first,stat,season,conf};
+}
+
+// Preview data is kept out of the formula. Excel can recalculate the original
+// function with its own optimizer when any source cell changes.
+export async function readEtsInputs(api:Api,dest:Destination,entry:Entry,raw:string) {
+  if (entry.arity!=="ets"||raw.length>8190) throw Error("시계열 인수를 확인하세요.");
+  const {args,refs,first,stat,season,conf}=etsArguments(entry.name,splitArguments(raw));
+  const ranges=Array.from(refs.values(),input=>({...dest.target,range:{kind:"a1" as const,a1:input.ref.replaceAll("$","")}}));
+  const read=await api.readCells({ranges});
+  if (!read.ok||read.version!==dest.version) throw Error("통합 문서가 변경되었습니다. 셀을 다시 선택하세요.");
+  const numbers=args.map(s=>s.endsWith("%")?Number(s.slice(0,-1))/100:Number(s));
+  const data=Array.from(refs,([index,input],i)=>{
+    const cells=read.ranges[i]?.cells.flat();
+    if (!cells||cells.length!==input.rows*input.cols) throw Error("입력 범위 전체를 확인할 수 없습니다.");
+    const values=cells.map(({value})=>{
+      if (value.kind!=="number") throw Error("숫자와 날짜 일련번호로 입력한 자료만 미리 볼 수 있습니다.");
+      return value.value;
+    });
+    numbers[index]=values[0];
+    return values;
+  });
+  const option=(i:number,fallback:number)=>args[i]?numbers[i]:fallback;
+  const period=conf?4:3,fill=season?2:period+1;
+  return {values:data[0],times:data[1],target:first?numbers[0]:undefined,stat:stat?numbers[2]:undefined,
+    confidence:conf?option(3,0.95):undefined,period:season?1:option(period,1),fill:option(fill,1),aggregate:option(fill+1,1)};
 }
 
 function integerArg(token:string) {
@@ -769,6 +869,13 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return lambdaPlan(entry,raw,address);
   if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
+  if (arity==="forecastGrid") return forecastGrid(entry.name,parts,address);
+  if (arity==="ets") {
+    const {args,refs}=etsArguments(entry.name,parts);
+    const source=entry.name+"("+args.join(",")+")";
+    if (source.length>8191) throw Error("수식이 너무 깁니다.");
+    return gridPlan(source,address,1,1,[...refs.values()],()=>source);
+  }
   if (arity==="slice"||arity==="chooseAxis"||arity==="flatten"||arity==="wrap"||arity==="expand"||arity==="stack")
     return arrayPlan(entry,parts,address,typeof preview==="number"?undefined:preview);
   if (arity==="none") {

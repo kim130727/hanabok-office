@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 978건
-- **기능 구현률 (참고 지표)**: 58.7% (1760 / 3000)
+- **상세 계약(Contract) 작성 수**: 988건
+- **기능 구현률 (참고 지표)**: 59% (1770 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1170 | 39.0% |
-| `unknown` | 1150 | 38.3% |
+| `adapter` | 1180 | 39.3% |
+| `unknown` | 1140 | 38.0% |
 | `native` | 600 | 20.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1150 | 38.3% |
-| `roundtrip-tested` | 1120 | 37.3% |
+| `proposed` | 1140 | 38.0% |
+| `roundtrip-tested` | 1130 | 37.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1020,3 +1020,13 @@
 | `XLSX-598` | INTERCEPT | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-599` | STEYX | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-600` | FORECAST.LINEAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-601` | TREND | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-602` | GROWTH | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-603` | LINEST | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-604` | LOGEST | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-605` | FORECAST.ETS | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-606` | FORECAST.ETS.CONFINT | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-607` | FORECAST.ETS.SEASONALITY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-608` | FORECAST.ETS.STAT | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-609` | FREQUENCY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-610` | GAUSS | P2 | `adapter` | `roundtrip-tested` | No |

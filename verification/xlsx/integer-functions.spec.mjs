@@ -1074,3 +1074,57 @@ test("XLSX-591~600 상관·회귀 선택, 예측과 두 공분산 저장 및 재
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-601~610 회귀 배열과 도수분포, ETS 미리보기와 원식 보존",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("예측·시계열").press("Enter");
+  await expect(button("TREND")).toHaveAttribute("aria-pressed","true");
+  await args.fill("A2:A4,B2:B4,D2:D4");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("GROWTH").press("ArrowRight");
+  await expect(button("LINEST")).toBeFocused();
+  await expect(pane).toContainText("D2:E6");
+  await button("FORECAST.ETS").click();
+  await expect(pane).toContainText("로컬 근삿값 6");
+  await expect(pane).toContainText("#NAME?");
+  await button("TREND").click();
+  await expect(pane).toContainText("D2:D4");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-forecast";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"=TREND(A2:A4,B2:B4,B2:B4)"});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name] of [["F2","FREQUENCY"],["G2","FORECAST.ETS"]]) {
+    await open(address);
+    await button("예측·시계열").click();
+    await button(name).click();
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address);
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  for (const r of [2,3,4]) expect(sheet.getCell("D"+r).result).toBeCloseTo(r+1,12);
+  expect([2,3,4,5].map(r=>sheet.getCell("F"+r).result)).toEqual([0,0,1,2]);
+  expect(sheet.getCell("G2").formula).toContain("FORECAST.ETS(4,A2:A4,B2:B4,0)");
+  await load(bytes);
+  await open("D4");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =INDEX(TREND(A2:A4,B2:B4,B2:B4),3,1)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

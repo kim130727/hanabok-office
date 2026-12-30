@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 978,
-  "implementationRate": 58.7,
+  "contractCount": 988,
+  "implementationRate": 59,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1760,
-    "roundtripTested": 1120,
+    "implemented": 1770,
+    "roundtripTested": 1130,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 600,
-    "adapter": 1170,
+    "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1150,
+    "unknown": 1140,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1120,
+    "roundtrip-tested": 1130,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1150,
+    "proposed": 1140,
     "specified": 10
   },
   "contracts": [
@@ -7865,6 +7865,86 @@
       "title": "FORECAST.LINEAR",
       "priority": "P2",
       "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-601",
+      "title": "TREND",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-602",
+      "title": "GROWTH",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-603",
+      "title": "LINEST",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-604",
+      "title": "LOGEST",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-605",
+      "title": "FORECAST.ETS",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-606",
+      "title": "FORECAST.ETS.CONFINT",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-607",
+      "title": "FORECAST.ETS.SEASONALITY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-608",
+      "title": "FORECAST.ETS.STAT",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-609",
+      "title": "FREQUENCY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-610",
+      "title": "GAUSS",
+      "priority": "P2",
+      "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false
     }
