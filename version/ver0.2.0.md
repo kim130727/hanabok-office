@@ -2,6 +2,11 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-30 · DOCX 다이얼로그 지연 로딩 분리 및 MS Office 2019 실측
+
+- `DocxEditorPanel`의 39개 DOCX 다이얼로그·패널을 `React.lazy` + `Suspense`로 분리해 초기 청크 크기를 **908.0 kB (gzip 232.1 kB) → 463.6 kB (gzip 138.9 kB)**로 약 49% 경량화했다.
+- 로컬 Microsoft Office 2019(`HomeStudent2019Retail`, `16.0.19127.21032`)에서 `npm run verify:office` 실측을 수행해 `golden-docx`(Word, 2쪽·표 1개), `golden-xlsx`(Excel, 수식 5건·이름 범위·가로 인쇄), `golden-pptx`(PowerPoint, 2슬라이드·16:9) 3종 모두 `ok: true`를 확인하고 [office-capture.json](../reports/office-capture.json)을 갱신했다.
+
 ## 2026-12-30 · GitHub Actions 간소화 (`hanabok-os` 전환 반영)
 
 - `hanabok-os`의 소스 동기화(`npm run sync:office`) 구조 전환에 따라 구 `.tgz` 자동 출시·`saenuree3` 알림용 `.github/workflows/release.yml`과 `scripts/automation/`을 제거했다.

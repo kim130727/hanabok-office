@@ -1,14 +1,11 @@
 import {useEffect,useRef,useState} from "react";
 import {Settings2,X} from "lucide-react";
-import {modes,type Mode,type State} from "../adapters/office/docxProtection";
+import {modes,protectionLabel,type Mode} from "../adapters/office/docxProtection";
 import type {ProtectionSource,ProtectionRequest} from "../adapters/office/docxProtectionXml";
 
+export {protectionLabel};
 const field="mt-1 block w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm";
 const check="flex items-center gap-2";
-export function protectionLabel(state:State) {
-  if (!state.known||!state.mode) return "추가 보호 설정 · 보기만 가능";
-  return modes[state.mode]+(state.mode!=="none"&&state.format?" · 서식 제한":"")+(state.range?" · 편집 허용 영역 있음":"");
-}
 
 export function DocxProtectionDialog({source,close,save,comments}:{
   source:ProtectionSource;close:()=>void;save:(bytes:Uint8Array)=>void;comments:()=>void;
