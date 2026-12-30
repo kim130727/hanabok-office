@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-551~560 연속 확률분포)
+
+- **개발** — 수식 탭의 [연속 분포](../docs/하나복오피스_XLSX_연속_확률분포.md)에 NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, LOGNORM.DIST, LOGNORM.INV, EXPON.DIST, WEIBULL.DIST, BETA.DIST, BETA.INV를 연결했다. 누적 여부, 역함수의 백분율, 베타분포의 선택 구간과 하한 생략을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 730건을 재계산하고 Rust·WASM 저장 전후 결과와 대조했다. 와이블 분포의 값 0, 베타분포 밀도의 구간 변환 전 값과 양 끝, 역함수의 확률 경계를 보정했다. 참조 셀의 값과 오류를 바꿔 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 417건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 938건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,720/3,000개(57.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 36건 통과. 키보드 이동과 360px 폭, 필수 인수와 순환 참조 검사, 표준정규 누적확률과 지수분포 밀도, 정규 역함수의 표시 형식과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-distribution.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-distribution-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-distribution.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-distribution-narrow.png)
+- **제한과 미확인** — 같은 시트의 단일 셀을 참조할 수 있다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-561~570 감마·카이제곱 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-541~550 분위수 함수)
 
 - **개발** — 수식 탭의 [분위수](../docs/하나복오피스_XLSX_분위수_함수.md)에 PERCENTILE.EXC, PERCENTRANK.INC, PERCENTRANK.EXC, QUARTILE.INC, QUARTILE.EXC, RANK.AVG, MODE.MULT, STDEVA, STDEVPA, VARA를 연결했다. 공동 최빈값 수를 입력 전에 확인하고 결과 범위 전체를 한 번에 기록한다.

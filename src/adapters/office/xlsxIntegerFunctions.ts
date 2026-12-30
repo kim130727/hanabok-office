@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const distributionFunctions=[
+  {id:"xlsx.551",name:"NORM.DIST",description:"정규분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 평균, 표준편차, 누적",example:"0, 0, 1, TRUE"},
+  {id:"xlsx.552",name:"NORM.INV",description:"정규분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, 평균, 표준편차",example:"50%, 10, 2"},
+  {id:"xlsx.553",name:"NORM.S.DIST",description:"표준정규분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:2,help:"표준화 값, 누적",example:"0, TRUE"},
+  {id:"xlsx.554",name:"NORM.S.INV",description:"표준정규분포에서 확률에 해당하는 표준화 값을 구합니다.",arity:"distribution",required:1,help:"확률",example:"97.5%"},
+  {id:"xlsx.555",name:"LOGNORM.DIST",description:"자연로그가 정규분포를 따르는 값의 분포를 구합니다.",arity:"distribution",required:4,help:"값, 로그 평균, 로그 표준편차, 누적",example:"1, 0, 1, TRUE"},
+  {id:"xlsx.556",name:"LOGNORM.INV",description:"로그정규분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, 로그 평균, 로그 표준편차",example:"50%, 0, 1"},
+  {id:"xlsx.557",name:"EXPON.DIST",description:"지수분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:3,help:"값, 발생률 λ, 누적",example:"1, 2, FALSE"},
+  {id:"xlsx.558",name:"WEIBULL.DIST",description:"와이블 분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 형상 α, 척도 β, 누적",example:"1, 2, 3, TRUE"},
+  {id:"xlsx.559",name:"BETA.DIST",description:"지정한 구간의 베타분포에서 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, α, β, 누적, 하한(선택), 상한(선택)",example:"2, 2, 3, TRUE, 0, 4"},
+  {id:"xlsx.560",name:"BETA.INV",description:"베타분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, α, β, 하한(선택), 상한(선택)",example:"50%, 2, 3"},
+] as const;
+
 export const quantileFunctions=[
   {id:"xlsx.541",name:"PERCENTILE.EXC",description:"양 끝점을 제외한 백분위수의 값을 구합니다.",arity:"percentile",example:"A2:B4, 25%"},
   {id:"xlsx.542",name:"PERCENTRANK.INC",description:"최솟값과 최댓값을 포함한 상대 순위를 구합니다.",arity:"percentRank",example:"A2:B4, 3, 3"},
@@ -185,7 +198,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -196,6 +209,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  distribution:"확률분포 인수",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
   rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
   trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
@@ -710,7 +724,9 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return scalarPlan("RAND()",address);
   }
   const businessDays=arity==="workday"||arity==="networkDays";
-  const [min,max]=arity==="many"?[1,255]:
+  const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
+  const [min,max]=entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
+    arity==="many"?[1,255]:
     arity==="percentRank"||arity==="rankAvg"?[2,3]:arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
     businessDays?[2,4]:arity==="days360"||arity==="yearBasis"?[2,3]:arity==="week"?[1,2]:
     arity==="dateText"||arity==="timeText"||arity==="isoWeek"?[1,1]:
@@ -721,7 +737,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     arity==="numberText"||arity==="fixed"?[1,3]:
     arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
     ["one","positive","unit","radians","square","dimension","text","value","reference"].includes(arity)?[1,1]:[2,2];
-  if (parts.some((s,i)=>!s&&!(arity==="address"&&i>=2&&i<parts.length-1||businessDays&&i===2&&parts.length===4||arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
+  if (parts.some((s,i)=>!s&&!(beta&&i===min&&parts.length===max||arity==="address"&&i>=2&&i<parts.length-1||businessDays&&i===2&&parts.length===4||arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
@@ -734,7 +750,9 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
     if (arity!=="reference"&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
-    const numeric=(arity==="trimMean"||arity==="percentile")&&i===1&&token.endsWith("%")?token.slice(0,-1):token;
+    const ratio=(arity==="trimMean"||arity==="percentile")&&i===1||
+      arity==="distribution"&&entry.name.endsWith(".INV")&&i===0;
+    const numeric=ratio&&token.endsWith("%")?token.slice(0,-1):token;
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(numeric)) {
       if (!Number.isFinite(Number(numeric))||numeric.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
         throw Error("숫자는 Excel의 정밀도 범위 안에서 유효 숫자 15자리까지 입력하세요.");
@@ -860,6 +878,26 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  // Excel 16.0.20729 checks the unscaled x for beta density errors,
+  // then returns zero at the actual interval endpoints. Keep references
+  // live and defer invalid arguments to the original function.
+  if (name==="BETA.DIST"||name==="BETA.INV"||name==="WEIBULL.DIST") {
+    const inverse=name==="BETA.INV";
+    if (!inverse&&args[3]==="TRUE") return direct;
+    const value=n+"+0",alpha=k+"+0",beta=args[2]+"+0";
+    const valid=[alpha+">0",beta+">0"];
+    if (!inverse) valid.push("NOT("+args[3]+")");
+    const guard=(condition:string,result:string)=>
+      "IF(IFERROR(AND("+valid.join(",")+","+condition+"),FALSE),"+result+","+direct+")";
+    if (name==="WEIBULL.DIST") return guard(value+"=0","0");
+    const offset=inverse?3:4;
+    const low=(args[offset]||"0")+"+0",high=(args[offset+1]||"1")+"+0";
+    valid.push(high+">"+low);
+    if (inverse) return guard("OR("+value+"=0,"+value+"=1)","#NUM!");
+    const invalid="OR(AND("+value+"=0,"+alpha+"<=1),AND("+value+"=1,"+beta+"<=1))";
+    const edge="OR("+value+"="+low+","+value+"="+high+")";
+    return guard("OR("+invalid+","+edge+")","IF("+invalid+",#NUM!,0)");
+  }
   // Excel coerces scalar arguments before inspecting the reference. A
   // singleton has rank 1 in both variants, while no numbers means #N/A.
   if (name==="PERCENTRANK.INC"||name==="PERCENTRANK.EXC") {

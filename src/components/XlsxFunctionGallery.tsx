@@ -2,13 +2,13 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
-  {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions}];
+  {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -85,6 +85,12 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.name==="QUARTILE.EXC") inputHint="1 제1사분위수 · 2 중앙값 · 3 제3사분위수";
     if (entry.arity==="rankAvg") inputHint="0 또는 생략은 내림차순, 1은 오름차순입니다.";
     if (modes) inputHint="반복되는 숫자가 없으면 #N/A입니다. 결과는 처음 나타난 순서로 한 열에 표시합니다.";
+  }
+  if (entry.arity==="distribution") {
+    inputHint=entry.name.endsWith(".INV")
+      ?"확률은 0보다 크고 1보다 작아야 합니다. 0.5 또는 50%처럼 입력하세요."
+      :"누적에 TRUE를 입력하면 누적확률, FALSE를 입력하면 확률밀도를 구합니다.";
+    if (entry.name.startsWith("BETA.")) inputHint+=" 기본 구간은 0~1입니다. 상한만 지정하려면 하한을 비우세요.";
   }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
@@ -181,7 +187,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
-          {entry.arity!=="none"&&<><label className="block text-xs text-slate-600">인수 · {argumentHelp[entry.arity]}
+          {entry.arity!=="none"&&<><label className="block text-xs text-slate-600">인수 · {entry.arity==="distribution"?entry.help:argumentHelp[entry.arity]}
             <input aria-label="함수 인수" autoComplete="off" spellCheck={false} disabled={busy||!!result}
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"
               value={args} onChange={e=>{change(e.target.value);fail("");}}/>

@@ -778,3 +778,57 @@ test("XLSX-541~550 분위수, 공동 최빈값의 범위와 동점 순위 저장
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-551~560 연속 분포 선택, 누적확률과 역함수 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("연속 분포").press("Enter");
+  await expect(button("NORM.DIST")).toHaveAttribute("aria-pressed","true");
+  await args.fill("D2,0,1,FALSE");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("BETA.DIST").click();
+  await args.fill("2,2,3,TRUE,,4");
+  await expect(pane).toContainText("=BETA.DIST(2,2,3,TRUE,,4)");
+  await button("NORM.DIST").press("ArrowDown");
+  await expect(button("NORM.S.DIST")).toBeFocused();
+  await args.fill("0");
+  await expect(insert).toBeDisabled();
+  await args.fill("0, TRUE");
+  await expect(pane).toContainText("확률밀도");
+  await expect(pane).toContainText("=NORM.S.DIST(0,TRUE)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-distribution";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 0.50");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","EXPON.DIST","1,2,FALSE"],["D4","NORM.INV","50%,10,2"]]) {
+    await open(address);
+    await button("연속 분포").click();
+    await button(name).click();
+    await args.fill(input);
+    await expect(pane).toContainText("="+name+"("+input+")");
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBe(0.5);
+  expect(sheet.getCell("D3").result).toBeCloseTo(2*Math.exp(-2),12);
+  expect(sheet.getCell("D4").result).toBeCloseTo(10,12);
+  await load(bytes);
+  await open("D4");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =NORM.INV(50%,10,2)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

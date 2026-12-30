@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 928건
-- **기능 구현률 (참고 지표)**: 57% (1710 / 3000)
+- **상세 계약(Contract) 작성 수**: 938건
+- **기능 구현률 (참고 지표)**: 57.3% (1720 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1200 | 40.0% |
+| `unknown` | 1190 | 39.7% |
 | `adapter` | 1170 | 39.0% |
-| `native` | 550 | 18.3% |
+| `native` | 560 | 18.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1200 | 40.0% |
-| `roundtrip-tested` | 1070 | 35.7% |
+| `proposed` | 1190 | 39.7% |
+| `roundtrip-tested` | 1080 | 36.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -970,3 +970,13 @@
 | `XLSX-548` | STDEVA | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-549` | STDEVPA | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-550` | VARA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-551` | NORM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-552` | NORM.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-553` | NORM.S.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-554` | NORM.S.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-555` | LOGNORM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-556` | LOGNORM.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-557` | EXPON.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-558` | WEIBULL.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-559` | BETA.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-560` | BETA.INV | P2 | `native` | `roundtrip-tested` | No |

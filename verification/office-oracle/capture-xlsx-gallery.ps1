@@ -1,10 +1,10 @@
-param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy","calendar","reference","array","lambda","information","statistics","quantile")][string]$Group)
+param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy","calendar","reference","array","lambda","information","statistics","quantile","distribution")][string]$Group)
 $ErrorActionPreference="Stop"
 # Use only the synthetic local workbook created immediately below.
 if ((Resolve-Path "$PSScriptRoot/../..").Path -ne $PWD.Path) {throw "Run from the project root"}
 node "verification/office-oracle/xlsx-$Group-cases.mjs"
 if ($LASTEXITCODE) {throw "Fixture creation failed"}
-$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471;calendar=481;reference=491;array=501;lambda=511;information=521;statistics=531;quantile=541}[$Group]
+$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471;calendar=481;reference=491;array=501;lambda=511;information=521;statistics=531;quantile=541;distribution=551}[$Group]
 $prefix=Join-Path $PWD "node_modules\.cache\hanabok-xlsx-$id"
 $baseline=if ($Group -eq "lambda") {Get-Content "$prefix-expected.json" -Raw -Encoding utf8 | ConvertFrom-Json}
 else {(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases}
