@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -11,7 +11,7 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
   {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
-  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions}];
+  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions},{title:"금융 상환",items:repaymentFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -138,6 +138,19 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "SLOPE": case "INTERCEPT": inputHint="y값을 먼저, x값을 나중에 입력하세요. 서로 다른 x값이 두 개 이상 필요합니다."; break;
       case "STEYX": inputHint="y값을 먼저 입력하세요. 숫자 쌍이 세 개 이상 필요합니다."; break;
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
+    }
+  }
+  if (entry.arity==="repayment") {
+    switch (entry.name) {
+      case "IPMT": case "PPMT":
+        inputHint="월 이율 예시 12%/12 · 회차는 1부터 시작합니다. 지급 시점은 0 기말, 1 기초입니다. 받은 원금이 양수이면 상환액은 음수입니다."; break;
+      case "CUMIPMT": case "CUMPRINC":
+        inputHint="양수 이율과 원금을 입력하세요. 시작과 종료 회차를 모두 포함합니다. 지급 시점은 0 기말, 1 기초입니다."; break;
+      case "ISPMT": inputHint="첫 기간은 0입니다. 매 기간 같은 원금을 갚으며 이자는 잔액에 따라 달라집니다."; break;
+      case "FVSCHEDULE": inputHint="기간별 이율을 셀 범위로 지정하세요. 빈 셀의 이율은 0%입니다."; break;
+      case "EFFECT": case "NOMINAL": inputHint="매월 복리이면 연간 횟수에 12를 입력하세요. 결과 0.12는 12%입니다."; break;
+      case "PDURATION": inputHint="세 인수 모두 양수여야 합니다. 월 이율을 입력하면 개월 수를 구합니다."; break;
+      case "RRI": inputHint="기간 수와 두 금액을 차례로 입력하세요. 결과 0.05는 기간당 5%입니다."; break;
     }
   }
   const forecastGrid=entry.arity==="forecastGrid";

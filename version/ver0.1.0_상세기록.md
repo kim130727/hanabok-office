@@ -4,6 +4,17 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-611~620 금융 상환 함수)
+
+- **개발** — 수식 탭의 [금융 상환](../docs/하나복오피스_XLSX_금융_상환_함수.md)에 IPMT, PPMT, CUMIPMT, CUMPRINC, ISPMT, FVSCHEDULE, EFFECT, NOMINAL, PDURATION, RRI를 연결했다. 기간 이율에 12%/12 또는 A5/12를 사용할 수 있다. 기초·기말 지급과 상환 방식별 첫 회차를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 합성 자료 600건의 원식과 갤러리 결과를 대조했다. Rust·WASM에서 갤러리 수식의 저장 전후 값과 오류가 모두 일치했다. RRI에서 두 금액이 음수이거나 0인 경우와 누적 상환 함수의 논리형 지급 시점에 대한 차이를 처리했다. 부호가 바뀔 때도 다시 계산하도록 셀 참조를 유지한다.
+- **검증** — 신규 테스트 6건, npm test 대상 전체 449건 단일 작업자 실행, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 998건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,780/3,000개(59.3%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 각 24건씩 총 48건을 통과했다. 선택 상태, 키보드 이동, 360px 폭, 상환 수식과 금액 서식 저장·재열기를 확인했다. 이전 작업에서 보류했던 XLSX-601~610의 회귀 배열, ETS 안내 및 원식 보존도 확인했다.
+  - 금융 상환 [웹](../verification/ribbon-snapshots/demo/xlsx-repayment.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-repayment-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-repayment.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-repayment-narrow.png)
+  - 예측·시계열 [웹](../verification/ribbon-snapshots/demo/xlsx-forecast.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-forecast-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-forecast.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-forecast-narrow.png)
+- **제한과 미확인** — 기간별 이율표는 같은 시트의 최대 4,096셀을 지원한다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-621~630 금융 할인·감가상각.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-601~610 예측 및 시계열)
 
 - **개발** — 수식 탭의 [예측·시계열](../docs/하나복오피스_XLSX_예측_및_시계열.md)에 TREND, GROWTH, LINEST, LOGEST, FORECAST.ETS 계열 4종, FREQUENCY, GAUSS를 연결했다. 단일·다중 회귀, 상세 통계 5행과 마지막 구간을 넘는 도수까지 INDEX 수식으로 나눠 한 번에 기록한다. 결과 범위와 입력 셀의 중복, 기존 내용, 통합 문서 버전을 검사한다.

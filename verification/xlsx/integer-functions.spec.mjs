@@ -1128,3 +1128,59 @@ test("XLSX-601~610 회귀 배열과 도수분포, ETS 미리보기와 원식 보
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-611~620 금융 상환 회차, 지급 시점, 이율과 원금 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("금융 상환").press("Enter");
+  await expect(button("IPMT")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("0 기말, 1 기초");
+  await args.fill("12%/12,1,12,D2");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("FVSCHEDULE").click();
+  await args.fill("1000,B2:D4");
+  await expect(insert).toBeDisabled();
+  await button("PPMT").press("ArrowLeft");
+  await expect(button("IPMT")).toBeFocused();
+  await args.fill("12%/12, B2, 12, 1200, 0, 0");
+  await expect(pane).toContainText("=IPMT(12%/12,B2,12,1200,0,0)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-repayment";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"=IPMT(12%/12,B2,12,1200,0,0)"});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = -12.00");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","IPMT","1%,B2,12,1200,,1"],["D4","CUMPRINC","1%,12,1200,1,12,0"],["D5","RRI","1,-100,-120"]]) {
+    await open(address);
+    await button("금융 상환").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBeCloseTo(-12,12);
+  expect(sheet.getCell("D3").result).toBe(0);
+  expect(sheet.getCell("D4").result).toBeCloseTo(-1200,8);
+  expect(sheet.getCell("D5").result).toBeCloseTo(0.2,12);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =IPMT(12%/12,B2,12,1200,0,0)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

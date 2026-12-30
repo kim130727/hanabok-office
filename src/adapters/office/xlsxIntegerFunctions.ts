@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const repaymentFunctions=[
+  {id:"xlsx.611",name:"IPMT",description:"정액 상환액 중 해당 회차의 이자를 구합니다.",arity:"repayment",required:4,help:"기간 이율, 회차, 총 회차, 현재가치, [미래가치, 지급 시점]",example:"1%, 1, 12, 1200"},
+  {id:"xlsx.612",name:"PPMT",description:"정액 상환액 중 해당 회차의 원금을 구합니다.",arity:"repayment",required:4,help:"기간 이율, 회차, 총 회차, 현재가치, [미래가치, 지급 시점]",example:"1%, 1, 12, 1200"},
+  {id:"xlsx.613",name:"CUMIPMT",description:"지정한 회차 구간의 이자 합계를 구합니다.",arity:"repayment",required:6,help:"기간 이율, 총 회차, 현재가치, 시작 회차, 종료 회차, 지급 시점",example:"1%, 12, 1200, 1, 6, 0"},
+  {id:"xlsx.614",name:"CUMPRINC",description:"지정한 회차 구간의 원금 상환 합계를 구합니다.",arity:"repayment",required:6,help:"기간 이율, 총 회차, 현재가치, 시작 회차, 종료 회차, 지급 시점",example:"1%, 12, 1200, 1, 6, 0"},
+  {id:"xlsx.615",name:"ISPMT",description:"원금 균등 상환에서 해당 기간의 이자를 구합니다.",arity:"repayment",required:4,help:"기간 이율, 기간 번호, 총 기간, 현재가치",example:"1%, 0, 12, 1200"},
+  {id:"xlsx.616",name:"FVSCHEDULE",description:"기간마다 다른 이율을 적용해 미래가치를 구합니다.",arity:"repayment",required:2,help:"원금, 기간별 이율 범위",example:"1000, B2:B4"},
+  {id:"xlsx.617",name:"EFFECT",description:"명목 연이율에서 실효 연이율을 구합니다.",arity:"repayment",required:2,help:"명목 연이율, 연간 복리 횟수",example:"12%, 12"},
+  {id:"xlsx.618",name:"NOMINAL",description:"실효 연이율에서 명목 연이율을 구합니다.",arity:"repayment",required:2,help:"실효 연이율, 연간 복리 횟수",example:"12%, 12"},
+  {id:"xlsx.619",name:"PDURATION",description:"목표 금액에 도달하는 데 필요한 기간을 구합니다.",arity:"repayment",required:3,help:"기간 이율, 현재가치, 미래가치",example:"5%, 1000, 1500"},
+  {id:"xlsx.620",name:"RRI",description:"현재가치와 미래가치로 기간당 복리 수익률을 구합니다.",arity:"repayment",required:3,help:"기간 수, 현재가치, 미래가치",example:"5, 1000, 1500"},
+] as const;
+
 export const forecastFunctions=[
   {id:"xlsx.601",name:"TREND",description:"선형 추세에 맞춰 y값을 예측합니다.",arity:"forecastGrid",help:"관측 y, 관측 x(선택), 새 x(선택), 절편(선택)",example:"A2:A4, B2:B4, B2:B4"},
   {id:"xlsx.602",name:"GROWTH",description:"지수 성장 곡선으로 y값을 예측합니다.",arity:"forecastGrid",help:"양수 y, 관측 x(선택), 새 x(선택), 절편(선택)",example:"A2:A4, B2:B4, 4"},
@@ -263,7 +276,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -274,6 +287,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  repayment:"금융 상환 인수",
   forecastGrid:"예측 배열 인수",ets:"시계열 인수",
   regression:"상관 및 회귀 인수",inference:"검정 및 t분포 인수",discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
@@ -413,9 +427,39 @@ function arrayInput(token:string) {
   return {...rect,ref};
 }
 
-function forecastNumber(token:string) {
+function numericLiteral(token:string) {
   return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(token)&&Number.isFinite(Number(token))&&
     token.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length<=15;
+}
+
+function repaymentPlan(entry:typeof repaymentFunctions[number],parts:string[],address:string) {
+  const {name,required}=entry;
+  const payment=name==="IPMT"||name==="PPMT";
+  if (parts.length<required||parts.length>(payment?6:required))
+    throw Error("금융 함수의 필수 인수와 선택 인수 개수를 확인하세요.");
+  const inputs:ReturnType<typeof matrixRange>[]=[];
+  const args=parts.map((part,i)=>{
+    if (!part&&payment&&i===4&&parts.length===6) return "";
+    if (!part) throw Error((i+1)+"번째 인수를 입력하세요.");
+    const token=part.toUpperCase();
+    if (i===5&&(token==="TRUE"||token==="FALSE")) return token;
+    const schedule=name==="FVSCHEDULE"&&i===1;
+    const rate=i===0&&name!=="RRI"&&name!=="FVSCHEDULE";
+    // Allow a simple annual-to-period conversion, never arbitrary expressions.
+    const split=rate&&name!=="EFFECT"&&name!=="NOMINAL"?token.split("/"):[token];
+    if (split.length>2||split.length===2&&!/^[1-9]\d{0,14}$/.test(split[1]))
+      throw Error("이율은 1% 또는 12%/12처럼 양의 정수로 나누어 입력하세요.");
+    const value=split[0];
+    if (numericLiteral(rate||schedule?value.replace(/%$/,""):value)) return token;
+    if (!schedule) point(value);
+    const range=matrixRange(value);
+    if (range.rows*range.cols>4096) throw Error("이율 범위는 4,096셀까지 지원합니다.");
+    inputs.push(range);
+    return token;
+  });
+  const formula=compatibleFormula(name,args);
+  if (formula.length>8191) throw Error("수식이 너무 깁니다.");
+  return gridPlan(formula,address,1,1,inputs,()=>formula);
 }
 
 function forecastGrid(name:string,parts:string[],address:string) {
@@ -445,7 +489,7 @@ function forecastGrid(name:string,parts:string[],address:string) {
   } else {
     if (args[3]) flag(args[3]);
     if (args[2]) {
-      const next=forecastNumber(args[2])?null:arrayInput(args[2]);
+      const next=numericLiteral(args[2])?null:arrayInput(args[2]);
       if (next) inputs.push(next);
       if (width>1&&(!next||variables(next)!==width)) throw Error("새 x의 독립 변수 개수를 맞추세요.");
       rows=next&&(width===1||vertical)?next.rows:1;
@@ -467,7 +511,7 @@ function etsArguments(name:string,parts:string[]) {
   const refs=new Map([[first,values],[first+1,timeline]]);
   args.forEach((token,i)=>{
     if (!token||refs.has(i)) return;
-    if (forecastNumber(conf&&i===3?token.replace(/%$/,""):token)) return;
+    if (numericLiteral(conf&&i===3?token.replace(/%$/,""):token)) return;
     point(token);
     refs.set(i,arrayInput(token));
   });
@@ -869,6 +913,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return lambdaPlan(entry,raw,address);
   if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
+  if (entry.arity==="repayment") return repaymentPlan(entry,parts,address);
   if (arity==="forecastGrid") return forecastGrid(entry.name,parts,address);
   if (arity==="ets") {
     const {args,refs}=etsArguments(entry.name,parts);
@@ -1108,6 +1153,17 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  // The pinned engine rejects negative present values even if the ratio
+  // is nonnegative. Keep both references live when the cash flow changes.
+  if (name==="RRI"&&!(y>0)) {
+    const future=args[2];
+    const normalized="RRI("+n+",ABS("+k+"),ABS("+future+"))";
+    return "IF(AND("+n+">0,"+k+"=0,"+future+"=0),0,"+
+      "IF(AND("+k+"<0,"+future+"<=0),"+normalized+","+direct+"))";
+  }
+  // Unlike IPMT and PPMT, Excel rejects a logical payment type here.
+  if ((name==="CUMIPMT"||name==="CUMPRINC")&&!numericLiteral(args[5]))
+    return 'IF(ISLOGICAL('+args[5]+'),VALUE("x"),'+direct+')';
   if (name==="T.DIST"&&args[2]!=="TRUE") {
     const density="AND(ISNUMBER("+n+"+0),"+k+"+0<1,NOT("+args[2]+"))";
     return "IF(IFERROR("+density+",FALSE),1/0,"+direct+")";

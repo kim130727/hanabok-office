@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 988,
-  "implementationRate": 59,
+  "contractCount": 998,
+  "implementationRate": 59.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1770,
-    "roundtripTested": 1130,
+    "implemented": 1780,
+    "roundtripTested": 1140,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 600,
+    "native": 610,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1140,
+    "unknown": 1130,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1130,
+    "roundtrip-tested": 1140,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1140,
+    "proposed": 1130,
     "specified": 10
   },
   "contracts": [
@@ -7945,6 +7945,86 @@
       "title": "GAUSS",
       "priority": "P2",
       "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-611",
+      "title": "IPMT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-612",
+      "title": "PPMT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-613",
+      "title": "CUMIPMT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-614",
+      "title": "CUMPRINC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-615",
+      "title": "ISPMT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-616",
+      "title": "FVSCHEDULE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-617",
+      "title": "EFFECT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-618",
+      "title": "NOMINAL",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-619",
+      "title": "PDURATION",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-620",
+      "title": "RRI",
+      "priority": "P2",
+      "capability": "native",
       "status": "roundtrip-tested",
       "verified": false
     }
