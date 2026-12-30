@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const lambdaFunctions=[
+  {id:"xlsx.511",name:"HSTACK",description:"범위를 왼쪽부터 가로로 이어 붙입니다.",arity:"stack",example:"A2:A4, B2:B3"},
+  {id:"xlsx.512",name:"MAP",description:"각 위치의 값에 같은 계산을 적용합니다.",arity:"map",example:"A2:A4, B2:B4, LAMBDA(x,y,x+y)"},
+  {id:"xlsx.513",name:"REDUCE",description:"행 순서로 계산한 마지막 누적값을 구합니다.",arity:"fold",example:"0, A2:A4, LAMBDA(acc,x,acc+x)"},
+  {id:"xlsx.514",name:"SCAN",description:"각 위치까지의 누적값을 원래 모양으로 표시합니다.",arity:"fold",example:"0, A2:A4, LAMBDA(acc,x,acc+x)"},
+  {id:"xlsx.515",name:"BYROW",description:"행마다 한 개의 결과를 구합니다.",arity:"axis",example:"A2:B4, LAMBDA(x,SUM(x))"},
+  {id:"xlsx.516",name:"BYCOL",description:"열마다 한 개의 결과를 구합니다.",arity:"axis",example:"A2:B4, LAMBDA(x,MAX(x))"},
+  {id:"xlsx.517",name:"MAKEARRAY",description:"1부터 시작하는 행과 열 번호로 값을 만듭니다.",arity:"make",example:"3, 2, LAMBDA(i,j,i*j)"},
+  {id:"xlsx.518",name:"ISOMITTED",description:"람다의 두 번째 인수를 생략했는지 확인합니다.",arity:"omitted",example:"A2,"},
+  {id:"xlsx.519",name:"LAMBDA",description:"재귀 호출로 팩토리얼 또는 1부터의 합을 구합니다.",arity:"recursion",example:"5, *"},
+  {id:"xlsx.520",name:"LET",description:"안쪽에서 같은 이름을 다시 정의하고 바깥 값을 더합니다.",arity:"shadow",example:"x, A2, x+1, x*2"},
+] as const;
+
 export const arrayFunctions=[
   {id:"xlsx.501",name:"TAKE",description:"지정한 수만큼 행과 열을 가져옵니다.",arity:"slice",example:"A2:B4, 2"},
   {id:"xlsx.502",name:"DROP",description:"지정한 행과 열을 제외한 나머지를 가져옵니다.",arity:"slice",example:"A2:B4, 1"},
@@ -133,7 +146,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -144,6 +157,12 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  map:"같은 크기의 범위 1~8개, LAMBDA(매개변수…, 계산식)",
+  fold:"초깃값, 범위, LAMBDA(누적값, 값, 계산식)",
+  axis:"범위, LAMBDA(이름, 집계 함수(이름))",
+  make:"행 수, 열 수, LAMBDA(행, 열, 계산식)",
+  omitted:"첫 값, 두 번째 값(선택)",recursion:"정수 또는 셀, 연산자(* 또는 +)",
+  shadow:"이름, 바깥 값, 안쪽 값 식, 안쪽 계산식",
   slice:"범위, 행 수, 열 수(선택)",chooseAxis:"범위, 번호 1~32개",
   flatten:"범위, 제외 옵션(0~3), 열 우선 여부(선택)",
   wrap:"한 행 또는 한 열, 줄 길이, 채울 값(선택)",expand:"범위, 행 수, 열 수(선택), 채울 값(선택)",
@@ -260,7 +279,7 @@ function gridPlan(source:string,address:string,rows:number,cols:number,inputs:Re
 
 // Shape parameters must be known before we check the entire write range.
 // Only the source and optional padding references remain live in the sheet.
-type ArrayEntry=typeof arrayFunctions[number];
+type ArrayEntry=typeof arrayFunctions[number]|typeof lambdaFunctions[0];
 type CellKinds=readonly (readonly string[])[];
 function arrayInput(token:string) {
   const ref=token.toUpperCase();
@@ -370,15 +389,18 @@ function arrayPlan(entry:ArrayEntry,args:string[],address:string,kinds?:CellKind
       return byCol?at(i%h,Math.floor(i/h)):at(Math.floor(i/w),i%w);
     };
   } else if (arity==="stack") {
+    const horizontal=name==="HSTACK";
     for (let i=1;i<args.length;i++) {
       const next=arrayInput(args[i]);
       args[i]=next.ref;inputs.push(next);
-      rows+=next.rows;cols=Math.max(cols,next.cols);
+      if (horizontal) {cols+=next.cols;rows=Math.max(rows,next.rows);}
+      else {rows+=next.rows;cols=Math.max(cols,next.cols);}
     }
     value=(r,c)=>{
       for (const part of inputs) {
-        if (r<part.rows) return c<part.cols?at(r,c,part.ref):"NA()";
-        r-=part.rows;
+        if (horizontal?c<part.cols:r<part.rows) return r<part.rows&&c<part.cols?at(r,c,part.ref):"NA()";
+        if (horizontal) c-=part.cols;
+        else r-=part.rows;
       }
       return "NA()";
     };
@@ -408,6 +430,149 @@ function arrayPlan(entry:ArrayEntry,args:string[],address:string,kinds?:CellKind
     "IFERROR(INDEX("+source+","+(r+1)+","+(c+1)+"),"+value(r,c)+")");
 }
 
+// Parse a small scalar language. Only declared parameters, decimal numbers
+// and these scalar functions can reach the callback. Cell references belong
+// in the outer arguments so gridPlan can check all inputs before writing.
+function lambdaName(raw:string) {
+  const name=raw.trim().toLowerCase();
+  if (!/^[a-z]{1,24}$/.test(name)||/^(r|c|true|false)$/.test(name))
+    throw Error("이름은 R과 C를 제외한 영문 이름으로 입력하세요.");
+  return name;
+}
+
+function lambdaBody(raw:string,names:string[]) {
+  const tokens=raw.match(/\d+(?:\.\d+)?|[a-zA-Z]+|<>|<=|>=|\S/g)??[];
+  if (tokens.length>64) throw Error("람다 계산식을 줄이세요.");
+  const functions=new Map([["ABS",1],["INT",1],["ROUND",2],["MOD",2],["IF",3],["MIN",2],["MAX",2]]);
+  let pos=0;
+  const invalid=()=>Error("매개변수, 연산자와 함수의 인수 개수를 확인하세요.");
+  function take(token:string) {
+    if (tokens[pos++]!==token) throw invalid();
+  }
+  function expression(depth:number) {
+    if (depth>8) throw invalid();
+    for (;;) {
+      if (tokens[pos]==="-"||tokens[pos]==="+") pos++;
+      const start=pos,token=tokens[pos++];
+      if (!token) throw invalid();
+      if (token==="(") {
+        expression(depth+1);
+        take(")");
+      } else if (tokens[pos]==="(") {
+        const fn=token.toUpperCase(),count=functions.get(fn);
+        if (!count) throw invalid();
+        tokens[start]=fn;
+        take("(");
+        for (let i=0;i<count;i++) {
+          if (i) take(",");
+          expression(depth+1);
+        }
+        take(")");
+      } else if (names.includes(token.toLowerCase())) tokens[start]=token.toLowerCase();
+      else if (!/^\d+(?:\.\d+)?$/.test(token)||token.replace(".","").length>15) throw invalid();
+      if (!/^(?:[+*/^=<>-]|<>|<=|>=)$/.test(tokens[pos])) return;
+      pos++;
+    }
+  }
+  expression(0);
+  if (pos!==tokens.length) throw invalid();
+  return tokens.join("");
+}
+
+type LambdaEntry=Exclude<typeof lambdaFunctions[number],{arity:"stack"}>;
+function lambdaPlan(entry:LambdaEntry,raw:string,address:string) {
+  const {arity,name}=entry;
+  const inputs:ReturnType<typeof arrayInput>[]=[];
+  const invalid=()=>Error(argumentHelp[arity]+" 순서로 입력하세요.");
+  const scalar=(token:string)=>arrayPadding(token,inputs);
+  const plan=(source:string,rows:number,cols:number,fallback?:(r:number,c:number)=>string)=>
+    gridPlan(source,address,rows,cols,inputs,(r,c)=>{
+      const original=rows===1&&cols===1?source:"INDEX("+source+","+(r+1)+","+(c+1)+")";
+      const saved=fallback?"IFERROR("+original+","+fallback(r,c)+")":original;
+      if (saved.length>8191) throw Error("수식이 너무 깁니다. 범위나 계산식을 줄이세요.");
+      return saved;
+    });
+  if (arity==="omitted"||arity==="recursion"||arity==="shadow") {
+    const parts=splitArguments(raw,arity==="shadow");
+    if (arity==="omitted") {
+      if (parts.length>2||!parts[0]) throw invalid();
+      const second=parts[1]?scalar(parts[1]):"";
+      const source="LET(fn,LAMBDA(x,y,ISOMITTED(y)),fn("+scalar(parts[0])+","+second+"))";
+      return plan(source,1,1,()=>second?"FALSE":"TRUE");
+    }
+    if (arity==="recursion") {
+      if (parts.length!==2||!["*","+"].includes(parts[1])) throw invalid();
+      const n=parts[0].toUpperCase(),product=parts[1]==="*";
+      if (/^\d+$/.test(n)) {
+        if (integerArg(n)>32) throw Error("재귀 입력은 0~32 정수입니다.");
+      } else {point(n);inputs.push(arrayInput(n));}
+      const body="IF(n=0,"+(product?"1":"0")+",n"+parts[1]+"self(self,n-1))";
+      // Guard the argument, not the lambda definition. With a conditional
+      // definition the engine can retain #N/A after an invalid cell is fixed.
+      const valid="IFERROR(AND(ISNUMBER("+n+"),"+n+">=0,"+n+"<=32,INT("+n+")="+n+"),FALSE)";
+      const bounded="IF("+valid+","+n+",NA())";
+      const source="LET(fn,LAMBDA(self,n,"+body+"),fn(fn,"+bounded+"))";
+      return plan(source,1,1,()=>"IF("+valid+","+(product?"FACT("+n+")":n+"*("+n+"+1)/2")+",NA())");
+    }
+    if (parts.length!==4) throw invalid();
+    const x=lambdaName(parts[0]),outer=scalar(parts[1]);
+    const inner=lambdaBody(parts[2],[x]),body=lambdaBody(parts[3],[x]);
+    return plan("LET("+x+","+outer+",LET("+x+","+inner+","+body+")+"+x+")",1,1);
+  }
+
+  const match=/^([^()]+),\s*LAMBDA\s*\((.*)\)$/i.exec(raw.trim());
+  if (!match) throw invalid();
+  const args=splitArguments(match[1]),params=match[2].split(",");
+  const count=arity==="map"?args.length:arity==="axis"?1:2;
+  if (args.length>8||params.length<=count) throw invalid();
+  const names=params.splice(0,count).map(lambdaName);
+  if (new Set(names).size!==count) throw Error("람다 매개변수 이름은 서로 달라야 합니다.");
+  const expression=params.join(",").trim();
+  let body:string;
+  if (arity==="axis") {
+    const agg=/^(SUM|MAX|MIN|AVERAGE|COUNT|COUNTA|PRODUCT|SUMSQ)\s*\(\s*([a-z]+)\s*\)$/i.exec(expression);
+    if (!agg||agg[2].toLowerCase()!==names[0]) throw invalid();
+    body=agg[1].toUpperCase()+"("+names[0]+")";
+  } else body=lambdaBody(expression,names);
+  const source=()=>name+"("+args.join(",")+",LAMBDA("+names.join(",")+","+body+"))";
+  const bind=(...values:string[])=>"LET("+names.map((key,i)=>key+","+values[i]).join(",")+","+body+")";
+  if (arity==="make") {
+    if (args.length!==2) throw invalid();
+    const [rows,cols]=args.map(integerArg);
+    if (rows<1||cols<1) throw Error("행과 열은 1 이상이어야 합니다.");
+    return plan(source(),rows,cols,(r,c)=>bind(String(r+1),String(c+1)));
+  }
+  if ((arity==="fold"&&args.length!==2)||(arity==="axis"&&args.length!==1)) throw invalid();
+  const ranges=args.slice(arity==="fold"?1:0).map(arrayInput);
+  inputs.push(...ranges);
+  ranges.forEach((range,i)=>{args[arity==="fold"?i+1:i]=range.ref;});
+  const first=ranges[0],{rows,cols}=first;
+  const at=(ref:string,r:number,c:number)=>"INDEX("+ref+","+(r+1)+","+(c+1)+")";
+  if (arity==="map") {
+    if (ranges.some(a=>a.rows!==rows||a.cols!==cols)) throw Error("MAP 입력 범위의 크기가 같아야 합니다.");
+    return plan(source(),rows,cols,(r,c)=>bind(...ranges.map(a=>at(a.ref,r,c))));
+  }
+  if (arity==="axis") {
+    const vertical=name==="BYROW";
+    return plan(source(),vertical?rows:1,vertical?1:cols,(r,c)=>
+      body.slice(0,body.indexOf("(")+1)+(vertical?first.row(r):first.col(c))+")");
+  }
+  args[0]=scalar(args[0]);
+  if (rows*cols>64) throw Error("누적 계산은 64셀까지 지원합니다.");
+  // Bind each intermediate result once. This avoids exponential expansion
+  // when the callback uses the accumulator more than once.
+  const steps:string[]=[];
+  for (let i=0;i<rows*cols;i++) {
+    const value=at(first.ref,Math.floor(i/cols),i%cols);
+    steps.push("_step"+(i+1)+","+bind(i?"_step"+i:args[0],value));
+  }
+  const reduce=name==="REDUCE";
+  return plan(source(),reduce?1:rows,reduce?1:cols,(r,c)=>{
+    const end=reduce?steps.length:r*cols+c+1;
+    return "LET("+steps.slice(0,end).join(",")+",_step"+end+")";
+  });
+}
+
 function scalarPlan(formula:string,address:string) {
   return {formula,range:address,formulas:[[formula]]};
 }
@@ -427,6 +592,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     if (formula.length>8191) throw Error("수식이 너무 깁니다.");
     return scalarPlan(formula,address);
   }
+  if (arity==="map"||arity==="fold"||arity==="axis"||arity==="make"||arity==="omitted"||arity==="recursion"||arity==="shadow")
+    return lambdaPlan(entry,raw,address);
   const parts=splitArguments(raw);
   if (arity==="slice"||arity==="chooseAxis"||arity==="flatten"||arity==="wrap"||arity==="expand"||arity==="stack")
     return arrayPlan(entry,parts,address,kinds);
@@ -510,18 +677,21 @@ function phoneticFormula(ref:string,cells:Phonetics) {
 }
 
 // Excel doubles a quote inside a string. A separator can itself be a comma.
-function splitArguments(raw:string) {
+function splitArguments(raw:string,nested=false) {
   const parts:string[]=[];
-  let start=0,quoted=false;
+  let start=0,quoted=false,depth=0;
   for (let i=0;i<raw.length;i++) {
     if (raw[i]==='"') {
       if (quoted&&raw[i+1]==='"') i++;
       else quoted=!quoted;
-    } else if (!quoted&&raw[i]===",") {
+    } else if (nested&&!quoted&&raw[i]==="(") depth++;
+    else if (nested&&!quoted&&raw[i]===")") depth--;
+    else if (!quoted&&!depth&&raw[i]===",") {
       parts.push(raw.slice(start,i).trim());
       start=i+1;
     }
   }
+  if (depth) throw Error("괄호를 확인하세요.");
   if (quoted) throw Error("문자열의 큰따옴표를 닫으세요.");
   parts.push(raw.slice(start).trim());
   return parts;

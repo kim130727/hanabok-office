@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 520,
-      "adapter": 1160,
+      "adapter": 1170,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1240,
+      "unknown": 1230,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1030,
+      "roundtrip-tested": 1040,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1240,
+      "proposed": 1230,
       "specified": 10
     }
   },
@@ -5909,19 +5909,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "고급 람다 배열 10종. HSTACK과 콜백의 차원, 매개변수, 누적 순서 및 생략과 이름 가림을 검사한다. Excel 16.0.20729는 LET만 원식으로 계산했고 나머지 9종은 호환 수식으로 비교했다. 재귀는 0~32의 팩토리얼과 합으로 제한한다."
       },
       "featureCount": 10,
       "featureIds": [

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 888,
-  "implementationRate": 55.7,
+  "contractCount": 898,
+  "implementationRate": 56,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1670,
-    "roundtripTested": 1030,
+    "implemented": 1680,
+    "roundtripTested": 1040,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 520,
-    "adapter": 1160,
+    "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1240,
+    "unknown": 1230,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1030,
+    "roundtrip-tested": 1040,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1240,
+    "proposed": 1230,
     "specified": 10
   },
   "contracts": [
@@ -7145,6 +7145,86 @@
       "title": "VSTACK",
       "priority": "P2",
       "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-511",
+      "title": "HSTACK",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-512",
+      "title": "MAP",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-513",
+      "title": "REDUCE",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-514",
+      "title": "SCAN",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-515",
+      "title": "BYROW",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-516",
+      "title": "BYCOL",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-517",
+      "title": "MAKEARRAY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-518",
+      "title": "ISOMITTED",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-519",
+      "title": "LAMBDA 재귀",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-520",
+      "title": "LET 이름 가림",
+      "priority": "P2",
+      "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false
     }

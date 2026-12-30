@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-511~520 고급 람다 배열)
+
+- **개발** — 수식 탭의 [람다](../docs/하나복오피스_XLSX_고급_람다_배열.md)에 HSTACK, MAP, REDUCE, SCAN, BYROW, BYCOL, MAKEARRAY, ISOMITTED, LAMBDA 재귀와 LET 이름 가림을 연결했다. 입력 차원과 매개변수의 개수·중복, 본문의 연산자와 허용 함수를 검사한다. 결과가 기존 내용 또는 원본과 겹치면 입력을 중단한다. 첫 셀은 확인 후 바꿀 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서는 중첩 LET 원식이 계산되고 다른 9종은 #NAME?를 반환했다. 예제 55개의 결과 145개를 Excel 호환 계산과 Rust·WASM 저장 전후에 대조했다. WASM에서 LET으로 정의한 람다 호출은 #NAME?가 발생해 생략 판별과 재귀에 호환 계산식을 함께 넣었다. 재귀 참조값을 33에서 5로 수정해도 오류가 남던 문제를 고치고 팩토리얼 120과 누적 합 15로 다시 계산되는지 확인했다.
+- **검증** — 타입 검사, npm test 대상 397건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 898건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,680/3,000개(56%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 28건 통과. 키보드와 360px 폭, MAP 크기 오류 차단, SCAN 계산, 기존 셀 보호, 중첩 LET 및 서식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-lambda.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-lambda-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-lambda.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-lambda-narrow.png)
+- **제한과 미확인** — 결과 크기는 입력 시 고정된다. 누적 계산은 64셀까지, 재귀는 0~32 정수의 팩토리얼과 누적 합으로 제한한다. 최신 Excel의 원식 및 자동 확장 동작과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-521~530 정보 검사 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-501~510 동적 배열 형상)
 
 - **개발** — 수식 탭의 [배열](../docs/하나복오피스_XLSX_동적_배열_함수.md)에 TAKE, DROP, CHOOSECOLS, CHOOSEROWS, TOROW, TOCOL, WRAPROWS, WRAPCOLS, EXPAND, VSTACK을 연결했다. 입력 전 결과 범위와 첫 수식을 보여 주고 원본과 겹치거나 기존 내용을 덮는 입력을 차단한다. 첫 셀은 확인 후 교체할 수 있다.

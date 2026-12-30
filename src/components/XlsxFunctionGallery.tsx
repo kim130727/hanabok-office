@@ -2,12 +2,12 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
-  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions}];
+  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -45,6 +45,17 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.arity==="flatten") inputHint="0 전체 · 1 빈 셀 제외 · 2 오류 제외 · 3 둘 다 제외 · TRUE는 열 우선";
     if (entry.arity==="wrap"||entry.arity==="expand") inputHint='채울 값을 생략하면 #N/A를 표시합니다. 문자열은 큰따옴표로 묶으세요.';
     if (entry.arity==="stack") inputHint="범위를 쉼표로 구분하세요. 열 수가 다르면 부족한 자리를 #N/A로 채웁니다.";
+  }
+  const isLambda=group.items===lambdaFunctions;
+  const lambdaGrid=isLambda&&!["REDUCE","LAMBDA","ISOMITTED","LET"].includes(entry.name);
+  if (isLambda) {
+    inputHint="영문 이름과 사칙연산, IF, ABS, INT, ROUND, MOD, MIN, MAX를 사용하세요.";
+    if (entry.arity==="stack") inputHint="범위의 높이가 다르면 부족한 자리를 #N/A로 채웁니다.";
+    if (entry.arity==="fold") inputHint="최대 64셀 · 첫 매개변수는 누적값, 두 번째는 현재 값입니다.";
+    if (entry.arity==="axis") inputHint="SUM, MAX, MIN, AVERAGE, COUNT, COUNTA, PRODUCT, SUMSQ 중 하나를 사용하세요.";
+    if (entry.arity==="omitted") inputHint='두 번째 자리를 비우면 TRUE입니다. 0, "" 또는 빈 셀 주소는 FALSE입니다.';
+    if (entry.arity==="recursion") inputHint="0~32 정수 · *는 팩토리얼, +는 1부터의 합입니다.";
+    if (entry.arity==="shadow") inputHint="안쪽 값 식은 바깥 이름을, 안쪽 계산식은 새 이름을 사용합니다.";
   }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
@@ -120,7 +131,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
-          {isArray&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
+          {(isArray||lambdaGrid)&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
           {entry.arity==="address"&&<p className="text-xs">행 1~1,048,576 · 열 1~16,384 · 기본값은 절대 주소와 A1 방식입니다.</p>}
           {entry.arity==="sheets"&&<p className="text-xs">숨겨진 시트도 셉니다.</p>}
           {group.items===calendarFunctions&&<div className="space-y-1 text-xs text-slate-600">
@@ -146,12 +157,12 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
           </label>
           <p className="text-xs leading-5 text-slate-500">{inputHint}</p></>}
         </div>
-        {!!formula&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
+        {!!formula&&!isLambda&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {(range!==address||(isArray||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
-          <p>결과 범위 <strong>{range}</strong> · 셀마다 수식을 넣습니다.</p>
-          {(isArray||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
-          <p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>
+        {(range!==address||(isArray||isLambda||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
+          <p>결과 범위 <strong>{range}</strong>{range!==address&&" · 셀마다 수식을 넣습니다."}</p>
+          {(isArray||isLambda||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
+          {range!==address&&<p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>}
         </div>}
         {dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">
           <input type="checkbox" checked={replace} disabled={busy} onChange={e=>confirm(e.target.checked)}/>

@@ -1,12 +1,13 @@
-param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy","calendar","reference","array")][string]$Group)
+param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy","calendar","reference","array","lambda")][string]$Group)
 $ErrorActionPreference="Stop"
 # Use only the synthetic local workbook created immediately below.
 if ((Resolve-Path "$PSScriptRoot/../..").Path -ne $PWD.Path) {throw "Run from the project root"}
 node "verification/office-oracle/xlsx-$Group-cases.mjs"
 if ($LASTEXITCODE) {throw "Fixture creation failed"}
-$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471;calendar=481;reference=491;array=501}[$Group]
+$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471;calendar=481;reference=491;array=501;lambda=511}[$Group]
 $prefix=Join-Path $PWD "node_modules\.cache\hanabok-xlsx-$id"
-$baseline=(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases
+$baseline=if ($Group -eq "lambda") {Get-Content "$prefix-expected.json" -Raw -Encoding utf8 | ConvertFrom-Json}
+else {(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases}
 $differences=0
 $cases=Get-Content "$prefix.json" -Raw -Encoding utf8 | ConvertFrom-Json
 if ($baseline.Count -ne $cases.Count) {throw "Incomplete fixture"}
@@ -30,7 +31,9 @@ try {
   $v=$cell.Value2
   if ($v -is [int]) {$v=$cell.Text}
   $original=$cases[$i].original
-  if ($cell.Formula.Replace("_xlfn.","") -cne ('='+$original)) {throw "Unexpected formula $original"}
+  # Excel may display implicit intersection on unknown lambda functions and parameters.
+  $actualFormula=if ($Group -eq "lambda") {$cell.Formula2.Replace("@_xlpm.","").Replace("_xlpm.","").Replace("@_xlfn.","_xlfn.").Replace("@LET(","LET(")} else {$cell.Formula}
+  if ($actualFormula.Replace("_xlfn.","") -cne ('='+$original)) {throw "Unexpected formula $original got $actualFormula"}
   [void][Runtime.InteropServices.Marshal]::ReleaseComObject($cell)
   $cell=$sheet.Range('G'+($i+1))
   $gallery=$cell.Value2

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 888건
-- **기능 구현률 (참고 지표)**: 55.7% (1670 / 3000)
+- **상세 계약(Contract) 작성 수**: 898건
+- **기능 구현률 (참고 지표)**: 56% (1680 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1240 | 41.3% |
-| `adapter` | 1160 | 38.7% |
+| `unknown` | 1230 | 41.0% |
+| `adapter` | 1170 | 39.0% |
 | `native` | 520 | 17.3% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1240 | 41.3% |
-| `roundtrip-tested` | 1030 | 34.3% |
+| `proposed` | 1230 | 41.0% |
+| `roundtrip-tested` | 1040 | 34.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -930,3 +930,13 @@
 | `XLSX-508` | WRAPCOLS | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-509` | EXPAND | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-510` | VSTACK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-511` | HSTACK | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-512` | MAP | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-513` | REDUCE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-514` | SCAN | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-515` | BYROW | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-516` | BYCOL | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-517` | MAKEARRAY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-518` | ISOMITTED | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-519` | LAMBDA 재귀 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-520` | LET 이름 가림 | P2 | `adapter` | `roundtrip-tested` | No |
