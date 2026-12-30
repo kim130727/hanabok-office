@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-591~600 상관 및 회귀 함수)
+
+- **개발** — 수식 탭의 [상관·회귀](../docs/하나복오피스_XLSX_상관_및_회귀_함수.md)에 CONFIDENCE.T, CORREL, PEARSON, COVARIANCE.P, COVARIANCE.S, RSQ, SLOPE, INTERCEPT, STEYX, FORECAST.LINEAR를 연결했다. 유의수준 백분율과 표본 크기, 모집단과 표본 공분산의 차이, 관측 y와 x의 입력 순서를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 1,388건을 재계산하고 Rust·WASM 저장 전후 결과와 대조했다. 숫자 쌍이 부족하거나 범위 크기가 다른 경우와 빈 셀, 텍스트, 음의 상관관계 및 표준오차를 확인했다. 관측값과 예측할 x값을 바꾸면 원식으로 재계산된다.
+- **검증** — 타입 검사, npm test 대상 437건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 978건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,760/3,000개(58.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 44건 통과. 키보드와 360px 폭, 순환 참조 차단, 선형 예측과 모집단 및 표본 공분산의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-regression.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-regression-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-regression.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-regression-narrow.png)
+- **제한과 미확인** — 각 관측 범위는 최대 4,096셀이다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-601~610 예측 및 시계열.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-581~590 검정 및 t분포)
 
 - **개발** — 수식 탭의 [검정·t분포](../docs/하나복오피스_XLSX_검정_및_t분포.md)에 F.INV.RT, F.TEST, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T, T.TEST, Z.TEST, CONFIDENCE.NORM을 연결했다. 단측과 양측, 대응표본과 독립표본 검정, 모집단 표준편차 생략과 백분율 입력을 구분한다.

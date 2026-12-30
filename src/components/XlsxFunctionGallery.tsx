@@ -2,7 +2,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -10,7 +10,7 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
   {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
-  {title:"검정·t분포",items:inferenceFunctions}];
+  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -125,6 +125,18 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "T.TEST": inputHint="꼬리 수는 1 단측 · 2 양측입니다. 유형은 1 대응표본 · 2 등분산 · 3 이분산입니다."; break;
       case "Z.TEST": inputHint="모집단 표준편차를 생략하면 표본 표준편차로 계산합니다."; break;
       case "CONFIDENCE.NORM": inputHint="95% 신뢰구간에는 유의수준 5%를 입력합니다. 평균에 결과를 더하고 빼면 양 끝값이 됩니다."; break;
+    }
+  }
+  if (entry.arity==="regression") {
+    switch (entry.name) {
+      case "CONFIDENCE.T": inputHint="95% 신뢰구간에는 유의수준 5%를 입력하세요. 표본 크기는 2 이상입니다."; break;
+      case "CORREL": case "PEARSON": inputHint="두 범위의 셀 수를 맞추세요. 양쪽 모두 숫자인 쌍만 사용합니다."; break;
+      case "COVARIANCE.P": inputHint="모집단 전체를 입력하세요. 숫자 쌍의 개수로 나눕니다."; break;
+      case "COVARIANCE.S": inputHint="숫자 쌍이 두 개 이상 필요합니다. 쌍의 개수에서 1을 뺀 값으로 나눕니다."; break;
+      case "RSQ": inputHint="결정계수는 0과 1 사이입니다. 두 범위의 셀 수를 맞추세요."; break;
+      case "SLOPE": case "INTERCEPT": inputHint="y값을 먼저, x값을 나중에 입력하세요. 서로 다른 x값이 두 개 이상 필요합니다."; break;
+      case "STEYX": inputHint="y값을 먼저 입력하세요. 숫자 쌍이 세 개 이상 필요합니다."; break;
+      case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
     }
   }
   const address=dest.target.range.a1;

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 968,
-  "implementationRate": 58.3,
+  "contractCount": 978,
+  "implementationRate": 58.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1750,
-    "roundtripTested": 1110,
+    "implemented": 1760,
+    "roundtripTested": 1120,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 590,
+    "native": 600,
     "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1160,
+    "unknown": 1150,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1110,
+    "roundtrip-tested": 1120,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1160,
+    "proposed": 1150,
     "specified": 10
   },
   "contracts": [
@@ -7783,6 +7783,86 @@
     {
       "id": "XLSX-590",
       "title": "CONFIDENCE.NORM",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-591",
+      "title": "CONFIDENCE.T",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-592",
+      "title": "CORREL",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-593",
+      "title": "PEARSON",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-594",
+      "title": "COVARIANCE.P",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-595",
+      "title": "COVARIANCE.S",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-596",
+      "title": "RSQ",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-597",
+      "title": "SLOPE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-598",
+      "title": "INTERCEPT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-599",
+      "title": "STEYX",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-600",
+      "title": "FORECAST.LINEAR",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

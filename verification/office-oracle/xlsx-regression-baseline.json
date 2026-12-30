@@ -1,0 +1,5559 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel 16.0.20729 원식 실측. 신뢰구간 반폭, 상관·공분산, 단순선형회귀와 예측값, 누락된 관측 쌍, 표본 크기 및 오류를 비교한다.",
+  "cases": [
+    {
+      "formula": "CONFIDENCE.T(-1,2,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(-1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(-1,2,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(-1,3,5.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0,2,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0,2,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0,3,5.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1%,2,10)",
+      "excel": 2.0553764664795975
+    },
+    {
+      "formula": "CONFIDENCE.T(1%,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1%,2,2)",
+      "excel": 90.02422668900665
+    },
+    {
+      "formula": "CONFIDENCE.T(1%,3,5.9)",
+      "excel": 6.17704146431804
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,10)",
+      "excel": 1.4307138119413296
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,2)",
+      "excel": 17.969287064187522
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,3,5.9)",
+      "excel": 3.7249919946112926
+    },
+    {
+      "formula": "CONFIDENCE.T(10%,2,10)",
+      "excel": 1.1593624151009125
+    },
+    {
+      "formula": "CONFIDENCE.T(10%,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(10%,2,2)",
+      "excel": 8.928993021507118
+    },
+    {
+      "formula": "CONFIDENCE.T(10%,3,5.9)",
+      "excel": 2.8601725991045153
+    },
+    {
+      "formula": "CONFIDENCE.T(0.25,2,10)",
+      "excel": 0.7777047466605574
+    },
+    {
+      "formula": "CONFIDENCE.T(0.25,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0.25,2,2)",
+      "excel": 3.4142135623730945
+    },
+    {
+      "formula": "CONFIDENCE.T(0.25,3,5.9)",
+      "excel": 1.8036985937417245
+    },
+    {
+      "formula": "CONFIDENCE.T(0.5,2,10)",
+      "excel": 0.4444405091954561
+    },
+    {
+      "formula": "CONFIDENCE.T(0.5,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0.5,2,2)",
+      "excel": 1.414213562373095
+    },
+    {
+      "formula": "CONFIDENCE.T(0.5,3,5.9)",
+      "excel": 0.9937494184871031
+    },
+    {
+      "formula": "CONFIDENCE.T(0.95,2,10)",
+      "excel": 0.040778702587520754
+    },
+    {
+      "formula": "CONFIDENCE.T(0.95,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(0.95,2,2)",
+      "excel": 0.11130102117328666
+    },
+    {
+      "formula": "CONFIDENCE.T(0.95,3,5.9)",
+      "excel": 0.08952567011227633
+    },
+    {
+      "formula": "CONFIDENCE.T(1,2,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1,2,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1,3,5.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1.1,2,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1.1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1.1,2,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(1.1,3,5.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C2,2,10)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C2,1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C2,2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C2,3,5.9)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C3,2,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C3,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C3,2,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(C3,3,5.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(D3,2,10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(D3,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(D3,2,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(D3,3,5.9)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(E1,2,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(E1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(E1,2,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(E1,3,5.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(\"0.05\",2,10)",
+      "excel": 1.4307138119413296
+    },
+    {
+      "formula": "CONFIDENCE.T(\"0.05\",1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(\"0.05\",2,2)",
+      "excel": 17.969287064187522
+    },
+    {
+      "formula": "CONFIDENCE.T(\"0.05\",3,5.9)",
+      "excel": 3.7249919946112926
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,-1,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,0,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,0.5,10)",
+      "excel": 0.3576784529853324
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,1,10)",
+      "excel": 0.7153569059706648
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,1.9,10)",
+      "excel": 1.359178121344263
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,1.9)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2.9,10)",
+      "excel": 2.0745350273149277
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,2.9)",
+      "excel": 17.969287064187522
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,5,10)",
+      "excel": 3.576784529853324
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,5)",
+      "excel": 2.483327996407528
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,10,10)",
+      "excel": 7.153569059706648
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,30,10)",
+      "excel": 21.460707179119947
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,30)",
+      "excel": 0.7468122735162004
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,100,10)",
+      "excel": 71.53569059706648
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,100)",
+      "excel": 0.39684339031728333
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,B1,10)",
+      "excel": 0.7153569059706648
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,C2,10)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,C3,10)",
+      "excel": 0.7153569059706648
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,D3,10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,E1,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,\"3\",10)",
+      "excel": 2.146070717911994
+    },
+    {
+      "formula": "CONFIDENCE.T(5%,2,\"3\")",
+      "excel": 4.968275423500662
+    },
+    {
+      "formula": "CORREL(A1:A3,B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "CORREL(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,B5:B10)",
+      "excel": 0.798023875121013
+    },
+    {
+      "formula": "CORREL(A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A5:A10,D5:E7)",
+      "excel": 0.06464956738809234
+    },
+    {
+      "formula": "CORREL(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,B5:B10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C5:C10,D5:E7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,B5:B10)",
+      "excel": 0.7718110569901858
+    },
+    {
+      "formula": "CORREL(A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A5:B7,D5:E7)",
+      "excel": 0.2605250528594531
+    },
+    {
+      "formula": "CORREL(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(A11:A15,D11:D15)",
+      "excel": 1
+    },
+    {
+      "formula": "CORREL(A11:A15,E11:E15)",
+      "excel": 0.9999999999999998
+    },
+    {
+      "formula": "CORREL(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(B11:B15,D11:D15)",
+      "excel": 0.9999999999999999
+    },
+    {
+      "formula": "CORREL(B11:B15,E11:E15)",
+      "excel": 1
+    },
+    {
+      "formula": "CORREL(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CORREL(C11:C15,D11:D15)",
+      "excel": 1.0000000000000002
+    },
+    {
+      "formula": "CORREL(C11:C15,E11:E15)",
+      "excel": 0.9999999999999998
+    },
+    {
+      "formula": "CORREL(B5:B10,A5:A10)",
+      "excel": 0.798023875121013
+    },
+    {
+      "formula": "CORREL(D5:D10,E5:E10)",
+      "excel": -1
+    },
+    {
+      "formula": "CORREL(E5:E10,D5:D10)",
+      "excel": -1
+    },
+    {
+      "formula": "CORREL(D5:D10,D5:D10)",
+      "excel": 1
+    },
+    {
+      "formula": "CORREL(A5:A6,B5:B6)",
+      "excel": -1
+    },
+    {
+      "formula": "CORREL(A5:A7,B5:B7)",
+      "excel": 0.7857142857142857
+    },
+    {
+      "formula": "CORREL(A5:A8,B5:B8)",
+      "excel": 0.2503130871608794
+    },
+    {
+      "formula": "CORREL(A11:A15,B11:B15)",
+      "excel": 0.9999999999999999
+    },
+    {
+      "formula": "CORREL(B11:B15,C11:C15)",
+      "excel": 1
+    },
+    {
+      "formula": "CORREL(A5:B7,A5:C6)",
+      "excel": 0.4871987657646901
+    },
+    {
+      "formula": "CORREL(A5:A7,A1:C1)",
+      "excel": 0.18898223650461357
+    },
+    {
+      "formula": "CORREL(C5:C7,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CORREL(A1:C3,A1:C3)",
+      "excel": 1.0000000000000002
+    },
+    {
+      "formula": "CORREL(A1:B3,D5:D10)",
+      "excel": 0.37796447300922725
+    },
+    {
+      "formula": "CORREL(A1:B2,A5:A8)",
+      "excel": 0
+    },
+    {
+      "formula": "CORREL(A1:D1,A5:A8)",
+      "excel": -0.4364357804719848
+    },
+    {
+      "formula": "PEARSON(A1:A3,B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "PEARSON(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,B5:B10)",
+      "excel": 0.798023875121013
+    },
+    {
+      "formula": "PEARSON(A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A5:A10,D5:E7)",
+      "excel": 0.06464956738809234
+    },
+    {
+      "formula": "PEARSON(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,B5:B10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C5:C10,D5:E7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,B5:B10)",
+      "excel": 0.7718110569901858
+    },
+    {
+      "formula": "PEARSON(A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A5:B7,D5:E7)",
+      "excel": 0.2605250528594531
+    },
+    {
+      "formula": "PEARSON(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(A11:A15,D11:D15)",
+      "excel": 1
+    },
+    {
+      "formula": "PEARSON(A11:A15,E11:E15)",
+      "excel": 0.9999999999999998
+    },
+    {
+      "formula": "PEARSON(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(B11:B15,D11:D15)",
+      "excel": 0.9999999999999999
+    },
+    {
+      "formula": "PEARSON(B11:B15,E11:E15)",
+      "excel": 1
+    },
+    {
+      "formula": "PEARSON(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PEARSON(C11:C15,D11:D15)",
+      "excel": 1.0000000000000002
+    },
+    {
+      "formula": "PEARSON(C11:C15,E11:E15)",
+      "excel": 0.9999999999999998
+    },
+    {
+      "formula": "PEARSON(B5:B10,A5:A10)",
+      "excel": 0.798023875121013
+    },
+    {
+      "formula": "PEARSON(D5:D10,E5:E10)",
+      "excel": -1
+    },
+    {
+      "formula": "PEARSON(E5:E10,D5:D10)",
+      "excel": -1
+    },
+    {
+      "formula": "PEARSON(D5:D10,D5:D10)",
+      "excel": 1
+    },
+    {
+      "formula": "PEARSON(A5:A6,B5:B6)",
+      "excel": -1
+    },
+    {
+      "formula": "PEARSON(A5:A7,B5:B7)",
+      "excel": 0.7857142857142857
+    },
+    {
+      "formula": "PEARSON(A5:A8,B5:B8)",
+      "excel": 0.2503130871608794
+    },
+    {
+      "formula": "PEARSON(A11:A15,B11:B15)",
+      "excel": 0.9999999999999999
+    },
+    {
+      "formula": "PEARSON(B11:B15,C11:C15)",
+      "excel": 1
+    },
+    {
+      "formula": "PEARSON(A5:B7,A5:C6)",
+      "excel": 0.4871987657646901
+    },
+    {
+      "formula": "PEARSON(A5:A7,A1:C1)",
+      "excel": 0.18898223650461357
+    },
+    {
+      "formula": "PEARSON(C5:C7,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PEARSON(A1:C3,A1:C3)",
+      "excel": 1.0000000000000002
+    },
+    {
+      "formula": "PEARSON(A1:B3,D5:D10)",
+      "excel": 0.37796447300922725
+    },
+    {
+      "formula": "PEARSON(A1:B2,A5:A8)",
+      "excel": 0
+    },
+    {
+      "formula": "PEARSON(A1:D1,A5:A8)",
+      "excel": -0.4364357804719848
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,B1:B3)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,C1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,B1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,C1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,B1)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,B5:B10)",
+      "excel": 6.111111111111112
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,C5:C10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,D5:E7)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,B5:B10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,C5:C10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,D5:E7)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,B5:B10)",
+      "excel": 2.444444444444444
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,C5:C10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,D5:E7)",
+      "excel": 0.8333333333333334
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,D11:D15)",
+      "excel": 2.1875
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,E11:E15)",
+      "excel": 5
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,D11:D15)",
+      "excel": 6.5625
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,E11:E15)",
+      "excel": 17.333333333333332
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,D11:D15)",
+      "excel": 2.8888888888888893
+    },
+    {
+      "formula": "COVARIANCE.P(C11:C15,E11:E15)",
+      "excel": 5
+    },
+    {
+      "formula": "COVARIANCE.P(B5:B10,A5:A10)",
+      "excel": 6.111111111111112
+    },
+    {
+      "formula": "COVARIANCE.P(D5:D10,E5:E10)",
+      "excel": -5.833333333333333
+    },
+    {
+      "formula": "COVARIANCE.P(E5:E10,D5:D10)",
+      "excel": -5.833333333333333
+    },
+    {
+      "formula": "COVARIANCE.P(D5:D10,D5:D10)",
+      "excel": 2.9166666666666665
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A6,B5:B6)",
+      "excel": -0.25
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A7,B5:B7)",
+      "excel": 1.222222222222222
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A8,B5:B8)",
+      "excel": 0.625
+    },
+    {
+      "formula": "COVARIANCE.P(A11:A15,B11:B15)",
+      "excel": 6.5625
+    },
+    {
+      "formula": "COVARIANCE.P(B11:B15,C11:C15)",
+      "excel": 8.666666666666666
+    },
+    {
+      "formula": "COVARIANCE.P(A5:B7,A5:C6)",
+      "excel": 1
+    },
+    {
+      "formula": "COVARIANCE.P(A5:A7,A1:C1)",
+      "excel": 0.22222222222222218
+    },
+    {
+      "formula": "COVARIANCE.P(C5:C7,A1:A3)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(B1:B3,C5:C7)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(A1:C3,A1:C3)",
+      "excel": 1.4285714285714286
+    },
+    {
+      "formula": "COVARIANCE.P(A1:B3,D5:D10)",
+      "excel": 0.8333333333333334
+    },
+    {
+      "formula": "COVARIANCE.P(A1:B2,A5:A8)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.P(A1:D1,A5:A8)",
+      "excel": -1
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,B5:B10)",
+      "excel": 7.333333333333334
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,C5:C10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,D5:E7)",
+      "excel": 0.6000000000000002
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,B5:B10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,C5:C10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,D5:E7)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,B5:B10)",
+      "excel": 2.933333333333333
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,C5:C10)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,D5:E7)",
+      "excel": 1
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,D11:D15)",
+      "excel": 2.9166666666666665
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,E11:E15)",
+      "excel": 6.666666666666667
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,D11:D15)",
+      "excel": 8.75
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,E11:E15)",
+      "excel": 26
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,D11:D15)",
+      "excel": 4.333333333333334
+    },
+    {
+      "formula": "COVARIANCE.S(C11:C15,E11:E15)",
+      "excel": 6.666666666666667
+    },
+    {
+      "formula": "COVARIANCE.S(B5:B10,A5:A10)",
+      "excel": 7.333333333333334
+    },
+    {
+      "formula": "COVARIANCE.S(D5:D10,E5:E10)",
+      "excel": -7
+    },
+    {
+      "formula": "COVARIANCE.S(E5:E10,D5:D10)",
+      "excel": -7
+    },
+    {
+      "formula": "COVARIANCE.S(D5:D10,D5:D10)",
+      "excel": 3.5
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A6,B5:B6)",
+      "excel": -0.5
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A7,B5:B7)",
+      "excel": 1.8333333333333333
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A8,B5:B8)",
+      "excel": 0.8333333333333334
+    },
+    {
+      "formula": "COVARIANCE.S(A11:A15,B11:B15)",
+      "excel": 8.75
+    },
+    {
+      "formula": "COVARIANCE.S(B11:B15,C11:C15)",
+      "excel": 13
+    },
+    {
+      "formula": "COVARIANCE.S(A5:B7,A5:C6)",
+      "excel": 1.2
+    },
+    {
+      "formula": "COVARIANCE.S(A5:A7,A1:C1)",
+      "excel": 0.33333333333333326
+    },
+    {
+      "formula": "COVARIANCE.S(C5:C7,A1:A3)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(B1:B3,C5:C7)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(A1:C3,A1:C3)",
+      "excel": 1.6666666666666667
+    },
+    {
+      "formula": "COVARIANCE.S(A1:B3,D5:D10)",
+      "excel": 1
+    },
+    {
+      "formula": "COVARIANCE.S(A1:B2,A5:A8)",
+      "excel": 0
+    },
+    {
+      "formula": "COVARIANCE.S(A1:D1,A5:A8)",
+      "excel": -1.3333333333333333
+    },
+    {
+      "formula": "RSQ(A1:A3,B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,B5:B10)",
+      "excel": 0.636842105263158
+    },
+    {
+      "formula": "RSQ(A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A5:A10,D5:E7)",
+      "excel": 0.004179566563467495
+    },
+    {
+      "formula": "RSQ(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,B5:B10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C5:C10,D5:E7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,B5:B10)",
+      "excel": 0.5956923076923077
+    },
+    {
+      "formula": "RSQ(A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A5:B7,D5:E7)",
+      "excel": 0.06787330316742081
+    },
+    {
+      "formula": "RSQ(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(A11:A15,D11:D15)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(A11:A15,E11:E15)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(B11:B15,D11:D15)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(B11:B15,E11:E15)",
+      "excel": 0.9999999999999998
+    },
+    {
+      "formula": "RSQ(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RSQ(C11:C15,D11:D15)",
+      "excel": 0.9999999999999996
+    },
+    {
+      "formula": "RSQ(C11:C15,E11:E15)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(B5:B10,A5:A10)",
+      "excel": 0.636842105263158
+    },
+    {
+      "formula": "RSQ(D5:D10,E5:E10)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(E5:E10,D5:D10)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(D5:D10,D5:D10)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(A5:A6,B5:B6)",
+      "excel": 0.9999999999999996
+    },
+    {
+      "formula": "RSQ(A5:A7,B5:B7)",
+      "excel": 0.6173469387755104
+    },
+    {
+      "formula": "RSQ(A5:A8,B5:B8)",
+      "excel": 0.06265664160401001
+    },
+    {
+      "formula": "RSQ(A11:A15,B11:B15)",
+      "excel": 1
+    },
+    {
+      "formula": "RSQ(B11:B15,C11:C15)",
+      "excel": 0.9999999999999998
+    },
+    {
+      "formula": "RSQ(A5:B7,A5:C6)",
+      "excel": 0.23736263736263735
+    },
+    {
+      "formula": "RSQ(A5:A7,A1:C1)",
+      "excel": 0.035714285714285705
+    },
+    {
+      "formula": "RSQ(C5:C7,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RSQ(A1:C3,A1:C3)",
+      "excel": 1.0000000000000004
+    },
+    {
+      "formula": "RSQ(A1:B3,D5:D10)",
+      "excel": 0.14285714285714282
+    },
+    {
+      "formula": "RSQ(A1:B2,A5:A8)",
+      "excel": 0
+    },
+    {
+      "formula": "RSQ(A1:D1,A5:A8)",
+      "excel": 0.19047619047619044
+    },
+    {
+      "formula": "SLOPE(A1:A3,B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "SLOPE(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,B5:B10)",
+      "excel": 1.1000000000000003
+    },
+    {
+      "formula": "SLOPE(A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A5:A10,D5:E7)",
+      "excel": 0.08823529411764708
+    },
+    {
+      "formula": "SLOPE(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,B5:B10)",
+      "excel": 0
+    },
+    {
+      "formula": "SLOPE(C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(C5:C10,D5:E7)",
+      "excel": 0
+    },
+    {
+      "formula": "SLOPE(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,B5:B10)",
+      "excel": 0.44000000000000006
+    },
+    {
+      "formula": "SLOPE(A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A5:B7,D5:E7)",
+      "excel": 0.14705882352941177
+    },
+    {
+      "formula": "SLOPE(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(A11:A15,D11:D15)",
+      "excel": 1
+    },
+    {
+      "formula": "SLOPE(A11:A15,E11:E15)",
+      "excel": 0.5
+    },
+    {
+      "formula": "SLOPE(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(B11:B15,D11:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "SLOPE(B11:B15,E11:E15)",
+      "excel": 1.4999999999999998
+    },
+    {
+      "formula": "SLOPE(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SLOPE(C11:C15,D11:D15)",
+      "excel": 1
+    },
+    {
+      "formula": "SLOPE(C11:C15,E11:E15)",
+      "excel": 0.5
+    },
+    {
+      "formula": "SLOPE(B5:B10,A5:A10)",
+      "excel": 0.5789473684210527
+    },
+    {
+      "formula": "SLOPE(D5:D10,E5:E10)",
+      "excel": -0.5
+    },
+    {
+      "formula": "SLOPE(E5:E10,D5:D10)",
+      "excel": -2
+    },
+    {
+      "formula": "SLOPE(D5:D10,D5:D10)",
+      "excel": 1
+    },
+    {
+      "formula": "SLOPE(A5:A6,B5:B6)",
+      "excel": -1
+    },
+    {
+      "formula": "SLOPE(A5:A7,B5:B7)",
+      "excel": 0.7857142857142858
+    },
+    {
+      "formula": "SLOPE(A5:A8,B5:B8)",
+      "excel": 0.5263157894736842
+    },
+    {
+      "formula": "SLOPE(A11:A15,B11:B15)",
+      "excel": 0.3333333333333333
+    },
+    {
+      "formula": "SLOPE(B11:B15,C11:C15)",
+      "excel": 2.9999999999999996
+    },
+    {
+      "formula": "SLOPE(A5:B7,A5:C6)",
+      "excel": 0.42857142857142855
+    },
+    {
+      "formula": "SLOPE(A5:A7,A1:C1)",
+      "excel": 0.24999999999999994
+    },
+    {
+      "formula": "SLOPE(C5:C7,A1:A3)",
+      "excel": 0
+    },
+    {
+      "formula": "SLOPE(B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SLOPE(A1:C3,A1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "SLOPE(A1:B3,D5:D10)",
+      "excel": 0.2857142857142857
+    },
+    {
+      "formula": "SLOPE(A1:B2,A5:A8)",
+      "excel": 0
+    },
+    {
+      "formula": "SLOPE(A1:D1,A5:A8)",
+      "excel": -0.19047619047619047
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,B1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,B5:B10)",
+      "excel": 0.1999999999999975
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,D5:E7)",
+      "excel": 4.980392156862745
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,B5:B10)",
+      "excel": 5
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,D5:E7)",
+      "excel": 5
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,B5:B10)",
+      "excel": 0.7799999999999998
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,D5:E7)",
+      "excel": 2.2450980392156863
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,D11:D15)",
+      "excel": -1
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,E11:E15)",
+      "excel": -1
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,D11:D15)",
+      "excel": -3
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,E11:E15)",
+      "excel": -2.9999999999999982
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,D11:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "INTERCEPT(C11:C15,E11:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "INTERCEPT(B5:B10,A5:A10)",
+      "excel": 1.578947368421053
+    },
+    {
+      "formula": "INTERCEPT(D5:D10,E5:E10)",
+      "excel": 5
+    },
+    {
+      "formula": "INTERCEPT(E5:E10,D5:D10)",
+      "excel": 10
+    },
+    {
+      "formula": "INTERCEPT(D5:D10,D5:D10)",
+      "excel": 0
+    },
+    {
+      "formula": "INTERCEPT(A5:A6,B5:B6)",
+      "excel": 4
+    },
+    {
+      "formula": "INTERCEPT(A5:A7,B5:B7)",
+      "excel": -0.28571428571428603
+    },
+    {
+      "formula": "INTERCEPT(A5:A8,B5:B8)",
+      "excel": 1.7894736842105263
+    },
+    {
+      "formula": "INTERCEPT(A11:A15,B11:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "INTERCEPT(B11:B15,C11:C15)",
+      "excel": -2.9999999999999982
+    },
+    {
+      "formula": "INTERCEPT(A5:B7,A5:C6)",
+      "excel": 1.547619047619048
+    },
+    {
+      "formula": "INTERCEPT(A5:A7,A1:C1)",
+      "excel": 1.7500000000000002
+    },
+    {
+      "formula": "INTERCEPT(C5:C7,A1:A3)",
+      "excel": 5
+    },
+    {
+      "formula": "INTERCEPT(B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "INTERCEPT(A1:C3,A1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "INTERCEPT(A1:B3,D5:D10)",
+      "excel": 2
+    },
+    {
+      "formula": "INTERCEPT(A1:B2,A5:A8)",
+      "excel": 2.5
+    },
+    {
+      "formula": "INTERCEPT(A1:D1,A5:A8)",
+      "excel": 2.6666666666666665
+    },
+    {
+      "formula": "STEYX(A1:A3,B1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,B5:B10)",
+      "excel": 2.3979157616563596
+    },
+    {
+      "formula": "STEYX(A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A5:A10,D5:E7)",
+      "excel": 3.9707879397853896
+    },
+    {
+      "formula": "STEYX(A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,B5:B10)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(C5:C10,D5:E7)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,B5:B10)",
+      "excel": 1.0464224768228174
+    },
+    {
+      "formula": "STEYX(A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A5:B7,D5:E7)",
+      "excel": 1.588870606412482
+    },
+    {
+      "formula": "STEYX(A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(A11:A15,D11:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(A11:A15,E11:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(B11:B15,D11:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(B11:B15,E11:E15)",
+      "excel": 1.1920928955078125e-7
+    },
+    {
+      "formula": "STEYX(C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "STEYX(C11:C15,D11:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(C11:C15,E11:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(B5:B10,A5:A10)",
+      "excel": 1.7396309348461478
+    },
+    {
+      "formula": "STEYX(D5:D10,E5:E10)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(E5:E10,D5:D10)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(D5:D10,D5:D10)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(A5:A6,B5:B6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A5:A7,B5:B7)",
+      "excel": 1.3363062095621216
+    },
+    {
+      "formula": "STEYX(A5:A8,B5:B8)",
+      "excel": 3.137212977016048
+    },
+    {
+      "formula": "STEYX(A11:A15,B11:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(B11:B15,C11:C15)",
+      "excel": 1.1920928955078125e-7
+    },
+    {
+      "formula": "STEYX(A5:B7,A5:C6)",
+      "excel": 1.4371764646264529
+    },
+    {
+      "formula": "STEYX(A5:A7,A1:C1)",
+      "excel": 2.1213203435596424
+    },
+    {
+      "formula": "STEYX(C5:C7,A1:A3)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STEYX(A1:C3,A1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "STEYX(A1:B3,D5:D10)",
+      "excel": 1.4638501094227998
+    },
+    {
+      "formula": "STEYX(A1:B2,A5:A8)",
+      "excel": 1.5811388300841898
+    },
+    {
+      "formula": "STEYX(A1:D1,A5:A8)",
+      "excel": 1.2724180205607036
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,B1:B3)",
+      "excel": 9
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:A3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C1:C3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E1:E3,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,B5:B10)",
+      "excel": 7.8999999999999995
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,D5:E7)",
+      "excel": 5.598039215686275
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,B5:B10)",
+      "excel": 5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,D5:E7)",
+      "excel": 5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C10,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,B5:B10)",
+      "excel": 3.8600000000000003
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,C5:C10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,D5:E7)",
+      "excel": 3.2745098039215685
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,D11:D15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,E11:E15)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,D11:D15)",
+      "excel": 6
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,E11:E15)",
+      "excel": 2.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,D11:D15)",
+      "excel": 18
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,E11:E15)",
+      "excel": 7.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,D1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,B1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,B5:B10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,C5:C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,D5:E7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,D11:D15)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C11:C15,E11:E15)",
+      "excel": 3.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B5:B10,A5:A10)",
+      "excel": 5.631578947368421
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D5:D10,E5:E10)",
+      "excel": 1.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,E5:E10,D5:D10)",
+      "excel": -4
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D5:D10,D5:D10)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A6,B5:B6)",
+      "excel": -3
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A7,B5:B7)",
+      "excel": 5.214285714285715
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A8,B5:B8)",
+      "excel": 5.473684210526316
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A11:A15,B11:B15)",
+      "excel": 2.333333333333333
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B11:B15,C11:C15)",
+      "excel": 18
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:B7,A5:C6)",
+      "excel": 4.5476190476190474
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A5:A7,A1:C1)",
+      "excel": 3.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,C5:C7,A1:A3)",
+      "excel": 5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:C3,A1:C3)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:B3,D5:D10)",
+      "excel": 4
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:B2,A5:A8)",
+      "excel": 2.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,A1:D1,A5:A8)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "FORECAST.LINEAR(-2,A5:A10,B5:B10)",
+      "excel": -2.000000000000003
+    },
+    {
+      "formula": "FORECAST.LINEAR(0,A5:A10,B5:B10)",
+      "excel": 0.1999999999999975
+    },
+    {
+      "formula": "FORECAST.LINEAR(1,A5:A10,B5:B10)",
+      "excel": 1.2999999999999978
+    },
+    {
+      "formula": "FORECAST.LINEAR(2.5,A5:A10,B5:B10)",
+      "excel": 2.9499999999999984
+    },
+    {
+      "formula": "FORECAST.LINEAR(C2,A5:A10,B5:B10)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C3,A5:A10,B5:B10)",
+      "excel": 1.2999999999999978
+    },
+    {
+      "formula": "FORECAST.LINEAR(D3,A5:A10,B5:B10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(E1,A5:A10,B5:B10)",
+      "excel": 0.1999999999999975
+    },
+    {
+      "formula": "FORECAST.LINEAR(\"3\",A5:A10,B5:B10)",
+      "excel": 3.4999999999999982
+    },
+    {
+      "formula": "FORECAST.LINEAR(-2,A1:A3,B1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "FORECAST.LINEAR(0,A1:A3,B1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "FORECAST.LINEAR(1,A1:A3,B1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "FORECAST.LINEAR(2.5,A1:A3,B1:B3)",
+      "excel": 4.5
+    },
+    {
+      "formula": "FORECAST.LINEAR(C2,A1:A3,B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C3,A1:A3,B1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "FORECAST.LINEAR(D3,A1:A3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(E1,A1:A3,B1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "FORECAST.LINEAR(\"3\",A1:A3,B1:B3)",
+      "excel": 5
+    },
+    {
+      "formula": "FORECAST.LINEAR(-2,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(0,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(1,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(2.5,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C2,B1:B3,C5:C7)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C3,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(D3,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(E1,B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(\"3\",B1:B3,C5:C7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(-2,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(0,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(1,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(2.5,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(7,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C2,D1:D3,A1:A3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C3,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(D3,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(E1,D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(\"3\",D1:D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(-2,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(0,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(1,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(2.5,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C2,A1:A3,B1:B2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C3,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(D3,A1:A3,B1:B2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(E1,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(\"3\",A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST.LINEAR(-2,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(0,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(1,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(2.5,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C2,E1:E3,B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(C3,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(D3,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(E1,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST.LINEAR(\"3\",E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    }
+  ]
+}

@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 590,
+      "native": 600,
       "adapter": 1170,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1160,
+      "unknown": 1150,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1110,
+      "roundtrip-tested": 1120,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1160,
+      "proposed": 1150,
       "specified": 10
     }
   },
@@ -6285,19 +6285,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "상관 및 회귀 함수 10종. 신뢰구간 반폭, 상관계수, 모집단과 표본 공분산, 회귀 직선과 예측값을 한국어 Excel과 비교한다. 누락된 관측 쌍, 표본 크기 및 재계산을 확인한다."
       },
       "featureCount": 10,
       "featureIds": [

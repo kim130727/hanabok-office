@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const regressionFunctions=[
+  {id:"xlsx.591",name:"CONFIDENCE.T",description:"t분포를 이용해 평균의 신뢰구간 반폭을 구합니다.",arity:"regression",required:3,help:"유의수준, 표본 표준편차, 표본 크기",example:"5%, 2, 10"},
+  {id:"xlsx.592",name:"CORREL",description:"두 범위의 선형 상관계수를 구합니다.",arity:"regression",required:2,help:"첫째 범위, 둘째 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.593",name:"PEARSON",description:"두 변수의 피어슨 상관계수를 구합니다.",arity:"regression",required:2,help:"첫째 범위, 둘째 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.594",name:"COVARIANCE.P",description:"전체 모집단의 공분산을 구합니다.",arity:"regression",required:2,help:"첫째 범위, 둘째 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.595",name:"COVARIANCE.S",description:"표본에서 두 변수의 공분산을 추정합니다.",arity:"regression",required:2,help:"첫째 범위, 둘째 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.596",name:"RSQ",description:"피어슨 상관계수의 제곱인 결정계수를 구합니다.",arity:"regression",required:2,help:"관측 y 범위, 관측 x 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.597",name:"SLOPE",description:"회귀 직선의 기울기를 구합니다.",arity:"regression",required:2,help:"관측 y 범위, 관측 x 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.598",name:"INTERCEPT",description:"회귀 직선이 y축과 만나는 절편을 구합니다.",arity:"regression",required:2,help:"관측 y 범위, 관측 x 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.599",name:"STEYX",description:"회귀 직선으로 y를 예측할 때의 표준오차를 구합니다.",arity:"regression",required:2,help:"관측 y 범위, 관측 x 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.600",name:"FORECAST.LINEAR",description:"회귀 직선에서 새로운 x에 해당하는 y를 예측합니다.",arity:"regression",required:3,help:"새 x값, 관측 y 범위, 관측 x 범위",example:"4, A2:A4, B2:B4"},
+] as const;
+
 export const inferenceFunctions=[
   {id:"xlsx.581",name:"F.INV.RT",description:"오른쪽 꼬리 확률에 해당하는 F분포의 값을 구합니다.",arity:"inference",required:3,ranges:0,help:"오른쪽 꼬리 확률, 분자 자유도, 분모 자유도",example:"5%, 5, 10"},
   {id:"xlsx.582",name:"F.TEST",description:"두 표본의 분산을 비교하는 양측 F검정의 p값을 구합니다.",arity:"inference",required:2,ranges:2,help:"첫째 표본 범위, 둘째 표본 범위",example:"A2:A4, B2:B4"},
@@ -237,7 +250,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -248,7 +261,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
-  inference:"검정 및 t분포 인수",discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
+  regression:"상관 및 회귀 인수",inference:"검정 및 t분포 인수",discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
   rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
   trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
@@ -765,7 +778,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
   const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
-  const [min,max]=entry.arity==="discrete"||entry.arity==="inference"?[entry.required,entry.required+(optionalLimit?1:0)]:
+  const [min,max]=entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
     arity==="percentRank"||arity==="rankAvg"?[2,3]:arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
@@ -785,7 +798,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const dataIndex=arity==="rankAvg"?1:["percentile","percentRank","quartile","trimMean"].includes(arity)?0:-1;
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
-    const sample=entry.arity==="inference"&&i<entry.ranges;
+    const sample=entry.arity==="inference"&&i<entry.ranges||
+      entry.arity==="regression"&&entry.name!=="CONFIDENCE.T"&&i>=entry.required-2;
     const rangeArg=sample||entry.name==="PROB"&&i<2;
     if ((i===dataIndex||arity==="chiTest"||rangeArg)&&!/^\$?[a-z]/i.test(part))
       throw Error((i+1)+"번째 인수는 셀 또는 범위로 입력하세요.");
@@ -793,7 +807,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
     if (arity!=="reference"&&!rangeArg&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
-    const ratio=arity==="inference"&&i===0&&(entry.name.includes(".INV")||entry.name==="CONFIDENCE.NORM")||
+    const ratio=entry.name==="CONFIDENCE.T"&&i===0||
+      arity==="inference"&&i===0&&(entry.name.includes(".INV")||entry.name==="CONFIDENCE.NORM")||
       (arity==="trimMean"||arity==="percentile")&&i===1||
       (arity==="distribution"&&entry.name.endsWith(".INV")||entry.name==="CHISQ.INV.RT"||entry.name==="F.INV")&&i===0||
       (entry.name==="BINOM.DIST"||entry.name==="NEGBINOM.DIST")&&i===2||

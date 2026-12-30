@@ -1013,3 +1013,64 @@ test("XLSX-581~590 검정·t분포 선택, 양측 t검정과 신뢰구간 반폭
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-591~600 상관·회귀 선택, 예측과 두 공분산 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("상관·회귀").press("Enter");
+  await expect(button("CONFIDENCE.T")).toHaveAttribute("aria-pressed","true");
+  await args.fill("D2,5,10");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("SLOPE").click();
+  await args.fill("A2:A4, B2:D3");
+  await expect(insert).toBeDisabled();
+  await args.fill("A2:A4, B2:B4");
+  await expect(pane).toContainText("SLOPE(A2:A4,B2:B4)");
+  await expect(pane).toContainText("y값을 먼저");
+  await button("STEYX").press("ArrowRight");
+  await expect(button("FORECAST.LINEAR")).toBeFocused();
+  await args.fill("4, A2:A4");
+  await expect(insert).toBeDisabled();
+  await args.fill("4, A2:A4, B2:B4");
+  await expect(pane).toContainText("새 x값");
+  await expect(pane).toContainText("=FORECAST.LINEAR(4,A2:A4,B2:B4)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-regression";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"=FORECAST.LINEAR(4,A2:A4,B2:B4)"});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 6.00");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","COVARIANCE.P","A2:A4,B2:B4"],["D4","COVARIANCE.S","A2:A4,B2:B4"]]) {
+    await open(address);
+    await button("상관·회귀").click();
+    await button(name).click();
+    await args.fill(input);
+    await expect(pane).toContainText(name+"("+input+")");
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBe(6);
+  expect(sheet.getCell("D3").result).toBeCloseTo(2/3,12);
+  expect(sheet.getCell("D4").result).toBe(1);
+  await load(bytes);
+  await open("D4");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =COVARIANCE.S(A2:A4,B2:B4)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});
