@@ -2,11 +2,12 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
-  {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions}];
+  {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
+  {title:"달력",items:calendarFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -20,6 +21,14 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   const [busy,wait]=useState(false);
   const [result,finish]=useState("");
   const group=groups.find(g=>g.items.some(item=>item===entry))!;
+  let inputHint="예시를 수정하세요. 같은 시트의 셀 주소나 숫자를 쉼표로 구분합니다.";
+  if (group.items===textFunctions||group.items===splitFunctions||group.items===legacyFunctions)
+    inputHint="문자열은 큰따옴표로 묶고 문자열 안의 큰따옴표는 두 번 입력하세요.";
+  if (group.items===calendarFunctions) {
+    if (entry.arity==="timeText") inputHint='시각은 "12:30" 같은 문자열이나 셀 주소로 입력하세요.';
+    else if (entry.arity==="dateText") inputHint='날짜는 "2024-02-29" 같은 문자열이나 셀 주소로 입력하세요.';
+    else inputHint='날짜는 일련번호, "2024-02-29" 같은 문자열 또는 셀 주소로 입력하세요.';
+  }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
     if (entry.name!=="PHONETIC"||!bytes) return;
@@ -64,7 +73,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       </header>
       <div className="min-h-0 space-y-4 overflow-y-auto p-4">
         <p className="break-all">결과 셀 <strong className="ml-1 text-emerald-900">{dest.name} · {address}</strong></p>
-        <div role="group" aria-label="함수 종류" className="grid grid-cols-4 gap-1 rounded-lg bg-slate-100 p-1">
+        <div role="group" aria-label="함수 종류" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">
           {groups.map(g=><button type="button" key={g.title} aria-pressed={group===g} disabled={busy||!!result}
             className={"flex-1 rounded-md py-1.5 text-xs font-semibold sm:text-sm "+(group===g?"bg-white text-emerald-900 shadow-sm":"text-slate-600")}
             onClick={()=>{if (group!==g) select(g.items[0]);}}>{g.title}</button>)}
@@ -90,6 +99,12 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
+          {group.items===calendarFunctions&&<div className="space-y-1 text-xs text-slate-600">
+            {(entry.arity==="workday"||entry.arity==="networkDays")&&<p>주말은 번호 또는 월~일 순서의 문자열입니다. "0000011"은 토·일 휴무입니다.</p>}
+            {entry.arity==="yearBasis"&&<p>0 미국식 30/360 · 1 실제 일수 · 2 실제/360 · 3 실제/365 · 4 유럽식 30/360</p>}
+            {entry.arity==="week"&&<p>1 일요일 시작 · 2 월요일 시작 · 21 ISO 주차</p>}
+            <p>계산 결과는 숫자입니다. 날짜와 시각은 선택한 셀의 표시 형식을 따릅니다.</p>
+          </div>}
           {group.items===legacyFunctions&&!needsTextCell(entry)&&<p className="text-xs text-slate-600">한국어 Excel 기준입니다. 두 바이트 문자를 중간에서 자르면 공백이 표시됩니다.</p>}
           {entry.arity.startsWith("regex")&&<p className="text-xs">패턴은 큰따옴표로 묶으세요. 대소문자 옵션 1은 구분하지 않습니다. 그룹 반복과 역참조는 지원하지 않습니다.</p>}
           {entry.arity==="regexExtract"&&<p className="text-xs">0 첫 일치 · 1 전체 일치 · 2 첫 일치의 캡처 그룹 · 최대 32열</p>}
@@ -105,7 +120,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"
               value={args} onChange={e=>{change(e.target.value);fail("");}}/>
           </label>
-          <p className="text-xs leading-5 text-slate-500">{group.items===textFunctions||group.items===splitFunctions||group.items===legacyFunctions?'문자열은 큰따옴표로 묶고 문자열 안의 큰따옴표는 두 번 입력하세요.':'예시를 수정하세요. 같은 시트의 셀 주소나 숫자를 쉼표로 구분합니다.'}</p></>}
+          <p className="text-xs leading-5 text-slate-500">{inputHint}</p></>}
         </div>
         {!!formula&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}

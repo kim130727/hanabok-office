@@ -97,7 +97,19 @@ export const legacyFunctions=[
   {id:"xlsx.479",name:"REGEXREPLACE",description:"패턴에 맞는 부분을 바꿉니다. 음수 순번은 뒤에서 셉니다.",arity:"regexReplace",example:'"서울 123", "[0-9]+", "***"'},
   {id:"xlsx.480",name:"DETECTLANGUAGE",description:"외부 전송 없이 문자와 단어로 언어 코드를 추정합니다.",arity:"language",example:'"안녕하세요"'},
 ] as const;
-const functions=[...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+export const calendarFunctions=[
+  {id:"xlsx.481",name:"DATEVALUE",description:"날짜로 쓴 문자열을 Excel 날짜 일련번호로 바꿉니다.",arity:"dateText",example:'"2024-02-29"'},
+  {id:"xlsx.482",name:"TIMEVALUE",description:"시각을 하루에 대한 비율로 바꿉니다. 정오는 0.5입니다.",arity:"timeText",example:'"12:00"'},
+  {id:"xlsx.483",name:"DAYS360",description:"한 달을 30일로 보고 날짜 차이를 계산합니다.",arity:"days360",example:"45351, 45382, TRUE"},
+  {id:"xlsx.484",name:"WORKDAY.INTL",description:"주말과 휴일을 건너뛰어 지정한 근무일 뒤의 날짜를 구합니다.",arity:"workday",example:'"2024-01-01", 5, "0000011"'},
+  {id:"xlsx.485",name:"NETWORKDAYS.INTL",description:"시작일과 종료일을 포함해 근무일 수를 셉니다.",arity:"networkDays",example:'45292, 45298, "0000011"'},
+  {id:"xlsx.486",name:"ISOWEEKNUM",description:"목요일이 속한 해를 기준으로 ISO 주차를 구합니다.",arity:"isoWeek",example:'"2021-01-01"'},
+  {id:"xlsx.487",name:"EDATE",description:"월을 이동합니다. 같은 날짜가 없으면 그달 말일을 사용합니다.",arity:"months",example:'"2024-01-31", 1'},
+  {id:"xlsx.488",name:"EOMONTH",description:"윤년을 반영해 지정한 달의 마지막 날짜를 구합니다.",arity:"months",example:'"2024-01-31", 1'},
+  {id:"xlsx.489",name:"WEEKNUM",description:"주의 시작 요일과 계산 방식에 따라 주차를 구합니다.",arity:"week",example:'"2021-01-01", 21'},
+  {id:"xlsx.490",name:"YEARFRAC",description:"두 날짜 사이의 기간을 연 단위로 환산합니다.",arity:"yearBasis",example:"45292, 45658, 1"},
+] as const;
+const functions=[...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -108,6 +120,12 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  dateText:"날짜 문자열 또는 셀",timeText:"시각 문자열 또는 셀",
+  days360:"시작일, 종료일, 유럽식 여부(기본 FALSE)",
+  workday:"시작일, 근무일 수, 주말(선택), 휴일 범위(선택)",
+  networkDays:"시작일, 종료일, 주말(선택), 휴일 범위(선택)",
+  isoWeek:"날짜 또는 셀",months:"시작일, 이동할 개월 수",
+  week:"날짜, 주차 방식(1, 2, 11~17, 21)",yearBasis:"시작일, 종료일, 기준(0~4)",
   byteSide:"텍스트, 바이트 수(기본 1)",byteMid:"텍스트, 시작 위치, 바이트 수",
   byteReplace:"텍스트, 시작 위치, 바이트 수, 바꿀 문자열",language:"문자열 또는 텍스트 셀",
   regexTest:"텍스트, 패턴, 대소문자 옵션",regexExtract:"텍스트, 패턴, 추출 모드, 대소문자 옵션",
@@ -220,7 +238,10 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     if (raw.trim()) throw Error("RAND에는 인수가 없습니다.");
     return scalarPlan("RAND()",address);
   }
+  const businessDays=arity==="workday"||arity==="networkDays";
   const [min,max]=arity==="many"?[1,255]:
+    businessDays?[2,4]:arity==="days360"||arity==="yearBasis"?[2,3]:arity==="week"?[1,2]:
+    arity==="dateText"||arity==="timeText"||arity==="isoWeek"?[1,1]:
     arity==="byteSide"?[1,2]:arity==="byteMid"?[3,3]:arity==="byteReplace"?[4,4]:
     arity==="regexTest"?[2,3]:arity==="regexExtract"?[2,4]:arity==="regexReplace"?[3,5]:arity==="language"?[1,1]:
     arity==="side"||arity==="split"?[2,6]:arity==="findBytes"?[2,3]:
@@ -228,12 +249,12 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     arity==="numberText"||arity==="fixed"?[1,3]:
     arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
     ["one","positive","unit","radians","square","dimension","text","value","reference"].includes(arity)?[1,1]:[2,2];
-  if (parts.some((s,i)=>!s&&!(arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
+  if (parts.some((s,i)=>!s&&!(businessDays&&i===2&&parts.length===4||arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
   const args=parts.map((part,i)=>{
-    if (!part) return "";
+    if (!part) return businessDays?"1":"";
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
@@ -244,9 +265,11 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)))
+    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
+    if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
+      throw Error("휴일 범위는 4096셀까지 지원합니다.");
     if (dest.row>=Math.min(a.row,b.row)&&dest.row<=Math.max(a.row,b.row)&&
         dest.col>=Math.min(a.col,b.col)&&dest.col<=Math.max(a.col,b.col))
       throw Error("결과 셀이 인수에 포함되어 순환 참조가 발생합니다.");
@@ -357,6 +380,7 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  if (calendarFunctions.some(e=>e.name===name)) return calendarFormula(name,args);
   if (name==="TEXTBEFORE"||name==="TEXTAFTER") return sideFormula(name==="TEXTBEFORE",args,direct);
   if (["LEFTB","RIGHTB","MIDB","LENB","REPLACEB","SEARCHB"].includes(name)) return koreanBytes(name,args,direct);
   if (name==="FINDB") return byteFormula(args,direct);
@@ -551,6 +575,86 @@ function byteFormula(args:string[],direct:string) {
   return 'IF(LENB("가")=2,'+direct+','+result+')';
 }
 
+
+
+// Korean Windows Excel accepts spaced year/month/day labels, but not
+// dot-separated dates. Keep cell references live when normalizing text.
+function dateTextFormula(input:string) {
+  const direct="DATEVALUE("+input+")";
+  if (input.startsWith('"')) {
+    const text=literal(input).trim();
+    const korean=/^(\d{4})년\s+(\d{1,2})월\s+(\d{1,2})일$/.exec(text);
+    if (korean) return "DATEVALUE("+quoted(korean.slice(1).join("-"))+")";
+    if (/^\d{4}\.\s*\d{1,2}\./.test(text)) return 'VALUE("invalid")';
+    return direct;
+  }
+  const normalized='SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(_txt,"년 ","-"),"월 ","-"),"일","")';
+  return 'LET(_txt,TRIM('+input+'),IF(MID(_txt,5,1)=".",VALUE("invalid"),'+
+    'IF(RIGHT(_txt,1)="일",DATEVALUE('+normalized+'),'+direct+')))';
+}
+
+function timeTextFormula(input:string) {
+  const direct="TIMEVALUE("+input+")";
+  if (input.startsWith('"')) {
+    const text=literal(input).trim();
+    if (/^오[전후]/.test(text)) return 'VALUE("invalid")';
+    if (/^\d{4}[-/년]/.test(text)) {
+      if (!text.includes(":")) return "0*"+dateTextFormula(input);
+      // Preserve Excel's rounding when the fraction is part of a date serial.
+      return "MOD(DATEVALUE("+input+")+"+direct+",1)";
+    }
+    const clock=/^(\d{1,2}):(\d{2,3})(?::(\d{2,3}))?$/.exec(text);
+    if (clock) {
+      const hour=Number(clock[1]),minute=Number(clock[2]),second=Number(clock[3]??0);
+      if (hour<24&&(minute>=60)!==(second>=60))
+        return "IFERROR("+direct+",TIME("+hour+","+minute+","+second+"))";
+    }
+    return direct;
+  }
+  return 'IF(OR(LEFT('+input+',2)="오전",LEFT('+input+',2)="오후"),VALUE("invalid"),'+
+    'IFERROR('+direct+',IF(ISNUMBER('+dateTextFormula(input)+'),0,'+direct+')))';
+}
+
+// US 30/360 uses a different end-day adjustment when the earlier date
+// is the last day of February. Compute from day 30 to avoid adjusting day
+// 31 twice. Serial zero precedes the first day of the 1900 date system.
+function yearFraction(args:string[],direct:string) {
+  const [from,to,basis="0"]=args;
+  if (Number.isFinite(Number(basis))&&Math.trunc(Number(basis))!==0) return direct;
+  return 'LET(_early,INT(MIN('+from+','+to+')),_late,INT(MAX('+from+','+to+')),'+
+    'IF(OR(TRUNC('+basis+')<>0,_early<0,_late>2958465,_early=_late),'+direct+','+
+    'IF(_early=0,YEARFRAC(1,_late,0)+1/360,'+
+    'IF(AND(MONTH(_early)=2,_early=EOMONTH(_early,0),DAY(_late)=31),'+
+    'YEARFRAC(_early,_late-1,0)+1/360,'+direct+'))))';
+}
+
+function calendarFormula(name:string,args:string[]) {
+  if (name==="DATEVALUE") return dateTextFormula(args[0]);
+  if (name==="TIMEVALUE") return timeTextFormula(args[0]);
+  const pair=name==="DAYS360"||name==="NETWORKDAYS.INTL"||name==="YEARFRAC";
+  const values=args.map((s,i)=>s.startsWith('"')&&(i===0||i===1&&pair)?dateTextFormula(s):s);
+  const [date,option,weekend]=values;
+  const direct=name+"("+values.join(",")+")";
+  if (name==="YEARFRAC") return yearFraction(values,direct);
+  if (name==="EOMONTH"&&!(Number(option)>=0)) return 'IF('+direct+'=0,SQRT(-1),'+direct+')';
+  if (name==="WEEKNUM"&&option&&Number.isFinite(Number(option))&&
+      ![1,2,11,12,13,14,15,16,17,21].includes(Number(option)))
+    throw Error("주차 방식은 1, 2, 11~17 또는 21을 입력하세요.");
+  if (name==="ISOWEEKNUM"||name==="WEEKNUM"&&option) {
+    const iso=name==="ISOWEEKNUM"?"":option+"=21,";
+    if (!(Number(date)>=2))
+      return 'IF(AND('+iso+date+'>=0,'+date+'<2),52,'+direct+')';
+  }
+  if (name==="WORKDAY.INTL") {
+    if (weekend==='"1111111"') throw Error("근무일을 하루 이상 지정하세요.");
+    // Guard unreasonable iteration counts before the worker evaluates them.
+    const invalid='ABS('+option+')>2958465'+(weekend?',('+weekend+'&"")="1111111"':'');
+    const start='INT('+date+')';
+    return 'IF(OR('+start+'<0,'+start+'>2958465),SQRT(-1),IF(TRUNC('+option+')=0,'+start+
+      ',IF(OR('+invalid+'),SQRT(-1),'+direct+')))';
+  }
+  return direct;
+}
 
 // In Korean Excel a slice ending halfway through a two-byte character
 // contributes a space. Build a byte map in single-byte engines only.

@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-481~490 달력 함수)
+
+- **개발** — 수식 탭의 [달력](../docs/하나복오피스_XLSX_달력_함수.md)에 DATEVALUE, TIMEVALUE, DAYS360, WORKDAY.INTL, NETWORKDAYS.INTL, ISOWEEKNUM, EDATE, EOMONTH, WEEKNUM, YEARFRAC를 연결했다. 주말 지정과 휴일 범위를 지원하며 셀의 기존 표시 형식을 유지한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729의 1900 날짜 체계에서 원식과 갤러리 수식 363건을 비교했다. Rust·WASM에서 저장 전후에 수식, 숫자와 오류를 확인했다. 1900년 초의 ISO 주차, 2월 말일의 미국식 YEARFRAC, 윤년, 주말과 휴일, 날짜·시각 텍스트와 숫자 셀의 차이를 검증했다. 휴일과 기준을 바꾸면 참조 수식이 재계산된다.
+- **검증** — 타입 검사, npm test 대상 383건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 868건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,650/3,000개(55%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 22건 통과. 키보드 이동, 잘못된 주말 및 순환 참조 거부, 360px 폭, 휴일 셀을 반영한 날짜와 정오 표시 및 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-calendar.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-calendar-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-calendar.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-calendar-narrow.png)
+- **제한과 미확인** — 휴일 범위는 4,096셀까지다. 날짜 문자열 해석은 지역 설정에 따라 달라질 수 있다. 1904 날짜 체계와 Windows 설치판은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-491~500 참조 정보 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-471~480 레거시 문자열과 정규식 함수)
 
 - **개발** — 수식 탭의 [바이트·패턴](../docs/하나복오피스_XLSX_레거시_문자열과_정규식_함수.md)에 LEFTB, RIGHTB, MIDB, LENB, REPLACEB, SEARCHB, REGEXTEST, REGEXEXTRACT, REGEXREPLACE, DETECTLANGUAGE를 연결했다. 한국어 Excel에서 한글 중간을 자를 때 생기는 공백과 바이트 위치를 반영했다. 추출 결과는 최대 32열에 기록하며 기존 내용과 순환 참조를 검사한다.

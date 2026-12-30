@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 490,
+      "native": 500,
       "adapter": 1160,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1270,
+      "unknown": 1260,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1000,
+      "roundtrip-tested": 1010,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1270,
+      "proposed": 1260,
       "specified": 10
     }
   },
@@ -5768,19 +5768,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "한국어 Excel 1900 날짜 체계의 일련번호와 표시 형식, 근무일·주차·말일·연도 기준을 검증했다. 날짜 표기와 경계 계산 차이는 갤러리 수식에서 보정한다."
       },
       "featureCount": 10,
       "featureIds": [

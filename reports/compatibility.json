@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 858,
-  "implementationRate": 54.7,
+  "contractCount": 868,
+  "implementationRate": 55,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1640,
-    "roundtripTested": 1000,
+    "implemented": 1650,
+    "roundtripTested": 1010,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 490,
+    "native": 500,
     "adapter": 1160,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1270,
+    "unknown": 1260,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1000,
+    "roundtrip-tested": 1010,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1270,
+    "proposed": 1260,
     "specified": 10
   },
   "contracts": [
@@ -6905,6 +6905,86 @@
       "title": "DETECTLANGUAGE",
       "priority": "P2",
       "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-481",
+      "title": "DATEVALUE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-482",
+      "title": "TIMEVALUE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-483",
+      "title": "DAYS360",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-484",
+      "title": "WORKDAY.INTL",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-485",
+      "title": "NETWORKDAYS.INTL",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-486",
+      "title": "ISOWEEKNUM",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-487",
+      "title": "EDATE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-488",
+      "title": "EOMONTH",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-489",
+      "title": "WEEKNUM",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-490",
+      "title": "YEARFRAC",
+      "priority": "P1",
+      "capability": "native",
       "status": "roundtrip-tested",
       "verified": false
     }
