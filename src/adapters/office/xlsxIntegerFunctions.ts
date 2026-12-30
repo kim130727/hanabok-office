@@ -109,7 +109,19 @@ export const calendarFunctions=[
   {id:"xlsx.489",name:"WEEKNUM",description:"주의 시작 요일과 계산 방식에 따라 주차를 구합니다.",arity:"week",example:'"2021-01-01", 21'},
   {id:"xlsx.490",name:"YEARFRAC",description:"두 날짜 사이의 기간을 연 단위로 환산합니다.",arity:"yearBasis",example:"45292, 45658, 1"},
 ] as const;
-const functions=[...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+export const referenceFunctions=[
+  {id:"xlsx.491",name:"ADDRESS",description:"행과 열 번호로 셀 주소를 만듭니다.",arity:"address",example:"3, 2, 1, TRUE"},
+  {id:"xlsx.492",name:"AREAS",description:"쉼표로 구분한 참조 영역의 개수를 셉니다.",arity:"areas",example:"A1:B3, D1:D3"},
+  {id:"xlsx.493",name:"COLUMN",description:"참조의 첫 열 번호를 구합니다. 비우면 현재 열을 사용합니다.",arity:"position",example:""},
+  {id:"xlsx.494",name:"COLUMNS",description:"참조 범위의 열 개수를 셉니다.",arity:"extent",example:"A1:C4"},
+  {id:"xlsx.495",name:"ROW",description:"참조의 첫 행 번호를 구합니다. 비우면 현재 행을 사용합니다.",arity:"position",example:""},
+  {id:"xlsx.496",name:"ROWS",description:"참조 범위의 행 개수를 셉니다.",arity:"extent",example:"A1:C4"},
+  {id:"xlsx.497",name:"SHEET",description:"시트 순서를 구합니다. 비우면 현재 시트를 사용합니다.",arity:"sheet",example:""},
+  {id:"xlsx.498",name:"SHEETS",description:"시트 수를 셉니다. 비우면 통합 문서 전체를 셉니다.",arity:"sheets",example:""},
+  {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
+  {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
+] as const;
+const functions=[...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -120,6 +132,10 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  address:"행, 열, 고정 방식, A1 방식 여부, 시트 이름",
+  areas:"셀 또는 범위 1~32개",position:"셀 또는 범위(선택)",extent:"셀 또는 범위",
+  sheet:"시트 이름 또는 참조(선택)",sheets:"셀, 범위 또는 시트 간 참조(선택)",
+  formulaText:"수식이 있는 셀 또는 범위",hyperlink:"링크 주소, 표시할 값(선택)",
   dateText:"날짜 문자열 또는 셀",timeText:"시각 문자열 또는 셀",
   days360:"시작일, 종료일, 유럽식 여부(기본 FALSE)",
   workday:"시작일, 근무일 수, 주말(선택), 휴일 범위(선택)",
@@ -229,17 +245,23 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
 
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
-export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string) {
+export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext) {
   const dest=point(address);
-  const parts=splitArguments(raw);
   const arity=entry.arity;
   if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");
+  if (["areas","position","extent","sheet","sheets","formulaText"].includes(arity)) {
+    const formula=referenceFormula(entry.name,raw.trim(),address,context);
+    if (formula.length>8191) throw Error("수식이 너무 깁니다.");
+    return scalarPlan(formula,address);
+  }
+  const parts=splitArguments(raw);
   if (arity==="none") {
     if (raw.trim()) throw Error("RAND에는 인수가 없습니다.");
     return scalarPlan("RAND()",address);
   }
   const businessDays=arity==="workday"||arity==="networkDays";
   const [min,max]=arity==="many"?[1,255]:
+    arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
     businessDays?[2,4]:arity==="days360"||arity==="yearBasis"?[2,3]:arity==="week"?[1,2]:
     arity==="dateText"||arity==="timeText"||arity==="isoWeek"?[1,1]:
     arity==="byteSide"?[1,2]:arity==="byteMid"?[3,3]:arity==="byteReplace"?[4,4]:
@@ -249,7 +271,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     arity==="numberText"||arity==="fixed"?[1,3]:
     arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
     ["one","positive","unit","radians","square","dimension","text","value","reference"].includes(arity)?[1,1]:[2,2];
-  if (parts.some((s,i)=>!s&&!(businessDays&&i===2&&parts.length===4||arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
+  if (parts.some((s,i)=>!s&&!(arity==="address"&&i>=2&&i<parts.length-1||businessDays&&i===2&&parts.length===4||arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
@@ -275,6 +297,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       throw Error("결과 셀이 인수에 포함되어 순환 참조가 발생합니다.");
     return token;
   });
+  if (arity==="hyperlink") checkLink(args[0],context);
   if (arity==="language"||arity==="regexTest"||arity==="regexReplace"||arity==="regexExtract")
     return patternPlan(entry.name,args,address,sourceText);
   if (arity==="split") return splitPlan(args,address,sourceText);
@@ -380,6 +403,7 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  if (name==="ADDRESS") return addressFormula(args);
   if (calendarFunctions.some(e=>e.name===name)) return calendarFormula(name,args);
   if (name==="TEXTBEFORE"||name==="TEXTAFTER") return sideFormula(name==="TEXTBEFORE",args,direct);
   if (["LEFTB","RIGHTB","MIDB","LENB","REPLACEB","SEARCHB"].includes(name)) return koreanBytes(name,args,direct);
@@ -576,6 +600,107 @@ function byteFormula(args:string[],direct:string) {
 }
 
 
+
+
+// Split unions only outside quoted sheet names. A doubled apostrophe is
+// part of a name, not the end of the qualifier.
+function areaTokens(raw:string) {
+  const text=raw.startsWith("(")&&raw.endsWith(")")?raw.slice(1,-1):raw;
+  let start=0,inName=false;
+  const refs:string[]=[];
+  for (let i=0;i<text.length;i++) {
+    if (text[i]==="'") {
+      if (inName&&text[i+1]==="'") i++;
+      else inName=!inName;
+    } else if (!inName&&text[i]===",") {
+      refs.push(text.slice(start,i).trim());
+      start=i+1;
+    }
+  }
+  refs.push(text.slice(start).trim());
+  if (inName||refs.length>32||refs.some(s=>!s)) throw Error("참조 영역 1~32개를 쉼표로 구분하세요.");
+  return refs;
+}
+
+type ReferenceContext={name:string;sheetNames:readonly string[]};
+
+function workbookRef(raw:string,context?:ReferenceContext,span=false) {
+  const separator=raw.lastIndexOf("!");
+  const names:string[]=[];
+  if (separator>=0) {
+    let prefix=raw.slice(0,separator);
+    if (/^'(?:[^']|'')+'$/.test(prefix)) prefix=prefix.slice(1,-1).replaceAll("''","'");
+    else if (!/^[\p{L}_][\p{L}\p{N}_.]*(?::[\p{L}_][\p{L}\p{N}_.]*)?$/u.test(prefix))
+      throw Error("공백이 있는 시트 이름은 작은따옴표로 묶으세요.");
+    names.push(...prefix.split(":"));
+    if (names.length>(span?2:1)) throw Error("시트 간 범위는 SHEETS에서만 사용할 수 있습니다.");
+    for (const sheet of names) {
+      if (!sheet||sheet.length>31||/[\p{Cc}\p{Cs}\[\]\\/?*"]|^'|'$/u.test(sheet))
+        throw Error("현재 통합 문서의 시트 이름을 입력하세요.");
+      if (context&&!context.sheetNames.some(n=>n.toUpperCase()===sheet.toUpperCase()))
+        throw Error("통합 문서에서 시트를 찾을 수 없습니다.");
+    }
+  }
+  const range=raw.slice(separator+1).toUpperCase();
+  const rect=matrixRange(range);
+  const ref=raw.slice(0,separator+1)+range;
+  return {names,ref,range,rect};
+}
+
+function referenceFormula(name:string,raw:string,address:string,context?:ReferenceContext) {
+  if (!raw&&["COLUMN","ROW","SHEET","SHEETS"].includes(name)) return name+"()";
+  if (name==="SHEET"&&/^"(?:[^"\p{Cc}\p{Cs}]|""){1,31}"$/u.test(raw)) return "SHEET("+raw+")";
+  const tokens=name==="AREAS"?areaTokens(raw):[raw];
+  const dest=point(address);
+  const refs=tokens.map(token=>workbookRef(token,context,name==="SHEETS"));
+  const first=refs[0];
+  if (first.names.length===2) {
+    // The pinned WASM parser cannot evaluate a 3-D reference. Derive the
+    // inclusive span from live sheet positions rather than saving a count.
+    const index=(sheet:string)=>"SHEET('"+sheet.replaceAll("'","''")+"'!"+first.range+")";
+    return "ABS("+index(first.names[1])+"-"+index(first.names[0])+")+1";
+  }
+  for (const {names,rect:{a,b}} of refs) {
+    const sameSheet=!names.length||names[0].toUpperCase()===context?.name.toUpperCase();
+    if (sameSheet&&dest.row>=a.row&&dest.row<=b.row&&dest.col>=a.col&&dest.col<=b.col)
+      throw Error("결과 셀이 참조 범위에 포함됩니다. 다른 셀을 선택하세요.");
+  }
+  const list=refs.map(item=>item.ref).join(",");
+  return name+"("+(refs.length===1?list:"("+list+")")+")";
+}
+
+function addressFormula(args:string[]) {
+  const direct="ADDRESS("+args.join(",")+")";
+  const sheet=args[4];
+  if (!sheet?.startsWith('"')) return direct;
+  const name=literal(sheet);
+  // Excel quotes names that could be read as A1 or R1C1 coordinates.
+  const letters=/^([A-Z]{1,3})(\d+)$/i.exec(name);
+  const rc=/^R(\d*)C(\d*)$/i.exec(name);
+  let ambiguous=/^[RC]$/i.test(name)||!!rc&&Number(rc[1])<=1048576&&Number(rc[2])<=16384;
+  if (letters&&Number(letters[2])>0) {
+    try {point(letters[1].toUpperCase()+Number(letters[2]));ambiguous=true;}
+    catch { /* Names outside the grid are ordinary labels. */ }
+  }
+  if (name&&!ambiguous) return direct;
+  return quoted(name?"'"+name+"'!":"!")+"&ADDRESS("+args.slice(0,4).join(",")+")";
+}
+
+function checkLink(token:string,context?:ReferenceContext) {
+  if (!token.startsWith('"')) throw Error("링크 주소를 큰따옴표로 묶어 입력하세요.");
+  const url=literal(token);
+  if (url.startsWith("#")) {
+    workbookRef(url.slice(1),context);
+    return;
+  }
+  if (!/^https:\/\/[^/\\\s?#]+/i.test(url)||/[\s\\"]/.test(url))
+    throw Error("HTTPS 주소 또는 #A1 같은 문서 내부 위치만 입력하세요.");
+  let parsed:URL;
+  try {parsed=new URL(url);}
+  catch {throw Error("올바른 HTTPS 주소를 입력하세요.");}
+  if (parsed.username||parsed.password||url.split("/")[2].includes("@"))
+    throw Error("사용자 정보가 포함된 링크는 입력할 수 없습니다.");
+}
 
 // Korean Windows Excel accepts spaced year/month/day labels, but not
 // dot-separated dates. Keep cell references live when normalizing text.
@@ -830,7 +955,7 @@ export async function readDestination(api:Api,selection:XlsxPluginSelection) {
   const sheet=read.sheets.find(s=>s.sheetId===target.sheetId);
   if (!sheet||sheet.visibility==="hidden"||sheet.visibility==="veryHidden") throw Error("표시된 시트에서 셀을 선택하세요.");
   const cell=read.ranges[0].cells[0][0];
-  return {target,name:sheet.name,version:read.version,cell,occupied:cell.formula!==null||cell.value.kind!=="empty"};
+  return {target,name:sheet.name,sheetNames:read.sheets.map(s=>s.name),version:read.version,cell,occupied:cell.formula!==null||cell.value.kind!=="empty"};
 }
 export type Destination=Awaited<ReturnType<typeof readDestination>>;
 
@@ -839,7 +964,7 @@ export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string
   if (dest.occupied&&!replace) throw Error("기존 셀 내용을 바꿀지 확인하세요.");
   const ref=needsTextCell(entry)?splitSource(raw):null;
   const source=ref?await readSplitSource(api,dest,ref):undefined;
-  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics,source);
+  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics,source,dest);
   const output={...target,range:{...target.range,a1:range}};
   let cells=[[{value:cell.value,formula:cell.formula}]];
   if (range!==target.range.a1) {

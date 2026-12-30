@@ -16,8 +16,8 @@ export async function galleryFixture(group,exportName) {
   return {baseline,cases};
 }
 
-export async function galleryWorkbook(cases) {
-  const book=await mathWorkbook();
+export async function galleryWorkbook(cases,makeBook=mathWorkbook) {
+  const book=await makeBook();
   try {
     const {sheets,version}=book.readCells({ranges:[]});
     const target={sheetId:sheets[0].sheetId,range:{kind:"a1",a1:"F1:G"+cases.length}};
@@ -36,8 +36,8 @@ export async function galleryWorkbook(cases) {
   } finally {book.dispose();}
 }
 
-export async function writeGalleryWorkbook(cases,id) {
-  const {bytes,after}=await galleryWorkbook(cases);
+export async function writeGalleryWorkbook(cases,id,makeBook) {
+  const {bytes,after}=await galleryWorkbook(cases,makeBook);
   const prefix="node_modules/.cache/hanabok-xlsx-"+id;
   await writeFile(prefix+".xlsx",bytes);
   await writeFile(prefix+".json",JSON.stringify(after));

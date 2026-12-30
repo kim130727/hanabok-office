@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-491~500 참조 정보 함수)
+
+- **개발** — 수식 탭의 [참조 정보](../docs/하나복오피스_XLSX_참조_정보_함수.md)에 ADDRESS, AREAS, COLUMN, COLUMNS, ROW, ROWS, SHEET, SHEETS, FORMULATEXT, HYPERLINK를 연결했다. 시트 이름에 들어 있는 공백, 쉼표, 작은따옴표를 처리하고 현재 통합 문서의 시트 목록과 입력 주소를 대조한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 187건을 확인했다. 원식 F열과 갤러리 G열의 COLUMN()은 각각 6과 7을 기대한다. 숨김 시트와 두 끝을 포함한 시트 수, 참조 수식과 링크 표시 값 변경, 오류 및 Rust·WASM 저장 전후의 결과를 검증했다. 시트 구간은 SHEET 순번의 차이로 계산한다.
+- **검증** — 타입 검사, npm test 대상 387건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 878건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,660/3,000개(55.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 24건 통과. 키보드 이동, 360px 폭, R1C1 주소, 없는 시트와 파일 경로 거부, 시트 구간·수식 표시·내부 링크 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-reference.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-reference-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-reference.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-reference-narrow.png)
+- **제한과 미확인** — AREAS는 최대 32개 영역을 받는다. HYPERLINK의 대상은 내부 참조와 사용자 정보가 없는 HTTPS 주소 문자열로 제한한다. 실제 링크 이동과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-501~510 동적 배열 형상.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-481~490 달력 함수)
 
 - **개발** — 수식 탭의 [달력](../docs/하나복오피스_XLSX_달력_함수.md)에 DATEVALUE, TIMEVALUE, DAYS360, WORKDAY.INTL, NETWORKDAYS.INTL, ISOWEEKNUM, EDATE, EOMONTH, WEEKNUM, YEARFRAC를 연결했다. 주말 지정과 휴일 범위를 지원하며 셀의 기존 표시 형식을 유지한다.

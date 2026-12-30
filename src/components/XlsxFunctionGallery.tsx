@@ -2,12 +2,12 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
-  {title:"달력",items:calendarFunctions}];
+  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -28,6 +28,14 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.arity==="timeText") inputHint='시각은 "12:30" 같은 문자열이나 셀 주소로 입력하세요.';
     else if (entry.arity==="dateText") inputHint='날짜는 "2024-02-29" 같은 문자열이나 셀 주소로 입력하세요.';
     else inputHint='날짜는 일련번호, "2024-02-29" 같은 문자열 또는 셀 주소로 입력하세요.';
+  }
+  if (group.items===referenceFunctions) {
+    inputHint="다른 시트는 '월별 집계'!A1처럼 시트 이름을 붙여 입력하세요.";
+    if (entry.arity==="address") inputHint='고정 방식 1은 행·열, 2는 행, 3은 열을 고정합니다. 4는 상대 주소입니다. FALSE를 쓰면 R1C1로 표시합니다.';
+    if (entry.arity==="areas") inputHint="A1:B3, D1:D3처럼 영역을 쉼표로 구분하세요.";
+    if (entry.arity==="sheet") inputHint='시트 이름은 "월별 집계"처럼 큰따옴표로 묶으세요.';
+    if (entry.arity==="sheets") inputHint="시트 구간은 '1월:3월'!A1처럼 입력하세요. 양 끝 시트를 포함합니다.";
+    if (entry.arity==="hyperlink") inputHint='주소는 큰따옴표로 묶으세요. HTTPS와 #A1 같은 문서 내부 위치만 지원합니다.';
   }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
@@ -51,7 +59,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (phonetics===null) throw Error("발음 정보를 읽을 수 없습니다.");
     if (ref&&source?.ref!==ref) throw Error("입력 셀을 확인하고 있습니다.");
     if (ref&&source?.error) throw Error(source.error);
-    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined);
+    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined,dest);
     formula=plan.formula;range=plan.range;first=plan.formulas[0][0];
   } catch(e) {invalid=(e as Error).message;}
   function select(item:Entry) {
@@ -73,7 +81,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       </header>
       <div className="min-h-0 space-y-4 overflow-y-auto p-4">
         <p className="break-all">결과 셀 <strong className="ml-1 text-emerald-900">{dest.name} · {address}</strong></p>
-        <div role="group" aria-label="함수 종류" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">
+        <div role="group" aria-label="함수 종류" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1 sm:grid-cols-5">
           {groups.map(g=><button type="button" key={g.title} aria-pressed={group===g} disabled={busy||!!result}
             className={"flex-1 rounded-md py-1.5 text-xs font-semibold sm:text-sm "+(group===g?"bg-white text-emerald-900 shadow-sm":"text-slate-600")}
             onClick={()=>{if (group!==g) select(g.items[0]);}}>{g.title}</button>)}
@@ -99,6 +107,8 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
+          {entry.arity==="address"&&<p className="text-xs">행 1~1,048,576 · 열 1~16,384 · 기본값은 절대 주소와 A1 방식입니다.</p>}
+          {entry.arity==="sheets"&&<p className="text-xs">숨겨진 시트도 셉니다.</p>}
           {group.items===calendarFunctions&&<div className="space-y-1 text-xs text-slate-600">
             {(entry.arity==="workday"||entry.arity==="networkDays")&&<p>주말은 번호 또는 월~일 순서의 문자열입니다. "0000011"은 토·일 휴무입니다.</p>}
             {entry.arity==="yearBasis"&&<p>0 미국식 30/360 · 1 실제 일수 · 2 실제/360 · 3 실제/365 · 4 유럽식 30/360</p>}

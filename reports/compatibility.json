@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 868,
-  "implementationRate": 55,
+  "contractCount": 878,
+  "implementationRate": 55.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1650,
-    "roundtripTested": 1010,
+    "implemented": 1660,
+    "roundtripTested": 1020,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 500,
+    "native": 510,
     "adapter": 1160,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1260,
+    "unknown": 1250,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1010,
+    "roundtrip-tested": 1020,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1260,
+    "proposed": 1250,
     "specified": 10
   },
   "contracts": [
@@ -6983,6 +6983,86 @@
     {
       "id": "XLSX-490",
       "title": "YEARFRAC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-491",
+      "title": "ADDRESS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-492",
+      "title": "AREAS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-493",
+      "title": "COLUMN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-494",
+      "title": "COLUMNS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-495",
+      "title": "ROW",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-496",
+      "title": "ROWS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-497",
+      "title": "SHEET",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-498",
+      "title": "SHEETS",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-499",
+      "title": "FORMULATEXT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-500",
+      "title": "HYPERLINK",
       "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",

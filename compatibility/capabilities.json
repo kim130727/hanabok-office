@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 500,
+      "native": 510,
       "adapter": 1160,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1260,
+      "unknown": 1250,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1010,
+      "roundtrip-tested": 1020,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1260,
+      "proposed": 1250,
       "specified": 10
     }
   },
@@ -5815,19 +5815,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "참조 정보 함수 10종. 현재 위치, 영역과 차원, 숨김 시트와 시트 구간, 원식 표시 및 링크 결과를 비교한다. 시트 구간은 두 끝의 SHEET 순번으로 계산한다."
       },
       "featureCount": 10,
       "featureIds": [
