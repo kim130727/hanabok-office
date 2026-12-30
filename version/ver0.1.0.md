@@ -1,6 +1,12 @@
 # 하나복오피스 v0.1.0 개발 현황
 
-2026-12-30 기준 · `postech` · `main` 반영 커밋 `16e764a` · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
+2026-12-30 기준 · `main` · 병합 커밋 `b2f05a4` (`postech` `7f4686c` 반영) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
+
+## 2026-12-30 · postech 통합 (DOCX-381~700, XLSX-401~550)
+
+- `origin/postech`의 48개 커밋(`DOCX-381~700` 32건, `XLSX-401~550` 15건, `main` 동기화 1건)을 검토하고 `main`에 충돌 없이 병합(`b2f05a4`)했다. 기존 `main`의 저장 경계(`localWorkspaceMeta.ts`, `recovery.ts`, `FileLibrary.tsx`)와 자동 출시 워크플로(`scripts/automation/`, `.github/workflows/`)가 그대로 유지됨을 확인했다.
+- 타입 검사(`typecheck`), 계약 검사(928건), 릴리스 게이트(`CORE-100`), UI 매핑 검증(1,000·3,000기능), 자동화 테스트(7건 + `check-port.ts`), 라이브러리·데모·데스크톱 빌드와 `npm pack --dry-run`(235개 파일, 8.2 MB)을 통과했다. 단위 테스트는 412건 중 411건 통과했으며, `CORE-229`(`tests/template-binding.test.mjs`) 1건은 로컬 Node v20.11.0의 ESM 감지 제한으로 `--experimental-detect-module` 적용 시 4/4 통과를 확인했다(CI/개발 기준 Node 22/24).
+- 원격 푸시(`git push`) 및 버전 상향·태그 출시는 사용자 승인 대기 중이다. 다음 작업은 버전 정책 결정(예: `0.2.0` 상향) 후 `main` 푸시 및 릴리스 태그 발행이다.
 
 ## 2026-12-30 · postech 채권 가격 함수
 

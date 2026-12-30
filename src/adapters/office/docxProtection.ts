@@ -36,3 +36,7 @@ export function validateText(value:string) {
 export function validateRelease(allowed:boolean,confirmed:boolean) {
   if (!allowed||!confirmed) throw Error("해제할 수 있는 보호인지 확인하고 해제에 동의하세요.");
 }
+export function protectionLabel(state:State) {
+  if (!state.known||!state.mode) return "추가 보호 설정 · 보기만 가능";
+  return modes[state.mode]+(state.mode!=="none"&&state.format?" · 서식 제한":"")+(state.range?" · 편집 허용 영역 있음":"");
+}

@@ -1,87 +1,49 @@
-import {DocxConversionPane,type Conversion} from "./DocxConversionPane";
+import type {Conversion} from "./DocxConversionPane";
 import {reviewDocument} from "../adapters/office/docxConversionXml";
-import {DocxFindPane} from "./DocxFindPane";
 import {findSource,type FindSource} from "../adapters/office/docxFindXml";
-import {DocxLanguagePane} from "./DocxLanguagePane";
 import {languageSource,type LanguageSource} from "../adapters/office/docxLanguageXml";
 import type {Preferences} from "../adapters/office/docxLanguage";
 import {pageMap} from "../adapters/office/docxPageFlowXml";
-import {DocxPrintDialog} from "./DocxPrintDialog";
 import {printSource,type PrintSource} from "../adapters/office/docxPrintXml";
-import {DocxMathGallery} from "./DocxMathGallery";
 import {mathSource,type MathSource} from "../adapters/office/docxMathXml";
-import {DocxProtectionDialog,protectionLabel} from "./DocxProtectionDialog";
 import {protectionState,protectionSource,type ProtectionSource} from "../adapters/office/docxProtectionXml";
-import {permissions} from "../adapters/office/docxProtection";
-import {DocxMailPane} from "./DocxMailPane";
+import {permissions,protectionLabel} from "../adapters/office/docxProtection";
 import {mailSource,type MailSource} from "../adapters/office/docxMailXml";
-import {DocxControlPane} from "./DocxControlPane";
 import {controlSource,type ControlSource} from "../adapters/office/docxControlsXml";
-import {DocxCommentPane} from "./DocxCommentPane";
 import {commentSource,type CommentSource} from "../adapters/office/docxCommentsXml";
 import {commentPdf} from "../adapters/office/docxCommentPrint";
-import {DocxRevisionPane} from "./DocxRevisionPane";
 import {revisionSource,type RevisionSource} from "../adapters/office/docxRevisionsXml";
-import {DocxNotesDialog} from "./DocxNotesDialog";
 import {noteSource,type NoteSource} from "../adapters/office/docxNotesXml";
-import {DocxIndexDialog} from "./DocxIndexDialog";
 import {indexSource,type IndexSource} from "../adapters/office/docxIndexXml";
-import {DocxTocDialog} from "./DocxTocDialog";
 import {tocSource,type TocSource} from "../adapters/office/docxTocXml";
-import {DocxAutoFieldDialog} from "./DocxAutoFieldDialog";
 import {autoFieldSource,type AutoFieldSource} from "../adapters/office/docxAutoFieldXml";
 import type {AutoKind} from "../adapters/office/docxAutoFields";
-import {DocxInfoFieldDialog} from "./DocxInfoFieldDialog";
 import {infoFieldSource,type InfoFieldSource} from "../adapters/office/docxInfoFieldXml";
 import type {Kind as InfoKind} from "../adapters/office/docxInfoFields";
-import {DocxReferenceDialog} from "./DocxReferenceDialog";
 import {referenceSource,type ReferenceSource} from "../adapters/office/docxReferenceXml";
-import {DocxShapeArrangeDialog} from "./DocxShapeArrangeDialog";
-import {DocxShapeGallery} from "./DocxShapeGallery";
 import {shapeSource,type ShapeSource} from "../adapters/office/docxFloatingShapeXml";
-import {DocxPictureEffectsGallery} from "./DocxPictureEffectsGallery";
-import {DocxPictureFormatPane} from "./DocxPictureFormatPane";
-import {DocxPictureAnchorDialog} from "./DocxPictureAnchorDialog";
-import {DocxPictureWrapDialog} from "./DocxPictureWrapDialog";
 import {pictureSource,type PictureSource,type PictureHit} from "../adapters/office/docxPictureWrapXml";
 import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
-import {DocxTableDataDialog} from "./DocxTableDataDialog";
 import {tableDataSource,type TableDataSource} from "../adapters/office/docxTableDataXml";
-import {DocxStructureDialog} from "./DocxStructureDialog";
 import {structureSource} from "../adapters/office/docxStructureXml";
 import type {Action as StructureAction} from "../adapters/office/docxStructure";
-import {DocxTableStyleDialog} from "./DocxTableStyleDialog";
 import {tableStyleSource,type TableStyleSource} from "../adapters/office/docxTableStyleXml";
-import {DocxBorderDialog} from "./DocxBorderDialog";
 import {borderSource,type BorderSource} from "../adapters/office/docxBorderXml";
 import type {Side} from "../adapters/office/docxBorders";
-import {DocxFloatTableDialog} from "./DocxFloatTableDialog";
 import {floatSource,type FloatSource} from "../adapters/office/docxFloatXml";
-import {DocxCellSizeDialog} from "./DocxCellSizeDialog";
 import {cellSizeSource,type CellSizeSource} from "../adapters/office/docxCellXml";
-import {DocxHeaderDialog} from "./DocxHeaderDialog";
 import {headerSource,type HeaderSource} from "../adapters/office/docxHeaderXml";
-import {DocxSectionDialog} from "./DocxSectionDialog";
 import {sectionSource,type SectionSource} from "../adapters/office/docxSectionXml";
-import {DocxLineDialog} from "./DocxLineDialog";
 import {lineSource,type LineSource} from "../adapters/office/docxLinesXml";
 import {lineFrames,type Frames} from "../adapters/office/docxLinePrint";
-import {DocxPageDialog} from "./DocxPageDialog";
 import {pageSource,type PageSource} from "../adapters/office/docxPageXml";
-import {DocxTabsDialog} from "./DocxTabsDialog";
 import {tabSource,type TabSource} from "../adapters/office/docxTabsXml";
-import {DocxSpacingDialog} from "./DocxSpacingDialog";
 import {spacingSource,type SpacingSource} from "../adapters/office/docxSpacingXml";
-import {DocxListDialog} from "./DocxListDialog";
 import {readLists,type ListSource} from "../adapters/office/docxListXml";
-import {DocxStylePane} from "./DocxStylePane";
 import {readStyleModel} from "../adapters/office/docxStyleModel";
-import {TypographyDialog} from "./TypographyDialog";
-import {ScriptFontDialog} from "./ScriptFontDialog";
 import {scriptFontSource} from "../adapters/office/scriptFontCopy";
 import {underlineRange} from "../adapters/office/docxUnderline";
 import { DocxUnderline } from "./DocxUnderline";
-import { DocxDirectionDialog } from "./DocxDirectionDialog";
 import { directionDocument, type DirectionDocument } from "../adapters/office/docxDirection";
 import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
@@ -90,7 +52,47 @@ import { updateDocxItalicPreview } from "./docxItalicPreview";
 import ko from "@betteroffice/docx-i18n/ko";
 import { createDocxIme, type DocxStoryField } from "../adapters/office/docxIme";
 import { applyStoryFields, readStoryFields } from "../adapters/office/docxStories";
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+
+const DocxConversionPane = lazy(() => import("./DocxConversionPane").then((m) => ({ default: m.DocxConversionPane })));
+const DocxFindPane = lazy(() => import("./DocxFindPane").then((m) => ({ default: m.DocxFindPane })));
+const DocxLanguagePane = lazy(() => import("./DocxLanguagePane").then((m) => ({ default: m.DocxLanguagePane })));
+const DocxPrintDialog = lazy(() => import("./DocxPrintDialog").then((m) => ({ default: m.DocxPrintDialog })));
+const DocxMathGallery = lazy(() => import("./DocxMathGallery").then((m) => ({ default: m.DocxMathGallery })));
+const DocxProtectionDialog = lazy(() => import("./DocxProtectionDialog").then((m) => ({ default: m.DocxProtectionDialog })));
+const DocxMailPane = lazy(() => import("./DocxMailPane").then((m) => ({ default: m.DocxMailPane })));
+const DocxControlPane = lazy(() => import("./DocxControlPane").then((m) => ({ default: m.DocxControlPane })));
+const DocxCommentPane = lazy(() => import("./DocxCommentPane").then((m) => ({ default: m.DocxCommentPane })));
+const DocxRevisionPane = lazy(() => import("./DocxRevisionPane").then((m) => ({ default: m.DocxRevisionPane })));
+const DocxNotesDialog = lazy(() => import("./DocxNotesDialog").then((m) => ({ default: m.DocxNotesDialog })));
+const DocxIndexDialog = lazy(() => import("./DocxIndexDialog").then((m) => ({ default: m.DocxIndexDialog })));
+const DocxTocDialog = lazy(() => import("./DocxTocDialog").then((m) => ({ default: m.DocxTocDialog })));
+const DocxAutoFieldDialog = lazy(() => import("./DocxAutoFieldDialog").then((m) => ({ default: m.DocxAutoFieldDialog })));
+const DocxInfoFieldDialog = lazy(() => import("./DocxInfoFieldDialog").then((m) => ({ default: m.DocxInfoFieldDialog })));
+const DocxReferenceDialog = lazy(() => import("./DocxReferenceDialog").then((m) => ({ default: m.DocxReferenceDialog })));
+const DocxShapeArrangeDialog = lazy(() => import("./DocxShapeArrangeDialog").then((m) => ({ default: m.DocxShapeArrangeDialog })));
+const DocxShapeGallery = lazy(() => import("./DocxShapeGallery").then((m) => ({ default: m.DocxShapeGallery })));
+const DocxPictureEffectsGallery = lazy(() => import("./DocxPictureEffectsGallery").then((m) => ({ default: m.DocxPictureEffectsGallery })));
+const DocxPictureFormatPane = lazy(() => import("./DocxPictureFormatPane").then((m) => ({ default: m.DocxPictureFormatPane })));
+const DocxPictureAnchorDialog = lazy(() => import("./DocxPictureAnchorDialog").then((m) => ({ default: m.DocxPictureAnchorDialog })));
+const DocxPictureWrapDialog = lazy(() => import("./DocxPictureWrapDialog").then((m) => ({ default: m.DocxPictureWrapDialog })));
+const DocxTableDataDialog = lazy(() => import("./DocxTableDataDialog").then((m) => ({ default: m.DocxTableDataDialog })));
+const DocxStructureDialog = lazy(() => import("./DocxStructureDialog").then((m) => ({ default: m.DocxStructureDialog })));
+const DocxTableStyleDialog = lazy(() => import("./DocxTableStyleDialog").then((m) => ({ default: m.DocxTableStyleDialog })));
+const DocxBorderDialog = lazy(() => import("./DocxBorderDialog").then((m) => ({ default: m.DocxBorderDialog })));
+const DocxCellSizeDialog = lazy(() => import("./DocxCellSizeDialog").then((m) => ({ default: m.DocxCellSizeDialog })));
+const DocxFloatTableDialog = lazy(() => import("./DocxFloatTableDialog").then((m) => ({ default: m.DocxFloatTableDialog })));
+const DocxHeaderDialog = lazy(() => import("./DocxHeaderDialog").then((m) => ({ default: m.DocxHeaderDialog })));
+const DocxSectionDialog = lazy(() => import("./DocxSectionDialog").then((m) => ({ default: m.DocxSectionDialog })));
+const DocxLineDialog = lazy(() => import("./DocxLineDialog").then((m) => ({ default: m.DocxLineDialog })));
+const DocxPageDialog = lazy(() => import("./DocxPageDialog").then((m) => ({ default: m.DocxPageDialog })));
+const DocxTabsDialog = lazy(() => import("./DocxTabsDialog").then((m) => ({ default: m.DocxTabsDialog })));
+const DocxSpacingDialog = lazy(() => import("./DocxSpacingDialog").then((m) => ({ default: m.DocxSpacingDialog })));
+const DocxListDialog = lazy(() => import("./DocxListDialog").then((m) => ({ default: m.DocxListDialog })));
+const DocxStylePane = lazy(() => import("./DocxStylePane").then((m) => ({ default: m.DocxStylePane })));
+const TypographyDialog = lazy(() => import("./TypographyDialog").then((m) => ({ default: m.TypographyDialog })));
+const ScriptFontDialog = lazy(() => import("./ScriptFontDialog").then((m) => ({ default: m.ScriptFontDialog })));
+const DocxDirectionDialog = lazy(() => import("./DocxDirectionDialog").then((m) => ({ default: m.DocxDirectionDialog })));
 import { DocxEditor, type BundledFontProvider, type DocxEditorRef } from "@betteroffice/docx-react";
 import { createKimjungchulMeasurementProvider } from "../adapters/office/kimjungchulFontProvider";
 import "@betteroffice/docx-react/styles.css";
@@ -754,6 +756,7 @@ export default function DocxEditorPanel({
           : "bg-white rounded-2xl border-2 border-blue-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      <Suspense fallback={null}>
       {printing&&!guarded&&<DocxPrintDialog source={printing} title={doc.title} close={()=>setPrinting(null)}
         render={(bytes,ready,fail)=><DocxEditor documentBuffer={bytes} readOnly mode="viewing"
           className="w-full h-full" style={{width:"100%",height:"100%"}} toolbar={null} i18n={ko}
@@ -907,6 +910,7 @@ export default function DocxEditorPanel({
         setLines(null);
         requestAnimationFrame(()=>editorApiRef.current?.focus());
       }} save={bytes=>{setLines(null); void write("copy",bytes);}} />}
+      </Suspense>
       <OfficeRibbon
         onSections={async ()=>{
           const api=editorApiRef.current;

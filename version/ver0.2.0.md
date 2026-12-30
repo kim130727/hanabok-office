@@ -1,0 +1,44 @@
+# 하나복오피스 v0.2.0 개발 현황
+
+2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
+
+## 2026-12-30 · 리본 UI/UX 개선 (빠른 실행·통합 명령 검색·시각 계층)
+
+- **통합 명령 검색 확장**: `OfficeRibbon`의 상단 검색(`어떤 작업을 원하시나요?`)에서 `v0.2.0` 신규 고급 기능(자동 목차, 수식 갤러리, 언어·맞춤법, 문서 보호, 함수 모음 150종, 머리글·바닥글, 구역, 변경 추적, 댓글, 편지 병합, 콘텐츠 컨트롤, 접근성 검사, 인쇄·PDF 등)을 바로 검색하고 클릭 또는 Enter로 실행할 수 있게 연결했다.
+- **자주 쓰는 기능 전면 배치**: 좌측 빠른 실행 바에 `인쇄·PDF`, `원본 다운로드`를 전면 배치하고, 미저장(`unsaved`) 상태일 때 저장 버튼을 브랜드 네이비 알약(`hb-save-dirty`)으로 강조 표시했다.
+- **시각 완성도 개선**: 활성 탭 하단 강조선(`border-b-2`), 맥락 탭(`표`·`그림`) 앰버 배지 구분, 필 툴바 경계·입체감 보정, 글꼴 입력란 폭 확대(`96px → 114px`, 김정철고딕 잘림 해소), 상태 표시줄 활성 배율 강조를 적용했다.
+
+## 2026-12-30 · 슬라이드(`pptxgenjs`) 등 동적 청크 로드 실패 복구
+
+- 배포 갱신 직후 구 탭에서 이전 해시 청크(`pptxgen.es-*.js` 등)를 요청해 404가 발생하는 현상을 방지하기 위해 `demo/main.tsx`(및 `hanabok-os/src/main.tsx`)에 `vite:preloadError` 1회 자동 새로고침 복구 로직을 추가했다.
+- `useOfficeFile.ts`의 `reportError`에서 동적 모듈 로드 실패 시 영문 원시 URL 대신 한글 새로고침 안내를 표시하도록 개선하고, `demo/index.html` 제목을 `v0.2.0`으로 갱신했다.
+
+## 2026-12-30 · DOCX 다이얼로그 지연 로딩 분리 및 MS Office 2019 실측
+
+- `DocxEditorPanel`의 39개 DOCX 다이얼로그·패널을 `React.lazy` + `Suspense`로 분리해 초기 청크 크기를 **908.0 kB (gzip 232.1 kB) → 463.6 kB (gzip 138.9 kB)**로 약 49% 경량화했다.
+- 로컬 Microsoft Office 2019(`HomeStudent2019Retail`, `16.0.19127.21032`)에서 `npm run verify:office` 실측을 수행해 `golden-docx`(Word, 2쪽·표 1개), `golden-xlsx`(Excel, 수식 5건·이름 범위·가로 인쇄), `golden-pptx`(PowerPoint, 2슬라이드·16:9) 3종 모두 `ok: true`를 확인하고 [office-capture.json](../reports/office-capture.json)을 갱신했다.
+
+## 2026-12-30 · GitHub Actions 간소화 (`hanabok-os` 전환 반영)
+
+- `hanabok-os`의 소스 동기화(`npm run sync:office`) 구조 전환에 따라 구 `.tgz` 자동 출시·`saenuree3` 알림용 `.github/workflows/release.yml`과 `scripts/automation/`을 제거했다.
+- `.github/workflows/ci.yml`을 순수 `hanabok-office` 품질 검증(`typecheck`, `test`, `verify:gate`, `build`, `build:demo`, `build:desktop`) 전용으로 간소화했다.
+
+## 2026-12-30 · v0.2.0 릴리스 준비 및 `postech` 통합
+
+### 주요 변경
+
+- **`postech` 통합 (`b2f05a4`)**: `DOCX-381~700`(32커밋, DOCX 전 구간 완료) 및 `XLSX-401~550`(15커밋, 수학·삼각·쌍곡선·행렬·문자·달력·참조·동적 배열·람다·정보 검사·기술 통계·분위수 함수) 총 470개 호환 기능을 `main`에 반영했다. 구현 지표는 **1,710 / 3,000개(57%)**다.
+- **웹 패키지 저장 경계 및 자동 출시**: 라이브러리 빌드에서 `IndexedDB`·`localStorage` 직접 접근을 제외하고 호스트 포트(`OfficeFilePort` / `OfficeWorkspacePort`)로 위임하며(`DocxLanguagePane`도 `__HANABOK_HOST_PACKAGE__` 빌드에서는 메모리 설정으로 폴백), `v0.2.0` 태그 기반 GitHub Release 및 `saenuree3` 호스트 알림(`hanabok_product_released`) 파이프라인을 적용한다.
+- **버전 상향**: 호스트가 SHA-256으로 고정한 `0.1.0`과 분리된 신규 정식 릴리스를 위해 `package.json`과 `package-lock.json`을 `0.2.0`으로 상향했다.
+
+### 검증 결과
+
+- `npm run typecheck`, `npm run verify:contracts`(928건 / 3,000기능), `npm run verify:gate`(`CORE-100`), `node verification/generate-ui-mappings.mjs --check`(1,000·3,000기능) 통과.
+- `scripts/automation/check-port.ts` 타입 호환성 검사, `scripts/automation` 단위 테스트 7건 및 `package_release.py` 로컬 패키지·매니페스트 검증 통과.
+- `npm run build`, `npm run build:demo`, `npm run build:desktop`, `npm pack --dry-run` 통과.
+- 단위 테스트 412건 중 411건 통과 (`CORE-229`는 로컬 Node v20.11.0의 ESM 감지 제한으로 `--experimental-detect-module` 적용 시 4/4 통과 확인, CI 기준 Node 24.16.0).
+
+### 미확인 사항과 다음 작업
+
+- `v0.2.0` 태그 푸시 후 GitHub Actions(`release.yml`)의 실제 Release 게시 및 `saenuree3` 수신 워크플로 연동 확인.
+- Windows 설치판 실기 검증 및 `XLSX-551~` 연속 확률분포 등 잔여 호환 기능 개발.
