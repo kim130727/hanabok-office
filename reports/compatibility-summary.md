@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1008건
-- **기능 구현률 (참고 지표)**: 59.7% (1790 / 3000)
+- **상세 계약(Contract) 작성 수**: 1018건
+- **기능 구현률 (참고 지표)**: 60% (1800 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1120 | 37.3% |
-| `native` | 620 | 20.7% |
+| `unknown` | 1110 | 37.0% |
+| `native` | 630 | 21.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1150 | 38.3% |
-| `proposed` | 1120 | 37.3% |
+| `roundtrip-tested` | 1160 | 38.7% |
+| `proposed` | 1110 | 37.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1050,3 +1050,13 @@
 | `XLSX-628` | VDB | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-629` | DOLLARDE | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-630` | DOLLARFR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-631` | ACCRINT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-632` | ACCRINTM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-633` | DISC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-634` | INTRATE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-635` | PRICEDISC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-636` | PRICEMAT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-637` | RECEIVED | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-638` | YIELDDISC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-639` | YIELDMAT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-640` | PRICE | P2 | `native` | `roundtrip-tested` | No |

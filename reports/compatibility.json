@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1008,
-  "implementationRate": 59.7,
+  "contractCount": 1018,
+  "implementationRate": 60,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1790,
-    "roundtripTested": 1150,
+    "implemented": 1800,
+    "roundtripTested": 1160,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 620,
+    "native": 630,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1120,
+    "unknown": 1110,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1150,
+    "roundtrip-tested": 1160,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1120,
+    "proposed": 1110,
     "specified": 10
   },
   "contracts": [
@@ -8103,6 +8103,86 @@
     {
       "id": "XLSX-630",
       "title": "DOLLARFR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-631",
+      "title": "ACCRINT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-632",
+      "title": "ACCRINTM",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-633",
+      "title": "DISC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-634",
+      "title": "INTRATE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-635",
+      "title": "PRICEDISC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-636",
+      "title": "PRICEMAT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-637",
+      "title": "RECEIVED",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-638",
+      "title": "YIELDDISC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-639",
+      "title": "YIELDMAT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-640",
+      "title": "PRICE",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

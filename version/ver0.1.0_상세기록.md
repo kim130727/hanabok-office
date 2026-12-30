@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-631~640 채권 가격 함수)
+
+- **개발** — 수식 탭의 [채권 가격](../docs/하나복오피스_XLSX_채권_가격_함수.md)에 ACCRINT, ACCRINTM, DISC, INTRATE, PRICEDISC, PRICEMAT, RECEIVED, YIELDDISC, YIELDMAT, PRICE를 연결했다. 날짜는 셀 참조, 일련번호, 큰따옴표로 감싼 YYYY-MM-DD로 받는다. 달력에 없는 날짜는 차단하고 유효한 날짜는 DATE 수식으로 저장한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 합성 자료 948건의 원식과 갤러리 결과를 비교했다. Rust·WASM에서도 저장 전후 모두 동일 오류 또는 상대 오차 1e-12 이내였다. 첫 이자일 전후, 윤년과 월말, 일수 기준 0~4, 결제일과 만기일의 순서, 이율·금액과 연간 지급 횟수를 확인했다. 기준 Excel이 3인수 ACCRINTM을 거부하므로 생략된 액면가를 1000으로 명시했다.
+- **검증** — 신규 단위 테스트 6건, npm test 대상 전체 461건 단일 작업자 실행, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 1,018건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,800/3,000개(60%)다.
+- **화면** — 웹과 데스크톱 미리보기 각 26건씩 총 52건을 통과했다. 키보드 이동, 360px 폭, 잘못된 날짜와 순환 참조 차단, 채권 가격과 미수 이자 수식 및 금액 서식의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-bond.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-bond-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-bond.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-bond-narrow.png)
+- **제한과 미확인** — Windows 설치판 및 다른 Excel 버전과 LET 미지원 환경은 미확인이다. 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-641~650 채권 이표 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-621~630 금융 할인·감가상각)
 
 - **개발** — 수식 탭의 [할인·감가상각](../docs/하나복오피스_XLSX_금융_할인_및_감가상각.md)에 XNPV, XIRR, MIRR, SLN, SYD, DB, DDB, VDB, DOLLARDE, DOLLARFR를 연결했다. 첫 날짜와 할인율, 잔존 가치, 부분 기간, 배수와 정액법 전환을 검증했다. 보정식에서도 원본 셀 참조를 유지한다.
