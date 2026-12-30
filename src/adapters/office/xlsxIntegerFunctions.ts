@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const bitwiseFunctions=[
+  {id:"xlsx.671",name:"OCT2BIN",description:"8진수를 2진수 문자열로 변환합니다.",arity:"bitwise",required:1,max:2,help:"8진수, [자릿수]",example:'"17", 8'},
+  {id:"xlsx.672",name:"OCT2DEC",description:"8진수를 10진수로 변환합니다.",arity:"bitwise",required:1,max:1,help:"8진수",example:'"377"'},
+  {id:"xlsx.673",name:"OCT2HEX",description:"8진수를 16진수 문자열로 변환합니다.",arity:"bitwise",required:1,max:2,help:"8진수, [자릿수]",example:'"377", 4'},
+  {id:"xlsx.674",name:"BITAND",description:"두 수의 같은 위치에서 두 비트가 모두 1이면 1을 남깁니다.",arity:"bitwise",required:2,max:2,help:"첫 번째 정수, 두 번째 정수",example:'12, 10'},
+  {id:"xlsx.675",name:"BITOR",description:"두 수의 같은 위치에서 한 비트라도 1이면 1을 남깁니다.",arity:"bitwise",required:2,max:2,help:"첫 번째 정수, 두 번째 정수",example:'12, 10'},
+  {id:"xlsx.676",name:"BITXOR",description:"두 수의 같은 위치에서 두 비트가 다르면 1을 남깁니다.",arity:"bitwise",required:2,max:2,help:"첫 번째 정수, 두 번째 정수",example:'12, 10'},
+  {id:"xlsx.677",name:"BITLSHIFT",description:"지정한 비트 수만큼 왼쪽으로 이동합니다.",arity:"bitwise",required:2,max:2,help:"정수, 이동할 비트 수",example:'3, 4'},
+  {id:"xlsx.678",name:"BITRSHIFT",description:"지정한 비트 수만큼 오른쪽으로 이동합니다.",arity:"bitwise",required:2,max:2,help:"정수, 이동할 비트 수",example:'13, 2'},
+  {id:"xlsx.679",name:"DELTA",description:"두 수가 같으면 1, 다르면 0을 반환합니다.",arity:"bitwise",required:1,max:2,help:"숫자, [비교할 숫자]",example:'5, 5'},
+  {id:"xlsx.680",name:"GESTEP",description:"숫자가 기준값 이상이면 1, 작으면 0을 반환합니다.",arity:"bitwise",required:1,max:2,help:"숫자, [기준값]",example:'7, 5'},
+] as const;
+
 export const engineeringFunctions=[
   {id:"xlsx.661",name:"CONVERT",description:"서로 호환되는 단위 사이에서 값을 변환합니다.",arity:"engineering",required:3,max:3,help:"값, 원래 단위, 변환할 단위",example:'2.5, "km", "m"'},
   {id:"xlsx.662",name:"BIN2DEC",description:"2진수를 10진수 숫자로 변환합니다.",arity:"engineering",required:1,max:1,help:"2진수",example:'"1100100"'},
@@ -341,7 +354,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -352,6 +365,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  bitwise:"8진수·비트 연산 인수",
   engineering:"단위·진법 변환 인수",
   advanced:"고급 금융 인수",
   coupon:"채권 이표 인수",
@@ -1330,7 +1344,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
   const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
-  const [min,max]=entry.arity==="engineering"?[entry.required,entry.max]:
+  const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"?[entry.required,entry.max]:
     entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
@@ -1389,7 +1403,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   if (arity==="language"||arity==="regexTest"||arity==="regexReplace"||arity==="regexExtract")
     return patternPlan(entry.name,args,address,sourceText);
   if (arity==="split") return splitPlan(args,address,sourceText);
-  const formula=entry.name==="PHONETIC"&&phonetics?.size
+  const formula=entry.arity==="bitwise"?bitwiseFormula(entry.name,args):
+    entry.name==="PHONETIC"&&phonetics?.size
     ?phoneticFormula(args[0],phonetics):compatibleFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
   return scalarPlan(formula,address);
@@ -1643,6 +1658,29 @@ function unitFormula(args:string[],direct:string) {
     `_native,(${value}*_srcscale+_srcoffset-_dstoffset)/_dstscale)))`;
   return guard(`LET(_native,${direct},IF(AND(ISERROR(_native),NOT(ISNA(_native))),_native,`+
     `IFERROR(${lookup},NA())))`);
+}
+
+function bitwiseFormula(name:typeof bitwiseFunctions[number]["name"],args:string[]) {
+  const direct=name+"("+args.join(",")+")";
+  if (!name.startsWith("BIT")) {
+    // Excel evaluates places or the comparison threshold first. Probe it
+    // with a valid first argument so errors retain their original type.
+    if (args.length<2||numericLiteral(args[0])||numericLiteral(args[1])&&Number(args[1])>0) return direct;
+    const probe=name+"(0,"+args[1]+")";
+    return "IF(ISERROR("+probe+"),"+probe+","+direct+")";
+  }
+
+  const shift=name==="BITLSHIFT"||name==="BITRSHIFT";
+  if (!shift&&args.every(numericLiteral)) return direct;
+  // Coerce logicals and numeric text before the engine checks 48-bit bounds.
+  const [x,y]=args.map(arg=>numericLiteral(arg)?arg:arg+"+0");
+  const call=name+"(_bits,_by)";
+  // Excel 16.0.20729 truncates shifts toward zero. Zero stays zero, and
+  // shifting by 49..53 clears a valid operand even in the left direction.
+  const result=shift
+    ?`IF(_bits=0,0,IF(ISERROR(_out),_out,IF(ABS(TRUNC(_by))>48,0,IF(_out>281474976710655,SQRT(-1),_out))))`
+    :"_out";
+  return `LET(_bits,${x},_by,${y},_out,${call},IF(ISERROR(_bits),_bits,IF(ISERROR(_by),_by,${result})))`;
 }
 
 function compatibleFormula(name:Entry["name"],args:string[]) {

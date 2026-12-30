@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-30 · postech 공학 비트 연산
+
+- **완료** — [XLSX-671~680 비트 연산](../docs/하나복오피스_XLSX_공학_비트_연산.md)을 수식 탭 함수 모음에 추가했다. 8진수 변환 3종, 비트 논리 연산과 이동 5종, DELTA와 GESTEP으로 구성한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 2,276건을 대조했다. Rust·WASM 저장 전과 재열기 후 숫자, 문자열과 오류 코드가 모두 일치했다. 30비트 부호, 48비트 상한, 논리값 처리와 음수 이동량을 확인했다.
+- **검증** — 신규 단위 테스트 8건, 전체 테스트 489건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,058건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,840/3,000개(61.3%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 30건 통과. 키보드 전환, 순환 참조 차단, 360px 화면의 미리보기와 입력 버튼, 저장 후 기존 내용 교체 확인을 검사했다. [웹](../verification/ribbon-snapshots/demo/xlsx-bitwise.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-bitwise-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-bitwise.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-bitwise-narrow.png)
+- **제한과 미확인** — Windows 설치판, 다른 Excel 버전 및 LET 미지원 환경은 미확인이다. 웹 빌드는 Node 힙 800MB에서 중단되어 1,024MB로 재실행해 통과했다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-681~690 복소수 기본 함수.
+
 ## 2026-12-30 · postech 공학 단위와 진법 변환
 
 - **완료** — [XLSX-661~670 단위·진법](../docs/하나복오피스_XLSX_공학_단위와_진법_변환.md)을 기존 수식 탭 함수 모음에 추가했다. CONVERT와 2진수·10진수·16진수에서 변환하는 함수 9종을 지원한다. 단위 기호의 대소문자, 접두어, 음수의 2의 보수 표현, 자릿수와 앞자리 0을 보존한다.

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1048,
-  "implementationRate": 61,
+  "contractCount": 1058,
+  "implementationRate": 61.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1830,
-    "roundtripTested": 1190,
+    "implemented": 1840,
+    "roundtripTested": 1200,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 660,
+    "native": 670,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1080,
+    "unknown": 1070,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1190,
+    "roundtrip-tested": 1200,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1080,
+    "proposed": 1070,
     "specified": 10
   },
   "contracts": [
@@ -8423,6 +8423,86 @@
     {
       "id": "XLSX-670",
       "title": "HEX2OCT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-671",
+      "title": "OCT2BIN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-672",
+      "title": "OCT2DEC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-673",
+      "title": "OCT2HEX",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-674",
+      "title": "BITAND",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-675",
+      "title": "BITOR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-676",
+      "title": "BITXOR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-677",
+      "title": "BITLSHIFT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-678",
+      "title": "BITRSHIFT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-679",
+      "title": "DELTA",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-680",
+      "title": "GESTEP",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",
