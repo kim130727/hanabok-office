@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 630,
+      "native": 640,
       "adapter": 1180,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1110,
+      "unknown": 1100,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1160,
+      "roundtrip-tested": 1170,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1110,
+      "proposed": 1100,
       "specified": 10
     }
   },
@@ -6521,19 +6521,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "채권 이표 함수 10종. 일수 기준 5종, 결제일과 만기일, 윤년과 월말, 이자 지급 횟수 및 오류를 한국어 Excel과 비교한다."
       },
       "featureCount": 10,
       "featureIds": [

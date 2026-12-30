@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -12,7 +12,7 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
   {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
   {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions},{title:"금융 상환",items:repaymentFunctions},
-  {title:"할인·감가상각",items:discountFunctions},{title:"채권 가격",items:bondFunctions}];
+  {title:"할인·감가상각",items:discountFunctions},{title:"채권 가격",items:bondFunctions},{title:"채권 이표",items:couponFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -139,6 +139,14 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "SLOPE": case "INTERCEPT": inputHint="y값을 먼저, x값을 나중에 입력하세요. 서로 다른 x값이 두 개 이상 필요합니다."; break;
       case "STEYX": inputHint="y값을 먼저 입력하세요. 숫자 쌍이 세 개 이상 필요합니다."; break;
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
+    }
+  }
+  if (entry.arity==="coupon") {
+    switch (entry.name) {
+      case "YIELD": inputHint="가격과 상환액은 액면 100당 금액입니다. 연간 지급 횟수는 1, 2, 4입니다."; break;
+      case "DURATION": case "MDURATION": inputHint="연 이율과 연 수익률은 5% 또는 0.05처럼 입력하세요. 연간 지급 횟수는 1, 2, 4입니다."; break;
+      case "TBILLEQ": inputHint='결제일부터 만기일까지는 최대 1년입니다. 날짜는 셀, 일련번호 또는 "2024-01-01" 형식으로 입력하세요.'; break;
+      default: inputHint="결제일은 만기일보다 앞서야 합니다. 연간 지급 횟수는 1, 2, 4입니다.";
     }
   }
   if (entry.arity==="bond") {
@@ -296,7 +304,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
             <p>셀에는 Excel 원식을 저장합니다. 여기서는 셀에 #NAME?이 표시되며 Excel에서 다시 계산됩니다.</p>
             {formula&&!result&&<p aria-live="polite">{estimate?.formula===formula?estimate.message:"미리보기 계산 중…"} · Excel 결과와 다를 수 있습니다.</p>}
           </div>}
-          {entry.arity==="bond"&&<p className="text-xs leading-5 text-slate-600">날짜는 셀, 일련번호 또는 "2024-01-01" 형식입니다. 일수 기준은 0 미국 30/360(기본), 1 실제/실제, 2 실제/360, 3 실제/365, 4 유럽 30/360입니다.</p>}
+          {(entry.arity==="bond"||entry.arity==="coupon"&&entry.name!=="TBILLEQ")&&<p className="text-xs leading-5 text-slate-600">날짜는 셀, 일련번호 또는 "2024-01-01" 형식입니다. 일수 기준은 0 미국 30/360(기본), 1 실제/실제, 2 실제/360, 3 실제/365, 4 유럽 30/360입니다.</p>}
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}

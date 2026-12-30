@@ -20,7 +20,7 @@
     {
       "id": "CONTRACTS_SCHEMA",
       "ok": true,
-      "detail": "1018 contracts valid",
+      "detail": "1028 contracts valid",
       "featureIds": [
         "CORE-091"
       ]
@@ -128,7 +128,7 @@
       "product": "HomeStudent2019Retail",
       "build": "16.0.19127.21032",
       "channel": "Production::CC",
-      "capturedUtc": "2026-12-26T23:19:02.6012438Z",
+      "capturedUtc": "2026-12-30T04:10:11.0868963Z",
       "results": [
         {
           "id": "golden-docx",
@@ -138,7 +138,7 @@
         {
           "id": "golden-xlsx",
           "ok": true,
-          "sha256": "58466B7F3CE781B8B68FDA7E818FB5AE6BB27C8BCFBBD13F0586099DAFF98BD6"
+          "sha256": "BF83B0E423AC398418F5AE829EBC1108B82A443609A697A84272FCE47CEAF0E2"
         },
         {
           "id": "golden-pptx",

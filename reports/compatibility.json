@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1018,
-  "implementationRate": 60,
+  "contractCount": 1028,
+  "implementationRate": 60.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1800,
-    "roundtripTested": 1160,
+    "implemented": 1810,
+    "roundtripTested": 1170,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 630,
+    "native": 640,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1110,
+    "unknown": 1100,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1160,
+    "roundtrip-tested": 1170,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1110,
+    "proposed": 1100,
     "specified": 10
   },
   "contracts": [
@@ -8183,6 +8183,86 @@
     {
       "id": "XLSX-640",
       "title": "PRICE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-641",
+      "title": "YIELD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-642",
+      "title": "DURATION",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-643",
+      "title": "MDURATION",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-644",
+      "title": "COUPDAYBS",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-645",
+      "title": "COUPDAYS",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-646",
+      "title": "COUPDAYSNC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-647",
+      "title": "COUPNCD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-648",
+      "title": "COUPNUM",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-649",
+      "title": "COUPPCD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-650",
+      "title": "TBILLEQ",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

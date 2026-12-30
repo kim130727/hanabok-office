@@ -431,7 +431,7 @@ export function OfficeRibbon({
     if (onPrint) items.push({ label: "인쇄 · PDF", keywords: "print pdf 인쇄 출력", disabled: busy, onRun: onPrint });
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
-    if (onMathFunctions) items.push({ label: "함수 모음 (150종)", keywords: "formula function excel 수식 함수 수학 통계 람다 배열 달력", disabled: busy || !canEdit, onRun: onMathFunctions });
+    if (onMathFunctions) items.push({ label: "함수 모음", keywords: "formula function excel 수식 함수 수학 통계 람다 배열 달력 금융 채권 이표 수익률 듀레이션", disabled: busy || !canEdit, onRun: onMathFunctions });
     if (onToc) items.push({ label: "자동 목차", keywords: "toc 목차 차례", disabled: busy || !canEdit, onRun: onToc });
     if (onMath) items.push({ label: "수식 갤러리 (OMML)", keywords: "math equation omml 수식 분수 근호", disabled: busy || !canEdit, onRun: onMath });
     if (onLanguage) items.push({ label: "언어 · 맞춤법 검사", keywords: "spell language dictionary 맞춤법 언어 사전 자동 고침", disabled: busy || !canEdit, onRun: onLanguage });

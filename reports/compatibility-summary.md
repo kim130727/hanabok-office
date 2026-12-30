@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1018건
-- **기능 구현률 (참고 지표)**: 60% (1800 / 3000)
+- **상세 계약(Contract) 작성 수**: 1028건
+- **기능 구현률 (참고 지표)**: 60.3% (1810 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1110 | 37.0% |
-| `native` | 630 | 21.0% |
+| `unknown` | 1100 | 36.7% |
+| `native` | 640 | 21.3% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1160 | 38.7% |
-| `proposed` | 1110 | 37.0% |
+| `roundtrip-tested` | 1170 | 39.0% |
+| `proposed` | 1100 | 36.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1060,3 +1060,13 @@
 | `XLSX-638` | YIELDDISC | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-639` | YIELDMAT | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-640` | PRICE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-641` | YIELD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-642` | DURATION | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-643` | MDURATION | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-644` | COUPDAYBS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-645` | COUPDAYS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-646` | COUPDAYSNC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-647` | COUPNCD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-648` | COUPNUM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-649` | COUPPCD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-650` | TBILLEQ | P2 | `native` | `roundtrip-tested` | No |

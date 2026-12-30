@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const couponFunctions=[
+  {id:"xlsx.641",name:"YIELD",description:"정기 이자 지급 채권의 연 수익률을 구합니다.",arity:"coupon",required:6,max:7,dates:2,rates:[2],help:"결제일, 만기일, 이율, 가격, 상환액, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 5%, 98, 100, 2, 0'},
+  {id:"xlsx.642",name:"DURATION",description:"현금 흐름의 현재 가치로 가중한 평균 회수 기간(년)을 구합니다.",arity:"coupon",required:5,max:6,dates:2,rates:[2,3],help:"결제일, 만기일, 이율, 수익률, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 5%, 4%, 2, 0'},
+  {id:"xlsx.643",name:"MDURATION",description:"채권의 수정 듀레이션(년)을 구합니다.",arity:"coupon",required:5,max:6,dates:2,rates:[2,3],help:"결제일, 만기일, 이율, 수익률, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 5%, 4%, 2, 0'},
+  {id:"xlsx.644",name:"COUPDAYBS",description:"이자 기간 시작일부터 결제일까지의 일수를 구합니다.",arity:"coupon",required:3,max:4,dates:2,rates:[],help:"결제일, 만기일, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 2, 0'},
+  {id:"xlsx.645",name:"COUPDAYS",description:"결제일이 속한 이자 기간의 일수를 구합니다.",arity:"coupon",required:3,max:4,dates:2,rates:[],help:"결제일, 만기일, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 2, 0'},
+  {id:"xlsx.646",name:"COUPDAYSNC",description:"결제일부터 다음 이자 지급일까지의 일수를 구합니다.",arity:"coupon",required:3,max:4,dates:2,rates:[],help:"결제일, 만기일, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 2, 0'},
+  {id:"xlsx.647",name:"COUPNCD",description:"결제일 다음 이자 지급일의 일련번호를 구합니다.",arity:"coupon",required:3,max:4,dates:2,rates:[],help:"결제일, 만기일, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 2, 0'},
+  {id:"xlsx.648",name:"COUPNUM",description:"결제일 이후 만기까지 남은 이자 지급 횟수를 구합니다.",arity:"coupon",required:3,max:4,dates:2,rates:[],help:"결제일, 만기일, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 2, 0'},
+  {id:"xlsx.649",name:"COUPPCD",description:"결제일 또는 그 이전의 최근 이자 지급일을 일련번호로 구합니다.",arity:"coupon",required:3,max:4,dates:2,rates:[],help:"결제일, 만기일, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 2, 0'},
+  {id:"xlsx.650",name:"TBILLEQ",description:"단기 국채의 할인율을 채권 등가 수익률로 환산합니다.",arity:"coupon",required:3,max:3,dates:2,rates:[2],help:"결제일, 만기일, 할인율",example:'"2024-04-01", "2025-01-01", 5%'},
+] as const;
+
 export const bondFunctions=[
   {id:"xlsx.631",name:"ACCRINT",description:"정기 이자 지급 채권의 미수 이자를 구합니다.",arity:"bond",required:6,max:8,dates:3,rates:[3],help:"발행일, 첫 이자일, 결제일, 이율, 액면가, 지급 횟수, [기준, 계산 방식]",example:'"2024-01-01", "2024-07-01", "2024-04-01", 5%, 1000, 2, 0'},
   {id:"xlsx.632",name:"ACCRINTM",description:"만기 일시 지급 채권의 미수 이자를 구합니다.",arity:"bond",required:3,max:5,dates:2,rates:[2],help:"발행일, 결제일, 이율, [액면가, 기준]",example:'"2024-01-01", "2024-07-01", 5%, 1000, 0'},
@@ -302,7 +315,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -313,6 +326,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  coupon:"채권 이표 인수",
   bond:"채권 가격 인수",
   discount:"금융 할인·감가상각 인수",
   repayment:"금융 상환 인수",
@@ -521,7 +535,7 @@ function bondDate(token:string) {
 }
 
 type BondEntry=typeof bondFunctions[number];
-function bondPlan(entry:BondEntry,parts:string[],address:string) {
+function bondPlan(entry:BondEntry|typeof couponFunctions[number],parts:string[],address:string) {
   const {name,required,max,dates,rates}=entry;
   if (parts.length<required||parts.length>max) throw Error("채권 함수의 필수 인수와 선택 인수 개수를 확인하세요.");
   const inputs:ReturnType<typeof matrixRange>[]=[];
@@ -541,9 +555,63 @@ function bondPlan(entry:BondEntry,parts:string[],address:string) {
   });
   // Excel rejects a three-argument ACCRINTM in a saved worksheet.
   if (name==="ACCRINTM"&&args.length===3) args.push("1000");
-  const formula=bondFormula(name,args);
+  const formula=entry.arity==="coupon"?couponFormula(entry.name,args):bondFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
   return gridPlan(formula,address,1,1,inputs,()=>formula);
+}
+
+function couponFormula(name:typeof couponFunctions[number]["name"],args:string[]) {
+  const direct=name+"("+args.join(",")+")";
+  if (name==="COUPNUM"||name==="COUPPCD"||name==="COUPNCD") return direct;
+  const [start,end,rate,value,redemption]=args;
+  if (name==="TBILLEQ") {
+    // A full leap year has two complete half-year compounding periods.
+    return `LET(_native,${direct},IF(ISERROR(_native),_native,IF(INT(${end})-INT(${start})=366,`+
+      `2*(SQRT(360/(360-366*${rate}))-1),_native)))`;
+  }
+  const index=name==="YIELD"?5:name==="DURATION"||name==="MDURATION"?4:2;
+  const schedule="_settle,_maturity,_freq,_basis";
+  const prefix=`LET(_native,${direct},_settle,INT(${start}),_maturity,INT(${end}),`+
+    `_freq,TRUNC(${args[index]}),_basis,TRUNC(${args[index+1]??"0"}),`+
+    `IF(ISERROR(_native),_native,LET(_prev,COUPPCD(${schedule}),_next,COUPNCD(${schedule}),`;
+  const elapsed=`IF(_basis=0,ROUND(360*${bondYear("_prev","_settle","0")},0),COUPDAYBS(${schedule}))`;
+  if (name==="COUPDAYBS") return prefix+elapsed+")))";
+  // For February schedules the displayed payment date may have been
+  // shifted to month-end. Anchor regular periods to the maturity day.
+  if (name==="COUPDAYS") return prefix+
+    "IF(AND(_basis=1,OR(AND(MONTH(_maturity)=2,DAY(_maturity)=28),DAY(_maturity)=30)),"+
+    "LET(_step,12/_freq,_anchor,EDATE(_maturity,-_step*COUPNUM(_settle,_maturity,_freq,1)),"+
+    "IF(MONTH(_prev)=2,EDATE(_prev,_step)-_prev,"+
+    "IF(AND(MONTH(_next)=2,_freq>1),_next-IF(DAY(_next)=29,EDATE(_next,-_step),EOMONTH(_next,-_step)),"+
+    "EDATE(_anchor,_step)-_anchor))),_native))))";
+  if (name==="COUPDAYSNC") return prefix+
+    `IF(_basis=0,360/_freq-${elapsed},IF(_basis=4,DAYS360(_settle,_next,TRUE),_native)))))`;
+
+  // Price cash flows from a full coupon date, then subtract accrued time.
+  const fraction=`_elapsed,${elapsed},_frac,_elapsed/COUPDAYS(${schedule}),`;
+  if (name==="DURATION"||name==="MDURATION") {
+    const duration=`(DURATION(_prev,_maturity,${rate},${value},_freq,0)-_frac/_freq)`;
+    return prefix+fraction+duration+(name==="MDURATION"?`/(1+${value}/_freq)`:"") + ")))";
+  }
+  // In the final period, actual-day bases use the true interval. The
+  // denominator for 30/360 is measured independently of accrued interest.
+  const last=`LET(_period,IF(OR(_basis=0,_basis=4),360/_freq,_maturity-_prev),`+
+    `_remaining,IF(OR(_basis=0,_basis=4),DAYS360(_settle,_maturity,TRUE),_maturity-_settle),`+
+    `((_redemption+_coupon)/(_price+_coupon*_elapsed/_period)-1)*_freq*_period/_remaining)`;
+  return prefix+fraction+`_count,COUPNUM(${schedule}),_coupon,100*${rate}/_freq,_price,${value},_redemption,${redemption},`+
+    `IF(_count=1,${last},IF(OR(_basis=2,_basis=3),IF(_elapsed=0,`+
+    `YIELD(_settle,_maturity,${rate},_price,_redemption,_freq,1),${couponYield()}),_native)))))`;
+}
+
+// Newton steps invert the dirty price for actual/360 and actual/365.
+// Use the native estimate as the starting point and retain live references.
+function couponYield() {
+  const steps=Array.from({length:5},(_,i)=>
+    `_r${i+1},LET(_r,_r${i},_factor,1+_r,_cash,-PV(_r,_count,_coupon,_redemption),`+
+    `_slope,IF(_r=0,-_count*(_redemption+_coupon*(_count+1)/2),`+
+    `(_coupon/_r-_redemption)*_count*_factor^(-_count-1)-_coupon*(1-_factor^(-_count))/_r^2),`+
+    `_r-(_cash-_dirty/_factor^_frac)/(_slope+_frac*_cash/_factor))`);
+  return "LET(_dirty,_price+_coupon*_frac,_r0,_native/_freq,"+steps.join(",")+",_r5*_freq)";
 }
 
 function accruedFormula(args:string[],direct:string) {
@@ -1118,7 +1186,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return lambdaPlan(entry,raw,address);
   if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
-  if (entry.arity==="bond") return bondPlan(entry,parts,address);
+  if (entry.arity==="bond"||entry.arity==="coupon") return bondPlan(entry,parts,address);
   if (entry.arity==="repayment"||entry.arity==="discount") return financialPlan(entry,parts,address);
   if (arity==="forecastGrid") return forecastGrid(entry.name,parts,address);
   if (arity==="ets") {
