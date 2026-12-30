@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const quantileFunctions=[
+  {id:"xlsx.541",name:"PERCENTILE.EXC",description:"양 끝점을 제외한 백분위수의 값을 구합니다.",arity:"percentile",example:"A2:B4, 25%"},
+  {id:"xlsx.542",name:"PERCENTRANK.INC",description:"최솟값과 최댓값을 포함한 상대 순위를 구합니다.",arity:"percentRank",example:"A2:B4, 3, 3"},
+  {id:"xlsx.543",name:"PERCENTRANK.EXC",description:"양 끝점을 제외한 상대 순위를 구합니다.",arity:"percentRank",example:"A2:B4, 3, 3"},
+  {id:"xlsx.544",name:"QUARTILE.INC",description:"최솟값과 최댓값을 포함해 사분위수를 구합니다.",arity:"quartile",example:"A2:B4, 1"},
+  {id:"xlsx.545",name:"QUARTILE.EXC",description:"양 끝점을 제외하고 사분위수를 구합니다.",arity:"quartile",example:"A2:B4, 1"},
+  {id:"xlsx.546",name:"RANK.AVG",description:"같은 값은 해당 순위의 평균으로 표시합니다.",arity:"rankAvg",example:"3, A2:B4, 0"},
+  {id:"xlsx.547",name:"MODE.MULT",description:"가장 자주 나타나는 값을 한 열에 모두 표시합니다.",arity:"modes",example:"A2:B4"},
+  {id:"xlsx.548",name:"STDEVA",description:"논리값과 텍스트를 포함해 표본 표준편차를 구합니다.",arity:"many",example:"A2:B4"},
+  {id:"xlsx.549",name:"STDEVPA",description:"논리값과 텍스트를 포함해 모집단 표준편차를 구합니다.",arity:"many",example:"A2:B4"},
+  {id:"xlsx.550",name:"VARA",description:"논리값과 텍스트를 포함해 표본 분산을 구합니다.",arity:"many",example:"A2:B4"},
+] as const;
+
 export const statisticsFunctions=[
   {id:"xlsx.531",name:"AVEDEV",description:"평균에서 각 값까지의 거리의 평균을 구합니다.",arity:"many",example:"A2:A4"},
   {id:"xlsx.532",name:"AVERAGEA",description:"참조 범위의 논리값과 텍스트도 포함해 평균을 구합니다.",arity:"many",example:"A2:B4"},
@@ -172,7 +185,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -183,6 +196,8 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
+  rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
   trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
   cellInfo:"정보 종류, 셀 또는 범위",environment:"정보 종류(큰따옴표로 입력)",
   errorType:"오류, 값 또는 셀 1개",formulaCheck:"수식을 검사할 셀 1개",refCheck:"셀, 범위 또는 값",
@@ -603,6 +618,62 @@ function lambdaPlan(entry:LambdaEntry,raw:string,address:string) {
   });
 }
 
+// MODE.MULT needs the current frequency distribution to reserve exactly
+// the output cells. Keep the formula itself live and let the engine order ties.
+function modeInputs(raw:string) {
+  const args=splitArguments(raw);
+  if (!args.length||args.length>255) throw Error("숫자와 범위는 최대 255개까지 입력하세요.");
+  const refs:ReturnType<typeof arrayInput>[]=[],numbers:number[]=[];
+  let size=0;
+  const tokens=args.map(s=>{
+    if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)) {
+      if (s.replace(/\D/g,"").length>15) throw Error("숫자는 15자리까지 입력하세요.");
+      numbers.push(Number(s));
+      return s;
+    }
+    const input=arrayInput(s);
+    size+=input.rows*input.cols;
+    refs.push(input);
+    return input.ref;
+  });
+  if (size+numbers.length>1024) throw Error("최빈값 입력은 합계 1,024개까지 지원합니다.");
+  return {refs,numbers,source:"MODE.MULT("+tokens.join(",")+")"};
+}
+
+function modeCount(numbers:number[]) {
+  const counts=new Map<number,number>();
+  for (const n of numbers) counts.set(n,(counts.get(n)??0)+1);
+  const max=Math.max(0,...counts.values());
+  // A dataset without repetitions produces one #N/A cell.
+  return max<2?1:[...counts.values()].filter(n=>n===max).length;
+}
+
+export async function readModeCount(api:Api,dest:Destination,raw:string) {
+  const {refs,numbers}=modeInputs(raw);
+  if (refs.length) {
+    const ranges=refs.map(input=>({...dest.target,range:{kind:"a1" as const,a1:input.ref.replaceAll("$","")}}));
+    const read=await api.readCells({ranges});
+    if (!read.ok||read.version!==dest.version) throw Error("통합 문서가 변경되었습니다. 셀을 다시 선택하세요.");
+    for (const [i,input] of refs.entries()) {
+      const grid=read.ranges[i]?.cells;
+      if (!grid||grid.length!==input.rows||grid.some(row=>row.length!==input.cols))
+        throw Error("입력 범위 전체를 확인할 수 없습니다.");
+      for (const row of grid) for (const {value} of row) {
+        if (value.kind==="error") return 1;
+        if (value.kind==="number") numbers.push(value.value);
+      }
+    }
+  }
+  return modeCount(numbers);
+}
+
+function modePlan(raw:string,address:string,count?:number) {
+  const {refs,numbers,source}=modeInputs(raw);
+  const rows=refs.length?count:modeCount(numbers);
+  if (!rows||rows<1||!Number.isInteger(rows)) throw Error("최빈값 개수를 확인하고 있습니다.");
+  return gridPlan(source,address,rows,1,refs,r=>"INDEX("+source+","+(r+1)+",1)");
+}
+
 function scalarPlan(formula:string,address:string) {
   return {formula,range:address,formulas:[[formula]]};
 }
@@ -613,7 +684,7 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
 
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
-export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext,kinds?:CellKinds) {
+export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext,preview?:CellKinds|number) {
   const dest=point(address);
   const arity=entry.arity;
   if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");
@@ -630,16 +701,17 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   }
   if (arity==="map"||arity==="fold"||arity==="axis"||arity==="make"||arity==="omitted"||arity==="recursion"||arity==="shadow")
     return lambdaPlan(entry,raw,address);
+  if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
   if (arity==="slice"||arity==="chooseAxis"||arity==="flatten"||arity==="wrap"||arity==="expand"||arity==="stack")
-    return arrayPlan(entry,parts,address,kinds);
+    return arrayPlan(entry,parts,address,typeof preview==="number"?undefined:preview);
   if (arity==="none") {
     if (raw.trim()) throw Error("RAND에는 인수가 없습니다.");
     return scalarPlan("RAND()",address);
   }
   const businessDays=arity==="workday"||arity==="networkDays";
   const [min,max]=arity==="many"?[1,255]:
-    arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
+    arity==="percentRank"||arity==="rankAvg"?[2,3]:arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
     businessDays?[2,4]:arity==="days360"||arity==="yearBasis"?[2,3]:arity==="week"?[1,2]:
     arity==="dateText"||arity==="timeText"||arity==="isoWeek"?[1,1]:
     arity==="byteSide"?[1,2]:arity==="byteMid"?[3,3]:arity==="byteReplace"?[4,4]:
@@ -653,22 +725,23 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
+  const dataIndex=arity==="rankAvg"?1:["percentile","percentRank","quartile","trimMean"].includes(arity)?0:-1;
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
-    if (arity==="trimMean"&&i===0&&!/^\$?[a-z]/i.test(part))
-      throw Error("첫 인수는 셀 또는 범위로 입력하세요.");
+    if (i===dataIndex&&!/^\$?[a-z]/i.test(part))
+      throw Error((i+1)+"번째 인수는 셀 또는 범위로 입력하세요.");
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
-    if (arity!=="reference"&&!(arity==="trimMean"&&i===0)&&/^(TRUE|FALSE)$/.test(token)) return token;
-    const numeric=arity==="trimMean"&&i===1&&token.endsWith("%")?token.slice(0,-1):token;
+    if (arity!=="reference"&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
+    const numeric=(arity==="trimMean"||arity==="percentile")&&i===1&&token.endsWith("%")?token.slice(0,-1):token;
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(numeric)) {
       if (!Number.isFinite(Number(numeric))||numeric.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
         throw Error("숫자는 Excel의 정밀도 범위 안에서 유효 숫자 15자리까지 입력하세요.");
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!((arity==="arrayText"||arity==="trimMean")&&i===0)&&!(businessDays&&i===3)))
+    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
@@ -787,6 +860,18 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  // Excel coerces scalar arguments before inspecting the reference. A
+  // singleton has rank 1 in both variants, while no numbers means #N/A.
+  if (name==="PERCENTRANK.INC"||name==="PERCENTRANK.EXC") {
+    const value=k+"+0",digits=(args[2]??"3")+"+0";
+    const out="OR(COUNT("+n+")=0,"+value+"<MIN("+n+"),"+value+">MAX("+n+"))";
+    const rank="IF("+out+",NA(),IF(COUNT("+n+")=1,1,"+direct+"))";
+    return "IF(ISERROR("+value+"),"+value+",IF(ISERROR("+digits+"),"+digits+","+rank+"))";
+  }
+  if (name==="QUARTILE.INC") return "IF("+k+"+0<0,#NUM!,"+direct+")";
+  // RANK.AVG in the pinned engine skips errors in the input range.
+  if (name==="RANK.AVG")
+    return "IF(ISERROR("+n+"+0),"+n+"+0,IF(ISERROR(MIN("+k+")),MIN("+k+"),"+direct+"))";
   // With reference-only inputs Excel returns #N/A for no numbers. The
   // engine returns #NUM! for that case as well as for nonpositive numbers.
   // SUM propagates input errors so the guard does not mask them.
@@ -1399,8 +1484,8 @@ export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string
   const ref=needsTextCell(entry)?splitSource(raw):null;
   const source=ref?await readSplitSource(api,dest,ref):undefined;
   const rangeRef=arrayReadRange(entry,raw);
-  const kinds=rangeRef?await readArrayKinds(api,dest,rangeRef):undefined;
-  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics,source,dest,kinds);
+  const preview=entry.arity==="modes"?await readModeCount(api,dest,raw):rangeRef?await readArrayKinds(api,dest,rangeRef):undefined;
+  const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics,source,dest,preview);
   const output={...target,range:{...target.range,a1:range}};
   let cells=[[{value:cell.value,formula:cell.formula}]];
   if (range!==target.range.a1) {

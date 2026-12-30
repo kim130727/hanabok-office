@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-541~550 분위수 함수)
+
+- **개발** — 수식 탭의 [분위수](../docs/하나복오피스_XLSX_분위수_함수.md)에 PERCENTILE.EXC, PERCENTRANK.INC, PERCENTRANK.EXC, QUARTILE.INC, QUARTILE.EXC, RANK.AVG, MODE.MULT, STDEVA, STDEVPA, VARA를 연결했다. 공동 최빈값 수를 입력 전에 확인하고 결과 범위 전체를 한 번에 기록한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 543건을 Rust·WASM 저장 전후에 대조했다. 숫자 없는 범위와 숫자 한 개의 상대 순위, 음수 사분위 번호와 평균 순위의 원본 오류 처리를 보정했다. 공동 최빈값 수가 바뀌었을 때의 재계산과 기존 내용 보호, 순위 참조의 오류 복구도 확인했다.
+- **검증** — 타입 검사, npm test 대상 412건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 928건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,710/3,000개(57%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 34건 통과. 키보드와 360px 폭, 인수 순서와 순환 참조 검사, 최빈값 범위 보호, 동점 순위 및 표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-quantile.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-quantile-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-quantile.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-quantile-narrow.png)
+- **제한과 미확인** — MODE.MULT는 참조와 숫자 합계 1,024개, 결과 256행까지 지원한다. 원본 변경 시 크기는 고정되어 최빈값이 줄면 남은 칸에 #REF!가 나타날 수 있다. Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-551~560 연속 확률분포.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-531~540 기술 통계 함수)
 
 - **개발** — 수식 탭의 [기술 통계](../docs/하나복오피스_XLSX_기술_통계_함수.md)에 AVEDEV, AVERAGEA, DEVSQ, GEOMEAN, HARMEAN, TRIMMEAN, KURT, SKEW, SKEW.P, STANDARDIZE를 연결했다. TRIMMEAN의 제외 비율은 소수, 백분율 또는 셀 참조로 지정한다. 같은 비대칭 데이터의 표본 왜도와 모집단 왜도를 비교할 수 있다.

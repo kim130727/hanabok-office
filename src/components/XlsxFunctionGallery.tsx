@@ -2,13 +2,13 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
-  {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions}];
+  {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -76,6 +76,16 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.name==="SKEW"||entry.name==="SKEW.P") inputHint="숫자가 3개 미만이거나 표준편차가 0이면 #DIV/0!입니다.";
     if (entry.name==="STANDARDIZE") inputHint="표준편차는 0보다 커야 합니다. 각 인수에 숫자나 셀 주소를 입력하세요.";
   }
+  const modes=entry.arity==="modes";
+  if (group.items===quantileFunctions) {
+    inputHint="참조 범위에서 TRUE는 1, FALSE와 텍스트는 0으로 계산하고 빈 셀은 제외합니다.";
+    if (entry.arity==="percentile") inputHint="0.25 또는 25%처럼 입력하세요. 데이터 수에 따라 양 끝에서 #NUM!이 발생할 수 있습니다.";
+    if (entry.arity==="percentRank") inputHint="자릿수는 기본 3입니다. 범위를 벗어난 값은 #N/A입니다.";
+    if (entry.name==="QUARTILE.INC") inputHint="0 최솟값 · 1 제1사분위수 · 2 중앙값 · 3 제3사분위수 · 4 최댓값";
+    if (entry.name==="QUARTILE.EXC") inputHint="1 제1사분위수 · 2 중앙값 · 3 제3사분위수";
+    if (entry.arity==="rankAvg") inputHint="0 또는 생략은 내림차순, 1은 오름차순입니다.";
+    if (modes) inputHint="반복되는 숫자가 없으면 #N/A입니다. 결과는 처음 나타난 순서로 한 열에 표시합니다.";
+  }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
     if (entry.name!=="PHONETIC"||!bytes) return;
@@ -84,25 +94,27 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   },[entry.name,bytes,dest.name]);
   const ref=needsTextCell(entry)?splitSource(args):null;
   const rangeRef=arrayReadRange(entry,args);
-  const key=ref?"text:"+ref:rangeRef?"range:"+rangeRef:null;
-  const [source,setSource]=useState<{key:string;text?:string;kinds?:string[][];error?:string}>();
+  const modeArgs=modes?args:null;
+  const key=modeArgs!==null?"modes:"+modeArgs:ref?"text:"+ref:rangeRef?"range:"+rangeRef:null;
+  const [source,setSource]=useState<{key:string;text?:string;kinds?:string[][]|number;error?:string}>();
   useEffect(()=>{
     if (!key) return;
     let active=true;
     const timer=setTimeout(()=>{
-      const pending=rangeRef?readArrayKinds(api,dest,rangeRef).then(kinds=>({key,kinds})):
+      const pending=modeArgs!==null?readModeCount(api,dest,modeArgs).then(kinds=>({key,kinds})):
+        rangeRef?readArrayKinds(api,dest,rangeRef).then(kinds=>({key,kinds})):
         readSplitSource(api,dest,ref!).then(text=>({key,text}));
       pending.then(data=>{if (active) setSource(data);})
         .catch(e=>{if (active) setSource({key,error:e.message});});
     },150);
     return ()=>{active=false;clearTimeout(timer);};
-  },[key,ref,rangeRef,api,dest]);
+  },[key,ref,rangeRef,modeArgs,api,dest]);
   let formula="",invalid="",range=address,first="";
   try {
     if (phonetics===null) throw Error("발음 정보를 읽을 수 없습니다.");
     if (key&&source?.key!==key) throw Error("입력 셀을 확인하고 있습니다.");
     if (key&&source?.error) throw Error(source.error);
-    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined,dest,rangeRef?source?.kinds:undefined);
+    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined,dest,rangeRef||modes?source?.kinds:undefined);
     formula=plan.formula;range=plan.range;first=plan.formulas[0][0];
   } catch(e) {invalid=(e as Error).message;}
   function select(item:Entry) {
@@ -150,7 +162,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
-          {(isArray||lambdaGrid)&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
+          {(isArray||lambdaGrid||modes)&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
           {entry.arity==="address"&&<p className="text-xs">행 1~1,048,576 · 열 1~16,384 · 기본값은 절대 주소와 A1 방식입니다.</p>}
           {entry.arity==="sheets"&&<p className="text-xs">숨겨진 시트도 셉니다.</p>}
           {group.items===calendarFunctions&&<div className="space-y-1 text-xs text-slate-600">
@@ -178,9 +190,9 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         </div>
         {!!formula&&!isLambda&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {(range!==address||(isArray||isLambda||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
+        {(range!==address||(isArray||isLambda||modes||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
           <p>결과 범위 <strong>{range}</strong>{range!==address&&" · 셀마다 수식을 넣습니다."}</p>
-          {(isArray||isLambda||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
+          {(isArray||isLambda||modes||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
           {range!==address&&<p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>}
         </div>}
         {dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 918,
-  "implementationRate": 56.7,
+  "contractCount": 928,
+  "implementationRate": 57,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1700,
-    "roundtripTested": 1060,
+    "implemented": 1710,
+    "roundtripTested": 1070,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 540,
+    "native": 550,
     "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1210,
+    "unknown": 1200,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1060,
+    "roundtrip-tested": 1070,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1210,
+    "proposed": 1200,
     "specified": 10
   },
   "contracts": [
@@ -7383,6 +7383,86 @@
     {
       "id": "XLSX-540",
       "title": "STANDARDIZE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-541",
+      "title": "PERCENTILE.EXC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-542",
+      "title": "PERCENTRANK.INC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-543",
+      "title": "PERCENTRANK.EXC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-544",
+      "title": "QUARTILE.INC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-545",
+      "title": "QUARTILE.EXC",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-546",
+      "title": "RANK.AVG",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-547",
+      "title": "MODE.MULT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-548",
+      "title": "STDEVA",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-549",
+      "title": "STDEVPA",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-550",
+      "title": "VARA",
       "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",
