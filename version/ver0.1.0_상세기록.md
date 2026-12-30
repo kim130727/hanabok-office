@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-581~590 검정 및 t분포)
+
+- **개발** — 수식 탭의 [검정·t분포](../docs/하나복오피스_XLSX_검정_및_t분포.md)에 F.INV.RT, F.TEST, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T, T.TEST, Z.TEST, CONFIDENCE.NORM을 연결했다. 단측과 양측, 대응표본과 독립표본 검정, 모집단 표준편차 생략과 백분율 입력을 구분한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 1,622건을 재계산하고 Rust·WASM 저장 전후 결과와 대조했다. 자유도와 확률의 경계, 대응표본 크기 불일치와 참조 오류의 우선순위, z검정에서 숫자가 한 개뿐인 경우를 보정했다. 검정 유형과 표본을 수정해 재계산과 오류 복구를 확인했다.
+- **검증** — 타입 검사, npm test 대상 432건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 968건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,750/3,000개(58.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 42건 통과. 키보드와 360px 폭, 순환 참조 차단, t분포 양측 확률과 등분산 t검정 및 신뢰구간 반폭의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-inference.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-inference-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-inference.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-inference-narrow.png)
+- **제한과 미확인** — F.TEST, T.TEST, Z.TEST는 각 표본 범위에 4,096셀까지 받는다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-591~600 상관 및 회귀 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-571~580 이산 확률분포와 F분포)
 
 - **개발** — 수식 탭의 [이산·F분포](../docs/하나복오피스_XLSX_이산_확률분포와_F분포.md)에 BINOM.DIST, BINOM.DIST.RANGE, BINOM.INV, NEGBINOM.DIST, HYPGEOM.DIST, POISSON.DIST, PROB, F.DIST, F.DIST.RT, F.INV를 연결했다. 성공 확률과 기준 확률의 백분율, 선택 상한, 값과 확률 범위 및 분자·분모 자유도를 구별한다.

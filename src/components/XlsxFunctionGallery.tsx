@@ -2,14 +2,15 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
-  {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions}];
+  {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
+  {title:"검정·t분포",items:inferenceFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -112,6 +113,20 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.name==="F.DIST.RT") inputHint="오른쪽 꼬리의 확률입니다. 분자와 분모의 자유도는 각각 1 이상입니다.";
     if (entry.name==="F.INV") inputHint="왼쪽 누적확률은 0 이상 1 미만입니다. 0.95 또는 95%처럼 입력하세요.";
   }
+  if (entry.arity==="inference") {
+    switch (entry.name) {
+      case "F.INV.RT": inputHint="오른쪽 꼬리 확률은 0 초과 1 이하입니다. 두 자유도는 각각 1 이상이어야 합니다."; break;
+      case "F.TEST": inputHint="각 표본에는 서로 다른 숫자가 두 개 이상 필요합니다."; break;
+      case "T.DIST": inputHint="TRUE는 왼쪽 누적확률, FALSE는 확률밀도입니다."; break;
+      case "T.DIST.2T": inputHint="0 이상의 t값과 1 이상의 자유도를 입력하세요."; break;
+      case "T.DIST.RT": inputHint="지정한 t값보다 큰 쪽의 확률입니다. 음수도 입력할 수 있습니다."; break;
+      case "T.INV": inputHint="왼쪽 누적확률은 0 초과 1 미만입니다. 0.95 또는 95%처럼 입력하세요."; break;
+      case "T.INV.2T": inputHint="양쪽 꼬리 확률의 합을 입력하세요. 95% 신뢰구간에는 5%를 사용합니다."; break;
+      case "T.TEST": inputHint="꼬리 수는 1 단측 · 2 양측입니다. 유형은 1 대응표본 · 2 등분산 · 3 이분산입니다."; break;
+      case "Z.TEST": inputHint="모집단 표준편차를 생략하면 표본 표준편차로 계산합니다."; break;
+      case "CONFIDENCE.NORM": inputHint="95% 신뢰구간에는 유의수준 5%를 입력합니다. 평균에 결과를 더하고 빼면 양 끝값이 됩니다."; break;
+    }
+  }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
     if (entry.name!=="PHONETIC"||!bytes) return;
@@ -207,7 +222,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
-          {entry.arity!=="none"&&<><label className="block text-xs text-slate-600">인수 · {entry.arity==="distribution"||entry.arity==="discrete"?entry.help:argumentHelp[entry.arity]}
+          {entry.arity!=="none"&&<><label className="block text-xs text-slate-600">인수 · {"help" in entry?entry.help:argumentHelp[entry.arity]}
             <input aria-label="함수 인수" autoComplete="off" spellCheck={false} disabled={busy||!!result}
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"
               value={args} onChange={e=>{change(e.target.value);fail("");}}/>

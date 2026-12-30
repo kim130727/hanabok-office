@@ -952,3 +952,64 @@ test("XLSX-571~580 이산·F분포 선택, 이항 구간과 오른쪽 꼬리 저
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-581~590 검정·t분포 선택, 양측 t검정과 신뢰구간 반폭 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("검정·t분포").press("Enter");
+  await expect(button("F.INV.RT")).toHaveAttribute("aria-pressed","true");
+  await args.fill("D2,5,10");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("T.TEST").click();
+  await args.fill("A2:A4, B2:D3, 2, 1");
+  await expect(insert).toBeDisabled();
+  await args.fill("A2:A4, B2:B4, 2, 2");
+  await expect(pane).toContainText("T.TEST(A2:A4,B2:B4,2,2)");
+  await expect(pane).toContainText("대응표본");
+  await button("T.DIST").press("ArrowRight");
+  await expect(button("T.DIST.2T")).toBeFocused();
+  await args.fill("1");
+  await expect(insert).toBeDisabled();
+  await args.fill("1, 1");
+  await expect(pane).toContainText("양쪽 꼬리");
+  await expect(pane).toContainText("=T.DIST.2T(1,1)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-inference";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"=T.DIST.2T(1,1)"});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 0.50");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","T.TEST","A2:A4,B2:B4,2,2"],["D4","CONFIDENCE.NORM","5%,2,100"]]) {
+    await open(address);
+    await button("검정·t분포").click();
+    await button(name).click();
+    await args.fill(input);
+    await expect(pane).toContainText(name+"("+input+")");
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBeCloseTo(0.5,12);
+  expect(sheet.getCell("D3").result).toBeCloseTo(0.07048399691022,12);
+  expect(sheet.getCell("D4").result).toBeCloseTo(0.3919927969080108,12);
+  await load(bytes);
+  await open("D4");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =CONFIDENCE.NORM(5%,2,100)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

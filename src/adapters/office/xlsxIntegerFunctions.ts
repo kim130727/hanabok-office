@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const inferenceFunctions=[
+  {id:"xlsx.581",name:"F.INV.RT",description:"오른쪽 꼬리 확률에 해당하는 F분포의 값을 구합니다.",arity:"inference",required:3,ranges:0,help:"오른쪽 꼬리 확률, 분자 자유도, 분모 자유도",example:"5%, 5, 10"},
+  {id:"xlsx.582",name:"F.TEST",description:"두 표본의 분산을 비교하는 양측 F검정의 p값을 구합니다.",arity:"inference",required:2,ranges:2,help:"첫째 표본 범위, 둘째 표본 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.583",name:"T.DIST",description:"t분포의 왼쪽 누적확률 또는 확률밀도를 구합니다.",arity:"inference",required:3,ranges:0,help:"값, 자유도, 누적",example:"1, 10, TRUE"},
+  {id:"xlsx.584",name:"T.DIST.2T",description:"t분포 양쪽 꼬리의 확률을 합합니다.",arity:"inference",required:2,ranges:0,help:"값의 절댓값, 자유도",example:"2, 10"},
+  {id:"xlsx.585",name:"T.DIST.RT",description:"t분포의 오른쪽 꼬리 확률을 구합니다.",arity:"inference",required:2,ranges:0,help:"값, 자유도",example:"2, 10"},
+  {id:"xlsx.586",name:"T.INV",description:"왼쪽 누적확률에 해당하는 t값을 구합니다.",arity:"inference",required:2,ranges:0,help:"누적확률, 자유도",example:"95%, 10"},
+  {id:"xlsx.587",name:"T.INV.2T",description:"양쪽 꼬리의 확률 합에 해당하는 양의 임계값을 구합니다.",arity:"inference",required:2,ranges:0,help:"양측 확률, 자유도",example:"5%, 10"},
+  {id:"xlsx.588",name:"T.TEST",description:"두 표본의 평균을 비교하는 t검정의 p값을 구합니다.",arity:"inference",required:4,ranges:2,help:"첫째 표본 범위, 둘째 표본 범위, 꼬리 수, 검정 유형",example:"A2:A4, B2:B4, 2, 2"},
+  {id:"xlsx.589",name:"Z.TEST",description:"가설 평균에 대한 단측 z검정의 p값을 구합니다.",arity:"inference",required:2,ranges:1,help:"표본 범위, 가설 평균, 모집단 표준편차(선택)",example:"A2:A4, 4"},
+  {id:"xlsx.590",name:"CONFIDENCE.NORM",description:"정규분포를 이용해 평균의 신뢰구간 반폭을 구합니다.",arity:"inference",required:3,ranges:0,help:"유의수준, 모집단 표준편차, 표본 크기",example:"5%, 2, 100"},
+] as const;
+
 export const discreteFunctions=[
   {id:"xlsx.571",name:"BINOM.DIST",description:"정해진 횟수만큼 시행할 때 성공 횟수의 이항확률을 구합니다.",arity:"discrete",required:4,help:"성공 횟수, 시행 횟수, 성공 확률, 누적",example:"2, 5, 50%, FALSE"},
   {id:"xlsx.572",name:"BINOM.DIST.RANGE",description:"성공 횟수가 지정한 구간에 속할 확률을 구합니다.",arity:"discrete",required:3,help:"시행 횟수, 성공 확률, 최소 횟수, 최대 횟수(선택)",example:"5, 50%, 1, 3"},
@@ -224,7 +237,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -235,7 +248,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
-  discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
+  inference:"검정 및 t분포 인수",discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
   rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
   trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
@@ -751,8 +764,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   }
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
-  const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB";
-  const [min,max]=entry.arity==="discrete"?[entry.required,entry.required+(optionalLimit?1:0)]:
+  const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
+  const [min,max]=entry.arity==="discrete"||entry.arity==="inference"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
     arity==="percentRank"||arity==="rankAvg"?[2,3]:arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
@@ -772,14 +785,16 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const dataIndex=arity==="rankAvg"?1:["percentile","percentRank","quartile","trimMean"].includes(arity)?0:-1;
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
-    const probRange=entry.name==="PROB"&&i<2;
-    if ((i===dataIndex||arity==="chiTest"||probRange)&&!/^\$?[a-z]/i.test(part))
+    const sample=entry.arity==="inference"&&i<entry.ranges;
+    const rangeArg=sample||entry.name==="PROB"&&i<2;
+    if ((i===dataIndex||arity==="chiTest"||rangeArg)&&!/^\$?[a-z]/i.test(part))
       throw Error((i+1)+"번째 인수는 셀 또는 범위로 입력하세요.");
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
-    if (arity!=="reference"&&!probRange&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
-    const ratio=(arity==="trimMean"||arity==="percentile")&&i===1||
+    if (arity!=="reference"&&!rangeArg&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
+    const ratio=arity==="inference"&&i===0&&(entry.name.includes(".INV")||entry.name==="CONFIDENCE.NORM")||
+      (arity==="trimMean"||arity==="percentile")&&i===1||
       (arity==="distribution"&&entry.name.endsWith(".INV")||entry.name==="CHISQ.INV.RT"||entry.name==="F.INV")&&i===0||
       (entry.name==="BINOM.DIST"||entry.name==="NEGBINOM.DIST")&&i===2||
       entry.name==="BINOM.DIST.RANGE"&&i===1||entry.name==="BINOM.INV"&&i>0;
@@ -790,9 +805,11 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&!probRange&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
+    if (refs.length>2||(refs.length===2&&!rangeArg&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
+    if (sample&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
+      throw Error("표본 범위는 각각 4096셀까지 입력하세요.");
     if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
       throw Error("휴일 범위는 4096셀까지 지원합니다.");
     if (dest.row>=Math.min(a.row,b.row)&&dest.row<=Math.max(a.row,b.row)&&
@@ -969,6 +986,34 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  if (name==="T.DIST"&&args[2]!=="TRUE") {
+    const density="AND(ISNUMBER("+n+"+0),"+k+"+0<1,NOT("+args[2]+"))";
+    return "IF(IFERROR("+density+",FALSE),1/0,"+direct+")";
+  }
+  if (name==="T.INV"||name==="T.INV.2T") {
+    const p=n+"+0";
+    const atZero="AND("+p+"=0,TRUNC("+k+"+0)=1)";
+    // The reference build extends the two-tailed inverse to (1,2)
+    // using the lower quantile. Keep the native branch for valid inputs.
+    const inverse=name==="T.INV.2T"
+      ?"IF(IFERROR(AND("+p+">1,"+p+"<2),FALSE),T.INV(1-("+p+")/2,"+k+"),"+direct+")"
+      :direct;
+    return "IF(IFERROR("+atZero+",FALSE),1/0,"+inverse+")";
+  }
+  if (name==="T.TEST") {
+    // For paired samples Excel checks the size before reading cell errors.
+    const [tails,type]=args.slice(2).map(s=>"TRUNC("+s+"+0)");
+    const count=(ref:string)=>"ROWS("+ref+")*COLUMNS("+ref+")";
+    const unmatched="AND("+type+"=1,OR("+tails+"=1,"+tails+"=2),"+count(n)+"<>"+count(k)+")";
+    return "IF(IFERROR("+unmatched+",FALSE),NA(),"+direct+")";
+  }
+  if (name==="Z.TEST") {
+    // Scalar errors take precedence over errors in the sample. A single
+    // observation is insufficient even with a supplied population sigma.
+    const check=(s:string,result:string)=>"IF(ISERROR("+s+"+0),"+s+"+0,"+result+")";
+    const sample="IF(AND(COUNT("+n+")=1,ISNUMBER(SUM("+n+"))),1/0,"+direct+")";
+    return check(k,args[2]?check(args[2],sample):sample);
+  }
   if (name==="PROB") return probabilityFormula(args,direct);
   if (name==="HYPGEOM.DIST") return hypergeometricFormula(args,direct);
   if (name==="BINOM.DIST"||name==="BINOM.INV"||name==="NEGBINOM.DIST") {
