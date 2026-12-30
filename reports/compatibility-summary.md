@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1058건
-- **기능 구현률 (참고 지표)**: 61.3% (1840 / 3000)
+- **상세 계약(Contract) 작성 수**: 1068건
+- **기능 구현률 (참고 지표)**: 61.7% (1850 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1070 | 35.7% |
-| `native` | 670 | 22.3% |
+| `unknown` | 1060 | 35.3% |
+| `native` | 680 | 22.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1200 | 40.0% |
-| `proposed` | 1070 | 35.7% |
+| `roundtrip-tested` | 1210 | 40.3% |
+| `proposed` | 1060 | 35.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1100,3 +1100,13 @@
 | `XLSX-678` | BITRSHIFT | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-679` | DELTA | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-680` | GESTEP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-681` | COMPLEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-682` | IMABS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-683` | IMAGINARY | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-684` | IMREAL | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-685` | IMARGUMENT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-686` | IMCONJUGATE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-687` | IMSUM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-688` | IMSUB | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-689` | IMPRODUCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-690` | IMDIV | P2 | `native` | `roundtrip-tested` | No |

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1058,
-  "implementationRate": 61.3,
+  "contractCount": 1068,
+  "implementationRate": 61.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1840,
-    "roundtripTested": 1200,
+    "implemented": 1850,
+    "roundtripTested": 1210,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 670,
+    "native": 680,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1070,
+    "unknown": 1060,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1200,
+    "roundtrip-tested": 1210,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1070,
+    "proposed": 1060,
     "specified": 10
   },
   "contracts": [
@@ -8503,6 +8503,86 @@
     {
       "id": "XLSX-680",
       "title": "GESTEP",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-681",
+      "title": "COMPLEX",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-682",
+      "title": "IMABS",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-683",
+      "title": "IMAGINARY",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-684",
+      "title": "IMREAL",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-685",
+      "title": "IMARGUMENT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-686",
+      "title": "IMCONJUGATE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-687",
+      "title": "IMSUM",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-688",
+      "title": "IMSUB",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-689",
+      "title": "IMPRODUCT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-690",
+      "title": "IMDIV",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

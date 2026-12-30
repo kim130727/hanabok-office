@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-30 · postech 복소수 기본 함수
+
+- **완료** — 수식 탭의 함수 모음에 [XLSX-681~690 복소수 기본 함수](../docs/하나복오피스_XLSX_복소수_기본_함수.md)를 추가했다. 복소수 만들기와 절댓값, 허수부와 실수부, 편각, 켤레복소수와 사칙연산을 지원한다. IMSUM과 IMPRODUCT는 현재 시트의 범위도 받는다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 2,827건을 대조했다. WASM 저장 전후 숫자는 상대 오차 1e-12 이내였고 문자열과 오류 코드는 일치했다. 공백, 빈 셀과 빈 문자열, i와 j 혼용 및 0으로 나누기를 확인했다. 기준 Excel은 MAP을 지원하지 않아 원래 복소수 함수로 계산하도록 했다.
+- **검증** — 신규 테스트 7건, 전체 테스트 496건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,068건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,850/3,000개(61.7%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 31건 통과. 키보드 선택, 순환 참조 차단, 360px 화면의 미리보기와 입력 버튼, 저장한 복소수 문자열과 참조 수식 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-complex.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-complex-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-complex.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-complex-narrow.png)
+- **제한과 미확인** — 창 높이에 따라 수식 미리보기를 보려면 함수 모음 안에서 아래로 스크롤해야 한다. Windows 설치판과 다른 Excel 버전은 미확인이다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-691~700 복소수 변환 함수.
+
 ## 2026-12-30 · postech 공학 비트 연산
 
 - **완료** — [XLSX-671~680 비트 연산](../docs/하나복오피스_XLSX_공학_비트_연산.md)을 수식 탭 함수 모음에 추가했다. 8진수 변환 3종, 비트 논리 연산과 이동 5종, DELTA와 GESTEP으로 구성한다.

@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const complexFunctions=[
+  {id:"xlsx.681",name:"COMPLEX",description:"실수부와 허수부로 복소수 문자열을 만듭니다.",arity:"complex",required:2,max:3,help:"실수부, 허수부, [허수 단위]",example:'3, 4, "j"'},
+  {id:"xlsx.682",name:"IMABS",description:"복소수의 절댓값을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"3+4i"'},
+  {id:"xlsx.683",name:"IMAGINARY",description:"복소수의 허수부 계수를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"3-4i"'},
+  {id:"xlsx.684",name:"IMREAL",description:"복소수의 실수부를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"3+4j"'},
+  {id:"xlsx.685",name:"IMARGUMENT",description:"복소수의 편각을 라디안으로 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
+  {id:"xlsx.686",name:"IMCONJUGATE",description:"허수부의 부호를 바꾼 켤레복소수를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"3+4j"'},
+  {id:"xlsx.687",name:"IMSUM",description:"복소수의 합을 구합니다.",arity:"complex",required:1,max:255,help:"복소수 또는 범위, …",example:'"3+4i", "1-2i"'},
+  {id:"xlsx.688",name:"IMSUB",description:"첫 번째 복소수에서 두 번째 복소수를 뺍니다.",arity:"complex",required:2,max:2,help:"첫 번째 복소수, 두 번째 복소수",example:'"3+4i", "1-2i"'},
+  {id:"xlsx.689",name:"IMPRODUCT",description:"복소수의 곱을 구합니다.",arity:"complex",required:1,max:255,help:"복소수 또는 범위, …",example:'"3+4i", "1-2i"'},
+  {id:"xlsx.690",name:"IMDIV",description:"첫 번째 복소수를 두 번째 복소수로 나눕니다.",arity:"complex",required:2,max:2,help:"분자, 분모",example:'"3+4i", "1-2i"'},
+] as const;
+
 export const bitwiseFunctions=[
   {id:"xlsx.671",name:"OCT2BIN",description:"8진수를 2진수 문자열로 변환합니다.",arity:"bitwise",required:1,max:2,help:"8진수, [자릿수]",example:'"17", 8'},
   {id:"xlsx.672",name:"OCT2DEC",description:"8진수를 10진수로 변환합니다.",arity:"bitwise",required:1,max:1,help:"8진수",example:'"377"'},
@@ -354,7 +367,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -365,6 +378,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  complex:"복소수 함수 인수",
   bitwise:"8진수·비트 연산 인수",
   engineering:"단위·진법 변환 인수",
   advanced:"고급 금융 인수",
@@ -1344,7 +1358,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
   const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
-  const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"?[entry.required,entry.max]:
+  const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"||entry.arity==="complex"?[entry.required,entry.max]:
     entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
@@ -1362,6 +1376,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     throw Error(argumentHelp[arity]+"를 확인하세요.");
   if (arity==="square"||arity==="product"||arity==="dimension")
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
+  const complexRange=entry.name==="IMSUM"||entry.name==="IMPRODUCT";
+  let complexCells=0;
   const dataIndex=arity==="rankAvg"?1:["percentile","percentRank","quartile","trimMean"].includes(arity)?0:-1;
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
@@ -1387,9 +1403,13 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&!rangeArg&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
+    if (refs.length>2||(refs.length===2&&!complexRange&&!rangeArg&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
+    if (complexRange) {
+      complexCells+=(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1);
+      if (complexCells>4096) throw Error("복소수 범위는 합계 4096셀까지 입력하세요.");
+    }
     if (sample&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
       throw Error("표본 범위는 각각 4096셀까지 입력하세요.");
     if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
@@ -1403,7 +1423,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   if (arity==="language"||arity==="regexTest"||arity==="regexReplace"||arity==="regexExtract")
     return patternPlan(entry.name,args,address,sourceText);
   if (arity==="split") return splitPlan(args,address,sourceText);
-  const formula=entry.arity==="bitwise"?bitwiseFormula(entry.name,args):
+  const formula=entry.arity==="complex"?complexFormula(entry.name,args):
+    entry.arity==="bitwise"?bitwiseFormula(entry.name,args):
     entry.name==="PHONETIC"&&phonetics?.size
     ?phoneticFormula(args[0],phonetics):compatibleFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
@@ -1658,6 +1679,46 @@ function unitFormula(args:string[],direct:string) {
     `_native,(${value}*_srcscale+_srcoffset-_dstoffset)/_dstscale)))`;
   return guard(`LET(_native,${direct},IF(AND(ISERROR(_native),NOT(ISNA(_native))),_native,`+
     `IFERROR(${lookup},NA())))`);
+}
+
+function complexFormula(name:typeof complexFunctions[number]["name"],args:string[]) {
+  const call=(values:string[])=>name+"("+values.join(",")+")";
+  if (name==="COMPLEX") return call(args);
+
+  // Excel accepts spaces around signs and before a unit, but not inside
+  // a number or between a sign and a bare unit (e.g. "1 - i").
+  const literal=(arg:string)=>{
+    const text=arg.slice(1,-1).trim().replace(/ +/g," ");
+    if (!text||/[+-] [ij]/.test(text)) return "SQRT(-1)";
+    return '"'+text.replace(/ *([+-]) */g,"$1").replace(/ ([ij])$/,"$1")+'"';
+  };
+  let needsClean=false;
+  const values=args.map(arg=>{
+    if (arg.startsWith('"')) return literal(arg);
+    if (numericLiteral(arg)||arg==="TRUE"||arg==="FALSE") return arg;
+    needsClean=true;
+    return "MAP("+arg+",_clean)";
+  });
+  let result=call(values);
+  if (name==="IMSUB"||name==="IMDIV") {
+    // Unlike IMSUM and IMPRODUCT, mixed units give #NUM! here.
+    const mixed=(a:string,b:string)=>/i"$/.test(a)&&/j"$/.test(b);
+    const [a,b]=values;
+    if (needsClean) {
+      result=`LET(_lhs,${a},_rhs,${b},_units,IFERROR(RIGHT(_lhs,1)&RIGHT(_rhs,1),""),`+
+        `IF(OR(_units="ij",_units="ji"),SQRT(-1),${name}(_lhs,_rhs)))`;
+    } else if (mixed(a,b)||mixed(b,a)) result="IFERROR("+result+",SQRT(-1))";
+  }
+  if (!needsClean) return result;
+  // Coerce a genuinely blank cell to zero even for IMPRODUCT. A formula
+  // returning empty text instead produces #NUM!. Keep all references live.
+  const clean='LAMBDA(_z,IF(ISTEXT(_z),LET(_t,TRIM(_z),'+
+    'IF(OR(_t="",ISNUMBER(FIND("+ i",_t)),ISNUMBER(FIND("- i",_t)),ISNUMBER(FIND("+ j",_t)),ISNUMBER(FIND("- j",_t))),SQRT(-1),'+
+    'SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(_t," +","+")," -","-"),"+ ","+"),"- ","-")," i","i")," j","j"))),'+
+    'IF(ISBLANK(_z),0,_z)))';
+  // Excel 16.0.20729 handles references natively but lacks MAP. Only use
+  // the adapter when MAP is supported, keeping the original Excel call live.
+  return `IF(IFERROR(MAP(1,LAMBDA(x,x)),0),LET(_clean,${clean},${result}),${call(args)})`;
 }
 
 function bitwiseFormula(name:typeof bitwiseFunctions[number]["name"],args:string[]) {
