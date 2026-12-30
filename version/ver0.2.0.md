@@ -2,6 +2,11 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-30 · 슬라이드(`pptxgenjs`) 등 동적 청크 로드 실패 복구
+
+- 배포 갱신 직후 구 탭에서 이전 해시 청크(`pptxgen.es-*.js` 등)를 요청해 404가 발생하는 현상을 방지하기 위해 `demo/main.tsx`(및 `hanabok-os/src/main.tsx`)에 `vite:preloadError` 1회 자동 새로고침 복구 로직을 추가했다.
+- `useOfficeFile.ts`의 `reportError`에서 동적 모듈 로드 실패 시 영문 원시 URL 대신 한글 새로고침 안내를 표시하도록 개선하고, `demo/index.html` 제목을 `v0.2.0`으로 갱신했다.
+
 ## 2026-12-30 · DOCX 다이얼로그 지연 로딩 분리 및 MS Office 2019 실측
 
 - `DocxEditorPanel`의 39개 DOCX 다이얼로그·패널을 `React.lazy` + `Suspense`로 분리해 초기 청크 크기를 **908.0 kB (gzip 232.1 kB) → 463.6 kB (gzip 138.9 kB)**로 약 49% 경량화했다.
