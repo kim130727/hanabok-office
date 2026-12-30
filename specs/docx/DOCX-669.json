@@ -1,0 +1,81 @@
+{
+  "id": "DOCX-669",
+  "title": "구역 끝 페이지 계산",
+  "scope": "DOCX 본문 자동 조판, 인쇄 사본의 경계 보정과 구역 쪽 수 계산",
+  "out_of_scope": [
+    "Office 기준판의 픽셀 단위 일치",
+    "원본 본문에 강제 줄바꿈 추가",
+    "형태소 분석에 의한 조사 판별"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.sectionproperties?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17 WordprocessingML",
+      "qnames": [
+        "w:sectPr"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단, 글자와 그림, 표 다음 문단, 구역 경계와 물리 쪽 정보"
+  },
+  "require": [
+    "열 수 있는 DOCX",
+    "기본 Rust·WASM 조판 엔진의 페이지와 줄 정보"
+  ],
+  "behavior": [
+    "구역 경계를 포함한 실제 쪽을 집계하고 공유 쪽은 해당 구역에 각각 한 번 센다"
+  ],
+  "ensure": [
+    "원본 문자, 링크 대상과 명시적인 쪽 나눔 유지",
+    "인쇄용 보정은 임시 사본에만 적용"
+  ],
+  "failures": {
+    "invalid": "불완전한 페이지 정보는 표시된 본문의 검증 결과로 대체하고 계산이 불가능한 구역 필드 저장은 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".pdf"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "필드를 저장한 DOCX 사본의 본문과 링크를 확인하고 다시 연다. 인쇄 사본의 조판과 PDF 쪽 수를 검사한다"
+  },
+  "tests": [
+    "DOCX-661~670"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + pdf-lib",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxPageFlow.ts",
+      "src/adapters/office/docxPageFlowXml.ts",
+      "src/adapters/office/docxPrintXml.ts",
+      "src/adapters/office/docxPrintPdf.ts",
+      "src/adapters/office/docxInfoFields.ts",
+      "src/adapters/office/docxInfoFieldXml.ts",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxPrintDialog.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/page-flow.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/page-flow.spec.mjs"
+    ]
+  }
+}

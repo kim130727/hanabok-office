@@ -1,0 +1,87 @@
+{
+  "id": "DOCX-575",
+  "title": "각주 번호 시작값",
+  "scope": "각주와 미주 설정에서 기존 주석의 서식과 배치를 변경하고 사본 저장",
+  "out_of_scope": [
+    "복합 개체가 있는 구분선 변경",
+    "실제 Word 재조판 및 쪽번호 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.footnotedocumentwideproperties?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17.11 Footnotes and Endnotes",
+      "qnames": [
+        "w:footnotePr",
+        "w:footnote",
+        "w:numStart"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/settings.xml",
+        "word/footnotes.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "각주와 본문 참조, 구분선, 번호와 문단 배치"
+  },
+  "require": [
+    "보호 또는 변경 추적 중이 아닌 DOCX",
+    "기존 각주 파일"
+  ],
+  "behavior": [
+    "각주 번호 시작값을 설정하고 구역별 명시 값도 반영한다"
+  ],
+  "ensure": [
+    "기존 주석 본문과 미디어, 다른 종류의 주석 보존",
+    "취소 또는 오류 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "설정과 주석 파일, 본문 참조를 검사하고 사본 재열기 후 표시와 보존 확인"
+  },
+  "tests": [
+    "DOCX-571~580"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxNotes.ts",
+      "src/adapters/office/docxNotesXml.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/documentProperties.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxNotesDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/notes.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/notes.spec.mjs"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "DOCX-566",
+  "title": "색인 정렬 로캘",
+  "scope": "일반 본문의 색인 항목을 표시하고 관리 색인을 생성 또는 갱신해 사본 저장",
+  "out_of_scope": [
+    "외부 도구가 생성한 색인 재작성",
+    "실제 Word 재조판 및 쪽번호 일치",
+    "참고문헌 원본 생성과 서지 양식 재계산"
+  ],
+  "priority": "P2",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.fieldchar?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17.16.18 fldChar",
+      "qnames": [
+        "w:instrText",
+        "w:fldChar",
+        "w:bookmarkStart",
+        "w:bookmarkEnd",
+        "w:sdt",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단, 책갈피, 색인 항목과 정렬 언어"
+  },
+  "require": [
+    "보호 또는 변경 추적 중이 아닌 DOCX",
+    "본문 색인 항목 또는 새로 표시할 문단"
+  ],
+  "behavior": [
+    "언어별 정렬과 INDEX 언어 ID를 저장한다"
+  ],
+  "ensure": [
+    "기존 본문과 미디어, 참고문헌 원본과 잠금 필드 보존",
+    "취소 또는 오류 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본의 XE와 INDEX 필드, 인용 태그를 확인하고 재열기 후 색인과 참고문헌 보존 검사"
+  },
+  "tests": [
+    "DOCX-561~570"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxIndex.ts",
+      "src/adapters/office/docxIndexXml.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/documentProperties.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxIndexDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/index-fields.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/index-fields.spec.mjs"
+    ]
+  }
+}

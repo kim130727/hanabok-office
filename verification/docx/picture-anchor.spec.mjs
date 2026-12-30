@@ -1,0 +1,94 @@
+import {test,expect} from "@playwright/test";
+import {strToU8,unzipSync,zipSync} from "fflate";
+import {pictureFixture} from "./picture-fixture.mjs";
+
+test("DOCX-471~480 그림 앵커 기준과 이동, 잠금과 재열기",async({page},info)=>{
+  const {button,field,pane,save,selectPicture,download,load,parts,body,errors}=
+    await pictureFixture(page,"그림 위치","위치 사본 저장");
+  const prefix="verification/ribbon-snapshots/"+info.project.name+"/docx-picture-anchor";
+  async function open(bytes) {
+    await load(bytes);
+    await expect(button("그림 위치")).toHaveCount(0);
+    const hits=await selectPicture();
+    await button("그림 위치").press("Enter");
+    if (hits>1) {
+      await expect(field("본문 그림")).toHaveValue("-1");
+      await expect(save).toBeDisabled();
+      await field("본문 그림").selectOption("1");
+    }
+    await expect(field("본문 그림")).toHaveValue("1");
+  }
+  const x=field("가로 위치"),y=field("세로 위치"),h=field("가로 기준"),v=field("세로 기준");
+  const lock=field("앵커 잠금"),fixed=button("페이지 위치 고정"),move=button("텍스트와 함께 이동");
+  await open(zipSync(parts));
+  await expect(h).toHaveValue("column");
+  await expect(v).toHaveValue("paragraph");
+  await x.fill("47");
+  await page.keyboard.press("Escape");
+  await expect(pane).toHaveCount(0);
+  await button("그림 위치").press("Enter");
+  await expect(x).toHaveValue("0");
+  await y.fill("170000");
+  await expect(save).toBeDisabled();
+  await button("변경 초기화").click();
+  await h.selectOption("character");
+  await v.selectOption("line");
+  await x.fill("64.25");
+  await y.fill("-12");
+  await expect(move).toHaveAttribute("aria-pressed","true");
+  await lock.check();
+  await pane.screenshot({path:prefix+".png"});
+  const first=await download();
+  expect(first.xml).toContain('locked="1"');
+  expect(first.xml).toContain('<wp:positionH relativeFrom="character"><wp:posOffset>815975</wp:posOffset>');
+  expect(first.xml).toContain('<wp:positionV relativeFrom="line"><wp:posOffset>-152400</wp:posOffset>');
+  expect(first.xml).toContain('<wp:wrapSquare wrapText="bothSides"/>');
+  await open(first.bytes);
+  await expect(lock).toBeChecked();
+  await expect(x).toBeDisabled();
+  await expect(x).toHaveValue("64.25");
+  await expect(y).toHaveValue("-12");
+  await expect(save).toBeDisabled();
+  await lock.uncheck();
+  await fixed.click();
+  await expect(h).toHaveValue("page");
+  await expect(v).toHaveValue("page");
+  await x.fill("105");
+  await y.fill("76");
+  await page.setViewportSize({width:480,height:750});
+  expect(await pane.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+  await pane.screenshot({path:prefix+"-narrow.png"});
+  const second=await download();
+  expect(second.xml).toContain('locked="0"');
+  expect(second.xml).toContain('<wp:positionH relativeFrom="page"><wp:posOffset>1333500</wp:posOffset>');
+  expect(second.xml).toContain('<wp:positionV relativeFrom="page"><wp:posOffset>965200</wp:posOffset>');
+  await page.setViewportSize({width:1280,height:850});
+  await open(second.bytes);
+  await expect(fixed).toHaveAttribute("aria-pressed","true");
+  await move.click();
+  await h.selectOption("margin");
+  const third=await download();
+  expect(third.xml).toContain('<wp:positionH relativeFrom="margin"><wp:posOffset>1333500</wp:posOffset>');
+  expect(third.xml).toContain('<wp:positionV relativeFrom="paragraph"><wp:posOffset>965200</wp:posOffset>');
+  const files=unzipSync(third.bytes);
+  const align='<wp:align>center</wp:align>',wrap='<wp:wrapTopAndBottom distT="123" distB="567"/>';
+  files[body]=strToU8(third.xml.replace('<wp:posOffset>1333500</wp:posOffset>',align)
+    .replace('<wp:wrapSquare wrapText="bothSides"/>',wrap));
+  await open(zipSync(files));
+  await expect(x).toBeDisabled();
+  await y.fill("6.5");
+  const fourth=await download();
+  expect(fourth.xml).toContain(align);
+  expect(fourth.xml).toContain(wrap);
+  expect(fourth.xml).toContain('<wp:posOffset>82550</wp:posOffset>');
+  files[body]=strToU8(third.xml.replace('simplePos="0"','simplePos="1"'));
+  await open(zipSync(files));
+  await expect(pane.getByRole("alert")).toContainText("좌표 방식");
+  await expect(save).toBeDisabled();
+  const restricted='<pic:cNvPicPr><a:picLocks noMove="1"/></pic:cNvPicPr>';
+  files[body]=strToU8(third.xml.replace(/<pic:cNvPicPr\s*\/>/g,restricted));
+  await open(zipSync(files));
+  await expect(pane.getByRole("alert")).toContainText("이동이 제한");
+  await expect(save).toBeDisabled();
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-519",
+  "title": "LAMBDA 재귀",
+  "scope": "수식 탭 함수 모음에서 현재 시트의 선택 셀에 LAMBDA 입력과 결과 보존",
+  "out_of_scope": [
+    "갤러리에서 외부 통합 문서 참조, 이름 범위와 임의 사용자 정의 함수",
+    "전체 Excel 호환성 인증",
+    "원본 변경에 따른 출력 범위 자동 확장 및 축소"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/lambda-function",
+      "clause": "LAMBDA function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "cellRef": "A1",
+    "args": "0~32 정수 또는 참조, * 또는 +"
+  },
+  "require": [
+    "편집 가능한 셀",
+    "선택을 읽은 시점과 동일한 버전 및 셀 내용",
+    "첫 셀 덮어쓰기 확인 및 나머지 결과 셀 비어 있음"
+  ],
+  "behavior": [
+    "자기 자신을 인수로 전달하는 재귀 호출로 0~32의 팩토리얼이나 1부터의 합을 구한다.",
+    "미리보기 수식과 계산 결과를 저장하고 재열어 확인한다.",
+    "입력 시 계산한 범위에 셀별 원식과 호환 계산식을 함께 저장한다."
+  ],
+  "ensure": [
+    "대상 외 셀과 기존 서식 유지",
+    "Excel 16.0.20729에서 원식의 #NAME? 오류와 호환 계산식의 실측값을 구분해 기록"
+  ],
+  "failures": {
+    "invalid": "인수 개수, 주소, 원본과의 겹침, 출력 256행·256열 또는 총 1024셀 초과와 과도한 정밀도의 숫자 입력을 거부한다.",
+    "calculation": "상한 밖 정수 입력 거부, 참조 값이 32를 초과하면 #N/A"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM에서 재열어 수식과 계산 결과를 비교한다."
+  },
+  "tests": [
+    "XLSX-511~520"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/lambda-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-lambda-cases.mjs",
+      "verification/office-oracle/capture-xlsx-gallery.ps1",
+      "verification/office-oracle/xlsx-lambda-baseline.json"
+    ]
+  }
+}

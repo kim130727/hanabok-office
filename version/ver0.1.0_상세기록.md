@@ -4,6 +4,397 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-541~550 분위수 함수)
+
+- **개발** — 수식 탭의 [분위수](../docs/하나복오피스_XLSX_분위수_함수.md)에 PERCENTILE.EXC, PERCENTRANK.INC, PERCENTRANK.EXC, QUARTILE.INC, QUARTILE.EXC, RANK.AVG, MODE.MULT, STDEVA, STDEVPA, VARA를 연결했다. 공동 최빈값 수를 입력 전에 확인하고 결과 범위 전체를 한 번에 기록한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 543건을 Rust·WASM 저장 전후에 대조했다. 숫자 없는 범위와 숫자 한 개의 상대 순위, 음수 사분위 번호와 평균 순위의 원본 오류 처리를 보정했다. 공동 최빈값 수가 바뀌었을 때의 재계산과 기존 내용 보호, 순위 참조의 오류 복구도 확인했다.
+- **검증** — 타입 검사, npm test 대상 412건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 928건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,710/3,000개(57%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 34건 통과. 키보드와 360px 폭, 인수 순서와 순환 참조 검사, 최빈값 범위 보호, 동점 순위 및 표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-quantile.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-quantile-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-quantile.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-quantile-narrow.png)
+- **제한과 미확인** — MODE.MULT는 참조와 숫자 합계 1,024개, 결과 256행까지 지원한다. 원본 변경 시 크기는 고정되어 최빈값이 줄면 남은 칸에 #REF!가 나타날 수 있다. Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-551~560 연속 확률분포.
+
+## 2026-12-30 진행 현황 (postech · XLSX-531~540 기술 통계 함수)
+
+- **개발** — 수식 탭의 [기술 통계](../docs/하나복오피스_XLSX_기술_통계_함수.md)에 AVEDEV, AVERAGEA, DEVSQ, GEOMEAN, HARMEAN, TRIMMEAN, KURT, SKEW, SKEW.P, STANDARDIZE를 연결했다. TRIMMEAN의 제외 비율은 소수, 백분율 또는 셀 참조로 지정한다. 같은 비대칭 데이터의 표본 왜도와 모집단 왜도를 비교할 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729의 원식과 함수 모음 수식 354건을 Rust·WASM 저장 전후에 대조했다. 숫자가 없는 참조에서 HARMEAN의 #NUM!을 Excel의 #N/A로 보정했다. 0과 음수는 #NUM!으로 유지하고 원본 오류는 그대로 반환한다. 비율 변경 후 제외 개수의 짝수 내림, 작은 표본과 분산 0의 오류, 기존 내용 교체 확인과 버전 검사도 포함했다.
+- **검증** — 타입 검사, npm test 대상 407건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 918건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,700/3,000개(56.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 32건 통과. 키보드와 360px 폭, 잘못된 인수와 순환 참조 차단, 백분율과 두 왜도의 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-statistics.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-statistics-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-statistics.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-statistics-narrow.png)
+- **제한과 미확인** — 함수 모음에서 현재 시트의 셀과 범위를 지원한다. 외부 참조와 중첩 식은 제외했다. Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-541~550 분위수 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-521~530 정보 검사 함수)
+
+- **개발** — 수식 탭의 [정보 검사](../docs/하나복오피스_XLSX_정보_검사_함수.md)에 CELL, INFO, ERROR.TYPE, ISFORMULA, ISREF, ISEVEN, ISODD, ISNONTEXT, ISLOGICAL, ISNUMBER를 연결했다. 참조와 문자열을 구분하고 외부 통합 문서와 직접 순환 참조를 차단한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 131개 예제의 원식과 입력 수식을 계산하고 Rust·WASM 저장 전후 결과와 대조했다. INFO 계산 모드는 자동과 Automatic을 각각 검증했다. ISEVEN과 ISODD는 논리값일 때 #VALUE!가 되도록 보정했다. 오류 코드 1~7과 원본을 숫자, 논리값, 오류, 빈 셀로 변경한 뒤 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 402건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 908건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,690/3,000개(56.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 30건 통과. 키보드와 360px 폭, 금지된 참조와 정보 종류 거부, 오류 코드와 논리값, 표시 형식 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-information.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-information-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-information.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-information-narrow.png)
+- **제한과 미확인** — CELL의 width, filename 및 참조 생략은 지원하지 않는다. INFO는 recalc, numfile, origin만 받는다. ISFORMULA는 셀 한 개를 받는다. 사용자 지정 서식 전체와 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-531~540 기술 통계 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-511~520 고급 람다 배열)
+
+- **개발** — 수식 탭의 [람다](../docs/하나복오피스_XLSX_고급_람다_배열.md)에 HSTACK, MAP, REDUCE, SCAN, BYROW, BYCOL, MAKEARRAY, ISOMITTED, LAMBDA 재귀와 LET 이름 가림을 연결했다. 입력 차원과 매개변수의 개수·중복, 본문의 연산자와 허용 함수를 검사한다. 결과가 기존 내용 또는 원본과 겹치면 입력을 중단한다. 첫 셀은 확인 후 바꿀 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서는 중첩 LET 원식이 계산되고 다른 9종은 #NAME?를 반환했다. 예제 55개의 결과 145개를 Excel 호환 계산과 Rust·WASM 저장 전후에 대조했다. WASM에서 LET으로 정의한 람다 호출은 #NAME?가 발생해 생략 판별과 재귀에 호환 계산식을 함께 넣었다. 재귀 참조값을 33에서 5로 수정해도 오류가 남던 문제를 고치고 팩토리얼 120과 누적 합 15로 다시 계산되는지 확인했다.
+- **검증** — 타입 검사, npm test 대상 397건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 898건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,680/3,000개(56%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 28건 통과. 키보드와 360px 폭, MAP 크기 오류 차단, SCAN 계산, 기존 셀 보호, 중첩 LET 및 서식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-lambda.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-lambda-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-lambda.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-lambda-narrow.png)
+- **제한과 미확인** — 결과 크기는 입력 시 고정된다. 누적 계산은 64셀까지, 재귀는 0~32 정수의 팩토리얼과 누적 합으로 제한한다. 최신 Excel의 원식 및 자동 확장 동작과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-521~530 정보 검사 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-501~510 동적 배열 형상)
+
+- **개발** — 수식 탭의 [배열](../docs/하나복오피스_XLSX_동적_배열_함수.md)에 TAKE, DROP, CHOOSECOLS, CHOOSEROWS, TOROW, TOCOL, WRAPROWS, WRAPCOLS, EXPAND, VSTACK을 연결했다. 입력 전 결과 범위와 첫 수식을 보여 주고 원본과 겹치거나 기존 내용을 덮는 입력을 차단한다. 첫 셀은 확인 후 교체할 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 INDEX로 조회한 배열 원식은 #NAME?였다. 원식과 호환 수식을 구분하여 기록하고 예제 54개의 결과 253개를 호환 수식 및 Rust·WASM 저장 전후에 대조했다. 음수와 중복 선택, 행·열 우선 탐색, 빈 셀과 오류 제외, 채움 셀 참조, 원본 수정에 따른 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 392건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 888건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,670/3,000개(55.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 26건 통과. 키보드 선택, 360px 폭, 잘못된 크기 거부, 필터 적용 범위, 출력 셀 보호, 표시 형식과 수식 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-array.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-array-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-array.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-array-narrow.png)
+- **제한과 미확인** — 셀마다 수식을 저장한다. 결과는 256행과 256열 이내에서 최대 1,024셀까지이며 크기를 변경하려면 다시 입력해야 한다. 최신 Excel의 자동 확장과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-511~520 고급 람다 배열.
+
+## 2026-12-30 진행 현황 (postech · XLSX-491~500 참조 정보 함수)
+
+- **개발** — 수식 탭의 [참조 정보](../docs/하나복오피스_XLSX_참조_정보_함수.md)에 ADDRESS, AREAS, COLUMN, COLUMNS, ROW, ROWS, SHEET, SHEETS, FORMULATEXT, HYPERLINK를 연결했다. 시트 이름에 들어 있는 공백, 쉼표, 작은따옴표를 처리하고 현재 통합 문서의 시트 목록과 입력 주소를 대조한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 187건을 확인했다. 원식 F열과 갤러리 G열의 COLUMN()은 각각 6과 7을 기대한다. 숨김 시트와 두 끝을 포함한 시트 수, 참조 수식과 링크 표시 값 변경, 오류 및 Rust·WASM 저장 전후의 결과를 검증했다. 시트 구간은 SHEET 순번의 차이로 계산한다.
+- **검증** — 타입 검사, npm test 대상 387건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 878건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,660/3,000개(55.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 24건 통과. 키보드 이동, 360px 폭, R1C1 주소, 없는 시트와 파일 경로 거부, 시트 구간·수식 표시·내부 링크 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-reference.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-reference-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-reference.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-reference-narrow.png)
+- **제한과 미확인** — AREAS는 최대 32개 영역을 받는다. HYPERLINK의 대상은 내부 참조와 사용자 정보가 없는 HTTPS 주소 문자열로 제한한다. 실제 링크 이동과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-501~510 동적 배열 형상.
+
+## 2026-12-30 진행 현황 (postech · XLSX-481~490 달력 함수)
+
+- **개발** — 수식 탭의 [달력](../docs/하나복오피스_XLSX_달력_함수.md)에 DATEVALUE, TIMEVALUE, DAYS360, WORKDAY.INTL, NETWORKDAYS.INTL, ISOWEEKNUM, EDATE, EOMONTH, WEEKNUM, YEARFRAC를 연결했다. 주말 지정과 휴일 범위를 지원하며 셀의 기존 표시 형식을 유지한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729의 1900 날짜 체계에서 원식과 갤러리 수식 363건을 비교했다. Rust·WASM에서 저장 전후에 수식, 숫자와 오류를 확인했다. 1900년 초의 ISO 주차, 2월 말일의 미국식 YEARFRAC, 윤년, 주말과 휴일, 날짜·시각 텍스트와 숫자 셀의 차이를 검증했다. 휴일과 기준을 바꾸면 참조 수식이 재계산된다.
+- **검증** — 타입 검사, npm test 대상 383건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 868건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,650/3,000개(55%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 22건 통과. 키보드 이동, 잘못된 주말 및 순환 참조 거부, 360px 폭, 휴일 셀을 반영한 날짜와 정오 표시 및 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-calendar.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-calendar-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-calendar.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-calendar-narrow.png)
+- **제한과 미확인** — 휴일 범위는 4,096셀까지다. 날짜 문자열 해석은 지역 설정에 따라 달라질 수 있다. 1904 날짜 체계와 Windows 설치판은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-491~500 참조 정보 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-471~480 레거시 문자열과 정규식 함수)
+
+- **개발** — 수식 탭의 [바이트·패턴](../docs/하나복오피스_XLSX_레거시_문자열과_정규식_함수.md)에 LEFTB, RIGHTB, MIDB, LENB, REPLACEB, SEARCHB, REGEXTEST, REGEXEXTRACT, REGEXREPLACE, DETECTLANGUAGE를 연결했다. 한국어 Excel에서 한글 중간을 자를 때 생기는 공백과 바이트 위치를 반영했다. 추출 결과는 최대 32열에 기록하며 기존 내용과 순환 참조를 검사한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 바이트 함수 원식 103건과 호환 수식 결과가 일치했다. 정규식 21건과 빈 문자열 언어 감지 1건은 Excel 원식이 #NAME?을 반환해 별도 기대값으로 검사했다. Rust·WASM 저장 전후와 Excel 재계산 총 125건이 기대값과 일치했다.
+- **검증** — 타입 검사, npm test 대상 379건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 858건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,640/3,000개(54.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 20건 통과. 키보드 선택, 잘못된 패턴 거부, 360px 폭, 참조 원문 안내와 추출한 두 문자열의 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-legacy.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-legacy-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-legacy.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-legacy-narrow.png)
+- **제한과 미확인** — 로컬 정규식은 제한된 문법을 지원한다. 언어는 서비스 호출 없이 한국어·일본어·중국어와 일부 영어를 추정한다. 참조 원문과 결과가 수식에 남고 원문 변경 시 호환 결과는 #N/A로 표시한다. 다른 지역 설정, 정규식 지원 Excel과 Windows 설치판은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-481~490 달력 함수 세부.
+
+## 2026-12-30 진행 현황 (postech · XLSX-461~470 문자 분리 함수)
+
+- **개발** — 수식 탭의 함수 모음에 [문자 분리](../docs/하나복오피스_XLSX_문자_분리_함수.md)를 추가했다. TEXTBEFORE, TEXTAFTER, TEXTSPLIT, ARRAYTOTEXT, VALUETOTEXT, ASC, DBCS, UPPER·LOWER, JIS, FINDB를 연결했다. TEXTSPLIT은 최대 32×32 범위를 미리 보여 주고, 참조 겹침·시트 경계·기존 내용을 검사한 뒤 셀별 수식을 한 번에 기록한다.
+- **계산과 저장** — 한국어 Excel 16.0 빌드 20729와 Rust·WASM에서 호환 수식 137건이 기대값과 일치했다. Excel 원식이 동작한 71건은 그 결과를 기준으로 삼았다. TEXTBEFORE, TEXTAFTER, TEXTSPLIT, JIS 원식 66건은 #NAME?을 반환해 명세 예제와 DBCS로 기대값을 정했다. 문자열 분리, 누락 인수, 끝 일치, 빈값, 채움, 한글 바이트 위치와 원본 셀 변경 후 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 375건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 848건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,630/3,000개(54.3%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 키보드 선택, 셀 참조 미리보기, 360px 폭, 네 셀의 분리 결과와 수식 저장·재열기 등 총 18건을 통과했다. [웹](../verification/ribbon-snapshots/demo/xlsx-split.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-split-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-split.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-split-narrow.png)
+- **제한과 미확인** — 분리 범위는 입력 시 고정된다. 문자 폭과 바이트 계산은 지역별 차이가 있을 수 있다. 원식 지원 Excel과 Windows 설치판은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-471~480 레거시 문자열·정규식 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-451~460 문자 변환 함수)
+
+- **개발** — 기존 수식 탭의 수학 함수를 함수 모음으로 바꾸고 [문자 변환](../docs/하나복오피스_XLSX_문자_변환_함수.md)에 CHAR, CODE, UNICHAR, UNICODE, T, NUMBERVALUE, DOLLAR, FIXED, BAHTTEXT, PHONETIC을 연결했다. 문자열 속 쉼표와 큰따옴표를 구분해 입력한다.
+- **계산과 저장** — 한국어 Excel 16.0 빌드 20729에서 원식과 갤러리 수식 164쌍을 비교했다. Rust·WASM에서 계산한 뒤 저장하고 다시 열어 한국어 문자 코드, 원화 형식, 구분자, 유니코드와 오류를 검증했다. 별도 예제에서 발음 정보가 있는 東京의 PHONETIC 결과가 トウキョウ로 일치했다. 셀 수정 후 재계산과 원래 발음 정보 보존을 확인했다.
+- **검증** — 타입 검사, npm test 대상 372건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 838건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,620/3,000개(54%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 16건 통과. 키보드 선택, 구분자 입력 및 따옴표 오류, 360px 폭, 한글 코드와 소수 결과 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-text.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-text-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-text.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-text-narrow.png)
+- **제한과 미확인** — 한글 코드 상수 보정은 갤러리에 적용한다. 비ASCII 셀 참조 및 확장 문자 코드는 환경별 차이가 남는다. 발음 정보가 있는 시트는 갤러리에서 PHONETIC을 128셀까지 받으며 원문과 발음이 수식에 포함될 수 있다. Windows 설치판 및 다른 Excel 지역 설정은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-461~470 문자 분리 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-441~450 난수·행렬 함수)
+
+- **개발** — [난수·행렬 함수](../docs/하나복오피스_XLSX_난수와_행렬_함수.md)를 기존 수학 함수 갤러리에 추가했다. RAND, RANDBETWEEN, ROMAN, ARABIC, BASE, DECIMAL, MDETERM, MINVERSE, MMULT, MUNIT를 지원한다.
+- **계산과 저장** — 배열 수식의 첫 원소만 표시되는 엔진 동작을 고려해 행과 열의 곱 또는 INDEX로 모든 원소를 구한다. 입력과 출력의 겹침, 크기와 시트 경계, 기존 값과 수식, 문서 버전을 확인하고 한 번에 반영한다. 독립 Excel 16.0 빌드 20729에서 78건, 결과 셀 111개를 확인했다. 난수 6건은 범위와 정수 조건을 확인했고 나머지는 수치, 문자열, 오류 코드와 배열 원소를 비교했다.
+- **검증** — 타입 검사, npm test 대상 368건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 828건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,610/3,000개(53.7%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 총 14건 통과. 방향키 이동, 인수 없는 함수, 360px 폭, 행렬곱의 전체 결과와 숫자 서식, 기존 값 보호 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-matrix.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-matrix-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-matrix.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-matrix-narrow.png)
+- **제한과 미확인** — 결과 범위는 고정된다. 역행렬은 16×16까지, 행렬곱과 단위행렬의 출력은 32×32까지 지원한다. 난수 분포와 다른 Excel 버전 및 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-451~460 문자 변환 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-431~440 쌍곡선 함수)
+
+- **개발** — [쌍곡선 함수](../docs/하나복오피스_XLSX_쌍곡선_함수.md) 9종을 수학 함수 갤러리에 연결하고 ATANH에서 양 끝값과 범위 밖의 숫자를 입력할 때 #NUM! 안내를 표시한다. 마지막 줄의 버튼이 하나일 때도 위아래 방향키로 같은 열을 순환한다.
+- **계산과 저장** — 독립된 Excel 16.0 빌드 20729에서 원식과 갤러리 수식 201쌍을 재계산했다. 갤러리의 Rust·WASM 계산과 저장 후 재열기에서 숫자 132건과 오류 69건이 일치했다. −1 부근의 ATANH와 큰 입력에서의 지수·제곱 계산 등을 보정했다. SECH(709), CSCH(-709)처럼 소수점 아래 수백 자리가 이어지는 수식 결과를 지수 표기로 저장해 Excel의 파일 열기 오류를 해결했다.
+- **검증** — 타입 검사, npm test 대상 364건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 818건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,600/3,000개(53.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 12건 통과. 키보드 이동, 선택, 360px 폭, ATANH 경계 안내, 오류 입력과 작은 값의 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-hyperbolic.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-hyperbolic-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-hyperbolic.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-hyperbolic-narrow.png)
+- **제한과 미확인** — 기존 문서와 수식 입력줄의 원식은 바꾸지 않아 경계값에서 차이가 남을 수 있다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 글꼴 경로를 실행 시점에 해석한다는 빌드 경고가 남았다.
+- **다음** — XLSX-441~450 난수·행렬 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-421~430 삼각·로그 함수)
+
+- **개발** — [삼각·로그 함수](../docs/하나복오피스_XLSX_삼각과_로그_함수.md) 10종을 기존 수학 함수 갤러리에 연결했다. 같은 시트의 숫자와 개별 셀, ATAN2의 x·y 순서와 인수 개수, 라디안 단위 및 범위를 안내한다. 선택한 셀의 수식과 결과를 Rust·WASM 엔진에서 계산하고 저장한다.
+- **호환성** — Excel 16.0 빌드 20729에서 원식과 갤러리 수식 130쌍을 재계산했다. WASM 저장·재열기 결과 중 숫자 88건과 오류 36건이 일치했다. COT 3건, SEC 2건, CSC 1건이 상대 오차 1e-12를 벗어나 Excel과 WASM 값을 따로 검증한다. COTH의 절댓값 2²⁷ 이상은 갤러리에서 SIGN으로 보정하며 기존 수식은 유지했다. 공통 검증 절차로 바꾼 반올림·조합 97건도 Excel과 일치했다.
+- **검증** — 타입 검사, npm test 대상 360건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 808건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,590/3,000개(53%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 총 10건 통과. 방향키, 선택 상태, 360px 폭, 숫자 서식 및 오류 결과, 저장 후 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-trig.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-trig-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-trig.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-trig-narrow.png)
+- **제한과 미확인** — COT·SEC·CSC는 큰 각도나 특이점 근처에서 결과가 다를 수 있어 안내 문구를 표시한다. 다른 Excel 버전과 Windows 설치판은 미검증이다. 500 kB 초과 청크와 글꼴 경로를 실행 시점에 해석한다는 빌드 경고가 남았다.
+- **다음** — XLSX-431~440 쌍곡선 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-411~420 반올림·조합 함수)
+
+- **개발** — 수식 탭의 수학 함수에서 정수·제곱과 반올림·조합을 선택한다. 배수 선택 인수, 범위와 개별 셀, 순환 참조와 선택한 셀의 기존 내용을 검사한다. 미리보기 수식을 기존 Rust·WASM 엔진으로 계산한다.
+- **호환성** — Excel 16.0 빌드 20729의 97건과 비교해 차이가 있던 FLOOR, FACTDOUBLE, COMBINA의 5건을 갤러리에서 보정했다. 편집본의 큰 숫자 수식 캐시를 지수 표기로 기록해 FACT(170), FACTDOUBLE(300)이 든 문서를 Excel에서 열었다. 원식과 갤러리 수식을 독립 Excel 세션에서 재계산하고 WASM 재열기 결과와 비교했다. [예제와 재검증 방법](../docs/하나복오피스_XLSX_반올림과_조합_함수.md)
+- **검증** — 타입 검사, npm test 대상 357건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 798건, UI 매핑 갱신·대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표 1,580/3,000개(52.7%).
+- **화면** — 웹과 데스크톱 미리보기에서 총 8건을 통과했다. 키보드 이동과 선택, 360px 너비, 편집본 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-rounding.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-rounding-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-rounding.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-rounding-narrow.png)
+- **제한과 미확인** — 기존 수식과 수식 입력줄에서 직접 적은 수식에는 갤러리 보정을 적용하지 않는다. Windows 설치판과 다른 버전의 Excel은 미확인이다. 500 kB 초과 청크 및 글꼴 경로를 실행 시점에 해석한다는 빌드 경고가 남아 있다.
+- **다음** — XLSX-421~430 삼각·로그 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-401~410 수학 정수·제곱 함수)
+
+- **완료** — 수식 → 함수 → [수학 함수](../docs/하나복오피스_XLSX_수학_함수와_계산_검증.md)에 SUMSQ, SUMX2MY2, SUMX2PY2, SUMXMY2, GCD, LCM, QUOTIENT, SIGN, EVEN, ODD를 연결했다. 셀 선택과 시트 이름, 인수 예시와 수식 미리보기를 표시한다. 기존 내용 덮어쓰기는 확인을 받고 버전과 셀 내용이 일치할 때만 적용한다.
+- **Excel 대조** — BetterOffice 0.6.1 Rust·WASM에서 저장한 예제 51건을 별도 Excel 16.0.20729.20116에서 읽기 전용으로 열어 재계산했다. [기준 결과](../verification/office-oracle/xlsx-integer-baseline.json)의 숫자와 오류가 모두 일치했다. GCD와 LCM의 16자리 상수는 Excel에서 끝자리가 달라져 수식 원문과 Excel 표기를 함께 기록했다. 갤러리 숫자 상수는 유효 숫자 15자리로 제한한다.
+- **검증** — 타입 검사, npm test 대상 353건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 235개 파일 통과. 계약 검사 788건, 리본 매핑 생성과 일치 검사, 릴리스 검사 12건(공통 Office 기준은 모의 실행) 통과. 구현 지표는 1,570/3,000개(52.3%)다. 공통 리본 검사 기준은 유지하고 XLSX 전용 검사 명령을 추가했다. 읽기 전용 데모는 개인 문서에 접근하지 않고 공유 샘플을 사용한다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 함수 검사 6건과 스크롤 회귀 검사 4건 통과. 셀 선택 플러그인의 투명 레이어가 150% 확대에서 스크롤바를 반복 표시하는 문제를 수정했다. 작은 시트의 연속 높이 변경과 큰 시트의 두 축 스크롤·셀 드래그를 검증했다. 키보드 이동과 취소, 읽기 전용, 직접 순환 참조와 덮어쓰기 확인, 계산 오류, 선택 셀의 수식과 숫자 서식 및 다른 시트 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-integer.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-integer-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-integer.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-integer-narrow.png)
+- **제한과 미확인** — 갤러리는 같은 시트의 A1 주소와 범위 및 간단한 값만 받는다. 전체 Excel 호환성과 실제 Windows 설치판은 미검증이다. 글꼴 파일의 실행 시점 경로 해석과 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-411~420 반올림·조합 함수.
+
+## 2026-12-30 진행 현황 (postech · DOCX-691~700 변환과 접근성)
+
+- **완료** — [변환과 접근성](../docs/하나복오피스_DOCX_변환과_접근성.md)에서 파일 → 열기·가져오기로 DOCX·DOTX 템플릿을 확인하고 DOCX 사본을 저장한다. DOCM은 본문과 표만 읽고 원본에 매크로와 서명을 보존한다. 기본 RTF 텍스트, 인코딩 선택이 가능한 TXT, 정제한 HTML을 가져온다. 파일 → HTML 내보내기에서 제목과 표 머리글의 의미를 유지한다. 검토 → 접근성 검사는 제목 수준 누락, 빈 제목, 표 머리글 누락과 빈 셀, 본문 읽기 순서를 표시한다.
+- **검증** — 타입 검사, npm test 대상 348건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 233개 파일 통과. 계약 검사 778건, 리본 매핑 생성과 일치 검사, 릴리스 검사 12건(Office 기준 모의 실행) 통과. 구현 지표는 1,560/3,000개(52%)다.
+- **화면 검증** — Edge 웹과 데스크톱 미리보기에서 문서 변환·접근성과 상세 찾기 16건 통과. 템플릿 사본 재열기와 본문·스타일·그림 보존, DOCM 비실행 데이터 격리, 인코딩 오류 복구, HTML 정제와 외부 그림 요청 차단, 보호 문서 제한 및 키보드 동작을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-conversion.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-conversion-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-conversion.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-conversion-narrow.png)
+- **제한과 미확인** — DOCM은 편집·변환 저장하지 않는다. RTF는 일부 문법만 지원하며 HTML에서 그림·서식·페이지 배치를 복제하지 않는다. 읽기 순서는 일반 본문과 표의 저장 순서이며 실제 Word와 Windows 설치판, 화면 낭독기는 미검증이다. 글꼴 파일의 실행 시점 경로 해석과 500 kB 초과 청크 경고가 남았다.
+- **다음** — 설계서의 다음 확장 항목인 XLSX-401~410 수학 정수·제곱 함수.
+
+## 2026-12-29 진행 현황 (postech · DOCX-681~690 찾기·바꾸기 상세)
+
+- **완료** — 홈 → 편집 → [상세 찾기](../docs/하나복오피스_DOCX_찾기와_바꾸기.md)에서 대소문자·단어 전체·와일드카드와 굵게·기울임·밑줄을 조합해 검색한다. 탭·문단 끝과 선택한 머리글·각주를 찾고 이전·다음 결과를 확인한다. 일반 본문 한 문단의 선택 영역 또는 전체 일반 본문에서 현재 항목이나 모든 일치 항목을 바꿔 사본을 저장한다. 동일한 값과 검색 전용 항목은 변경 건수에서 제외한다.
+- **검증** — 타입 검사, npm test 대상 340건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 검사 768건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,550/3,000개(51.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 상세 찾기와 언어 검사 16건 통과. 웹 첫 검사에서 Shift+방향키로 글자를 선택할 때 문단 전체가 대상으로 남는 문제를 발견해 글자 단위로 선택 범위를 갱신하도록 고쳤다. 서식 경계를 넘는 부분 선택, 탭 변경, 검색 전용 범위와 실제 변경 건수, 사본 재열기, 보호 문서 차단, 키보드 열기와 취소를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-find.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-find-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-find.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-find-narrow.png)
+- **제한과 미확인** — 머리글·각주·문단 끝은 검색 전용이다. 표, 필드 등 복합 문단과 스타일 상속은 제외하며 와일드카드는 물음표와 별표만 지원한다. 실제 Word와 Windows 설치판은 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-691~700 변환과 접근성.
+
+## 2026-12-29 진행 현황 (postech · DOCX-671~680 언어 검사)
+
+- **완료** — 검토 → 언어 → [언어 검사](../docs/하나복오피스_DOCX_언어_검사.md)에서 기본 언어, 선택한 글자의 언어와 맞춤법 검사 제외를 사본에 저장한다. 기존 맞춤법 표시와 내장 한·영 오타 목록을 확인하고 사용자 사전 추가·제거, 한 번·모두 무시를 지원한다. 스마트 따옴표와 영문 문장 첫 글자 대문자, 예외 설정을 적용하기 전에 변경할 문단을 미리 본다.
+- **검증** — 타입 검사, npm test 대상 332건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 758건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,540/3,000개(51.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 언어 검사와 문서 정보 필드 14건 통과. 개발 화면에서 3건은 초기 로딩 시간 초과로 중단되어 빌드 결과에서 다시 검사했다. 데스크톱의 보호 문서 검사는 초기 본문 표시가 85초를 넘겨 한 차례 재시도해 통과했다. 키보드 열기와 취소, 360px 화면, 서식 경계를 넘는 부분 선택, 사전·예외 설정과 사본 재열기, 보호 문서 차단을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-language.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-language-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-language.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-language-narrow.png)
+- **제한과 미확인** — 일반 본문 문단의 문서 오류 표시와 내장 목록을 이용한 검사이며 전체 사전 기반 교정은 지원하지 않는다. 무시는 현재 창에서만 유지한다. 자동 고침은 사본 저장 시 적용한다. 실제 Word와 Windows 설치판은 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-681~690 찾기·바꾸기 상세.
+
+## 2026-12-29 진행 현황 (postech · DOCX-661~670 페이지 경계 조판)
+
+- **완료** — [페이지 경계 조판](../docs/하나복오피스_DOCX_페이지_경계_조판.md)에서 긴 단어·URL과 비분리 공백·하이픈, 소프트 하이픈의 기본 엔진 동작을 검증했다. 인쇄 사본에서 URL의 퍼센트 이스케이프와 한글 조사를 묶고 인라인 그림의 최소 줄높이와 표 다음의 마지막 빈 문단을 보정한다. 명시적인 빈 쪽은 유지한다. 구역 쪽 수는 Rust·WASM 엔진이 반환한 전체 물리 쪽 정보를 우선 사용한다. 리본 변경은 없다.
+- **검증** — 타입 검사, npm test 대상 326건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 748건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,530/3,000개(51%)다.
+- **조판 검증** — Edge 웹·데스크톱 미리보기에서 페이지 경계와 인쇄 상세, 문서 정보 필드 24건 통과. 웹 문서 속성 검사 한 건은 첫 본문 표시가 85초를 넘겨 시간 초과가 발생했고 같은 조건으로 단독 재실행해 통과했다. 좁은 본문의 줄별 폭과 글자, 인쇄용 조사 묶음, 그림과 다음 문단의 위치, 표 뒤 PDF 장수, 구역 쪽 수 필드를 저장한 DOCX 사본의 링크와 특수 문자 재열기를 확인했다.
+- **제한과 미확인** — 조사 결합은 어절 끝 패턴을 사용하는 인쇄 사본 보정이다. 편집기 원문은 바꾸지 않는다. 실제 Word·Windows 설치판과 실물 프린터의 페이지 경계와 글꼴별 하이픈 표시는 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-671~680 언어 검사.
+
+## 2026-12-29 진행 현황 (postech · DOCX-651~660 인쇄 상세)
+
+- **완료** — [인쇄 상세](../docs/하나복오피스_DOCX_인쇄_상세.md)를 파일 → 인쇄·PDF, 보기 → PDF / 인쇄와 Ctrl+P에 연결했다. 일반 본문 문단 범위, 현재 쪽, 지정 범위, 홀짝 필터와 역순을 지원한다. 두 쪽을 가로 A4에 모아 찍고 주석 부록, 숨김 텍스트, 배경 그림을 선택할 수 있다. 원본을 변경하지 않고 인쇄용 사본을 조판해 이미지 PDF 미리보기와 다운로드를 제공한다.
+- **검증** — 타입 검사, npm test 대상 320건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 738건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,520/3,000개(50.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 인쇄 상세와 기존 댓글 관리 18건 통과. 키보드와 취소, 보호 문서 차단, 360px 화면, 이전 링크 폐기를 확인했다. 생성한 PDF를 다시 읽고 용지 크기와 장수, 이미지 색으로 출력 순서, 숨김 글자와 그림 포함 여부를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-print-detail.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-print-detail-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-print-detail.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-print-detail-narrow.png)
+- **제한과 미확인** — 선택 문단은 일반 본문 문단만 다시 조판하며 주석은 출력한 본문 문단에 연결된 댓글과 답글을 대상으로 한다. 이미지 PDF의 텍스트 검색과 편집은 지원하지 않는다. 실제 Word·Windows 설치판과 실물 프린터의 조판 및 출력은 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-661~670 페이지 경계 조판.
+
+## 2026-12-29 진행 현황 (postech · DOCX-641~650 수학 수식 표현)
+
+- **완료** — [수식 갤러리](../docs/하나복오피스_DOCX_수학_수식_표현.md)에 오른쪽 상하 첨자와 좌측 첨자, 자동 크기 괄호, 분수선 표시와 숨김, 근호 차수, 일반 텍스트와 정상·기울임 수학 스타일을 추가했다. 인라인 수식은 선택 문단 끝에 넣고 독립 수식은 바로 다음 새 문단 가운데에 넣는다. 사본을 다시 편집할 때 기존 배치와 주변 서식을 유지한다.
+- **검증** — 타입 검사, npm test 대상 314건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 728건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,510/3,000개(50.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 수식, 문서 정보 필드와 자동 필드 총 30건 통과. 키보드로 배치를 바꾸고 360px에서 미리보기와 저장 버튼을 확인했다. 선택 상자 이름을 명시한 뒤 분수선과 괄호의 저장 및 재편집을 다시 검증했다. [웹](../verification/ribbon-snapshots/demo/docx-math-expression.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-math-expression-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-math-expression.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-math-expression-narrow.png)
+- **제한과 미확인** — 일반 본문 문단에서 지원하는 수식만 수정한다. 추가 서식과 미지원 중첩 수식은 보존하며 기존 수식의 배치 전환은 지원하지 않는다. 실제 Word와 Windows 설치판의 수식 기준선·괄호 크기·인쇄는 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-651~660 인쇄 상세.
+
+## 2026-12-29 진행 현황 (postech · DOCX-631~640 수학 수식 구조)
+
+- **완료** — 삽입 → 수식 → [수식 갤러리](../docs/하나복오피스_DOCX_수학_수식_구조.md)에서 적분·합계·곱, 극한·로그·삼각함수, 괄호와 악센트, 연립 수식과 수식 배열의 입력값을 조정한다. 첫 관계 기호 기준의 줄맞춤을 선택할 수 있다. MathML로 미리 보고 본문 문단에 편집 가능한 OMML로 저장한다. 다시 열면 지원하는 수식을 제자리에서 교체할 수 있다.
+- **검증** — 타입 검사, npm test 대상 309건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 718건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,500/3,000개(50%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 수식 구조, 문서 정보 필드와 자동 필드 총 22건 통과. 키보드 열기·초점·취소와 360px 폭, 한계와 기호, 배열 정렬 설정, 사본 재열기, 분수와 주변 서식·문서 속성·미디어의 보존, 보호 문서 편집 차단을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-math-structure.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-math-structure-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-math-structure.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-math-structure-narrow.png)
+- **제한과 미확인** — 일반 본문 문단과 갤러리에서 다시 만들 수 있는 수식이 대상이다. 추가 서식이나 중첩 구조가 있는 미지원 수식은 보존한다. LaTeX 입력과 수치 계산을 지원하지 않는다. 실제 Word와 Windows 설치판의 표시와 인쇄는 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-641~650 수학 수식 표현.
+
+## 2026-12-29 진행 현황 (postech · DOCX-621~630 문서 보호)
+
+- **완료** — 검토 → 보호 → [문서 보호](../docs/하나복오피스_DOCX_문서_보호.md)에서 서식·읽기 전용·댓글·변경 추적·양식 제한과 단일 편집 허용 문단을 설정한다. 열 때 보호 상태를 표시하고 직접 편집과 복사를 제한한다. 호스트 편집 권한이 있는 경우에만 허용된 변경을 보호 사본으로 저장한다. 지원하는 무암호 설정은 명시적인 동의 후 별도 사본에서 해제한다.
+- **검증** — 타입 검사, npm test 대상 303건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 708건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,490/3,000개(49.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 문서 보호, 서식 기본값, 댓글, 변경 추적 총 30건 통과. 키보드 열기·초점·취소와 360px 폭, 사본 재열기, 허용 문단과 양식 입력, 댓글 추가, 변경 작성자와 삭제·삽입 쌍, 보호 설정과 대상 외 문단의 보존, 복사 이벤트 차단과 해제 확인을 검사했다. [웹](../verification/ribbon-snapshots/demo/docx-protection.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-protection-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-protection.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-protection-narrow.png)
+- **제한과 미확인** — 일반 문단과 단순 텍스트 양식이 대상이다. 암호 관련 정보·사용자별 허용·복합 범위가 있는 문서는 보기만 지원한다. 편집기 내부의 복사를 제한하되 원본 다운로드와 인쇄는 허용한다. 파일 암호화는 제공하지 않는다. 실제 Word와 Windows 설치판은 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-631~640 수학 수식 구조.
+
+## 2026-12-29 진행 현황 (postech · DOCX-611~620 편지 병합 상세)
+
+- **완료** — 편지 → 병합 → [편지 병합](../docs/하나복오피스_DOCX_편지_병합_상세.md)에서 UTF-8 CSV 또는 XLSX의 첫 번째 표시 시트를 불러온다. 본문과 표 셀의 병합 필드에 빈 값 표시와 숫자·날짜 형식을 적용한다. IF는 원래 값을 비교하고 NEXT는 제외한 행을 건너뛴다. 결과 탐색과 행 제외·복원 후 원본 행 번호별로 현재 DOCX 또는 전체 ZIP을 저장한다.
+- **검증** — 타입 검사, npm test 대상 298건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 698건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,480/3,000개(49.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 편지 병합, 콘텐츠 컨트롤, 문서 정보 필드 총 22건 통과. 키보드 열기·초점·취소, 360px 폭, 필드와 행별 결과, ZIP 파일 목록과 제외 처리, 서식·미디어·문서 속성 보존과 사본 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-mail-merge.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-mail-merge-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-mail-merge.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-mail-merge-narrow.png)
+- **제한과 미확인** — 필드 값 중심의 미리보기다. 보호·변경 추적 중인 양식, 복합 중첩과 문단을 넘는 필드, 머리글·바닥글 병합은 지원하지 않는다. 목록은 5 MB, ZIP은 200개 파일과 합계 32 MB까지 지원한다. 실제 Word와 Windows 설치판은 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-621~630 문서 보호.
+
+## 2026-12-29 진행 현황 (postech · DOCX-601~610 콘텐츠 컨트롤 상세)
+
+- **완료** — 개발 → 컨트롤 → [콘텐츠 컨트롤](../docs/하나복오피스_DOCX_콘텐츠_컨트롤_상세.md)에서 본문 문단에 텍스트 컨트롤과 반복 섹션을 추가하고 기존 항목을 편집한다. 자리 표시자와 기본값을 구분하고 필수 입력·글자 수를 검사하며 중복 태그를 알린다. 읽기 전용과 삭제 허용을 조합해 잠금을 저장한다. 연결된 XML 원본과 경로의 누락을 구분하고 연결과 기존 값을 보존한다.
+- **검증** — 타입 검사, npm test 대상 293건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 688건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,470/3,000개(49%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 콘텐츠 컨트롤, 댓글, 변경 추적 총 24건 통과. 키보드 열기·취소와 초기 초점, 360px 폭, 입력 정책과 잠금, 사본을 다시 열었을 때의 반복 항목 ID, 컨트롤 제거 후 원문 서식, XML 연결과 파일 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-controls.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-controls-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-controls.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-controls-narrow.png)
+- **제한과 미확인** — 단순한 텍스트와 항목별 한 문단의 반복 섹션을 편집한다. XML 연결 및 복합 컨트롤은 보기만 지원한다. 기본값·필수 여부·글자 수 제한은 제품 확장으로 외부 편집기가 제거할 수 있다. 실제 Word와 Windows 설치판은 미검증이다. 글꼴 경로의 실행 시점 해석, 정적·동적 가져오기 혼용과 데모·데스크톱의 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-611~620 편지 병합 상세.
+
+## 2026-12-29 진행 현황 (postech · DOCX-591~600 댓글 앵커 심화)
+
+- **완료** — 검토 → 메모 → [댓글 관리](../docs/하나복오피스_DOCX_댓글_앵커_심화.md)에서 삽입점, 문자 범위, 여러 문단, 표 셀에 댓글을 단다. 겹치는 댓글을 탐색하고 대상 글자를 지운 뒤 댓글을 삽입점으로 유지한다. 기존 작성자·시각과 답글 정보, 확장 파일을 보존한다. 본문만 인쇄하거나 선택한 댓글 또는 전체 댓글을 부록으로 붙여 PDF를 생성한다.
+- **검증** — 타입 검사, npm test 대상 288건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 678건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,460/3,000개(48.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 댓글 관리, 변경 추적, 각주와 미주 총 24건 통과. 키보드 열기·취소, 댓글 파일 신설과 위치별 저장·재열기, 겹친 댓글과 답글 선택, 대상 글자 삭제와 주변 서식 보존, 댓글 확장 파일 일치, 인쇄용 PDF의 선택 댓글 부록 쪽 수를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-comments.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-comments-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-comments.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-comments-narrow.png)
+- **제한과 미확인** — 일반 문단과 단순한 표 셀 위주로 지원한다. 새 답글 작성과 기존 작성자 변경은 지원하지 않는다. 실제 Word와 Windows 설치판의 표시 및 프린터 출력은 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-601~610 콘텐츠 컨트롤 상세.
+
+## 2026-12-29 진행 현황 (postech · DOCX-581~590 변경 추적 상세)
+
+- **완료** — 검토 → 변경 내용 탐색 → [변경 목록](../docs/하나복오피스_DOCX_변경_추적_상세.md)에서 작성자·시각과 변경 전후를 확인하고 작성자별로 순환 탐색한다. 일반 표의 행 삽입·삭제, 아래 빈 셀과 세로 병합, 일반 문단 나누기·병합과 스타일을 추적 기록한다. 선택한 변경을 승인 또는 거부하고 사본으로 저장한다. 보호 문서는 탐색만 허용한다.
+- **검증** — 타입 검사, npm test 대상 283건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 668건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,450/3,000개(48.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 변경 추적, 각주·미주, 색인과 참고문헌 총 22건 통과. 작성자 필터와 키보드 탐색, 시각 보존, 표 서식과 문자 속성 복원, 보호 문서 권한, 추적 사본을 다시 연 뒤 행·셀·문단 경계와 스타일 변경을 처리하고 다른 작성자의 기록을 유지하는지 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-revisions.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-revisions-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-revisions.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-revisions-narrow.png)
+- **제한과 미확인** — 변경 기록은 이 창에서 지정한 작업에 적용한다. 이동·중첩 변경과 복합 개체 처리는 제한되며 편집기가 위치를 찾지 못할 때는 목록에서 확인한다. 실제 Word와 Windows 설치판의 표시와 인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-591~600 댓글 앵커 심화.
+
+## 2026-12-29 진행 현황 (postech · DOCX-571~580 각주·미주 심화)
+
+- **완료** — 삽입 → 링크·참조 → 목차 옆 화살표 → [각주와 미주](../docs/하나복오피스_DOCX_각주와_미주.md)에서 각주·미주 구분선과 시작 번호, 각주 연속 구분선과 이어짐 안내를 지정한다. 본문 참조의 위첨자와 기준선을 전환하고 각주 사용자 기호와 자동 번호를 바꾼다. 긴 문단의 분할과 각주 배치를 지정하고 읽기 전용 WASM 편집기에서 재조판한다.
+- **검증** — 타입 검사, npm test 대상 278건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 658건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,440/3,000개(48%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 각주·미주, 색인과 참고문헌, 목차 총 20건 통과. 키보드 열기·취소, 참조 기호 복원과 미주 번호 재열기, 복합 구분선 수정 차단을 확인했다. 긴 각주가 첫 쪽 본문과 겹치지 않고, 사본에 원래 각주가 통째로 남고 본문에는 복제되지 않는지 검사했다. [웹](../verification/ribbon-snapshots/demo/docx-notes.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-notes-narrow.png) · [웹 재조판](../verification/ribbon-snapshots/demo/docx-notes-reflow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-notes.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-notes-narrow.png) · [데스크톱 재조판](../verification/ribbon-snapshots/desktop/docx-notes-reflow.png)
+- **제한과 미확인** — WASM 편집기가 긴 각주를 한 쪽에 몰아 놓을 때, 미리보기는 화면에서 측정할 수 있는 단일 텍스트 문단의 뒷부분을 다음 쪽 본문 영역에 배치한다. 실제 저장 파일은 각주 구조와 문단 속성을 유지한다. 일반 편집기에서 겹침이 남을 수 있다. 실제 Word와 Windows 설치판의 표시와 인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-581~590 변경 추적 상세.
+
+## 2026-12-29 진행 현황 (postech · DOCX-561~570 색인과 참고문헌)
+
+- **완료** — 삽입 → 링크·참조 → 목차 옆 화살표 → [색인과 참고문헌](../docs/하나복오피스_DOCX_색인과_참고문헌.md)에서 문단 끝에 색인 항목과 하위 항목을 표시한다. 교차 참조 또는 본문 책갈피 범위를 연결하고 한국어·영어·스웨덴어 정렬과 구분 제목을 선택한다. 문서의 고유 인용 태그로 원본을 연결하고 기존 참고문헌을 보존한다.
+- **검증** — 타입 검사, npm test 대상 273건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 648건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,430/3,000개(47.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 색인과 참고문헌, 목차, 자동 필드 총 18건 통과. 키보드 선택·취소, 저장 후 재열기와 색인 갱신, 연결 원본과 잠긴 참고문헌 보존, 잘못된 범위와 중복 인용 태그 거부를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-index-fields.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-index-fields-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-index-fields.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-index-fields-narrow.png)
+- **제한과 미확인** — 이 창에서 생성한 색인을 갱신한다. 본문 문단의 시작 쪽을 확인할 수 없으면 물음표로 표시한다. 새 원본 등록과 서지 양식 재계산은 지원하지 않는다. 실제 Word의 재조판과 최종 쪽번호, Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-571~580 각주·미주 심화.
+
+## 2026-12-29 진행 현황 (postech · DOCX-551~560 자동 목차 심화)
+
+- **완료** — 삽입 → 링크·참조 → 목차 옆 화살표 → [목차 설정](../docs/하나복오피스_DOCX_자동_목차와_표_목차.md)에서 제목 문단, 사용자 스타일 매핑, 탭 채움선, 쪽번호와 수준별 서식을 지정한다. 한 수준만 선택하거나 전체를 갱신할 수 있다. 표 캡션을 모은 목차와 수동 항목 편집도 지원한다.
+- **검증** — 타입 검사, npm test 대상 269건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 638건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,420/3,000개(47.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 자동 목차, 문서 정보 필드, 계산 및 자동 필드 총 18건 통과. 키보드 선택과 취소, 수준별 서식 저장, 제목 변경 후 일부 수준과 전체 갱신, 목차 앞뒤 문단과 미디어 보존, 표 목차의 수동 전환 및 사본 재편집을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-toc.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-toc-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-toc.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-toc-narrow.png)
+- **제한과 미확인** — 갱신은 이 설정 창에서 만든 목차를 대상으로 한다. 쪽번호는 삽입 전 편집기 배치 기준이며 확인할 수 없는 쪽은 물음표로 표시한다. 실제 Word에서 목차 재조판과 최종 쪽번호, Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-561~570 색인과 참고문헌.
+
+## 2026-12-29 진행 현황 (postech · DOCX-541~550 계산 및 자동 필드)
+
+- **완료** — 삽입 → 필드 → [계산·자동](../docs/하나복오피스_DOCX_계산_및_자동_필드.md)에서 사용자 속성, IF, SEQ 재시작, STYLEREF, LISTNUM, NUMWORDS, NUMCHARS, QUOTE, HYPERLINK 및 표 수식을 지원한다. 문서 정보 필드와 읽기·사본 저장 코드를 공유하고 표 계산과 본문 통계는 기존 계산기를 사용한다.
+- **검증** — 타입 검사, npm test 대상 264건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 628건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,410/3,000개(47%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 계산 및 자동 필드, 문서 정보 필드와 상호 참조 총 18건 통과. 키보드 선택과 취소, 비교 결과 전환, 통계 필드 사본 재열기와 갱신, 링크 제한, 일반 셀 덮어쓰기와 순환 참조 차단, 표 수식 및 결과 저장을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-auto-fields.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-auto-fields-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-auto-fields.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-auto-fields-narrow.png)
+- **제한과 미확인** — IF는 직접 입력한 값, LISTNUM은 NumberDefault 첫 단계, 표 계산은 SUM·AVERAGE가 대상이다. 통계는 편집기 본문 집계 기준이다. 실제 Word에서의 필드 재계산과 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-551~560 자동 목차 심화.
+
+## 2026-12-29 진행 현황 (postech · DOCX-531~540 문서 정보 필드)
+
+- **완료** — 삽입 → 필드 → [문서 정보](../docs/하나복오피스_DOCX_문서_정보_필드.md)에서 필드 10종을 삽입하거나 지원하는 단순·복합 필드의 기존 결과를 갱신한다. 속성 원본과 사용자의 속성 편집 내용을 기준으로 미리보기를 계산해 편집기가 임시 사본에 기록하는 변경 시각을 구분한다. 파일 경로 포함 옵션의 노출 가능성을 안내한다.
+- **검증** — 타입 검사, npm test 대상 258건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 618건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,400/3,000개(46.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 문서 정보 필드, 기존 상호 참조와 도형 배열 총 18건 통과. 드롭다운 키보드 선택과 취소, 사용자 지정 속성, 날짜 세 종류, 구역 경계와 쪽 수, 사본 재열기 후 작성자 갱신, 분할된 제목 필드 서식과 잠금 및 기본·사용자 지정 속성 파일 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-info-fields.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-info-fields-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-info-fields.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-info-fields-narrow.png)
+- **제한과 미확인** — 경로 옵션은 로컬 경로를 조회하지 않고 파일 이름을 저장한다. 구역 쪽 수는 현재 편집기 배치 기준이다. 잠금·중첩·지원하지 않는 옵션을 포함한 필드는 갱신하지 않는다. 실제 Word에서 경로 표시와 필드 재계산, Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-541~550 계산 및 자동 필드.
+
+## 2026-12-29 진행 현황 (postech · DOCX-521~530 북마크·상호 참조)
+
+- **완료** — 삽입 → 링크·참조 → [상호 참조](../docs/하나복오피스_DOCX_북마크와_상호_참조.md)에서 이메일·제목 링크, 파일 경로 차단 검사, 중첩 북마크 추가와 이름 변경, 참조 중인 북마크 삭제 제한을 지원한다. 본문·쪽번호·각주 번호를 필드로 저장하고 끊어진 참조를 표시한다. 누락된 북마크를 다시 만들면 해당 필드를 재계산 대상으로 표시한다.
+- **검증** — 타입 검사, npm test 대상 252건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 608건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,390/3,000개(46.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 링크 및 참조, 기존 도형 삽입·배열 총 18건 통과. Enter와 Esc, 한글 이름 변경과 분할 필드 보존, 부분 교차 차단, 참조 복구 사본 재열기, 미디어 및 각주 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-references.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-references-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-references.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-references-narrow.png)
+- **제한과 미확인** — 제목 링크와 범위 추가는 본문 문단 기준이다. PAGEREF는 편집기에서 쪽을 확인한 일반 문단, NOTEREF는 기본 십진 연속 각주에 적용한다. 실제 Word의 필드 재계산과 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-531~540 문서 정보 필드.
+
+## 2026-12-29 진행 현황 (postech · DOCX-511~520 부동 도형 배열)
+
+- **완료** — 삽입 → 부동 도형 옆 화살표 → [선택 창](../docs/하나복오피스_DOCX_부동_도형_배열.md)에서 여러 도형을 선택하고 그룹화·해제, 앞뒤 순서 변경과 가로·세로 정렬을 적용한다. 선택 창에서 여러 작업을 적용한 뒤 초기화하거나 사본으로 저장할 수 있다.
+- **검증** — 타입 검사, npm test 대상 247건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 598건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 모의 실행) 통과. 구현 현황은 1,380/3,000개(46%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 배열, 도형 삽입과 기존 그림 효과 총 16건 통과. 키보드 다중 선택, 그룹 사본 재열기와 해제 후 이름·좌표·크기, 순서 및 정렬 저장, 잠금·문단·감싸기 제한과 기존 그림·미디어 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-shape-layout.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-shape-layout-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-shape-layout.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-shape-layout-narrow.png)
+- **제한과 미확인** — 같은 문단과 좌표 기준에서 그룹화 및 정렬을 지원한다. 그룹화에는 연속된 도형과 동일한 감싸기 설정이 필요하다. 목록 옆 사각형은 도형의 위치와 크기를 나타낸다. 실제 Word와 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-521~530 북마크·상호 참조.
+
+## 2026-12-29 진행 현황 (postech · DOCX-501~510 부동 도형 종류)
+
+- **완료** — 삽입 → 도형 → [부동 도형](../docs/하나복오피스_DOCX_부동_도형과_텍스트_상자.md)에서 직선·둥근 사각형·삼각형·마름모·말풍선·블록 화살표·자유형을 삽입한다. 경로점을 끌거나 좌표 입력으로 편집한다. 텍스트 상자의 수직 정렬과 네 방향 여백을 변경하고 기존 연결 ID와 순서를 대조해 보존한다.
+- **검증** — 타입 검사, npm test 대상 243건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 588건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 구현 현황은 1,370/3,000개(45.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 도형 삽입 및 연결 보존, 기존 그림 효과와 부동 표 배치 총 12건 통과. Enter와 Esc, 도형별 크기·좌표, 자유형 점 이동 및 열린 경로, 상자 잠금과 여백 제한, 사본 재열기와 연결된 첫 상자 본문·미디어 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-floating-shape.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-floating-shape-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-floating-shape.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-floating-shape-narrow.png)
+- **제한과 미확인** — 독립적인 본문 DrawingML 부동 도형을 대상으로 한다. 텍스트 상자 연결을 새로 만들거나 변경하지 않는다. 갤러리 미리보기는 축소 예시이며 실제 Word와 Windows 설치판의 표시·인쇄와 상자 사이의 본문 흐름은 미검증이다. 데모·데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-511~520 부동 도형 배열.
+
+## 2026-12-29 진행 현황 (postech · DOCX-491~500 그림 효과)
+
+- **완료** — 그림 → 효과 → [그림 효과](../docs/하나복오피스_DOCX_그림_효과.md)에서 밝기와 대비, 회색조, 흑백 기준, 두 가지 색, 내외부 그림자와 광선, 부드러운 가장자리를 조정한다. 효과 없음·선명하게·은빛·세피아·푸른 광선의 적용 결과를 선택한 그림으로 비교하고 사본에 저장한다.
+- **검증** — 타입 검사, npm test 대상 238건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 578건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 구현 현황은 1,360/3,000개(45.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 그림 효과와 기존 그림 포맷·위치·감싸기 총 12건 통과. Enter와 Esc, 방향키, 회색조와 흑백 픽셀, 사본을 다시 열어 효과 변경·해제, 복합 효과 보호를 확인했다. 원본 미디어와 관계, 같은 이미지를 공유하는 첫 그림, 기존 자르기·반전·반사와 그림자 거리를 보존했다. [웹](../verification/ribbon-snapshots/demo/docx-picture-effects.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-picture-effects-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-picture-effects.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-picture-effects-narrow.png)
+- **제한과 미확인** — 미리보기는 8MB 이하의 내부 PNG·JPEG를 사용한다. 그림자와 광선, 가장자리는 축소된 그림에 맞춘 예시다. 테마 기반 두 색과 복합 효과 그래프는 편집을 제한한다. 실제 Word와 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-501~510 부동 도형 종류.
+
+## 2026-12-29 진행 현황 (postech · DOCX-481~490 그림 포맷과 변환)
+
+- **완료** — 그림 → 서식 → [그림 서식](../docs/하나복오피스_DOCX_그림_포맷과_변환.md)에서 가로·세로 반전과 네 방향 자르기를 편집하고 재설정할 수 있다. 삽입 탭에서도 패널을 열어 본문 문단 끝에 그림을 넣는다. PNG와 JPEG는 원본을 직접 표시하고 GIF와 SVG는 표시용 PNG를 생성한다. EMF는 함께 지정한 PNG를 사용한다.
+- **검증** — 타입 검사, npm test 대상 233건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 568건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 구현 현황은 1,350/3,000개(45.0%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 형식별 삽입, 자르기·반전 및 기존 그림 위치와 감싸기 총 8건 통과. Enter와 Esc, 잘못된 비율과 스크립트가 포함된 SVG 차단, 원본 이미지 바이트·관계·대체 PNG, 공유 그림 보존과 사본 재열기를 검사했다. [웹](../verification/ribbon-snapshots/demo/docx-picture-format.png) · [웹 360px](../verification/ribbon-snapshots/demo/docx-picture-format-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-picture-format.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/docx-picture-format-narrow.png)
+- **제한과 미확인** — SVG는 기본 도형·글자만 지원하고 EMF를 직접 그리지는 않는다. 미리보기는 자르기·반전만 보여 주고 재설정도 두 서식만 해제한다. 실제 Word와 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-491~500 그림 효과.
+
+## 2026-12-29 진행 현황 (postech · DOCX-471~480 그림 앵커 좌표)
+
+- **완료** — 그림 → 배치 → [그림 위치](../docs/하나복오피스_DOCX_그림_앵커_좌표.md)에서 가로 기준 네 가지와 세로 기준 세 가지, 음수를 포함한 pt 위치와 앵커 잠금을 편집한다. 텍스트와 함께 이동은 문단 또는 줄을, 페이지 위치 고정은 양쪽 축 모두 페이지를 기준으로 한다. 두 그림이 겹친 부분을 클릭하면 목록에서 대상을 직접 고른다.
+- **검증** — 타입 검사, npm test 대상 225건 순차 실행, 패키지·데모·데스크톱 빌드와 npm pack --dry-run 통과. 계약 558건, 리본 매핑 생성과 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 구현 현황은 1,340/3,000개(44.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 그림 위치와 기존 그림 감싸기 총 4건 통과. Enter 진입과 Esc 취소, 잘못된 위치 차단, 잠금·해제, 사본 재열기와 겹친 그림 선택을 확인했다. 첫 그림, 원본 미디어, 관계 파일과 편집하지 않은 축의 정렬 및 감싸기를 보존했다. [웹](../verification/ribbon-snapshots/demo/docx-picture-anchor.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-picture-anchor-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-picture-anchor.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-picture-anchor-narrow.png)
+- **제한과 미확인** — 인라인 그림은 사각형 감싸기로 띄운다. 기준을 바꾸면 수치는 유지하고 표시 위치는 달라질 수 있다. 이동 예시는 큰 값을 축소하며 Word와 Windows 설치판의 표시·인쇄는 미검증이다. 데모·데스크톱 빌드에서 500 kB 초과 청크 경고가 남았다.
+- **다음** — DOCX-481~490 그림 포맷과 변환.
+
+## 2026-12-29 진행 현황 (postech · DOCX-461~470 그림 텍스트 감싸기)
+
+- **완료** — 그림 → 감싸기 → [그림 감싸기](../docs/하나복오피스_DOCX_그림_텍스트_감싸기.md)에서 사각형·위아래·밀착·통과, 본문 방향과 네 방향 거리를 지정한다. 그림 위의 윤곽점을 끌거나 좌표를 입력하고 점을 추가·삭제할 수 있다. 글자처럼 배치된 그림은 열과 문단을 기준으로 띄우고, 기존 부동 그림은 위치를 유지한다.
+- **검증** — 타입 검사, npm test 대상 220건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 548건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,330/3,000개(44.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 그림 감싸기, 표 데이터와 부동 표 배치 총 6건 통과. 같은 이미지를 공유하는 그림 두 개 중 선택한 그림만 변경했다. Enter 진입과 Esc 취소, 방향키 메뉴, 점 이동과 좌표 입력, 음수 거리와 겹친 선 및 잠긴 그림 차단, 사본 재열기, 위치·원본 미디어·관계 파일 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-picture-wrap.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-picture-wrap-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-picture-wrap.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-picture-wrap-narrow.png)
+- **제한과 미확인** — 감싸기 창은 고정 폭에서 본문 흐름을 예시로 표시한다. 일반적인 내부 PNG·JPEG 중 8MB 이하만 미리 보여 준다. 편집기 본문의 정확한 줄바꿈, 실제 Word와 Windows 설치판의 표시 및 인쇄는 미검증이다.
+- **다음** — DOCX-471~480 그림 앵커 좌표.
+
+## 2026-12-29 진행 현황 (postech · DOCX-451~460 표 데이터 처리)
+
+- **완료** — 표 → 데이터 → [표 데이터](../docs/하나복오피스_DOCX_표_데이터_처리.md)에서 행 범위와 최대 세 개의 정렬 기준을 지정한다. 한국어 텍스트·숫자·날짜를 구분하고 반복 머리글과 병합 셀을 보호한다. SUM·AVERAGE 필드 생성과 재계산, 직접 지정한 셀 서식 복사 결과를 미리 보고 사본에 저장한다.
+- **검증** — 타입 검사, npm test 대상 215건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 538건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,320/3,000개(44%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 표 데이터, 표 구조와 조건부 표 스타일 총 6건 통과. Enter 진입과 Esc 취소, 정렬 순서와 범위, 사본 재열기, 순환 참조 차단, 합계와 평균 갱신, 복합 필드 서식과 잠금 보존, 서식 복사 대상 외 XML 일치를 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-table-data.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-table-data-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-table-data.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-table-data-narrow.png)
+- **제한과 미확인** — 정렬 범위에 병합 셀·필드·책갈피 경계가 있으면 행 이동을 제한한다. 단독 SUM·AVERAGE 필드만 계산한다. 지원하지 않는 수식과 잠긴 필드는 갱신하지 않는다. 실제 Word와 Windows 설치판의 필드 갱신, 표시 및 인쇄는 미검증이다.
+- **다음** — DOCX-461~470 그림 텍스트 감싸기.
+
+## 2026-12-29 진행 현황 (postech · DOCX-441~450 표 구조 편집 심화)
+
+- **완료** — 표 → 구조 → [표 구조](../docs/하나복오피스_DOCX_표_구조_편집.md)에서 셀 영역·행·열·표 전체의 내용 선택, 행·열 복제, 표 나누기와 결합, 표와 텍스트 간 변환을 지원한다. 병합 경계를 검사하고 행·열 변경 후 조건부 스타일 위치를 다시 계산한다. 표가 없는 문서에서는 삽입 → 표 삽입에서 일반 문단을 표로 바꾼다.
+- **검증** — 타입 검사, npm test 대상 209건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 528건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,310/3,000개(43.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 표 구조, 조건부 표 스타일과 셀 크기 총 6건 통과. 키보드 진입과 취소, 선택 범위, 병합 행·열 복제와 분할 차단, 문단 식별자 중복 방지, 책갈피 보호, 재결합한 표의 XML 일치, 텍스트 왕복 후 빈 칸과 굵은 글씨 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-table-structure.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-table-structure-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-table-structure.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-table-structure-narrow.png)
+- **제한과 미확인** — 셀 영역 선택은 구조 편집 창에서 사용한다. 표 결합은 격자와 속성이 같은 인접 표, 텍스트 변환은 셀마다 일반 문단 하나인 표를 대상으로 한다. 표 모양과 병합 정보는 텍스트로 변환되지 않는다. 실제 Word와 Windows 설치판의 표시·인쇄는 미검증이다.
+- **다음** — DOCX-451~460 표 데이터 처리.
+
+## 2026-12-29 진행 현황 (postech · DOCX-431~440 조건부 표 스타일)
+
+- **완료** — 표 → 디자인 → [표 스타일](../docs/하나복오피스_DOCX_조건부_표_스타일.md)에서 세 가지 색 조합과 위치별 배경색을 선택한다. 첫 열·마지막 열·마지막 행, 홀짝 행·열, 왼쪽 위와 오른쪽 아래 모서리를 강조한다. 행과 열의 밴드 크기를 각각 0~3으로 지정한다. 선택한 표에 스타일을 복제해 연결하고 기존 공유 스타일과 셀의 직접 배경색을 보존한다.
+- **검증** — 타입 검사, npm test 대상 204건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 518건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,300/3,000개(43.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 조건부 표 스타일, 셀 크기와 테두리 총 6건 통과. Enter 진입과 Esc 취소, 선택 상태, 범위 오류, 잠긴 스타일 차단, 모서리와 숨겨진 열 배경, 병합과 다른 표 보존, 사본 재열기와 XML을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-table-style.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-table-style-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-table-style.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-table-style-narrow.png)
+- **제한과 미확인** — 갤러리는 처음 12행을 표시한다. 반복 저장 시 스타일 목록에 이전 스타일이 남는다. 상위 스타일 상속, 테마 명암과 무늬는 미리보기에서 차이가 날 수 있다. 실제 Word와 Windows 설치판의 표시 및 인쇄는 미검증이다.
+- **다음** — DOCX-441~450 표 구조 편집 심화.
+
+## 2026-12-29 진행 현황 (postech · DOCX-421~430 표 세부 테두리)
+
+- **완료** — 표 → 서식 → [셀 테두리](../docs/하나복오피스_DOCX_표_세부_테두리.md)에서 한 셀의 네 변과 두 대각선에 실선·이중선·점선·파선과 색을 개별 지정한다. 문서 강조색과 RGB를 함께 기록한다. 공유 변의 표시 예상을 비교하고 선택하면 인접 셀의 반대쪽에도 같은 선을 적용한다. 더 긴 병합 셀의 일부만 닿으면 동기화를 차단한다.
+- **검증** — 타입 검사, npm test 대상 199건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 508건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,290/3,000개(43%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 테두리, 셀 크기와 부동 표 배치 총 6건 통과. Enter 진입, Esc 취소, 방향키로 메뉴 열기, 선택 상태, 잘못된 굵기와 병합 경계 차단, 테마색과 인접 셀 동기화, 사본 재열기 및 XML 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-cell-borders.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-cell-borders-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-cell-borders.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-cell-borders-narrow.png)
+- **제한과 미확인** — 표 스타일 상속과 조건부 스타일, 테마 명암 및 특수 장식선은 미리보기에서 차이가 날 수 있다. 중첩 표와 오른쪽부터 배치하는 표는 편집을 제한한다. 실제 Word와 Windows 설치판의 테두리 렌더링 및 인쇄는 미검증이다.
+- **다음** — DOCX-431~440 조건부 표 스타일.
+
+## 2026-12-29 진행 현황 (postech · DOCX-411~420 부동 표 배치)
+
+- **완료** — 표 → 배치 → [표 배치](../docs/하나복오피스_DOCX_부동_표_배치.md)에서 인라인·부동 전환, 가로·세로 위치와 정렬, 네 방향의 본문 간격 및 다른 표와의 겹침 방지를 지정한다. 표 옆 여유 폭을 예시로 보여 주고 같은 구역의 일반 문단 앞으로 앵커를 옮길 수 있다. 셀 크기와 표 배치가 공통 XML 속성 순서를 사용한다.
+- **검증** — 타입 검사, npm test 대상 195건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 498건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,280/3,000개(42.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 표 배치와 셀 크기 검사 총 4건 통과. 표 탭 선택, Enter 진입과 Esc 취소, 용지 밖 위치와 음수 간격 차단, 책갈피 경계 보호, 앵커 이동, 절대 위치와 상대 정렬 전환, 사본 재열기 및 인라인 복원 후 표의 XML을 확인했다. [웹](../verification/ribbon-snapshots/demo/docx-float-table.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-float-table-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-float-table.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-float-table-narrow.png)
+- **제한과 미확인** — 페이지·여백 기준으로 표를 놓으면 편집기에서 앞 문단과 겹치는 경우가 있다. 표 글자를 눌러 배치 설정에 다시 진입할 수 있도록 보완했다. 배치 예시의 문단 위치와 행 높이는 추정값이다. 중첩 표와 구역 간 이동은 지원하지 않는다. Windows 설치판과 기준 Word의 감싸기, 겹침 조정, 인쇄 결과는 미검증이다.
+- **다음** — DOCX-421~430 표 세부 테두리.
+
+## 2026-12-29 진행 현황 (postech · DOCX-401~410 표 셀 크기)
+
+- **완료** — 표 안에서 표 → 크기 → [셀 크기](../docs/하나복오피스_DOCX_표_셀_크기.md)를 열어 셀마다 고정·백분율·자동 폭을 섞어 지정하고 행마다 자동·최소·정확한 높이를 지정할 수 있다. 표의 기본 셀 간격과 들여쓰기를 반영해 폭을 검사한다. 초과 시 저장을 차단하거나 자동 맞춤을 명시적으로 선택할 수 있다.
+- **검증** — 타입 검사, npm test 대상 190건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 488건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,270/3,000개(42.3%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 셀 크기와 기존 구역 속성 검사 총 4건 통과. 표 탭 표시, 커서 위치에 맞는 셀 선택, Enter 진입과 Esc 취소, 혼합 폭과 높이, 폭 초과 처리, 사본 재열기와 단위 표시를 확인했다. 가로 병합 범위와 원본 격자, 수정하지 않은 표를 대조하고 세로 병합 셀의 연결된 행에 같은 폭이 저장되는지 검사했다. [웹](../verification/ribbon-snapshots/demo/docx-cell-size.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-cell-size-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-cell-size.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-cell-size-narrow.png)
+- **제한과 미확인** — 본문 표 한 개씩 사본에 저장한다. 중첩 표, 부동 표, 격자가 불일치하는 표는 편집을 제한한다. 폭 검사는 자동 셀의 실제 내용 폭을 예측하지 않는다. Windows 설치판과 기준 Word의 자동 맞춤·줄바꿈·인쇄 결과는 미검증이다.
+- **다음** — DOCX-411~420 부동 표.
+
+## 2026-12-29 진행 현황 (postech · DOCX-391~400 머리글·바닥글 상세)
+
+- **완료** — 삽입 → 머리글에 [머리글·바닥글 설정](../docs/하나복오피스_DOCX_머리글과_바닥글.md)을 추가했다. 구역과 쪽 유형별로 이미지·필드, 표·탭·문구를 추가하고 웹 링크 또는 이전 구역과의 연결을 변경할 수 있다. 첫 쪽 번호를 숨기거나 구역 머리글을 비울 때 다른 구역에서 상속한 내용을 보존한다.
+- **검증** — 타입 검사, npm test 대상 185건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 478건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,260/3,000개(42%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 머리글·바닥글과 구역 속성 검사 총 4건 통과. Enter 진입과 Esc 취소, 홀수 머리글 이미지와 짝수 바닥글 문구, 링크 변경과 구역 연결·해제, 첫 쪽의 단순·복합 PAGE 필드 숨김, 머리글 없는 문서에 필드 삽입, 사본 재열기를 확인했다. 사본마다 패키지 연결 검사를 실행했다. [웹](../verification/ribbon-snapshots/demo/docx-headers.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-headers-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-headers.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-headers-narrow.png)
+- **제한과 미확인** — 한 번에 작업 하나를 사본으로 저장한다. 홀짝 구분은 문서 전체에 적용된다. 머리글을 비워도 이전 파일이나 관계가 패키지 안에 남을 수 있다. 중첩 필드와 여러 문단에 걸친 필드의 자동 숨김은 제한한다. Windows 설치판, 기준 Word의 자동 필드 갱신 및 인쇄 위치는 미검증이다.
+- **다음** — DOCX-401~410 표 셀 크기.
+
+## 2026-12-29 진행 현황 (postech · DOCX-381~390 구역별 속성)
+
+- **완료** — 레이아웃 → 구역에 [구역 속성](../docs/하나복오피스_DOCX_구역별_속성과_순서.md)을 추가했다. 한 구역의 용지 크기·방향, 여백과 제본, 균등 단 간격, 로마자 등 쪽번호 형식과 시작 번호, 장 번호와 구분 기호를 사본에 기록한다. 구역 이동 시 본문과 구역 속성을 함께 옮긴다. 연속 구역의 단 균형은 문서 전체 설정임을 표시하고 선택을 바꿀 때만 저장한다.
+- **검증** — 타입 검사, npm test 대상 181건 순차 실행, 패키지·데모·데스크톱 빌드, npm pack --dry-run 통과. 계약 468건, 리본 매핑 생성 및 일치 검사, 릴리스 게이트 12건(기준 Office는 dry-run) 통과. 데모 빌드는 Node 메모리 한도 880MB에서 중단된 뒤 빌드 프로세스 한도를 1,024MB로 복구해 통과했다. 500 kB 초과 청크 경고가 남았다. 구현 현황은 1,250/3,000개(41.7%)다.
+- **화면 검증** — Edge 웹·데스크톱 미리보기에서 구역 속성과 줄 번호 검사 총 4건 통과. Enter 진입과 Esc 취소, 본문 영역 부족 시 저장 차단, 구역 선택·이동·재열기, 인접 구역과 표 보존을 확인했다. 본문과 설정 외 파일은 문서 수정 시각을 제외하고 원본과 대조했다. 단 균형만 바꾸면 본문 XML이 유지됐다. [웹](../verification/ribbon-snapshots/demo/docx-sections.png) · [웹 480px](../verification/ribbon-snapshots/demo/docx-sections-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/docx-sections.png) · [데스크톱 480px](../verification/ribbon-snapshots/desktop/docx-sections-narrow.png)
+- **제한과 미확인** — 개별 단 너비가 지정된 경우 단 설정을 유지한다. 구역 경계를 가로지르는 범위나 머리글·바닥글 참조 불일치 등은 이동을 제한한다. 기존 쪽번호 필드를 사용한다. Windows 설치판 및 기준 Word의 필드 갱신, 단 균형 조판과 인쇄는 미검증이다.
+- **다음** — DOCX-391~400 머리글·바닥글 상세.
+
 ## 2026-12-29 진행 현황 (postech · DOCX-371~380 줄 번호)
 
 - **완료** — 레이아웃 → 줄 번호에 [줄 번호 설정과 인쇄](../docs/하나복오피스_DOCX_줄_번호와_인쇄.md)를 추가했다. 전체 또는 구역별로 연속·페이지별·구역별 번호, 시작 번호, 표시 간격과 본문 거리를 설정해 사본에 기록한다. 선택 문단은 집계에서 제외할 수 있고 표는 한 줄로 센다. 표 안과 각주에는 번호를 표시하지 않는다.

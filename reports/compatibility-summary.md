@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 458건
-- **기능 구현률 (참고 지표)**: 41.3% (1240 / 3000)
+- **상세 계약(Contract) 작성 수**: 928건
+- **기능 구현률 (참고 지표)**: 57% (1710 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1670 | 55.7% |
-| `adapter` | 830 | 27.7% |
-| `native` | 420 | 14.0% |
+| `unknown` | 1200 | 40.0% |
+| `adapter` | 1170 | 39.0% |
+| `native` | 550 | 18.3% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,9 +31,9 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1670 | 55.7% |
-| `roundtrip-tested` | 920 | 30.7% |
-| `unit-tested` | 320 | 10.7% |
+| `proposed` | 1200 | 40.0% |
+| `roundtrip-tested` | 1070 | 35.7% |
+| `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
@@ -415,6 +415,326 @@
 | `DOCX-378` | 문단 줄 번호 숨기기 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-379` | 줄 번호 인쇄 | P1 | `adapter` | `unit-tested` | No |
 | `DOCX-380` | 표 및 각주 제외 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-381` | 구역별 용지 크기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-382` | 구역별 여백 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-383` | 구역별 제본 여백 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-384` | 구역별 단 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-385` | 구역별 페이지 번호 형식 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-386` | 로마자 페이지 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-387` | 장 번호 포함 쪽번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-388` | 구역별 세로 방향 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-389` | 연속 구역 단 균형 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-390` | 구역 재배치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-391` | 머리글 이미지 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-392` | 바닥글 표 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-393` | 머리글 필드 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-394` | 바닥글 탭 배치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-395` | 머리글 링크 변경 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-396` | 바닥글 링크 변경 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-397` | 첫 쪽 번호 숨김 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-398` | 홀수 머리글 이미지 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-399` | 짝수 바닥글 문구 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-400` | 구역별 머리글 제거 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-401` | 혼합 폭 셀 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-402` | 백분율 셀 폭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-403` | 고정 셀 폭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-404` | auto 셀 폭 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-405` | 표 폭 초과 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-406` | 행 높이 자동 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-407` | 행 최소 높이 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-408` | 정확 행 높이 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-409` | 표 셀 간격 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-410` | 표 들여쓰기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-411` | 인라인 표 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-412` | 부동 표 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-413` | 표 텍스트 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-414` | 표 가로 절대 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-415` | 표 세로 절대 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-416` | 표 기준 페이지 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-417` | 표 기준 여백 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-418` | 표 겹침 방지 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-419` | 표 앵커 이동 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-420` | 표 옆 문단 흐름 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-421` | 위쪽 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-422` | 아래쪽 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-423` | 왼쪽 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-424` | 오른쪽 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-425` | 대각선 하향 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-426` | 대각선 상향 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-427` | 이중 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-428` | 점선 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-429` | 테마색 테두리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-430` | 인접 셀 테두리 충돌 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-431` | 첫 열 강조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-432` | 마지막 열 강조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-433` | 마지막 행 강조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-434` | 홀수 행 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-435` | 짝수 행 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-436` | 홀수 열 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-437` | 짝수 열 밴딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-438` | 왼쪽 위 모서리 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-439` | 오른쪽 아래 모서리 스타일 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-440` | 밴드 크기 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-441` | 행 복제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-442` | 열 복제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-443` | 셀 영역 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-444` | 행 전체 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-445` | 열 전체 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-446` | 표 전체 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-447` | 표 나누기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-448` | 표 결합 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-449` | 텍스트를 표로 변환 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-450` | 표를 텍스트로 변환 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-451` | 표 행 텍스트 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-452` | 표 행 숫자 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-453` | 표 행 날짜 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-454` | 다중 열 키 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-455` | 표 헤더 제외 정렬 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-456` | 표에 수식 SUM | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-457` | 표에 수식 AVERAGE | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-458` | 표 수식 재계산 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-459` | 병합 셀 정렬 제한 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-460` | 표 셀 서식 복사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-461` | 위아래 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-462` | through 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-463` | 감싸기 좌측만 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-464` | 감싸기 우측만 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-465` | 큰 쪽 감싸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-466` | 상단 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-467` | 하단 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-468` | 좌측 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-469` | 우측 감싸기 거리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-470` | 감싸기 윤곽 편집 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-471` | 열 기준 가로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-472` | 페이지 기준 가로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-473` | 문자 기준 가로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-474` | 여백 기준 가로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-475` | 문단 기준 세로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-476` | 줄 기준 세로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-477` | 페이지 기준 세로 위치 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-478` | 앵커 잠금 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-479` | 텍스트와 함께 이동 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-480` | 페이지 위치 고정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-481` | PNG 삽입 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-482` | JPEG 삽입 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-483` | GIF 정지 표현 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-484` | SVG 지원 표현 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-485` | EMF 보존 및 fallback | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-486` | 가로 반전 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-487` | 세로 반전 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-488` | 자르기 좌우 비율 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-489` | 자르기 상하 비율 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-490` | 그림 재설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-491` | 밝기 조정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-492` | 대비 조정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-493` | 회색조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-494` | 흑백 이미지 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-495` | 색조 변경 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-496` | 외부 그림자 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-497` | 내부 그림자 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-498` | 광선 효과 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-499` | 부드러운 가장자리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-500` | 그림 스타일 프리셋 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-501` | 직선 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-502` | 둥근 사각형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-503` | 삼각형 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-504` | 마름모 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-505` | 말풍선 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-506` | 블록 화살표 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-507` | 자유형 경로 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-508` | 텍스트 상자 연결 보존 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-509` | 텍스트 상자 수직 정렬 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-510` | 텍스트 상자 여백 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-511` | 도형 다중 선택 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-512` | 도형 그룹화 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-513` | 도형 그룹 해제 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-514` | 앞으로 한 단계 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-515` | 뒤로 한 단계 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-516` | 맨 앞으로 배치 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-517` | 맨 뒤로 배치 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-518` | 가로 정렬 다중 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-519` | 세로 정렬 다중 도형 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-520` | 선택 창 탐색 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-521` | 이메일 링크 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-522` | 파일 링크 안전 확인 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-523` | 페이지 내 제목 링크 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-524` | 북마크 이름 변경 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-525` | 북마크 삭제 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-526` | 북마크 중첩 범위 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-527` | REF 텍스트 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-528` | PAGEREF 쪽번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-529` | NOTEREF 각주 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-530` | 상호 참조 대상 삭제 오류 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-531` | DOCPROPERTY | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-532` | FILENAME 경로 옵션 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-533` | AUTHOR | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-534` | TITLE | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-535` | SUBJECT | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-536` | SAVEDATE | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-537` | CREATEDATE | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-538` | PRINTDATE | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-539` | SECTION | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-540` | SECTIONPAGES | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-541` | DOCPROPERTY 사용자 속성 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-542` | IF 조건 필드 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-543` | SEQ 재시작 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-544` | STYLEREF 제목 참조 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-545` | LISTNUM 번호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-546` | NUMWORDS 단어 수 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-547` | NUMCHARS 문자 수 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-548` | QUOTE 텍스트 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-549` | HYPERLINK 필드 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-550` | FORMULA 표 계산 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-551` | 목차 제목 포함 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-552` | 목차 사용자 스타일 매핑 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-553` | 목차 탭 채움선 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-554` | 목차 쪽번호 숨김 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-555` | 목차 레벨별 서식 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-556` | 목차 일부 수준 갱신 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-557` | 목차 전체 갱신 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-558` | 목차 앞뒤 문단 유지 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-559` | 표 목차 생성 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-560` | 수동 목차 편집 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-561` | 색인 항목 표시 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-562` | 하위 색인 항목 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-563` | 교차 색인 참조 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-564` | 색인 페이지 범위 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-565` | 색인 알파벳 구분 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-566` | 색인 정렬 로캘 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-567` | 색인 생성 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-568` | 색인 새로고침 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-569` | 인용 원본 연결 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-570` | 참고문헌 목록 보존 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-571` | 각주 구분선 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-572` | 각주 연속 구분선 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-573` | 각주 이어짐 안내 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-574` | 본문 참조 위첨자 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-575` | 각주 번호 시작값 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-576` | 각주 사용자 기호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-577` | 미주 번호 시작값 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-578` | 미주 구분선 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-579` | 각주 긴 문단 분할 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-580` | 각주 존재 쪽 재조판 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-581` | 변경 추적 작성자 구분 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-582` | 변경 추적 타임스탬프 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-583` | 추적 표 행 삽입 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-584` | 추적 표 행 삭제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-585` | 추적 셀 병합 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-586` | 추적 문단 나누기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-587` | 추적 문단 병합 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-588` | 추적 스타일 변경 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-589` | 특정 작성자 변경 필터 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-590` | 변경 목록 탐색 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-591` | 단일 삽입점 댓글 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-592` | 문자 범위 댓글 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-593` | 여러 문단 댓글 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-594` | 표 셀 댓글 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-595` | 댓글 중첩 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-596` | 댓글 앵커 문자 삭제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-597` | 댓글 작성자 변경 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-598` | 댓글 시간 표시 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-599` | 댓글 인쇄 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-600` | 댓글 미지원 확장 보존 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-601` | 컨트롤 placeholder | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-602` | 컨트롤 기본값 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-603` | 필수 입력 검사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-604` | 길이 제한 제품 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-605` | 중복 태그 경고 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-606` | 읽기 전용 컨트롤 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-607` | 컨트롤 내부만 편집 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-608` | 컨트롤 삭제 허용 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-609` | 반복 섹션 컨트롤 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-610` | XML 매핑 누락 처리 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-611` | CSV 병합 소스 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-612` | XLSX 병합 소스 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-613` | 빈 필드 처리 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-614` | 숫자 병합 형식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-615` | 날짜 병합 형식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-616` | IF 병합 조건 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-617` | NEXT 레코드 이동 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-618` | 병합 미리보기 탐색 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-619` | 병합 대상 제외 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-620` | 레코드별 파일 저장 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-621` | 서식 제한 보호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-622` | 읽기 전용 보호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-623` | 댓글만 허용 보호 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-624` | 추적 변경만 허용 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-625` | 양식 채우기 제한 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-626` | 편집 허용 영역 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-627` | 보호 문서 열기 경고 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-628` | 보호 속성 보존 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-629` | 지원 보호 해제 확인 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-630` | 보호된 콘텐츠 복사 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-631` | 적분 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-632` | 합계 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-633` | 곱 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-634` | 극한 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-635` | 로그 함수 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-636` | 삼각함수 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-637` | 괄호 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-638` | 악센트 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-639` | 연립 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-640` | 수식 배열 줄맞춤 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-641` | 상하 첨자 동시 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-642` | 좌측 첨자 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-643` | 벌어진 괄호 자동 크기 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-644` | 수식 분수 선 없음 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-645` | 수식 누적 분수 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-646` | 수식 루트 차수 숨김 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-647` | 수식 텍스트 런 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-648` | 수식 스타일 정상·기울임 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-649` | 인라인 수식 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-650` | 독립 수식 문단 | P2 | `adapter` | `unit-tested` | No |
+| `DOCX-651` | 선택 문단 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-652` | 현재 쪽 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-653` | 쪽 범위 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-654` | 홀수 쪽 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-655` | 짝수 쪽 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-656` | 역순 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-657` | 한 장에 두 쪽 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-658` | 주석 포함 출력 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-659` | 숨김 텍스트 출력 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-660` | 배경 그림 출력 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-661` | 긴 단어 줄바꿈 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-662` | 긴 URL 줄바꿈 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-663` | 줄바꿈 불가 공백 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-664` | 줄바꿈 불가 하이픈 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-665` | 소프트 하이픈 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-666` | 한글 조사 줄바꿈 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-667` | 이미지 인라인 줄높이 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-668` | 표 다음 빈 문단 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-669` | 구역 끝 페이지 계산 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-670` | 빈 마지막 페이지 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-671` | 문서 언어 지정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-672` | 선택 텍스트 언어 지정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-673` | 맞춤법 검사 제외 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-674` | 사용자 사전 추가 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-675` | 사용자 사전 제거 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-676` | 맞춤법 무시 1회 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-677` | 맞춤법 모두 무시 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-678` | 자동 고침 예외 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-679` | 스마트 따옴표 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-680` | 대문자 자동 고침 설정 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-681` | 대소문자 구분 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-682` | 단어 전체 일치 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-683` | 와일드카드 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-684` | 문단 기호 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-685` | 탭 문자 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-686` | 서식 조건 찾기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-687` | 선택 영역 바꾸기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-688` | 모두 바꾸기 개수 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-689` | 머리글 찾기 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-690` | 각주 찾기 선택 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-691` | DOCX 템플릿 열기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-692` | DOCM 실행 없이 읽기 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-693` | DOCM 매크로 파트 보존 정책 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-694` | RTF 가져오기 제한 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-695` | TXT 가져오기 인코딩 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-696` | HTML 가져오기 정제 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-697` | HTML 내보내기 의미 태그 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-698` | 제목 수준 접근성 검사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-699` | 표 헤더 접근성 검사 | P1 | `adapter` | `unit-tested` | No |
+| `DOCX-700` | 읽기 순서 검토 | P1 | `adapter` | `unit-tested` | No |
 | `PPTX-001` | 새 슬라이드 | P0 | `native` | `unit-tested` | No |
 | `PPTX-011` | 와이드 화면 | P0 | `adapter` | `unit-tested` | No |
 | `PPTX-012` | 표준 화면 | P0 | `adapter` | `unit-tested` | No |
@@ -500,3 +820,153 @@
 | `XLSX-381` | 행 그룹화 및 개요 수준 (outlineLevel) | P2 | `adapter` | `unit-tested` | No |
 | `XLSX-386` | 부분합 생성 | P2 | `adapter` | `unit-tested` | No |
 | `XLSX-391` | 셀 메모 삽입 | P1 | `adapter` | `unit-tested` | No |
+| `XLSX-401` | SUMSQ | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-402` | SUMX2MY2 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-403` | SUMX2PY2 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-404` | SUMXMY2 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-405` | GCD | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-406` | LCM | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-407` | QUOTIENT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-408` | SIGN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-409` | EVEN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-410` | ODD | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-411` | CEILING | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-412` | FLOOR | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-413` | CEILING.PRECISE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-414` | FLOOR.PRECISE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-415` | ISO.CEILING | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-416` | MULTINOMIAL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-417` | FACT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-418` | FACTDOUBLE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-419` | COMBIN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-420` | COMBINA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-421` | LOG10 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-422` | ACOS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-423` | ASIN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-424` | ATAN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-425` | ATAN2 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-426` | COT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-427` | ACOT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-428` | SEC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-429` | CSC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-430` | COTH | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-431` | SINH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-432` | COSH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-433` | TANH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-434` | ASINH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-435` | ACOSH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-436` | ATANH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-437` | ACOTH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-438` | SECH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-439` | CSCH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-440` | ATANH 경계 정의역 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-441` | RAND | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-442` | RANDBETWEEN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-443` | ROMAN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-444` | ARABIC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-445` | BASE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-446` | DECIMAL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-447` | MDETERM | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-448` | MINVERSE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-449` | MMULT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-450` | MUNIT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-451` | CHAR | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-452` | CODE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-453` | UNICHAR | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-454` | UNICODE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-455` | T | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-456` | NUMBERVALUE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-457` | DOLLAR | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-458` | FIXED | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-459` | BAHTTEXT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-460` | PHONETIC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-461` | TEXTBEFORE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-462` | TEXTAFTER | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-463` | TEXTSPLIT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-464` | ARRAYTOTEXT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-465` | VALUETOTEXT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-466` | ASC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-467` | DBCS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-468` | UPPER / LOWER | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-469` | JIS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-470` | FINDB | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-471` | LEFTB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-472` | RIGHTB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-473` | MIDB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-474` | LENB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-475` | REPLACEB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-476` | SEARCHB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-477` | REGEXTEST | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-478` | REGEXEXTRACT | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-479` | REGEXREPLACE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-480` | DETECTLANGUAGE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-481` | DATEVALUE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-482` | TIMEVALUE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-483` | DAYS360 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-484` | WORKDAY.INTL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-485` | NETWORKDAYS.INTL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-486` | ISOWEEKNUM | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-487` | EDATE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-488` | EOMONTH | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-489` | WEEKNUM | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-490` | YEARFRAC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-491` | ADDRESS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-492` | AREAS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-493` | COLUMN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-494` | COLUMNS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-495` | ROW | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-496` | ROWS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-497` | SHEET | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-498` | SHEETS | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-499` | FORMULATEXT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-500` | HYPERLINK | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-501` | TAKE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-502` | DROP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-503` | CHOOSECOLS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-504` | CHOOSEROWS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-505` | TOROW | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-506` | TOCOL | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-507` | WRAPROWS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-508` | WRAPCOLS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-509` | EXPAND | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-510` | VSTACK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-511` | HSTACK | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-512` | MAP | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-513` | REDUCE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-514` | SCAN | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-515` | BYROW | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-516` | BYCOL | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-517` | MAKEARRAY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-518` | ISOMITTED | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-519` | LAMBDA 재귀 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-520` | LET 이름 가림 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-521` | CELL | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-522` | INFO | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-523` | ERROR.TYPE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-524` | ISFORMULA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-525` | ISREF | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-526` | ISEVEN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-527` | ISODD | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-528` | ISNONTEXT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-529` | ISLOGICAL 참조 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-530` | ISNUMBER 오류 입력 | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-531` | AVEDEV | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-532` | AVERAGEA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-533` | DEVSQ | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-534` | GEOMEAN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-535` | HARMEAN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-536` | TRIMMEAN | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-537` | KURT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-538` | SKEW | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-539` | SKEW.P | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-540` | STANDARDIZE | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-541` | PERCENTILE.EXC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-542` | PERCENTRANK.INC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-543` | PERCENTRANK.EXC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-544` | QUARTILE.INC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-545` | QUARTILE.EXC | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-546` | RANK.AVG | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-547` | MODE.MULT | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-548` | STDEVA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-549` | STDEVPA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-550` | VARA | P1 | `native` | `roundtrip-tested` | No |

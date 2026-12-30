@@ -1,0 +1,84 @@
+{
+  "id": "DOCX-433",
+  "title": "마지막 행 강조",
+  "scope": "표 디자인 갤러리에서 강조 영역과 밴드를 선택하여 해당 표의 스타일 사본 생성",
+  "out_of_scope": [
+    "중첩 표와 오른쪽부터 배치하는 표, 상속된 서식의 전체 렌더링",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.tablestyleproperties",
+      "clause": "ECMA-376 Part 1 §17.7.6 Table Styles",
+      "qnames": [
+        "w:tblStyle",
+        "w:tblLook",
+        "w:cnfStyle",
+        "w:tblStylePr",
+        "w:shd"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단과 병합 셀이 있는 표"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "본문 표",
+    "word/styles.xml"
+  ],
+  "behavior": [
+    "마지막 행을 강조한다"
+  ],
+  "ensure": [
+    "표 격자와 원문, 가로·세로 병합 범위 및 다른 표 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본을 다시 열어 조건부 배경색과 밴드 크기를 확인하고 기존 스타일과 직접 지정한 셀 배경 보존"
+  },
+  "tests": [
+    "DOCX-431~440"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxTableStyle.ts",
+      "src/adapters/office/docxTableStyleXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxCellXml.ts",
+      "src/adapters/office/docxCellSize.ts",
+      "src/components/DocxTableStyleDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/table-style.test.mjs",
+      "verification/docx/table-style.spec.mjs"
+    ]
+  }
+}

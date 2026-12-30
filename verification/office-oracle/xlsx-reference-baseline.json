@@ -1,0 +1,756 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "Math, 두번째(숨김), 다음 시트의 순서. 원식은 F열, 함수 모음은 G열이므로 COLUMN()만 두 결과가 다르다.",
+  "cases": [
+    {
+      "formula": "ADDRESS(1,1)",
+      "excel": "$A$1"
+    },
+    {
+      "formula": "ADDRESS(1,26)",
+      "excel": "$Z$1"
+    },
+    {
+      "formula": "ADDRESS(2,27)",
+      "excel": "$AA$2"
+    },
+    {
+      "formula": "ADDRESS(3,52)",
+      "excel": "$AZ$3"
+    },
+    {
+      "formula": "ADDRESS(4,53)",
+      "excel": "$BA$4"
+    },
+    {
+      "formula": "ADDRESS(5,702)",
+      "excel": "$ZZ$5"
+    },
+    {
+      "formula": "ADDRESS(6,703)",
+      "excel": "$AAA$6"
+    },
+    {
+      "formula": "ADDRESS(1048576,16384)",
+      "excel": "$XFD$1048576"
+    },
+    {
+      "formula": "ADDRESS(0,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(1,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(-1,3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(1,16385)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(1048577,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(1.8,2.8)",
+      "excel": "$B$1"
+    },
+    {
+      "formula": "ADDRESS(A1,B2)",
+      "excel": "$B$3"
+    },
+    {
+      "formula": "ADDRESS(D3,A1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ADDRESS(2,3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(2,3,5)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ADDRESS(2,3,1)",
+      "excel": "$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,TRUE)",
+      "excel": "$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,FALSE)",
+      "excel": "R2C3"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,0,\"Math\")",
+      "excel": "Math!R2C3"
+    },
+    {
+      "formula": "ADDRESS(2,3,2)",
+      "excel": "C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,2,TRUE)",
+      "excel": "C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,2,FALSE)",
+      "excel": "R2C[3]"
+    },
+    {
+      "formula": "ADDRESS(2,3,2,0,\"Math\")",
+      "excel": "Math!R2C[3]"
+    },
+    {
+      "formula": "ADDRESS(2,3,3)",
+      "excel": "$C2"
+    },
+    {
+      "formula": "ADDRESS(2,3,3,TRUE)",
+      "excel": "$C2"
+    },
+    {
+      "formula": "ADDRESS(2,3,3,FALSE)",
+      "excel": "R[2]C3"
+    },
+    {
+      "formula": "ADDRESS(2,3,3,0,\"Math\")",
+      "excel": "Math!R[2]C3"
+    },
+    {
+      "formula": "ADDRESS(2,3,4)",
+      "excel": "C2"
+    },
+    {
+      "formula": "ADDRESS(2,3,4,TRUE)",
+      "excel": "C2"
+    },
+    {
+      "formula": "ADDRESS(2,3,4,FALSE)",
+      "excel": "R[2]C[3]"
+    },
+    {
+      "formula": "ADDRESS(2,3,4,0,\"Math\")",
+      "excel": "Math!R[2]C[3]"
+    },
+    {
+      "formula": "ADDRESS(2,3,,,\"한글 시트\")",
+      "excel": "'한글 시트'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"Math\")",
+      "excel": "Math!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"서울\")",
+      "excel": "서울!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"My Sheet\")",
+      "excel": "'My Sheet'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"O'Brien\")",
+      "excel": "'O''Brien'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"A1\")",
+      "excel": "'A1'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"\")",
+      "excel": "!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,FALSE,\"My Sheet\")",
+      "excel": "'My Sheet'!R2C3"
+    },
+    {
+      "formula": "AREAS(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS($B$2)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(C2)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(D3)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(A1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS($B$2:$E$4)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(Z4:AA5)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(AA1)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(XFD1048576)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(A2:A5)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(B1:D1)",
+      "excel": 1
+    },
+    {
+      "formula": "AREAS(B2:B2)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMN()",
+      "originalExcel": 6,
+      "excel": 7
+    },
+    {
+      "formula": "COLUMN(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMN($B$2)",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMN(C2)",
+      "excel": 3
+    },
+    {
+      "formula": "COLUMN(D3)",
+      "excel": 4
+    },
+    {
+      "formula": "COLUMN(A1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMN($B$2:$E$4)",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMN(Z4:AA5)",
+      "excel": 26
+    },
+    {
+      "formula": "COLUMN(AA1)",
+      "excel": 27
+    },
+    {
+      "formula": "COLUMN(XFD1048576)",
+      "excel": 16384
+    },
+    {
+      "formula": "COLUMN(A2:A5)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMN(B1:D1)",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMN(B2:B2)",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMNS(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS($B$2)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS(C2)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS(D3)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS(A1:C3)",
+      "excel": 3
+    },
+    {
+      "formula": "COLUMNS($B$2:$E$4)",
+      "excel": 4
+    },
+    {
+      "formula": "COLUMNS(Z4:AA5)",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMNS(AA1)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS(XFD1048576)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS(A2:A5)",
+      "excel": 1
+    },
+    {
+      "formula": "COLUMNS(B1:D1)",
+      "excel": 3
+    },
+    {
+      "formula": "COLUMNS(B2:B2)",
+      "excel": 1
+    },
+    {
+      "formula": "ROW()",
+      "excel": 80
+    },
+    {
+      "formula": "ROW(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "ROW($B$2)",
+      "excel": 2
+    },
+    {
+      "formula": "ROW(C2)",
+      "excel": 2
+    },
+    {
+      "formula": "ROW(D3)",
+      "excel": 3
+    },
+    {
+      "formula": "ROW(A1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "ROW($B$2:$E$4)",
+      "excel": 2
+    },
+    {
+      "formula": "ROW(Z4:AA5)",
+      "excel": 4
+    },
+    {
+      "formula": "ROW(AA1)",
+      "excel": 1
+    },
+    {
+      "formula": "ROW(XFD1048576)",
+      "excel": 1048576
+    },
+    {
+      "formula": "ROW(A2:A5)",
+      "excel": 2
+    },
+    {
+      "formula": "ROW(B1:D1)",
+      "excel": 1
+    },
+    {
+      "formula": "ROW(B2:B2)",
+      "excel": 2
+    },
+    {
+      "formula": "ROWS(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS($B$2)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS(C2)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS(D3)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS(A1:C3)",
+      "excel": 3
+    },
+    {
+      "formula": "ROWS($B$2:$E$4)",
+      "excel": 3
+    },
+    {
+      "formula": "ROWS(Z4:AA5)",
+      "excel": 2
+    },
+    {
+      "formula": "ROWS(AA1)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS(XFD1048576)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS(A2:A5)",
+      "excel": 4
+    },
+    {
+      "formula": "ROWS(B1:D1)",
+      "excel": 1
+    },
+    {
+      "formula": "ROWS(B2:B2)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET()",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(A1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(\"Math\")",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(\"math\")",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(\"없는 시트\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SHEET(D3)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(B2)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(\"Math 2\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SHEETS()",
+      "excel": 3
+    },
+    {
+      "formula": "SHEETS(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEETS(A1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEETS(D3)",
+      "excel": 1
+    },
+    {
+      "formula": "FORMULATEXT(A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORMULATEXT(B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORMULATEXT(D3)",
+      "excel": "=1/0"
+    },
+    {
+      "formula": "FORMULATEXT($D$3)",
+      "excel": "=1/0"
+    },
+    {
+      "formula": "FORMULATEXT(C2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORMULATEXT(E4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORMULATEXT(D3:D4)",
+      "excel": "=1/0"
+    },
+    {
+      "formula": "FORMULATEXT(C3:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORMULATEXT(F1)",
+      "excel": "=ADDRESS(1,1)"
+    },
+    {
+      "formula": "FORMULATEXT(F2)",
+      "excel": "=ADDRESS(1,26)"
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.com\")",
+      "excel": "https://example.com"
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.com\",\"안내\")",
+      "excel": "안내"
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.com/a?b=3&c=4\",\"A,B\")",
+      "excel": "A,B"
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.com\",\"\")",
+      "excel": ""
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.com\",C2)",
+      "excel": "x"
+    },
+    {
+      "formula": "HYPERLINK(\"#A1\")",
+      "excel": "#A1"
+    },
+    {
+      "formula": "HYPERLINK(\"#Math!A1\",\"이동\")",
+      "excel": "이동"
+    },
+    {
+      "formula": "HYPERLINK(\"#A1\",A1)",
+      "excel": 3
+    },
+    {
+      "formula": "HYPERLINK(\"#A1\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPERLINK(\"#A1\",TRUE)",
+      "excel": true
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"Z100\")",
+      "excel": "'Z100'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"서울_지점\")",
+      "excel": "서울_지점!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"R1C1\")",
+      "excel": "'R1C1'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"XFE1\")",
+      "excel": "XFE1!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"A0\")",
+      "excel": "A0!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"123\")",
+      "excel": "'123'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"R\")",
+      "excel": "'R'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"C\")",
+      "excel": "'C'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"a.b\")",
+      "excel": "a.b!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"A-1\")",
+      "excel": "'A-1'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"a,b\")",
+      "excel": "'a,b'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"_200\")",
+      "excel": "_200!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"2026년\")",
+      "excel": "'2026년'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(1,1,4,FALSE,\"1학기\")",
+      "excel": "'1학기'!R[1]C[1]"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,C2)",
+      "excel": "x!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,A1)",
+      "excel": "'3'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"Local 1\")",
+      "excel": "'Local 1'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"A0003\")",
+      "excel": "'A0003'!$C$2"
+    },
+    {
+      "formula": "AREAS((A1,B2))",
+      "excel": 2
+    },
+    {
+      "formula": "AREAS((A1:C3,D1:D3,E2))",
+      "excel": 3
+    },
+    {
+      "formula": "AREAS((A1,A1))",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMN(Math!B2)",
+      "excel": 2
+    },
+    {
+      "formula": "COLUMN(두번째!C3)",
+      "excel": 3
+    },
+    {
+      "formula": "COLUMN('다음 시트'!B2)",
+      "excel": 2
+    },
+    {
+      "formula": "ROW(두번째!B2)",
+      "excel": 2
+    },
+    {
+      "formula": "SHEET(두번째!A1)",
+      "excel": 2
+    },
+    {
+      "formula": "SHEET('다음 시트'!C3)",
+      "excel": 3
+    },
+    {
+      "formula": "SHEET(\"두번째\")",
+      "excel": 2
+    },
+    {
+      "formula": "SHEET(\"다음 시트\")",
+      "excel": 3
+    },
+    {
+      "formula": "SHEET(Math!A1)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(C2)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEET(\"no\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "SHEETS(두번째!A1)",
+      "excel": 1
+    },
+    {
+      "formula": "SHEETS('다음 시트'!C2)",
+      "excel": 1
+    },
+    {
+      "formula": "FORMULATEXT(두번째!A1)",
+      "excel": "=1+2"
+    },
+    {
+      "formula": "FORMULATEXT('다음 시트'!A1)",
+      "excel": "=1+2"
+    },
+    {
+      "formula": "FORMULATEXT(A1:D3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HYPERLINK(\"#'다음 시트'!A1\",\"다음\")",
+      "excel": "다음"
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.org\",123)",
+      "excel": 123
+    },
+    {
+      "formula": "HYPERLINK(\"https://example.org\",FALSE)",
+      "excel": false
+    },
+    {
+      "formula": "SHEETS('Math:다음 시트'!A1)",
+      "excel": 3
+    },
+    {
+      "formula": "SHEETS('두번째:다음 시트'!C2)",
+      "excel": 2
+    },
+    {
+      "formula": "AREAS((A1:B3,B1:B3))",
+      "excel": 2
+    },
+    {
+      "formula": "AREAS((A1:C3,E2:E5))",
+      "excel": 2
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"RC\")",
+      "excel": "'RC'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"C23\")",
+      "excel": "'C23'!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"R12345678\")",
+      "excel": "R12345678!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"A1048577\")",
+      "excel": "A1048577!$C$2"
+    },
+    {
+      "formula": "ADDRESS(2,3,1,1,\"A1B1\")",
+      "excel": "A1B1!$C$2"
+    }
+  ]
+}

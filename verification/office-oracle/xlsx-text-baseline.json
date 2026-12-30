@@ -1,0 +1,663 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "locale": "ko-KR",
+  "cases": [
+    {
+      "formula": "CHAR(65)",
+      "excel": "A"
+    },
+    {
+      "formula": "CHAR(97)",
+      "excel": "a"
+    },
+    {
+      "formula": "CHAR(32)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(10)",
+      "excel": "\n"
+    },
+    {
+      "formula": "CHAR(127)",
+      "excel": ""
+    },
+    {
+      "formula": "CHAR(128)",
+      "excel": ""
+    },
+    {
+      "formula": "CHAR(160)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(233)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(255)",
+      "excel": "ÿ"
+    },
+    {
+      "formula": "CHAR(256)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(-1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(65.9)",
+      "excel": "A"
+    },
+    {
+      "formula": "CHAR(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(B1)",
+      "excel": "\u0001"
+    },
+    {
+      "formula": "CHAR(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CODE(\"A\")",
+      "excel": 65
+    },
+    {
+      "formula": "CODE(\"abc\")",
+      "excel": 97
+    },
+    {
+      "formula": "CODE(\"한글\")",
+      "excel": 51153
+    },
+    {
+      "formula": "CODE(\"가\")",
+      "excel": 45217
+    },
+    {
+      "formula": "CODE(\"中\")",
+      "excel": 61929
+    },
+    {
+      "formula": "CODE(\"Ａ\")",
+      "excel": 41921
+    },
+    {
+      "formula": "CODE(\"€\")",
+      "excel": 41702
+    },
+    {
+      "formula": "CODE(\"é\")",
+      "excel": 63
+    },
+    {
+      "formula": "CODE(\"😀\")",
+      "excel": 63
+    },
+    {
+      "formula": "CODE(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CODE(123)",
+      "excel": 49
+    },
+    {
+      "formula": "CODE(C2)",
+      "excel": 120
+    },
+    {
+      "formula": "CODE(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "UNICHAR(65)",
+      "excel": "A"
+    },
+    {
+      "formula": "UNICHAR(0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "UNICHAR(-1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "UNICHAR(10)",
+      "excel": "\n"
+    },
+    {
+      "formula": "UNICHAR(31)",
+      "excel": "\u001f"
+    },
+    {
+      "formula": "UNICHAR(55295)",
+      "excel": "퟿"
+    },
+    {
+      "formula": "UNICHAR(55296)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(57343)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(57344)",
+      "excel": ""
+    },
+    {
+      "formula": "UNICHAR(65535)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(65536)",
+      "excel": "𐀀"
+    },
+    {
+      "formula": "UNICHAR(1114111)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(1114112)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "UNICHAR(128512)",
+      "excel": "😀"
+    },
+    {
+      "formula": "UNICHAR(44032)",
+      "excel": "가"
+    },
+    {
+      "formula": "UNICHAR(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "UNICODE(\"A\")",
+      "excel": 65
+    },
+    {
+      "formula": "UNICODE(\"한글\")",
+      "excel": 54620
+    },
+    {
+      "formula": "UNICODE(\"中\")",
+      "excel": 20013
+    },
+    {
+      "formula": "UNICODE(\"😀a\")",
+      "excel": 128512
+    },
+    {
+      "formula": "UNICODE(\"é\")",
+      "excel": 101
+    },
+    {
+      "formula": "UNICODE(\"é\")",
+      "excel": 233
+    },
+    {
+      "formula": "UNICODE(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "UNICODE(123)",
+      "excel": 49
+    },
+    {
+      "formula": "UNICODE(C2)",
+      "excel": 120
+    },
+    {
+      "formula": "UNICODE(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "T(\"한글\")",
+      "excel": "한글"
+    },
+    {
+      "formula": "T(\"a,b\")",
+      "excel": "a,b"
+    },
+    {
+      "formula": "T(\"a\"\"b\")",
+      "excel": "a\"b"
+    },
+    {
+      "formula": "T(\"😀\")",
+      "excel": "😀"
+    },
+    {
+      "formula": "T(\"\")",
+      "excel": ""
+    },
+    {
+      "formula": "T(123)",
+      "excel": ""
+    },
+    {
+      "formula": "T(TRUE)",
+      "excel": ""
+    },
+    {
+      "formula": "T(A1)",
+      "excel": ""
+    },
+    {
+      "formula": "T(C2)",
+      "excel": "x"
+    },
+    {
+      "formula": "T(C3)",
+      "excel": ""
+    },
+    {
+      "formula": "T(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"1,234.56\")",
+      "excel": 1234.56
+    },
+    {
+      "formula": "NUMBERVALUE(\"1.234,56\",\",\",\".\")",
+      "excel": 1234.56
+    },
+    {
+      "formula": "NUMBERVALUE(\"12,5\",\",\")",
+      "excel": 12.5
+    },
+    {
+      "formula": "NUMBERVALUE(\"3 000\")",
+      "excel": 3000
+    },
+    {
+      "formula": "NUMBERVALUE(\"5%\")",
+      "excel": 0.05
+    },
+    {
+      "formula": "NUMBERVALUE(\"9%%\")",
+      "excel": 0.0009
+    },
+    {
+      "formula": "NUMBERVALUE(\"\")",
+      "excel": 0
+    },
+    {
+      "formula": "NUMBERVALUE(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"1.2.3\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"1,2\",\",\",\",\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"1.23,4\",\".\",\",\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"-12.34\")",
+      "excel": -12.34
+    },
+    {
+      "formula": "NUMBERVALUE(\"12,5%\",\",\",\".\")",
+      "excel": 0.125
+    },
+    {
+      "formula": "NUMBERVALUE(A1)",
+      "excel": 3
+    },
+    {
+      "formula": "NUMBERVALUE(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DOLLAR(1234.567)",
+      "excel": "₩1,235"
+    },
+    {
+      "formula": "DOLLAR(-1234.567)",
+      "excel": "-₩1,235"
+    },
+    {
+      "formula": "DOLLAR(0)",
+      "excel": "₩0"
+    },
+    {
+      "formula": "DOLLAR(12.5,0)",
+      "excel": "₩13"
+    },
+    {
+      "formula": "DOLLAR(1234.5,-2)",
+      "excel": "₩1,200"
+    },
+    {
+      "formula": "DOLLAR(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DOLLAR(A1)",
+      "excel": "₩3"
+    },
+    {
+      "formula": "DOLLAR(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FIXED(1234.567)",
+      "excel": "1,234.57"
+    },
+    {
+      "formula": "FIXED(-1234.567)",
+      "excel": "-1,234.57"
+    },
+    {
+      "formula": "FIXED(1234.5,0)",
+      "excel": "1,235"
+    },
+    {
+      "formula": "FIXED(1234.5,-2)",
+      "excel": "1,200"
+    },
+    {
+      "formula": "FIXED(1234.5,2,TRUE)",
+      "excel": "1234.50"
+    },
+    {
+      "formula": "FIXED(0,0,FALSE)",
+      "excel": "0"
+    },
+    {
+      "formula": "FIXED(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FIXED(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BAHTTEXT(0)",
+      "excel": "ศูนย์บาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(1)",
+      "excel": "หนึ่งบาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(11)",
+      "excel": "สิบเอ็ดบาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(21)",
+      "excel": "ยี่สิบเอ็ดบาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(101)",
+      "excel": "หนึ่งร้อยเอ็ดบาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(1000000)",
+      "excel": "หนึ่งล้านบาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(1234.56)",
+      "excel": "หนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบหกสตางค์"
+    },
+    {
+      "formula": "BAHTTEXT(0.25)",
+      "excel": "ยี่สิบห้าสตางค์"
+    },
+    {
+      "formula": "BAHTTEXT(-12.34)",
+      "excel": "ลบสิบสองบาทสามสิบสี่สตางค์"
+    },
+    {
+      "formula": "BAHTTEXT(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BAHTTEXT(A1)",
+      "excel": "สามบาทถ้วน"
+    },
+    {
+      "formula": "BAHTTEXT(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PHONETIC(C2)",
+      "excel": "x"
+    },
+    {
+      "formula": "PHONETIC(A1)",
+      "excel": ""
+    },
+    {
+      "formula": "PHONETIC(C3)",
+      "excel": ""
+    },
+    {
+      "formula": "PHONETIC(A1:A3)",
+      "excel": ""
+    },
+    {
+      "formula": "PHONETIC(C1:C3)",
+      "excel": "x"
+    },
+    {
+      "formula": "PHONETIC(D3)",
+      "excel": ""
+    },
+    {
+      "formula": "PHONETIC(E1)",
+      "excel": ""
+    },
+    {
+      "formula": "CHAR(129)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(254)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(45217)",
+      "excel": "가"
+    },
+    {
+      "formula": "CHAR(51153)",
+      "excel": "한"
+    },
+    {
+      "formula": "CHAR(44032)",
+      "excel": "?"
+    },
+    {
+      "formula": "CHAR(128512)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(65535)",
+      "excel": ""
+    },
+    {
+      "formula": "CHAR(512)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(257)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(65.99)",
+      "excel": "A"
+    },
+    {
+      "formula": "CHAR(-0.5)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(256.4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CHAR(130)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(145)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(192)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(161)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(200)",
+      "excel": " "
+    },
+    {
+      "formula": "CHAR(253)",
+      "excel": " "
+    },
+    {
+      "formula": "CODE(\"한\")",
+      "excel": 51153
+    },
+    {
+      "formula": "CODE(\"₩\")",
+      "excel": 63
+    },
+    {
+      "formula": "CODE(\"ÿ\")",
+      "excel": 255
+    },
+    {
+      "formula": "CODE(\"\\\\\")",
+      "excel": 92
+    },
+    {
+      "formula": "CODE(\"ﬁ\")",
+      "excel": 63
+    },
+    {
+      "formula": "CODE(\"개\")",
+      "excel": 45235
+    },
+    {
+      "formula": "UNICHAR(1)",
+      "excel": "\u0001"
+    },
+    {
+      "formula": "UNICHAR(131070)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(131071)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(64976)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(1114110)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "UNICHAR(1114109)",
+      "excel": "􏿽"
+    },
+    {
+      "formula": "NUMBERVALUE(\"1.234,56\",\",\")",
+      "excel": 1234.56
+    },
+    {
+      "formula": "NUMBERVALUE(\"12.5\",\",\")",
+      "excel": 125
+    },
+    {
+      "formula": "NUMBERVALUE(\"1 234,56\",\",\",\" \")",
+      "excel": 1234.56
+    },
+    {
+      "formula": "NUMBERVALUE(\"1,234.56\",\".\",\",\")",
+      "excel": 1234.56
+    },
+    {
+      "formula": "NUMBERVALUE(\"1,2,3\",\",\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"1.23,4\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"123\",\",\",\",\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NUMBERVALUE(\"\",\".\")",
+      "excel": 0
+    },
+    {
+      "formula": "NUMBERVALUE(\"1 2 3\")",
+      "excel": 123
+    },
+    {
+      "formula": "DOLLAR(-1234.56,2)",
+      "excel": "-₩1,234.56"
+    },
+    {
+      "formula": "DOLLAR(-0.3,0)",
+      "excel": "-₩0"
+    },
+    {
+      "formula": "DOLLAR(-1.5)",
+      "excel": "-₩2"
+    },
+    {
+      "formula": "DOLLAR(42,3)",
+      "excel": "₩42.000"
+    },
+    {
+      "formula": "DOLLAR(0.25,2)",
+      "excel": "₩0.25"
+    },
+    {
+      "formula": "DOLLAR(10000,-1)",
+      "excel": "₩10,000"
+    },
+    {
+      "formula": "PHONETIC(C2:C3)",
+      "excel": "x"
+    },
+    {
+      "formula": "PHONETIC(C1:D3)",
+      "excel": "x"
+    },
+    {
+      "formula": "PHONETIC(C1:C2)",
+      "excel": "x"
+    }
+  ]
+}

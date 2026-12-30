@@ -1,0 +1,86 @@
+{
+  "id": "DOCX-447",
+  "title": "표 나누기",
+  "scope": "표 구조 편집에서 범위 선택, 행·열 복제, 표 나누기와 결합, 문단과 표 사이의 변환",
+  "out_of_scope": [
+    "부동 표와 중첩 표, 개체·필드가 포함된 표의 구조 변경",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.table",
+      "clause": "ECMA-376 Part 1 §17.4 Tables",
+      "qnames": [
+        "w:tbl",
+        "w:tblGrid",
+        "w:tr",
+        "w:tc",
+        "w:gridSpan",
+        "w:vMerge"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단과 병합 셀이 있는 표"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "본문 표"
+  ],
+  "behavior": [
+    "지정한 행부터 동일한 표 속성으로 새 표를 만든다"
+  ],
+  "ensure": [
+    "편집 대상 밖의 원문과 다른 표 보존, 병합 경계 보호"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본의 표 격자와 텍스트, 병합 경계 및 구분자와 글자 서식 확인"
+  },
+  "tests": [
+    "DOCX-441~450"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxStructure.ts",
+      "src/adapters/office/docxStructureXml.ts",
+      "src/adapters/office/docxTableTextXml.ts",
+      "src/adapters/office/docxTableStyleXml.ts",
+      "src/adapters/office/docxTableStyle.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxCellXml.ts",
+      "src/adapters/office/docxCellSize.ts",
+      "src/components/DocxStructureDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/table-structure.test.mjs",
+      "verification/docx/table-structure.spec.mjs"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-463",
+  "title": "TEXTSPLIT",
+  "scope": "수식 탭 함수 모음에서 현재 시트의 선택 셀에 TEXTSPLIT 입력 및 재계산",
+  "out_of_scope": [
+    "갤러리에서 다른 시트 참조, 이름 범위, 중첩 수식 입력",
+    "전체 Excel 호환성 인증",
+    "재계산에 따른 결과 범위 자동 확장",
+    "여러 구분자를 담은 배열 상수"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "native",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/textsplit-function",
+      "clause": "TEXTSPLIT function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "cellRef": "A1",
+    "args": "문자열 또는 텍스트 셀, 열·행 구분자, 빈값 무시, 일치 모드, 채울 값"
+  },
+  "require": [
+    "편집 가능한 셀",
+    "선택을 읽은 시점과 동일한 버전 및 셀 내용",
+    "기존 내용 덮어쓰기 확인"
+  ],
+  "behavior": [
+    "빈값 무시, 일치 모드와 채울 값을 반영한 최대 32×32 고정 범위에 셀별 INDEX를 한 번에 기록한다. 첫 셀 외의 기존 내용은 덮어쓰지 않는다.",
+    "미리보기 수식과 계산 결과를 저장하고 재열어 확인한다."
+  ],
+  "ensure": [
+    "대상 외 셀과 기존 서식 유지",
+    "값 또는 오류를 Excel 기준 예제와 비교"
+  ],
+  "failures": {
+    "invalid": "인수 개수, 주소, 직접 순환 참조와 과도한 정밀도의 숫자 입력을 거부한다.",
+    "calculation": "구분자 누락, 기존 내용과 겹치는 확장 또는 초과 범위 거부"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM에서 재열어 수식과 계산 결과를 비교한다."
+  },
+  "tests": [
+    "XLSX-461~470"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/split-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-split-cases.mjs",
+      "verification/office-oracle/capture-xlsx-gallery.ps1",
+      "verification/office-oracle/xlsx-gallery-cases.mjs",
+      "verification/office-oracle/xlsx-split-baseline.json"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "DOCX-416",
+  "title": "표 기준 페이지",
+  "scope": "표 탭의 배치 설정으로 본문 표 하나의 위치·본문 감싸기와 앵커를 편집하고 사본 저장",
+  "out_of_scope": [
+    "중첩 표와 구역 간 이동",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.tablepositionproperties",
+      "clause": "ECMA-376 Part 1 §17.4 Tables",
+      "qnames": [
+        "w:tblPr",
+        "w:tblpPr"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단과 병합 셀이 있는 표"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "본문 표"
+  ],
+  "behavior": [
+    "페이지 기준 좌표를 적용한다"
+  ],
+  "ensure": [
+    "표 격자와 원문, 가로·세로 병합 범위 및 다른 표 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "부동 표 속성과 앵커 문단 순서, 인라인 복원 및 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-411~420"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxFloatTable.ts",
+      "src/adapters/office/docxFloatXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/components/DocxFloatTableDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/float-table.test.mjs",
+      "verification/docx/float-table.spec.mjs"
+    ]
+  }
+}

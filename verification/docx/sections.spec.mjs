@@ -1,0 +1,111 @@
+import {test,expect} from "@playwright/test";
+import {readFile} from "node:fs/promises";
+import {strFromU8,strToU8,unzipSync,zipSync} from "fflate";
+
+test("DOCX-381~390 구역별 설정과 이동",async({page},info)=>{
+  test.setTimeout(240000);
+  page.setDefaultTimeout(26000);
+  await page.route(/^https?:/,r=>new URL(r.request().url()).hostname==="127.0.0.1"?r.continue():r.abort());
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const parts=unzipSync(await readFile("fixtures/docx/korean-official-doc.docx"));
+  const body="word/document.xml",settings="word/settings.xml";
+  const first='<w:p><w:pPr><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgNumType w:fmt="decimal" w:start="1"/></w:sectPr></w:pPr><w:r><w:t>앞 구역</w:t></w:r></w:p>';
+  const last=strFromU8(parts[body]).split("<w:body>")[1];
+  parts[body]=strToU8(strFromU8(parts[body]).replace("<w:body>","<w:body>"+first).replace('<w:pgSz w:w="11906"','<w:type w:val="continuous"/><w:pgSz w:w="11906"'));
+  const button=name=>page.getByRole("button",{name,exact:true});
+  const pane=page.getByRole("dialog",{name:"구역 속성"});
+  const field=name=>pane.getByLabel(name,{exact:true});
+  const save=button("구역 사본 저장");
+  const balance=field("연속 구역의 단 높이 균형 맞추기 (문서 전체)");
+  async function open(){
+    await button("구역 속성").press("Enter");
+    await expect(pane).toBeVisible();
+  }
+  async function load(bytes) {
+    await page.goto("/",{waitUntil:"domcontentloaded",timeout:75000});
+    await page.locator("input[type=file]").first().setInputFiles({name:"sections.docx",mimeType:"application/octet-stream",buffer:Buffer.from(bytes)});
+    await expect(page.locator(".layout-run-text").first()).toBeVisible({timeout:75000});
+    await page.getByText("레이아웃",{exact:true}).first().click();
+    await open();
+  }
+  async function download() {
+    const event=page.waitForEvent("download",{timeout:35000});
+    await save.click();
+    const bytes=await readFile(await (await event).path());
+    await expect(pane).toHaveCount(0);
+    return bytes;
+  }
+  await load(zipSync(parts));
+  await expect(field("용지 크기")).toHaveValue("Letter");
+  await field("왼쪽 여백").fill("42");
+  await page.keyboard.press("Escape");
+  await expect(pane).toHaveCount(0);
+  await open();
+  await expect(field("왼쪽 여백")).toHaveValue("72");
+  await field("편집할 구역").selectOption("1");
+  await field("용지 크기").selectOption("A5");
+  await field("용지 방향").selectOption("landscape");
+  await field("왼쪽 여백").fill("500");
+  await field("제본 여백").fill("32");
+  await expect(save).toBeDisabled();
+  await field("왼쪽 여백").fill("50");
+  await field("단 수").fill("2");
+  await field("단 간격").fill("18");
+  await field("번호 형식").selectOption("lowerRoman");
+  await field("시작 쪽번호").fill("3");
+  await field("장 번호").selectOption("2");
+  await field("구분 기호").selectOption("period");
+  await balance.uncheck();
+  const prefix="verification/ribbon-snapshots/"+info.project.name+"/docx-sections";
+  await pane.screenshot({path:prefix+".png"});
+  const edited=await download();
+  const result=unzipSync(edited),xml=strFromU8(result[body]);
+  expect(xml).toContain(first);
+  expect(xml).toContain('<w:type w:val="continuous"/>');
+  expect(xml).toContain('<w:pgSz w:w="11906" w:h="8391" w:orient="landscape"/>');
+  expect(xml).toContain('w:left="1000"');
+  expect(xml).toContain('w:gutter="640"');
+  expect(xml).toContain('w:header="708"');
+  expect(xml).toContain('<w:pgNumType w:fmt="lowerRoman" w:start="3" w:chapStyle="2" w:chapSep="period"/>');
+  expect(xml).toContain('<w:cols w:num="2" w:space="360"/>');
+  expect(strFromU8(result[settings])).toContain('<w:noColumnBalance w:val="1"/><w:compatSetting');
+  // The editor updates the modification timestamp when taking the snapshot.
+  const core="docProps/core.xml";
+  const metadata=bytes=>strFromU8(bytes).replace(/(<dcterms:modified[^>]*>)[^<]+/,"$1");
+  expect(metadata(result[core])).toEqual(metadata(parts[core]));
+  expect(Object.keys(result).sort()).toEqual(Object.keys(parts).sort());
+  for(const key of Object.keys(parts)) if (![body,settings,core].includes(key))
+    expect(Buffer.from(result[key]).equals(Buffer.from(parts[key])),key).toBe(true);
+  await load(edited);
+  await expect(balance).not.toBeChecked();
+  await field("편집할 구역").selectOption("1");
+  await expect(field("용지 크기")).toHaveValue("A5");
+  await expect(field("단 간격")).toHaveValue("18");
+  await expect(field("장 번호")).toHaveValue("2");
+  await expect(field("번호 형식")).toHaveValue("lowerRoman");
+  await field("용지 방향").selectOption("portrait");
+  await field("저장 후 위치").selectOption("0");
+  await page.setViewportSize({width:480,height:810});
+  expect(await pane.evaluate(p=>p.scrollWidth<=p.clientWidth)).toBe(true);
+  await pane.screenshot({path:prefix+"-narrow.png"});
+  const moved=await download(),m=unzipSync(moved),doc=strFromU8(m[body]);
+  expect(doc.indexOf("2페이지")).toBeLessThan(doc.indexOf("앞 구역"));
+  expect(doc).toContain('<w:pgSz w:w="8391" w:h="11906" w:orient="portrait"/>');
+  expect(doc).toContain(first.match(/<w:sectPr>.*?<\/w:sectPr>/)[0]+"</w:body>");
+  expect(doc.match(/<w:sectPr>/g)).toHaveLength(2);
+  expect(doc).toContain(last.match(/<w:tbl>[^]*?<\/w:tbl>/)[0]);
+  expect(Buffer.from(m[settings]).equals(Buffer.from(result[settings]))).toBe(true);
+  await page.setViewportSize({width:1440,height:900});
+  await load(moved);
+  await expect(field("용지 크기")).toHaveValue("A5");
+  await expect(field("용지 방향")).toHaveValue("portrait");
+  await field("편집할 구역").selectOption("1");
+  await expect(field("용지 크기")).toHaveValue("Letter");
+  await expect(field("시작 쪽번호")).toHaveValue("1");
+  await balance.check();
+  const restored=unzipSync(await download());
+  expect(Buffer.from(restored[body]).equals(Buffer.from(m[body]))).toBe(true);
+  expect(strFromU8(restored[settings])).toContain('<w:noColumnBalance w:val="0"/>');
+  expect(errors).toEqual([]);
+});

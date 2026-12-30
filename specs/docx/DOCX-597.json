@@ -1,0 +1,92 @@
+{
+  "id": "DOCX-597",
+  "title": "댓글 작성자 변경 정책",
+  "scope": "검토 탭의 댓글 관리에서 본문·표 셀 댓글의 위치와 답글을 확인하고 사본 또는 인쇄용 PDF로 저장",
+  "out_of_scope": [
+    "복합 필드와 개체를 가로지르는 댓글 추가",
+    "기존 작성자 변경 및 새 답글 작성",
+    "실제 Word의 인쇄·재조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/how-to-insert-a-comment-into-a-word-processing-document",
+      "clause": "ISO/IEC 29500-1 §17.13.4 Comments",
+      "qnames": [
+        "w:comment",
+        "w:commentReference",
+        "w:commentRangeStart",
+        "w:commentRangeEnd"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/comments.xml",
+        "word/_rels/document.xml.rels"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "글자 위치와 문단, 셀, 댓글 ID와 작성자, 시각 및 답글 정보"
+  },
+  "require": [
+    "DOCX 일반 문단이나 셀 또는 기존 댓글",
+    "편집은 보호 및 변경 추적 중이 아닌 편집 가능 문서에 한함"
+  ],
+  "behavior": [
+    "새 댓글만 작성자를 지정하고 기존 작성자는 유지한다"
+  ],
+  "ensure": [
+    "기존 댓글과 확장, 미디어와 속성 유지",
+    "취소 또는 오류 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본을 재열고 댓글 위치, 원문과 작성자, 시각, 기존 답글 및 확장 파일을 확인한다"
+  },
+  "tests": [
+    "DOCX-591~600"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxComments.ts",
+      "src/adapters/office/docxCommentsXml.ts",
+      "src/adapters/office/docxCommentPrint.ts",
+      "src/adapters/office/docxLinePrint.ts",
+      "src/adapters/office/docxRevisions.ts",
+      "src/adapters/office/docxStats.ts",
+      "src/adapters/office/documentProperties.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxTableTextXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxCommentPane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/comments.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/comments.spec.mjs"
+    ]
+  }
+}

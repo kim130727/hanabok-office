@@ -1,0 +1,85 @@
+{
+  "id": "DOCX-691",
+  "title": "DOCX 템플릿 열기",
+  "scope": "파일 탭의 로컬 문서 읽기와 사본 변환",
+  "out_of_scope": [
+    "매크로 실행 및 DOCM 사본 저장",
+    "전체 RTF 문법과 HTML 레이아웃 복제",
+    "화면 낭독기 인증과 부동 개체의 시각적 순서"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessingdocumenttype?view=openxml-3.0.1",
+      "clause": "WordprocessingDocumentType",
+      "qnames": [
+        "w:document",
+        "w:body"
+      ],
+      "parts": [
+        "word/document.xml",
+        "[Content_Types].xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "DOCX 템플릿 열기 대상 파일과 일반 본문"
+  },
+  "require": [
+    "보호되지 않은 문서",
+    "편집 권한과 지원하는 형식"
+  ],
+  "behavior": [
+    "일반 DOCX와 DOTX 템플릿에서 본문 미리보기와 별도 DOCX 사본을 제공한다"
+  ],
+  "ensure": [
+    "원본 파일과 기존 문서 유지",
+    "제한과 손실 범위 표시"
+  ],
+  "failures": {
+    "invalid": "보호 문서와 지원하지 않는 구조는 작업을 제한하고 오류를 표시"
+  },
+  "io": {
+    "formats": [
+      ".docx",
+      ".dotx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "저장한 사본을 재열어 지원되는 본문 구조를 확인한다"
+  },
+  "tests": [
+    "DOCX-691~700"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + fflate",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxConversion.ts",
+      "src/adapters/office/docxConversionXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/previewHtml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxConversionPane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/conversion.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/conversion.spec.mjs"
+    ]
+  }
+}

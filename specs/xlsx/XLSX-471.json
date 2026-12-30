@@ -1,0 +1,82 @@
+{
+  "id": "XLSX-471",
+  "title": "LEFTB",
+  "scope": "수식 탭 함수 모음에서 현재 시트의 선택 셀에 LEFTB 입력과 결과 보존",
+  "out_of_scope": [
+    "갤러리에서 다른 시트 참조, 이름 범위, 중첩 수식 입력",
+    "전체 Excel 호환성 인증"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/left-function",
+      "clause": "LEFTB function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "cellRef": "A1",
+    "args": "텍스트, 바이트 수"
+  },
+  "require": [
+    "편집 가능한 셀",
+    "선택을 읽은 시점과 동일한 버전 및 셀 내용",
+    "기존 내용 덮어쓰기 확인"
+  ],
+  "behavior": [
+    "왼쪽부터 바이트 수만큼 잘라 불완전한 문자는 공백으로 표시한다.",
+    "미리보기 수식과 계산 결과를 저장하고 재열어 확인한다."
+  ],
+  "ensure": [
+    "대상 외 셀과 기존 서식 유지",
+    "지원되는 원식은 Excel 실측값, 미지원 원식은 별도 기대값과 비교"
+  ],
+  "failures": {
+    "invalid": "인수 개수, 주소, 직접 순환 참조와 과도한 정밀도의 숫자 입력을 거부한다.",
+    "calculation": "음수 길이는 #VALUE!"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM에서 재열어 수식과 계산 결과를 비교한다."
+  },
+  "tests": [
+    "XLSX-471~480"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/legacy-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-legacy-cases.mjs",
+      "verification/office-oracle/capture-xlsx-gallery.ps1",
+      "verification/office-oracle/xlsx-gallery-cases.mjs",
+      "verification/office-oracle/xlsx-legacy-baseline.json"
+    ]
+  }
+}

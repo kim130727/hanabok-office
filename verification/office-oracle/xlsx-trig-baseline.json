@@ -1,0 +1,532 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "cases": [
+    {
+      "formula": "LOG10(1)",
+      "excel": 0
+    },
+    {
+      "formula": "LOG10(10)",
+      "excel": 1
+    },
+    {
+      "formula": "LOG10(1000)",
+      "excel": 3
+    },
+    {
+      "formula": "LOG10(0.01)",
+      "excel": -2
+    },
+    {
+      "formula": "LOG10(0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "LOG10(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "LOG10(1E-300)",
+      "excel": -300
+    },
+    {
+      "formula": "LOG10(1E+300)",
+      "excel": 300
+    },
+    {
+      "formula": "LOG10(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "LOG10(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "LOG10(A1)",
+      "excel": 0.47712125471966244
+    },
+    {
+      "formula": "ACOS(0)",
+      "excel": 1.5707963267948966
+    },
+    {
+      "formula": "ACOS(1)",
+      "excel": 0
+    },
+    {
+      "formula": "ACOS(-1)",
+      "excel": 3.141592653589793
+    },
+    {
+      "formula": "ACOS(0.5)",
+      "excel": 1.0471975511965976
+    },
+    {
+      "formula": "ACOS(-0.5)",
+      "excel": 2.0943951023931957
+    },
+    {
+      "formula": "ACOS(1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOS(-1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOS(0.000000000001)",
+      "excel": 1.5707963267938965
+    },
+    {
+      "formula": "ACOS(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ACOS(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ACOS(B1)",
+      "excel": 0
+    },
+    {
+      "formula": "ASIN(0)",
+      "excel": 0
+    },
+    {
+      "formula": "ASIN(1)",
+      "excel": 1.5707963267948966
+    },
+    {
+      "formula": "ASIN(-1)",
+      "excel": -1.5707963267948966
+    },
+    {
+      "formula": "ASIN(0.5)",
+      "excel": 0.5235987755982989
+    },
+    {
+      "formula": "ASIN(-0.5)",
+      "excel": -0.5235987755982989
+    },
+    {
+      "formula": "ASIN(1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ASIN(-1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ASIN(0.000000000001)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "ASIN(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ASIN(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ASIN(B1)",
+      "excel": 1.5707963267948966
+    },
+    {
+      "formula": "ATAN(0)",
+      "excel": 0
+    },
+    {
+      "formula": "ATAN(1)",
+      "excel": 0.7853981633974483
+    },
+    {
+      "formula": "ATAN(-1)",
+      "excel": -0.7853981633974483
+    },
+    {
+      "formula": "ATAN(0.5)",
+      "excel": 0.4636476090008061
+    },
+    {
+      "formula": "ATAN(-0.5)",
+      "excel": -0.4636476090008061
+    },
+    {
+      "formula": "ATAN(1.00000000000001)",
+      "excel": 0.7853981633974533
+    },
+    {
+      "formula": "ATAN(-1.00000000000001)",
+      "excel": -0.7853981633974533
+    },
+    {
+      "formula": "ATAN(0.000000000001)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "ATAN(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ATAN(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ATAN(B1)",
+      "excel": 0.7853981633974483
+    },
+    {
+      "formula": "ATAN(1E+100)",
+      "excel": 1.5707963267948966
+    },
+    {
+      "formula": "ATAN2(1,1)",
+      "excel": 0.7853981633974483
+    },
+    {
+      "formula": "ATAN2(-1,1)",
+      "excel": 2.356194490192345
+    },
+    {
+      "formula": "ATAN2(-1,-1)",
+      "excel": -2.356194490192345
+    },
+    {
+      "formula": "ATAN2(1,-1)",
+      "excel": -0.7853981633974483
+    },
+    {
+      "formula": "ATAN2(0,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ATAN2(0,-1)",
+      "excel": -1.5707963267948966
+    },
+    {
+      "formula": "ATAN2(0,1)",
+      "excel": 1.5707963267948966
+    },
+    {
+      "formula": "ATAN2(-1,0)",
+      "excel": 3.141592653589793
+    },
+    {
+      "formula": "ATAN2(1,0)",
+      "excel": 0
+    },
+    {
+      "formula": "ATAN2(3,4)",
+      "excel": 0.9272952180016122
+    },
+    {
+      "formula": "ATAN2(\"abc\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ATAN2(1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ATAN2(A1,B2)",
+      "excel": 0.5880026035475675
+    },
+    {
+      "formula": "ATAN2(1,-0.000000000001)",
+      "excel": -1e-12
+    },
+    {
+      "formula": "ATAN2(-1,-0.000000000001)",
+      "excel": -3.141592653588793
+    },
+    {
+      "formula": "COT(0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COT(1)",
+      "excel": 0.6420926159343306
+    },
+    {
+      "formula": "COT(-1)",
+      "excel": -0.6420926159343306
+    },
+    {
+      "formula": "COT(0.5)",
+      "excel": 1.830487721712452
+    },
+    {
+      "formula": "COT(-0.5)",
+      "excel": -1.830487721712452
+    },
+    {
+      "formula": "COT(3.14159265358979)",
+      "excel": -309488357722796.3,
+      "wasm": -309493162808962.1
+    },
+    {
+      "formula": "COT(1.5707963267949)",
+      "excel": -3.4914562560550695e-15,
+      "wasm": -3.4914813388431337e-15
+    },
+    {
+      "formula": "COT(0.000000000001)",
+      "excel": 1000000000000
+    },
+    {
+      "formula": "COT(134217727)",
+      "excel": 0.3068937771086555,
+      "wasm": 0.3068937771063105
+    },
+    {
+      "formula": "COT(134217728)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COT(-134217728)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COT(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "COT(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COT(B1)",
+      "excel": 0.6420926159343306
+    },
+    {
+      "formula": "ACOT(0)",
+      "excel": 1.5707963267948966
+    },
+    {
+      "formula": "ACOT(1)",
+      "excel": 0.7853981633974483
+    },
+    {
+      "formula": "ACOT(-1)",
+      "excel": 2.356194490192345
+    },
+    {
+      "formula": "ACOT(0.5)",
+      "excel": 1.1071487177940904
+    },
+    {
+      "formula": "ACOT(-0.5)",
+      "excel": 2.0344439357957027
+    },
+    {
+      "formula": "ACOT(1.00000000000001)",
+      "excel": 0.7853981633974433
+    },
+    {
+      "formula": "ACOT(-1.00000000000001)",
+      "excel": 2.3561944901923497
+    },
+    {
+      "formula": "ACOT(0.000000000001)",
+      "excel": 1.5707963267938967
+    },
+    {
+      "formula": "ACOT(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ACOT(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ACOT(B1)",
+      "excel": 0.7853981633974483
+    },
+    {
+      "formula": "ACOT(1000000000000)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "ACOT(-1000000000000)",
+      "excel": 3.141592653588793
+    },
+    {
+      "formula": "SEC(0)",
+      "excel": 1
+    },
+    {
+      "formula": "SEC(1)",
+      "excel": 1.8508157176809255
+    },
+    {
+      "formula": "SEC(-1)",
+      "excel": 1.8508157176809255
+    },
+    {
+      "formula": "SEC(0.5)",
+      "excel": 1.139493927324549
+    },
+    {
+      "formula": "SEC(-0.5)",
+      "excel": 1.139493927324549
+    },
+    {
+      "formula": "SEC(3.14159265358979)",
+      "excel": -1
+    },
+    {
+      "formula": "SEC(1.5707963267949)",
+      "excel": -286413440886090.6,
+      "wasm": -286411383293069.44
+    },
+    {
+      "formula": "SEC(0.000000000001)",
+      "excel": 1
+    },
+    {
+      "formula": "SEC(134217727)",
+      "excel": -3.408451008539125,
+      "wasm": -3.408451008562928
+    },
+    {
+      "formula": "SEC(134217728)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SEC(-134217728)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SEC(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SEC(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SEC(B1)",
+      "excel": 1.8508157176809255
+    },
+    {
+      "formula": "CSC(0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CSC(1)",
+      "excel": 1.1883951057781212
+    },
+    {
+      "formula": "CSC(-1)",
+      "excel": -1.1883951057781212
+    },
+    {
+      "formula": "CSC(0.5)",
+      "excel": 2.085829642933488
+    },
+    {
+      "formula": "CSC(-0.5)",
+      "excel": -2.085829642933488
+    },
+    {
+      "formula": "CSC(3.14159265358979)",
+      "excel": 309488357722796.3,
+      "wasm": 309493162808962.1
+    },
+    {
+      "formula": "CSC(1.5707963267949)",
+      "excel": 1
+    },
+    {
+      "formula": "CSC(0.000000000001)",
+      "excel": 1000000000000
+    },
+    {
+      "formula": "CSC(134217727)",
+      "excel": -1.0460324041003783
+    },
+    {
+      "formula": "CSC(134217728)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CSC(-134217728)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "CSC(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CSC(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CSC(B1)",
+      "excel": 1.1883951057781212
+    },
+    {
+      "formula": "COTH(0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COTH(1)",
+      "excel": 1.3130352854993315
+    },
+    {
+      "formula": "COTH(-1)",
+      "excel": -1.3130352854993315
+    },
+    {
+      "formula": "COTH(0.5)",
+      "excel": 2.163953413738653
+    },
+    {
+      "formula": "COTH(-0.5)",
+      "excel": -2.163953413738653
+    },
+    {
+      "formula": "COTH(0.000000000001)",
+      "excel": 1000000000000
+    },
+    {
+      "formula": "COTH(0.00000001)",
+      "excel": 100000000
+    },
+    {
+      "formula": "COTH(1000)",
+      "excel": 1
+    },
+    {
+      "formula": "COTH(-1000)",
+      "excel": -1
+    },
+    {
+      "formula": "COTH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "COTH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COTH(B1)",
+      "excel": 1.3130352854993315
+    },
+    {
+      "formula": "COTH(134217727)",
+      "excel": 1
+    },
+    {
+      "formula": "COTH(134217728)",
+      "excel": 1
+    },
+    {
+      "formula": "COTH(-134217728)",
+      "excel": -1
+    }
+  ]
+}

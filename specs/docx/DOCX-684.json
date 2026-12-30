@@ -1,0 +1,83 @@
+{
+  "id": "DOCX-684",
+  "title": "문단 기호 찾기",
+  "scope": "홈 탭 상세 찾기 및 바꾸기에서 일반 문단 검색과 본문 사본 변경",
+  "out_of_scope": [
+    "표, 필드, 개체 및 변경 기록이 있는 복합 문단",
+    "머리글·각주 수정과 문단 병합",
+    "Word 전체 와일드카드 문법과 스타일 상속 판정"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.paragraph?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17 WordprocessingML",
+      "qnames": [
+        "w:p",
+        "w:r",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "검색어와 직접 서식, 검색 범위, 바꿀 문자열"
+  },
+  "require": [
+    "보호 및 변경 추적 중이 아닌 편집 가능한 DOCX",
+    "선택 범위는 일반 본문 한 문단 안에서 지정"
+  ],
+  "behavior": [
+    "^p로 문단 끝을 찾아 표시하고 문단 병합은 막는다"
+  ],
+  "ensure": [
+    "원본과 변경 범위 밖 글자 및 서식 보존",
+    "표시한 변경 건수만큼 사본 본문에 적용"
+  ],
+  "failures": {
+    "invalid": "범위·검색량 한도와 잘못된 치환 문자 검사 후 저장 차단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "변경한 사본을 재열어 일치 개수와 보존 대상 확인"
+  },
+  "tests": [
+    "DOCX-681~690"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + fflate",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxFind.ts",
+      "src/adapters/office/docxFindXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/components/DocxFindPane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/find.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/find.spec.mjs"
+    ]
+  }
+}

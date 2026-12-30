@@ -1,0 +1,88 @@
+{
+  "id": "DOCX-456",
+  "title": "표에 수식 SUM",
+  "scope": "본문 표에서 행 정렬, SUM·AVERAGE 필드 계산, 셀 서식 복사 후 사본 저장",
+  "out_of_scope": [
+    "중첩 표, 임의의 필드 수식과 복잡한 숫자 서식",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.simplefield",
+      "clause": "ECMA-376 Part 1 §17.16 Fields",
+      "qnames": [
+        "w:tbl",
+        "w:tr",
+        "w:tc",
+        "w:fldSimple",
+        "w:fldChar",
+        "w:instrText",
+        "w:t"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단과 병합 셀이 있는 표"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "본문 표"
+  ],
+  "behavior": [
+    "비어 있는 셀에 SUM 필드와 계산 결과를 기록한다"
+  ],
+  "ensure": [
+    "표 격자, 병합 구조, 다른 표와 편집 대상 밖의 원문 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본의 행 순서와 필드 결과, 직접 서식 및 원문 보존 확인"
+  },
+  "tests": [
+    "DOCX-451~460"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxTableData.ts",
+      "src/adapters/office/docxTableDataXml.ts",
+      "src/adapters/office/docxStructureXml.ts",
+      "src/adapters/office/docxTableTextXml.ts",
+      "src/adapters/office/docxTableStyleXml.ts",
+      "src/adapters/office/docxTableStyle.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxCellXml.ts",
+      "src/adapters/office/docxCellSize.ts",
+      "src/components/DocxTableDataDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/table-data.test.mjs",
+      "verification/docx/table-data.spec.mjs"
+    ]
+  }
+}

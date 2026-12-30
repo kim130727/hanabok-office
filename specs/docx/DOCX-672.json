@@ -1,0 +1,84 @@
+{
+  "id": "DOCX-672",
+  "title": "선택 텍스트 언어 지정",
+  "scope": "검토 탭 언어 검사 작업창에서 일반 본문과 사용자별 검사 설정 관리",
+  "out_of_scope": [
+    "외부 교정 서비스와 전체 언어 사전",
+    "표와 개체, 필드, 변경 기록이 있는 문단의 자동 수정",
+    "입력 중 실시간 치환과 Word 사용자 사전 파일 동기화"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.languages?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17 WordprocessingML",
+      "qnames": [
+        "w:rPr",
+        "w:lang"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "문서와 선택 영역 언어, 맞춤법 표시와 검사 제외 설정, 사용자 사전과 자동 고침 옵션"
+  },
+  "require": [
+    "보호 및 변경 추적 중이 아닌 편집 가능한 DOCX",
+    "선택 범위는 일반 본문의 같은 문단 안에서 지정"
+  ],
+  "behavior": [
+    "한 일반 문단의 선택 글자만 글자 서식별로 나누어 언어 태그를 설정한다"
+  ],
+  "ensure": [
+    "원본 문서와 선택 밖 글자 서식 유지",
+    "개인 사전과 무시 기록을 DOCX 사본에 쓰지 않음"
+  ],
+  "failures": {
+    "invalid": "잘못된 언어 태그, 범위와 사전 항목을 거부하고 저장 실패를 표시"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "언어 사본의 기본 서식과 선택 범위 설정을 재열어 확인한다"
+  },
+  "tests": [
+    "DOCX-671~680"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + fflate",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxLanguage.ts",
+      "src/adapters/office/docxLanguageXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/docxComments.ts",
+      "src/adapters/office/docxTypography.ts",
+      "src/components/DocxLanguagePane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/language.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/language.spec.mjs"
+    ]
+  }
+}

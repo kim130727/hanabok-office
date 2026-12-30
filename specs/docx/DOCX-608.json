@@ -1,0 +1,91 @@
+{
+  "id": "DOCX-608",
+  "title": "컨트롤 삭제 허용 설정",
+  "scope": "개발 탭의 콘텐츠 컨트롤 창에서 텍스트와 반복 섹션을 확인하고 사본으로 저장",
+  "out_of_scope": [
+    "중첩·복합 컨트롤 편집",
+    "XML 원본 변경과 복합 XPath 평가",
+    "외부 프로그램의 제품 확장 정책 지원 보장"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/client-developer/word/content-controls-in-word",
+      "clause": "ISO/IEC 29500-1 §17.5 Structured Document Tags",
+      "qnames": [
+        "w:sdt",
+        "w:sdtPr",
+        "w:sdtContent",
+        "w:id",
+        "w:tag",
+        "w:lock"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "대상 문단 또는 컨트롤, 태그, 제목, 항목별 입력값과 정책"
+  },
+  "require": [
+    "일반 본문 문단 또는 기존 컨트롤",
+    "보호 및 변경 추적 중이 아닌 편집 가능 문서"
+  ],
+  "behavior": [
+    "삭제 허용 시 기존 텍스트와 서식을 남기고 컨트롤을 제거한다"
+  ],
+  "ensure": [
+    "기존 컨트롤 식별자와 연결, 미디어 및 문서 속성 유지",
+    "취소 또는 오류 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "사본을 다시 열고 식별자, 값과 정책, XML 연결 유지 여부를 확인한다"
+  },
+  "tests": [
+    "DOCX-601~610"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxControls.ts",
+      "src/adapters/office/docxControlsXml.ts",
+      "src/adapters/office/docxControlParts.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/documentProperties.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxTableTextXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/adapters/office/ribbonLayouts.ts",
+      "src/components/DocxControlPane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/controls.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/controls.spec.mjs"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "DOCX-461",
+  "title": "위아래 감싸기",
+  "scope": "그림 탭의 감싸기 설정으로 본문 그림 하나의 감싸기 방식·방향·거리·윤곽을 편집하고 사본 저장",
+  "out_of_scope": [
+    "머리글·바닥글과 글상자, VML 그림",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.wordprocessing.wraptopbottom",
+      "clause": "ECMA-376 Part 1 §20.4 Wordprocessing Drawing",
+      "qnames": [
+        "w:drawing",
+        "wp:anchor",
+        "wp:wrapTopAndBottom"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "같은 미디어를 공유하는 본문 그림 두 개"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "잠금이 없는 본문 DrawingML 그림"
+  ],
+  "behavior": [
+    "그림 위와 아래에만 본문을 배치한다"
+  ],
+  "ensure": [
+    "다른 그림, 미디어와 관계, 기존 부동 그림의 가로·세로 위치 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "공유 미디어와 첫 그림 보존, 두 번째 그림의 방향·거리·윤곽 저장과 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-461~470"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxPictureWrap.ts",
+      "src/adapters/office/docxPictureWrapXml.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxPictureWrapDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/picture-wrap.test.mjs",
+      "verification/docx/picture-wrap.spec.mjs"
+    ]
+  }
+}

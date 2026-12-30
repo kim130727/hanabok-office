@@ -1,0 +1,810 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "cases": [
+    {
+      "formula": "SINH(0)",
+      "excel": 0
+    },
+    {
+      "formula": "SINH(1)",
+      "excel": 1.1752011936438014
+    },
+    {
+      "formula": "SINH(-1)",
+      "excel": -1.1752011936438014
+    },
+    {
+      "formula": "SINH(0.5)",
+      "excel": 0.5210953054937474
+    },
+    {
+      "formula": "SINH(-0.5)",
+      "excel": -0.5210953054937474
+    },
+    {
+      "formula": "SINH(2)",
+      "excel": 3.626860407847019
+    },
+    {
+      "formula": "SINH(-2)",
+      "excel": -3.626860407847019
+    },
+    {
+      "formula": "SINH(0.000000000001)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "SINH(-0.000000000001)",
+      "excel": -1e-12
+    },
+    {
+      "formula": "SINH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SINH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SINH(B1)",
+      "excel": 1.1752011936438014
+    },
+    {
+      "formula": "SINH(A1)",
+      "excel": 10.017874927409903
+    },
+    {
+      "formula": "SINH(709)",
+      "excel": 4.109203730777486e+307
+    },
+    {
+      "formula": "SINH(-709)",
+      "excel": -4.109203730777486e+307
+    },
+    {
+      "formula": "SINH(710)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(-710)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(711)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(-711)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(1000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(-1000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(709.5)",
+      "excel": 6.774931596573164e+307
+    },
+    {
+      "formula": "SINH(709.78)",
+      "excel": 8.964113971972578e+307
+    },
+    {
+      "formula": "SINH(709.78271289338)",
+      "excel": 8.988465674275601e+307
+    },
+    {
+      "formula": "SINH(709.78271289339)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SINH(709.8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(0)",
+      "excel": 1
+    },
+    {
+      "formula": "COSH(1)",
+      "excel": 1.5430806348152437
+    },
+    {
+      "formula": "COSH(-1)",
+      "excel": 1.5430806348152437
+    },
+    {
+      "formula": "COSH(0.5)",
+      "excel": 1.1276259652063807
+    },
+    {
+      "formula": "COSH(-0.5)",
+      "excel": 1.1276259652063807
+    },
+    {
+      "formula": "COSH(2)",
+      "excel": 3.7621956910836314
+    },
+    {
+      "formula": "COSH(-2)",
+      "excel": 3.7621956910836314
+    },
+    {
+      "formula": "COSH(0.000000000001)",
+      "excel": 1
+    },
+    {
+      "formula": "COSH(-0.000000000001)",
+      "excel": 1
+    },
+    {
+      "formula": "COSH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "COSH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "COSH(B1)",
+      "excel": 1.5430806348152437
+    },
+    {
+      "formula": "COSH(A1)",
+      "excel": 10.067661995777765
+    },
+    {
+      "formula": "COSH(709)",
+      "excel": 4.109203730777486e+307
+    },
+    {
+      "formula": "COSH(-709)",
+      "excel": 4.109203730777486e+307
+    },
+    {
+      "formula": "COSH(710)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(-710)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(711)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(-711)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(1000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(-1000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(709.5)",
+      "excel": 6.774931596573164e+307
+    },
+    {
+      "formula": "COSH(709.78)",
+      "excel": 8.964113971972578e+307
+    },
+    {
+      "formula": "COSH(709.78271289338)",
+      "excel": 8.988465674275601e+307
+    },
+    {
+      "formula": "COSH(709.78271289339)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "COSH(709.8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TANH(0)",
+      "excel": 0
+    },
+    {
+      "formula": "TANH(1)",
+      "excel": 0.7615941559557649
+    },
+    {
+      "formula": "TANH(-1)",
+      "excel": -0.7615941559557649
+    },
+    {
+      "formula": "TANH(0.5)",
+      "excel": 0.4621171572600098
+    },
+    {
+      "formula": "TANH(-0.5)",
+      "excel": -0.4621171572600098
+    },
+    {
+      "formula": "TANH(2)",
+      "excel": 0.964027580075817
+    },
+    {
+      "formula": "TANH(-2)",
+      "excel": -0.964027580075817
+    },
+    {
+      "formula": "TANH(0.000000000001)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "TANH(-0.000000000001)",
+      "excel": -1e-12
+    },
+    {
+      "formula": "TANH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "TANH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "TANH(B1)",
+      "excel": 0.7615941559557649
+    },
+    {
+      "formula": "TANH(A1)",
+      "excel": 0.9950547536867306
+    },
+    {
+      "formula": "TANH(1000)",
+      "excel": 1
+    },
+    {
+      "formula": "TANH(-1000)",
+      "excel": -1
+    },
+    {
+      "formula": "TANH(20)",
+      "excel": 1
+    },
+    {
+      "formula": "TANH(-20)",
+      "excel": -1
+    },
+    {
+      "formula": "ASINH(0)",
+      "excel": 0
+    },
+    {
+      "formula": "ASINH(1)",
+      "excel": 0.8813735870195429
+    },
+    {
+      "formula": "ASINH(-1)",
+      "excel": -0.8813735870195429
+    },
+    {
+      "formula": "ASINH(0.5)",
+      "excel": 0.48121182505960347
+    },
+    {
+      "formula": "ASINH(-0.5)",
+      "excel": -0.48121182505960347
+    },
+    {
+      "formula": "ASINH(2)",
+      "excel": 1.4436354751788103
+    },
+    {
+      "formula": "ASINH(-2)",
+      "excel": -1.4436354751788103
+    },
+    {
+      "formula": "ASINH(0.000000000001)",
+      "excel": 1.000088900581841e-12
+    },
+    {
+      "formula": "ASINH(-0.000000000001)",
+      "excel": -1.000088900581841e-12
+    },
+    {
+      "formula": "ASINH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ASINH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ASINH(B1)",
+      "excel": 0.8813735870195429
+    },
+    {
+      "formula": "ASINH(A1)",
+      "excel": 1.8184464592320668
+    },
+    {
+      "formula": "ASINH(1E+200)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ASINH(-1E+200)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ASINH(1E+154)",
+      "excel": 355.291251501643
+    },
+    {
+      "formula": "ASINH(1.34E+154)",
+      "excel": 355.5839211156058
+    },
+    {
+      "formula": "ASINH(1.35E+154)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(1)",
+      "excel": 0
+    },
+    {
+      "formula": "ACOSH(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(2)",
+      "excel": 1.3169578969248166
+    },
+    {
+      "formula": "ACOSH(-2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(0.000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(-0.000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ACOSH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ACOSH(B1)",
+      "excel": 0
+    },
+    {
+      "formula": "ACOSH(A1)",
+      "excel": 1.762747174039086
+    },
+    {
+      "formula": "ACOSH(0.999999999999999)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(-0.999999999999999)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(1.00000000000001)",
+      "excel": 1.4136482739957e-7
+    },
+    {
+      "formula": "ACOSH(-1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(1E+200)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOSH(1E+154)",
+      "excel": 355.291251501643
+    },
+    {
+      "formula": "ACOSH(1.34E+154)",
+      "excel": 355.5839211156058
+    },
+    {
+      "formula": "ACOSH(1.35E+154)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(0)",
+      "excel": 0
+    },
+    {
+      "formula": "ATANH(1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(0.5)",
+      "excel": 0.5493061443340549
+    },
+    {
+      "formula": "ATANH(-0.5)",
+      "excel": -0.5493061443340549
+    },
+    {
+      "formula": "ATANH(2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(-2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(0.000000000001)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "ATANH(-0.000000000001)",
+      "excel": -1e-12
+    },
+    {
+      "formula": "ATANH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ATANH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ATANH(B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(A1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(0.999999999999999)",
+      "excel": 17.616361586450413
+    },
+    {
+      "formula": "ATANH(-0.999999999999999)",
+      "excel": -17.616361586450413
+    },
+    {
+      "formula": "ATANH(1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(-1.00000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ATANH(0.999999)",
+      "excel": 7.254328619247669
+    },
+    {
+      "formula": "ATANH(-0.999999)",
+      "excel": -7.254328619247669
+    },
+    {
+      "formula": "ATANH(C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ATANH(0.999999999999)",
+      "excel": 14.162095209226402
+    },
+    {
+      "formula": "ATANH(-0.999999999999)",
+      "excel": -14.162095209226402
+    },
+    {
+      "formula": "ATANH(-0.99)",
+      "excel": -2.6466524123622457
+    },
+    {
+      "formula": "ATANH(0.99)",
+      "excel": 2.6466524123622457
+    },
+    {
+      "formula": "ACOTH(0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(2)",
+      "excel": 0.5493061443340549
+    },
+    {
+      "formula": "ACOTH(-2)",
+      "excel": -0.5493061443340549
+    },
+    {
+      "formula": "ACOTH(0.000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(-0.000000000001)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ACOTH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ACOTH(B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(A1)",
+      "excel": 0.34657359027997264
+    },
+    {
+      "formula": "ACOTH(0.999999999999999)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(-0.999999999999999)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "ACOTH(1.00000000000001)",
+      "excel": 16.465069039953395
+    },
+    {
+      "formula": "ACOTH(-1.00000000000001)",
+      "excel": -16.465069039953395
+    },
+    {
+      "formula": "ACOTH(1000000000000)",
+      "excel": 1e-12
+    },
+    {
+      "formula": "ACOTH(-1000000000000)",
+      "excel": -1e-12
+    },
+    {
+      "formula": "SECH(0)",
+      "excel": 1
+    },
+    {
+      "formula": "SECH(1)",
+      "excel": 0.6480542736638855
+    },
+    {
+      "formula": "SECH(-1)",
+      "excel": 0.6480542736638855
+    },
+    {
+      "formula": "SECH(0.5)",
+      "excel": 0.886818883970074
+    },
+    {
+      "formula": "SECH(-0.5)",
+      "excel": 0.886818883970074
+    },
+    {
+      "formula": "SECH(2)",
+      "excel": 0.2658022288340797
+    },
+    {
+      "formula": "SECH(-2)",
+      "excel": 0.2658022288340797
+    },
+    {
+      "formula": "SECH(0.000000000001)",
+      "excel": 1
+    },
+    {
+      "formula": "SECH(-0.000000000001)",
+      "excel": 1
+    },
+    {
+      "formula": "SECH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SECH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SECH(B1)",
+      "excel": 0.6480542736638855
+    },
+    {
+      "formula": "SECH(A1)",
+      "excel": 0.0993279274194332
+    },
+    {
+      "formula": "SECH(709)",
+      "excel": 2.433561501246846e-308
+    },
+    {
+      "formula": "SECH(-709)",
+      "excel": 2.433561501246846e-308
+    },
+    {
+      "formula": "SECH(710)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(-710)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(711)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(-711)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(1000)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(-1000)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(134217728)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(-134217728)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(134217727)",
+      "excel": 0
+    },
+    {
+      "formula": "SECH(709.5)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CSCH(1)",
+      "excel": 0.8509181282393216
+    },
+    {
+      "formula": "CSCH(-1)",
+      "excel": -0.8509181282393216
+    },
+    {
+      "formula": "CSCH(0.5)",
+      "excel": 1.9190347513349437
+    },
+    {
+      "formula": "CSCH(-0.5)",
+      "excel": -1.9190347513349437
+    },
+    {
+      "formula": "CSCH(2)",
+      "excel": 0.2757205647717832
+    },
+    {
+      "formula": "CSCH(-2)",
+      "excel": -0.2757205647717832
+    },
+    {
+      "formula": "CSCH(0.000000000001)",
+      "excel": 1000000000000
+    },
+    {
+      "formula": "CSCH(-0.000000000001)",
+      "excel": -1000000000000
+    },
+    {
+      "formula": "CSCH(\"abc\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CSCH(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CSCH(B1)",
+      "excel": 0.8509181282393216
+    },
+    {
+      "formula": "CSCH(A1)",
+      "excel": 0.09982156966882273
+    },
+    {
+      "formula": "CSCH(709)",
+      "excel": 2.433561501246846e-308
+    },
+    {
+      "formula": "CSCH(-709)",
+      "excel": -2.433561501246846e-308
+    },
+    {
+      "formula": "CSCH(710)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(-710)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(711)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(-711)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(1000)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(-1000)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(134217728)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(-134217728)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(134217727)",
+      "excel": 0
+    },
+    {
+      "formula": "CSCH(709.5)",
+      "excel": 0
+    }
+  ]
+}

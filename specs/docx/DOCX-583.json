@@ -1,0 +1,87 @@
+{
+  "id": "DOCX-583",
+  "title": "추적 표 행 삽입",
+  "scope": "검토 탭에서 본문 변경을 탐색하고 선택한 변경의 기록 또는 처리 결과를 사본으로 저장",
+  "out_of_scope": [
+    "중첩 변경과 복합 개체 처리",
+    "실제 Word의 조판 및 화면 일치",
+    "편집기 전체 입력의 자동 추적"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.inserted?view=openxml-3.0.1",
+      "clause": "ISO/IEC 29500-1 §17.13.5 Revisions",
+      "qnames": [
+        "w:ins",
+        "w:del"
+      ],
+      "parts": [
+        "word/document.xml",
+        "word/settings.xml",
+        "word/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "본문 문단과 표, 작성자와 시각, 기존 변경 내역 및 문단 스타일"
+  },
+  "require": [
+    "DOCX 본문에 검토할 변경 또는 기록할 대상이 있음",
+    "저장은 편집 가능한 비보호 문서에 한함"
+  ],
+  "behavior": [
+    "선택 행 아래에 삽입한 빈 행을 거부하면 해당 행만 제거한다"
+  ],
+  "ensure": [
+    "선택하지 않은 변경과 다른 작성자, 미디어 및 속성 유지",
+    "취소 또는 오류 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "추적 기록을 저장한 사본을 재열고 작성자와 시각, 선택한 변경의 승인·거부 결과를 확인한다"
+  },
+  "tests": [
+    "DOCX-581~590"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxRevisions.ts",
+      "src/adapters/office/docxRevisionsXml.ts",
+      "src/adapters/office/docxFieldXml.ts",
+      "src/adapters/office/documentProperties.ts",
+      "src/adapters/office/docxTableXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxTableTextXml.ts",
+      "src/adapters/office/ooxmlPackage.js",
+      "src/components/DocxRevisionPane.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/revisions.test.mjs",
+      "verification/docx/picture-fixture.mjs",
+      "verification/docx/revisions.spec.mjs"
+    ]
+  }
+}

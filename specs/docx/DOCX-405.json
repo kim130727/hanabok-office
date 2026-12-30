@@ -1,0 +1,78 @@
+{
+  "id": "DOCX-405",
+  "title": "표 폭 초과 정책",
+  "scope": "표 탭의 셀 크기에서 본문 표 한 개의 셀·행·표 설정을 함께 편집하고 사본 저장",
+  "out_of_scope": [
+    "중첩 표와 부동 표",
+    "기준 Word의 실제 조판 일치"
+  ],
+  "priority": "P1",
+  "status": "unit-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.tablelayout",
+      "clause": "ECMA-376 Part 1 §17.4 Tables",
+      "qnames": [
+        "w:tblGrid",
+        "w:tblLayout"
+      ],
+      "parts": [
+        "word/document.xml"
+      ]
+    }
+  ],
+  "input": {
+    "document": "DOCX",
+    "text": "일반·가로 병합·세로 병합 셀이 있는 표"
+  },
+  "require": [
+    "보호되지 않은 DOCX",
+    "격자가 있는 본문 표"
+  ],
+  "behavior": [
+    "지정 폭 합계가 넘을 때 저장을 차단하거나 명시적으로 자동 맞춤을 적용한다"
+  ],
+  "ensure": [
+    "표 격자와 원문, 가로·세로 병합 범위 및 다른 표 보존"
+  ],
+  "failures": {
+    "invalid": "대상이 불명확하거나 입력값이 잘못되면 사본 생성 중단"
+  },
+  "io": {
+    "formats": [
+      ".docx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "셀 폭과 행 높이 XML, 병합 셀 좌표와 사본 재열기 확인"
+  },
+  "tests": [
+    "DOCX-401~410"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/docx-react@0.6.1 + docx@9.x",
+    "referenceOfficeBuild": null,
+    "hanabokFiles": [
+      "src/adapters/office/docxCellSize.ts",
+      "src/adapters/office/docxCellXml.ts",
+      "src/adapters/office/docxSettingsXml.ts",
+      "src/adapters/office/docxPageXml.ts",
+      "src/components/DocxCellSizeDialog.tsx",
+      "src/components/DocxEditorPanel.tsx",
+      "src/components/DocxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/docx/cell-size.test.mjs",
+      "verification/docx/cell-size.spec.mjs"
+    ]
+  }
+}
