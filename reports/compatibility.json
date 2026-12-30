@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 998,
-  "implementationRate": 59.3,
+  "contractCount": 1008,
+  "implementationRate": 59.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1780,
-    "roundtripTested": 1140,
+    "implemented": 1790,
+    "roundtripTested": 1150,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 610,
+    "native": 620,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1130,
+    "unknown": 1120,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1140,
+    "roundtrip-tested": 1150,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1130,
+    "proposed": 1120,
     "specified": 10
   },
   "contracts": [
@@ -8023,6 +8023,86 @@
     {
       "id": "XLSX-620",
       "title": "RRI",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-621",
+      "title": "XNPV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-622",
+      "title": "XIRR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-623",
+      "title": "MIRR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-624",
+      "title": "SLN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-625",
+      "title": "SYD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-626",
+      "title": "DB",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-627",
+      "title": "DDB",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-628",
+      "title": "VDB",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-629",
+      "title": "DOLLARDE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-630",
+      "title": "DOLLARFR",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

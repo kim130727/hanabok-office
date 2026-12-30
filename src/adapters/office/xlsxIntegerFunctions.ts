@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const discountFunctions=[
+  {id:"xlsx.621",name:"XNPV",description:"날짜별 현금흐름의 순현재가치를 구합니다.",arity:"discount",required:3,max:3,help:"할인율, 현금흐름 범위, 날짜 범위",example:"10%, A2:A4, B2:B4"},
+  {id:"xlsx.622",name:"XIRR",description:"날짜별 현금흐름의 내부수익률을 구합니다.",arity:"discount",required:2,max:3,help:"현금흐름 범위, 날짜 범위, [추정 이율]",example:"A2:A4, B2:B4, 10%"},
+  {id:"xlsx.623",name:"MIRR",description:"자금 조달과 재투자 이율을 반영한 수정 내부수익률을 구합니다.",arity:"discount",required:3,max:3,help:"현금흐름 범위, 조달 이율, 재투자 이율",example:"A2:A4, 8%, 10%"},
+  {id:"xlsx.624",name:"SLN",description:"정액법으로 한 기간의 감가상각액을 구합니다.",arity:"discount",required:3,max:3,help:"취득 원가, 잔존 가치, 내용 연수",example:"1200, 200, 5"},
+  {id:"xlsx.625",name:"SYD",description:"연수합계법으로 지정한 기간의 감가상각액을 구합니다.",arity:"discount",required:4,max:4,help:"취득 원가, 잔존 가치, 내용 연수, 기간",example:"1200, 200, 5, 1"},
+  {id:"xlsx.626",name:"DB",description:"고정 정률법으로 감가상각액을 구합니다.",arity:"discount",required:4,max:5,help:"취득 원가, 잔존 가치, 내용 연수, 기간, [첫해 개월 수]",example:"1200, 200, 5, 1, 6"},
+  {id:"xlsx.627",name:"DDB",description:"이중 체감법 또는 지정 배수로 감가상각액을 구합니다.",arity:"discount",required:4,max:5,help:"취득 원가, 잔존 가치, 내용 연수, 기간, [배수]",example:"1200, 200, 5, 1, 2"},
+  {id:"xlsx.628",name:"VDB",description:"지정한 구간의 감가상각액을 변동 체감법으로 구합니다.",arity:"discount",required:5,max:7,help:"취득 원가, 잔존 가치, 내용 연수, 시작, 종료, [배수, 정액법 전환 금지]",example:"1200, 200, 5, 0, 2, 2, FALSE"},
+  {id:"xlsx.629",name:"DOLLARDE",description:"분수로 표시한 가격을 십진수로 바꿉니다.",arity:"discount",required:2,max:2,help:"분수 표시 가격, 분모",example:"1.02, 16"},
+  {id:"xlsx.630",name:"DOLLARFR",description:"십진수 가격을 분수 표시 가격으로 바꿉니다.",arity:"discount",required:2,max:2,help:"십진수 가격, 분모",example:"1.125, 16"},
+] as const;
+
 export const repaymentFunctions=[
   {id:"xlsx.611",name:"IPMT",description:"정액 상환액 중 해당 회차의 이자를 구합니다.",arity:"repayment",required:4,help:"기간 이율, 회차, 총 회차, 현재가치, [미래가치, 지급 시점]",example:"1%, 1, 12, 1200"},
   {id:"xlsx.612",name:"PPMT",description:"정액 상환액 중 해당 회차의 원금을 구합니다.",arity:"repayment",required:4,help:"기간 이율, 회차, 총 회차, 현재가치, [미래가치, 지급 시점]",example:"1%, 1, 12, 1200"},
@@ -276,7 +289,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -287,6 +300,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  discount:"금융 할인·감가상각 인수",
   repayment:"금융 상환 인수",
   forecastGrid:"예측 배열 인수",ets:"시계열 인수",
   regression:"상관 및 회귀 인수",inference:"검정 및 t분포 인수",discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
@@ -432,16 +446,77 @@ function numericLiteral(token:string) {
     token.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length<=15;
 }
 
-function repaymentPlan(entry:typeof repaymentFunctions[number],parts:string[],address:string) {
+// Keep the original references live when adapting the pinned workbook
+// engine to the period and error conventions of the reference Excel build.
+function discountFormula(name:typeof discountFunctions[number]["name"],args:string[]) {
+  const direct=name+"("+args.join(",")+")";
+  if (name==="XNPV") {
+    const [rate,values,dates]=args;
+    const initial=values.split(":")[0],start=dates.split(":")[0];
+    const missing=`OR(ISBLANK(${initial}),ISBLANK(${start}))`;
+    const incomplete=`AND(ISNUMBER(${initial}),ISNUMBER(${start}),COUNT(${values})<>COUNT(${dates}))`;
+    // Let error cells propagate before checking the two counts.
+    const checked=`IF(ISERROR(SUM(${values},${dates})),${direct},IF(OR(MIN(${dates})<0,${incomplete}),SQRT(-1),${direct}))`;
+    return `IF(${rate}<=0,SQRT(-1),IF(${missing},VALUE("x"),${checked}))`;
+  }
+  if (name==="XIRR") {
+    const [,dates,guess]=args;
+    const result=guess?`IF(AND(${guess}<0,ISNUMBER(${direct})),SQRT(-1),${direct})`:direct;
+    return `IF(MIN(${dates})<0,SQRT(-1),${result})`;
+  }
+  const [cost,salvage,life,period,end]=args;
+  if (name==="SYD") return `IF(${salvage}<0,SQRT(-1),${direct})`;
+  if (name==="DB") {
+    // Excel applies a negative rate when salvage exceeds cost. The first
+    // and final partial years use complementary fractions of a year.
+    if (Number(salvage)<=Number(cost)) return direct;
+    const months=args[4]??"12",p=`INT(${period})`;
+    const rate=`ROUND(1-(${salvage}/${cost})^(1/${life}),3)`;
+    const first=`${cost}*${rate}*${months}/12`;
+    const later=`(${cost}-(${first}))*(1-${rate})^(${p}-2)*${rate}*IF(${p}>${life},(12-${months})/12,1)`;
+    return `IF(AND(${cost}>0,${salvage}>${cost},${direct}=0),IF(${p}=1,${first},${later}),${direct})`;
+  }
+  if (name==="VDB") {
+    const factor=args[5]??"2",noSwitch=args[6]??"FALSE";
+    const span=`(${end}-${period})`;
+    const excess=`(${cost}-${salvage})*MIN(1,${span})`;
+    const straight=`(${cost}-${salvage})/${life}*${span}`;
+    // For a fractional start, depreciate to the start first. Prorate the
+    // factor to retain the original declining rate over the remaining life.
+    const remaining=`(${life}-${period})`;
+    const prior=`VDB(${cost},${salvage},${life},0,${period},${factor})`;
+    const shifted=`VDB(${cost}-${prior},${salvage},${remaining},0,${span},${factor}*${remaining}/${life})`;
+    const partial=`IF(AND(MOD(${period},1)>0,${period}<${life}),${shifted},${direct})`;
+    const amount=`IF(${salvage}>${cost},IF(${period}<1,${excess},0),IF(${factor}=0,${straight},${partial}))`;
+    const valid=`AND(${cost}>=0,${salvage}>=0,${life}>0,${period}>=0,${end}>=${period},${end}<=${life},${factor}>=0)`;
+    return `IF(${valid},IF(${noSwitch},IF(${factor}=0,0,${direct}),${amount}),${direct})`;
+  }
+  return direct;
+}
+
+function financialPlan(entry:typeof repaymentFunctions[number]|typeof discountFunctions[number],parts:string[],address:string) {
   const {name,required}=entry;
   const payment=name==="IPMT"||name==="PPMT";
-  if (parts.length<required||parts.length>(payment?6:required))
+  const max=entry.arity==="discount"?entry.max:payment?6:required;
+  if (parts.length<required||parts.length>max)
     throw Error("금융 함수의 필수 인수와 선택 인수 개수를 확인하세요.");
   const inputs:ReturnType<typeof matrixRange>[]=[];
   const args=parts.map((part,i)=>{
     if (!part&&payment&&i===4&&parts.length===6) return "";
+    if (!part&&name==="VDB"&&i===5&&parts.length===7) return "0";
     if (!part) throw Error((i+1)+"번째 인수를 입력하세요.");
     const token=part.toUpperCase();
+    if (entry.arity==="discount") {
+      const series=name==="XNPV"&&i>0||name==="XIRR"&&i<2||name==="MIRR"&&i===0;
+      const percent=name==="XNPV"&&i===0||name==="XIRR"&&i===2||name==="MIRR"&&i>0;
+      if (name==="VDB"&&i===6&&(token==="TRUE"||token==="FALSE")) return token;
+      if (!series&&numericLiteral(percent?token.replace(/%$/,""):token)) return token;
+      if (!series) point(token);
+      const range=matrixRange(token);
+      if (range.rows*range.cols>4096) throw Error("현금흐름과 날짜는 범위별로 4,096셀까지 지원합니다.");
+      inputs.push(range);
+      return token;
+    }
     if (i===5&&(token==="TRUE"||token==="FALSE")) return token;
     const schedule=name==="FVSCHEDULE"&&i===1;
     const rate=i===0&&name!=="RRI"&&name!=="FVSCHEDULE";
@@ -457,7 +532,7 @@ function repaymentPlan(entry:typeof repaymentFunctions[number],parts:string[],ad
     inputs.push(range);
     return token;
   });
-  const formula=compatibleFormula(name,args);
+  const formula=entry.arity==="discount"?discountFormula(entry.name,args):compatibleFormula(name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
   return gridPlan(formula,address,1,1,inputs,()=>formula);
 }
@@ -913,7 +988,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return lambdaPlan(entry,raw,address);
   if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
-  if (entry.arity==="repayment") return repaymentPlan(entry,parts,address);
+  if (entry.arity==="repayment"||entry.arity==="discount") return financialPlan(entry,parts,address);
   if (arity==="forecastGrid") return forecastGrid(entry.name,parts,address);
   if (arity==="ets") {
     const {args,refs}=etsArguments(entry.name,parts);

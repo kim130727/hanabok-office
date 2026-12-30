@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -11,7 +11,8 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
   {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
-  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions},{title:"금융 상환",items:repaymentFunctions}];
+  {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions},{title:"금융 상환",items:repaymentFunctions},
+  {title:"할인·감가상각",items:discountFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -138,6 +139,20 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "SLOPE": case "INTERCEPT": inputHint="y값을 먼저, x값을 나중에 입력하세요. 서로 다른 x값이 두 개 이상 필요합니다."; break;
       case "STEYX": inputHint="y값을 먼저 입력하세요. 숫자 쌍이 세 개 이상 필요합니다."; break;
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
+    }
+  }
+  if (entry.arity==="discount") {
+    switch (entry.name) {
+      case "XNPV": inputHint="양수 할인율과 같은 길이의 금액·날짜 범위를 입력하세요. 첫 날짜가 기준일입니다."; break;
+      case "XIRR": inputHint="지출은 음수, 수입은 양수로 입력하세요. 추정 이율의 기본값은 10%입니다. Excel과 끝자리가 다를 수 있으며 날짜 간격이 짧으면 Excel의 #NUM! 대신 큰 값이 나올 수 있습니다."; break;
+      case "MIRR": inputHint="일정한 간격의 지출과 수입이 모두 필요합니다. 현금흐름이 없는 기간은 0으로 표시하세요."; break;
+      case "SLN": inputHint="취득 원가에서 잔존 가치를 뺀 금액을 내용 연수로 나눕니다."; break;
+      case "SYD": inputHint="첫 기간은 1입니다. 내용 연수가 끝날 때까지 상각액이 점차 줄어듭니다."; break;
+      case "DB": inputHint="첫해 개월 수는 1~12입니다. 생략하면 12개월로 계산합니다."; break;
+      case "DDB": inputHint="첫 기간은 1이며 배수의 기본값은 2입니다."; break;
+      case "VDB": inputHint="첫 기간은 0부터 1까지입니다. 마지막 인수를 TRUE로 지정하면 정액법으로 전환하지 않습니다."; break;
+      case "DOLLARDE": inputHint="분모가 16이면 1.02는 1과 2/16을 뜻하며 결과는 1.125입니다."; break;
+      case "DOLLARFR": inputHint="1.125를 분모 16으로 표시하면 1과 2/16을 뜻하는 1.02가 됩니다."; break;
     }
   }
   if (entry.arity==="repayment") {

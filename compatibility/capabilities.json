@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 610,
+      "native": 620,
       "adapter": 1180,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1130,
+      "unknown": 1120,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1140,
+      "roundtrip-tested": 1150,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1130,
+      "proposed": 1120,
       "specified": 10
     }
   },
@@ -6427,19 +6427,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "할인·감가상각 함수 10종. 현금흐름과 날짜, 상각 기간 및 분수 가격을 한국어 Excel과 비교했다. XIRR은 수치 차이 30건과 수렴 차이 1건을 별도 기록했다."
       },
       "featureCount": 10,
       "featureIds": [
