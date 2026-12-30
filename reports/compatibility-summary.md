@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1068건
-- **기능 구현률 (참고 지표)**: 61.7% (1850 / 3000)
+- **상세 계약(Contract) 작성 수**: 1078건
+- **기능 구현률 (참고 지표)**: 62% (1860 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1060 | 35.3% |
-| `native` | 680 | 22.7% |
+| `unknown` | 1050 | 35.0% |
+| `native` | 690 | 23.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1210 | 40.3% |
-| `proposed` | 1060 | 35.3% |
+| `roundtrip-tested` | 1220 | 40.7% |
+| `proposed` | 1050 | 35.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1110,3 +1110,13 @@
 | `XLSX-688` | IMSUB | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-689` | IMPRODUCT | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-690` | IMDIV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-691` | IMEXP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-692` | IMLN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-693` | IMLOG10 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-694` | IMLOG2 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-695` | IMPOWER | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-696` | IMSQRT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-697` | IMSIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-698` | IMCOS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-699` | IMTAN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-700` | IMSINH | P2 | `native` | `roundtrip-tested` | No |

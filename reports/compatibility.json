@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1068,
-  "implementationRate": 61.7,
+  "contractCount": 1078,
+  "implementationRate": 62,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1850,
-    "roundtripTested": 1210,
+    "implemented": 1860,
+    "roundtripTested": 1220,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 680,
+    "native": 690,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1060,
+    "unknown": 1050,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1210,
+    "roundtrip-tested": 1220,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1060,
+    "proposed": 1050,
     "specified": 10
   },
   "contracts": [
@@ -8583,6 +8583,86 @@
     {
       "id": "XLSX-690",
       "title": "IMDIV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-691",
+      "title": "IMEXP",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-692",
+      "title": "IMLN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-693",
+      "title": "IMLOG10",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-694",
+      "title": "IMLOG2",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-695",
+      "title": "IMPOWER",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-696",
+      "title": "IMSQRT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-697",
+      "title": "IMSIN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-698",
+      "title": "IMCOS",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-699",
+      "title": "IMTAN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-700",
+      "title": "IMSINH",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

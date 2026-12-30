@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 680,
+      "native": 690,
       "adapter": 1180,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1060,
+      "unknown": 1050,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1210,
+      "roundtrip-tested": 1220,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1060,
+      "proposed": 1050,
       "specified": 10
     }
   },
@@ -6756,19 +6756,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "복소수 변환 함수 10종. 지수와 로그, 거듭제곱과 제곱근, 삼각함수의 정의역과 결과를 한국어 Excel과 대조한다."
       },
       "featureCount": 10,
       "featureIds": [

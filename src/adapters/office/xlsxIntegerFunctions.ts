@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const transformFunctions=[
+  {id:"xlsx.691",name:"IMEXP",description:"복소수를 지수로 하는 자연상수 e의 거듭제곱을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
+  {id:"xlsx.692",name:"IMLN",description:"복소수의 자연로그를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
+  {id:"xlsx.693",name:"IMLOG10",description:"복소수의 상용로그를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"10"'},
+  {id:"xlsx.694",name:"IMLOG2",description:"밑이 2인 복소수의 로그를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"8"'},
+  {id:"xlsx.695",name:"IMPOWER",description:"복소수를 실수 지수로 거듭제곱합니다.",arity:"complex",required:2,max:2,help:"복소수, 실수 지수",example:'"1+i", 2'},
+  {id:"xlsx.696",name:"IMSQRT",description:"복소수의 제곱근 중 주값을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"3+4i"'},
+  {id:"xlsx.697",name:"IMSIN",description:"복소수의 사인을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"i"'},
+  {id:"xlsx.698",name:"IMCOS",description:"복소수의 코사인을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"i"'},
+  {id:"xlsx.699",name:"IMTAN",description:"복소수의 탄젠트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
+  {id:"xlsx.700",name:"IMSINH",description:"복소수의 쌍곡사인을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+j"'},
+] as const;
+
 export const complexFunctions=[
   {id:"xlsx.681",name:"COMPLEX",description:"실수부와 허수부로 복소수 문자열을 만듭니다.",arity:"complex",required:2,max:3,help:"실수부, 허수부, [허수 단위]",example:'3, 4, "j"'},
   {id:"xlsx.682",name:"IMABS",description:"복소수의 절댓값을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"3+4i"'},
@@ -367,7 +380,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -1681,7 +1694,27 @@ function unitFormula(args:string[],direct:string) {
     `IFERROR(${lookup},NA())))`);
 }
 
-function complexFormula(name:typeof complexFunctions[number]["name"],args:string[]) {
+// Excel 16.0.20729 has different overflow cutoffs for the exponential,
+// circular and hyperbolic functions. Keep ordinary literals in native form.
+function transformBoundary(name:string,value:string,native:string) {
+  const z=`LET(_input,${value},_re,IMREAL(_input),_im,IMAGINARY(_input),`;
+  if (name==="IMSIN"||name==="IMCOS")
+    return z+`IF(OR(_im>709.7,_im<-708.396418532264),SQRT(-1),${name}(_input)))`;
+  if (name==="IMSINH")
+    return z+'IF(OR(AND(_im=0,ABS(_re)>709.782712893384),'+
+      'AND(OR(_re>709,_re<-708),OR(SIN(_im)<0,COS(_im)<0))),SQRT(-1),IMSINH(_input)))';
+  if (name!=="IMEXP") return native;
+  // At the upper limit Excel caps the magnitude before projecting onto
+  // each axis. At the lower limit it drops subnormal components separately.
+  const unit='IF(RIGHT(_input,1)="j","j","i")';
+  const projected=(scale:string)=>`COMPLEX(${scale}*COS(_im),${scale}*SIN(_im),${unit})`;
+  const normal=(component:string)=>`IF(ABS(${component})<2.2250738585072E-307/10,0,${component})`;
+  return z+'IF(_re>709.7,IF(_im=0,SQRT(-1),'+projected("1.79769313486231E+307*10")+'),'+
+    'IF(_re<-708.396418532264,"0",IF(_re<-700,LET(_x,EXP(_re)*COS(_im),_y,EXP(_re)*SIN(_im),'+
+    `COMPLEX(${normal("_x")},${normal("_y")},${unit})),IMEXP(_input)))))`;
+}
+
+function complexFormula(name:typeof complexFunctions[number]["name"]|typeof transformFunctions[number]["name"],args:string[]) {
   const call=(values:string[])=>name+"("+values.join(",")+")";
   if (name==="COMPLEX") return call(args);
 
@@ -1693,7 +1726,8 @@ function complexFormula(name:typeof complexFunctions[number]["name"],args:string
     return '"'+text.replace(/ *([+-]) */g,"$1").replace(/ ([ij])$/,"$1")+'"';
   };
   let needsClean=false;
-  const values=args.map(arg=>{
+  const values=args.map((arg,index)=>{
+    if (name==="IMPOWER"&&index===1) return arg;
     if (arg.startsWith('"')) return literal(arg);
     if (numericLiteral(arg)||arg==="TRUE"||arg==="FALSE") return arg;
     needsClean=true;
@@ -1709,7 +1743,9 @@ function complexFormula(name:typeof complexFunctions[number]["name"],args:string
         `IF(OR(_units="ij",_units="ji"),SQRT(-1),${name}(_lhs,_rhs)))`;
     } else if (mixed(a,b)||mixed(b,a)) result="IFERROR("+result+",SQRT(-1))";
   }
-  if (!needsClean) return result;
+  const boundary=needsClean||/[Ee]|\d{3}/.test(values[0])
+    ?transformBoundary(name,values[0],result):result;
+  if (!needsClean&&boundary===result) return result;
   // Coerce a genuinely blank cell to zero even for IMPRODUCT. A formula
   // returning empty text instead produces #NUM!. Keep all references live.
   const clean='LAMBDA(_z,IF(ISTEXT(_z),LET(_t,TRIM(_z),'+
@@ -1718,7 +1754,8 @@ function complexFormula(name:typeof complexFunctions[number]["name"],args:string
     'IF(ISBLANK(_z),0,_z)))';
   // Excel 16.0.20729 handles references natively but lacks MAP. Only use
   // the adapter when MAP is supported, keeping the original Excel call live.
-  return `IF(IFERROR(MAP(1,LAMBDA(x,x)),0),LET(_clean,${clean},${result}),${call(args)})`;
+  const adapted=needsClean?`LET(_clean,${clean},${boundary})`:boundary;
+  return `IF(IFERROR(MAP(1,LAMBDA(x,x)),0),${adapted},${call(args)})`;
 }
 
 function bitwiseFormula(name:typeof bitwiseFunctions[number]["name"],args:string[]) {
