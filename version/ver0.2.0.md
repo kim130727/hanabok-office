@@ -2,6 +2,11 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-30 · GitHub Actions 간소화 (`hanabok-os` 전환 반영)
+
+- `hanabok-os`의 소스 동기화(`npm run sync:office`) 구조 전환에 따라 구 `.tgz` 자동 출시·`saenuree3` 알림용 `.github/workflows/release.yml`과 `scripts/automation/`을 제거했다.
+- `.github/workflows/ci.yml`을 순수 `hanabok-office` 품질 검증(`typecheck`, `test`, `verify:gate`, `build`, `build:demo`, `build:desktop`) 전용으로 간소화했다.
+
 ## 2026-12-30 · v0.2.0 릴리스 준비 및 `postech` 통합
 
 ### 주요 변경
