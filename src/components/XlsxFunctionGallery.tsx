@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -12,7 +12,8 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
   {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions},
   {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions},{title:"금융 상환",items:repaymentFunctions},
-  {title:"할인·감가상각",items:discountFunctions},{title:"채권 가격",items:bondFunctions},{title:"채권 이표",items:couponFunctions},{title:"고급 금융",items:advancedFunctions}];
+  {title:"할인·감가상각",items:discountFunctions},{title:"채권 가격",items:bondFunctions},{title:"채권 이표",items:couponFunctions},{title:"고급 금융",items:advancedFunctions},
+  {title:"단위·진법",items:engineeringFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -139,6 +140,17 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "SLOPE": case "INTERCEPT": inputHint="y값을 먼저, x값을 나중에 입력하세요. 서로 다른 x값이 두 개 이상 필요합니다."; break;
       case "STEYX": inputHint="y값을 먼저 입력하세요. 숫자 쌍이 세 개 이상 필요합니다."; break;
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
+    }
+  }
+  if (entry.arity==="engineering") {
+    if (entry.name==="CONVERT")
+      inputHint='단위는 "km", "m"처럼 큰따옴표로 묶거나 셀로 지정하세요. 대소문자를 구분합니다.';
+    else {
+      const source=entry.name.startsWith("HEX")?'16진수는 "FF"처럼 큰따옴표로 묶으세요.':
+        entry.name.startsWith("BIN")?'2진수는 0과 1로 최대 10자리까지 입력하세요.':
+        entry.name==="DEC2BIN"?"범위는 -512~511입니다.":
+        entry.name==="DEC2OCT"?"범위는 -536870912~536870911입니다.":"범위는 -549755813888~549755813887입니다.";
+      inputHint=source+(entry.max===2?" 자릿수는 1~10이며 음수 결과는 10자리입니다.":" 10자리의 최상위 비트는 부호를 나타냅니다.");
     }
   }
   if (entry.arity==="advanced") {

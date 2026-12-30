@@ -1409,3 +1409,60 @@ test("XLSX-651~660 고급 금융과 단기 국채, 감가상각액 저장 및 �
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-661~670 단위 변환과 진법 문자열의 앞자리 0 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("단위·진법").press("Enter");
+  await expect(button("CONVERT")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("대소문자를 구분");
+  await args.fill("D2,\"km\",\"m\"");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("BIN2DEC").press("ArrowLeft");
+  await expect(button("CONVERT")).toBeFocused();
+  await args.fill('2.5, km, "m"');
+  await expect(insert).toBeDisabled();
+  await args.fill('2.5, "m", "cm"');
+  const expected='CONVERT(2.5,"m","cm")';
+  await expect(pane).toContainText("="+expected);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-engineering";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"="+expected});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 250.00");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","DEC2HEX","255, 4"],["D4","HEX2DEC",'"FFFFFFFFFF"'],["D5","BIN2OCT",'"101010", 4'],["D6","CONVERT",'1, "kWh", "J"']]) {
+    await open(address);
+    await button("단위·진법").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBe(250);
+  expect(sheet.getCell("D3").result).toBe("00FF");
+  expect(sheet.getCell("D4").result).toBe(-1);
+  expect(sheet.getCell("D5").result).toBe("0052");
+  expect(sheet.getCell("D6").result).toBe(3600000);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

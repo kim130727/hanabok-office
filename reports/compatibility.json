@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1038,
-  "implementationRate": 60.7,
+  "contractCount": 1048,
+  "implementationRate": 61,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1820,
-    "roundtripTested": 1180,
+    "implemented": 1830,
+    "roundtripTested": 1190,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 650,
+    "native": 660,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1090,
+    "unknown": 1080,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1180,
+    "roundtrip-tested": 1190,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1090,
+    "proposed": 1080,
     "specified": 10
   },
   "contracts": [
@@ -8343,6 +8343,86 @@
     {
       "id": "XLSX-660",
       "title": "IRR 복수 근",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-661",
+      "title": "CONVERT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-662",
+      "title": "BIN2DEC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-663",
+      "title": "BIN2HEX",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-664",
+      "title": "BIN2OCT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-665",
+      "title": "DEC2BIN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-666",
+      "title": "DEC2HEX",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-667",
+      "title": "DEC2OCT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-668",
+      "title": "HEX2BIN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-669",
+      "title": "HEX2DEC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-670",
+      "title": "HEX2OCT",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

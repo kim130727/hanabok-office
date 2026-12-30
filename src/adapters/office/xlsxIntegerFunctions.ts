@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const engineeringFunctions=[
+  {id:"xlsx.661",name:"CONVERT",description:"서로 호환되는 단위 사이에서 값을 변환합니다.",arity:"engineering",required:3,max:3,help:"값, 원래 단위, 변환할 단위",example:'2.5, "km", "m"'},
+  {id:"xlsx.662",name:"BIN2DEC",description:"2진수를 10진수 숫자로 변환합니다.",arity:"engineering",required:1,max:1,help:"2진수",example:'"1100100"'},
+  {id:"xlsx.663",name:"BIN2HEX",description:"2진수를 16진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"2진수, [자릿수]",example:'"11111", 4'},
+  {id:"xlsx.664",name:"BIN2OCT",description:"2진수를 8진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"2진수, [자릿수]",example:'"101010", 4'},
+  {id:"xlsx.665",name:"DEC2BIN",description:"10진수를 2진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"10진수, [자릿수]",example:'10, 8'},
+  {id:"xlsx.666",name:"DEC2HEX",description:"10진수를 16진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"10진수, [자릿수]",example:'255, 4'},
+  {id:"xlsx.667",name:"DEC2OCT",description:"10진수를 8진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"10진수, [자릿수]",example:'64, 4'},
+  {id:"xlsx.668",name:"HEX2BIN",description:"16진수를 2진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"16진수, [자릿수]",example:'"2A", 8'},
+  {id:"xlsx.669",name:"HEX2DEC",description:"16진수를 10진수 숫자로 변환합니다.",arity:"engineering",required:1,max:1,help:"16진수",example:'"FF"'},
+  {id:"xlsx.670",name:"HEX2OCT",description:"16진수를 8진수 문자열로 변환합니다.",arity:"engineering",required:1,max:2,help:"16진수, [자릿수]",example:'"FF", 4'},
+] as const;
+
 export const advancedFunctions=[
   {id:"xlsx.651",name:"TBILLPRICE",description:"단기 국채의 액면 100당 가격을 구합니다.",arity:"advanced",required:3,max:3,dates:2,rates:[2],help:"결제일, 만기일, 할인율",example:'"2024-04-01", "2025-01-01", 5%'},
   {id:"xlsx.652",name:"TBILLYIELD",description:"단기 국채의 연 수익률을 구합니다.",arity:"advanced",required:3,max:3,dates:2,rates:[],help:"결제일, 만기일, 가격",example:'"2024-04-01", "2025-01-01", 98'},
@@ -328,7 +341,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -339,6 +352,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  engineering:"단위·진법 변환 인수",
   advanced:"고급 금융 인수",
   coupon:"채권 이표 인수",
   bond:"채권 가격 인수",
@@ -1316,7 +1330,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
   const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
-  const [min,max]=entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
+  const [min,max]=entry.arity==="engineering"?[entry.required,entry.max]:
+    entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
     arity==="percentRank"||arity==="rankAvg"?[2,3]:arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
@@ -1533,8 +1548,106 @@ function hypergeometricFormula(args:string[],direct:string) {
   return "IF(IFERROR("+edge+",FALSE),"+result+","+direct+")";
 }
 
+// Excel unit codes are case-sensitive. Scales use the first unit in each
+// group. The third field is the exponent applied to an allowed SI prefix.
+type UnitRow=readonly [symbols:string,scale:number,power?:number,offset?:number];
+const unitGroups:UnitRow[][]=[
+  [["g",1,1],["sg",14593.9029372064],["lbm",453.59237],["u",1.660538782e-24,1],["ozm",28.349523125],
+   ["grain",0.06479891],["cwt shweight",45359.237],["uk_cwt lcwt hweight",50802.34544],
+   ["stone",6350.29318],["ton",907184.74],["uk_ton LTON brton",1016046.9088]],
+  [["m",1,1],["mi",1609.344],["Nmi",1852],["in",0.0254],["ft",0.3048],["yd",0.9144],
+   ["ang",1e-10,1],["ell",1.143],["ly",9.4607304725808e15,1],["parsec pc",3.08567758128155e16,1],
+   ["Picapt Pica",0.0254/72],["pica",0.0254/6],["survey_mi",1609.34721869444]],
+  [["sec s",1,1],["mn min",60],["hr",3600],["day d",86400],["yr",31557600]],
+  [["Pa p",1,1],["atm at",101325,1],["mmHg",133.322,1],["psi",6894.75729316836],["Torr",101325/760]],
+  [["N",1,1],["dyn dy",1e-5,1],["lbf",4.4482216152605]],
+  [["J",1,1],["e",1e-7,1],["c",4.184,1],["cal",4.1868,1],["eV ev",1.602176487e-19,1],
+   ["Wh wh",3600,1],["BTU btu",1055.05585262],["flb",1.3558179483314],["HPh hh",2684519.53769617]],
+  [["W w",1,1],["HP h",745.69987158227],["PS",735.49875]],
+  [["T",1,1],["ga",0.0001,1]],
+  [["C cel",1],["F fah",5/9,0,-32*5/9],["K kel",1,1,-273.15],["Rank",5/9,0,-273.15],["Reau",1.25]],
+  [["l L lt",1,1],["tsp",0.00492892159375],["tspm",0.005],["tbs",0.01478676478125],
+   ["oz",0.0295735295625],["cup",0.2365882365],["pt us_pt",0.473176473],["uk_pt",0.56826125],
+   ["qt",0.946352946],["uk_qt",1.1365225],["gal",3.785411784],["uk_gal",4.54609],
+   ["ang3 ang^3",1e-27,3],["barrel",158.987294928],["bushel",35.23907016688],["ft3 ft^3",28.316846592],
+   ["in3 in^3",0.016387064],["ly3 ly^3",8.46786664623715e50,3],["m3 m^3",1000,3],
+   ["mi3 mi^3",4168181825440.58],["yd3 yd^3",764.554857984],["Nmi3 Nmi^3",6352182208000],
+   ["Picapt3 Picapt^3 Pica3 Pica^3",4.39039566186557e-8],["GRT regton",2831.6846592],["MTON",1132.67386368]],
+  [["m2 m^2",1,2],["ang2 ang^2",1e-20,2],["ar",100,1],["ft2 ft^2",0.09290304],["ha",10000],
+   ["in2 in^2",0.00064516],["ly2 ly^2",8.95054210748189e31,2],["Morgen",2500],["mi2 mi^2",2589988.110336],
+   ["Nmi2 Nmi^2",3429904],["Picapt2 Pica2 Pica^2 Picapt^2",1.24452160493827e-7],
+   ["yd2 yd^2",0.83612736],["uk_acre",4046.8564224],["us_acre",4046.87260987425]],
+  [["bit",1,1],["byte",8,1]],
+  [["m/s m/sec",1,1],["m/h m/hr",1/3600,1],["mph",0.44704,1],["kn",1852/3600],["admkn",0.514773333333333]],
+];
+const units=unitGroups.flatMap((rows,group)=>rows.flatMap(([symbols,scale,power=0,offset=0])=>
+  symbols.split(" ").map(symbol=>({symbol,scale,power,offset,group}))));
+const metricCodes="YZEPTGMkhedcmunpfazy";
+const metricPowers=[24,21,18,15,12,9,6,3,2,1,-1,-2,-3,-6,-9,-12,-15,-18,-21,-24];
+const binaryCodes="kMGTPEZY";
+
+// Bind names and coefficients inside the saved formula when either unit
+// comes from a cell. FIND is case-sensitive, unlike MATCH and VLOOKUP.
+const unitNumber=(n:number)=>String(Number(n.toPrecision(15))).toUpperCase();
+const unitKeys=("|"+units.map(u=>u.symbol).join("|")+"|").match(/.{1,240}/g)!.map(s=>'"'+s+'"').join("&");
+const unitTable="{"+units.map(u=>[u.group,u.scale,u.power,u.offset].map(unitNumber).join(",")).join(";")+"}";
+
+function unitLookup(side:string,token:string) {
+  const key=`_${side}`,prefix=key+"prefix",row=key+"row",power=key+"power";
+  return `${key},${token},`+
+    `${prefix},IF(ISNUMBER(FIND("|"&${key}&"|",_keys)),"",`+
+    `IF(OR(EXACT(LEFT(${key},2),"da"),EXACT(MID(${key},2,1),"i")),LEFT(${key},2),LEFT(${key},1))),`+
+    `${row},LET(_word,MID(${key},LEN(${prefix})+1,255),_head,LEFT(_keys,FIND("|"&_word&"|",_keys)),`+
+    `IF(ISNUMBER(FIND("|",${key})),NA(),LEN(_head)-LEN(SUBSTITUTE(_head,"|","")))),`+
+    `${power},INDEX(_table,${row},3),${key}group,INDEX(_table,${row},1),`+
+    `${key}offset,INDEX(_table,${row},4),${key}scale,INDEX(_table,${row},2)*`+
+    `IF(${prefix}="",1,IF(${power}=0,NA(),IF(EXACT(${prefix},"da"),10,`+
+    `IF(LEN(${prefix})=1,10^INDEX(_powers,1,FIND(${prefix},"${metricCodes}")),`+
+    `IF(OR(EXACT(RIGHT(${key},3),"bit"),EXACT(RIGHT(${key},4),"byte")),`+
+    `1024^FIND(LEFT(${prefix},1),"${binaryCodes}"),NA()))))^${power}),`;
+}
+
+function unitLiteral(code:string) {
+  const exact=units.find(u=>u.symbol===code);
+  if (exact) return exact;
+  const binary=/^[kMGTPEZY]i(bit|byte)$/.test(code);
+  const deca=code.startsWith("da");
+  const base=units.find(u=>u.symbol===code.slice(binary||deca?2:1));
+  const exponent=metricPowers[metricCodes.indexOf(code[0])];
+  if (!base?.power||!binary&&!deca&&exponent===undefined) return;
+  const multiplier=binary?1024**(binaryCodes.indexOf(code[0])+1):deca?10:10**exponent;
+  return {...base,scale:base.scale*multiplier**base.power};
+}
+
+function unitFormula(args:string[],direct:string) {
+  const [value,from,to]=args;
+  const badType=args.filter(a=>!a.startsWith('"')&&!numericLiteral(a)).map(a=>"ISLOGICAL("+a+")");
+  const guard=(formula:string)=>badType.length?`IF(OR(${badType.join(",")}),VALUE("CONVERT"),${formula})`:formula;
+  if (from.startsWith('"')&&to.startsWith('"')) {
+    const a=unitLiteral(literal(from)),b=unitLiteral(literal(to));
+    if (!a||!b||a.group!==b.group) return guard(`LET(_native,${direct},IF(ISERROR(_native),_native,NA()))`);
+    // Keep native formulas compact for the common units supported by the engine.
+    const native=/^"(?:[kcmu]?m|[km]?g|in|ft|yd|mi|Nmi|sec|s|hr|mn|min|day|yr|C|F|K|cel|fah|kel|[m]?[lL])"$/;
+    if (native.test(from)&&native.test(to)) return guard(direct);
+    const converted=`(${value}*${unitNumber(a.scale)}+(${unitNumber(a.offset-b.offset)}))/${unitNumber(b.scale)}`;
+    // The engine conflates pica and Pica and rounds the slug coefficient.
+    const override=[a,b].some(u=>u.symbol==="pica"||u.symbol==="sg");
+    return guard(override?`LET(_native,${direct},IF(AND(ISERROR(_native),NOT(ISNA(_native))),_native,${converted}))`
+      :`IFNA(${direct},${converted})`);
+  }
+  // Preserve native temperature conversions, including exact zeros at
+  // freezing points, when neither scale needs a compatibility fallback.
+  const lookup=`LET(_keys,${unitKeys},_table,${unitTable},_powers,{${metricPowers.join(",")}},`+
+    unitLookup("src",from)+unitLookup("dst",to)+
+    `IF(_srcgroup<>_dstgroup,NA(),IF(AND(ISNUMBER(_native),OR(_srcoffset<>0,_dstoffset<>0)),`+
+    `_native,(${value}*_srcscale+_srcoffset-_dstoffset)/_dstscale)))`;
+  return guard(`LET(_native,${direct},IF(AND(ISERROR(_native),NOT(ISNA(_native))),_native,`+
+    `IFERROR(${lookup},NA())))`);
+}
+
 function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
+  if (name==="CONVERT") return unitFormula(args,direct);
   const [n,k]=args;
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native

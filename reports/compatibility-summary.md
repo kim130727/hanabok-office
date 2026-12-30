@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1038건
-- **기능 구현률 (참고 지표)**: 60.7% (1820 / 3000)
+- **상세 계약(Contract) 작성 수**: 1048건
+- **기능 구현률 (참고 지표)**: 61% (1830 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1090 | 36.3% |
-| `native` | 650 | 21.7% |
+| `unknown` | 1080 | 36.0% |
+| `native` | 660 | 22.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1180 | 39.3% |
-| `proposed` | 1090 | 36.3% |
+| `roundtrip-tested` | 1190 | 39.7% |
+| `proposed` | 1080 | 36.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1080,3 +1080,13 @@
 | `XLSX-658` | AMORLINC | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-659` | DISC 음수 수익률 | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-660` | IRR 복수 근 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-661` | CONVERT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-662` | BIN2DEC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-663` | BIN2HEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-664` | BIN2OCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-665` | DEC2BIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-666` | DEC2HEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-667` | DEC2OCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-668` | HEX2BIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-669` | HEX2DEC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-670` | HEX2OCT | P2 | `native` | `roundtrip-tested` | No |
