@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1078,
-  "implementationRate": 62,
+  "contractCount": 1088,
+  "implementationRate": 62.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1860,
-    "roundtripTested": 1220,
+    "implemented": 1870,
+    "roundtripTested": 1230,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 690,
+    "native": 700,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1050,
+    "unknown": 1040,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1220,
+    "roundtrip-tested": 1230,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1050,
+    "proposed": 1040,
     "specified": 10
   },
   "contracts": [
@@ -8663,6 +8663,86 @@
     {
       "id": "XLSX-700",
       "title": "IMSINH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-701",
+      "title": "IMCOSH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-702",
+      "title": "IMCOT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-703",
+      "title": "IMSEC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-704",
+      "title": "IMCSC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-705",
+      "title": "IMSECH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-706",
+      "title": "IMCSCH",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-707",
+      "title": "BESSELI",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-708",
+      "title": "BESSELJ",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-709",
+      "title": "BESSELK",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-710",
+      "title": "BESSELY",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

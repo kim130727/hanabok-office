@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -14,7 +14,8 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"검정·t분포",items:inferenceFunctions},{title:"상관·회귀",items:regressionFunctions},{title:"예측·시계열",items:forecastFunctions},{title:"금융 상환",items:repaymentFunctions},
   {title:"할인·감가상각",items:discountFunctions},{title:"채권 가격",items:bondFunctions},{title:"채권 이표",items:couponFunctions},{title:"고급 금융",items:advancedFunctions},
   {title:"단위·진법",items:engineeringFunctions},{title:"비트 연산",items:bitwiseFunctions},
-  {title:"복소수",items:complexFunctions},{title:"복소수 변환",items:transformFunctions}];
+  {title:"복소수",items:complexFunctions},{title:"복소수 변환",items:transformFunctions},
+  {title:"복소수·베셀",items:specialFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -142,6 +143,10 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "STEYX": inputHint="y값을 먼저 입력하세요. 숫자 쌍이 세 개 이상 필요합니다."; break;
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
     }
+  }
+  if (entry.arity==="bessel") {
+    const positive=entry.name==="BESSELK"||entry.name==="BESSELY";
+    inputHint=(positive?"x는 양수입니다. ":"x는 실수입니다. ")+"차수는 0 이상의 정수로 입력하세요. 소수 부분은 버립니다.";
   }
   if (entry.arity==="complex") {
     if (entry.name==="COMPLEX") inputHint='허수 단위는 소문자 "i" 또는 "j"입니다. 생략하면 i를 사용합니다.';

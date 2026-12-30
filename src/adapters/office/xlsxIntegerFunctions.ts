@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const specialFunctions=[
+  {id:"xlsx.701",name:"IMCOSH",description:"복소수의 쌍곡코사인을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
+  {id:"xlsx.702",name:"IMCOT",description:"복소수의 코탄젠트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"i"'},
+  {id:"xlsx.703",name:"IMSEC",description:"복소수의 시컨트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+j"'},
+  {id:"xlsx.704",name:"IMCSC",description:"복소수의 코시컨트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"i"'},
+  {id:"xlsx.705",name:"IMSECH",description:"복소수의 쌍곡시컨트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
+  {id:"xlsx.706",name:"IMCSCH",description:"복소수의 쌍곡코시컨트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+j"'},
+  {id:"xlsx.707",name:"BESSELI",description:"지정한 차수의 제1종 변형 베셀 함수 값을 구합니다.",arity:"bessel",required:2,max:2,help:"실수 x, 차수 n",example:'1.5, 1'},
+  {id:"xlsx.708",name:"BESSELJ",description:"지정한 차수의 제1종 베셀 함수 값을 구합니다.",arity:"bessel",required:2,max:2,help:"실수 x, 차수 n",example:'2, 1'},
+  {id:"xlsx.709",name:"BESSELK",description:"지정한 차수의 제2종 변형 베셀 함수 값을 구합니다.",arity:"bessel",required:2,max:2,help:"실수 x, 차수 n",example:'1.5, 1'},
+  {id:"xlsx.710",name:"BESSELY",description:"지정한 차수의 제2종 베셀 함수 값을 구합니다.",arity:"bessel",required:2,max:2,help:"실수 x, 차수 n",example:'2, 1'},
+] as const;
+
 export const transformFunctions=[
   {id:"xlsx.691",name:"IMEXP",description:"복소수를 지수로 하는 자연상수 e의 거듭제곱을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
   {id:"xlsx.692",name:"IMLN",description:"복소수의 자연로그를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
@@ -380,7 +393,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -391,6 +404,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  bessel:"베셀 함수 인수",
   complex:"복소수 함수 인수",
   bitwise:"8진수·비트 연산 인수",
   engineering:"단위·진법 변환 인수",
@@ -1371,7 +1385,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
   const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
-  const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"||entry.arity==="complex"?[entry.required,entry.max]:
+  const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"||entry.arity==="complex"||entry.arity==="bessel"?[entry.required,entry.max]:
     entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
@@ -1436,7 +1450,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   if (arity==="language"||arity==="regexTest"||arity==="regexReplace"||arity==="regexExtract")
     return patternPlan(entry.name,args,address,sourceText);
   if (arity==="split") return splitPlan(args,address,sourceText);
-  const formula=entry.arity==="complex"?complexFormula(entry.name,args):
+  const formula=entry.name==="BESSELI"?besselIFormula(args):
+    entry.arity==="complex"?complexFormula(entry.name,args):
     entry.arity==="bitwise"?bitwiseFormula(entry.name,args):
     entry.name==="PHONETIC"&&phonetics?.size
     ?phoneticFormula(args[0],phonetics):compatibleFormula(entry.name,args);
@@ -1694,15 +1709,66 @@ function unitFormula(args:string[],direct:string) {
     `IFERROR(${lookup},NA())))`);
 }
 
+// For large x, Excel's finite downward recurrence can differ substantially
+// from the engine's I_n(x). Compute successive I_k / I_(k-1) ratios so
+// that the intermediate Bessel values never have to be multiplied together.
+function besselIFormula(args:string[]) {
+  const [x,n]=args;
+  const direct=`BESSELI(${x},${n})`;
+  const order=numericLiteral(n)?Math.trunc(Number(n)):null;
+  if ((numericLiteral(x)&&Math.abs(Number(x))<20)||(order!==null&&(order<2||order>12))) return direct;
+  const depth=(k:number)=>2*(k+Math.floor(Math.sqrt(40*k)));
+  const max=order??12;
+  const ratios:string[]=[];
+  const factors:string[]=[];
+  // Bound the generated LET variables even for a live order cell.
+  for (let k=depth(max);k>=1;k--) {
+    const next=k===depth(max)?"0":"_r"+(k+1);
+    const step=`_x/(${2*k}+_x*${next})`;
+    ratios.push(`_r${k},`+(order===null&&k>depth(2)?`IF(_m<${k},0,${step})`:step));
+    if (k<=max) factors.push(order===null&&k>2?`IF(_n>=${k},_r${k},1)`:"_r"+k);
+  }
+  const series=`LET(_m,2*(_n+INT(SQRT(40*_n))),${ratios.join(",")},BESSELI(_x,0)*${factors.join("*")})`;
+  return `LET(_native,${direct},IF(ISERROR(_native),_native,LET(_x,${x}+0,_n,TRUNC(${n}+0),`+
+    `IF(AND(ABS(_x)>=20,_n>=2,_n<=12),${series},_native))))`;
+}
+
+// The reference build loses subnormal components separately. Recreate
+// the zero and error cases without replacing live references with constants.
+function reciprocalBoundary(name:string,z:string) {
+  const unit='IF(RIGHT(_input,1)="j","j","i")';
+  const hyperbolic=name==="IMSECH"||name==="IMCSCH";
+  const axis=hyperbolic?"_re":"_im";
+  const clean=(part:string)=>`IF(ABS(${part})<2.2250738585072E-307/10,0,${part})`;
+  const value=`${name}(_input)`;
+  // Excel changes sign for non-real csch once twice the real part
+  // passes the exponential limit. Preserve its result on both sides.
+  const flip=name==="IMCSCH"?"AND(_im<>0,ABS(_re)>354.5)":"FALSE";
+  const small=`LET(_sign,IF(${flip},-1,1),_v,${value},_x,IMREAL(_v),_y,IMAGINARY(_v),COMPLEX(_sign*${clean("_x")},_sign*${clean("_y")},${unit}))`;
+  let regular=name==="IMCSCH"?`IF(${flip},IMPRODUCT(-1,${value}),${value})`:value;
+  if (name==="IMCSC"||name==="IMCOT") {
+    // Close to the imaginary origin the denominator may round to zero.
+    const cot=name==="IMCOT";
+    const denominator=cot?"(COSH(2*_im)+1)-2":"COSH(2*_im)-1";
+    const numerator=cot?"-SINH(2*_im)":"-2*SINH(_im)";
+    regular=`IF(AND(_re=0,ABS(_im)<0.01),LET(_d,${denominator},IF(_d=0,SQRT(-1),`+
+      `COMPLEX(0,${numerator}/_d,${unit}))),${value})`;
+  }
+  if (name==="IMCOT") return z+regular+")";
+  const zero=hyperbolic?'OR(ABS(_re)>710,AND(_re<-708,OR(SIN(_im)<0,COS(_im)<0)))':'ABS(_im)>710';
+  return z+`IF(${zero},"0",IF(ABS(${axis})>707,${small},${regular})))`;
+}
+
 // Excel 16.0.20729 has different overflow cutoffs for the exponential,
 // circular and hyperbolic functions. Keep ordinary literals in native form.
 function transformBoundary(name:string,value:string,native:string) {
   const z=`LET(_input,${value},_re,IMREAL(_input),_im,IMAGINARY(_input),`;
   if (name==="IMSIN"||name==="IMCOS")
     return z+`IF(OR(_im>709.7,_im<-708.396418532264),SQRT(-1),${name}(_input)))`;
-  if (name==="IMSINH")
+  if (["IMCOT","IMSEC","IMCSC","IMSECH","IMCSCH"].includes(name)) return reciprocalBoundary(name,z);
+  if (name==="IMSINH"||name==="IMCOSH")
     return z+'IF(OR(AND(_im=0,ABS(_re)>709.782712893384),'+
-      'AND(OR(_re>709,_re<-708),OR(SIN(_im)<0,COS(_im)<0))),SQRT(-1),IMSINH(_input)))';
+      'AND(OR(_re>709,_re<-708),OR(SIN(_im)<0,COS(_im)<0))),SQRT(-1),'+name+'(_input)))';
   if (name!=="IMEXP") return native;
   // At the upper limit Excel caps the magnitude before projecting onto
   // each axis. At the lower limit it drops subnormal components separately.
@@ -1714,7 +1780,7 @@ function transformBoundary(name:string,value:string,native:string) {
     `COMPLEX(${normal("_x")},${normal("_y")},${unit})),IMEXP(_input)))))`;
 }
 
-function complexFormula(name:typeof complexFunctions[number]["name"]|typeof transformFunctions[number]["name"],args:string[]) {
+function complexFormula(name:Extract<Entry,{arity:"complex"}>["name"],args:string[]) {
   const call=(values:string[])=>name+"("+values.join(",")+")";
   if (name==="COMPLEX") return call(args);
 

@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 690,
+      "native": 700,
       "adapter": 1180,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1050,
+      "unknown": 1040,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1220,
+      "roundtrip-tested": 1230,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1050,
+      "proposed": 1040,
       "specified": 10
     }
   },
@@ -6803,19 +6803,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "복소수 특수 함수 6종과 베셀 함수 4종. 허수 단위, 차수 절삭, 정의역 오류 및 수치 근사 차이를 한국어 Excel과 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
