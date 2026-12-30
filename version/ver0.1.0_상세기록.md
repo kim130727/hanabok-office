@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-521~530 정보 검사 함수)
+
+- **개발** — 수식 탭의 [정보 검사](../docs/하나복오피스_XLSX_정보_검사_함수.md)에 CELL, INFO, ERROR.TYPE, ISFORMULA, ISREF, ISEVEN, ISODD, ISNONTEXT, ISLOGICAL, ISNUMBER를 연결했다. 참조와 문자열을 구분하고 외부 통합 문서와 직접 순환 참조를 차단한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 131개 예제의 원식과 입력 수식을 계산하고 Rust·WASM 저장 전후 결과와 대조했다. INFO 계산 모드는 자동과 Automatic을 각각 검증했다. ISEVEN과 ISODD는 논리값일 때 #VALUE!가 되도록 보정했다. 오류 코드 1~7과 원본을 숫자, 논리값, 오류, 빈 셀로 변경한 뒤 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 402건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 908건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,690/3,000개(56.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 30건 통과. 키보드와 360px 폭, 금지된 참조와 정보 종류 거부, 오류 코드와 논리값, 표시 형식 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-information.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-information-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-information.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-information-narrow.png)
+- **제한과 미확인** — CELL의 width, filename 및 참조 생략은 지원하지 않는다. INFO는 recalc, numfile, origin만 받는다. ISFORMULA는 셀 한 개를 받는다. 사용자 지정 서식 전체와 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-531~540 기술 통계 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-511~520 고급 람다 배열)
 
 - **개발** — 수식 탭의 [람다](../docs/하나복오피스_XLSX_고급_람다_배열.md)에 HSTACK, MAP, REDUCE, SCAN, BYROW, BYCOL, MAKEARRAY, ISOMITTED, LAMBDA 재귀와 LET 이름 가림을 연결했다. 입력 차원과 매개변수의 개수·중복, 본문의 연산자와 허용 함수를 검사한다. 결과가 기존 내용 또는 원본과 겹치면 입력을 중단한다. 첫 셀은 확인 후 바꿀 수 있다.

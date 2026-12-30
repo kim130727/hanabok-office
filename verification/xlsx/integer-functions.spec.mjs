@@ -627,3 +627,50 @@ test("XLSX-511~520 람다 매개변수와 범위, 누적 계산 및 재열기",a
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-521~530 정보 검사, 오류 코드와 참조 결과 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("정보 검사").press("Enter");
+  await expect(button("CELL")).toHaveAttribute("aria-pressed","true");
+  await args.fill('"address", A2:D2');
+  await expect(pane.getByRole("alert")).toContainText("참조 범위");
+  await expect(insert).toBeDisabled();
+  await button("INFO").click();
+  await args.fill('"directory"');
+  await expect(insert).toBeDisabled();
+  await button("CELL").press("ArrowDown");
+  await expect(button("ERROR.TYPE")).toBeFocused();
+  await expect(pane).toContainText("=ERROR.TYPE(#DIV/0!)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-information";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 2.00");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,value] of [["D3","ISFORMULA","D2"],["D4","ISNUMBER","#N/A"]]) {
+    await open(address);
+    await button("정보 검사").click();
+    await button(name).click();
+    await args.fill(value);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(["D2","D3","D4"].map(a=>sheet.getCell(a).result)).toEqual([2,true,false]);
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  await load(bytes);
+  await open("D4");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =ISNUMBER(#N/A)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 898,
-  "implementationRate": 56,
+  "contractCount": 908,
+  "implementationRate": 56.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1680,
-    "roundtripTested": 1040,
+    "implemented": 1690,
+    "roundtripTested": 1050,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 520,
+    "native": 530,
     "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1230,
+    "unknown": 1220,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1040,
+    "roundtrip-tested": 1050,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1230,
+    "proposed": 1220,
     "specified": 10
   },
   "contracts": [
@@ -7225,6 +7225,86 @@
       "title": "LET 이름 가림",
       "priority": "P2",
       "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-521",
+      "title": "CELL",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-522",
+      "title": "INFO",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-523",
+      "title": "ERROR.TYPE",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-524",
+      "title": "ISFORMULA",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-525",
+      "title": "ISREF",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-526",
+      "title": "ISEVEN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-527",
+      "title": "ISODD",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-528",
+      "title": "ISNONTEXT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-529",
+      "title": "ISLOGICAL 참조",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-530",
+      "title": "ISNUMBER 오류 입력",
+      "priority": "P1",
+      "capability": "native",
       "status": "roundtrip-tested",
       "verified": false
     }

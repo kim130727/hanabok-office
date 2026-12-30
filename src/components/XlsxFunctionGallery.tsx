@@ -2,12 +2,13 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
-  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions}];
+  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
+  {title:"정보 검사",items:informationFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -56,6 +57,15 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.arity==="omitted") inputHint='두 번째 자리를 비우면 TRUE입니다. 0, "" 또는 빈 셀 주소는 FALSE입니다.';
     if (entry.arity==="recursion") inputHint="0~32 정수 · *는 팩토리얼, +는 1부터의 합입니다.";
     if (entry.arity==="shadow") inputHint="안쪽 값 식은 바깥 이름을, 안쪽 계산식은 새 이름을 사용합니다.";
+  }
+  if (group.items===informationFunctions) {
+    inputHint='텍스트는 "123"처럼 큰따옴표로 묶으세요. 오류는 #N/A처럼 그대로 입력합니다.';
+    if (entry.arity==="cellInfo") inputHint='"address", "row", "col", "contents", "type", "format", "color", "parentheses", "prefix", "protect" 중 하나를 사용하세요.';
+    if (entry.arity==="environment") inputHint='"recalc" 계산 모드 · "numfile" 시트 수 · "origin" 시작 위치. 표시 언어와 실행 환경에 따라 결과가 다릅니다.';
+    if (entry.arity==="formulaCheck") inputHint="수식 결과가 오류여도 수식이 있으면 TRUE입니다.";
+    if (entry.arity==="refCheck") inputHint='A2는 참조이고 "A2"는 텍스트입니다.';
+    if (entry.arity==="parity") inputHint="논리값은 #VALUE!를 반환하고 빈 셀은 0으로 계산합니다.";
+    if (entry.arity==="errorType") inputHint="1 #NULL! · 2 #DIV/0! · 3 #VALUE! · 4 #REF! · 5 #NAME? · 6 #NUM! · 7 #N/A";
   }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{

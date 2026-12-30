@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const informationFunctions=[
+  {id:"xlsx.521",name:"CELL",description:"참조 범위 첫 셀의 주소, 내용 또는 서식 정보를 구합니다.",arity:"cellInfo",example:'"address", A2'},
+  {id:"xlsx.522",name:"INFO",description:"현재 계산 환경이나 열려 있는 시트 정보를 구합니다.",arity:"environment",example:'"recalc"'},
+  {id:"xlsx.523",name:"ERROR.TYPE",description:"오류 종류를 숫자로 표시합니다. 오류가 없으면 #N/A입니다.",arity:"errorType",example:"#DIV/0!"},
+  {id:"xlsx.524",name:"ISFORMULA",description:"참조한 셀에 수식이 있는지 확인합니다.",arity:"formulaCheck",example:"A2"},
+  {id:"xlsx.525",name:"ISREF",description:"입력이 실제 셀 또는 범위 참조인지 확인합니다.",arity:"refCheck",example:"A2:B4"},
+  {id:"xlsx.526",name:"ISEVEN",description:"소수 부분을 버린 값이 짝수인지 확인합니다.",arity:"parity",example:"A2"},
+  {id:"xlsx.527",name:"ISODD",description:"소수 부분을 버린 값이 홀수인지 확인합니다.",arity:"parity",example:"A2"},
+  {id:"xlsx.528",name:"ISNONTEXT",description:"빈 셀과 오류를 포함해 텍스트가 아닌 값인지 확인합니다.",arity:"typeCheck",example:"A2"},
+  {id:"xlsx.529",name:"ISLOGICAL",description:"참조한 값이 TRUE 또는 FALSE 논리값인지 확인합니다.",arity:"typeCheck",example:"A2"},
+  {id:"xlsx.530",name:"ISNUMBER",description:"숫자인지 확인합니다. 오류와 숫자 모양의 텍스트는 FALSE입니다.",arity:"typeCheck",example:"A2"},
+] as const;
+
 export const lambdaFunctions=[
   {id:"xlsx.511",name:"HSTACK",description:"범위를 왼쪽부터 가로로 이어 붙입니다.",arity:"stack",example:"A2:A4, B2:B3"},
   {id:"xlsx.512",name:"MAP",description:"각 위치의 값에 같은 계산을 적용합니다.",arity:"map",example:"A2:A4, B2:B4, LAMBDA(x,y,x+y)"},
@@ -146,7 +159,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -157,6 +170,9 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  cellInfo:"정보 종류, 셀 또는 범위",environment:"정보 종류(큰따옴표로 입력)",
+  errorType:"오류, 값 또는 셀 1개",formulaCheck:"수식을 검사할 셀 1개",refCheck:"셀, 범위 또는 값",
+  parity:"숫자 또는 셀 1개",typeCheck:"셀 또는 값 1개",
   map:"같은 크기의 범위 1~8개, LAMBDA(매개변수…, 계산식)",
   fold:"초깃값, 범위, LAMBDA(누적값, 값, 계산식)",
   axis:"범위, LAMBDA(이름, 집계 함수(이름))",
@@ -587,6 +603,12 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const dest=point(address);
   const arity=entry.arity;
   if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");
+  if (arity==="cellInfo"||arity==="environment"||arity==="errorType"||arity==="formulaCheck"||
+      arity==="refCheck"||arity==="parity"||arity==="typeCheck") {
+    const formula=informationFormula(entry,raw.trim(),address,context);
+    if (formula.length>8191) throw Error("수식이 너무 깁니다.");
+    return scalarPlan(formula,address);
+  }
   if (["areas","position","extent","sheet","sheets","formulaText"].includes(arity)) {
     const formula=referenceFormula(entry.name,raw.trim(),address,context);
     if (formula.length>8191) throw Error("수식이 너무 깁니다.");
@@ -992,6 +1014,53 @@ function workbookRef(raw:string,context?:ReferenceContext,span=false) {
   return {names,ref,range,rect};
 }
 
+function checkReferenceTarget(ref:ReturnType<typeof workbookRef>,dest:ReturnType<typeof point>,context?:ReferenceContext) {
+  const {names,rect:{a,b}}=ref;
+  const sameSheet=!names.length||names[0].toUpperCase()===context?.name.toUpperCase();
+  if (sameSheet&&dest.row>=a.row&&dest.row<=b.row&&dest.col>=a.col&&dest.col<=b.col)
+    throw Error("결과 셀이 참조 범위에 포함됩니다. 다른 셀을 선택하세요.");
+}
+
+type InformationEntry=typeof informationFunctions[number];
+function informationFormula(entry:InformationEntry,raw:string,address:string,context?:ReferenceContext) {
+  const {name,arity}=entry;
+  if (!raw) throw Error(argumentHelp[arity]+"를 입력하세요.");
+  if (arity==="environment") {
+    // Do not insert path or host identifiers into a shared workbook.
+    if (!/^"(recalc|numfile|origin)"$/i.test(raw))
+      throw Error('INFO는 "recalc", "numfile", "origin"을 지원합니다.');
+    return "INFO("+raw.toLowerCase()+")";
+  }
+  let token=raw,kind="";
+  if (arity==="cellInfo") {
+    // Split only after the selector. A quoted sheet name can contain commas.
+    const match=/^"(address|col|row|contents|type|format|color|parentheses|prefix|protect)"\s*,\s*(.+)$/i.exec(raw);
+    if (!match) throw Error('지원하는 정보 종류와 참조를 입력하세요. 예시 "address", A2');
+    kind='"'+match[1].toLowerCase()+'",';
+    token=match[2];
+  }
+  let arg:string;
+  const referenceOnly=arity==="cellInfo"||arity==="formulaCheck";
+  const error=/^#(?:NULL!|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|N\/A)$/i.test(token);
+  const logical=/^(TRUE|FALSE)$/i.test(token);
+  const literal=logical||token.startsWith('"')||/^[+\d.-]/.test(token);
+  if (!referenceOnly&&error) arg=token.toUpperCase();
+  else if (!referenceOnly&&literal) arg=arrayPadding(token,[]);
+  else {
+    const ref=workbookRef(token,context);
+    if (arity!=="cellInfo"&&arity!=="refCheck"&&ref.range.includes(":"))
+      throw Error("검사할 셀 한 개를 입력하세요.");
+    checkReferenceTarget(ref,point(address),context);
+    arg=ref.ref;
+  }
+  const formula=name+"("+kind+arg+")";
+  // Unlike Excel the engine coerces booleans to 1 and 0. Check live cell
+  // values too, as a numeric input may become a boolean after insertion.
+  if (arity==="parity"&&(logical||!literal&&!error))
+    return "IF(ISLOGICAL("+arg+"),#VALUE!,"+formula+")";
+  return formula;
+}
+
 function referenceFormula(name:string,raw:string,address:string,context?:ReferenceContext) {
   if (!raw&&["COLUMN","ROW","SHEET","SHEETS"].includes(name)) return name+"()";
   if (name==="SHEET"&&/^"(?:[^"\p{Cc}\p{Cs}]|""){1,31}"$/u.test(raw)) return "SHEET("+raw+")";
@@ -1005,11 +1074,7 @@ function referenceFormula(name:string,raw:string,address:string,context?:Referen
     const index=(sheet:string)=>"SHEET('"+sheet.replaceAll("'","''")+"'!"+first.range+")";
     return "ABS("+index(first.names[1])+"-"+index(first.names[0])+")+1";
   }
-  for (const {names,rect:{a,b}} of refs) {
-    const sameSheet=!names.length||names[0].toUpperCase()===context?.name.toUpperCase();
-    if (sameSheet&&dest.row>=a.row&&dest.row<=b.row&&dest.col>=a.col&&dest.col<=b.col)
-      throw Error("결과 셀이 참조 범위에 포함됩니다. 다른 셀을 선택하세요.");
-  }
+  for (const ref of refs) checkReferenceTarget(ref,dest,context);
   const list=refs.map(item=>item.ref).join(",");
   return name+"("+(refs.length===1?list:"("+list+")")+")";
 }

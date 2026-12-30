@@ -1,0 +1,532 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel과 WASM의 수식 결과를 비교한다. INFO 계산 모드는 Excel에서 자동, WASM에서 Automatic이다. 논리값의 짝홀 검사는 IF와 ISLOGICAL로 보정한다.",
+  "cases": [
+    {
+      "formula": "CELL(\"address\",C2)",
+      "excel": "$C$2"
+    },
+    {
+      "formula": "CELL(\"address\",B2:C3)",
+      "excel": "$B$2"
+    },
+    {
+      "formula": "CELL(\"row\",$C$2)",
+      "excel": 2
+    },
+    {
+      "formula": "CELL(\"col\",C2)",
+      "excel": 3
+    },
+    {
+      "formula": "CELL(\"color\",C2)",
+      "excel": 0
+    },
+    {
+      "formula": "CELL(\"contents\",C2)",
+      "excel": "x"
+    },
+    {
+      "formula": "CELL(\"contents\",C3)",
+      "excel": true
+    },
+    {
+      "formula": "CELL(\"contents\",A1)",
+      "excel": 3
+    },
+    {
+      "formula": "CELL(\"contents\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CELL(\"contents\",E1)",
+      "excel": 0
+    },
+    {
+      "formula": "CELL(\"type\",C2)",
+      "excel": "l"
+    },
+    {
+      "formula": "CELL(\"type\",D3)",
+      "excel": "v"
+    },
+    {
+      "formula": "CELL(\"type\",C3)",
+      "excel": "v"
+    },
+    {
+      "formula": "CELL(\"type\",E1)",
+      "excel": "b"
+    },
+    {
+      "formula": "CELL(\"format\",C2)",
+      "excel": "G"
+    },
+    {
+      "formula": "CELL(\"parentheses\",C2)",
+      "excel": 0
+    },
+    {
+      "formula": "CELL(\"prefix\",C2)",
+      "excel": "'"
+    },
+    {
+      "formula": "CELL(\"prefix\",A1)",
+      "excel": ""
+    },
+    {
+      "formula": "CELL(\"protect\",C2)",
+      "excel": 1
+    },
+    {
+      "formula": "INFO(\"recalc\")",
+      "excel": "자동",
+      "wasm": "Automatic"
+    },
+    {
+      "formula": "INFO(\"numfile\")",
+      "excel": 1
+    },
+    {
+      "formula": "INFO(\"origin\")",
+      "excel": "$A:$A$1"
+    },
+    {
+      "formula": "ERROR.TYPE(#NULL!)",
+      "excel": 1
+    },
+    {
+      "formula": "ERROR.TYPE(#DIV/0!)",
+      "excel": 2
+    },
+    {
+      "formula": "ERROR.TYPE(#VALUE!)",
+      "excel": 3
+    },
+    {
+      "formula": "ERROR.TYPE(#REF!)",
+      "excel": 4
+    },
+    {
+      "formula": "ERROR.TYPE(#NAME?)",
+      "excel": 5
+    },
+    {
+      "formula": "ERROR.TYPE(#NUM!)",
+      "excel": 6
+    },
+    {
+      "formula": "ERROR.TYPE(#N/A)",
+      "excel": 7
+    },
+    {
+      "formula": "ERROR.TYPE(D3)",
+      "excel": 2
+    },
+    {
+      "formula": "ERROR.TYPE(C2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ERROR.TYPE(A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ERROR.TYPE(E1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ERROR.TYPE(\"#REF!\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ERROR.TYPE(FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ISFORMULA($D$3)",
+      "excel": true
+    },
+    {
+      "formula": "ISFORMULA(C3)",
+      "excel": false
+    },
+    {
+      "formula": "ISFORMULA(E1)",
+      "excel": false
+    },
+    {
+      "formula": "ISFORMULA(A1)",
+      "excel": false
+    },
+    {
+      "formula": "ISFORMULA(Math!D3)",
+      "excel": true
+    },
+    {
+      "formula": "ISREF(A1:B3)",
+      "excel": true
+    },
+    {
+      "formula": "ISREF($E$1)",
+      "excel": true
+    },
+    {
+      "formula": "ISREF(D3)",
+      "excel": true
+    },
+    {
+      "formula": "ISREF(Math!A1:B3)",
+      "excel": true
+    },
+    {
+      "formula": "ISREF(3)",
+      "excel": false
+    },
+    {
+      "formula": "ISREF(TRUE)",
+      "excel": false
+    },
+    {
+      "formula": "ISREF(\"A1\")",
+      "excel": false
+    },
+    {
+      "formula": "ISREF(#REF!)",
+      "excel": false
+    },
+    {
+      "formula": "ISREF(#N/A)",
+      "excel": false
+    },
+    {
+      "formula": "ISEVEN(A1)",
+      "excel": false
+    },
+    {
+      "formula": "ISEVEN(A2)",
+      "excel": true
+    },
+    {
+      "formula": "ISEVEN(E1)",
+      "excel": true
+    },
+    {
+      "formula": "ISEVEN(C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISEVEN(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ISEVEN(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISEVEN(TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISEVEN(FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISEVEN(-2.8)",
+      "excel": true
+    },
+    {
+      "formula": "ISEVEN(-3.1)",
+      "excel": false
+    },
+    {
+      "formula": "ISEVEN(\"3\")",
+      "excel": false
+    },
+    {
+      "formula": "ISEVEN(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISEVEN(#N/A)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ISEVEN(0)",
+      "excel": true
+    },
+    {
+      "formula": "ISODD(A1)",
+      "excel": true
+    },
+    {
+      "formula": "ISODD(A2)",
+      "excel": false
+    },
+    {
+      "formula": "ISODD(E1)",
+      "excel": false
+    },
+    {
+      "formula": "ISODD(C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISODD(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "ISODD(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISODD(TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISODD(FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISODD(-2.8)",
+      "excel": false
+    },
+    {
+      "formula": "ISODD(-3.1)",
+      "excel": true
+    },
+    {
+      "formula": "ISODD(\"3\")",
+      "excel": true
+    },
+    {
+      "formula": "ISODD(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "ISODD(#N/A)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "ISODD(0)",
+      "excel": false
+    },
+    {
+      "formula": "ISNONTEXT(A1)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(C2)",
+      "excel": false
+    },
+    {
+      "formula": "ISNONTEXT(C3)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(D3)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(E1)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(TRUE)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(FALSE)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(\"\")",
+      "excel": false
+    },
+    {
+      "formula": "ISNONTEXT(\"TRUE\")",
+      "excel": false
+    },
+    {
+      "formula": "ISNONTEXT(\"3\")",
+      "excel": false
+    },
+    {
+      "formula": "ISNONTEXT(-2.8)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#NULL!)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#DIV/0!)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#VALUE!)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#REF!)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#NAME?)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#NUM!)",
+      "excel": true
+    },
+    {
+      "formula": "ISNONTEXT(#N/A)",
+      "excel": true
+    },
+    {
+      "formula": "ISLOGICAL(A1)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(C2)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(C3)",
+      "excel": true
+    },
+    {
+      "formula": "ISLOGICAL(D3)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(E1)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(TRUE)",
+      "excel": true
+    },
+    {
+      "formula": "ISLOGICAL(FALSE)",
+      "excel": true
+    },
+    {
+      "formula": "ISLOGICAL(\"\")",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(\"TRUE\")",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(\"3\")",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(-2.8)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#NULL!)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#DIV/0!)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#VALUE!)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#REF!)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#NAME?)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#NUM!)",
+      "excel": false
+    },
+    {
+      "formula": "ISLOGICAL(#N/A)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(A1)",
+      "excel": true
+    },
+    {
+      "formula": "ISNUMBER(C2)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(C3)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(D3)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(E1)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(TRUE)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(FALSE)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(\"\")",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(\"TRUE\")",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(\"3\")",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(-2.8)",
+      "excel": true
+    },
+    {
+      "formula": "ISNUMBER(#NULL!)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(#DIV/0!)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(#VALUE!)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(#REF!)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(#NAME?)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(#NUM!)",
+      "excel": false
+    },
+    {
+      "formula": "ISNUMBER(#N/A)",
+      "excel": false
+    }
+  ]
+}
