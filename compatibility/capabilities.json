@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 570,
+      "native": 580,
       "adapter": 1170,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1180,
+      "unknown": 1170,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1090,
+      "roundtrip-tested": 1100,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1180,
+      "proposed": 1170,
       "specified": 10
     }
   },
@@ -6191,19 +6191,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "이산 확률분포 및 F분포 10종. 시행 횟수, 표본 성공 수, 구간 확률과 꼬리 방향을 한국어 Excel과 비교한다. BINOM.INV의 누적확률 경계에서 16건의 WASM 차이를 별도로 검증한다."
       },
       "featureCount": 10,
       "featureIds": [

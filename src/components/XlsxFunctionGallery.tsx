@@ -2,14 +2,14 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
   {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
-  {title:"감마·카이제곱",items:gammaFunctions}];
+  {title:"감마·카이제곱",items:gammaFunctions},{title:"이산·F분포",items:discreteFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -101,6 +101,16 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.name==="CHISQ.DIST.RT") inputHint="값은 0 이상이어야 합니다.";
     if (entry.name==="CHISQ.TEST") inputHint="같은 크기의 관측도수와 기대도수 범위를 차례로 입력하세요.";
     else if (entry.name.startsWith("CHISQ.")) inputHint+=" 자유도의 소수 부분은 버립니다.";
+  }
+  if (entry.arity==="discrete") {
+    inputHint="TRUE는 해당 횟수 이하의 누적확률, FALSE는 정확히 그 횟수의 확률입니다.";
+    if (entry.name==="BINOM.DIST.RANGE") inputHint="양 끝 횟수를 모두 포함합니다. 최대 횟수를 생략하면 최소 횟수의 확률만 구합니다.";
+    if (entry.name==="BINOM.INV") inputHint="두 확률은 0 초과 1 미만입니다. 누적확률과 기준이 정확히 같으면 Excel과 한 번 차이 날 수 있습니다.";
+    if (entry.name==="NEGBINOM.DIST") inputHint+=" 성공 확률은 0 초과 1 미만입니다.";
+    if (entry.name==="PROB") inputHint="같은 개수의 값과 확률을 입력하세요. 확률의 합은 1입니다. 상한을 생략하면 하한과 같은 값만 셉니다.";
+    if (entry.name==="F.DIST") inputHint="TRUE는 왼쪽 누적확률, FALSE는 확률밀도입니다.";
+    if (entry.name==="F.DIST.RT") inputHint="오른쪽 꼬리의 확률입니다. 분자와 분모의 자유도는 각각 1 이상입니다.";
+    if (entry.name==="F.INV") inputHint="왼쪽 누적확률은 0 이상 1 미만입니다. 0.95 또는 95%처럼 입력하세요.";
   }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
@@ -197,7 +207,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
-          {entry.arity!=="none"&&<><label className="block text-xs text-slate-600">인수 · {entry.arity==="distribution"?entry.help:argumentHelp[entry.arity]}
+          {entry.arity!=="none"&&<><label className="block text-xs text-slate-600">인수 · {entry.arity==="distribution"||entry.arity==="discrete"?entry.help:argumentHelp[entry.arity]}
             <input aria-label="함수 인수" autoComplete="off" spellCheck={false} disabled={busy||!!result}
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"
               value={args} onChange={e=>{change(e.target.value);fail("");}}/>

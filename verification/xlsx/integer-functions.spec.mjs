@@ -892,3 +892,63 @@ test("XLSX-561~570 감마·카이제곱 선택과 검정 범위, 꼬리 확률 �
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-571~580 이산·F분포 선택, 이항 구간과 오른쪽 꼬리 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("이산·F분포").press("Enter");
+  await expect(button("BINOM.DIST")).toHaveAttribute("aria-pressed","true");
+  await args.fill("D2,5,50%,TRUE");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("PROB").click();
+  await args.fill("A2:A4, B2:D3, 1");
+  await expect(insert).toBeDisabled();
+  await args.fill("A2:A4, B2:B4, 1, 2");
+  await expect(pane).toContainText("PROB(A2:A4,B2:B4,1,2)");
+  await button("BINOM.DIST").press("ArrowRight");
+  await expect(button("BINOM.DIST.RANGE")).toBeFocused();
+  await args.fill("5, 50%");
+  await expect(insert).toBeDisabled();
+  await args.fill("5, 50%, 1, 3");
+  await expect(pane).toContainText("최대 횟수를 생략");
+  await expect(pane).toContainText("=BINOM.DIST.RANGE(5,50%,1,3)");
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-discrete";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"=BINOM.DIST.RANGE(5,50%,1,3)"});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 0.78");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","POISSON.DIST","2,3,FALSE"],["D4","F.DIST.RT","1,5,5"]]) {
+    await open(address);
+    await button("이산·F분포").click();
+    await button(name).click();
+    await args.fill(input);
+    await expect(pane).toContainText(name+"("+input+")");
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBeCloseTo(25/32,12);
+  expect(sheet.getCell("D3").result).toBeCloseTo(4.5*Math.exp(-3),12);
+  expect(sheet.getCell("D4").result).toBeCloseTo(0.5,12);
+  await load(bytes);
+  await open("D4");
+  await expect(pane).toContainText("기존 내용 바꾸기 · =F.DIST.RT(1,5,5)");
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

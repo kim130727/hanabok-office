@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-571~580 이산 확률분포와 F분포)
+
+- **개발** — 수식 탭의 [이산·F분포](../docs/하나복오피스_XLSX_이산_확률분포와_F분포.md)에 BINOM.DIST, BINOM.DIST.RANGE, BINOM.INV, NEGBINOM.DIST, HYPGEOM.DIST, POISSON.DIST, PROB, F.DIST, F.DIST.RT, F.INV를 연결했다. 성공 확률과 기준 확률의 백분율, 선택 상한, 값과 확률 범위 및 분자·분모 자유도를 구별한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729 원식과 함수 모음 수식 1,517건의 결과가 일치했다. Rust·WASM 저장 전후에 1,501건이 Excel과 일치했다. BINOM.INV에서 기준 확률이 누적확률과 같을 때 16건이 Excel보다 1 작았다. 이 경우는 원식을 유지하고 두 기준값을 각각 대조했다. 초기하분포의 가능한 성공 횟수 밖의 값과 확률 0, 빈 셀, 참조 오류를 구별했다.
+- **검증** — 타입 검사, npm test 대상 427건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 958건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,740/3,000개(58%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 40건 통과. 키보드와 360px 폭, 순환 참조 차단, 이항 구간 확률과 포아송 확률, F분포의 오른쪽 꼬리 확률을 저장하고 재열어 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-discrete.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-discrete-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-discrete.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-discrete-narrow.png)
+- **제한과 미확인** — PROB는 값과 확률 범위당 4,096셀까지 받는다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-581~590 검정 및 t분포.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-561~570 감마·카이제곱 함수)
 
 - **개발** — 수식 탭의 [감마·카이제곱](../docs/하나복오피스_XLSX_감마_카이제곱_함수.md)에 GAMMA, GAMMA.DIST, GAMMA.INV, GAMMALN, GAMMALN.PRECISE, CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST를 연결했다. 오른쪽 꼬리와 누적확률의 역함수 경계를 구분하고 백분율과 셀 참조를 지원한다.

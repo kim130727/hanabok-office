@@ -1,0 +1,6091 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel 16.0.20729 원식 실측. 이산 확률분포와 F분포의 확률, 경계와 오류를 비교한다. BINOM.INV의 누적확률 경계에서 한 단계 차이가 있는 WASM 결과는 별도로 기록한다.",
+  "cases": [
+    {
+      "formula": "BINOM.DIST(-1,5,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-1,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-1,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-0.5,5,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-0.5,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-0.5,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,5,50%,TRUE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(0,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(0.5,5,50%,TRUE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(0.5,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0.5,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(1,5,50%,TRUE)",
+      "excel": 0.18750000000000003
+    },
+    {
+      "formula": "BINOM.DIST(1,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(1,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,TRUE)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(2,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(2,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2.9,5,50%,TRUE)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(2.9,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(2.9,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(3,5,50%,TRUE)",
+      "excel": 0.8125
+    },
+    {
+      "formula": "BINOM.DIST(3,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(3,3,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(4,5,50%,TRUE)",
+      "excel": 0.96875
+    },
+    {
+      "formula": "BINOM.DIST(4,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(4,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(5,5,50%,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(5,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(5,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(6,5,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(6,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(6,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(10,5,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(10,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(10,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(A1,5,50%,TRUE)",
+      "excel": 0.8125
+    },
+    {
+      "formula": "BINOM.DIST(A1,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(A1,3,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(B2,5,50%,TRUE)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(B2,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(B2,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(C2,5,50%,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(C2,3,0,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(C2,3,1,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(C3,5,50%,TRUE)",
+      "excel": 0.18750000000000003
+    },
+    {
+      "formula": "BINOM.DIST(C3,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(C3,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(D3,5,50%,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(D3,3,0,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(D3,3,1,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(E1,5,50%,TRUE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(E1,3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(E1,3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(\"2\",5,50%,TRUE)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(\"2\",3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(\"2\",3,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,-0.1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(2,5,0.001,TRUE)",
+      "excel": 0.9999999900149941
+    },
+    {
+      "formula": "BINOM.DIST(2,5,5%,TRUE)",
+      "excel": 0.998841875
+    },
+    {
+      "formula": "BINOM.DIST(2,5,25%,TRUE)",
+      "excel": 0.896484375
+    },
+    {
+      "formula": "BINOM.DIST(2,5,95%,TRUE)",
+      "excel": 0.0011581250000000036
+    },
+    {
+      "formula": "BINOM.DIST(2,5,0.999,TRUE)",
+      "excel": 9.985006000000038e-9
+    },
+    {
+      "formula": "BINOM.DIST(2,5,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,1.1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,C2,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,C3,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,E1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(2,5,B6,TRUE)",
+      "excel": 0.94208
+    },
+    {
+      "formula": "BINOM.DIST(2,5,\"0.5\",TRUE)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(0,-1,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,50%,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,50%,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,1,50%,TRUE)",
+      "excel": 0.5
+    },
+    {
+      "formula": "BINOM.DIST(0,2.9,50%,TRUE)",
+      "excel": 0.25
+    },
+    {
+      "formula": "BINOM.DIST(0,5.9,50%,TRUE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,50%,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,50%,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(-1,5,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-1,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-1,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-0.5,5,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-0.5,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(-0.5,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,5,50%,FALSE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(0,3,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0.5,5,50%,FALSE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(0.5,3,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0.5,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(1,5,50%,FALSE)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST(1,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(1,3,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(2,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,3,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2.9,5,50%,FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(2.9,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2.9,3,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(3,5,50%,FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(3,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(3,3,1,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(4,5,50%,FALSE)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST(4,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(4,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(5,5,50%,FALSE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(5,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(5,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(6,5,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(6,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(6,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(10,5,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(10,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(10,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(A1,5,50%,FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(A1,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(A1,3,1,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(B2,5,50%,FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(B2,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(B2,3,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(C2,5,50%,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(C2,3,0,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(C2,3,1,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(C3,5,50%,FALSE)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST(C3,3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(C3,3,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(D3,5,50%,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(D3,3,0,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(D3,3,1,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(E1,5,50%,FALSE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(E1,3,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(E1,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(\"2\",5,50%,FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(\"2\",3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(\"2\",3,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,-0.1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,0.001,FALSE)",
+      "excel": 0.000009970029990000003
+    },
+    {
+      "formula": "BINOM.DIST(2,5,5%,FALSE)",
+      "excel": 0.021434375000000016
+    },
+    {
+      "formula": "BINOM.DIST(2,5,25%,FALSE)",
+      "excel": 0.26367187499999994
+    },
+    {
+      "formula": "BINOM.DIST(2,5,95%,FALSE)",
+      "excel": 0.0011281250000000035
+    },
+    {
+      "formula": "BINOM.DIST(2,5,0.999,FALSE)",
+      "excel": 9.980010000000044e-9
+    },
+    {
+      "formula": "BINOM.DIST(2,5,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,1.1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,C2,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,C3,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,E1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(2,5,B6,FALSE)",
+      "excel": 0.2048
+    },
+    {
+      "formula": "BINOM.DIST(2,5,\"0.5\",FALSE)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(0,-1,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,50%,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,50%,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,1,50%,FALSE)",
+      "excel": 0.5
+    },
+    {
+      "formula": "BINOM.DIST(0,2.9,50%,FALSE)",
+      "excel": 0.25
+    },
+    {
+      "formula": "BINOM.DIST(0,5.9,50%,FALSE)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,50%,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,50%,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,0)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,1)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,-1)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,C3)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(2,5,50%,E1)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,-0.5,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,-0.5,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,-0.5,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,0,4)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,0)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,0,4)",
+      "excel": 0.96875
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,0)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,0,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,0.5)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,0.5,4)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,0.5)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,0.5,4)",
+      "excel": 0.96875
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,0.5)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,0.5,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,1)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,1,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,4)",
+      "excel": 0.9375
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,1,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,2)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,2,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,2)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,2,4)",
+      "excel": 0.78125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,2,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,2.9)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,2.9,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,2.9)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,2.9,4)",
+      "excel": 0.78125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,2.9)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,2.9,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,3)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,3)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,3,4)",
+      "excel": 0.4687500000000001
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,3)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,4,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,4)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,4,4)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,4,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,5)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,5,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,5)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,5,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,5)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,5,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,6,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,6,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,6,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,10,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,10,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,10,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,A1)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,A1,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,A1)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,A1,4)",
+      "excel": 0.4687500000000001
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,A1)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,A1,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,B2)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,B2,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,B2)",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,B2,4)",
+      "excel": 0.78125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,B2)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,B2,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,C2,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,C2,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,C2,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,C3)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,C3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,C3)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,C3,4)",
+      "excel": 0.9375
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,C3)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,C3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,D3,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,D3,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,D3,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,E1)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,E1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,E1)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,E1,4)",
+      "excel": 0.96875
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,E1)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,E1,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,\"2\")",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0,\"2\",4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,\"2\")",
+      "excel": 0.3125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,\"2\",4)",
+      "excel": 0.78125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,\"2\")",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1,\"2\",4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,-0.1,2,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0.001,2,4)",
+      "excel": 0.000009980014995000004
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,5%,2,4)",
+      "excel": 0.022592187500000006
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,25%,2,4)",
+      "excel": 0.3662109375
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,95%,2,4)",
+      "excel": 0.22618906250000018
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,0.999,2,4)",
+      "excel": 0.004990009990005004
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,1.1,2,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,C2,2,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,C3,2,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,D3,2,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,E1,2,4)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,B6,2,4)",
+      "excel": 0.2624000000000001
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,\"0.5\",2,4)",
+      "excel": 0.78125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(-1,50%,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(0,50%,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(0.5,50%,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(1,50%,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,1)",
+      "excel": 0.15624999999999992
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(2.9,50%,0)",
+      "excel": 0.25
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,2.9)",
+      "excel": 0.4687499999999999
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5.9,50%,0)",
+      "excel": 0.03125
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,5.9)",
+      "excel": 0.96875
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(C2,50%,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(D3,50%,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST.RANGE(5,50%,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.INV(5,-0.1,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,0,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,0.001,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(5,50%,0.001)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(10,25%,0.001)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(5,5%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(5,50%,5%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(10,25%,5%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(5,25%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(5,50%,25%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(10,25%,25%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(5,50%,50%)",
+      "excel": 3,
+      "wasm": 2
+    },
+    {
+      "formula": "BINOM.INV(10,25%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(5,95%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(5,50%,95%)",
+      "excel": 4
+    },
+    {
+      "formula": "BINOM.INV(10,25%,95%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(5,0.999,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(5,50%,0.999)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(10,25%,0.999)",
+      "excel": 7
+    },
+    {
+      "formula": "BINOM.INV(5,1,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,1.1,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,C2,50%)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.INV(5,C3,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,D3,50%)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.INV(5,E1,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,50%,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,25%,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,B6,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(5,50%,B6)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(10,25%,B6)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(5,\"0.5\",50%)",
+      "excel": 3,
+      "wasm": 2
+    },
+    {
+      "formula": "BINOM.INV(5,50%,\"0.5\")",
+      "excel": 3,
+      "wasm": 2
+    },
+    {
+      "formula": "BINOM.INV(10,25%,\"0.5\")",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(-1,50%,50%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(0,50%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(0.5,50%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(1,50%,50%)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(2.9,50%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(5.9,50%,50%)",
+      "excel": 3,
+      "wasm": 2
+    },
+    {
+      "formula": "BINOM.INV(C2,50%,50%)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.INV(D3,50%,50%)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-1,3,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-1,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-1,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-0.5,3,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-0.5,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-0.5,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0,3,50%,TRUE)",
+      "excel": 0.12500000000000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(0,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0.5,3,50%,TRUE)",
+      "excel": 0.12500000000000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(0.5,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0.5,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,3,50%,TRUE)",
+      "excel": 0.31250000000000006
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2.9,3,50%,TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(2.9,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2.9,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(3,3,50%,TRUE)",
+      "excel": 0.65625
+    },
+    {
+      "formula": "NEGBINOM.DIST(3,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(3,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(4,3,50%,TRUE)",
+      "excel": 0.7734375
+    },
+    {
+      "formula": "NEGBINOM.DIST(4,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(4,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(5,3,50%,TRUE)",
+      "excel": 0.85546875
+    },
+    {
+      "formula": "NEGBINOM.DIST(5,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(5,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(6,3,50%,TRUE)",
+      "excel": 0.91015625
+    },
+    {
+      "formula": "NEGBINOM.DIST(6,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(6,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(10,3,50%,TRUE)",
+      "excel": 0.98876953125
+    },
+    {
+      "formula": "NEGBINOM.DIST(10,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(10,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(A1,3,50%,TRUE)",
+      "excel": 0.65625
+    },
+    {
+      "formula": "NEGBINOM.DIST(A1,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(A1,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(B2,3,50%,TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(B2,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(B2,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C2,3,50%,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C2,2,0,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C2,2,1,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C3,3,50%,TRUE)",
+      "excel": 0.31250000000000006
+    },
+    {
+      "formula": "NEGBINOM.DIST(C3,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C3,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(D3,3,50%,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(D3,2,0,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(D3,2,1,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(E1,3,50%,TRUE)",
+      "excel": 0.12500000000000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(E1,2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(E1,2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(\"2\",3,50%,TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(\"2\",2,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(\"2\",2,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,-0.1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,0.001,TRUE)",
+      "excel": 9.985006000000003e-9
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,5%,TRUE)",
+      "excel": 0.0011581249999999994
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,25%,TRUE)",
+      "excel": 0.10351562500000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,95%,TRUE)",
+      "excel": 0.998841875
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,0.999,TRUE)",
+      "excel": 0.9999999900149941
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,1.1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,C2,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,C3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,E1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,B6,TRUE)",
+      "excel": 0.057920000000000006
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,\"0.5\",TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,-1,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,0,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,0.5,50%,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,1,50%,TRUE)",
+      "excel": 0.75
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,2.9,50%,TRUE)",
+      "excel": 0.5
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,5.9,50%,TRUE)",
+      "excel": 0.109375
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,C2,50%,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,D3,50%,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-1,3,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-1,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-1,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-0.5,3,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-0.5,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(-0.5,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0,3,50%,FALSE)",
+      "excel": 0.12500000000000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(0,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0.5,3,50%,FALSE)",
+      "excel": 0.12500000000000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(0.5,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(0.5,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,3,50%,FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2.9,3,50%,FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(2.9,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2.9,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(3,3,50%,FALSE)",
+      "excel": 0.15625
+    },
+    {
+      "formula": "NEGBINOM.DIST(3,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(3,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(4,3,50%,FALSE)",
+      "excel": 0.11718750000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(4,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(4,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(5,3,50%,FALSE)",
+      "excel": 0.08203125000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(5,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(5,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(6,3,50%,FALSE)",
+      "excel": 0.054687500000000035
+    },
+    {
+      "formula": "NEGBINOM.DIST(6,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(6,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(10,3,50%,FALSE)",
+      "excel": 0.008056640625000005
+    },
+    {
+      "formula": "NEGBINOM.DIST(10,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(10,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(A1,3,50%,FALSE)",
+      "excel": 0.15625
+    },
+    {
+      "formula": "NEGBINOM.DIST(A1,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(A1,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(B2,3,50%,FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(B2,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(B2,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C2,3,50%,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C2,2,0,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C2,2,1,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C3,3,50%,FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(C3,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(C3,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(D3,3,50%,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(D3,2,0,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(D3,2,1,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(E1,3,50%,FALSE)",
+      "excel": 0.12500000000000003
+    },
+    {
+      "formula": "NEGBINOM.DIST(E1,2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(E1,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(\"2\",3,50%,FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(\"2\",2,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(\"2\",2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,-0.1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,0.001,FALSE)",
+      "excel": 5.988006000000004e-9
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,5%,FALSE)",
+      "excel": 0.0006768749999999995
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,25%,FALSE)",
+      "excel": 0.052734375
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,95%,FALSE)",
+      "excel": 0.012860625000000016
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,0.999,FALSE)",
+      "excel": 0.000005982017994000015
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,1.1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,C2,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,C3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,E1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,B6,FALSE)",
+      "excel": 0.030719999999999994
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,\"0.5\",FALSE)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,-1,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,0,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,0.5,50%,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,1,50%,FALSE)",
+      "excel": 0.25
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,2.9,50%,FALSE)",
+      "excel": 0.25
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,5.9,50%,FALSE)",
+      "excel": 0.07812499999999996
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,C2,50%,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(1,D3,50%,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,0)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,1)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,-1)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,C3)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "NEGBINOM.DIST(2,3,50%,E1)",
+      "excel": 0.1875
+    },
+    {
+      "formula": "HYPGEOM.DIST(-1,5,6,20,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-1,4,4,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.5,5,6,20,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.5,4,4,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,5,6,20,TRUE)",
+      "excel": 0.1291279669762642
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0.5,5,6,20,TRUE)",
+      "excel": 0.1291279669762642
+    },
+    {
+      "formula": "HYPGEOM.DIST(0.5,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,5,6,20,TRUE)",
+      "excel": 0.5165118679050567
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(2,5,6,20,TRUE)",
+      "excel": 0.8686790505675955
+    },
+    {
+      "formula": "HYPGEOM.DIST(2,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(2.9,5,6,20,TRUE)",
+      "excel": 0.8686790505675955
+    },
+    {
+      "formula": "HYPGEOM.DIST(2.9,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(3,5,6,20,TRUE)",
+      "excel": 0.9860681114551084
+    },
+    {
+      "formula": "HYPGEOM.DIST(3,4,4,5,TRUE)",
+      "excel": 0.7999999999999998
+    },
+    {
+      "formula": "HYPGEOM.DIST(4,5,6,20,TRUE)",
+      "excel": 0.9996130030959752
+    },
+    {
+      "formula": "HYPGEOM.DIST(4,4,4,5,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,5,6,20,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,4,4,5,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(6,5,6,20,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(6,4,4,5,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(10,5,6,20,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(10,4,4,5,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(A1,5,6,20,TRUE)",
+      "excel": 0.9860681114551084
+    },
+    {
+      "formula": "HYPGEOM.DIST(A1,4,4,5,TRUE)",
+      "excel": 0.7999999999999998
+    },
+    {
+      "formula": "HYPGEOM.DIST(B2,5,6,20,TRUE)",
+      "excel": 0.8686790505675955
+    },
+    {
+      "formula": "HYPGEOM.DIST(B2,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(C2,5,6,20,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(C2,4,4,5,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(C3,5,6,20,TRUE)",
+      "excel": 0.5165118679050567
+    },
+    {
+      "formula": "HYPGEOM.DIST(C3,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(D3,5,6,20,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(D3,4,4,5,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(E1,5,6,20,TRUE)",
+      "excel": 0.1291279669762642
+    },
+    {
+      "formula": "HYPGEOM.DIST(E1,4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(\"2\",5,6,20,TRUE)",
+      "excel": 0.8686790505675955
+    },
+    {
+      "formula": "HYPGEOM.DIST(\"2\",4,4,5,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,2,4,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2,0,4,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,4,4,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(2,2,4,4,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,3,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,6,3,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,6,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1.5,2.9,3.5,5.5,TRUE)",
+      "excel": 0.6999999999999998
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,D3,2,5,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,C2,5,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-1,5,6,20,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-1,4,4,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.5,5,6,20,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.5,4,4,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,5,6,20,FALSE)",
+      "excel": 0.1291279669762642
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0.5,5,6,20,FALSE)",
+      "excel": 0.1291279669762642
+    },
+    {
+      "formula": "HYPGEOM.DIST(0.5,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,5,6,20,FALSE)",
+      "excel": 0.38738390092879255
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(2,5,6,20,FALSE)",
+      "excel": 0.35216718266253877
+    },
+    {
+      "formula": "HYPGEOM.DIST(2,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(2.9,5,6,20,FALSE)",
+      "excel": 0.35216718266253877
+    },
+    {
+      "formula": "HYPGEOM.DIST(2.9,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(3,5,6,20,FALSE)",
+      "excel": 0.11738906088751284
+    },
+    {
+      "formula": "HYPGEOM.DIST(3,4,4,5,FALSE)",
+      "excel": 0.7999999999999998
+    },
+    {
+      "formula": "HYPGEOM.DIST(4,5,6,20,FALSE)",
+      "excel": 0.013544891640866868
+    },
+    {
+      "formula": "HYPGEOM.DIST(4,4,4,5,FALSE)",
+      "excel": 0.20000000000000004
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,5,6,20,FALSE)",
+      "excel": 0.00038699690402476745
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(6,5,6,20,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(6,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(10,5,6,20,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(10,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(A1,5,6,20,FALSE)",
+      "excel": 0.11738906088751284
+    },
+    {
+      "formula": "HYPGEOM.DIST(A1,4,4,5,FALSE)",
+      "excel": 0.7999999999999998
+    },
+    {
+      "formula": "HYPGEOM.DIST(B2,5,6,20,FALSE)",
+      "excel": 0.35216718266253877
+    },
+    {
+      "formula": "HYPGEOM.DIST(B2,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(C2,5,6,20,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(C2,4,4,5,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(C3,5,6,20,FALSE)",
+      "excel": 0.38738390092879255
+    },
+    {
+      "formula": "HYPGEOM.DIST(C3,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(D3,5,6,20,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(D3,4,4,5,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(E1,5,6,20,FALSE)",
+      "excel": 0.1291279669762642
+    },
+    {
+      "formula": "HYPGEOM.DIST(E1,4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(\"2\",5,6,20,FALSE)",
+      "excel": 0.35216718266253877
+    },
+    {
+      "formula": "HYPGEOM.DIST(\"2\",4,4,5,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,2,4,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2,0,4,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,4,4,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(2,2,4,4,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,3,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,6,3,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,6,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1.5,2.9,3.5,5.5,FALSE)",
+      "excel": 0.5999999999999999
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,D3,2,5,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,C2,5,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,0)",
+      "excel": 0.3000000000000001
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,1)",
+      "excel": 0.3000000000000001
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,-1)",
+      "excel": 0.3000000000000001
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,C3)",
+      "excel": 0.3000000000000001
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,3,5,E1)",
+      "excel": 0.3000000000000001
+    },
+    {
+      "formula": "POISSON.DIST(-1,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-1,2.5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-1,10,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-0.5,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-0.5,2.5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-0.5,10,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(0,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(0,2.5,TRUE)",
+      "excel": 0.0820849986238988
+    },
+    {
+      "formula": "POISSON.DIST(0,10,TRUE)",
+      "excel": 0.000045399929762484854
+    },
+    {
+      "formula": "POISSON.DIST(0.5,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(0.5,2.5,TRUE)",
+      "excel": 0.0820849986238988
+    },
+    {
+      "formula": "POISSON.DIST(0.5,10,TRUE)",
+      "excel": 0.000045399929762484854
+    },
+    {
+      "formula": "POISSON.DIST(1,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(1,2.5,TRUE)",
+      "excel": 0.2872974951836458
+    },
+    {
+      "formula": "POISSON.DIST(1,10,TRUE)",
+      "excel": 0.0004993992273873334
+    },
+    {
+      "formula": "POISSON.DIST(2,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(2,2.5,TRUE)",
+      "excel": 0.5438131158833296
+    },
+    {
+      "formula": "POISSON.DIST(2,10,TRUE)",
+      "excel": 0.0027693957155115762
+    },
+    {
+      "formula": "POISSON.DIST(2.9,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(2.9,2.5,TRUE)",
+      "excel": 0.5438131158833296
+    },
+    {
+      "formula": "POISSON.DIST(2.9,10,TRUE)",
+      "excel": 0.0027693957155115762
+    },
+    {
+      "formula": "POISSON.DIST(3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(3,2.5,TRUE)",
+      "excel": 0.7575761331330659
+    },
+    {
+      "formula": "POISSON.DIST(3,10,TRUE)",
+      "excel": 0.010336050675925718
+    },
+    {
+      "formula": "POISSON.DIST(4,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(4,2.5,TRUE)",
+      "excel": 0.8911780189141513
+    },
+    {
+      "formula": "POISSON.DIST(4,10,TRUE)",
+      "excel": 0.029252688076961065
+    },
+    {
+      "formula": "POISSON.DIST(5,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(5,2.5,TRUE)",
+      "excel": 0.9579789618046939
+    },
+    {
+      "formula": "POISSON.DIST(5,10,TRUE)",
+      "excel": 0.0670859628790318
+    },
+    {
+      "formula": "POISSON.DIST(6,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(6,2.5,TRUE)",
+      "excel": 0.9858126880090866
+    },
+    {
+      "formula": "POISSON.DIST(6,10,TRUE)",
+      "excel": 0.13014142088248298
+    },
+    {
+      "formula": "POISSON.DIST(10,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(10,2.5,TRUE)",
+      "excel": 0.999938373089875
+    },
+    {
+      "formula": "POISSON.DIST(10,10,TRUE)",
+      "excel": 0.5830397501929854
+    },
+    {
+      "formula": "POISSON.DIST(A1,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(A1,2.5,TRUE)",
+      "excel": 0.7575761331330659
+    },
+    {
+      "formula": "POISSON.DIST(A1,10,TRUE)",
+      "excel": 0.010336050675925718
+    },
+    {
+      "formula": "POISSON.DIST(B2,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(B2,2.5,TRUE)",
+      "excel": 0.5438131158833296
+    },
+    {
+      "formula": "POISSON.DIST(B2,10,TRUE)",
+      "excel": 0.0027693957155115762
+    },
+    {
+      "formula": "POISSON.DIST(C2,0,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(C2,2.5,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(C2,10,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(C3,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(C3,2.5,TRUE)",
+      "excel": 0.2872974951836458
+    },
+    {
+      "formula": "POISSON.DIST(C3,10,TRUE)",
+      "excel": 0.0004993992273873334
+    },
+    {
+      "formula": "POISSON.DIST(D3,0,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(D3,2.5,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(D3,10,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(E1,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(E1,2.5,TRUE)",
+      "excel": 0.0820849986238988
+    },
+    {
+      "formula": "POISSON.DIST(E1,10,TRUE)",
+      "excel": 0.000045399929762484854
+    },
+    {
+      "formula": "POISSON.DIST(\"2\",0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(\"2\",2.5,TRUE)",
+      "excel": 0.5438131158833296
+    },
+    {
+      "formula": "POISSON.DIST(\"2\",10,TRUE)",
+      "excel": 0.0027693957155115762
+    },
+    {
+      "formula": "POISSON.DIST(1,-1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(1,0.5,TRUE)",
+      "excel": 0.9097959895689501
+    },
+    {
+      "formula": "POISSON.DIST(1,1,TRUE)",
+      "excel": 0.7357588823428848
+    },
+    {
+      "formula": "POISSON.DIST(1,2.9,TRUE)",
+      "excel": 0.21459055821998818
+    },
+    {
+      "formula": "POISSON.DIST(1,5.9,TRUE)",
+      "excel": 0.018902169249501742
+    },
+    {
+      "formula": "POISSON.DIST(1,C2,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(1,D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(-1,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-1,2.5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-1,10,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-0.5,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-0.5,2.5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(-0.5,10,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(0,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(0,2.5,FALSE)",
+      "excel": 0.0820849986238988
+    },
+    {
+      "formula": "POISSON.DIST(0,10,FALSE)",
+      "excel": 0.000045399929762484854
+    },
+    {
+      "formula": "POISSON.DIST(0.5,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(0.5,2.5,FALSE)",
+      "excel": 0.0820849986238988
+    },
+    {
+      "formula": "POISSON.DIST(0.5,10,FALSE)",
+      "excel": 0.000045399929762484854
+    },
+    {
+      "formula": "POISSON.DIST(1,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(1,2.5,FALSE)",
+      "excel": 0.205212496559747
+    },
+    {
+      "formula": "POISSON.DIST(1,10,FALSE)",
+      "excel": 0.0004539992976248486
+    },
+    {
+      "formula": "POISSON.DIST(2,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(2,2.5,FALSE)",
+      "excel": 0.25651562069968376
+    },
+    {
+      "formula": "POISSON.DIST(2,10,FALSE)",
+      "excel": 0.0022699964881242444
+    },
+    {
+      "formula": "POISSON.DIST(2.9,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(2.9,2.5,FALSE)",
+      "excel": 0.25651562069968376
+    },
+    {
+      "formula": "POISSON.DIST(2.9,10,FALSE)",
+      "excel": 0.0022699964881242444
+    },
+    {
+      "formula": "POISSON.DIST(3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(3,2.5,FALSE)",
+      "excel": 0.21376301724973648
+    },
+    {
+      "formula": "POISSON.DIST(3,10,FALSE)",
+      "excel": 0.007566654960414148
+    },
+    {
+      "formula": "POISSON.DIST(4,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(4,2.5,FALSE)",
+      "excel": 0.13360188578108526
+    },
+    {
+      "formula": "POISSON.DIST(4,10,FALSE)",
+      "excel": 0.018916637401035354
+    },
+    {
+      "formula": "POISSON.DIST(5,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(5,2.5,FALSE)",
+      "excel": 0.06680094289054264
+    },
+    {
+      "formula": "POISSON.DIST(5,10,FALSE)",
+      "excel": 0.037833274802070715
+    },
+    {
+      "formula": "POISSON.DIST(6,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(6,2.5,FALSE)",
+      "excel": 0.02783372620439278
+    },
+    {
+      "formula": "POISSON.DIST(6,10,FALSE)",
+      "excel": 0.06305545800345119
+    },
+    {
+      "formula": "POISSON.DIST(10,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(10,2.5,FALSE)",
+      "excel": 0.00021572518449585165
+    },
+    {
+      "formula": "POISSON.DIST(10,10,FALSE)",
+      "excel": 0.1251100357211333
+    },
+    {
+      "formula": "POISSON.DIST(A1,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(A1,2.5,FALSE)",
+      "excel": 0.21376301724973648
+    },
+    {
+      "formula": "POISSON.DIST(A1,10,FALSE)",
+      "excel": 0.007566654960414148
+    },
+    {
+      "formula": "POISSON.DIST(B2,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(B2,2.5,FALSE)",
+      "excel": 0.25651562069968376
+    },
+    {
+      "formula": "POISSON.DIST(B2,10,FALSE)",
+      "excel": 0.0022699964881242444
+    },
+    {
+      "formula": "POISSON.DIST(C2,0,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(C2,2.5,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(C2,10,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(C3,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(C3,2.5,FALSE)",
+      "excel": 0.205212496559747
+    },
+    {
+      "formula": "POISSON.DIST(C3,10,FALSE)",
+      "excel": 0.0004539992976248486
+    },
+    {
+      "formula": "POISSON.DIST(D3,0,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(D3,2.5,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(D3,10,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(E1,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "POISSON.DIST(E1,2.5,FALSE)",
+      "excel": 0.0820849986238988
+    },
+    {
+      "formula": "POISSON.DIST(E1,10,FALSE)",
+      "excel": 0.000045399929762484854
+    },
+    {
+      "formula": "POISSON.DIST(\"2\",0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "POISSON.DIST(\"2\",2.5,FALSE)",
+      "excel": 0.25651562069968376
+    },
+    {
+      "formula": "POISSON.DIST(\"2\",10,FALSE)",
+      "excel": 0.0022699964881242444
+    },
+    {
+      "formula": "POISSON.DIST(1,-1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "POISSON.DIST(1,0.5,FALSE)",
+      "excel": 0.3032653298563167
+    },
+    {
+      "formula": "POISSON.DIST(1,1,FALSE)",
+      "excel": 0.36787944117144233
+    },
+    {
+      "formula": "POISSON.DIST(1,2.9,FALSE)",
+      "excel": 0.15956733816358096
+    },
+    {
+      "formula": "POISSON.DIST(1,5.9,FALSE)",
+      "excel": 0.016162724430733372
+    },
+    {
+      "formula": "POISSON.DIST(1,C2,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(1,D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(2,3,0)",
+      "excel": 0.22404180765538775
+    },
+    {
+      "formula": "POISSON.DIST(2,3,1)",
+      "excel": 0.4231900811268434
+    },
+    {
+      "formula": "POISSON.DIST(2,3,-1)",
+      "excel": 0.4231900811268434
+    },
+    {
+      "formula": "POISSON.DIST(2,3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "POISSON.DIST(2,3,C3)",
+      "excel": 0.4231900811268434
+    },
+    {
+      "formula": "POISSON.DIST(2,3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "POISSON.DIST(2,3,E1)",
+      "excel": 0.22404180765538775
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C8,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,E5:E8,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,B9:B12,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,D9:D12,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,E9:E12,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C7,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,D1:D3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,E1:E3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C9:D10,1,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A8,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,B5:B8,1,2)",
+      "excel": 0.9
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C8,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,1,2)",
+      "excel": 0.75
+    },
+    {
+      "formula": "PROB(D5:D8,B9:B12,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,D9:D12,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,E9:E12,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C7,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,D1:D3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,E1:E3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C9:D10,1,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(D5:D8,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,B5:B8,1,2)",
+      "excel": 0.30000000000000004
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C8,1,2)",
+      "excel": 0.9
+    },
+    {
+      "formula": "PROB(A9:A12,E5:E8,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A9:A12,B9:B12,1,2)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A9:A12,D9:D12,1,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PROB(A9:A12,E9:E12,1,2)",
+      "excel": 0.999
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C7,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,D1:D3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,E1:E3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C9:D10,1,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A9:A12,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B5:B8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,E5:E8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B9:B12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,D9:D12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,E9:E12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C7,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A7,D1:D3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(A5:A7,E1:E3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(A5:A7,C9:D10,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B5:B8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,E5:E8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B9:B12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,D9:D12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,E9:E12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C7,1,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,D1:D3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(C1:C3,E1:E3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(C1:C3,C9:D10,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,B5:B8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,C5:C8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,E5:E8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,B9:B12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,D9:D12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,E9:E12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,C5:C7,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(D1:D3,D1:D3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(D1:D3,E1:E3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(D1:D3,C9:D10,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D1:D3,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B5:B8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,E5:E8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B9:B12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,D9:D12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,E9:E12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C7,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,D1:D3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,E1:E3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C9:D10,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,B5:B8,1,2)",
+      "excel": 0.3
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C8,1,2)",
+      "excel": 0.1
+    },
+    {
+      "formula": "PROB(A5:B6,E5:E8,1,2)",
+      "excel": 0.25
+    },
+    {
+      "formula": "PROB(A5:B6,B9:B12,1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:B6,D9:D12,1,2)",
+      "excel": 0.6
+    },
+    {
+      "formula": "PROB(A5:B6,E9:E12,1,2)",
+      "excel": 0.001
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C7,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,D1:D3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,E1:E3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C9:D10,1,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:B6,B1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,B5:B8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,C5:C8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,E5:E8,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,B9:B12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,D9:D12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,E9:E12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,C5:C7,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,D1:D3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,E1:E3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,C9:D10,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A1,B1,1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,0)",
+      "excel": 0.1
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,1)",
+      "excel": 0.2
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,2)",
+      "excel": 0.3
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,5)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,1,1)",
+      "excel": 0.2
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,0,0.9)",
+      "excel": 0.1
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,1.1,2.9)",
+      "excel": 0.3
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,B1,B2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,E1,2)",
+      "excel": 0.6000000000000001
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B8,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,0)",
+      "excel": 0.25
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,2)",
+      "excel": 0.25
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,5)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,1,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,0,0.9)",
+      "excel": 0.25
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,1.1,2.9)",
+      "excel": 0.25
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,B1,B2)",
+      "excel": 0.75
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,E1,2)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PROB(D5:D8,E5:E8,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(-1,2,3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-1,1,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-1,4.9,5.1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-0.5,2,3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-0.5,1,1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-0.5,4.9,5.1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(0,2,3,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(0,1,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(0,4.9,5.1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(0.5,2,3,TRUE)",
+      "excel": 0.350480947161671
+    },
+    {
+      "formula": "F.DIST(0.5,1,1,TRUE)",
+      "excel": 0.39182655203060723
+    },
+    {
+      "formula": "F.DIST(0.5,4.9,5.1,TRUE)",
+      "excel": 0.26079802793424206
+    },
+    {
+      "formula": "F.DIST(1,2,3,TRUE)",
+      "excel": 0.53524199845511
+    },
+    {
+      "formula": "F.DIST(1,1,1,TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "F.DIST(1,4.9,5.1,TRUE)",
+      "excel": 0.5143428032407864
+    },
+    {
+      "formula": "F.DIST(2,2,3,TRUE)",
+      "excel": 0.7194341411251526
+    },
+    {
+      "formula": "F.DIST(2,1,1,TRUE)",
+      "excel": 0.6081734479693928
+    },
+    {
+      "formula": "F.DIST(2,4.9,5.1,TRUE)",
+      "excel": 0.7671173053343264
+    },
+    {
+      "formula": "F.DIST(2.9,2,3,TRUE)",
+      "excel": 0.8009519745041561
+    },
+    {
+      "formula": "F.DIST(2.9,1,1,TRUE)",
+      "excel": 0.6619742523682387
+    },
+    {
+      "formula": "F.DIST(2.9,4.9,5.1,TRUE)",
+      "excel": 0.8632234813966487
+    },
+    {
+      "formula": "F.DIST(3,2,3,TRUE)",
+      "excel": 0.8075499102701247
+    },
+    {
+      "formula": "F.DIST(3,1,1,TRUE)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "F.DIST(3,4.9,5.1,TRUE)",
+      "excel": 0.8702965153994906
+    },
+    {
+      "formula": "F.DIST(4,2,3,TRUE)",
+      "excel": 0.8575728269453381
+    },
+    {
+      "formula": "F.DIST(4,1,1,TRUE)",
+      "excel": 0.7048327646991335
+    },
+    {
+      "formula": "F.DIST(4,4.9,5.1,TRUE)",
+      "excel": 0.9196497348425379
+    },
+    {
+      "formula": "F.DIST(5,2,3,TRUE)",
+      "excel": 0.8891420473657089
+    },
+    {
+      "formula": "F.DIST(5,1,1,TRUE)",
+      "excel": 0.73227952719877
+    },
+    {
+      "formula": "F.DIST(5,4.9,5.1,TRUE)",
+      "excel": 0.946334368540005
+    },
+    {
+      "formula": "F.DIST(6,2,3,TRUE)",
+      "excel": 0.9105572809000084
+    },
+    {
+      "formula": "F.DIST(6,1,1,TRUE)",
+      "excel": 0.7532482855711502
+    },
+    {
+      "formula": "F.DIST(6,4.9,5.1,TRUE)",
+      "excel": 0.9621189485680899
+    },
+    {
+      "formula": "F.DIST(10,2,3,TRUE)",
+      "excel": 0.952892492270786
+    },
+    {
+      "formula": "F.DIST(10,1,1,TRUE)",
+      "excel": 0.8050177709578633
+    },
+    {
+      "formula": "F.DIST(10,4.9,5.1,TRUE)",
+      "excel": 0.9867398262459991
+    },
+    {
+      "formula": "F.DIST(A1,2,3,TRUE)",
+      "excel": 0.8075499102701247
+    },
+    {
+      "formula": "F.DIST(A1,1,1,TRUE)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "F.DIST(A1,4.9,5.1,TRUE)",
+      "excel": 0.8702965153994906
+    },
+    {
+      "formula": "F.DIST(B2,2,3,TRUE)",
+      "excel": 0.7194341411251526
+    },
+    {
+      "formula": "F.DIST(B2,1,1,TRUE)",
+      "excel": 0.6081734479693928
+    },
+    {
+      "formula": "F.DIST(B2,4.9,5.1,TRUE)",
+      "excel": 0.7671173053343264
+    },
+    {
+      "formula": "F.DIST(C2,2,3,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(C2,1,1,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(C2,4.9,5.1,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(C3,2,3,TRUE)",
+      "excel": 0.53524199845511
+    },
+    {
+      "formula": "F.DIST(C3,1,1,TRUE)",
+      "excel": 0.5000000000000001
+    },
+    {
+      "formula": "F.DIST(C3,4.9,5.1,TRUE)",
+      "excel": 0.5143428032407864
+    },
+    {
+      "formula": "F.DIST(D3,2,3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(D3,1,1,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(D3,4.9,5.1,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(E1,2,3,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(E1,1,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(E1,4.9,5.1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(\"2\",2,3,TRUE)",
+      "excel": 0.7194341411251526
+    },
+    {
+      "formula": "F.DIST(\"2\",1,1,TRUE)",
+      "excel": 0.6081734479693928
+    },
+    {
+      "formula": "F.DIST(\"2\",4.9,5.1,TRUE)",
+      "excel": 0.7671173053343264
+    },
+    {
+      "formula": "F.DIST(2,-1,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,5,-1,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,0,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,5,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,0.5,5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,5,0.5,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,1,5,TRUE)",
+      "excel": 0.7835627707303143
+    },
+    {
+      "formula": "F.DIST(2,5,1,TRUE)",
+      "excel": 0.5110840804302806
+    },
+    {
+      "formula": "F.DIST(2,2.9,5,TRUE)",
+      "excel": 0.7699518541666883
+    },
+    {
+      "formula": "F.DIST(2,5,2.9,TRUE)",
+      "excel": 0.633938145260609
+    },
+    {
+      "formula": "F.DIST(2,5.9,5,TRUE)",
+      "excel": 0.7674886808696213
+    },
+    {
+      "formula": "F.DIST(2,5,5.9,TRUE)",
+      "excel": 0.7674886808696213
+    },
+    {
+      "formula": "F.DIST(2,C2,5,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(2,5,C2,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(2,D3,5,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(2,5,D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(-1,2,3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-1,1,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-1,4.9,5.1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-0.5,2,3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-0.5,1,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(-0.5,4.9,5.1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(0,2,3,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST(0,1,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(0,4.9,5.1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(0.5,2,3,FALSE)",
+      "excel": 0.4871392896287468
+    },
+    {
+      "formula": "F.DIST(0.5,1,1,FALSE)",
+      "excel": 0.3001054387190355
+    },
+    {
+      "formula": "F.DIST(0.5,4.9,5.1,FALSE)",
+      "excel": 0.616001643388132
+    },
+    {
+      "formula": "F.DIST(1,2,3,FALSE)",
+      "excel": 0.2788548009269341
+    },
+    {
+      "formula": "F.DIST(1,1,1,FALSE)",
+      "excel": 0.15915494309189543
+    },
+    {
+      "formula": "F.DIST(1,4.9,5.1,FALSE)",
+      "excel": 0.39761407921806974
+    },
+    {
+      "formula": "F.DIST(2,2,3,FALSE)",
+      "excel": 0.1202425109463632
+    },
+    {
+      "formula": "F.DIST(2,1,1,FALSE)",
+      "excel": 0.07502635967975887
+    },
+    {
+      "formula": "F.DIST(2,4.9,5.1,FALSE)",
+      "excel": 0.151998029152421
+    },
+    {
+      "formula": "F.DIST(2.9,2,3,FALSE)",
+      "excel": 0.06785728141903775
+    },
+    {
+      "formula": "F.DIST(2.9,1,1,FALSE)",
+      "excel": 0.04792769262526819
+    },
+    {
+      "formula": "F.DIST(2.9,4.9,5.1,FALSE)",
+      "excel": 0.07336089958909404
+    },
+    {
+      "formula": "F.DIST(3,2,3,FALSE)",
+      "excel": 0.06415002990995844
+    },
+    {
+      "formula": "F.DIST(3,1,1,FALSE)",
+      "excel": 0.0459440746184827
+    },
+    {
+      "formula": "F.DIST(3,4.9,5.1,FALSE)",
+      "excel": 0.0681795538575894
+    },
+    {
+      "formula": "F.DIST(4,2,3,FALSE)",
+      "excel": 0.038843774469453266
+    },
+    {
+      "formula": "F.DIST(4,1,1,FALSE)",
+      "excel": 0.03183098861837909
+    },
+    {
+      "formula": "F.DIST(4,4.9,5.1,FALSE)",
+      "excel": 0.03512579897593974
+    },
+    {
+      "formula": "F.DIST(5,2,3,FALSE)",
+      "excel": 0.02558260445406719
+    },
+    {
+      "formula": "F.DIST(5,1,1,FALSE)",
+      "excel": 0.02372541811390592
+    },
+    {
+      "formula": "F.DIST(5,4.9,5.1,FALSE)",
+      "excel": 0.020035169078398127
+    },
+    {
+      "formula": "F.DIST(6,2,3,FALSE)",
+      "excel": 0.017888543819998323
+    },
+    {
+      "formula": "F.DIST(6,1,1,FALSE)",
+      "excel": 0.018564209553182776
+    },
+    {
+      "formula": "F.DIST(6,4.9,5.1,FALSE)",
+      "excel": 0.012328587060365968
+    },
+    {
+      "formula": "F.DIST(10,2,3,FALSE)",
+      "excel": 0.0061444575298974825
+    },
+    {
+      "formula": "F.DIST(10,1,1,FALSE)",
+      "excel": 0.009150765837179465
+    },
+    {
+      "formula": "F.DIST(10,4.9,5.1,FALSE)",
+      "excel": 0.002845094751816286
+    },
+    {
+      "formula": "F.DIST(A1,2,3,FALSE)",
+      "excel": 0.06415002990995844
+    },
+    {
+      "formula": "F.DIST(A1,1,1,FALSE)",
+      "excel": 0.0459440746184827
+    },
+    {
+      "formula": "F.DIST(A1,4.9,5.1,FALSE)",
+      "excel": 0.0681795538575894
+    },
+    {
+      "formula": "F.DIST(B2,2,3,FALSE)",
+      "excel": 0.1202425109463632
+    },
+    {
+      "formula": "F.DIST(B2,1,1,FALSE)",
+      "excel": 0.07502635967975887
+    },
+    {
+      "formula": "F.DIST(B2,4.9,5.1,FALSE)",
+      "excel": 0.151998029152421
+    },
+    {
+      "formula": "F.DIST(C2,2,3,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(C2,1,1,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(C2,4.9,5.1,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(C3,2,3,FALSE)",
+      "excel": 0.2788548009269341
+    },
+    {
+      "formula": "F.DIST(C3,1,1,FALSE)",
+      "excel": 0.15915494309189543
+    },
+    {
+      "formula": "F.DIST(C3,4.9,5.1,FALSE)",
+      "excel": 0.39761407921806974
+    },
+    {
+      "formula": "F.DIST(D3,2,3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(D3,1,1,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(D3,4.9,5.1,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(E1,2,3,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST(E1,1,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(E1,4.9,5.1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "F.DIST(\"2\",2,3,FALSE)",
+      "excel": 0.1202425109463632
+    },
+    {
+      "formula": "F.DIST(\"2\",1,1,FALSE)",
+      "excel": 0.07502635967975887
+    },
+    {
+      "formula": "F.DIST(\"2\",4.9,5.1,FALSE)",
+      "excel": 0.151998029152421
+    },
+    {
+      "formula": "F.DIST(2,-1,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,5,-1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,0,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,5,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,0.5,5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,5,0.5,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST(2,1,5,FALSE)",
+      "excel": 0.09782159787072316
+    },
+    {
+      "formula": "F.DIST(2,5,1,FALSE)",
+      "excel": 0.10083488525817594
+    },
+    {
+      "formula": "F.DIST(2,2.9,5,FALSE)",
+      "excel": 0.12780452546295093
+    },
+    {
+      "formula": "F.DIST(2,5,2.9,FALSE)",
+      "excel": 0.13207044692929354
+    },
+    {
+      "formula": "F.DIST(2,5.9,5,FALSE)",
+      "excel": 0.15808023109480054
+    },
+    {
+      "formula": "F.DIST(2,5,5.9,FALSE)",
+      "excel": 0.15808023109480054
+    },
+    {
+      "formula": "F.DIST(2,C2,5,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(2,5,C2,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(2,D3,5,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(2,5,D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(1,3,5,0)",
+      "excel": 0.36117447894228527
+    },
+    {
+      "formula": "F.DIST(1,3,5,1)",
+      "excel": 0.5351452100063648
+    },
+    {
+      "formula": "F.DIST(1,3,5,-1)",
+      "excel": 0.5351452100063648
+    },
+    {
+      "formula": "F.DIST(1,3,5,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST(1,3,5,C3)",
+      "excel": 0.5351452100063648
+    },
+    {
+      "formula": "F.DIST(1,3,5,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST(1,3,5,E1)",
+      "excel": 0.36117447894228527
+    },
+    {
+      "formula": "F.DIST.RT(-1,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST.RT(-1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST.RT(-1,4.9,5.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST.RT(-0.5,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST.RT(-0.5,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST.RT(-0.5,4.9,5.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.DIST.RT(0,2,3)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST.RT(0,1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST.RT(0,4.9,5.1)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST.RT(0.5,2,3)",
+      "excel": 0.649519052838329
+    },
+    {
+      "formula": "F.DIST.RT(0.5,1,1)",
+      "excel": 0.6081734479693928
+    },
+    {
+      "formula": "F.DIST.RT(0.5,4.9,5.1)",
+      "excel": 0.7392019720657579
+    },
+    {
+      "formula": "F.DIST.RT(1,2,3)",
+      "excel": 0.46475800154489
+    },
+    {
+      "formula": "F.DIST.RT(1,1,1)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "F.DIST.RT(1,4.9,5.1)",
+      "excel": 0.4856571967592136
+    },
+    {
+      "formula": "F.DIST.RT(2,2,3)",
+      "excel": 0.28056585887484736
+    },
+    {
+      "formula": "F.DIST.RT(2,1,1)",
+      "excel": 0.39182655203060723
+    },
+    {
+      "formula": "F.DIST.RT(2,4.9,5.1)",
+      "excel": 0.23288269466567357
+    },
+    {
+      "formula": "F.DIST.RT(2.9,2,3)",
+      "excel": 0.19904802549584388
+    },
+    {
+      "formula": "F.DIST.RT(2.9,1,1)",
+      "excel": 0.3380257476317613
+    },
+    {
+      "formula": "F.DIST.RT(2.9,4.9,5.1)",
+      "excel": 0.13677651860335124
+    },
+    {
+      "formula": "F.DIST.RT(3,2,3)",
+      "excel": 0.19245008972987526
+    },
+    {
+      "formula": "F.DIST.RT(3,1,1)",
+      "excel": 0.33333333333333337
+    },
+    {
+      "formula": "F.DIST.RT(3,4.9,5.1)",
+      "excel": 0.12970348460050937
+    },
+    {
+      "formula": "F.DIST.RT(4,2,3)",
+      "excel": 0.1424271730546619
+    },
+    {
+      "formula": "F.DIST.RT(4,1,1)",
+      "excel": 0.2951672353008665
+    },
+    {
+      "formula": "F.DIST.RT(4,4.9,5.1)",
+      "excel": 0.0803502651574621
+    },
+    {
+      "formula": "F.DIST.RT(5,2,3)",
+      "excel": 0.11085795263429107
+    },
+    {
+      "formula": "F.DIST.RT(5,1,1)",
+      "excel": 0.26772047280123
+    },
+    {
+      "formula": "F.DIST.RT(5,4.9,5.1)",
+      "excel": 0.053665631459994964
+    },
+    {
+      "formula": "F.DIST.RT(6,2,3)",
+      "excel": 0.08944271909999162
+    },
+    {
+      "formula": "F.DIST.RT(6,1,1)",
+      "excel": 0.24675171442884983
+    },
+    {
+      "formula": "F.DIST.RT(6,4.9,5.1)",
+      "excel": 0.03788105143191019
+    },
+    {
+      "formula": "F.DIST.RT(10,2,3)",
+      "excel": 0.047107507729214036
+    },
+    {
+      "formula": "F.DIST.RT(10,1,1)",
+      "excel": 0.19498222904213666
+    },
+    {
+      "formula": "F.DIST.RT(10,4.9,5.1)",
+      "excel": 0.013260173754000909
+    },
+    {
+      "formula": "F.DIST.RT(A1,2,3)",
+      "excel": 0.19245008972987526
+    },
+    {
+      "formula": "F.DIST.RT(A1,1,1)",
+      "excel": 0.33333333333333337
+    },
+    {
+      "formula": "F.DIST.RT(A1,4.9,5.1)",
+      "excel": 0.12970348460050937
+    },
+    {
+      "formula": "F.DIST.RT(B2,2,3)",
+      "excel": 0.28056585887484736
+    },
+    {
+      "formula": "F.DIST.RT(B2,1,1)",
+      "excel": 0.39182655203060723
+    },
+    {
+      "formula": "F.DIST.RT(B2,4.9,5.1)",
+      "excel": 0.23288269466567357
+    },
+    {
+      "formula": "F.DIST.RT(C2,2,3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST.RT(C2,1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST.RT(C2,4.9,5.1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.DIST.RT(C3,2,3)",
+      "excel": 0.46475800154489
+    },
+    {
+      "formula": "F.DIST.RT(C3,1,1)",
+      "excel": 0.4999999999999999
+    },
+    {
+      "formula": "F.DIST.RT(C3,4.9,5.1)",
+      "excel": 0.4856571967592136
+    },
+    {
+      "formula": "F.DIST.RT(D3,2,3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST.RT(D3,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST.RT(D3,4.9,5.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.DIST.RT(E1,2,3)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST.RT(E1,1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST.RT(E1,4.9,5.1)",
+      "excel": 1
+    },
+    {
+      "formula": "F.DIST.RT(\"2\",2,3)",
+      "excel": 0.28056585887484736
+    },
+    {
+      "formula": "F.DIST.RT(\"2\",1,1)",
+      "excel": 0.39182655203060723
+    },
+    {
+      "formula": "F.DIST.RT(\"2\",4.9,5.1)",
+      "excel": 0.23288269466567357
+    },
+    {
+      "formula": "F.INV(-0.1,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(-0.1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(-0.1,4.9,5.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(0,2,3)",
+      "excel": 0
+    },
+    {
+      "formula": "F.INV(0,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "F.INV(0,4.9,5.1)",
+      "excel": 0
+    },
+    {
+      "formula": "F.INV(0.001,2,3)",
+      "excel": 0.0010008340747537207
+    },
+    {
+      "formula": "F.INV(0.001,1,1)",
+      "excel": 0.000002467405158990142
+    },
+    {
+      "formula": "F.INV(0.001,4.9,5.1)",
+      "excel": 0.01933803262637587
+    },
+    {
+      "formula": "F.INV(5%,2,3)",
+      "excel": 0.05218037761825028
+    },
+    {
+      "formula": "F.INV(5%,1,1)",
+      "excel": 0.006193958657108192
+    },
+    {
+      "formula": "F.INV(5%,4.9,5.1)",
+      "excel": 0.15984510364549825
+    },
+    {
+      "formula": "F.INV(25%,2,3)",
+      "excel": 0.3171205928321395
+    },
+    {
+      "formula": "F.INV(25%,1,1)",
+      "excel": 0.17157287525380985
+    },
+    {
+      "formula": "F.INV(25%,4.9,5.1)",
+      "excel": 0.4825557016972094
+    },
+    {
+      "formula": "F.INV(50%,2,3)",
+      "excel": 0.8811015779522992
+    },
+    {
+      "formula": "F.INV(50%,1,1)",
+      "excel": 0.9999999999999999
+    },
+    {
+      "formula": "F.INV(50%,4.9,5.1)",
+      "excel": 0.9645622968470942
+    },
+    {
+      "formula": "F.INV(95%,2,3)",
+      "excel": 9.552094495921155
+    },
+    {
+      "formula": "F.INV(95%,1,1)",
+      "excel": 161.44763879758827
+    },
+    {
+      "formula": "F.INV(95%,4.9,5.1)",
+      "excel": 5.192167772803921
+    },
+    {
+      "formula": "F.INV(0.999,2,3)",
+      "excel": 148.49999999999994
+    },
+    {
+      "formula": "F.INV(0.999,1,1)",
+      "excel": 405284.0679028481
+    },
+    {
+      "formula": "F.INV(0.999,4.9,5.1)",
+      "excel": 31.08500557175377
+    },
+    {
+      "formula": "F.INV(1,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(1,4.9,5.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(1.1,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(1.1,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(1.1,4.9,5.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(C2,2,3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.INV(C2,1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.INV(C2,4.9,5.1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.INV(C3,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(C3,1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(C3,4.9,5.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(D3,2,3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.INV(D3,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.INV(D3,4.9,5.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.INV(E1,2,3)",
+      "excel": 0
+    },
+    {
+      "formula": "F.INV(E1,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "F.INV(E1,4.9,5.1)",
+      "excel": 0
+    },
+    {
+      "formula": "F.INV(B6,2,3)",
+      "excel": 0.24059581260479215
+    },
+    {
+      "formula": "F.INV(B6,1,1)",
+      "excel": 0.10557280900008412
+    },
+    {
+      "formula": "F.INV(B6,4.9,5.1)",
+      "excel": 0.4035550739828575
+    },
+    {
+      "formula": "F.INV(\"0.5\",2,3)",
+      "excel": 0.8811015779522992
+    },
+    {
+      "formula": "F.INV(\"0.5\",1,1)",
+      "excel": 0.9999999999999999
+    },
+    {
+      "formula": "F.INV(\"0.5\",4.9,5.1)",
+      "excel": 0.9645622968470942
+    },
+    {
+      "formula": "F.INV(50%,-1,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(50%,5,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(50%,0,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(50%,5,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(50%,0.5,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(50%,5,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "F.INV(50%,1,5)",
+      "excel": 0.5280737689526199
+    },
+    {
+      "formula": "F.INV(50%,5,1)",
+      "excel": 1.8936748211966667
+    },
+    {
+      "formula": "F.INV(50%,2.9,5)",
+      "excel": 0.7987697769322357
+    },
+    {
+      "formula": "F.INV(50%,5,2.9)",
+      "excel": 1.2519251840506684
+    },
+    {
+      "formula": "F.INV(50%,5.9,5)",
+      "excel": 1
+    },
+    {
+      "formula": "F.INV(50%,5,5.9)",
+      "excel": 1
+    },
+    {
+      "formula": "F.INV(50%,C2,5)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.INV(50%,5,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "F.INV(50%,D3,5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "F.INV(50%,5,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.INV(0,25%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(0,75%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(1,25%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(1,75%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(2,50%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(2,25%,50%)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(2,75%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(3,50%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(3,25%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(3,75%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(4,50%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(4,25%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(4,75%,50%)",
+      "excel": 3
+    },
+    {
+      "formula": "BINOM.INV(5,75%,50%)",
+      "excel": 4
+    },
+    {
+      "formula": "BINOM.INV(6,50%,50%)",
+      "excel": 3
+    },
+    {
+      "formula": "BINOM.INV(6,25%,50%)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(6,75%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(7,50%,50%)",
+      "excel": 4,
+      "wasm": 3
+    },
+    {
+      "formula": "BINOM.INV(7,25%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(7,75%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(8,50%,50%)",
+      "excel": 4
+    },
+    {
+      "formula": "BINOM.INV(8,25%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(8,75%,50%)",
+      "excel": 6
+    },
+    {
+      "formula": "BINOM.INV(9,50%,50%)",
+      "excel": 4
+    },
+    {
+      "formula": "BINOM.INV(9,25%,50%)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(9,75%,50%)",
+      "excel": 7
+    },
+    {
+      "formula": "BINOM.INV(10,50%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(10,75%,50%)",
+      "excel": 8
+    },
+    {
+      "formula": "BINOM.INV(11,50%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(11,25%,50%)",
+      "excel": 3
+    },
+    {
+      "formula": "BINOM.INV(11,75%,50%)",
+      "excel": 8
+    },
+    {
+      "formula": "BINOM.INV(15,50%,50%)",
+      "excel": 7
+    },
+    {
+      "formula": "BINOM.INV(15,25%,50%)",
+      "excel": 4
+    },
+    {
+      "formula": "BINOM.INV(15,75%,50%)",
+      "excel": 11
+    },
+    {
+      "formula": "BINOM.INV(17,50%,50%)",
+      "excel": 9,
+      "wasm": 8
+    },
+    {
+      "formula": "BINOM.INV(17,25%,50%)",
+      "excel": 4
+    },
+    {
+      "formula": "BINOM.INV(17,75%,50%)",
+      "excel": 13
+    },
+    {
+      "formula": "BINOM.INV(19,50%,50%)",
+      "excel": 10,
+      "wasm": 9
+    },
+    {
+      "formula": "BINOM.INV(19,25%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(19,75%,50%)",
+      "excel": 14
+    },
+    {
+      "formula": "BINOM.INV(21,50%,50%)",
+      "excel": 10
+    },
+    {
+      "formula": "BINOM.INV(21,25%,50%)",
+      "excel": 5
+    },
+    {
+      "formula": "BINOM.INV(21,75%,50%)",
+      "excel": 16
+    },
+    {
+      "formula": "BINOM.INV(25,50%,50%)",
+      "excel": 13,
+      "wasm": 12
+    },
+    {
+      "formula": "BINOM.INV(25,25%,50%)",
+      "excel": 6
+    },
+    {
+      "formula": "BINOM.INV(25,75%,50%)",
+      "excel": 19
+    },
+    {
+      "formula": "BINOM.INV(31,50%,50%)",
+      "excel": 16,
+      "wasm": 15
+    },
+    {
+      "formula": "BINOM.INV(31,25%,50%)",
+      "excel": 8
+    },
+    {
+      "formula": "BINOM.INV(31,75%,50%)",
+      "excel": 23
+    },
+    {
+      "formula": "BINOM.INV(51,50%,50%)",
+      "excel": 25
+    },
+    {
+      "formula": "BINOM.INV(51,25%,50%)",
+      "excel": 13
+    },
+    {
+      "formula": "BINOM.INV(51,75%,50%)",
+      "excel": 38
+    },
+    {
+      "formula": "BINOM.INV(101,50%,50%)",
+      "excel": 50
+    },
+    {
+      "formula": "BINOM.INV(101,25%,50%)",
+      "excel": 25
+    },
+    {
+      "formula": "BINOM.INV(101,75%,50%)",
+      "excel": 76
+    },
+    {
+      "formula": "BINOM.INV(1,0.5,0.5)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(2,0.5,0.25)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(2,0.5,0.75)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(3,0.5,0.125)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.INV(3,0.5,0.875)",
+      "excel": 2
+    },
+    {
+      "formula": "BINOM.INV(4,0.5,0.0625)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(4,0.5,0.3125)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(5,0.5,0.1875)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.INV(1,0.25,0.75)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(1,0.75,0.25)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(2,0.25,0.5625)",
+      "excel": 1,
+      "wasm": 0
+    },
+    {
+      "formula": "BINOM.INV(10,0.2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(0,0.5,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(5,0.1,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(1,0.5,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.INV(10,0.9,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,2,4,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,0,4,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,0,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,0,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,0,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,2,2,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,3,2,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,1,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,1,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.1,2,2,3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2.9,2.9,3.9,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,2,1,2,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,2,4,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,0,4,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,0,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,0,0,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,0,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,2,2,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,3,2,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,1,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,1,1,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,1,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.1,2,2,3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2.9,2.9,3.9,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,2,1,2,FALSE)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,2,4,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,0,4,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,0,0,0)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,0,0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,2,2,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,3,2,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,1,1,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,1,1,0)",
+      "excel": 1
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,1,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.1,2,2,3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2.9,2.9,3.9,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,2,1,2,0)",
+      "excel": 0
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,2,4,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,0,4,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,0,0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,0,0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,2,2,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,3,2,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,1,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,1,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.1,2,2,3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2.9,2.9,3.9,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,2,1,2,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,2,4,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,2,0,4,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,0,0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,0,0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,3,2,2,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,3,2,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(1,0,1,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,0,1,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,1,1,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(-0.1,2,2,3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(0,2.9,2.9,3.9,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HYPGEOM.DIST(5,2,1,2,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(A5:A8,D9:D12,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,D9:D12,1)",
+      "excel": -0.1
+    },
+    {
+      "formula": "PROB(A5:A8,D9:D12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:A8,D9:D12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A8,B9:B12,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,B9:B12,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,B9:B12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:A8,B9:B12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C8,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C8,1)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C8,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C8,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C5:C7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,B5:B7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C1:C3,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A8,C1:C3,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,D9:D12,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,D9:D12,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,D9:D12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(D5:D8,D9:D12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(D5:D8,B9:B12,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,B9:B12,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,B9:B12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(D5:D8,B9:B12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C8,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C8,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C8,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C8,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C5:C7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,B5:B7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,B5:B7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,B5:B7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,B5:B7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C1:C3,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(D5:D8,C1:C3,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,D9:D12,0)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A9:A12,D9:D12,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A9:A12,D9:D12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A9:A12,D9:D12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A9:A12,B9:B12,0)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A9:A12,B9:B12,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A9:A12,B9:B12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A9:A12,B9:B12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C8,0)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C8,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C8,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C8,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C5:C7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,B5:B7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,B5:B7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,B5:B7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,B5:B7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C1:C3,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A9:A12,C1:C3,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,D9:D12,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:B6,D9:D12,1)",
+      "excel": 0.6
+    },
+    {
+      "formula": "PROB(A5:B6,D9:D12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:B6,D9:D12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:B6,B9:B12,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:B6,B9:B12,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:B6,B9:B12,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:B6,B9:B12,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C8,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C8,1)",
+      "excel": 0.1
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C8,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C8,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C5:C7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,B5:B7,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,B5:B7,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,B5:B7,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,B5:B7,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C1:C3,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:B6,C1:C3,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,D9:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,D9:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,D9:D12,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,D9:D12,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B9:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B9:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B9:B12,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,B9:B12,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C8,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C8,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C8,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C8,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C7,0)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C7,1)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C7,-1,4)",
+      "excel": 1
+    },
+    {
+      "formula": "PROB(A5:A7,C5:C7,2,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PROB(A5:A7,B5:B7,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,B5:B7,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,B5:B7,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,B5:B7,2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,C1:C3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,C1:C3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,C1:C3,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(A5:A7,C1:C3,2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,D9:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,D9:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,D9:D12,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,D9:D12,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B9:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B9:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B9:B12,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,B9:B12,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C8,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C8,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C8,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C8,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C7,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C7,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C7,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C5:C7,2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,B5:B7,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,B5:B7,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,B5:B7,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,B5:B7,2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C1:C3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C1:C3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C1:C3,-1,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(C1:C3,C1:C3,2,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PROB(E1:E3,D9:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,D9:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,D9:D12,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,D9:D12,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B9:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B9:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B9:B12,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,B9:B12,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C8,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C8,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C8,-1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C8,2,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C7,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C7,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C7,-1,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C5:C7,2,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,B5:B7,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,B5:B7,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,B5:B7,-1,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,B5:B7,2,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C1:C3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C1:C3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C1:C3,-1,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PROB(E1:E3,C1:C3,2,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,1,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(0,0,0,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(1,1,1,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,2,1,TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,1,TRUE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,1,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,1,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,1,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,0,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,1,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(1,1,1,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,2,1,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,1,FALSE)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,1,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,1,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,1,1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,0,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,1,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(1,1,1,0)",
+      "excel": 1
+    },
+    {
+      "formula": "BINOM.DIST(0,2,1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,1,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,1,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,1,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(1,1,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,2,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,1,C2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,1,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0,0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,0.5,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(1,1,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,2,1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BINOM.DIST(0,C2,1,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BINOM.DIST(0,D3,1,D3)",
+      "excel": "#DIV/0!"
+    }
+  ]
+}

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 948,
-  "implementationRate": 57.7,
+  "contractCount": 958,
+  "implementationRate": 58,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1730,
-    "roundtripTested": 1090,
+    "implemented": 1740,
+    "roundtripTested": 1100,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 570,
+    "native": 580,
     "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1180,
+    "unknown": 1170,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1090,
+    "roundtrip-tested": 1100,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1180,
+    "proposed": 1170,
     "specified": 10
   },
   "contracts": [
@@ -7623,6 +7623,86 @@
     {
       "id": "XLSX-570",
       "title": "CHISQ.TEST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-571",
+      "title": "BINOM.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-572",
+      "title": "BINOM.DIST.RANGE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-573",
+      "title": "BINOM.INV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-574",
+      "title": "NEGBINOM.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-575",
+      "title": "HYPGEOM.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-576",
+      "title": "POISSON.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-577",
+      "title": "PROB",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-578",
+      "title": "F.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-579",
+      "title": "F.DIST.RT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-580",
+      "title": "F.INV",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

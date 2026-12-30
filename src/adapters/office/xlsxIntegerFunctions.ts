@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const discreteFunctions=[
+  {id:"xlsx.571",name:"BINOM.DIST",description:"정해진 횟수만큼 시행할 때 성공 횟수의 이항확률을 구합니다.",arity:"discrete",required:4,help:"성공 횟수, 시행 횟수, 성공 확률, 누적",example:"2, 5, 50%, FALSE"},
+  {id:"xlsx.572",name:"BINOM.DIST.RANGE",description:"성공 횟수가 지정한 구간에 속할 확률을 구합니다.",arity:"discrete",required:3,help:"시행 횟수, 성공 확률, 최소 횟수, 최대 횟수(선택)",example:"5, 50%, 1, 3"},
+  {id:"xlsx.573",name:"BINOM.INV",description:"누적확률이 기준 이상이 되는 가장 작은 성공 횟수를 구합니다.",arity:"discrete",required:3,help:"시행 횟수, 성공 확률, 기준 확률",example:"10, 25%, 95%"},
+  {id:"xlsx.574",name:"NEGBINOM.DIST",description:"목표 횟수만큼 성공하기 전까지의 실패 횟수에 대한 확률을 구합니다.",arity:"discrete",required:4,help:"실패 횟수, 목표 성공 횟수, 성공 확률, 누적",example:"2, 3, 50%, TRUE"},
+  {id:"xlsx.575",name:"HYPGEOM.DIST",description:"복원 없이 뽑은 표본의 성공 횟수에 대한 확률을 구합니다.",arity:"discrete",required:5,help:"표본 성공 수, 표본 크기, 모집단 성공 수, 모집단 크기, 누적",example:"1, 5, 6, 20, FALSE"},
+  {id:"xlsx.576",name:"POISSON.DIST",description:"주어진 평균에서 사건 발생 횟수의 포아송 확률을 구합니다.",arity:"discrete",required:3,help:"발생 횟수, 평균, 누적",example:"2, 3, TRUE"},
+  {id:"xlsx.577",name:"PROB",description:"지정한 값 또는 구간에 대응하는 확률을 합합니다.",arity:"discrete",required:3,help:"값 범위, 확률 범위, 하한, 상한(선택)",example:"A2:A4, B2:B4, 1, 2"},
+  {id:"xlsx.578",name:"F.DIST",description:"F분포의 누적확률 또는 확률밀도를 구합니다.",arity:"discrete",required:4,help:"값, 분자 자유도, 분모 자유도, 누적",example:"1, 5, 5, TRUE"},
+  {id:"xlsx.579",name:"F.DIST.RT",description:"F분포의 오른쪽 꼬리 확률을 구합니다.",arity:"discrete",required:3,help:"값, 분자 자유도, 분모 자유도",example:"1, 5, 5"},
+  {id:"xlsx.580",name:"F.INV",description:"F분포에서 누적확률에 해당하는 값을 구합니다.",arity:"discrete",required:3,help:"누적확률, 분자 자유도, 분모 자유도",example:"95%, 5, 10"},
+] as const;
+
 export const gammaFunctions=[
   {id:"xlsx.561",name:"GAMMA",description:"입력값에 대한 감마 함수의 값을 구합니다.",arity:"distribution",required:1,help:"값",example:"5"},
   {id:"xlsx.562",name:"GAMMA.DIST",description:"감마분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 형상 α, 척도 β, 누적",example:"2, 3, 1, TRUE"},
@@ -211,7 +224,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -222,7 +235,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
-  distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
+  discrete:"분포 함수 인수",distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
   rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
   trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
@@ -738,7 +751,9 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   }
   const businessDays=arity==="workday"||arity==="networkDays";
   const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
-  const [min,max]=entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
+  const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB";
+  const [min,max]=entry.arity==="discrete"?[entry.required,entry.required+(optionalLimit?1:0)]:
+    entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
     arity==="many"?[1,255]:
     arity==="percentRank"||arity==="rankAvg"?[2,3]:arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
     businessDays?[2,4]:arity==="days360"||arity==="yearBasis"?[2,3]:arity==="week"?[1,2]:
@@ -757,14 +772,17 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const dataIndex=arity==="rankAvg"?1:["percentile","percentRank","quartile","trimMean"].includes(arity)?0:-1;
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
-    if ((i===dataIndex||arity==="chiTest")&&!/^\$?[a-z]/i.test(part))
+    const probRange=entry.name==="PROB"&&i<2;
+    if ((i===dataIndex||arity==="chiTest"||probRange)&&!/^\$?[a-z]/i.test(part))
       throw Error((i+1)+"번째 인수는 셀 또는 범위로 입력하세요.");
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
-    if (arity!=="reference"&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
+    if (arity!=="reference"&&!probRange&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
     const ratio=(arity==="trimMean"||arity==="percentile")&&i===1||
-      arity==="distribution"&&(entry.name.endsWith(".INV")||entry.name==="CHISQ.INV.RT")&&i===0;
+      (arity==="distribution"&&entry.name.endsWith(".INV")||entry.name==="CHISQ.INV.RT"||entry.name==="F.INV")&&i===0||
+      (entry.name==="BINOM.DIST"||entry.name==="NEGBINOM.DIST")&&i===2||
+      entry.name==="BINOM.DIST.RANGE"&&i===1||entry.name==="BINOM.INV"&&i>0;
     const numeric=ratio&&token.endsWith("%")?token.slice(0,-1):token;
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(numeric)) {
       if (!Number.isFinite(Number(numeric))||numeric.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
@@ -772,7 +790,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
+    if (refs.length>2||(refs.length===2&&!probRange&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
@@ -910,12 +928,55 @@ function chiTestFormula(observed:string,expected:string,direct:string) {
   return recover+"("+direct+",IF(ISERROR("+total+"),"+total+","+fallback+"))";
 }
 
+function probabilityFormula(args:string[],direct:string) {
+  const [values,weights,lower,upper=lower]=args;
+  const a=matrixRange(values),b=matrixRange(weights);
+  if (Math.max(a.rows*a.cols,b.rows*b.cols)>4096)
+    throw Error("값과 확률은 각각 4096셀까지 입력하세요.");
+  const size=(s:string)=>"ROWS("+s+")*COLUMNS("+s+")";
+  const count=(s:string)=>"COUNT("+s+")";
+  // Excel checks the number of entries before inspecting cell errors.
+  const mismatch=size(values)+"<>"+size(weights);
+  const empty="OR("+count(values)+"=0,"+count(weights)+"=0)";
+  const total="SUM("+values+","+weights+")";
+  // On the reference build PROB accepts zero weights and tests the
+  // total. Preserve the native result whenever it is available.
+  const complete="AND("+count(values)+"="+size(values)+","+count(weights)+"="+size(weights)+
+    ",ABS(SUM("+weights+")-1)<=1E-12)";
+  const flat=(s:string)=>a.cols===b.cols?s:"TOCOL("+s+")";
+  const x=flat(values);
+  const sum="SUMPRODUCT(("+x+">="+lower+"+0)*("+x+"<="+upper+"+0)*"+flat(weights)+")";
+  const fallback="IF(ISERROR("+total+"),"+total+",IF("+empty+",1/0,IF("+complete+","+sum+","+direct+")))";
+  return "IF("+mismatch+",NA(),IFERROR("+direct+","+fallback+"))";
+}
+
+function hypergeometricFormula(args:string[],direct:string) {
+  // In a valid population, an impossible success count has mass zero.
+  // A sample of size zero has all its mass at zero.
+  const [x,sample,hits,pop]=args.map(s=>"TRUNC("+s+"+0)");
+  const valid=args.slice(0,4).map(s=>s+"+0>=0").concat(sample+"<="+pop,hits+"<="+pop);
+  const above=x+">MIN("+sample+","+hits+")";
+  const below=x+"<"+sample+"+"+hits+"-"+pop;
+  const degenerate="MIN("+sample+","+hits+")=0";
+  const edge="AND("+valid.join(",")+",OR("+above+","+below+","+degenerate+"))";
+  const result="IF("+args[4]+",IF("+below+",0,1),IF(OR("+below+","+above+"),0,1))";
+  return "IF(IFERROR("+edge+",FALSE),"+result+","+direct+")";
+}
+
 function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
   const [n,k]=args;
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  if (name==="PROB") return probabilityFormula(args,direct);
+  if (name==="HYPGEOM.DIST") return hypergeometricFormula(args,direct);
+  if (name==="BINOM.DIST"||name==="BINOM.INV"||name==="NEGBINOM.DIST") {
+    const p=args[2]+"+0";
+    const edge=name==="BINOM.DIST"?"AND("+n+"+0<1,"+k+"+0>=1,"+p+"=1,NOT("+args[3]+"))":
+      name==="BINOM.INV"?"OR("+k+"+0=0,"+k+"+0=1,"+p+"=0)":"OR("+p+"=0,"+p+"=1)";
+    return "IF(IFERROR("+edge+",FALSE),IF(ISNUMBER("+direct+"),#NUM!,"+direct+"),"+direct+")";
+  }
   if (name==="CHISQ.TEST") return chiTestFormula(n,k,direct);
   if (name==="GAMMA.DIST"&&args[3]!=="TRUE") {
     const boundary="AND("+n+"+0=0,"+k+"+0=1,"+args[2]+"+0>0,NOT("+args[3]+"))";
