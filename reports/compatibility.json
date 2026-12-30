@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1028,
-  "implementationRate": 60.3,
+  "contractCount": 1038,
+  "implementationRate": 60.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1810,
-    "roundtripTested": 1170,
+    "implemented": 1820,
+    "roundtripTested": 1180,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 640,
+    "native": 650,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1100,
+    "unknown": 1090,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1170,
+    "roundtrip-tested": 1180,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1100,
+    "proposed": 1090,
     "specified": 10
   },
   "contracts": [
@@ -8263,6 +8263,86 @@
     {
       "id": "XLSX-650",
       "title": "TBILLEQ",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-651",
+      "title": "TBILLPRICE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-652",
+      "title": "TBILLYIELD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-653",
+      "title": "ODDFPRICE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-654",
+      "title": "ODDFYIELD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-655",
+      "title": "ODDLPRICE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-656",
+      "title": "ODDLYIELD",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-657",
+      "title": "AMORDEGRC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-658",
+      "title": "AMORLINC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-659",
+      "title": "DISC 음수 수익률",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-660",
+      "title": "IRR 복수 근",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

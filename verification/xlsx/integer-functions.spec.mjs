@@ -1353,3 +1353,59 @@ test("XLSX-641~650 채권 이표와 수익률, 기준 선택과 날짜 저장 �
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-651~660 고급 금융과 단기 국채, 감가상각액 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("고급 금융").press("Enter");
+  await expect(button("TBILLPRICE")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("1년 이내");
+  await args.fill("45292,45474,D2");
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("TBILLYIELD").press("ArrowLeft");
+  await expect(button("TBILLPRICE")).toBeFocused();
+  await args.fill('"2023-02-29", "2025-01-01", 5%');
+  await expect(insert).toBeDisabled();
+  await args.fill('"2024-04-01", "2025-01-01", 5%');
+  const expected="TBILLPRICE(DATE(2024,4,1),DATE(2025,1,1),5%)";
+  await expect(pane).toContainText("="+expected);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-advanced";
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"="+expected});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 96.18");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [["D3","ODDLPRICE","45383,45474,45351,5%,4%,100,2,1"],["D4","AMORDEGRC","1000,45383,45657,100,3,20%,0"],["D5","DISC","45383,45658,102,100,0"]]) {
+    await open(address);
+    await button("고급 금융").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").result).toBeCloseTo(96.18055555555556,10);
+  expect(sheet.getCell("D3").result).toBeCloseTo(100.24317266891524,10);
+  expect(sheet.getCell("D4").result).toBeCloseTo(126,10);
+  expect(sheet.getCell("D5").result).toBeCloseTo(-0.02/0.75,10);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

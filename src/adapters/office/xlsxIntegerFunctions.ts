@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const advancedFunctions=[
+  {id:"xlsx.651",name:"TBILLPRICE",description:"단기 국채의 액면 100당 가격을 구합니다.",arity:"advanced",required:3,max:3,dates:2,rates:[2],help:"결제일, 만기일, 할인율",example:'"2024-04-01", "2025-01-01", 5%'},
+  {id:"xlsx.652",name:"TBILLYIELD",description:"단기 국채의 연 수익률을 구합니다.",arity:"advanced",required:3,max:3,dates:2,rates:[],help:"결제일, 만기일, 가격",example:'"2024-04-01", "2025-01-01", 98'},
+  {id:"xlsx.653",name:"ODDFPRICE",description:"첫 이자 기간이 불규칙한 채권의 액면 100당 가격을 구합니다.",arity:"advanced",required:8,max:9,dates:4,rates:[4,5],help:"결제일, 만기일, 발행일, 첫 이자일, 이율, 수익률, 상환액, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", "2024-02-29", "2024-07-01", 5%, 4%, 100, 2, 0'},
+  {id:"xlsx.654",name:"ODDFYIELD",description:"첫 이자 기간이 불규칙한 채권의 연 수익률을 구합니다.",arity:"advanced",required:8,max:9,dates:4,rates:[4],help:"결제일, 만기일, 발행일, 첫 이자일, 이율, 가격, 상환액, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", "2024-02-29", "2024-07-01", 5%, 98, 100, 2, 0'},
+  {id:"xlsx.655",name:"ODDLPRICE",description:"마지막 이자 기간이 불규칙한 채권의 액면 100당 가격을 구합니다.",arity:"advanced",required:7,max:8,dates:3,rates:[3,4],help:"결제일, 만기일, 마지막 이자일, 이율, 수익률, 상환액, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2024-07-01", "2024-02-29", 5%, 4%, 100, 2, 0'},
+  {id:"xlsx.656",name:"ODDLYIELD",description:"마지막 이자 기간이 불규칙한 채권의 연 수익률을 구합니다.",arity:"advanced",required:7,max:8,dates:3,rates:[3],help:"결제일, 만기일, 마지막 이자일, 이율, 가격, 상환액, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2024-07-01", "2024-02-29", 5%, 98, 100, 2, 0'},
+  {id:"xlsx.657",name:"AMORDEGRC",description:"가속상각 계수를 적용해 회계 기간별 감가상각액을 구합니다.",arity:"advanced",required:6,max:7,dates:2,rates:[5],help:"취득 원가, 구입일, 첫 결산일, 잔존 가치, 기간, 상각률, [기준]",example:'1000, "2024-04-01", "2024-12-31", 100, 1, 20%, 0'},
+  {id:"xlsx.658",name:"AMORLINC",description:"정액법으로 회계 기간별 감가상각액을 구합니다.",arity:"advanced",required:6,max:7,dates:2,rates:[5],help:"취득 원가, 구입일, 첫 결산일, 잔존 가치, 기간, 상각률, [기준]",example:'1000, "2024-04-01", "2024-12-31", 100, 1, 20%, 0'},
+  {id:"xlsx.659",name:"DISC",description:"가격이 상환액보다 높을 때 음수인 연 할인율을 구합니다.",arity:"advanced",required:4,max:5,dates:2,rates:[],help:"결제일, 만기일, 가격, 상환액, [기준]",example:'"2024-04-01", "2025-01-01", 102, 100, 0'},
+  {id:"xlsx.660",name:"IRR",description:"추정 이율을 바꿔 여러 내부수익률 중 하나를 찾습니다.",arity:"advanced",required:1,max:2,dates:0,rates:[1],help:"현금흐름 범위, [추정 이율]",example:'A2:A4, 20%'},
+] as const;
+
 export const couponFunctions=[
   {id:"xlsx.641",name:"YIELD",description:"정기 이자 지급 채권의 연 수익률을 구합니다.",arity:"coupon",required:6,max:7,dates:2,rates:[2],help:"결제일, 만기일, 이율, 가격, 상환액, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 5%, 98, 100, 2, 0'},
   {id:"xlsx.642",name:"DURATION",description:"현금 흐름의 현재 가치로 가중한 평균 회수 기간(년)을 구합니다.",arity:"coupon",required:5,max:6,dates:2,rates:[2,3],help:"결제일, 만기일, 이율, 수익률, 연간 지급 횟수, [기준]",example:'"2024-04-01", "2025-01-01", 5%, 4%, 2, 0'},
@@ -315,7 +328,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -326,6 +339,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  advanced:"고급 금융 인수",
   coupon:"채권 이표 인수",
   bond:"채권 가격 인수",
   discount:"금융 할인·감가상각 인수",
@@ -535,9 +549,10 @@ function bondDate(token:string) {
 }
 
 type BondEntry=typeof bondFunctions[number];
-function bondPlan(entry:BondEntry|typeof couponFunctions[number],parts:string[],address:string) {
+type AdvancedEntry=typeof advancedFunctions[number];
+function bondPlan(entry:BondEntry|typeof couponFunctions[number]|AdvancedEntry,parts:string[],address:string) {
   const {name,required,max,dates,rates}=entry;
-  if (parts.length<required||parts.length>max) throw Error("채권 함수의 필수 인수와 선택 인수 개수를 확인하세요.");
+  if (parts.length<required||parts.length>max) throw Error("금융 함수의 필수 인수와 선택 인수 개수를 확인하세요.");
   const inputs:ReturnType<typeof matrixRange>[]=[];
   const args=parts.map((part,i)=>{
     if (!part) {
@@ -545,7 +560,14 @@ function bondPlan(entry:BondEntry|typeof couponFunctions[number],parts:string[],
       if (name==="ACCRINT"&&i===6&&parts.length===8) return "0";
       throw Error((i+1)+"번째 인수를 입력하세요.");
     }
-    if (i<dates&&part.startsWith('"')) return bondDate(part);
+    const dateStart=name==="AMORDEGRC"||name==="AMORLINC"?1:0;
+    if (i>=dateStart&&i<dateStart+dates&&part.startsWith('"')) return bondDate(part);
+    if (name==="IRR"&&i===0) {
+      const range=matrixRange(part.toUpperCase());
+      if (range.rows*range.cols>4096) throw Error("현금흐름은 4,096셀까지 지원합니다.");
+      inputs.push(range);
+      return part.toUpperCase();
+    }
     const token=part.toUpperCase();
     if (name==="ACCRINT"&&i===7&&(token==="TRUE"||token==="FALSE")) return token;
     if (numericLiteral(rates.some(index=>index===i)?token.replace(/%$/,""):token)) return token;
@@ -555,9 +577,99 @@ function bondPlan(entry:BondEntry|typeof couponFunctions[number],parts:string[],
   });
   // Excel rejects a three-argument ACCRINTM in a saved worksheet.
   if (name==="ACCRINTM"&&args.length===3) args.push("1000");
-  const formula=entry.arity==="coupon"?couponFormula(entry.name,args):bondFormula(entry.name,args);
+  const formula=entry.arity==="advanced"?advancedFormula(entry.name,args):
+    entry.arity==="coupon"?couponFormula(entry.name,args):bondFormula(entry.name,args);
   if (formula.length>8191) throw Error("수식이 너무 깁니다.");
   return gridPlan(formula,address,1,1,inputs,()=>formula);
+}
+
+// Fractional first coupons on actual/360 and actual/365 use the nominal
+// period only for the stub. Whole quasi-coupons each contribute one.
+function oddFirst(args:string[],direct:string,solve:boolean) {
+  const [settle,maturity,issue,first,rate,value,redemption,freq,basis="0"]=args;
+  const periods=(start:string)=>
+    `COUPNUM(${start},_first,_freq,1)-1+(COUPNCD(${start},_first,_freq,1)-${start})/_days`;
+  const price=(y:string)=>
+    `((_coupon*_term-PV(${y},_count,_coupon,_redemption))/(1+${y})^_left-_accrued)`;
+  // Start from the engine's yield. Use the same price formula to estimate
+  // the slope and refine the yield when that estimate misses the price.
+  const steps=Array.from({length:4},(_,i)=>
+    `_rate${i+1},LET(_r,_rate${i},_p,${price("_r")},`+
+    `IF(ABS(_p-_target)<1E-12,_r,_r-(_p-_target)*1E-6/(${price("_r+1E-6")}-_p)))`);
+  const result=solve
+    ? `LET(_target,${value},_rate0,_native/_freq,IF(ABS(${price("_rate0")}-_target)<1E-7,`+
+      `_native,LET(${steps.join(",")},_rate4*_freq)))`
+    : price(`${value}/_freq`);
+  return `LET(_native,${direct},IF(ISERROR(_native),_native,`+
+    `LET(_settle,INT(${settle}),_end,INT(${maturity}),_issue,INT(${issue}),_first,INT(${first}),`+
+    `_freq,TRUNC(${freq}),_basis,TRUNC(${basis}),_actual,OR(_basis=2,_basis=3),_days,IF(_basis=3,365,360)/_freq,`+
+    `_regular,IF(_actual,_first-_issue=_days,_issue=COUPPCD(_first-1,_first,_freq,1)),`+
+    `IF(OR(_regular,COUPPCD(_first,_end,_freq,1)<>_first),SQRT(-1),`+
+    `IF(AND(_actual,_first-_issue>_days),LET(_count,COUPNUM(_first,_end,_freq,1),_coupon,100*${rate}/_freq,`+
+    `_redemption,${redemption},_term,${periods("_issue")},_left,${periods("_settle")},`+
+    `_accrued,_coupon*(_settle-_issue)/_days,${result}),_native)))))`;
+}
+
+// Count complete periods forward from the last payment. EDATE keeps the
+// original day where possible and clips it for shorter months.
+function oddLast(args:string[],direct:string,solve:boolean) {
+  const [settle,maturity,last,rate,value,redemption,freq,basis="0"]=args;
+  const days=(a:string,b:string)=>
+    `IF(_basis=0,ROUND(360*${bondYear(a,b,"0")},0),IF(_basis=4,DAYS360(${a},${b},TRUE),${b}-${a}))`;
+  const shift=(n:string)=>`IF(${n}=0,_last,EDATE(_first,(${n}-1)*_step))`;
+  const segment=(target:string,prefix:string)=>{
+    const n="_"+prefix+"n",a="_"+prefix+"a",b="_"+prefix+"b";
+    const months=`(YEAR(${target})-YEAR(_last))*12+MONTH(${target})-MONTH(_last)`;
+    return `_guess${prefix},INT((${months})/_step),`+
+      `${n},_guess${prefix}-IF(${shift("_guess"+prefix)}>${target},1,0),`+
+      `${a},${shift(n)},${b},${shift("("+n+"+1)")},_${prefix}len,${days(a,b)},`;
+  };
+  const valueFormula=solve
+    ? `((_redemption+_coupon*_term)/(${value}+_coupon*_elapsed)-1)*_freq/_left`
+    : `(_redemption+_coupon*_term)/(1+${value}*_left/_freq)-_coupon*_elapsed`;
+  return `LET(_native,${direct},IF(ISERROR(_native),_native,`+
+    `LET(_settle,INT(${settle}),_end,INT(${maturity}),_last,INT(${last}),_freq,TRUNC(${freq}),`+
+    `_basis,TRUNC(${basis}),_step,12/_freq,_first,EDATE(_last,_step),_coupon,100*${rate}/_freq,_redemption,${redemption},`+
+    segment("_settle","s")+segment("_end","m")+
+    `_elapsed,_sn+${days("_sa","_settle")}/_slen,_tail,${days("_ma","_end")}/_mlen,`+
+    `_term,_mn+IF(AND(_basis=0,DAY(_end)=31,DAY(_ma)<30),_tail-1/_mlen,_tail),`+
+    `_left,IF(_sn=_mn,${days("_settle","_end")}/_slen,`+
+    `${days("_settle","_sb")}/_slen+_mn-_sn-1+_tail),${valueFormula})))`;
+}
+
+// The first charge is prorated. Excel rounds the first declining-balance
+// charge, then carries the unrounded balance into the remaining periods.
+function amortization(args:string[],direct:string,declining:boolean) {
+  const [cost,purchase,end,salvage,period,rate,basis="0"]=args;
+  const common=`LET(_native,${direct},_cost,${cost},_start,INT(${purchase}),_end,INT(${end}),`+
+    `_salvage,${salvage},_period,TRUNC(${period}),_rate,${rate},_basis,TRUNC(${basis}),`;
+  const invalid="OR(_cost<=0,_start<0,_start>_end,_salvage<0,_salvage>_cost,_period<0,"+
+    "_rate<=0,_basis<0,_basis=2,_basis>4"+(declining?",_rate>=0.5":"")+")";
+  const first=`_years,IF(_start=_end,1,IF(_basis=0,${bondYear("_start","_end","0")},`+
+    `YEARFRAC(IF(AND(OR(_basis=1,_basis=3),MONTH(_start)=2,DAY(_start)=29),_start-1,_start),_end,_basis))),`+
+    "_limit,_cost-_salvage,";
+  const linear="_charge,_cost*_rate,_initial,MIN(_limit,_charge*_years),"+
+    "IF(_period=0,_initial,MAX(0,MIN(_charge,_limit-_initial-(_period-1)*_charge)))";
+  const accelerated="_life,ROUNDUP(1/_rate,0),_factor,_rate*IF(_life<=4,1.5,IF(_life<=6,2,2.5)),"+
+    "_initial,MIN(_limit,ROUND(ROUND(_cost*_factor*_years,10),0)),_split,MAX(1,_life-2-IF(_start=_end,1,0)),"+
+    "_balance,(_cost-_initial)*(1-_factor)^MAX(0,MIN(_period,_split)-1),"+
+    "_amount,IF(_period<_split,_balance*_factor,_balance/2),"+
+    "IF(_period=0,_initial,IF(OR(_limit=0,_period>_split+1,AND(_period>1,"+
+    "IF(_period>_split,_balance/2,_balance)<_salvage)),0,ROUND(_amount,0)))";
+  return common+`IF(AND(ISERROR(_native),IFERROR(ERROR.TYPE(_native),0)<>6),_native,`+
+    `IF(${invalid},SQRT(-1),LET(${first}${declining?accelerated:linear}))))`;
+}
+
+function advancedFormula(name:AdvancedEntry["name"],args:string[]) {
+  const direct=name+"("+args.join(",")+")";
+  switch (name) {
+    case "ODDFPRICE": case "ODDFYIELD": return oddFirst(args,direct,name==="ODDFYIELD");
+    case "ODDLPRICE": case "ODDLYIELD": return oddLast(args,direct,name==="ODDLYIELD");
+    case "AMORDEGRC": case "AMORLINC": return amortization(args,direct,name==="AMORDEGRC");
+    case "DISC": return bondFormula(name,args);
+    case "IRR": return `IF(ISERROR(SUM(${args[0]})),VALUE("IRR"),${direct})`;
+    default: return direct;
+  }
 }
 
 function couponFormula(name:typeof couponFunctions[number]["name"],args:string[]) {
@@ -1186,7 +1298,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return lambdaPlan(entry,raw,address);
   if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
-  if (entry.arity==="bond"||entry.arity==="coupon") return bondPlan(entry,parts,address);
+  if (entry.arity==="bond"||entry.arity==="coupon"||entry.arity==="advanced") return bondPlan(entry,parts,address);
   if (entry.arity==="repayment"||entry.arity==="discount") return financialPlan(entry,parts,address);
   if (arity==="forecastGrid") return forecastGrid(entry.name,parts,address);
   if (arity==="ets") {
