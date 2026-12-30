@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 530,
+      "native": 540,
       "adapter": 1170,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1220,
+      "unknown": 1210,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1050,
+      "roundtrip-tested": 1060,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1220,
+      "proposed": 1210,
       "specified": 10
     }
   },
@@ -6003,19 +6003,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "기술 통계 10종. 평균과 편차, 표본·모집단 왜도, 초과 첨도, 양끝 제외 비율과 표준화 결과를 비교한다. 숫자가 없는 참조의 조화평균은 Excel과 같이 #N/A로 표시하고 입력 오류는 보존한다."
       },
       "featureCount": 10,
       "featureIds": [

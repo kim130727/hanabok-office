@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 908,
-  "implementationRate": 56.3,
+  "contractCount": 918,
+  "implementationRate": 56.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1690,
-    "roundtripTested": 1050,
+    "implemented": 1700,
+    "roundtripTested": 1060,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 530,
+    "native": 540,
     "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1220,
+    "unknown": 1210,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1050,
+    "roundtrip-tested": 1060,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1220,
+    "proposed": 1210,
     "specified": 10
   },
   "contracts": [
@@ -7303,6 +7303,86 @@
     {
       "id": "XLSX-530",
       "title": "ISNUMBER 오류 입력",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-531",
+      "title": "AVEDEV",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-532",
+      "title": "AVERAGEA",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-533",
+      "title": "DEVSQ",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-534",
+      "title": "GEOMEAN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-535",
+      "title": "HARMEAN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-536",
+      "title": "TRIMMEAN",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-537",
+      "title": "KURT",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-538",
+      "title": "SKEW",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-539",
+      "title": "SKEW.P",
+      "priority": "P1",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-540",
+      "title": "STANDARDIZE",
       "priority": "P1",
       "capability": "native",
       "status": "roundtrip-tested",

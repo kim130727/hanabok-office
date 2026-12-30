@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const statisticsFunctions=[
+  {id:"xlsx.531",name:"AVEDEV",description:"평균에서 각 값까지의 거리의 평균을 구합니다.",arity:"many",example:"A2:A4"},
+  {id:"xlsx.532",name:"AVERAGEA",description:"참조 범위의 논리값과 텍스트도 포함해 평균을 구합니다.",arity:"many",example:"A2:B4"},
+  {id:"xlsx.533",name:"DEVSQ",description:"각 값에서 평균을 뺀 차이를 제곱해 모두 더합니다.",arity:"many",example:"A2:A4"},
+  {id:"xlsx.534",name:"GEOMEAN",description:"양수의 기하평균을 구합니다.",arity:"many",example:"A2:A4"},
+  {id:"xlsx.535",name:"HARMEAN",description:"양수의 조화평균을 구합니다.",arity:"many",example:"A2:A4"},
+  {id:"xlsx.536",name:"TRIMMEAN",description:"작은 값과 큰 값을 같은 개수만큼 제외하고 평균을 구합니다.",arity:"trimMean",example:"A2:B4, 50%"},
+  {id:"xlsx.537",name:"KURT",description:"정규분포를 기준으로 표본의 초과 첨도를 구합니다.",arity:"many",example:"A2:B4"},
+  {id:"xlsx.538",name:"SKEW",description:"표본의 왜도를 구합니다.",arity:"many",example:"1, 2, 3, 9"},
+  {id:"xlsx.539",name:"SKEW.P",description:"모집단 전체의 왜도를 구합니다.",arity:"many",example:"1, 2, 3, 9"},
+  {id:"xlsx.540",name:"STANDARDIZE",description:"평균에서 표준편차의 몇 배만큼 떨어져 있는지 구합니다.",arity:"standardize",example:"A2, 4, 2"},
+] as const;
+
 export const informationFunctions=[
   {id:"xlsx.521",name:"CELL",description:"참조 범위 첫 셀의 주소, 내용 또는 서식 정보를 구합니다.",arity:"cellInfo",example:'"address", A2'},
   {id:"xlsx.522",name:"INFO",description:"현재 계산 환경이나 열려 있는 시트 정보를 구합니다.",arity:"environment",example:'"recalc"'},
@@ -159,7 +172,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -170,6 +183,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
   cellInfo:"정보 종류, 셀 또는 범위",environment:"정보 종류(큰따옴표로 입력)",
   errorType:"오류, 값 또는 셀 1개",formulaCheck:"수식을 검사할 셀 1개",refCheck:"셀, 범위 또는 값",
   parity:"숫자 또는 셀 1개",typeCheck:"셀 또는 값 1개",
@@ -625,7 +639,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   }
   const businessDays=arity==="workday"||arity==="networkDays";
   const [min,max]=arity==="many"?[1,255]:
-    arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
+    arity==="standardize"?[3,3]:arity==="address"?[2,5]:arity==="hyperlink"?[1,2]:
     businessDays?[2,4]:arity==="days360"||arity==="yearBasis"?[2,3]:arity==="week"?[1,2]:
     arity==="dateText"||arity==="timeText"||arity==="isoWeek"?[1,1]:
     arity==="byteSide"?[1,2]:arity==="byteMid"?[3,3]:arity==="byteReplace"?[4,4]:
@@ -641,17 +655,20 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return matrixPlan(entry.name,parts.map(s=>s.toUpperCase()),address);
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
+    if (arity==="trimMean"&&i===0&&!/^\$?[a-z]/i.test(part))
+      throw Error("첫 인수는 셀 또는 범위로 입력하세요.");
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
-    if (arity!=="reference"&&/^(TRUE|FALSE)$/.test(token)) return token;
-    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(token)) {
-      if (!Number.isFinite(Number(token))||token.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
+    if (arity!=="reference"&&!(arity==="trimMean"&&i===0)&&/^(TRUE|FALSE)$/.test(token)) return token;
+    const numeric=arity==="trimMean"&&i===1&&token.endsWith("%")?token.slice(0,-1):token;
+    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(numeric)) {
+      if (!Number.isFinite(Number(numeric))||numeric.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
         throw Error("숫자는 Excel의 정밀도 범위 안에서 유효 숫자 15자리까지 입력하세요.");
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&!(businessDays&&i===3)))
+    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!((arity==="arrayText"||arity==="trimMean")&&i===0)&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
@@ -770,6 +787,13 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  // With reference-only inputs Excel returns #N/A for no numbers. The
+  // engine returns #NUM! for that case as well as for nonpositive numbers.
+  // SUM propagates input errors so the guard does not mask them.
+  if (name==="HARMEAN"&&args.every(arg=>/^\$?[A-Z]/.test(arg)&&arg!=="TRUE"&&arg!=="FALSE")) {
+    const refs=args.join(",");
+    return "IF(IFERROR(AND(COUNT("+refs+")=0,SUM("+refs+")=0),FALSE),NA(),"+direct+")";
+  }
   if (name==="ADDRESS") return addressFormula(args);
   if (calendarFunctions.some(e=>e.name===name)) return calendarFormula(name,args);
   if (name==="TEXTBEFORE"||name==="TEXTAFTER") return sideFormula(name==="TEXTBEFORE",args,direct);

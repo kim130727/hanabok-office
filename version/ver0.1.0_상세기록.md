@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-531~540 기술 통계 함수)
+
+- **개발** — 수식 탭의 [기술 통계](../docs/하나복오피스_XLSX_기술_통계_함수.md)에 AVEDEV, AVERAGEA, DEVSQ, GEOMEAN, HARMEAN, TRIMMEAN, KURT, SKEW, SKEW.P, STANDARDIZE를 연결했다. TRIMMEAN의 제외 비율은 소수, 백분율 또는 셀 참조로 지정한다. 같은 비대칭 데이터의 표본 왜도와 모집단 왜도를 비교할 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729의 원식과 함수 모음 수식 354건을 Rust·WASM 저장 전후에 대조했다. 숫자가 없는 참조에서 HARMEAN의 #NUM!을 Excel의 #N/A로 보정했다. 0과 음수는 #NUM!으로 유지하고 원본 오류는 그대로 반환한다. 비율 변경 후 제외 개수의 짝수 내림, 작은 표본과 분산 0의 오류, 기존 내용 교체 확인과 버전 검사도 포함했다.
+- **검증** — 타입 검사, npm test 대상 407건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 918건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,700/3,000개(56.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 32건 통과. 키보드와 360px 폭, 잘못된 인수와 순환 참조 차단, 백분율과 두 왜도의 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-statistics.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-statistics-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-statistics.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-statistics-narrow.png)
+- **제한과 미확인** — 함수 모음에서 현재 시트의 셀과 범위를 지원한다. 외부 참조와 중첩 식은 제외했다. Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-541~550 분위수 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-521~530 정보 검사 함수)
 
 - **개발** — 수식 탭의 [정보 검사](../docs/하나복오피스_XLSX_정보_검사_함수.md)에 CELL, INFO, ERROR.TYPE, ISFORMULA, ISREF, ISEVEN, ISODD, ISNONTEXT, ISLOGICAL, ISNUMBER를 연결했다. 참조와 문자열을 구분하고 외부 통합 문서와 직접 순환 참조를 차단한다.

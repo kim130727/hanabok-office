@@ -1,0 +1,1423 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel 원식 실측. 숫자가 없는 참조에서 HARMEAN은 #N/A이며, 오류를 포함한 참조는 해당 오류를 유지한다.",
+  "cases": [
+    {
+      "formula": "AVEDEV(A1:A3)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "AVEDEV(A1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "AVEDEV(B1:B2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "AVEDEV(B1)",
+      "excel": 0
+    },
+    {
+      "formula": "AVEDEV(C1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "AVEDEV(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(E1:E3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "AVEDEV(A1:A3,C1:C3)",
+      "excel": 0.75
+    },
+    {
+      "formula": "AVEDEV(A1:A3,B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "AVEDEV(1,2,3,9)",
+      "excel": 2.625
+    },
+    {
+      "formula": "AVEDEV(1,2,3,4)",
+      "excel": 1
+    },
+    {
+      "formula": "AVEDEV(1,1,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "AVEDEV(-1,2,8,10)",
+      "excel": 4.25
+    },
+    {
+      "formula": "AVEDEV(0,1,2,3)",
+      "excel": 1
+    },
+    {
+      "formula": "AVEDEV(\"2\",3,4,5)",
+      "excel": 1
+    },
+    {
+      "formula": "AVEDEV(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "AVEDEV(TRUE,2,3,4)",
+      "excel": 1
+    },
+    {
+      "formula": "AVEDEV(FALSE,2,3,4)",
+      "excel": 1.25
+    },
+    {
+      "formula": "AVEDEV(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 2.5
+    },
+    {
+      "formula": "AVEDEV(A1:C3)",
+      "excel": 0.8571428571428571
+    },
+    {
+      "formula": "AVEDEV(A1:A3,E1:E3)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "AVEDEV(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "AVEDEV(1,3,9,27,81)",
+      "excel": 23.839999999999996
+    },
+    {
+      "formula": "AVERAGEA(A1:A3)",
+      "excel": 4
+    },
+    {
+      "formula": "AVERAGEA(A1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "AVERAGEA(B1:B2)",
+      "excel": 1.5
+    },
+    {
+      "formula": "AVERAGEA(B1)",
+      "excel": 1
+    },
+    {
+      "formula": "AVERAGEA(C1:C3)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "AVERAGEA(C2)",
+      "excel": 0
+    },
+    {
+      "formula": "AVERAGEA(C3)",
+      "excel": 1
+    },
+    {
+      "formula": "AVERAGEA(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "AVERAGEA(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,C1:C3)",
+      "excel": 2.6666666666666665
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,B1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "AVERAGEA(1,2,3,9)",
+      "excel": 3.75
+    },
+    {
+      "formula": "AVERAGEA(1,2,3,4)",
+      "excel": 2.5
+    },
+    {
+      "formula": "AVERAGEA(1,1,1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "AVERAGEA(-1,2,8,10)",
+      "excel": 4.75
+    },
+    {
+      "formula": "AVERAGEA(0,1,2,3)",
+      "excel": 1.5
+    },
+    {
+      "formula": "AVERAGEA(\"2\",3,4,5)",
+      "excel": 3.5
+    },
+    {
+      "formula": "AVERAGEA(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "AVERAGEA(TRUE,2,3,4)",
+      "excel": 2.5
+    },
+    {
+      "formula": "AVERAGEA(FALSE,2,3,4)",
+      "excel": 2.25
+    },
+    {
+      "formula": "AVERAGEA(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 5.5
+    },
+    {
+      "formula": "AVERAGEA(A1:C3)",
+      "excel": 2.4444444444444446
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,E1:E3)",
+      "excel": 4
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "AVERAGEA(1,3,9,27,81)",
+      "excel": 24.2
+    },
+    {
+      "formula": "DEVSQ(A1:A3)",
+      "excel": 2
+    },
+    {
+      "formula": "DEVSQ(A1:B3)",
+      "excel": 10
+    },
+    {
+      "formula": "DEVSQ(B1:B2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "DEVSQ(B1)",
+      "excel": 0
+    },
+    {
+      "formula": "DEVSQ(C1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "DEVSQ(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(E1:E3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEVSQ(A1:A3,C1:C3)",
+      "excel": 2.75
+    },
+    {
+      "formula": "DEVSQ(A1:A3,B1:B3)",
+      "excel": 10
+    },
+    {
+      "formula": "DEVSQ(1,2,3,9)",
+      "excel": 38.75
+    },
+    {
+      "formula": "DEVSQ(1,2,3,4)",
+      "excel": 5
+    },
+    {
+      "formula": "DEVSQ(1,1,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "DEVSQ(-1,2,8,10)",
+      "excel": 78.75
+    },
+    {
+      "formula": "DEVSQ(0,1,2,3)",
+      "excel": 5
+    },
+    {
+      "formula": "DEVSQ(\"2\",3,4,5)",
+      "excel": 5
+    },
+    {
+      "formula": "DEVSQ(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEVSQ(TRUE,2,3,4)",
+      "excel": 5
+    },
+    {
+      "formula": "DEVSQ(FALSE,2,3,4)",
+      "excel": 8.75
+    },
+    {
+      "formula": "DEVSQ(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 82.5
+    },
+    {
+      "formula": "DEVSQ(A1:C3)",
+      "excel": 10
+    },
+    {
+      "formula": "DEVSQ(A1:A3,E1:E3)",
+      "excel": 2
+    },
+    {
+      "formula": "DEVSQ(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEVSQ(1,3,9,27,81)",
+      "excel": 4452.799999999999
+    },
+    {
+      "formula": "GEOMEAN(A1:A3)",
+      "excel": 3.9148676411688634
+    },
+    {
+      "formula": "GEOMEAN(A1:B3)",
+      "excel": 2.6671682753399955
+    },
+    {
+      "formula": "GEOMEAN(B1:B2)",
+      "excel": 1.414213562373095
+    },
+    {
+      "formula": "GEOMEAN(B1)",
+      "excel": 1
+    },
+    {
+      "formula": "GEOMEAN(C1:C3)",
+      "excel": 3
+    },
+    {
+      "formula": "GEOMEAN(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(E1:E3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,C1:C3)",
+      "excel": 3.6628415014847064
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,B1:B3)",
+      "excel": 2.6671682753399955
+    },
+    {
+      "formula": "GEOMEAN(1,2,3,9)",
+      "excel": 2.7108060108295344
+    },
+    {
+      "formula": "GEOMEAN(1,2,3,4)",
+      "excel": 2.2133638394006434
+    },
+    {
+      "formula": "GEOMEAN(1,1,1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "GEOMEAN(-1,2,8,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(0,1,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(\"2\",3,4,5)",
+      "excel": 3.309750919646873
+    },
+    {
+      "formula": "GEOMEAN(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "GEOMEAN(TRUE,2,3,4)",
+      "excel": 2.2133638394006434
+    },
+    {
+      "formula": "GEOMEAN(FALSE,2,3,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 4.5287286881167645
+    },
+    {
+      "formula": "GEOMEAN(A1:C3)",
+      "excel": 2.7123532530899
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,E1:E3)",
+      "excel": 3.9148676411688634
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "GEOMEAN(1,3,9,27,81)",
+      "excel": 9
+    },
+    {
+      "formula": "HARMEAN(A1:A3)",
+      "excel": 3.829787234042554
+    },
+    {
+      "formula": "HARMEAN(A1:B3)",
+      "excel": 2.2929936305732483
+    },
+    {
+      "formula": "HARMEAN(B1:B2)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "HARMEAN(B1)",
+      "excel": 1
+    },
+    {
+      "formula": "HARMEAN(C1:C3)",
+      "excel": 3
+    },
+    {
+      "formula": "HARMEAN(C2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HARMEAN(A1:A3,C1:C3)",
+      "excel": 3.5820895522388065
+    },
+    {
+      "formula": "HARMEAN(A1:A3,B1:B3)",
+      "excel": 2.2929936305732483
+    },
+    {
+      "formula": "HARMEAN(1,2,3,9)",
+      "excel": 2.0571428571428574
+    },
+    {
+      "formula": "HARMEAN(1,2,3,4)",
+      "excel": 1.9200000000000004
+    },
+    {
+      "formula": "HARMEAN(1,1,1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "HARMEAN(-1,2,8,10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HARMEAN(0,1,2,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HARMEAN(\"2\",3,4,5)",
+      "excel": 3.116883116883117
+    },
+    {
+      "formula": "HARMEAN(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HARMEAN(TRUE,2,3,4)",
+      "excel": 1.9200000000000004
+    },
+    {
+      "formula": "HARMEAN(FALSE,2,3,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HARMEAN(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 3.414171521474055
+    },
+    {
+      "formula": "HARMEAN(A1:C3)",
+      "excel": 2.3728813559322033
+    },
+    {
+      "formula": "HARMEAN(A1:A3,E1:E3)",
+      "excel": 3.829787234042554
+    },
+    {
+      "formula": "HARMEAN(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HARMEAN(1,3,9,27,81)",
+      "excel": 3.3471074380165287
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,0.3)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,0.5)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,0.99)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:A3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:A3,0.5)",
+      "excel": 4
+    },
+    {
+      "formula": "TRIMMEAN(A1:C3,0.6)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(C1:C3,0.2)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(D1:D3,0.3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "TRIMMEAN(E1:E3,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:A3,E1)",
+      "excel": 4
+    },
+    {
+      "formula": "TRIMMEAN(B1,0.5)",
+      "excel": 1
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,\"0.2\")",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(A1:B3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "KURT(A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(A1:B3)",
+      "excel": -0.3000000000000025
+    },
+    {
+      "formula": "KURT(B1:B2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(C2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(A1:A3,C1:C3)",
+      "excel": -1.2892561983471094
+    },
+    {
+      "formula": "KURT(A1:A3,B1:B3)",
+      "excel": -0.3000000000000025
+    },
+    {
+      "formula": "KURT(1,2,3,9)",
+      "excel": 3.014360041623309
+    },
+    {
+      "formula": "KURT(1,2,3,4)",
+      "excel": -1.1999999999999975
+    },
+    {
+      "formula": "KURT(1,1,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(-1,2,8,10)",
+      "excel": -3.720634920634918
+    },
+    {
+      "formula": "KURT(0,1,2,3)",
+      "excel": -1.1999999999999975
+    },
+    {
+      "formula": "KURT(\"2\",3,4,5)",
+      "excel": -1.1999999999999975
+    },
+    {
+      "formula": "KURT(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "KURT(TRUE,2,3,4)",
+      "excel": -1.1999999999999975
+    },
+    {
+      "formula": "KURT(FALSE,2,3,4)",
+      "excel": 0.34285714285714697
+    },
+    {
+      "formula": "KURT(1,2,3,4,5,6,7,8,9,10)",
+      "excel": -1.2000000000000002
+    },
+    {
+      "formula": "KURT(A1:C3)",
+      "excel": 0.31200000000000117
+    },
+    {
+      "formula": "KURT(A1:A3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(1,3,9,27,81)",
+      "excel": 3.049102469965158
+    },
+    {
+      "formula": "SKEW(A1:A3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(A1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(B1:B2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(C2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(A1:A3,C1:C3)",
+      "excel": 0.8545630383279709
+    },
+    {
+      "formula": "SKEW(A1:A3,B1:B3)",
+      "excel": -4.996003610813204e-17
+    },
+    {
+      "formula": "SKEW(1,2,3,9)",
+      "excel": 1.6963867993291315
+    },
+    {
+      "formula": "SKEW(1,2,3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(1,1,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(-1,2,8,10)",
+      "excel": -0.15800286895357166
+    },
+    {
+      "formula": "SKEW(0,1,2,3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(\"2\",3,4,5)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SKEW(TRUE,2,3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(FALSE,2,3,4)",
+      "excel": -0.7528371991317254
+    },
+    {
+      "formula": "SKEW(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(A1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(A1:A3,E1:E3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(1,3,9,27,81)",
+      "excel": 1.7696416657539102
+    },
+    {
+      "formula": "SKEW.P(A1:A3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(A1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(B1:B2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(C2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(A1:A3,C1:C3)",
+      "excel": 0.4933822002181585
+    },
+    {
+      "formula": "SKEW.P(A1:A3,B1:B3)",
+      "excel": 1.850371707708594e-17
+    },
+    {
+      "formula": "SKEW.P(1,2,3,9)",
+      "excel": 0.9794093752424019
+    },
+    {
+      "formula": "SKEW.P(1,2,3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(1,1,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(-1,2,8,10)",
+      "excel": -0.09122299892307778
+    },
+    {
+      "formula": "SKEW.P(0,1,2,3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(\"2\",3,4,5)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(\"x\",2,3,4)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SKEW.P(TRUE,2,3,4)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(FALSE,2,3,4)",
+      "excel": -0.43465075957466587
+    },
+    {
+      "formula": "SKEW.P(1,2,3,4,5,6,7,8,9,10)",
+      "excel": 4.4408920985006264e-17
+    },
+    {
+      "formula": "SKEW.P(A1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(A1:A3,E1:E3)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(1,3,9,27,81)",
+      "excel": 1.1871117181325115
+    },
+    {
+      "formula": "STANDARDIZE(42,40,1.5)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "STANDARDIZE(A1,A2,B1)",
+      "excel": -1
+    },
+    {
+      "formula": "STANDARDIZE(-1,0,2)",
+      "excel": -0.5
+    },
+    {
+      "formula": "STANDARDIZE(2,2,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "STANDARDIZE(1,2,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "STANDARDIZE(C1,A1,B1)",
+      "excel": 0
+    },
+    {
+      "formula": "STANDARDIZE(C2,2,3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STANDARDIZE(C3,2,3)",
+      "excel": -0.3333333333333333
+    },
+    {
+      "formula": "STANDARDIZE(E1,B1,B2)",
+      "excel": -0.5
+    },
+    {
+      "formula": "STANDARDIZE(1,2,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "STANDARDIZE(D3,2,3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STANDARDIZE(1,D3,3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STANDARDIZE(1,2,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STANDARDIZE(\"4\",2,2)",
+      "excel": 1
+    },
+    {
+      "formula": "STANDARDIZE(TRUE,2,3)",
+      "excel": -0.3333333333333333
+    },
+    {
+      "formula": "STANDARDIZE(1000001,1000000,0.01)",
+      "excel": 100
+    },
+    {
+      "formula": "AVEDEV(A5:A14)",
+      "excel": 12
+    },
+    {
+      "formula": "AVEDEV(C5:C6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(C5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(C6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(C2,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVEDEV(1,1,2)",
+      "excel": 0.4444444444444444
+    },
+    {
+      "formula": "AVEDEV(0,0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "AVEDEV(A1:A3,C5:C6)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "AVEDEV(A1:A3,5)",
+      "excel": 0.75
+    },
+    {
+      "formula": "AVEDEV(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "AVERAGEA(A5:A14)",
+      "excel": 10
+    },
+    {
+      "formula": "AVERAGEA(C5:C6)",
+      "excel": 0
+    },
+    {
+      "formula": "AVERAGEA(C5)",
+      "excel": 0
+    },
+    {
+      "formula": "AVERAGEA(C6)",
+      "excel": 0
+    },
+    {
+      "formula": "AVERAGEA(C2,C3)",
+      "excel": 0.5
+    },
+    {
+      "formula": "AVERAGEA(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVERAGEA(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "AVERAGEA(1,1,2)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "AVERAGEA(0,0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,C5:C6)",
+      "excel": 2.4
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,5)",
+      "excel": 4.25
+    },
+    {
+      "formula": "AVERAGEA(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEVSQ(A5:A14)",
+      "excel": 3444
+    },
+    {
+      "formula": "DEVSQ(C5:C6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(C5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(C6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(C2,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEVSQ(1,1,2)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "DEVSQ(0,0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "DEVSQ(A1:A3,C5:C6)",
+      "excel": 2
+    },
+    {
+      "formula": "DEVSQ(A1:A3,5)",
+      "excel": 2.75
+    },
+    {
+      "formula": "DEVSQ(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "GEOMEAN(A5:A14)",
+      "excel": 3.249009585424942
+    },
+    {
+      "formula": "GEOMEAN(C5:C6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(C5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(C6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(C2,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(1,1,2)",
+      "excel": 1.2599210498948732
+    },
+    {
+      "formula": "GEOMEAN(0,0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,C5:C6)",
+      "excel": 3.9148676411688634
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,5)",
+      "excel": 4.161791450287817
+    },
+    {
+      "formula": "GEOMEAN(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HARMEAN(A5:A14)",
+      "excel": 1.833810888252149
+    },
+    {
+      "formula": "HARMEAN(C5:C6)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(C5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(C6)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(C2,C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "HARMEAN(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HARMEAN(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HARMEAN(1,1,2)",
+      "excel": 1.2
+    },
+    {
+      "formula": "HARMEAN(0,0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HARMEAN(A1:A3,C5:C6)",
+      "excel": 3.829787234042554
+    },
+    {
+      "formula": "HARMEAN(A1:A3,5)",
+      "excel": 4.067796610169492
+    },
+    {
+      "formula": "HARMEAN(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0)",
+      "excel": 10
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.1)",
+      "excel": 10
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.2)",
+      "excel": 4.375
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.3)",
+      "excel": 4.375
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.4)",
+      "excel": 3
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.6)",
+      "excel": 2.25
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.8)",
+      "excel": 2
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,20%)",
+      "excel": 4.375
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,30%)",
+      "excel": 4.375
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,100%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,0.999)",
+      "excel": 2
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,-10%)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,C6)",
+      "excel": 10
+    },
+    {
+      "formula": "TRIMMEAN(A5:A14,D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "TRIMMEAN(A1:C2,0.4)",
+      "excel": 2.6666666666666665
+    },
+    {
+      "formula": "TRIMMEAN(A1:C2,0.39)",
+      "excel": 2.6
+    },
+    {
+      "formula": "KURT(A5:A14)",
+      "excel": 8.38940805139936
+    },
+    {
+      "formula": "KURT(C5:C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(C5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(C2,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "KURT(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "KURT(1,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(0,0,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(A1:A3,C5:C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "KURT(A1:A3,5)",
+      "excel": -1.2892561983471094
+    },
+    {
+      "formula": "KURT(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SKEW(A5:A14)",
+      "excel": 2.848329313957521
+    },
+    {
+      "formula": "SKEW(C5:C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(C5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(C2,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SKEW(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SKEW(1,1,2)",
+      "excel": 1.732050807568879
+    },
+    {
+      "formula": "SKEW(0,0,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW(A1:A3,C5:C6)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW(A1:A3,5)",
+      "excel": -0.854563038327971
+    },
+    {
+      "formula": "SKEW(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SKEW.P(A5:A14)",
+      "excel": 2.4019221755548243
+    },
+    {
+      "formula": "SKEW.P(C5:C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(C5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(C6)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(C2,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SKEW.P(C5:D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "SKEW.P(1,1,2)",
+      "excel": 0.7071067811865479
+    },
+    {
+      "formula": "SKEW.P(0,0,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SKEW.P(A1:A3,C5:C6)",
+      "excel": 0
+    },
+    {
+      "formula": "SKEW.P(A1:A3,5)",
+      "excel": -0.4933822002181586
+    },
+    {
+      "formula": "SKEW.P(A1:A3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STANDARDIZE(C5,0,1)",
+      "excel": 5
+    },
+    {
+      "formula": "STANDARDIZE(C6,0,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STANDARDIZE(1,2,D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "STANDARDIZE(1,2,0.5)",
+      "excel": -2
+    },
+    {
+      "formula": "STANDARDIZE(1,TRUE,4)",
+      "excel": 0
+    }
+  ]
+}
