@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 490,
-      "adapter": 1150,
+      "adapter": 1160,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1280,
+      "unknown": 1270,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 990,
+      "roundtrip-tested": 1000,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1280,
+      "proposed": 1270,
       "specified": 10
     }
   },
@@ -5721,19 +5721,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "한국어 Excel의 레거시 바이트 경계와 정규식 일부를 호환 수식으로 지원한다. 미지원 엔진의 정규식은 저장 시점의 입력과 결과를 대조한다. 언어는 외부 전송 없이 제한적으로 추정한다."
       },
       "featureCount": 10,
       "featureIds": [

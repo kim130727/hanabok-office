@@ -2,11 +2,11 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
-  {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions}];
+  {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -26,7 +26,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     try {return phoneticCells(bytes,dest.name);}
     catch {return null;}
   },[entry.name,bytes,dest.name]);
-  const ref=entry.arity==="split"?splitSource(args):null;
+  const ref=needsTextCell(entry)?splitSource(args):null;
   const [source,setSource]=useState<{ref:string;text?:string;error?:string}>();
   useEffect(()=>{
     if (!ref) return;
@@ -90,6 +90,11 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
+          {group.items===legacyFunctions&&!needsTextCell(entry)&&<p className="text-xs text-slate-600">한국어 Excel 기준입니다. 두 바이트 문자를 중간에서 자르면 공백이 표시됩니다.</p>}
+          {entry.arity.startsWith("regex")&&<p className="text-xs">패턴은 큰따옴표로 묶으세요. 대소문자 옵션 1은 구분하지 않습니다. 그룹 반복과 역참조는 지원하지 않습니다.</p>}
+          {entry.arity==="regexExtract"&&<p className="text-xs">0 첫 일치 · 1 전체 일치 · 2 첫 일치의 캡처 그룹 · 최대 32열</p>}
+          {entry.arity==="language"&&<p className="text-xs">한국어·일본어·중국어와 일부 영어 표현을 추정합니다. 불명확하면 #N/A를 표시합니다.</p>}
+          {ref&&entry.arity!=="split"&&<p className="text-xs text-amber-800">참조 원문과 결과를 수식에 포함합니다. 원문 변경 후 #N/A가 표시되면 다시 입력하세요.</p>}
           {entry.arity==="split"&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
           {(entry.arity==="side"||entry.arity==="split")&&<p className="text-xs">일치 모드 1은 대소문자를 무시합니다. 선택 인수는 쉼표로 건너뛸 수 있습니다.</p>}
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
@@ -100,13 +105,13 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
               className="mt-1 block w-full rounded-md border border-slate-300 p-2 font-mono text-sm text-slate-900"
               value={args} onChange={e=>{change(e.target.value);fail("");}}/>
           </label>
-          <p className="text-xs leading-5 text-slate-500">{group.items===textFunctions||group.items===splitFunctions?'문자열은 큰따옴표로 묶고 문자열 안의 큰따옴표는 두 번 입력하세요.':'예시를 수정하세요. 같은 시트의 셀 주소나 숫자를 쉼표로 구분합니다.'}</p></>}
+          <p className="text-xs leading-5 text-slate-500">{group.items===textFunctions||group.items===splitFunctions||group.items===legacyFunctions?'문자열은 큰따옴표로 묶고 문자열 안의 큰따옴표는 두 번 입력하세요.':'예시를 수정하세요. 같은 시트의 셀 주소나 숫자를 쉼표로 구분합니다.'}</p></>}
         </div>
-        {!!formula&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
+        {!!formula&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {(range!==address||entry.arity==="split"&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
+        {(range!==address||entry.arity==="split"&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
           <p>결과 범위 <strong>{range}</strong> · 셀마다 수식을 넣습니다.</p>
-          {entry.arity==="split"?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
+          {needsTextCell(entry)?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
           <p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>
         </div>}
         {dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">

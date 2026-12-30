@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 848건
-- **기능 구현률 (참고 지표)**: 54.3% (1630 / 3000)
+- **상세 계약(Contract) 작성 수**: 858건
+- **기능 구현률 (참고 지표)**: 54.7% (1640 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1280 | 42.7% |
-| `adapter` | 1150 | 38.3% |
+| `unknown` | 1270 | 42.3% |
+| `adapter` | 1160 | 38.7% |
 | `native` | 490 | 16.3% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1280 | 42.7% |
-| `roundtrip-tested` | 990 | 33.0% |
+| `proposed` | 1270 | 42.3% |
+| `roundtrip-tested` | 1000 | 33.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -890,3 +890,13 @@
 | `XLSX-468` | UPPER / LOWER | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-469` | JIS | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-470` | FINDB | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-471` | LEFTB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-472` | RIGHTB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-473` | MIDB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-474` | LENB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-475` | REPLACEB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-476` | SEARCHB | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-477` | REGEXTEST | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-478` | REGEXEXTRACT | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-479` | REGEXREPLACE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-480` | DETECTLANGUAGE | P2 | `adapter` | `roundtrip-tested` | No |

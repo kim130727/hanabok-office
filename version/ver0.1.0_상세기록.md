@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-471~480 레거시 문자열과 정규식 함수)
+
+- **개발** — 수식 탭의 [바이트·패턴](../docs/하나복오피스_XLSX_레거시_문자열과_정규식_함수.md)에 LEFTB, RIGHTB, MIDB, LENB, REPLACEB, SEARCHB, REGEXTEST, REGEXEXTRACT, REGEXREPLACE, DETECTLANGUAGE를 연결했다. 한국어 Excel에서 한글 중간을 자를 때 생기는 공백과 바이트 위치를 반영했다. 추출 결과는 최대 32열에 기록하며 기존 내용과 순환 참조를 검사한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 바이트 함수 원식 103건과 호환 수식 결과가 일치했다. 정규식 21건과 빈 문자열 언어 감지 1건은 Excel 원식이 #NAME?을 반환해 별도 기대값으로 검사했다. Rust·WASM 저장 전후와 Excel 재계산 총 125건이 기대값과 일치했다.
+- **검증** — 타입 검사, npm test 대상 379건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 858건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,640/3,000개(54.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 20건 통과. 키보드 선택, 잘못된 패턴 거부, 360px 폭, 참조 원문 안내와 추출한 두 문자열의 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-legacy.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-legacy-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-legacy.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-legacy-narrow.png)
+- **제한과 미확인** — 로컬 정규식은 제한된 문법을 지원한다. 언어는 서비스 호출 없이 한국어·일본어·중국어와 일부 영어를 추정한다. 참조 원문과 결과가 수식에 남고 원문 변경 시 호환 결과는 #N/A로 표시한다. 다른 지역 설정, 정규식 지원 Excel과 Windows 설치판은 미검증이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-481~490 달력 함수 세부.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-461~470 문자 분리 함수)
 
 - **개발** — 수식 탭의 함수 모음에 [문자 분리](../docs/하나복오피스_XLSX_문자_분리_함수.md)를 추가했다. TEXTBEFORE, TEXTAFTER, TEXTSPLIT, ARRAYTOTEXT, VALUETOTEXT, ASC, DBCS, UPPER·LOWER, JIS, FINDB를 연결했다. TEXTSPLIT은 최대 32×32 범위를 미리 보여 주고, 참조 겹침·시트 경계·기존 내용을 검사한 뒤 셀별 수식을 한 번에 기록한다.

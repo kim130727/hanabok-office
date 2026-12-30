@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 848,
-  "implementationRate": 54.3,
+  "contractCount": 858,
+  "implementationRate": 54.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1630,
-    "roundtripTested": 990,
+    "implemented": 1640,
+    "roundtripTested": 1000,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 490,
-    "adapter": 1150,
+    "adapter": 1160,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1280,
+    "unknown": 1270,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 990,
+    "roundtrip-tested": 1000,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1280,
+    "proposed": 1270,
     "specified": 10
   },
   "contracts": [
@@ -6825,6 +6825,86 @@
       "title": "FINDB",
       "priority": "P1",
       "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-471",
+      "title": "LEFTB",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-472",
+      "title": "RIGHTB",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-473",
+      "title": "MIDB",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-474",
+      "title": "LENB",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-475",
+      "title": "REPLACEB",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-476",
+      "title": "SEARCHB",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-477",
+      "title": "REGEXTEST",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-478",
+      "title": "REGEXEXTRACT",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-479",
+      "title": "REGEXREPLACE",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-480",
+      "title": "DETECTLANGUAGE",
+      "priority": "P2",
+      "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false
     }

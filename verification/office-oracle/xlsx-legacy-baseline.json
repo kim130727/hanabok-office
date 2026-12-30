@@ -1,0 +1,540 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "원식 미지원 결과는 originalExcel에 기록한다. 이때 excel은 별도 기대값이며 언어 감지 원식은 빈 문자열로만 확인한다.",
+  "cases": [
+    {
+      "formula": "LEFTB(\"A가B\")",
+      "excel": "A"
+    },
+    {
+      "formula": "LEFTB(\"한글\")",
+      "excel": " "
+    },
+    {
+      "formula": "LEFTB(\"A가B\",0)",
+      "excel": ""
+    },
+    {
+      "formula": "LEFTB(\"A가B\",1)",
+      "excel": "A"
+    },
+    {
+      "formula": "LEFTB(\"A가B\",2)",
+      "excel": "A "
+    },
+    {
+      "formula": "LEFTB(\"A가B\",3)",
+      "excel": "A가"
+    },
+    {
+      "formula": "LEFTB(\"A가B\",4)",
+      "excel": "A가B"
+    },
+    {
+      "formula": "LEFTB(\"A가B\",5)",
+      "excel": "A가B"
+    },
+    {
+      "formula": "LEFTB(\"A가B\",6)",
+      "excel": "A가B"
+    },
+    {
+      "formula": "LEFTB(\"A가B\",-1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "LEFTB(\"A가B\",2.5)",
+      "excel": "A "
+    },
+    {
+      "formula": "LEFTB(\"한국\",3)",
+      "excel": "한 "
+    },
+    {
+      "formula": "LEFTB(\"a😀b\",3)",
+      "excel": "a😀b"
+    },
+    {
+      "formula": "LEFTB(\"éa\",1)",
+      "excel": " "
+    },
+    {
+      "formula": "LEFTB(\"abc\",2)",
+      "excel": "ab"
+    },
+    {
+      "formula": "LEFTB(C2,1)",
+      "excel": "x"
+    },
+    {
+      "formula": "LEFTB(D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\")",
+      "excel": "B"
+    },
+    {
+      "formula": "RIGHTB(\"한글\")",
+      "excel": " "
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",0)",
+      "excel": ""
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",1)",
+      "excel": "B"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",2)",
+      "excel": " B"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",3)",
+      "excel": "가B"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",4)",
+      "excel": "A가B"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",5)",
+      "excel": "A가B"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",6)",
+      "excel": "A가B"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",-1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RIGHTB(\"A가B\",2.5)",
+      "excel": " B"
+    },
+    {
+      "formula": "RIGHTB(\"한국\",3)",
+      "excel": " 국"
+    },
+    {
+      "formula": "RIGHTB(\"a😀b\",3)",
+      "excel": "a😀b"
+    },
+    {
+      "formula": "RIGHTB(\"éa\",1)",
+      "excel": "a"
+    },
+    {
+      "formula": "RIGHTB(\"abc\",2)",
+      "excel": "bc"
+    },
+    {
+      "formula": "RIGHTB(C2,1)",
+      "excel": "x"
+    },
+    {
+      "formula": "RIGHTB(D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "MIDB(\"A가B\",1,1)",
+      "excel": "A"
+    },
+    {
+      "formula": "MIDB(\"A가B\",1,2)",
+      "excel": "A "
+    },
+    {
+      "formula": "MIDB(\"A가B\",2,1)",
+      "excel": " "
+    },
+    {
+      "formula": "MIDB(\"A가B\",2,2)",
+      "excel": "가"
+    },
+    {
+      "formula": "MIDB(\"A가B\",2,3)",
+      "excel": "가B"
+    },
+    {
+      "formula": "MIDB(\"A가B\",3,0)",
+      "excel": " "
+    },
+    {
+      "formula": "MIDB(\"A가B\",3,1)",
+      "excel": " "
+    },
+    {
+      "formula": "MIDB(\"A가B\",3,2)",
+      "excel": " B"
+    },
+    {
+      "formula": "MIDB(\"A가B\",3,3)",
+      "excel": " B"
+    },
+    {
+      "formula": "MIDB(\"A가B\",4,1)",
+      "excel": "B"
+    },
+    {
+      "formula": "MIDB(\"A가B\",5,1)",
+      "excel": ""
+    },
+    {
+      "formula": "MIDB(\"A가B\",6,1)",
+      "excel": ""
+    },
+    {
+      "formula": "MIDB(\"A가B\",0,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "MIDB(\"A가B\",1,-1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "MIDB(\"한글\",2,2)",
+      "excel": "  "
+    },
+    {
+      "formula": "MIDB(\"abc\",2,1)",
+      "excel": "b"
+    },
+    {
+      "formula": "MIDB(C2,1,1)",
+      "excel": "x"
+    },
+    {
+      "formula": "MIDB(D3,1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "LENB(\"abc\")",
+      "excel": 3
+    },
+    {
+      "formula": "LENB(\"한글\")",
+      "excel": 4
+    },
+    {
+      "formula": "LENB(\"가b\")",
+      "excel": 3
+    },
+    {
+      "formula": "LENB(\"é\")",
+      "excel": 1
+    },
+    {
+      "formula": "LENB(\"😀\")",
+      "excel": 2
+    },
+    {
+      "formula": "LENB(\"ｶﾞ\")",
+      "excel": 2
+    },
+    {
+      "formula": "LENB(\"Ａ\")",
+      "excel": 2
+    },
+    {
+      "formula": "LENB(\"a 가\")",
+      "excel": 4
+    },
+    {
+      "formula": "LENB(\"\")",
+      "excel": 0
+    },
+    {
+      "formula": "LENB(A1)",
+      "excel": 1
+    },
+    {
+      "formula": "LENB(C2)",
+      "excel": 1
+    },
+    {
+      "formula": "LENB(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "LENB(\"€\")",
+      "excel": 2
+    },
+    {
+      "formula": "LENB(\"Ω\")",
+      "excel": 2
+    },
+    {
+      "formula": "LENB(\"あ\")",
+      "excel": 2
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",1,1,\"X\")",
+      "excel": "X가B"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",1,2,\"X\")",
+      "excel": "X B"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",2,1,\"X\")",
+      "excel": "AX B"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",2,2,\"X\")",
+      "excel": "AXB"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",2,3,\"X\")",
+      "excel": "AX"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",3,0,\"X\")",
+      "excel": "A X"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",3,1,\"X\")",
+      "excel": "A XB"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",3,2,\"X\")",
+      "excel": "A X"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",3,3,\"X\")",
+      "excel": "A X"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",4,1,\"X\")",
+      "excel": "A가X"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",5,1,\"X\")",
+      "excel": "A가BX"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",6,1,\"X\")",
+      "excel": "A가BX"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",0,1,\"X\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "REPLACEB(\"A가B\",1,-1,\"X\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "REPLACEB(\"한글\",2,2,\"X\")",
+      "excel": " X "
+    },
+    {
+      "formula": "REPLACEB(\"abc\",2,1,\"X\")",
+      "excel": "aXc"
+    },
+    {
+      "formula": "REPLACEB(C2,1,1,\"X\")",
+      "excel": "X"
+    },
+    {
+      "formula": "REPLACEB(D3,1,1,\"X\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SEARCHB(\"A\",\"가a\")",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"글\",\"한글\")",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"글\",\"한글\",2)",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"한\",\"한글\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SEARCHB(\"a\",\"a가a\",2)",
+      "excel": 4
+    },
+    {
+      "formula": "SEARCHB(\"a\",\"a가a\",3)",
+      "excel": 4
+    },
+    {
+      "formula": "SEARCHB(\"A\",\"abc\")",
+      "excel": 1
+    },
+    {
+      "formula": "SEARCHB(\"?\",\"가a\")",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"??a\",\"가a\")",
+      "excel": 1
+    },
+    {
+      "formula": "SEARCHB(\"a*\",\"가AB\")",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"~*\",\"가*\")",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"\",\"가나\")",
+      "excel": 1
+    },
+    {
+      "formula": "SEARCHB(\"x\",C2)",
+      "excel": 1
+    },
+    {
+      "formula": "SEARCHB(\"a\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "SEARCHB(\"a\",\"abc\",0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SEARCHB(\"b\",\"abc\",3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "SEARCHB(\"a\",\"éa\")",
+      "excel": 3
+    },
+    {
+      "formula": "SEARCHB(\"a\",\"😀a\")",
+      "excel": 3
+    },
+    {
+      "formula": "REGEXTEST(\"abc123\",\"[0-9]+\")",
+      "originalExcel": "#NAME?",
+      "excel": true
+    },
+    {
+      "formula": "REGEXTEST(\"abc\",\"ABC\")",
+      "originalExcel": "#NAME?",
+      "excel": false
+    },
+    {
+      "formula": "REGEXTEST(\"abc\",\"ABC\",1)",
+      "originalExcel": "#NAME?",
+      "excel": true
+    },
+    {
+      "formula": "REGEXTEST(\"한글\",\"^한\")",
+      "originalExcel": "#NAME?",
+      "excel": true
+    },
+    {
+      "formula": "REGEXTEST(\"abc\",\"z\")",
+      "originalExcel": "#NAME?",
+      "excel": false
+    },
+    {
+      "formula": "REGEXTEST(C2,\"x\")",
+      "originalExcel": "#NAME?",
+      "excel": true,
+      "sourceText": "x"
+    },
+    {
+      "formula": "REGEXEXTRACT(\"abc123\",\"[0-9]+\")",
+      "originalExcel": "#NAME?",
+      "excel": "123"
+    },
+    {
+      "formula": "REGEXEXTRACT(\"abc\",\"ABC\",0,1)",
+      "originalExcel": "#NAME?",
+      "excel": "abc"
+    },
+    {
+      "formula": "REGEXEXTRACT(\"abc\",\"z\")",
+      "originalExcel": "#NAME?",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "REGEXEXTRACT(\"한글\",\"한(.)\",2)",
+      "originalExcel": "#NAME?",
+      "excel": "글"
+    },
+    {
+      "formula": "INDEX(REGEXEXTRACT(\"12 34\",\"[0-9]+\",1),1,1)",
+      "originalExcel": "#NAME?",
+      "excel": "12",
+      "args": "\"12 34\",\"[0-9]+\",1",
+      "c": 0
+    },
+    {
+      "formula": "INDEX(REGEXEXTRACT(\"12 34\",\"[0-9]+\",1),1,2)",
+      "originalExcel": "#NAME?",
+      "excel": "34",
+      "args": "\"12 34\",\"[0-9]+\",1",
+      "c": 1
+    },
+    {
+      "formula": "REGEXEXTRACT(C2,\".\")",
+      "originalExcel": "#NAME?",
+      "excel": "x",
+      "sourceText": "x"
+    },
+    {
+      "formula": "REGEXREPLACE(\"a1b2\",\"[0-9]\",\"#\")",
+      "originalExcel": "#NAME?",
+      "excel": "a#b#"
+    },
+    {
+      "formula": "REGEXREPLACE(\"a1b2\",\"[0-9]\",\"#\",2)",
+      "originalExcel": "#NAME?",
+      "excel": "a1b#"
+    },
+    {
+      "formula": "REGEXREPLACE(\"a1b2\",\"[0-9]\",\"#\",-1)",
+      "originalExcel": "#NAME?",
+      "excel": "a1b#"
+    },
+    {
+      "formula": "REGEXREPLACE(\"a1b2\",\"([0-9])\",\"[$1]\")",
+      "originalExcel": "#NAME?",
+      "excel": "a[1]b[2]"
+    },
+    {
+      "formula": "REGEXREPLACE(\"abc\",\"A\",\"X\",0,1)",
+      "originalExcel": "#NAME?",
+      "excel": "Xbc"
+    },
+    {
+      "formula": "REGEXREPLACE(C2,\"x\",\"y\")",
+      "originalExcel": "#NAME?",
+      "excel": "y",
+      "sourceText": "x"
+    },
+    {
+      "formula": "DETECTLANGUAGE(\"\")",
+      "originalExcel": "#NAME?",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "INDEX(REGEXEXTRACT(\"AB123\",\"([A-Z]+)([0-9]+)\",2),1,1)",
+      "args": "\"AB123\",\"([A-Z]+)([0-9]+)\",2",
+      "c": 0,
+      "originalExcel": "#NAME?",
+      "excel": "AB"
+    },
+    {
+      "formula": "INDEX(REGEXEXTRACT(\"AB123\",\"([A-Z]+)([0-9]+)\",2),1,2)",
+      "args": "\"AB123\",\"([A-Z]+)([0-9]+)\",2",
+      "c": 1,
+      "originalExcel": "#NAME?",
+      "excel": "123"
+    }
+  ]
+}

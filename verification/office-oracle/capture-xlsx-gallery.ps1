@@ -1,10 +1,10 @@
-param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split")][string]$Group)
+param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy")][string]$Group)
 $ErrorActionPreference="Stop"
 # Use only the synthetic local workbook created immediately below.
 if ((Resolve-Path "$PSScriptRoot/../..").Path -ne $PWD.Path) {throw "Run from the project root"}
 node "verification/office-oracle/xlsx-$Group-cases.mjs"
 if ($LASTEXITCODE) {throw "Fixture creation failed"}
-$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461}[$Group]
+$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471}[$Group]
 $prefix=Join-Path $PWD "node_modules\.cache\hanabok-xlsx-$id"
 $baseline=(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases
 $differences=0
@@ -21,6 +21,7 @@ try {
  $sheet=$book.Worksheets.Item(1)
  $app.CalculateFullRebuild()
  function Compare-Result($expected,$actual) {
+  if ($expected -is [bool]) {return $actual -is [bool] -and $expected -eq $actual}
   if ($expected -is [string]) {return $actual -is [string] -and [string]::Equals($expected,$actual,[StringComparison]::Ordinal)}
   return $null -ne $expected -and ($actual -is [double] -or $actual -is [long] -or $actual -is [int] -or $actual -is [decimal]) -and [Math]::Abs([double]$expected-[double]$actual) -le 1e-12*[Math]::Abs([double]$expected)
  }
