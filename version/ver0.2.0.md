@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-31 · postech 데이터베이스 집계 함수
+
+- **완료** — [XLSX-711~720 데이터베이스 집계 함수 10종](../docs/하나복오피스_XLSX_데이터베이스_집계_함수.md)을 기존 수식 탭의 함수 모음에 추가했다. 열 이름·번호·셀 참조와 DCOUNT·DCOUNTA의 필드 생략, 조건 행과 열의 조합을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729의 합성 사례 1,212건에서 WASM 원식의 DGET 결과 4건이 달랐다. 대상 필드가 비어 있는 행을 제외하도록 갤러리 수식을 보정했다. 갤러리 수식은 Excel 재계산과 WASM 저장 전후 검사에서 모두 기준값과 일치했다(숫자 상대 허용 오차 1e-12).
+- **검증** — 신규 테스트 6건, 전체 테스트 518건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,098건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,880/3,000개(62.7%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 34건 통과. 키보드 선택, 순환 참조 차단, 360px 미리보기, 저장 후 계산 결과와 숫자 표시 형식 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-database.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-database-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-database.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-database-narrow.png)
+- **제한과 미확인** — DGET 보정은 갤러리에서 새로 삽입한 수식에 적용한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-721~730 특수 통계·공학.
+
 ## 2026-12-31 · postech 복소수 특수 함수와 베셀 함수
 
 - **완료** — [XLSX-701~710 복소수 특수 함수 6종과 베셀 함수 4종](../docs/하나복오피스_XLSX_복소수_특수_함수와_베셀_함수.md)을 수식 탭의 함수 모음에 추가했다. 허수 단위, 0 근처의 분모, 차수 절삭과 정의역 오류를 확인했다. 큰 입력의 BESSELI 계산은 차수별 비율을 사용해 기준 Excel과의 차이를 줄였다.

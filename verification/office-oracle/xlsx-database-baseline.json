@@ -1,0 +1,4855 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel 16.0.20729 원식 실측. 데이터베이스 집계의 필드 이름·열 번호·셀 참조·생략과 조건별 결과를 비교한다.",
+  "cases": [
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A14:A15)",
+      "excel": 13
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A14:B15)",
+      "excel": 11
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",B14:C15)",
+      "excel": 9
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A14:B16)",
+      "excel": 15
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A14:A16)",
+      "excel": 17
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",D14:D15)",
+      "excel": 12
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",D14:D16)",
+      "excel": 17
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",E14:E15)",
+      "excel": 8
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",C17:C18)",
+      "excel": 12
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",D17:D18)",
+      "excel": 12
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A19:A20)",
+      "excel": 17
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",C19:C20)",
+      "excel": 12
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",D19:D20)",
+      "excel": 6
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",E19:E20)",
+      "excel": 12
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",A21:A22)",
+      "excel": 6
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",B21:B22)",
+      "excel": 4
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",C21:C22)",
+      "excel": 4
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",D21:D22)",
+      "excel": 11
+    },
+    {
+      "formula": "DSUM(A5:E11,\"수량\",E21:E22)",
+      "excel": 5
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A14:A15)",
+      "excel": 50
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A14:B15)",
+      "excel": -50
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",B14:C15)",
+      "excel": 200
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A14:B16)",
+      "excel": 150
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A14:A16)",
+      "excel": 550
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",D14:D15)",
+      "excel": 250
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",D14:D16)",
+      "excel": 650
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",E14:E15)",
+      "excel": 50
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",C17:C18)",
+      "excel": 250
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",D17:D18)",
+      "excel": 950
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A19:A20)",
+      "excel": 950
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",C19:C20)",
+      "excel": 250
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",E19:E20)",
+      "excel": 550
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",A21:A22)",
+      "excel": 300
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",C21:C22)",
+      "excel": 900
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",D21:D22)",
+      "excel": 1000
+    },
+    {
+      "formula": "DSUM(A5:E11,\"금액\",E21:E22)",
+      "excel": 400
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,\"품목\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A14:A15)",
+      "excel": 50
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A14:B15)",
+      "excel": -50
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,B14:C15)",
+      "excel": 200
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A14:B16)",
+      "excel": 150
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A14:A16)",
+      "excel": 550
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,D14:D15)",
+      "excel": 250
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,D14:D16)",
+      "excel": 650
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,E14:E15)",
+      "excel": 50
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,C17:C18)",
+      "excel": 250
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,D17:D18)",
+      "excel": 950
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A19:A20)",
+      "excel": 950
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,C19:C20)",
+      "excel": 250
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,E19:E20)",
+      "excel": 550
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,A21:A22)",
+      "excel": 300
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,C21:C22)",
+      "excel": 900
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,D21:D22)",
+      "excel": 1000
+    },
+    {
+      "formula": "DSUM(A5:E11,$D$5,E21:E22)",
+      "excel": 400
+    },
+    {
+      "formula": "DSUM(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSUM(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSUM(A5:E11,1,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,2,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DSUM(A5:E11,3,A14:A15)",
+      "excel": 13
+    },
+    {
+      "formula": "DSUM(A5:E11,4,A14:A15)",
+      "excel": 50
+    },
+    {
+      "formula": "DSUM(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSUM(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSUM(A5:E11,A1,A14:A15)",
+      "excel": 13
+    },
+    {
+      "formula": "DSUM($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 9
+    },
+    {
+      "formula": "DSUM(B5:E11,2,A14:A15)",
+      "excel": 13
+    },
+    {
+      "formula": "DSUM(A5:E11,4,E17:E18)",
+      "excel": 0
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A14:A15)",
+      "excel": 4.333333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A14:B15)",
+      "excel": 5.5
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",B14:C15)",
+      "excel": 4.5
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A14:B16)",
+      "excel": 5
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A14:A16)",
+      "excel": 4.25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",D14:D15)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",D14:D16)",
+      "excel": 4.25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",E14:E15)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",C17:C18)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",D17:D18)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A19:A20)",
+      "excel": 4.25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",C19:C20)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",D19:D20)",
+      "excel": 6
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",A21:A22)",
+      "excel": 3
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",B21:B22)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",C21:C22)",
+      "excel": 4
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",D21:D22)",
+      "excel": 3.6666666666666665
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"수량\",E21:E22)",
+      "excel": 5
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A14:A15)",
+      "excel": 16.666666666666668
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A14:B15)",
+      "excel": -25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",B14:C15)",
+      "excel": 100
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A14:B16)",
+      "excel": 50
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A14:A16)",
+      "excel": 110
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",D14:D15)",
+      "excel": 83.33333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",D14:D16)",
+      "excel": 130
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",E14:E15)",
+      "excel": 25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",C17:C18)",
+      "excel": 83.33333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",D17:D18)",
+      "excel": 190
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A19:A20)",
+      "excel": 158.33333333333334
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",C19:C20)",
+      "excel": 83.33333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",E19:E20)",
+      "excel": 137.5
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",A21:A22)",
+      "excel": 150
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",C21:C22)",
+      "excel": 300
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",D21:D22)",
+      "excel": 200
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"금액\",E21:E22)",
+      "excel": 200
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A14:B15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",B14:C15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A14:B16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A14:A16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",D14:D15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",D14:D16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",E14:E15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",C17:C18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",D17:D18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A19:A20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",C19:C20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",E19:E20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",A21:A22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",D21:D22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"품목\",E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A14:B15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,B14:C15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A14:B16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A14:A16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,D14:D15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,D14:D16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,E14:E15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,C17:C18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,D17:D18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A19:A20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,C19:C20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,E19:E20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,A21:A22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,D21:D22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,5,E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A14:A15)",
+      "excel": 16.666666666666668
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A14:B15)",
+      "excel": -25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,B14:C15)",
+      "excel": 100
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A14:B16)",
+      "excel": 50
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A14:A16)",
+      "excel": 110
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,D14:D15)",
+      "excel": 83.33333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,D14:D16)",
+      "excel": 130
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,E14:E15)",
+      "excel": 25
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,C17:C18)",
+      "excel": 83.33333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,D17:D18)",
+      "excel": 190
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A19:A20)",
+      "excel": 158.33333333333334
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,C19:C20)",
+      "excel": 83.33333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,E19:E20)",
+      "excel": 137.5
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,A21:A22)",
+      "excel": 150
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,C21:C22)",
+      "excel": 300
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,D21:D22)",
+      "excel": 200
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,$D$5,E21:E22)",
+      "excel": 200
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,1,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,2,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,3,A14:A15)",
+      "excel": 4.333333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,4,A14:A15)",
+      "excel": 16.666666666666668
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,A1,A14:A15)",
+      "excel": 4.333333333333333
+    },
+    {
+      "formula": "DAVERAGE($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 4.5
+    },
+    {
+      "formula": "DAVERAGE(B5:E11,2,A14:A15)",
+      "excel": 4.333333333333333
+    },
+    {
+      "formula": "DAVERAGE(A5:E11,4,E17:E18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A14:A16)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",D14:D16)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",D17:D18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A19:A20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",E19:E20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",C21:C22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",D21:D22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"수량\",E21:E22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"금액\",E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"품목\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,$D$5,E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNT(A5:E11,,E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNT(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNT(A5:E11,1,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,2,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNT(A5:E11,3,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,4,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNT(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNT(A5:E11,A1,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNT(B5:E11,2,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNT(A5:E11,4,E17:E18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A14:A16)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",D17:D18)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A19:A20)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",E19:E20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",C21:C22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",D21:D22)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"수량\",E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"금액\",E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"품목\",E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A14:A15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A14:B15)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,B14:C15)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A14:B16)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A14:A16)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,D14:D16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,D17:D18)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A19:A20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,C21:C22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,D21:D22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,$D$5,E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A14:B15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,B14:C15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A14:B16)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A14:A16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,D14:D15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,D14:D16)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A17:A18)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,C17:C18)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,D17:D18)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,C19:C20)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,D19:D20)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,E19:E20)",
+      "excel": 4
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,B21:B22)",
+      "excel": 1
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,C21:C22)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,,E21:E22)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,1,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,2,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,3,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,4,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,A1,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 2
+    },
+    {
+      "formula": "DCOUNTA(B5:E11,2,A14:A15)",
+      "excel": 3
+    },
+    {
+      "formula": "DCOUNTA(A5:E11,4,E17:E18)",
+      "excel": 0
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A14:B15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",B14:C15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A14:B16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A14:A16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",D14:D15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",D14:D16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",E14:E15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A17:A18)",
+      "excel": "미정"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",B17:B18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",C17:C18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",D17:D18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A19:A20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",C19:C20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",D19:D20)",
+      "excel": 6
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",E19:E20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",A21:A22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",B21:B22)",
+      "excel": 4
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",C21:C22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",D21:D22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"수량\",E21:E22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A14:B15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",B14:C15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A14:B16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A14:A16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",D14:D15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",D14:D16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",E14:E15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",B17:B18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",C17:C18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",D17:D18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A19:A20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",C19:C20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",E19:E20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",A21:A22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",C21:C22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",D21:D22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"금액\",E21:E22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A14:B15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",B14:C15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A14:B16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A14:A16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",D14:D15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",D14:D16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",E14:E15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A17:A18)",
+      "excel": "배"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",B17:B18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",C17:C18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",D17:D18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A19:A20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",C19:C20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",D19:D20)",
+      "excel": "사과즙"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",E19:E20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",A21:A22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",B21:B22)",
+      "excel": "사과"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",C21:C22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",D21:D22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"품목\",E21:E22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A14:B15)",
+      "excel": "a"
+    },
+    {
+      "formula": "DGET(A5:E11,5,B14:C15)",
+      "excel": "B"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A14:B16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A14:A16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,D14:D15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,D14:D16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,E14:E15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A17:A18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,B17:B18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,C17:C18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,D17:D18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A19:A20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,C19:C20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,D19:D20)",
+      "excel": "a"
+    },
+    {
+      "formula": "DGET(A5:E11,5,E19:E20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,A21:A22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,B21:B22)",
+      "excel": "B"
+    },
+    {
+      "formula": "DGET(A5:E11,5,C21:C22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,D21:D22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,5,E21:E22)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A14:B15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,B14:C15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A14:B16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A14:A16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,D14:D15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,D14:D16)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,E14:E15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,B17:B18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,C17:C18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,D17:D18)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A19:A20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,C19:C20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,E19:E20)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,A21:A22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,C21:C22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,D21:D22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,$D$5,E21:E22)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,1,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,2,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,3,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,4,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DGET(A5:E11,A1,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(B5:E11,2,A14:A15)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DGET(A5:E11,4,E17:E18)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A14:A15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A14:B15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",B14:C15)",
+      "excel": 5
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A14:B16)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A14:A16)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",D14:D15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",D14:D16)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",E14:E15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",C17:C18)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",D17:D18)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A19:A20)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",C19:C20)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",D19:D20)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",E19:E20)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",A21:A22)",
+      "excel": 4
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",B21:B22)",
+      "excel": 4
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",C21:C22)",
+      "excel": 4
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",D21:D22)",
+      "excel": 5
+    },
+    {
+      "formula": "DMAX(A5:E11,\"수량\",E21:E22)",
+      "excel": 5
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A14:A15)",
+      "excel": 100
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",B14:C15)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A14:B16)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A14:A16)",
+      "excel": 300
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",D14:D15)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",D14:D16)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",E14:E15)",
+      "excel": 100
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",C17:C18)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",D17:D18)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A19:A20)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",C19:C20)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",E19:E20)",
+      "excel": 300
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",A21:A22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",C21:C22)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",D21:D22)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"금액\",E21:E22)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,\"품목\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A14:A15)",
+      "excel": 100
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,B14:C15)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A14:B16)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A14:A16)",
+      "excel": 300
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,D14:D15)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,D14:D16)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,E14:E15)",
+      "excel": 100
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,C17:C18)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,D17:D18)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A19:A20)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,C19:C20)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,E19:E20)",
+      "excel": 300
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,A21:A22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,C21:C22)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,D21:D22)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,$D$5,E21:E22)",
+      "excel": 400
+    },
+    {
+      "formula": "DMAX(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMAX(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMAX(A5:E11,1,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,2,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMAX(A5:E11,3,A14:A15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,4,A14:A15)",
+      "excel": 100
+    },
+    {
+      "formula": "DMAX(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMAX(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMAX(A5:E11,A1,A14:A15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 5
+    },
+    {
+      "formula": "DMAX(B5:E11,2,A14:A15)",
+      "excel": 6
+    },
+    {
+      "formula": "DMAX(A5:E11,4,E17:E18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A14:A15)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A14:B15)",
+      "excel": 5
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",B14:C15)",
+      "excel": 4
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A14:B16)",
+      "excel": 4
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A14:A16)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",D14:D15)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",D14:D16)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",C17:C18)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",D17:D18)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A19:A20)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",C19:C20)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",D19:D20)",
+      "excel": 6
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",E19:E20)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",A21:A22)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",B21:B22)",
+      "excel": 4
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",C21:C22)",
+      "excel": 4
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",D21:D22)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,\"수량\",E21:E22)",
+      "excel": 5
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A14:A15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A14:B15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A14:B16)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A14:A16)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",D14:D15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",D14:D16)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",E14:E15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",C17:C18)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",D17:D18)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A19:A20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",C19:C20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",E19:E20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",A21:A22)",
+      "excel": 100
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",C21:C22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"금액\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,\"품목\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A14:A15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A14:B15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A14:B16)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A14:A16)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,D14:D15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,D14:D16)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,E14:E15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,C17:C18)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,D17:D18)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A19:A20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,C19:C20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,E19:E20)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,A21:A22)",
+      "excel": 100
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,C21:C22)",
+      "excel": 200
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,$D$5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMIN(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMIN(A5:E11,1,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,2,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DMIN(A5:E11,3,A14:A15)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,4,A14:A15)",
+      "excel": -50
+    },
+    {
+      "formula": "DMIN(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMIN(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DMIN(A5:E11,A1,A14:A15)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 4
+    },
+    {
+      "formula": "DMIN(B5:E11,2,A14:A15)",
+      "excel": 2
+    },
+    {
+      "formula": "DMIN(A5:E11,4,E17:E18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A14:A15)",
+      "excel": 60
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A14:B15)",
+      "excel": 30
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",B14:C15)",
+      "excel": 20
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A14:B16)",
+      "excel": 120
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A14:A16)",
+      "excel": 240
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",D14:D15)",
+      "excel": 48
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",D14:D16)",
+      "excel": 240
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",E14:E15)",
+      "excel": 12
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",C17:C18)",
+      "excel": 48
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",D17:D18)",
+      "excel": 48
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A19:A20)",
+      "excel": 240
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",C19:C20)",
+      "excel": 48
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",D19:D20)",
+      "excel": 6
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",E19:E20)",
+      "excel": 48
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",A21:A22)",
+      "excel": 8
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",B21:B22)",
+      "excel": 4
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",C21:C22)",
+      "excel": 4
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",D21:D22)",
+      "excel": 40
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"수량\",E21:E22)",
+      "excel": 5
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",D14:D15)",
+      "excel": -1000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",E14:E15)",
+      "excel": -5000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",C17:C18)",
+      "excel": -1000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",D17:D18)",
+      "excel": -120000000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",C19:C20)",
+      "excel": -1000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",E19:E20)",
+      "excel": -300000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",A21:A22)",
+      "excel": 20000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",C21:C22)",
+      "excel": 24000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"금액\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"품목\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,D14:D15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,E14:E15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,C17:C18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,D17:D18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,C19:C20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,E19:E20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,A21:A22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A14:B15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,B14:C15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A14:B16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A14:A16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,D14:D15)",
+      "excel": -1000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,D14:D16)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,E14:E15)",
+      "excel": -5000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A17:A18)",
+      "excel": 400
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,B17:B18)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,C17:C18)",
+      "excel": -1000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,D17:D18)",
+      "excel": -120000000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A19:A20)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,C19:C20)",
+      "excel": -1000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,D19:D20)",
+      "excel": -50
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,E19:E20)",
+      "excel": -300000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,A21:A22)",
+      "excel": 20000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,B21:B22)",
+      "excel": 200
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,C21:C22)",
+      "excel": 24000000
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,D21:D22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,$D$5,E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,1,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,2,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,3,A14:A15)",
+      "excel": 60
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,4,A14:A15)",
+      "excel": 0
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,A1,A14:A15)",
+      "excel": 60
+    },
+    {
+      "formula": "DPRODUCT($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 20
+    },
+    {
+      "formula": "DPRODUCT(B5:E11,2,A14:A15)",
+      "excel": 60
+    },
+    {
+      "formula": "DPRODUCT(A5:E11,4,E17:E18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A14:A15)",
+      "excel": 2.0816659994661326
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A14:B15)",
+      "excel": 0.7071067811865476
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",B14:C15)",
+      "excel": 0.7071067811865476
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A14:B16)",
+      "excel": 1
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A14:A16)",
+      "excel": 1.707825127659933
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",D14:D15)",
+      "excel": 2
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",D14:D16)",
+      "excel": 1.707825127659933
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",E14:E15)",
+      "excel": 2.8284271247461903
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",C17:C18)",
+      "excel": 2
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",D17:D18)",
+      "excel": 2
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A19:A20)",
+      "excel": 1.707825127659933
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",C19:C20)",
+      "excel": 2
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",E19:E20)",
+      "excel": 2
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",A21:A22)",
+      "excel": 1.4142135623730951
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",D21:D22)",
+      "excel": 1.5275252316519463
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"수량\",E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A14:A15)",
+      "excel": 76.37626158259734
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A14:B15)",
+      "excel": 35.35533905932738
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",B14:C15)",
+      "excel": 141.4213562373095
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A14:B16)",
+      "excel": 132.28756555322954
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A14:A16)",
+      "excel": 143.17821063276352
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",D14:D15)",
+      "excel": 125.83057392117917
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",D14:D16)",
+      "excel": 178.88543819998318
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",E14:E15)",
+      "excel": 106.06601717798213
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",C17:C18)",
+      "excel": 125.83057392117917
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",D17:D18)",
+      "excel": 174.64249196572982
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A19:A20)",
+      "excel": 174.40374613713624
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",C19:C20)",
+      "excel": 125.83057392117917
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",E19:E20)",
+      "excel": 149.303940559741
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",A21:A22)",
+      "excel": 70.71067811865476
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",C21:C22)",
+      "excel": 100
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",D21:D22)",
+      "excel": 158.11388300841898
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"금액\",E21:E22)",
+      "excel": 282.842712474619
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A14:B15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",B14:C15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A14:B16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A14:A16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",D14:D15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",D14:D16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",E14:E15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",C17:C18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",D17:D18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A19:A20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",C19:C20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",E19:E20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",A21:A22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",D21:D22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"품목\",E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A14:B15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,B14:C15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A14:B16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A14:A16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,D14:D15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,D14:D16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,E14:E15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,C17:C18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,D17:D18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A19:A20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,C19:C20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,E19:E20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,A21:A22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,D21:D22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,5,E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A14:A15)",
+      "excel": 76.37626158259734
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A14:B15)",
+      "excel": 35.35533905932738
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,B14:C15)",
+      "excel": 141.4213562373095
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A14:B16)",
+      "excel": 132.28756555322954
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A14:A16)",
+      "excel": 143.17821063276352
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,D14:D15)",
+      "excel": 125.83057392117917
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,D14:D16)",
+      "excel": 178.88543819998318
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,E14:E15)",
+      "excel": 106.06601717798213
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,C17:C18)",
+      "excel": 125.83057392117917
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,D17:D18)",
+      "excel": 174.64249196572982
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A19:A20)",
+      "excel": 174.40374613713624
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,C19:C20)",
+      "excel": 125.83057392117917
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,E19:E20)",
+      "excel": 149.303940559741
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,A21:A22)",
+      "excel": 70.71067811865476
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,C21:C22)",
+      "excel": 100
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,D21:D22)",
+      "excel": 158.11388300841898
+    },
+    {
+      "formula": "DSTDEV(A5:E11,$D$5,E21:E22)",
+      "excel": 282.842712474619
+    },
+    {
+      "formula": "DSTDEV(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,1,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,2,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,3,A14:A15)",
+      "excel": 2.0816659994661326
+    },
+    {
+      "formula": "DSTDEV(A5:E11,4,A14:A15)",
+      "excel": 76.37626158259734
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEV(A5:E11,A1,A14:A15)",
+      "excel": 2.0816659994661326
+    },
+    {
+      "formula": "DSTDEV($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 0.7071067811865476
+    },
+    {
+      "formula": "DSTDEV(B5:E11,2,A14:A15)",
+      "excel": 2.0816659994661326
+    },
+    {
+      "formula": "DSTDEV(A5:E11,4,E17:E18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A14:A15)",
+      "excel": 1.699673171197595
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A14:B15)",
+      "excel": 0.5
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",B14:C15)",
+      "excel": 0.5
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A14:B16)",
+      "excel": 0.816496580927726
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A14:A16)",
+      "excel": 1.479019945774904
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",D14:D15)",
+      "excel": 1.632993161855452
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",D14:D16)",
+      "excel": 1.479019945774904
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",E14:E15)",
+      "excel": 2
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",C17:C18)",
+      "excel": 1.632993161855452
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",D17:D18)",
+      "excel": 1.632993161855452
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A19:A20)",
+      "excel": 1.479019945774904
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",C19:C20)",
+      "excel": 1.632993161855452
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",E19:E20)",
+      "excel": 1.632993161855452
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",A21:A22)",
+      "excel": 1
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",C21:C22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",D21:D22)",
+      "excel": 1.247219128924647
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"수량\",E21:E22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A14:A15)",
+      "excel": 62.36095644623236
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A14:B15)",
+      "excel": 25
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",B14:C15)",
+      "excel": 100
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A14:B16)",
+      "excel": 108.01234497346434
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A14:A16)",
+      "excel": 128.06248474865697
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",D14:D15)",
+      "excel": 102.74023338281627
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",D14:D16)",
+      "excel": 160
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",E14:E15)",
+      "excel": 75
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",C17:C18)",
+      "excel": 102.74023338281627
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",D17:D18)",
+      "excel": 156.20499351813308
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A19:A20)",
+      "excel": 159.20810978785667
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",C19:C20)",
+      "excel": 102.74023338281627
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",E19:E20)",
+      "excel": 129.3010054098575
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",A21:A22)",
+      "excel": 50
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",C21:C22)",
+      "excel": 81.64965809277261
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",D21:D22)",
+      "excel": 141.4213562373095
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"금액\",E21:E22)",
+      "excel": 200
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A14:B15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",B14:C15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A14:B16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A14:A16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",D14:D15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",D14:D16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",E14:E15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",C17:C18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",D17:D18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A19:A20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",C19:C20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",E19:E20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",A21:A22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",D21:D22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"품목\",E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A14:B15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,B14:C15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A14:B16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A14:A16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,D14:D15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,D14:D16)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,E14:E15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A17:A18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,C17:C18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,D17:D18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A19:A20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,C19:C20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,D19:D20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,E19:E20)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,A21:A22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,B21:B22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,C21:C22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,D21:D22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,5,E21:E22)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A14:A15)",
+      "excel": 62.36095644623236
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A14:B15)",
+      "excel": 25
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,B14:C15)",
+      "excel": 100
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A14:B16)",
+      "excel": 108.01234497346434
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A14:A16)",
+      "excel": 128.06248474865697
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,D14:D15)",
+      "excel": 102.74023338281627
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,D14:D16)",
+      "excel": 160
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,E14:E15)",
+      "excel": 75
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A17:A18)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,B17:B18)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,C17:C18)",
+      "excel": 102.74023338281627
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,D17:D18)",
+      "excel": 156.20499351813308
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A19:A20)",
+      "excel": 159.20810978785667
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,C19:C20)",
+      "excel": 102.74023338281627
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,D19:D20)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,E19:E20)",
+      "excel": 129.3010054098575
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,A21:A22)",
+      "excel": 50
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,B21:B22)",
+      "excel": 0
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,C21:C22)",
+      "excel": 81.64965809277261
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,D21:D22)",
+      "excel": 141.4213562373095
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,$D$5,E21:E22)",
+      "excel": 200
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,0,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,6,A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,1,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,2,A14:A15)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,3,A14:A15)",
+      "excel": 1.699673171197595
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,4,A14:A15)",
+      "excel": 62.36095644623236
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"无\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,\"区域\",A14:A15)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,A1,A14:A15)",
+      "excel": 1.699673171197595
+    },
+    {
+      "formula": "DSTDEVP($A$5:$E$11,C5,$B$14:$C$15)",
+      "excel": 0.5
+    },
+    {
+      "formula": "DSTDEVP(B5:E11,2,A14:A15)",
+      "excel": 1.699673171197595
+    },
+    {
+      "formula": "DSTDEVP(A5:E11,4,E17:E18)",
+      "excel": "#DIV/0!"
+    }
+  ]
+}

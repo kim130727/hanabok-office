@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1088,
-  "implementationRate": 62.3,
+  "contractCount": 1098,
+  "implementationRate": 62.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1870,
-    "roundtripTested": 1230,
+    "implemented": 1880,
+    "roundtripTested": 1240,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 700,
+    "native": 710,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1040,
+    "unknown": 1030,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1230,
+    "roundtrip-tested": 1240,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1040,
+    "proposed": 1030,
     "specified": 10
   },
   "contracts": [
@@ -8743,6 +8743,86 @@
     {
       "id": "XLSX-710",
       "title": "BESSELY",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-711",
+      "title": "DSUM",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-712",
+      "title": "DAVERAGE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-713",
+      "title": "DCOUNT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-714",
+      "title": "DCOUNTA",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-715",
+      "title": "DGET",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-716",
+      "title": "DMAX",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-717",
+      "title": "DMIN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-718",
+      "title": "DPRODUCT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-719",
+      "title": "DSTDEV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-720",
+      "title": "DSTDEVP",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

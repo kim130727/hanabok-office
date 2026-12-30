@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const databaseFunctions=[
+  {id:"xlsx.711",name:"DSUM",description:"조건에 맞는 숫자의 합계를 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, "금액", E1:E2'},
+  {id:"xlsx.712",name:"DAVERAGE",description:"조건에 맞는 숫자의 평균을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
+  {id:"xlsx.713",name:"DCOUNT",description:"숫자가 있는 행을 셉니다. 필드를 생략하면 일치하는 모든 행을 셉니다.",arity:"database",help:"데이터 범위, [필드], 조건 범위",example:'A1:C6, 3, E1:E2'},
+  {id:"xlsx.714",name:"DCOUNTA",description:"비어 있지 않은 셀을 셉니다. 필드를 생략하면 일치하는 모든 행을 셉니다.",arity:"database",help:"데이터 범위, [필드], 조건 범위",example:'A1:C6, "품목", E1:E2'},
+  {id:"xlsx.715",name:"DGET",description:"조건에 맞는 행이 하나일 때 해당 필드의 값을 가져옵니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, C1, E1:E2'},
+  {id:"xlsx.716",name:"DMAX",description:"조건에 맞는 숫자 중 최댓값을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
+  {id:"xlsx.717",name:"DMIN",description:"조건에 맞는 숫자 중 최솟값을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
+  {id:"xlsx.718",name:"DPRODUCT",description:"조건에 맞는 숫자를 모두 곱합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, "수량", E1:E2'},
+  {id:"xlsx.719",name:"DSTDEV",description:"조건에 맞는 숫자의 표본 표준 편차를 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
+  {id:"xlsx.720",name:"DSTDEVP",description:"조건에 맞는 숫자의 모집단 표준 편차를 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
+] as const;
+
 export const specialFunctions=[
   {id:"xlsx.701",name:"IMCOSH",description:"복소수의 쌍곡코사인을 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"1+i"'},
   {id:"xlsx.702",name:"IMCOT",description:"복소수의 코탄젠트를 구합니다.",arity:"complex",required:1,max:1,help:"복소수",example:'"i"'},
@@ -393,7 +406,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -404,6 +417,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  database:"데이터베이스 집계 인수",
   bessel:"베셀 함수 인수",
   complex:"복소수 함수 인수",
   bitwise:"8진수·비트 연산 인수",
@@ -1346,6 +1360,51 @@ export function mathFormula(entry:Entry,raw:string,address:string) {
   return mathPlan(entry,raw,address).formula;
 }
 
+function databasePlan(name:string,parts:string[],address:string) {
+  if (parts.length!==3) throw Error("데이터 범위, 필드, 조건 범위를 순서대로 입력하세요.");
+  const database=parts[0].toUpperCase(),criteria=parts[2].toUpperCase();
+  const inputs=[matrixRange(database),matrixRange(criteria)];
+  for (const input of inputs) {
+    if (input.rows<2) throw Error("범위에는 열 제목과 그 아래 한 행 이상이 필요합니다.");
+    if (input.rows*input.cols>100000) throw Error("각 범위는 100,000셀 이내로 입력하세요.");
+  }
+  let field=parts[1];
+  if (!field) {
+    if (name!=="DCOUNT"&&name!=="DCOUNTA") throw Error("집계할 필드를 입력하세요.");
+  } else if (field.startsWith('"')) {
+    if (!/^"(?:[^"]|"")+"$/.test(field)||field.slice(1,-1).replaceAll('""','"').length>255)
+      throw Error("필드 이름은 큰따옴표로 감싸고 1~255자로 입력하세요.");
+  } else if (/^\d+$/.test(field)) {
+    if (field.length>5) throw Error("열 번호를 확인하세요.");
+    field=String(Number(field));
+  } else {
+    field=field.toUpperCase();
+    point(field);
+    inputs.push(matrixRange(field));
+  }
+  const args=database+","+field+","+criteria;
+  const native=name+"("+args+")";
+  const formula=name==="DGET"?databaseGet(native,database,field,criteria,inputs[0]):native;
+  if (formula.length>8191) throw Error("수식이 너무 깁니다.");
+  return gridPlan(formula,address,1,1,inputs,()=>formula);
+}
+
+// Excel ignores empty result fields. The pinned engine counts their rows even
+// for DGET. If only one value exists, find its row by counting prefixes of the
+// original range. Keep references live and let Excel use its own DGET first.
+function databaseGet(native:string,db:string,field:string,criteria:string,range:ReturnType<typeof matrixRange>) {
+  const count=`DCOUNTA(${db},${field},${criteria})`;
+  const first=db.split(":")[0];
+  const prefix=`${first}:INDEX(${db},lo+step,COLUMNS(${db}))`;
+  const empty=`DCOUNTA(${prefix},${field},${criteria})=0`;
+  const steps=Math.ceil(Math.log2(range.rows));
+  const lastEmpty=`REDUCE(1,2^(${steps}-SEQUENCE(${steps})),LAMBDA(lo,step,`+
+    `IF(lo+step>ROWS(${db}),lo,IF(${empty},lo+step,lo))))`;
+  const col=`IF(ISNUMBER(${field}),${field},MATCH(${field},${range.row(0)},0))`;
+  const single=`INDEX(${db},1+${lastEmpty},${col})`;
+  return `IF(${count}=0,VALUE("x"),IFERROR(${native},IF(${count}=1,${single},${native})))`;
+}
+
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
 export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext,preview?:CellKinds|number) {
@@ -1367,6 +1426,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return lambdaPlan(entry,raw,address);
   if (arity==="modes") return modePlan(raw,address,typeof preview==="number"?preview:undefined);
   const parts=splitArguments(raw);
+  if (entry.arity==="database") return databasePlan(entry.name,parts,address);
   if (entry.arity==="bond"||entry.arity==="coupon"||entry.arity==="advanced") return bondPlan(entry,parts,address);
   if (entry.arity==="repayment"||entry.arity==="discount") return financialPlan(entry,parts,address);
   if (arity==="forecastGrid") return forecastGrid(entry.name,parts,address);

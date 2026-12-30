@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1088건
-- **기능 구현률 (참고 지표)**: 62.3% (1870 / 3000)
+- **상세 계약(Contract) 작성 수**: 1098건
+- **기능 구현률 (참고 지표)**: 62.7% (1880 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1040 | 34.7% |
-| `native` | 700 | 23.3% |
+| `unknown` | 1030 | 34.3% |
+| `native` | 710 | 23.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1230 | 41.0% |
-| `proposed` | 1040 | 34.7% |
+| `roundtrip-tested` | 1240 | 41.3% |
+| `proposed` | 1030 | 34.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1130,3 +1130,13 @@
 | `XLSX-708` | BESSELJ | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-709` | BESSELK | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-710` | BESSELY | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-711` | DSUM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-712` | DAVERAGE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-713` | DCOUNT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-714` | DCOUNTA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-715` | DGET | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-716` | DMAX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-717` | DMIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-718` | DPRODUCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-719` | DSTDEV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-720` | DSTDEVP | P2 | `native` | `roundtrip-tested` | No |

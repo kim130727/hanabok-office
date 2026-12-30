@@ -4,13 +4,19 @@ const ExcelJS=createRequire(import.meta.url)("exceljs");
 import {readFile} from "node:fs/promises";
 import {inspectOoxmlPackage} from "../../src/adapters/office/ooxmlPackage.js";
 
-async function setup(page) {
+async function setup(page,database=false) {
   test.setTimeout(240000);
   const errors=[];
   page.on("pageerror",error=>errors.push(error.message));
   await page.route(/^https?:/,route=>new URL(route.request().url()).hostname==="127.0.0.1"?route.continue():route.abort());
   const book=new ExcelJS.Workbook(),sheet=book.addWorksheet("계산");
   sheet.addRows([["첫째","둘째"],[3,1],[4,2],[5,3]]);
+  if (database) {
+    sheet.getCell("E1").value="둘째";
+    sheet.getCell("E2").value=">=2";
+    sheet.getCell("E4").value="첫째";
+    sheet.getCell("E5").value=4;
+  }
   sheet.getCell("D2").numFmt="0.00";
   book.addWorksheet("다음").getCell("A1").value="원본";
   const fixture=await book.xlsx.writeBuffer();
@@ -1691,6 +1697,66 @@ test("XLSX-701~710 복소수 특수 함수와 베셀 함수의 차수 저장 및
   expect(sheet.getCell("D4").result).toBe("1");
   expect(sheet.getCell("D5").result).toBeCloseTo(0.1398658818,8);
   expect(sheet.getCell("D6").result).toBeCloseTo(-0.1070324315,8);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test("XLSX-711~720 데이터베이스 집계와 조건 범위 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page,true);
+  await load();
+  await open("D2");
+  await button("데이터베이스").press("Enter");
+  await expect(button("DSUM")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("열 제목");
+  await args.fill('A1:D4,1,E1:E2');
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("DSUM").press("ArrowRight");
+  await expect(button("DAVERAGE")).toBeFocused();
+  await button("DAVERAGE").press("ArrowLeft");
+  await expect(button("DSUM")).toBeFocused();
+  await args.fill('A1:B4,,E1:E2');
+  await expect(insert).toBeDisabled();
+  await args.fill('A1:B4, "첫째", E1:E2');
+  const expected='DSUM(A1:B4,"첫째",E1:E2)';
+  await expect(pane).toContainText("="+expected);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-database";
+  await pane.locator("code").filter({hasText:"="+expected}).scrollIntoViewIfNeeded();
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"="+expected});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 9.00");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [
+    ["D3","DAVERAGE","A1:B4,1,E1:E2"],["D4","DCOUNT","A1:B4,,E1:E2"],
+    ["D5","DGET","A1:B4,B1,E4:E5"],["D6","DSTDEV","A1:B4,1,E1:E2"]]) {
+    await open(address);
+    await button("데이터베이스").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").formula).toBe(expected);
+  expect(["D2","D3","D4","D5"].map(a=>sheet.getCell(a).result)).toEqual([9,4.5,2,2]);
+  expect(sheet.getCell("D6").result).toBeCloseTo(Math.SQRT1_2,10);
   await load(bytes);
   await open("D2");
   await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);

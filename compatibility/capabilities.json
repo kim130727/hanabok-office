@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 700,
+      "native": 710,
       "adapter": 1180,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1040,
+      "unknown": 1030,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1230,
+      "roundtrip-tested": 1240,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1040,
+      "proposed": 1030,
       "specified": 10
     }
   },
@@ -6850,19 +6850,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "데이터베이스 집계 함수 10종. 열 이름·번호·셀 참조, 조건 행과 열의 조합 및 오류를 한국어 Excel과 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
