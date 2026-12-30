@@ -47,9 +47,10 @@ export function DocxLanguagePane({source,scope,memory,close,save}:{
   const [tab,view]=useState(0);
   const [docTag,setTag]=useState("");
   const [d,setDraft]=useState(source.draft);
-  const key=scope?"hanabok-office:proofing:v1:"+scope:"";
+  const hostPackage=typeof __HANABOK_HOST_PACKAGE__!=="undefined"&&__HANABOK_HOST_PACKAGE__;
+  const key=hostPackage||!scope?"":"hanabok-office:proofing:v1:"+scope;
   const [prefs,update]=useState<Preferences>(()=>{
-    if (!key) return memory.current??defaults;
+    if (hostPackage||!key) return memory.current??defaults;
     try {return readPreferences(localStorage.getItem(key));} catch {return defaults;}
   });
   const [once,ignore]=useState(new Set<string>());
@@ -67,9 +68,9 @@ export function DocxLanguagePane({source,scope,memory,close,save}:{
   function edit(patch:Partial<Preferences>) {update({...prefs,...patch});report("변경한 설정을 저장하세요.");fail("");}
   function persist() {
     try {
-      if (key) localStorage.setItem(key,JSON.stringify(prefs));
+      if (!hostPackage&&key) localStorage.setItem(key,JSON.stringify(prefs));
       else memory.current=prefs;
-      report(key?"이 기기의 사용자 설정을 저장했습니다.":"현재 편집기에서 사용할 설정을 저장했습니다.");
+      report(!hostPackage&&key?"이 기기의 사용자 설정을 저장했습니다.":"현재 편집기에서 사용할 설정을 저장했습니다.");
       fail("");
     } catch {fail("이 기기에 사용자 설정을 저장할 수 없습니다.");}
   }

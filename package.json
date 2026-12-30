@@ -1,6 +1,6 @@
 {
   "name": "@hanabok/office",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "하나복오피스 — 웹과 Windows 데스크톱 공용 문서 편집기(HWP/HWPX, DOCX, XLSX, PPTX, PDF, HTML/MD)",
   "license": "Apache-2.0",
   "type": "module",

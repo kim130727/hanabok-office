@@ -1,0 +1,23 @@
+# 하나복오피스 v0.2.0 개발 현황
+
+2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
+
+## 2026-12-30 · v0.2.0 릴리스 준비 및 `postech` 통합
+
+### 주요 변경
+
+- **`postech` 통합 (`b2f05a4`)**: `DOCX-381~700`(32커밋, DOCX 전 구간 완료) 및 `XLSX-401~550`(15커밋, 수학·삼각·쌍곡선·행렬·문자·달력·참조·동적 배열·람다·정보 검사·기술 통계·분위수 함수) 총 470개 호환 기능을 `main`에 반영했다. 구현 지표는 **1,710 / 3,000개(57%)**다.
+- **웹 패키지 저장 경계 및 자동 출시**: 라이브러리 빌드에서 `IndexedDB`·`localStorage` 직접 접근을 제외하고 호스트 포트(`OfficeFilePort` / `OfficeWorkspacePort`)로 위임하며(`DocxLanguagePane`도 `__HANABOK_HOST_PACKAGE__` 빌드에서는 메모리 설정으로 폴백), `v0.2.0` 태그 기반 GitHub Release 및 `saenuree3` 호스트 알림(`hanabok_product_released`) 파이프라인을 적용한다.
+- **버전 상향**: 호스트가 SHA-256으로 고정한 `0.1.0`과 분리된 신규 정식 릴리스를 위해 `package.json`과 `package-lock.json`을 `0.2.0`으로 상향했다.
+
+### 검증 결과
+
+- `npm run typecheck`, `npm run verify:contracts`(928건 / 3,000기능), `npm run verify:gate`(`CORE-100`), `node verification/generate-ui-mappings.mjs --check`(1,000·3,000기능) 통과.
+- `scripts/automation/check-port.ts` 타입 호환성 검사, `scripts/automation` 단위 테스트 7건 및 `package_release.py` 로컬 패키지·매니페스트 검증 통과.
+- `npm run build`, `npm run build:demo`, `npm run build:desktop`, `npm pack --dry-run` 통과.
+- 단위 테스트 412건 중 411건 통과 (`CORE-229`는 로컬 Node v20.11.0의 ESM 감지 제한으로 `--experimental-detect-module` 적용 시 4/4 통과 확인, CI 기준 Node 24.16.0).
+
+### 미확인 사항과 다음 작업
+
+- `v0.2.0` 태그 푸시 후 GitHub Actions(`release.yml`)의 실제 Release 게시 및 `saenuree3` 수신 워크플로 연동 확인.
+- Windows 설치판 실기 검증 및 `XLSX-551~` 연속 확률분포 등 잔여 호환 기능 개발.
