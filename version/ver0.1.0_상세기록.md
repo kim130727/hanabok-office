@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-501~510 동적 배열 형상)
+
+- **개발** — 수식 탭의 [배열](../docs/하나복오피스_XLSX_동적_배열_함수.md)에 TAKE, DROP, CHOOSECOLS, CHOOSEROWS, TOROW, TOCOL, WRAPROWS, WRAPCOLS, EXPAND, VSTACK을 연결했다. 입력 전 결과 범위와 첫 수식을 보여 주고 원본과 겹치거나 기존 내용을 덮는 입력을 차단한다. 첫 셀은 확인 후 교체할 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 INDEX로 조회한 배열 원식은 #NAME?였다. 원식과 호환 수식을 구분하여 기록하고 예제 54개의 결과 253개를 호환 수식 및 Rust·WASM 저장 전후에 대조했다. 음수와 중복 선택, 행·열 우선 탐색, 빈 셀과 오류 제외, 채움 셀 참조, 원본 수정에 따른 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 392건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 888건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,670/3,000개(55.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 26건 통과. 키보드 선택, 360px 폭, 잘못된 크기 거부, 필터 적용 범위, 출력 셀 보호, 표시 형식과 수식 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-array.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-array-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-array.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-array-narrow.png)
+- **제한과 미확인** — 셀마다 수식을 저장한다. 결과는 256행과 256열 이내에서 최대 1,024셀까지이며 크기를 변경하려면 다시 입력해야 한다. 최신 Excel의 자동 확장과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-511~520 고급 람다 배열.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-491~500 참조 정보 함수)
 
 - **개발** — 수식 탭의 [참조 정보](../docs/하나복오피스_XLSX_참조_정보_함수.md)에 ADDRESS, AREAS, COLUMN, COLUMNS, ROW, ROWS, SHEET, SHEETS, FORMULATEXT, HYPERLINK를 연결했다. 시트 이름에 들어 있는 공백, 쉼표, 작은따옴표를 처리하고 현재 통합 문서의 시트 목록과 입력 주소를 대조한다.

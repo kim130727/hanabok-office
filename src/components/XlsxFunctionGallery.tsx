@@ -2,12 +2,12 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
-  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions}];
+  {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -37,6 +37,15 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     if (entry.arity==="sheets") inputHint="시트 구간은 '1월:3월'!A1처럼 입력하세요. 양 끝 시트를 포함합니다.";
     if (entry.arity==="hyperlink") inputHint='주소는 큰따옴표로 묶으세요. HTTPS와 #A1 같은 문서 내부 위치만 지원합니다.';
   }
+  const isArray=group.items===arrayFunctions;
+  if (isArray) {
+    inputHint="같은 시트의 범위를 사용하세요.";
+    if (entry.arity==="slice") inputHint="음수는 끝에서 셉니다. 열만 지정할 때는 행 수를 비우세요.";
+    if (entry.arity==="chooseAxis") inputHint="첫 번호는 1, 마지막은 -1입니다. 같은 번호를 반복할 수 있습니다.";
+    if (entry.arity==="flatten") inputHint="0 전체 · 1 빈 셀 제외 · 2 오류 제외 · 3 둘 다 제외 · TRUE는 열 우선";
+    if (entry.arity==="wrap"||entry.arity==="expand") inputHint='채울 값을 생략하면 #N/A를 표시합니다. 문자열은 큰따옴표로 묶으세요.';
+    if (entry.arity==="stack") inputHint="범위를 쉼표로 구분하세요. 열 수가 다르면 부족한 자리를 #N/A로 채웁니다.";
+  }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
     if (entry.name!=="PHONETIC"||!bytes) return;
@@ -44,22 +53,26 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
     catch {return null;}
   },[entry.name,bytes,dest.name]);
   const ref=needsTextCell(entry)?splitSource(args):null;
-  const [source,setSource]=useState<{ref:string;text?:string;error?:string}>();
+  const rangeRef=arrayReadRange(entry,args);
+  const key=ref?"text:"+ref:rangeRef?"range:"+rangeRef:null;
+  const [source,setSource]=useState<{key:string;text?:string;kinds?:string[][];error?:string}>();
   useEffect(()=>{
-    if (!ref) return;
+    if (!key) return;
     let active=true;
     const timer=setTimeout(()=>{
-      readSplitSource(api,dest,ref).then(text=>{if (active) setSource({ref,text});})
-        .catch(e=>{if (active) setSource({ref,error:e.message});});
+      const pending=rangeRef?readArrayKinds(api,dest,rangeRef).then(kinds=>({key,kinds})):
+        readSplitSource(api,dest,ref!).then(text=>({key,text}));
+      pending.then(data=>{if (active) setSource(data);})
+        .catch(e=>{if (active) setSource({key,error:e.message});});
     },150);
     return ()=>{active=false;clearTimeout(timer);};
-  },[ref,api,dest]);
+  },[key,ref,rangeRef,api,dest]);
   let formula="",invalid="",range=address,first="";
   try {
     if (phonetics===null) throw Error("발음 정보를 읽을 수 없습니다.");
-    if (ref&&source?.ref!==ref) throw Error("입력 셀을 확인하고 있습니다.");
-    if (ref&&source?.error) throw Error(source.error);
-    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined,dest);
+    if (key&&source?.key!==key) throw Error("입력 셀을 확인하고 있습니다.");
+    if (key&&source?.error) throw Error(source.error);
+    const plan=mathPlan(entry,args,address,phonetics,ref?source?.text:undefined,dest,rangeRef?source?.kinds:undefined);
     formula=plan.formula;range=plan.range;first=plan.formulas[0][0];
   } catch(e) {invalid=(e as Error).message;}
   function select(item:Entry) {
@@ -81,7 +94,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       </header>
       <div className="min-h-0 space-y-4 overflow-y-auto p-4">
         <p className="break-all">결과 셀 <strong className="ml-1 text-emerald-900">{dest.name} · {address}</strong></p>
-        <div role="group" aria-label="함수 종류" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1 sm:grid-cols-5">
+        <div role="group" aria-label="함수 종류" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1 sm:grid-cols-4">
           {groups.map(g=><button type="button" key={g.title} aria-pressed={group===g} disabled={busy||!!result}
             className={"flex-1 rounded-md py-1.5 text-xs font-semibold sm:text-sm "+(group===g?"bg-white text-emerald-900 shadow-sm":"text-slate-600")}
             onClick={()=>{if (group!==g) select(g.items[0]);}}>{g.title}</button>)}
@@ -107,6 +120,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         <div className="space-y-1.5">
           <p className="font-semibold">{entry.description}</p>
           {(entry.name==="CODE"||entry.name==="CHAR")&&<p className="text-xs text-amber-800">한국어 Windows 기준입니다. 셀 참조의 한글 코드는 Excel과 다를 수 있습니다.</p>}
+          {isArray&&<p className="text-xs text-amber-800">결과 범위는 입력 시 고정됩니다. 크기가 바뀌면 다시 입력하세요.</p>}
           {entry.arity==="address"&&<p className="text-xs">행 1~1,048,576 · 열 1~16,384 · 기본값은 절대 주소와 A1 방식입니다.</p>}
           {entry.arity==="sheets"&&<p className="text-xs">숨겨진 시트도 셉니다.</p>}
           {group.items===calendarFunctions&&<div className="space-y-1 text-xs text-slate-600">
@@ -134,9 +148,9 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         </div>
         {!!formula&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {(range!==address||entry.arity==="split"&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
+        {(range!==address||(isArray||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
           <p>결과 범위 <strong>{range}</strong> · 셀마다 수식을 넣습니다.</p>
-          {needsTextCell(entry)?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
+          {(isArray||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
           <p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>
         </div>}
         {dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">

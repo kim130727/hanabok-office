@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-505",
+  "title": "TOROW",
+  "scope": "수식 탭 함수 모음에서 현재 시트의 선택 셀에 TOROW 입력과 결과 보존",
+  "out_of_scope": [
+    "갤러리에서 외부 통합 문서 참조, 이름 범위, 중첩 수식 입력",
+    "전체 Excel 호환성 인증",
+    "원본 변경에 따른 출력 범위 자동 확장 및 축소"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "native",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/torow-function",
+      "clause": "TOROW function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "cellRef": "A1",
+    "args": "범위, 제외 옵션 0~3, 열 우선 여부"
+  },
+  "require": [
+    "편집 가능한 셀",
+    "선택을 읽은 시점과 동일한 버전 및 셀 내용",
+    "첫 셀 덮어쓰기 확인 및 나머지 결과 셀 비어 있음"
+  ],
+  "behavior": [
+    "빈 셀 및 오류 제외 여부와 탐색 순서에 따라 한 행으로 펼친다.",
+    "미리보기 수식과 계산 결과를 저장하고 재열어 확인한다.",
+    "입력 시 계산한 범위에 셀별 INDEX 수식과 호환 계산식을 함께 저장한다."
+  ],
+  "ensure": [
+    "대상 외 셀과 기존 서식 유지",
+    "Excel 16.0.20729에서 원식의 #NAME? 오류와 호환 계산식의 실측값을 구분해 기록"
+  ],
+  "failures": {
+    "invalid": "인수 개수, 주소, 원본과의 겹침, 출력 256행·256열 또는 총 1024셀 초과와 과도한 정밀도의 숫자 입력을 거부한다.",
+    "calculation": "모두 제외된 빈 결과는 #CALC!로 안내하고 삽입 거부"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM에서 재열어 수식과 계산 결과를 비교한다."
+  },
+  "tests": [
+    "XLSX-501~510"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/array-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-array-cases.mjs",
+      "verification/office-oracle/capture-xlsx-gallery.ps1",
+      "verification/office-oracle/xlsx-array-baseline.json"
+    ]
+  }
+}

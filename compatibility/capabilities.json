@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 510,
+      "native": 520,
       "adapter": 1160,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1250,
+      "unknown": 1240,
       "preserve-only": 30
     },
     "byStatus": {
-      "roundtrip-tested": 1020,
+      "roundtrip-tested": 1030,
       "preserve-only": 50,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1250,
+      "proposed": 1240,
       "specified": 10
     }
   },
@@ -5862,19 +5862,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "동적 배열 함수 10종. 입력 시점의 결과 크기에 맞춰 셀별 INDEX 수식과 호환 계산식을 저장한다. Excel 16.0.20729에서는 원식이 #NAME?이므로 호환식의 결과를 비교한다. 자동 크기 조정은 지원하지 않는다."
       },
       "featureCount": 10,
       "featureIds": [
