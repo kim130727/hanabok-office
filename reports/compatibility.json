@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 938,
-  "implementationRate": 57.3,
+  "contractCount": 948,
+  "implementationRate": 57.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1720,
-    "roundtripTested": 1080,
+    "implemented": 1730,
+    "roundtripTested": 1090,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 560,
+    "native": 570,
     "adapter": 1170,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1190,
+    "unknown": 1180,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1080,
+    "roundtrip-tested": 1090,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1190,
+    "proposed": 1180,
     "specified": 10
   },
   "contracts": [
@@ -7543,6 +7543,86 @@
     {
       "id": "XLSX-560",
       "title": "BETA.INV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-561",
+      "title": "GAMMA",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-562",
+      "title": "GAMMA.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-563",
+      "title": "GAMMA.INV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-564",
+      "title": "GAMMALN",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-565",
+      "title": "GAMMALN.PRECISE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-566",
+      "title": "CHISQ.DIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-567",
+      "title": "CHISQ.DIST.RT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-568",
+      "title": "CHISQ.INV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-569",
+      "title": "CHISQ.INV.RT",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-570",
+      "title": "CHISQ.TEST",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

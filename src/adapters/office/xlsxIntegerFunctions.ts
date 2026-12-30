@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const gammaFunctions=[
+  {id:"xlsx.561",name:"GAMMA",description:"입력값에 대한 감마 함수의 값을 구합니다.",arity:"distribution",required:1,help:"값",example:"5"},
+  {id:"xlsx.562",name:"GAMMA.DIST",description:"감마분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 형상 α, 척도 β, 누적",example:"2, 3, 1, TRUE"},
+  {id:"xlsx.563",name:"GAMMA.INV",description:"감마분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, 형상 α, 척도 β",example:"50%, 3, 1"},
+  {id:"xlsx.564",name:"GAMMALN",description:"양수의 감마 함수 값에 자연로그를 취합니다.",arity:"distribution",required:1,help:"양수",example:"5"},
+  {id:"xlsx.565",name:"GAMMALN.PRECISE",description:"감마 함수 값의 자연로그를 정밀하게 계산합니다.",arity:"distribution",required:1,help:"양수",example:"5"},
+  {id:"xlsx.566",name:"CHISQ.DIST",description:"카이제곱분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:3,help:"값, 자유도, 누적",example:"2, 2, TRUE"},
+  {id:"xlsx.567",name:"CHISQ.DIST.RT",description:"카이제곱분포의 오른쪽 꼬리 확률을 구합니다.",arity:"distribution",required:2,help:"값, 자유도",example:"2, 2"},
+  {id:"xlsx.568",name:"CHISQ.INV",description:"카이제곱분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:2,help:"누적확률, 자유도",example:"95%, 2"},
+  {id:"xlsx.569",name:"CHISQ.INV.RT",description:"카이제곱분포에서 오른쪽 꼬리 확률에 해당하는 값을 구합니다.",arity:"distribution",required:2,help:"오른쪽 꼬리 확률, 자유도",example:"5%, 2"},
+  {id:"xlsx.570",name:"CHISQ.TEST",description:"관측도수와 기대도수로 카이제곱 검정의 p값을 구합니다.",arity:"chiTest",required:2,help:"관측도수 범위, 기대도수 범위",example:"A2:A4, B2:B4"},
+] as const;
+
 export const distributionFunctions=[
   {id:"xlsx.551",name:"NORM.DIST",description:"정규분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 평균, 표준편차, 누적",example:"0, 0, 1, TRUE"},
   {id:"xlsx.552",name:"NORM.INV",description:"정규분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, 평균, 표준편차",example:"50%, 10, 2"},
@@ -198,7 +211,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -209,7 +222,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
-  distribution:"확률분포 인수",
+  distribution:"확률분포 인수",chiTest:"관측도수 범위, 기대도수 범위",
   percentile:"범위, 비율",percentRank:"범위, 값, 자릿수(선택)",quartile:"범위, 사분위 번호",
   rankAvg:"값, 범위, 정렬 방향(선택)",modes:"숫자 또는 범위 1~255개",
   trimMean:"범위, 양쪽에서 제외할 전체 비율",standardize:"값, 평균, 표준편차",
@@ -744,14 +757,14 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const dataIndex=arity==="rankAvg"?1:["percentile","percentRank","quartile","trimMean"].includes(arity)?0:-1;
   const args=parts.map((part,i)=>{
     if (!part) return businessDays?"1":"";
-    if (i===dataIndex&&!/^\$?[a-z]/i.test(part))
+    if ((i===dataIndex||arity==="chiTest")&&!/^\$?[a-z]/i.test(part))
       throw Error((i+1)+"번째 인수는 셀 또는 범위로 입력하세요.");
     if (arity==="reference"&&!/^\$?[a-z]/i.test(part)) throw Error("PHONETIC에는 셀이나 범위를 입력하세요.");
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
     if (arity!=="reference"&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
     const ratio=(arity==="trimMean"||arity==="percentile")&&i===1||
-      arity==="distribution"&&entry.name.endsWith(".INV")&&i===0;
+      arity==="distribution"&&(entry.name.endsWith(".INV")||entry.name==="CHISQ.INV.RT")&&i===0;
     const numeric=ratio&&token.endsWith("%")?token.slice(0,-1):token;
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(numeric)) {
       if (!Number.isFinite(Number(numeric))||numeric.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
@@ -759,7 +772,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
       return token;
     }
     const refs=token.split(":");
-    if (refs.length>2||(refs.length===2&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
+    if (refs.length>2||(refs.length===2&&arity!=="chiTest"&&arity!=="many"&&arity!=="pair"&&arity!=="reference"&&!(arity==="arrayText"&&i===0)&&i!==dataIndex&&!(businessDays&&i===3)))
       throw Error("이 함수에는 범위 대신 개별 셀을 입력하세요.");
     const a=point(refs[0]),b=point(refs[1]??refs[0]);
     if (businessDays&&i===3&&(Math.abs(a.row-b.row)+1)*(Math.abs(a.col-b.col)+1)>4096)
@@ -872,12 +885,42 @@ function numberValueFormula(args:string[]) {
 
 // Keep references live when working around differences measured in BetterOffice 0.6.1.
 // Do not rewrite pre-existing formulas or expressions entered in the formula bar.
+// Excel pairs cells in row order, using the observed table for degrees
+// of freedom. The WASM engine requires identical shapes and rejects
+// negative counts, so recompute the statistic only on native errors.
+function chiTestFormula(observed:string,expected:string,direct:string) {
+  const a=matrixRange(observed),b=matrixRange(expected);
+  const size=a.rows*a.cols,other=b.rows*b.cols;
+  if (Math.max(size,other)>4096) throw Error("관측도수와 기대도수는 각각 4096셀까지 입력하세요.");
+  const blanks=[size===1?"ISBLANK("+observed+")":"",other===1?"ISBLANK("+expected+")":""].filter(Boolean);
+  if (size!==other||blanks.length) {
+    const count=(ref:string)=>"ROWS("+ref+")*COLUMNS("+ref+")";
+    const checked=size===other?direct:"IF("+count(observed)+"<>"+count(expected)+",NA(),"+direct+")";
+    return blanks.length?"IF(OR("+blanks.join(",")+"),#VALUE!,"+checked+")":checked;
+  }
+  const df=(a.rows-1)*(a.cols-1)||size-1;
+  const column=(s:string)=>a.cols===b.cols?s:"TOCOL("+s+")";
+  const pair=column("ISNUMBER("+observed+")")+"*"+column("ISNUMBER("+expected+")");
+  const fallback="LET(_a,"+column(observed)+",_b,"+column(expected)+",_ok,"+pair+
+    ",_sum,SUM(IF(_ok,(_a-_b)^2/_b,0)),IF(SUM(_ok)=0,IFNA("+direct+",1/0),CHISQ.DIST.RT(_sum,"+df+")))";
+  const total="SUM("+observed+","+expected+")";
+  // For different shapes only #N/A indicates a pairing failure. Keep
+  // Excel's own calculation errors (such as a zero expected count).
+  const recover=a.cols===b.cols?"IFERROR":"IFNA";
+  return recover+"("+direct+",IF(ISERROR("+total+"),"+total+","+fallback+"))";
+}
+
 function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
   const [n,k]=args;
   const x=Number(n),y=Number(k);
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
+  if (name==="CHISQ.TEST") return chiTestFormula(n,k,direct);
+  if (name==="GAMMA.DIST"&&args[3]!=="TRUE") {
+    const boundary="AND("+n+"+0=0,"+k+"+0=1,"+args[2]+"+0>0,NOT("+args[3]+"))";
+    return "IF(IFERROR("+boundary+",FALSE),#NUM!,"+direct+")";
+  }
   // Excel 16.0.20729 checks the unscaled x for beta density errors,
   // then returns zero at the actual interval endpoints. Keep references
   // live and defer invalid arguments to the original function.

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 938건
-- **기능 구현률 (참고 지표)**: 57.3% (1720 / 3000)
+- **상세 계약(Contract) 작성 수**: 948건
+- **기능 구현률 (참고 지표)**: 57.7% (1730 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1190 | 39.7% |
+| `unknown` | 1180 | 39.3% |
 | `adapter` | 1170 | 39.0% |
-| `native` | 560 | 18.7% |
+| `native` | 570 | 19.0% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1190 | 39.7% |
-| `roundtrip-tested` | 1080 | 36.0% |
+| `proposed` | 1180 | 39.3% |
+| `roundtrip-tested` | 1090 | 36.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -980,3 +980,13 @@
 | `XLSX-558` | WEIBULL.DIST | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-559` | BETA.DIST | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-560` | BETA.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-561` | GAMMA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-562` | GAMMA.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-563` | GAMMA.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-564` | GAMMALN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-565` | GAMMALN.PRECISE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-566` | CHISQ.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-567` | CHISQ.DIST.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-568` | CHISQ.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-569` | CHISQ.INV.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-570` | CHISQ.TEST | P2 | `native` | `roundtrip-tested` | No |

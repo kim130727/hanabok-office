@@ -4,6 +4,15 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-561~570 감마·카이제곱 함수)
+
+- **개발** — 수식 탭의 [감마·카이제곱](../docs/하나복오피스_XLSX_감마_카이제곱_함수.md)에 GAMMA, GAMMA.DIST, GAMMA.INV, GAMMALN, GAMMALN.PRECISE, CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST를 연결했다. 오른쪽 꼬리와 누적확률의 역함수 경계를 구분하고 백분율과 셀 참조를 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729 원식과 함수 모음 수식 1,179건을 재계산하고 Rust·WASM 저장 전후 결과와 비교했다. 감마분포의 값 0에서 형상 1의 밀도를 보정했다. 관측도수와 기대도수의 셀 수가 같으면 행 순서로 대응시키고 관측 범위의 모양으로 자유도를 계산한다. 범위의 크기와 빈 셀, 입력 오류, 참조 수정과 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 422건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 948건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,730/3,000개(57.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 38건 통과. 360px에서 스크롤 후 미리보기 전체와 입력 버튼이 함께 보이는지 양쪽에서 추가로 확인했다. 키보드와 360px 폭, 필수 인수 및 순환 참조 차단, 감마 역함수와 카이제곱 검정 및 오른쪽 꼬리 역함수의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-gamma.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-gamma-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-gamma.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-gamma-narrow.png)
+- **제한과 미확인** — CHISQ.TEST는 관측·기대 범위당 4,096셀까지 받는다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-571~580 이산 확률분포.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-551~560 연속 확률분포)
 
 - **개발** — 수식 탭의 [연속 분포](../docs/하나복오피스_XLSX_연속_확률분포.md)에 NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, LOGNORM.DIST, LOGNORM.INV, EXPON.DIST, WEIBULL.DIST, BETA.DIST, BETA.INV를 연결했다. 누적 여부, 역함수의 백분율, 베타분포의 선택 구간과 하한 생략을 지원한다.

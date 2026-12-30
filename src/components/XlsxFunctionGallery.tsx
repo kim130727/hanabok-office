@@ -2,13 +2,14 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
   {title:"난수·행렬",items:matrixFunctions},{title:"문자 변환",items:textFunctions},{title:"문자 분리",items:splitFunctions},{title:"바이트·패턴",items:legacyFunctions},
   {title:"달력",items:calendarFunctions},{title:"참조 정보",items:referenceFunctions},{title:"배열",items:arrayFunctions},{title:"람다",items:lambdaFunctions},
-  {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions}];
+  {title:"정보 검사",items:informationFunctions},{title:"기술 통계",items:statisticsFunctions},{title:"분위수",items:quantileFunctions},{title:"연속 분포",items:distributionFunctions},
+  {title:"감마·카이제곱",items:gammaFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -91,6 +92,15 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       ?"확률은 0보다 크고 1보다 작아야 합니다. 0.5 또는 50%처럼 입력하세요."
       :"누적에 TRUE를 입력하면 누적확률, FALSE를 입력하면 확률밀도를 구합니다.";
     if (entry.name.startsWith("BETA.")) inputHint+=" 기본 구간은 0~1입니다. 상한만 지정하려면 하한을 비우세요.";
+  }
+  if (group.items===gammaFunctions) {
+    if (entry.name==="GAMMA") inputHint="0과 음의 정수는 #NUM!입니다. 음의 소수는 계산할 수 있습니다.";
+    if (entry.name.startsWith("GAMMALN")) inputHint="0보다 큰 수를 입력하세요.";
+    if (entry.name==="GAMMA.INV"||entry.name==="CHISQ.INV") inputHint="확률은 0 이상 1 미만입니다. 0.95 또는 95%처럼 입력하세요.";
+    if (entry.name==="CHISQ.INV.RT") inputHint="오른쪽 꼬리 확률은 0 초과 1 이하입니다. 예를 들어 5%를 입력하세요.";
+    if (entry.name==="CHISQ.DIST.RT") inputHint="값은 0 이상이어야 합니다.";
+    if (entry.name==="CHISQ.TEST") inputHint="같은 크기의 관측도수와 기대도수 범위를 차례로 입력하세요.";
+    else if (entry.name.startsWith("CHISQ.")) inputHint+=" 자유도의 소수 부분은 버립니다.";
   }
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
