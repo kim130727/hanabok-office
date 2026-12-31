@@ -4,6 +4,7 @@ import {readZipEntries} from "./ooxmlPackage.js";
 const external=new Set([
   "CUBEMEMBER","CUBEVALUE","CUBESET","CUBESETCOUNT","CUBERANKEDMEMBER",
   "CUBEMEMBERPROPERTY","CUBEKPIMEMBER","RTD","WEBSERVICE","FILTERXML",
+  "STOCKHISTORY","IMAGE","TRANSLATE","GETPIVOTDATA","FIELDVALUE",
 ]);
 
 // Match calls, not text, quoted sheet names or structured column names.
@@ -23,7 +24,7 @@ export function externalCalls(formula) {
 }
 
 const relevant=/^xl\/(?:workbook|(?:worksheets|tables)\/[^/]+)\.xml$/i;
-const possible=/CUBE|RTD|WEBSERVICE|FILTERXML|&#|<!\[CDATA\[|<!--/i;
+const possible=/CUBE|RTD|WEBSERVICE|FILTERXML|STOCKHISTORY|IMAGE|TRANSLATE|GETPIVOTDATA|FIELDVALUE|&#|<!\[CDATA\[|<!--/i;
 const formulaTags=new Set(["f","definedName","calculatedColumnFormula","totalsRowFormula"]);
 const local=name=>name.slice(name.lastIndexOf(":")+1);
 

@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-31 · postech 버전별 고급 함수
+
+- **완료** — [XLSX-781~790 버전별 고급 함수](../docs/하나복오피스_XLSX_버전별_고급_함수_호환.md)를 수식 탭 함수 모음에 추가했다. ENCODEURL, GROUPBY, PIVOTBY, TRIMRANGE와 단일 셀 ISERROR를 지원한다. STOCKHISTORY, IMAGE, TRANSLATE, GETPIVOTDATA, FIELDVALUE는 삽입을 거부하고 기존 수식과 저장값을 보존한다.
+- **계산과 저장** — WASM 저장·재열기와 한국어 Excel 16.0.20729에서 171개 결과가 일치했다. 집계와 빈 범위 정리는 구버전용 대체 수식을 함께 저장한다. 보존 전용 5종은 실행하지 않는 IF 분기에서 원문을 확인했다. 외부 오류와 일반 문자열이 혼동되지 않도록 저장 시 ISERROR의 결과를 보정한다.
+- **검증** — 신규 테스트 6건, 전체 테스트 568건, 타입 검사, 웹·데스크톱·패키지 빌드와 npm pack --dry-run, 기능 계약 1,168건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 그룹 안에서 보존 전용 기능을 별도로 집계해 구현 지표는 1,935/3,000개(64.5%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 43건 통과. 키보드 이동, 360px 폭, 결과 범위 미리보기와 기존 내용 보호, 수식 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-version.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-version-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-version.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-version-narrow.png)
+- **제한과 미확인** — 집계는 머리글과 총계 없이 SUM·COUNT·AVERAGE만 지원한다. 키나 빈 범위가 바뀌면 고정된 결과 범위를 다시 지정해야 한다. 일부 외부 오류의 화면 표시와 저장 결과가 다를 수 있다. Windows 설치판, 다른 Excel 빌드와 실제 서비스 연결은 미검증이다. 웹·데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-791~800 기존 함수 옵션.
+
 ## 2026-12-31 · postech 외부 큐브·데이터 함수 보존
 
 - **완료** — [XLSX-771~780 외부 데이터 함수 10종](../docs/하나복오피스_XLSX_외부_데이터_함수_보존.md)을 함수 모음에 추가했다. 지원하지 않는 실행은 거부한다. 기존 수식과 저장값이 바뀔 때는 편집본 출력, 원본 저장, 시트 변환과 CSV 가져오기를 중단한다.

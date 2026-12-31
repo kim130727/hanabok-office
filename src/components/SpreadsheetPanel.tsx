@@ -257,6 +257,7 @@ export default function SpreadsheetPanel({
           const {api,dest}=gallery;
           if (!canEdit||saving||transforming||api!==editorApiRef.current) throw Error("편집 상태를 확인하세요.");
           const message=await insertMath(api,dest,entry,args,replace,phonetics);
+          if (entry.arity==="connectionError") return message+" · 외부 오류는 저장 시 원본 오류 형식을 확인합니다.";
           try {
             const read=await api.readCells({ranges:[dest.target]});
             if (read.ok) return message+" · "+dest.target.range.a1+" = "+read.ranges[0].cells[0][0].displayText;

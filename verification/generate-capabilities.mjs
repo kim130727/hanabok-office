@@ -177,6 +177,7 @@ const GROUP_AUDIT = {
   "XLSX-G76": {"capability":"native","status":"roundtrip-tested","axes":{"read":true,"edit":true,"write":true,"render":true,"verified":false},"sdkCommands":[],"hanabokFiles":["src/adapters/office/xlsxIntegerFunctions.ts","src/components/XlsxFunctionGallery.tsx","src/components/SpreadsheetPanel.tsx"],"notes":"레거시 분포 함수 10종의 오른쪽 꼬리 확률, 누적 인수, 표본과 모수 경계 및 오류를 한국어 Excel의 현대 함수와 대조한다."},
   "XLSX-G77": {"capability":"native","status":"roundtrip-tested","axes":{"read":true,"edit":true,"write":true,"render":true,"verified":false},"sdkCommands":[],"hanabokFiles":["src/adapters/office/xlsxIntegerFunctions.ts","src/components/XlsxFunctionGallery.tsx","src/components/SpreadsheetPanel.tsx"],"notes":"레거시 정규·포아송·t·와이블 분포, z검정과 CEILING 음수 배수의 결과와 오류를 한국어 Excel과 대조한다."},
   "XLSX-G78": {"capability":"preserve-only","status":"preserve-only","axes":{"read":true,"edit":false,"write":true,"render":false,"verified":false},"sdkCommands":[],"hanabokFiles":["src/adapters/office/xlsxExternalFunctions.js","src/adapters/office/officeSaveGuard.js","src/adapters/office/xlsxIntegerFunctions.ts","src/components/XlsxFunctionGallery.tsx","src/components/SpreadsheetPanel.tsx"],"notes":"외부 연결 제공자와 XPath 평가를 지원하지 않는다. 삽입과 실행을 거부하고 기존 수식 원문 및 셀 캐시 변경 시 저장을 차단한다."},
+  "XLSX-G79": {"capability":"adapter","status":"roundtrip-tested","axes":{"read":true,"edit":true,"write":true,"render":true,"verified":false},"sdkCommands":[],"hanabokFiles":["src/adapters/office/xlsxIntegerFunctions.ts","src/adapters/office/xlsxFormulaCaches.js","src/adapters/office/xlsxExternalFunctions.js","src/components/XlsxFunctionGallery.tsx","src/components/SpreadsheetPanel.tsx"],"notes":"ENCODEURL, GROUPBY, PIVOTBY, TRIMRANGE와 ISERROR를 검증했다. STOCKHISTORY, IMAGE, TRANSLATE, GETPIVOTDATA와 FIELDVALUE는 실행을 거부하고 수식과 저장값만 보존한다.","featureOverrides":{"XLSX-782":{"capability":"preserve-only","status":"preserve-only","axes":{"read":true,"edit":false,"write":true,"render":false,"verified":false}},"XLSX-783":{"capability":"preserve-only","status":"preserve-only","axes":{"read":true,"edit":false,"write":true,"render":false,"verified":false}},"XLSX-784":{"capability":"preserve-only","status":"preserve-only","axes":{"read":true,"edit":false,"write":true,"render":false,"verified":false}},"XLSX-788":{"capability":"preserve-only","status":"preserve-only","axes":{"read":true,"edit":false,"write":true,"render":false,"verified":false}},"XLSX-789":{"capability":"preserve-only","status":"preserve-only","axes":{"read":true,"edit":false,"write":true,"render":false,"verified":false}}}},
 
   // PPTX (25 groups)
   "PPTX-G01": { capability: "native", status: "roundtrip-tested", axes: { read: true, edit: true, write: true, render: true, verified: false }, sdkCommands: ["insertSlide", "duplicateSlide", "deleteSlide"], hanabokFiles: ["src/adapters/office/ribbonCommands.ts", "src/adapters/office/pptxPresets.ts"], notes: "슬라이드 추가/복제/삭제 및 다중 슬라이드 생성(slide1~3.xml) 라운드트립 검증 완료" },
@@ -286,6 +287,7 @@ function parseSpec(md) {
         hanabokFiles: audit.hanabokFiles,
         notes: audit.notes,
       },
+      ...(audit.featureOverrides ? {featureOverrides: audit.featureOverrides} : {}),
       featureCount: featureRows.length,
       featureIds: featureRows.map((f) => f.id),
     });
@@ -309,8 +311,12 @@ const summary = {
 for (const g of groups) {
   summary.byProduct[g.product] = (summary.byProduct[g.product] ?? 0) + g.featureCount;
   summary.byPriority[g.priority] = (summary.byPriority[g.priority] ?? 0) + g.featureCount;
-  summary.byCapability[g.capability] = (summary.byCapability[g.capability] ?? 0) + g.featureCount;
-  summary.byStatus[g.status] = (summary.byStatus[g.status] ?? 0) + g.featureCount;
+  // Some version-dependent features are preserve-only within a tested group.
+  for (const id of g.featureIds) {
+    const { capability, status } = g.featureOverrides?.[id] ?? g;
+    summary.byCapability[capability] = (summary.byCapability[capability] ?? 0) + 1;
+    summary.byStatus[status] = (summary.byStatus[status] ?? 0) + 1;
+  }
 }
 
 const payload = {

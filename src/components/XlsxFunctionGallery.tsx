@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,databaseFunctions,extendedFunctions,aggregateFunctions,classicFunctions,compatFunctions,externalFunctions,historicalFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,databaseFunctions,extendedFunctions,aggregateFunctions,classicFunctions,compatFunctions,versionFunctions,externalFunctions,historicalFunctions,readEtsInputs,readModeCount,arrayReadRange,readFormulaPreview,type FormulaPreview,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -22,7 +22,8 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"레거시 분포 1",items:classicFunctions},
   {title:"레거시 분포 2",items:compatFunctions},
   {title:"레거시 분포 3",items:historicalFunctions},
-  {title:"외부 데이터",items:externalFunctions}];
+  {title:"외부 데이터",items:externalFunctions},
+  {title:"버전별 고급",items:versionFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -281,6 +282,10 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   if (entry.name==="GAUSS") inputHint="평균에서 표준점수까지의 확률입니다. 음수이면 음의 값을 반환합니다.";
   if (ets) inputHint=(entry.name.endsWith(".STAT")?"통계 번호 1~3 평활 계수, 4~7 오차, 8 시간 간격. ":"")+
     (entry.name.endsWith(".SEASONALITY")?"":"주기 0 없음, 1 자동, 2 이상 직접 지정. ")+"보완 0은 0, 1은 보간값을 사용합니다. 집계 기본값은 평균입니다.";
+  if (entry.arity==="encode") inputHint='텍스트는 큰따옴표로 묶으세요. URL에 연결하지 않고 문자열만 변환합니다.';
+  if (entry.arity==="connectionError") inputHint="같은 시트의 셀 하나를 검사합니다. 외부 연결은 갱신하지 않습니다. 미지원 오류는 저장 파일에서 확인하세요.";
+  if (entry.arity==="summaryGrid") inputHint="SUM · COUNT · AVERAGE 중 하나를 사용하세요. 머리글과 합계 없이 숫자 값을 집계합니다.";
+  if (entry.arity==="trimGrid") inputHint="0 유지 · 1 앞쪽 · 2 뒤쪽 · 3 양쪽(기본값). 빈 행과 열만 제외합니다.";
   const address=dest.target.range.a1;
   const phonetics=useMemo(()=>{
     if (entry.name!=="PHONETIC"||!bytes) return;
@@ -290,20 +295,20 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   const ref=needsTextCell(entry)?splitSource(args):null;
   const rangeRef=arrayReadRange(entry,args);
   const modeArgs=modes?args:null;
-  const key=modeArgs!==null?"modes:"+modeArgs:ref?"text:"+ref:rangeRef?"range:"+rangeRef:null;
-  const [source,setSource]=useState<{key:string;text?:string;kinds?:string[][]|number;error?:string}>();
+  const key=modeArgs!==null?"modes:"+modeArgs:ref?"text:"+ref:rangeRef?"range:"+entry.id+":"+rangeRef:null;
+  const [source,setSource]=useState<{key:string;text?:string;kinds?:FormulaPreview;error?:string}>();
   useEffect(()=>{
     if (!key) return;
     let active=true;
     const timer=setTimeout(()=>{
       const pending=modeArgs!==null?readModeCount(api,dest,modeArgs).then(kinds=>({key,kinds})):
-        rangeRef?readArrayKinds(api,dest,rangeRef).then(kinds=>({key,kinds})):
+        rangeRef?readFormulaPreview(api,dest,entry,rangeRef).then(kinds=>({key,kinds})):
         readSplitSource(api,dest,ref!).then(text=>({key,text}));
       pending.then(data=>{if (active) setSource(data);})
         .catch(e=>{if (active) setSource({key,error:e.message});});
     },150);
     return ()=>{active=false;clearTimeout(timer);};
-  },[key,ref,rangeRef,modeArgs,api,dest]);
+  },[key,ref,rangeRef,modeArgs,api,dest,entry]);
   let formula="",invalid="",range=address,first="";
   try {
     if (phonetics===null) throw Error("발음 정보를 읽을 수 없습니다.");
@@ -394,6 +399,7 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
           {entry.name==="PHONETIC"&&<p className="text-xs text-amber-800">발음 정보가 있으면 원문과 발음이 수식에 포함될 수 있습니다.</p>}
           {entry.name==="ATANH"&&<p data-command="xlsx.440" aria-live="polite" className="text-xs text-amber-800">{atanhBoundary(args)}</p>}
           {entry.arity==="radians"&&<p className="text-xs text-amber-800">각도가 매우 크거나 분모가 0에 가까우면 Excel과 근삿값이 다를 수 있습니다.</p>}
+          {(entry.arity==="summaryGrid"||entry.arity==="trimGrid")&&<p className="text-xs text-amber-800">결과 크기는 고정됩니다. 키나 빈 범위가 바뀌면 다시 입력하세요. 구버전 Excel에서는 대체 수식으로 계산합니다.</p>}
           {entry.arity==="external"?<>
             <p className="text-xs text-slate-600">인수 · {entry.help}</p>
             <p className="text-xs text-slate-600">기존 수식과 저장된 결과만 보존합니다. 결과가 최신 값과 다를 수 있습니다.</p>
@@ -406,9 +412,9 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
         </div>
         {!!formula&&!isLambda&&entry.arity!=="language"&&!formula.startsWith(entry.name+"(")&&<p className="text-xs text-emerald-800">Excel과 같은 결과를 위해 아래 수식으로 입력합니다.</p>}
         {!!formula&&formula.length>160?<details><summary className="cursor-pointer">저장할 수식 보기</summary><code className="block break-all">{formula}</code></details>:!!formula&&<code className="block break-all rounded-md bg-slate-100 p-3 text-sm">={formula}</code>}
-        {(range!==address||(forecastGrid||isArray||isLambda||modes||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
+        {(range!==address||(forecastGrid||isArray||isLambda||modes||entry.arity==="summaryGrid"||entry.arity==="trimGrid"||entry.arity==="split")&&!!formula||entry.arity.startsWith("regex")&&!!formula)&&<div className="space-y-1 text-xs text-emerald-900">
           <p>결과 범위 <strong>{range}</strong>{range!==address&&" · 셀마다 수식을 넣습니다."}</p>
-          {(forecastGrid||isArray||isLambda||modes||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
+          {(forecastGrid||isArray||isLambda||modes||entry.arity==="summaryGrid"||entry.arity==="trimGrid"||needsTextCell(entry))?<details><summary className="cursor-pointer">첫 셀 수식 보기</summary><code className="block break-all">={first}</code></details>:<p className="break-all">첫 셀 수식 <code>={first}</code></p>}
           {range!==address&&<p>첫 셀 외에 기존 내용이 있으면 입력을 중단합니다.</p>}
         </div>}
         {entry.arity!=="external"&&dest.occupied&&!result&&<label className="flex items-start gap-2 rounded-md bg-amber-50 p-3 text-amber-950">

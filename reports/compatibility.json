@@ -4,17 +4,17 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1158,
-  "implementationRate": 64.3,
+  "contractCount": 1168,
+  "implementationRate": 64.5,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1930,
-    "roundtripTested": 1290,
+    "implemented": 1935,
+    "roundtripTested": 1295,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
-    "preserveOnly": 60
+    "preserveOnly": 65
   },
   "byProduct": {
     "DOCX": 700,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1180,
+    "adapter": 1185,
     "extend-engine": 20,
     "unsupported": 30,
-    "preserve-only": 40,
-    "unknown": 970
+    "preserve-only": 45,
+    "unknown": 960
   },
   "byStatus": {
-    "roundtrip-tested": 1290,
-    "preserve-only": 60,
+    "roundtrip-tested": 1295,
+    "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 970,
+    "proposed": 960,
     "specified": 10
   },
   "contracts": [
@@ -9306,6 +9306,86 @@
       "priority": "P2",
       "capability": "preserve-only",
       "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-781",
+      "title": "ENCODEURL",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-782",
+      "title": "STOCKHISTORY",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-783",
+      "title": "IMAGE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-784",
+      "title": "TRANSLATE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-785",
+      "title": "GROUPBY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-786",
+      "title": "PIVOTBY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-787",
+      "title": "TRIMRANGE",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-788",
+      "title": "GETPIVOTDATA",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-789",
+      "title": "FIELDVALUE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-790",
+      "title": "ISERROR",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "verified": false
     }
   ]

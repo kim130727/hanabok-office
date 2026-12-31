@@ -3,9 +3,9 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1158건
-- **기능 구현률 (참고 지표)**: 64.3% (1930 / 3000)
-- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 60)
+- **상세 계약(Contract) 작성 수**: 1168건
+- **기능 구현률 (참고 지표)**: 64.5% (1935 / 3000)
+- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
 
@@ -20,10 +20,10 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1180 | 39.3% |
-| `unknown` | 970 | 32.3% |
+| `adapter` | 1185 | 39.5% |
+| `unknown` | 960 | 32.0% |
 | `native` | 760 | 25.3% |
-| `preserve-only` | 40 | 1.3% |
+| `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
 
@@ -31,10 +31,10 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1290 | 43.0% |
-| `proposed` | 970 | 32.3% |
+| `roundtrip-tested` | 1295 | 43.2% |
+| `proposed` | 960 | 32.0% |
 | `unit-tested` | 640 | 21.3% |
-| `preserve-only` | 60 | 2.0% |
+| `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
 
@@ -1200,3 +1200,13 @@
 | `XLSX-778` | RTD | P2 | `preserve-only` | `preserve-only` | No |
 | `XLSX-779` | WEBSERVICE | P2 | `preserve-only` | `preserve-only` | No |
 | `XLSX-780` | FILTERXML | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-781` | ENCODEURL | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-782` | STOCKHISTORY | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-783` | IMAGE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-784` | TRANSLATE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-785` | GROUPBY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-786` | PIVOTBY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-787` | TRIMRANGE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-788` | GETPIVOTDATA | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-789` | FIELDVALUE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-790` | ISERROR | P2 | `adapter` | `roundtrip-tested` | No |

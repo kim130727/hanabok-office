@@ -54,6 +54,10 @@ export function validateCapabilities(rootDir = ROOT) {
     if (g.featureCount !== 10 || !Array.isArray(g.featureIds) || g.featureIds.length !== 10) {
       errors.push(`${g.groupId}: expected 10 features, found ${g.featureCount}`);
     }
+    for (const [id, override] of Object.entries(g.featureOverrides ?? {})) {
+      if (!g.featureIds?.includes(id) || !VALID_CAPABILITIES.has(override?.capability) || !VALID_STATUSES.has(override?.status))
+        errors.push(g.groupId + ': invalid feature override ' + id);
+    }
     for (const id of g.featureIds ?? []) {
       if (!ID_REGEX.test(id)) errors.push(`${g.groupId}: invalid feature ID "${id}"`);
       if (featureIds.has(id)) errors.push(`Duplicate feature ID "${id}"`);

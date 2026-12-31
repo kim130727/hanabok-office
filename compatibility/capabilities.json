@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1180,
+      "adapter": 1185,
       "extend-engine": 20,
       "unsupported": 30,
-      "preserve-only": 40,
-      "unknown": 970
+      "preserve-only": 45,
+      "unknown": 960
     },
     "byStatus": {
-      "roundtrip-tested": 1290,
-      "preserve-only": 60,
+      "roundtrip-tested": 1295,
+      "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 970,
+      "proposed": 960,
       "specified": 10
     }
   },
@@ -7181,19 +7181,82 @@
       ],
       "ooxmlHints": "f; X3 및 버전별 기능 확인",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/adapters/office/xlsxExternalFunctions.js",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "ENCODEURL, GROUPBY, PIVOTBY, TRIMRANGE와 ISERROR를 검증했다. STOCKHISTORY, IMAGE, TRANSLATE, GETPIVOTDATA와 FIELDVALUE는 실행을 거부하고 수식과 저장값만 보존한다."
+      },
+      "featureOverrides": {
+        "XLSX-782": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-783": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-784": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-788": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-789": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        }
       },
       "featureCount": 10,
       "featureIds": [

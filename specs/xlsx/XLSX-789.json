@@ -1,0 +1,79 @@
+{
+  "id": "XLSX-789",
+  "title": "FIELDVALUE",
+  "scope": "FIELDVALUE 기존 수식과 저장값 보존",
+  "out_of_scope": [
+    "외부 연결 실행 및 갱신",
+    "전체 Excel 버전 호환성 인증"
+  ],
+  "priority": "P2",
+  "status": "preserve-only",
+  "capability": "preserve-only",
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/fieldvalue-function",
+      "clause": "FIELDVALUE function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "args": "값, 필드 이름"
+  },
+  "require": [
+    "유효한 XLSX OOXML 패키지"
+  ],
+  "behavior": [
+    "함수 모음에서 미지원 사유를 표시한다.",
+    "연결된 데이터 형식의 필드 조회를 실행하지 않는다."
+  ],
+  "ensure": [
+    "다른 셀 편집 후 원문과 저장값 보존"
+  ],
+  "failures": {
+    "unsupported": "새 호출 삽입 및 실행 거부",
+    "loss": "원문 또는 캐시 변경 시 저장 차단"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve-only"
+  },
+  "tests": [
+    "XLSX-781~790"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729 (실행하지 않는 IF 분기에서 수식 대조)",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/adapters/office/xlsxFormulaCaches.js",
+      "src/adapters/office/xlsxExternalFunctions.js",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/version-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-version-cases.mjs",
+      "verification/office-oracle/write-xlsx-version.mjs",
+      "verification/office-oracle/capture-xlsx-version.ps1"
+    ]
+  }
+}

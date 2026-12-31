@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const versionFunctions=[
+  {id:"xlsx.781",name:"ENCODEURL",description:"문자열을 URL에 사용할 수 있게 인코딩합니다.",arity:"encode",help:"문자열 또는 셀",example:"\"한글 문서~\""},
+  {id:"xlsx.782",name:"STOCKHISTORY",description:"주식의 과거 시세를 조회합니다.",arity:"external",help:"종목, 시작일, [종료일], [간격], [머리글], [속성…]",example:""},
+  {id:"xlsx.783",name:"IMAGE",description:"외부 이미지를 셀에 표시합니다.",arity:"external",help:"원본, [대체 텍스트], [크기], [높이], [너비]",example:""},
+  {id:"xlsx.784",name:"TRANSLATE",description:"온라인 서비스로 텍스트를 번역합니다.",arity:"external",help:"텍스트, [원본 언어], [대상 언어]",example:""},
+  {id:"xlsx.785",name:"GROUPBY",description:"같은 행 키를 가진 값을 집계합니다.",arity:"summaryGrid",help:"행 키, 값, 집계 함수, 0, 0",example:"A2:A4, B2:B4, SUM, 0, 0"},
+  {id:"xlsx.786",name:"PIVOTBY",description:"행과 열의 조합별로 값을 집계합니다.",arity:"summaryGrid",help:"행 키, 열 키, 값, 집계 함수, 0, 0, , 0",example:"A2:A4, C2:C4, B2:B4, SUM, 0, 0, , 0"},
+  {id:"xlsx.787",name:"TRIMRANGE",description:"범위 가장자리의 빈 행과 열을 제외합니다.",arity:"trimGrid",help:"범위, [행 정리], [열 정리]",example:"A2:C5, 3, 3"},
+  {id:"xlsx.788",name:"GETPIVOTDATA",description:"피벗 테이블에서 집계값을 조회합니다.",arity:"external",help:"데이터 필드, 피벗 테이블, [필드, 항목…]",example:""},
+  {id:"xlsx.789",name:"FIELDVALUE",description:"연결된 데이터 형식에서 필드 값을 가져옵니다.",arity:"external",help:"값, 필드 이름",example:""},
+  {id:"xlsx.790",name:"ISERROR",description:"셀에 저장된 외부 연결 오류를 포함해 오류 여부를 확인합니다.",arity:"connectionError",help:"오류를 확인할 셀",example:"A2"},
+] as const;
+
 export const externalFunctions=[
   {id:"xlsx.771",name:"CUBEMEMBER",description:"큐브의 구성원이나 튜플을 조회합니다.",arity:"external",help:"연결, 구성원 식, [표시 이름]",example:""},
   {id:"xlsx.772",name:"CUBEVALUE",description:"큐브에서 지정한 항목의 집계값을 조회합니다.",arity:"external",help:"연결, [구성원 식], …",example:""},
@@ -484,7 +497,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...externalFunctions,...historicalFunctions,...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...versionFunctions,...externalFunctions,...historicalFunctions,...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -495,6 +508,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  encode:"문자열",summaryGrid:"집계 범위",trimGrid:"정리할 범위",connectionError:"셀 주소",
   external:"외부 데이터 함수",
   erf:"하한과 선택 사항인 상한",
   database:"데이터베이스 집계 인수",
@@ -1108,7 +1122,118 @@ function arrayPadding(token:string|undefined,inputs:ReturnType<typeof arrayInput
   return ref;
 }
 
+// This engine returns only the first cell of a spill. Plan every output
+// before writing and supply scalar fallbacks for Excel builds lacking the function.
+type VersionEntry=typeof versionFunctions[number];
+type SummaryEntry=Extract<VersionEntry,{arity:"summaryGrid"}>;
+type SummaryValues={columns:(number|string)[][]};
+export type FormulaPreview=CellKinds|number|SummaryValues;
+
+function summaryInputs(entry:SummaryEntry,args:string[]) {
+  const size=entry.name==="GROUPBY"?2:3;
+  const agg=args[size]?.toUpperCase();
+  const options=args.slice(size+1).join(",");
+  if (!["SUM","COUNT","AVERAGE"].includes(agg)||options!==(size===2?"0,0":"0,0,,0"))
+    throw Error("SUM, COUNT, AVERAGE 중 하나와 예시의 머리글·합계 옵션을 사용하세요.");
+  const inputs=args.slice(0,size).map(arrayInput);
+  if (inputs.some(v=>v.cols!==1||v.rows!==inputs[0].rows)||inputs[0].rows>256)
+    throw Error("행 수가 같은 단일 열 범위를 256행 이내로 입력하세요.");
+  return {agg,inputs,options};
+}
+
+export async function readFormulaPreview(api:Api,dest:Destination,entry:Entry,range:string) {
+  if (entry.arity!=="summaryGrid") return readArrayKinds(api,dest,range);
+  const {inputs}=summaryInputs(entry,splitArguments(range));
+  const ranges=inputs.map(({ref})=>({...dest.target,range:{kind:"a1" as const,a1:ref.replaceAll("$","")}}));
+  const read=await api.readCells({ranges});
+  if (!read.ok||read.version!==dest.version) throw Error("통합 문서가 변경되었습니다. 셀을 다시 선택하세요.");
+  const columns=inputs.map(({rows},i)=>{
+    const cells=read.ranges[i]?.cells;
+    if (cells?.length!==rows||cells.some(row=>row.length!==1)) throw Error("범위를 모두 읽을 수 없습니다.");
+    return cells.map(([{value}])=>{
+      if (value.kind==="number") return value.value;
+      if (i===inputs.length-1) throw Error("집계할 값은 숫자만 입력하세요.");
+      if (value.kind==="text"&&value.value.length&&value.value.length<=250&&!/[?*~]|^[<>=]/.test(value.value)) return value.value;
+      throw Error("키에는 빈칸과 조건 기호가 없는 텍스트 또는 숫자를 입력하세요.");
+    });
+  });
+  return {columns};
+}
+
+function summaryPlan(entry:SummaryEntry,args:string[],address:string,preview?:FormulaPreview) {
+  const {agg,inputs,options}=summaryInputs(entry,args);
+  const pivot=entry.name==="PIVOTBY";
+  if (!preview||typeof preview==="number"||!("columns" in preview)) throw Error("집계 범위를 확인하세요.");
+  const keys=(i:number)=>{
+    const data=preview.columns[i];
+    if (!data||data.length!==inputs[i].rows||data.some(v=>typeof v!==typeof data[0]))
+      throw Error("각 키 열은 같은 형식의 값으로 입력하세요.");
+    const unique=new Map<string|number,string>();
+    data.forEach((v,r)=>{
+      const key=typeof v==="string"?v.toUpperCase():v;
+      if (!unique.has(key)) unique.set(key,inputs[i].cell(r,0));
+    });
+    return [...unique.keys()].sort((a,b)=>a<b?-1:a>b?1:0).map(k=>unique.get(k)!);
+  };
+  const rows=keys(0),cols=pivot?keys(1):[];
+  const values=inputs[inputs.length-1].ref;
+  const source=entry.name+"("+inputs.map(v=>v.ref).join(",")+","+agg+","+options+")";
+  const height=rows.length+Number(pivot),width=pivot?cols.length+1:2;
+  return gridPlan(source,address,height,width,inputs,(r,c)=>{
+    const row=rows[r-Number(pivot)],col=cols[c-1];
+    let fallback:string;
+    if (pivot&&!r) fallback=c?col:'""';
+    else if (!c) fallback=row;
+    else {
+      const conditions=inputs[0].ref+","+row+(pivot?","+inputs[1].ref+","+col:"");
+      const count="COUNTIFS("+conditions+")";
+      const result=agg==="COUNT"?count:agg+"IFS("+values+","+conditions+")";
+      fallback=pivot?'IF('+count+'=0,"",'+result+')':result;
+    }
+    return "IFERROR(INDEX("+source+","+(r+1)+","+(c+1)+"),"+fallback+")";
+  });
+}
+
+function trimPlan(args:string[],address:string,kinds?:CellKinds) {
+  if (args.length>3||args.slice(1).some(a=>a!==""&&!/^[0-3]$/.test(a)))
+    throw Error("행과 열의 정리 방향은 0부터 3까지입니다.");
+  const input=arrayInput(args[0]);
+  if (!kinds||kinds.length!==input.rows||kinds.some(row=>row.length!==input.cols))
+    throw Error("입력 범위를 확인하세요.");
+  const rows=Number(args[1]||3),cols=Number(args[2]||3);
+  let top=input.rows,left=input.cols,bottom=-1,right=-1;
+  kinds.forEach((row,r)=>row.forEach((kind,c)=>{
+    if (kind==="empty") return;
+    top=Math.min(top,r);bottom=Math.max(bottom,r);
+    left=Math.min(left,c);right=Math.max(right,c);
+  }));
+  if (bottom<0&&(rows||cols)) throw Error("빈 범위는 정리할 수 없습니다.");
+  if (!(rows&1)) top=0;
+  if (!(rows&2)) bottom=input.rows-1;
+  if (!(cols&1)) left=0;
+  if (!(cols&2)) right=input.cols-1;
+  const source="TRIMRANGE("+input.ref+","+rows+","+cols+")";
+  return gridPlan(source,address,bottom-top+1,right-left+1,[input],(r,c)=>
+    "IFERROR(INDEX("+source+","+(r+1)+","+(c+1)+"),"+input.cell(top+r,left+c)+")");
+}
+
+function versionScalar(entry:Extract<VersionEntry,{arity:"encode"|"connectionError"}>,raw:string,address:string) {
+  const token=raw.trim();
+  const inputs:ReturnType<typeof arrayInput>[]=[];
+  if (entry.arity==="connectionError") point(token.toUpperCase());
+  const arg=arrayPadding(token,inputs);
+  if (inputs.some(({a})=>a.row===point(address).row&&a.col===point(address).col))
+    throw Error("직접 순환 참조입니다.");
+  // The Windows reference build escapes tilde, whereas WASM leaves it intact.
+  return scalarPlan(entry.arity==="encode"?'SUBSTITUTE(ENCODEURL('+arg+'),"~","%7E")':"ISERROR("+arg+")",address);
+}
+
 export function arrayReadRange(entry:Entry,raw:string) {
+  if (entry.arity==="summaryGrid") return raw||null;
+  if (entry.arity==="trimGrid") {
+    try {return arrayInput(splitArguments(raw)[0]).ref.replaceAll("$","");}
+    catch {return null;}
+  }
   if (entry.arity!=="flatten") return null;
   try {
     const [ref,ignore]=splitArguments(raw);
@@ -1487,15 +1612,20 @@ function databaseGet(native:string,db:string,field:string,criteria:string,range:
 
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
-export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext,preview?:CellKinds|number) {
+export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext,preview?:FormulaPreview) {
   if (entry.arity==="external") {
     const reason=entry.name==="FILTERXML"?"XPath 계산을 지원하지 않아":
-      entry.name==="WEBSERVICE"?"웹 요청을 허용하지 않아":"지원하는 연결 제공자가 없어";
+      entry.name==="GETPIVOTDATA"?"피벗 테이블 조회를 지원하지 않아":
+      ["WEBSERVICE","IMAGE","TRANSLATE","STOCKHISTORY"].includes(entry.name)?"웹 요청을 허용하지 않아":"지원하는 연결 제공자가 없어";
     throw Error(entry.name+" · "+reason+" 이 함수를 삽입하거나 실행할 수 없습니다.");
   }
   const dest=point(address);
   const arity=entry.arity;
   if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");
+  if (entry.arity==="encode"||entry.arity==="connectionError") return versionScalar(entry,raw,address);
+  if (entry.arity==="summaryGrid") return summaryPlan(entry,splitArguments(raw),address,preview);
+  const kinds=preview&&typeof preview!=="number"&&!("columns" in preview)?preview:undefined;
+  if (entry.arity==="trimGrid") return trimPlan(splitArguments(raw),address,kinds);
   if (arity==="cellInfo"||arity==="environment"||arity==="errorType"||arity==="formulaCheck"||
       arity==="refCheck"||arity==="parity"||arity==="typeCheck") {
     const formula=informationFormula(entry,raw.trim(),address,context);
@@ -1522,7 +1652,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return gridPlan(source,address,1,1,[...refs.values()],()=>source);
   }
   if (arity==="slice"||arity==="chooseAxis"||arity==="flatten"||arity==="wrap"||arity==="expand"||arity==="stack")
-    return arrayPlan(entry,parts,address,typeof preview==="number"?undefined:preview);
+    return arrayPlan(entry,parts,address,kinds);
   if (arity==="none") {
     if (raw.trim()) throw Error("RAND에는 인수가 없습니다.");
     return scalarPlan("RAND()",address);
@@ -2761,7 +2891,7 @@ export async function insertMath(api:Api,dest:Destination,entry:Entry,raw:string
   const ref=needsTextCell(entry)?splitSource(raw):null;
   const source=ref?await readSplitSource(api,dest,ref):undefined;
   const rangeRef=arrayReadRange(entry,raw);
-  const preview=entry.arity==="modes"?await readModeCount(api,dest,raw):rangeRef?await readArrayKinds(api,dest,rangeRef):undefined;
+  const preview=entry.arity==="modes"?await readModeCount(api,dest,raw):rangeRef?await readFormulaPreview(api,dest,entry,rangeRef):undefined;
   const {range,formulas}=mathPlan(entry,raw,target.range.a1,phonetics,source,dest,preview);
   const output={...target,range:{...target.range,a1:range}};
   let cells=[[{value:cell.value,formula:cell.formula}]];
