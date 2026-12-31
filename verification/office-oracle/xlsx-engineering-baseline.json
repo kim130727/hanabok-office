@@ -1,0 +1,5591 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel 16.0.20729 원식 실측. 단위 변환, 기수별 범위, 음수와 자릿수, 반환형을 비교한다.",
+  "cases": [
+    {
+      "formula": "CONVERT(1,\"g\",\"g\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"kg\",\"g\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"kg\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"mg\",\"g\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"mg\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"lbm\",\"g\")",
+      "excel": 453.59237
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"lbm\")",
+      "excel": 0.002204622621848776
+    },
+    {
+      "formula": "CONVERT(1,\"ozm\",\"g\")",
+      "excel": 28.349523125
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"ozm\")",
+      "excel": 0.035273961949580414
+    },
+    {
+      "formula": "CONVERT(1,\"u\",\"g\")",
+      "excel": 1.660538782e-24
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"u\")",
+      "excel": 6.022141794216764e+23
+    },
+    {
+      "formula": "CONVERT(1,\"sg\",\"g\")",
+      "excel": 14593.902937206363
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"sg\")",
+      "excel": 0.00006852176585679177
+    },
+    {
+      "formula": "CONVERT(1,\"grain\",\"g\")",
+      "excel": 0.06479891
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"grain\")",
+      "excel": 15.43235835294143
+    },
+    {
+      "formula": "CONVERT(1,\"cwt\",\"g\")",
+      "excel": 45359.237
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"cwt\")",
+      "excel": 0.000022046226218487758
+    },
+    {
+      "formula": "CONVERT(1,\"stone\",\"g\")",
+      "excel": 6350.29318
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"stone\")",
+      "excel": 0.00015747304441776972
+    },
+    {
+      "formula": "CONVERT(1,\"ton\",\"g\")",
+      "excel": 907184.74
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"ton\")",
+      "excel": 0.000001102311310924388
+    },
+    {
+      "formula": "CONVERT(1,\"uk_ton\",\"g\")",
+      "excel": 1016046.9088
+    },
+    {
+      "formula": "CONVERT(1,\"g\",\"uk_ton\")",
+      "excel": 9.842065276110607e-7
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"m\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"km\",\"m\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"km\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"cm\",\"m\")",
+      "excel": 0.01
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"cm\")",
+      "excel": 100
+    },
+    {
+      "formula": "CONVERT(1,\"mm\",\"m\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"mm\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"um\",\"m\")",
+      "excel": 0.000001
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"um\")",
+      "excel": 1000000
+    },
+    {
+      "formula": "CONVERT(1,\"nm\",\"m\")",
+      "excel": 1e-9
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"nm\")",
+      "excel": 1000000000
+    },
+    {
+      "formula": "CONVERT(1,\"in\",\"m\")",
+      "excel": 0.0254
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"in\")",
+      "excel": 39.37007874015748
+    },
+    {
+      "formula": "CONVERT(1,\"ft\",\"m\")",
+      "excel": 0.3048
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"ft\")",
+      "excel": 3.2808398950131235
+    },
+    {
+      "formula": "CONVERT(1,\"yd\",\"m\")",
+      "excel": 0.9144
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"yd\")",
+      "excel": 1.0936132983377078
+    },
+    {
+      "formula": "CONVERT(1,\"mi\",\"m\")",
+      "excel": 1609.344
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"mi\")",
+      "excel": 0.0006213711922373339
+    },
+    {
+      "formula": "CONVERT(1,\"Nmi\",\"m\")",
+      "excel": 1852
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"Nmi\")",
+      "excel": 0.0005399568034557236
+    },
+    {
+      "formula": "CONVERT(1,\"ang\",\"m\")",
+      "excel": 1e-10
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"ang\")",
+      "excel": 10000000000
+    },
+    {
+      "formula": "CONVERT(1,\"ell\",\"m\")",
+      "excel": 1.143
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"ell\")",
+      "excel": 0.8748906386701663
+    },
+    {
+      "formula": "CONVERT(1,\"ly\",\"m\")",
+      "excel": 9460730472580800
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"ly\")",
+      "excel": 1.0570008340246154e-16
+    },
+    {
+      "formula": "CONVERT(1,\"pc\",\"m\")",
+      "excel": 30856775812815532
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"pc\")",
+      "excel": 3.240779289664725e-17
+    },
+    {
+      "formula": "CONVERT(1,\"parsec\",\"m\")",
+      "excel": 30856775812815532
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"parsec\")",
+      "excel": 3.240779289664725e-17
+    },
+    {
+      "formula": "CONVERT(1,\"Picapt\",\"m\")",
+      "excel": 0.0003527777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"Picapt\")",
+      "excel": 2834.6456692913384
+    },
+    {
+      "formula": "CONVERT(1,\"Pica\",\"m\")",
+      "excel": 0.0003527777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"Pica\")",
+      "excel": 2834.6456692913384
+    },
+    {
+      "formula": "CONVERT(1,\"pica\",\"m\")",
+      "excel": 0.004233333333333334
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"pica\")",
+      "excel": 236.22047244094486
+    },
+    {
+      "formula": "CONVERT(1,\"survey_mi\",\"m\")",
+      "excel": 1609.3472186944373
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"survey_mi\")",
+      "excel": 0.0006213699494949495
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"sec\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"s\",\"sec\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"s\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"min\",\"sec\")",
+      "excel": 60
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"min\")",
+      "excel": 0.016666666666666666
+    },
+    {
+      "formula": "CONVERT(1,\"mn\",\"sec\")",
+      "excel": 60
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"mn\")",
+      "excel": 0.016666666666666666
+    },
+    {
+      "formula": "CONVERT(1,\"hr\",\"sec\")",
+      "excel": 3600
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"hr\")",
+      "excel": 0.0002777777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"day\",\"sec\")",
+      "excel": 86400
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"day\")",
+      "excel": 0.000011574074074074073
+    },
+    {
+      "formula": "CONVERT(1,\"d\",\"sec\")",
+      "excel": 86400
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"d\")",
+      "excel": 0.000011574074074074073
+    },
+    {
+      "formula": "CONVERT(1,\"yr\",\"sec\")",
+      "excel": 31557600
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"yr\")",
+      "excel": 3.168808781402895e-8
+    },
+    {
+      "formula": "CONVERT(1,\"ms\",\"sec\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"sec\",\"ms\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"Pa\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"atm\",\"Pa\")",
+      "excel": 101325
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"atm\")",
+      "excel": 0.000009869232667160129
+    },
+    {
+      "formula": "CONVERT(1,\"p\",\"Pa\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"p\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"at\",\"Pa\")",
+      "excel": 101325
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"at\")",
+      "excel": 0.000009869232667160129
+    },
+    {
+      "formula": "CONVERT(1,\"mmHg\",\"Pa\")",
+      "excel": 133.322
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"mmHg\")",
+      "excel": 0.007500637554192106
+    },
+    {
+      "formula": "CONVERT(1,\"psi\",\"Pa\")",
+      "excel": 6894.757293168362
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"psi\")",
+      "excel": 0.0001450377377302092
+    },
+    {
+      "formula": "CONVERT(1,\"Torr\",\"Pa\")",
+      "excel": 133.32236842105263
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"Torr\")",
+      "excel": 0.007500616827041697
+    },
+    {
+      "formula": "CONVERT(1,\"kPa\",\"Pa\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"kPa\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"N\",\"N\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"dyn\",\"N\")",
+      "excel": 0.00001
+    },
+    {
+      "formula": "CONVERT(1,\"N\",\"dyn\")",
+      "excel": 100000
+    },
+    {
+      "formula": "CONVERT(1,\"lbf\",\"N\")",
+      "excel": 4.4482216152605005
+    },
+    {
+      "formula": "CONVERT(1,\"N\",\"lbf\")",
+      "excel": 0.22480894309971047
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"J\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"e\",\"J\")",
+      "excel": 1e-7
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"e\")",
+      "excel": 10000000
+    },
+    {
+      "formula": "CONVERT(1,\"c\",\"J\")",
+      "excel": 4.184
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"c\")",
+      "excel": 0.2390057361376673
+    },
+    {
+      "formula": "CONVERT(1,\"cal\",\"J\")",
+      "excel": 4.1868
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"cal\")",
+      "excel": 0.23884589662749595
+    },
+    {
+      "formula": "CONVERT(1,\"eV\",\"J\")",
+      "excel": 1.602176487e-19
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"eV\")",
+      "excel": 6241509647120418000
+    },
+    {
+      "formula": "CONVERT(1,\"Wh\",\"J\")",
+      "excel": 3600
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"Wh\")",
+      "excel": 0.0002777777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"BTU\",\"J\")",
+      "excel": 1055.05585262
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"BTU\")",
+      "excel": 0.0009478171203133171
+    },
+    {
+      "formula": "CONVERT(1,\"flb\",\"J\")",
+      "excel": 1.3558179483314003
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"flb\")",
+      "excel": 0.7375621492772654
+    },
+    {
+      "formula": "CONVERT(1,\"HPh\",\"J\")",
+      "excel": 2684519.537696173
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"HPh\")",
+      "excel": 3.725061359986188e-7
+    },
+    {
+      "formula": "CONVERT(1,\"kWh\",\"J\")",
+      "excel": 3600000
+    },
+    {
+      "formula": "CONVERT(1,\"J\",\"kWh\")",
+      "excel": 2.7777777777777776e-7
+    },
+    {
+      "formula": "CONVERT(1,\"HP\",\"HP\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"W\",\"HP\")",
+      "excel": 0.0013410220895950279
+    },
+    {
+      "formula": "CONVERT(1,\"HP\",\"W\")",
+      "excel": 745.6998715822702
+    },
+    {
+      "formula": "CONVERT(1,\"PS\",\"HP\")",
+      "excel": 0.986320070619531
+    },
+    {
+      "formula": "CONVERT(1,\"HP\",\"PS\")",
+      "excel": 1.013869665424
+    },
+    {
+      "formula": "CONVERT(1,\"kW\",\"HP\")",
+      "excel": 1.3410220895950278
+    },
+    {
+      "formula": "CONVERT(1,\"HP\",\"kW\")",
+      "excel": 0.7456998715822702
+    },
+    {
+      "formula": "CONVERT(1,\"T\",\"T\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"ga\",\"T\")",
+      "excel": 0.0001
+    },
+    {
+      "formula": "CONVERT(1,\"T\",\"ga\")",
+      "excel": 10000
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"C\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"F\",\"C\")",
+      "excel": -17.22222222222222
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"F\")",
+      "excel": 33.8
+    },
+    {
+      "formula": "CONVERT(1,\"K\",\"C\")",
+      "excel": -272.15
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"K\")",
+      "excel": 274.15
+    },
+    {
+      "formula": "CONVERT(1,\"cel\",\"C\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"cel\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"fah\",\"C\")",
+      "excel": -17.22222222222222
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"fah\")",
+      "excel": 33.8
+    },
+    {
+      "formula": "CONVERT(1,\"kel\",\"C\")",
+      "excel": -272.15
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"kel\")",
+      "excel": 274.15
+    },
+    {
+      "formula": "CONVERT(1,\"Rank\",\"C\")",
+      "excel": -272.59444444444443
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"Rank\")",
+      "excel": 493.46999999999997
+    },
+    {
+      "formula": "CONVERT(1,\"Reau\",\"C\")",
+      "excel": 1.25
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"Reau\")",
+      "excel": 0.8
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"l\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"L\",\"l\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"L\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"lt\",\"l\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"lt\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"ml\",\"l\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"ml\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"mL\",\"l\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"mL\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"tsp\",\"l\")",
+      "excel": 0.00492892159375
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"tsp\")",
+      "excel": 202.88413621105798
+    },
+    {
+      "formula": "CONVERT(1,\"tspm\",\"l\")",
+      "excel": 0.005
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"tspm\")",
+      "excel": 200
+    },
+    {
+      "formula": "CONVERT(1,\"tbs\",\"l\")",
+      "excel": 0.01478676478125
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"tbs\")",
+      "excel": 67.628045403686
+    },
+    {
+      "formula": "CONVERT(1,\"oz\",\"l\")",
+      "excel": 0.0295735295625
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"oz\")",
+      "excel": 33.814022701843
+    },
+    {
+      "formula": "CONVERT(1,\"cup\",\"l\")",
+      "excel": 0.2365882365
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"cup\")",
+      "excel": 4.226752837730375
+    },
+    {
+      "formula": "CONVERT(1,\"pt\",\"l\")",
+      "excel": 0.473176473
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"pt\")",
+      "excel": 2.1133764188651876
+    },
+    {
+      "formula": "CONVERT(1,\"us_pt\",\"l\")",
+      "excel": 0.473176473
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"us_pt\")",
+      "excel": 2.1133764188651876
+    },
+    {
+      "formula": "CONVERT(1,\"uk_pt\",\"l\")",
+      "excel": 0.56826125
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"uk_pt\")",
+      "excel": 1.759753986392702
+    },
+    {
+      "formula": "CONVERT(1,\"qt\",\"l\")",
+      "excel": 0.946352946
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"qt\")",
+      "excel": 1.0566882094325938
+    },
+    {
+      "formula": "CONVERT(1,\"uk_qt\",\"l\")",
+      "excel": 1.1365225
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"uk_qt\")",
+      "excel": 0.879876993196351
+    },
+    {
+      "formula": "CONVERT(1,\"gal\",\"l\")",
+      "excel": 3.785411784
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"gal\")",
+      "excel": 0.26417205235814845
+    },
+    {
+      "formula": "CONVERT(1,\"uk_gal\",\"l\")",
+      "excel": 4.54609
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"uk_gal\")",
+      "excel": 0.21996924829908776
+    },
+    {
+      "formula": "CONVERT(1,\"m3\",\"l\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"m3\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"m^3\",\"l\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"m^3\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"cm3\",\"l\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"cm3\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"cm^3\",\"l\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"cm^3\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"ft3\",\"l\")",
+      "excel": 28.316846592
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"ft3\")",
+      "excel": 0.035314666721488586
+    },
+    {
+      "formula": "CONVERT(1,\"in3\",\"l\")",
+      "excel": 0.016387064
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"in3\")",
+      "excel": 61.02374409473229
+    },
+    {
+      "formula": "CONVERT(1,\"barrel\",\"l\")",
+      "excel": 158.987294928
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"barrel\")",
+      "excel": 0.006289810770432105
+    },
+    {
+      "formula": "CONVERT(1,\"bushel\",\"l\")",
+      "excel": 35.23907016688
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"bushel\")",
+      "excel": 0.028377593258401747
+    },
+    {
+      "formula": "CONVERT(1,\"yd3\",\"l\")",
+      "excel": 764.554857984
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"yd3\")",
+      "excel": 0.001307950619314392
+    },
+    {
+      "formula": "CONVERT(1,\"GRT\",\"l\")",
+      "excel": 2831.6846592
+    },
+    {
+      "formula": "CONVERT(1,\"l\",\"GRT\")",
+      "excel": 0.00035314666721488586
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"m2\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"m^2\",\"m2\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"m^2\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"ang2\",\"m2\")",
+      "excel": 1e-20
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"ang2\")",
+      "excel": 100000000000000000000
+    },
+    {
+      "formula": "CONVERT(1,\"ft2\",\"m2\")",
+      "excel": 0.09290304
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"ft2\")",
+      "excel": 10.763910416709722
+    },
+    {
+      "formula": "CONVERT(1,\"ft^2\",\"m2\")",
+      "excel": 0.09290304
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"ft^2\")",
+      "excel": 10.763910416709722
+    },
+    {
+      "formula": "CONVERT(1,\"in2\",\"m2\")",
+      "excel": 0.00064516
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"in2\")",
+      "excel": 1550.0031000062
+    },
+    {
+      "formula": "CONVERT(1,\"yd2\",\"m2\")",
+      "excel": 0.83612736
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"yd2\")",
+      "excel": 1.1959900463010802
+    },
+    {
+      "formula": "CONVERT(1,\"ha\",\"m2\")",
+      "excel": 10000
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"ha\")",
+      "excel": 0.0001
+    },
+    {
+      "formula": "CONVERT(1,\"ar\",\"m2\")",
+      "excel": 100
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"ar\")",
+      "excel": 0.01
+    },
+    {
+      "formula": "CONVERT(1,\"km2\",\"m2\")",
+      "excel": 1000000
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"km2\")",
+      "excel": 0.000001
+    },
+    {
+      "formula": "CONVERT(1,\"cm^2\",\"m2\")",
+      "excel": 0.0001
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"cm^2\")",
+      "excel": 10000
+    },
+    {
+      "formula": "CONVERT(1,\"us_acre\",\"m2\")",
+      "excel": 4046.8726098742522
+    },
+    {
+      "formula": "CONVERT(1,\"m2\",\"us_acre\")",
+      "excel": 0.0002471043930466279
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"bit\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"byte\",\"bit\")",
+      "excel": 8
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"byte\")",
+      "excel": 0.125
+    },
+    {
+      "formula": "CONVERT(1,\"kbit\",\"bit\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"kbit\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"kbyte\",\"bit\")",
+      "excel": 8000
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"kbyte\")",
+      "excel": 0.000125
+    },
+    {
+      "formula": "CONVERT(1,\"kibit\",\"bit\")",
+      "excel": 1024
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"kibit\")",
+      "excel": 0.0009765625
+    },
+    {
+      "formula": "CONVERT(1,\"kibyte\",\"bit\")",
+      "excel": 8192
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"kibyte\")",
+      "excel": 0.0001220703125
+    },
+    {
+      "formula": "CONVERT(1,\"Mibyte\",\"bit\")",
+      "excel": 8388608
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"Mibyte\")",
+      "excel": 1.1920928955078125e-7
+    },
+    {
+      "formula": "CONVERT(1,\"Gibyte\",\"bit\")",
+      "excel": 8589934592
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"Gibyte\")",
+      "excel": 1.1641532182693481e-10
+    },
+    {
+      "formula": "CONVERT(1,\"MiB\",\"bit\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"MiB\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"KB\",\"bit\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"bit\",\"KB\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"m/s\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"m/h\",\"m/s\")",
+      "excel": 0.0002777777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"m/h\")",
+      "excel": 3600
+    },
+    {
+      "formula": "CONVERT(1,\"m/hr\",\"m/s\")",
+      "excel": 0.0002777777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"m/hr\")",
+      "excel": 3600
+    },
+    {
+      "formula": "CONVERT(1,\"m/sec\",\"m/s\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"m/sec\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"mph\",\"m/s\")",
+      "excel": 0.44704
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"mph\")",
+      "excel": 2.2369362920544025
+    },
+    {
+      "formula": "CONVERT(1,\"kn\",\"m/s\")",
+      "excel": 0.5144444444444445
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"kn\")",
+      "excel": 1.9438444924406046
+    },
+    {
+      "formula": "CONVERT(1,\"admkn\",\"m/s\")",
+      "excel": 0.5147733333333333
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"admkn\")",
+      "excel": 1.9426025694156652
+    },
+    {
+      "formula": "CONVERT(1,\"km/h\",\"m/s\")",
+      "excel": 0.2777777777777778
+    },
+    {
+      "formula": "CONVERT(1,\"m/s\",\"km/h\")",
+      "excel": 3.6
+    },
+    {
+      "formula": "CONVERT(0,\"C\",\"F\")",
+      "excel": 32
+    },
+    {
+      "formula": "CONVERT(32,\"F\",\"C\")",
+      "excel": 0
+    },
+    {
+      "formula": "CONVERT(-40,\"C\",\"F\")",
+      "excel": -40
+    },
+    {
+      "formula": "CONVERT(-40,\"F\",\"C\")",
+      "excel": -40
+    },
+    {
+      "formula": "CONVERT(273.15,\"K\",\"C\")",
+      "excel": 0
+    },
+    {
+      "formula": "CONVERT(0,\"K\",\"F\")",
+      "excel": -459.66999999999996
+    },
+    {
+      "formula": "CONVERT(-273.15,\"C\",\"K\")",
+      "excel": 0
+    },
+    {
+      "formula": "CONVERT(-1,\"K\",\"C\")",
+      "excel": -274.15
+    },
+    {
+      "formula": "CONVERT(100,\"C\",\"F\")",
+      "excel": 212
+    },
+    {
+      "formula": "CONVERT(212,\"F\",\"C\")",
+      "excel": 100
+    },
+    {
+      "formula": "CONVERT(2.5,\"km\",\"m\")",
+      "excel": 2500
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"s\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(10,\"kg\",\"km\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"m\",\"M\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"bad\",\"bad\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(0,\"x\",\"y\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\" m\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"KM\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kg\",\"G\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(D3,\"m\",\"cm\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONVERT(C2,\"m\",\"cm\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONVERT(C3,\"m\",\"cm\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONVERT(E1,\"m\",\"cm\")",
+      "excel": 0
+    },
+    {
+      "formula": "CONVERT(1,D3,C5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONVERT(A5,B5,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONVERT(A5,B5,E1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(A5,\"m\",C5)",
+      "excel": 100
+    },
+    {
+      "formula": "CONVERT(A5,B5,\"mm\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(\"2\",\"km\",\"m\")",
+      "excel": 2000
+    },
+    {
+      "formula": "CONVERT(A5,B5,C5)",
+      "excel": 100
+    },
+    {
+      "formula": "CONVERT(A6,B6,C6)",
+      "excel": 0
+    },
+    {
+      "formula": "CONVERT(A7,B7,C7)",
+      "excel": -1000
+    },
+    {
+      "formula": "CONVERT(A8,B8,C8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(A9,B9,C9)",
+      "excel": 511000
+    },
+    {
+      "formula": "CONVERT(A10,B10,C10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "BIN2DEC(0)",
+      "excel": 0
+    },
+    {
+      "formula": "BIN2DEC(1)",
+      "excel": 1
+    },
+    {
+      "formula": "BIN2DEC(10)",
+      "excel": 2
+    },
+    {
+      "formula": "BIN2DEC(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(-10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(101)",
+      "excel": 5
+    },
+    {
+      "formula": "BIN2DEC(1111111111)",
+      "excel": -1
+    },
+    {
+      "formula": "BIN2DEC(10.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\"\")",
+      "excel": 0
+    },
+    {
+      "formula": "BIN2DEC(\"1\")",
+      "excel": 1
+    },
+    {
+      "formula": "BIN2DEC(\"0010\")",
+      "excel": 2
+    },
+    {
+      "formula": "BIN2DEC(\"x\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\" 10\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\"10 \")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\"1.5\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\"-1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2DEC(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2DEC(E1)",
+      "excel": 0
+    },
+    {
+      "formula": "BIN2DEC(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(D6)",
+      "excel": 10
+    },
+    {
+      "formula": "BIN2DEC(D7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(D8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(D9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(D10)",
+      "excel": -1
+    },
+    {
+      "formula": "BIN2DEC(A7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(A8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(A9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(A10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(11)",
+      "excel": 3
+    },
+    {
+      "formula": "BIN2DEC(1010)",
+      "excel": 10
+    },
+    {
+      "formula": "BIN2DEC(111111111)",
+      "excel": 511
+    },
+    {
+      "formula": "BIN2DEC(1000000000)",
+      "excel": -512
+    },
+    {
+      "formula": "BIN2DEC(1111111110)",
+      "excel": -2
+    },
+    {
+      "formula": "BIN2DEC(10000000000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\"0000000000\")",
+      "excel": 0
+    },
+    {
+      "formula": "BIN2DEC(\"00000000001\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2DEC(\"1000000001\")",
+      "excel": -511
+    },
+    {
+      "formula": "BIN2DEC(\"102\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2HEX(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "BIN2HEX(10)",
+      "excel": "2"
+    },
+    {
+      "formula": "BIN2HEX(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(-10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(101)",
+      "excel": "5"
+    },
+    {
+      "formula": "BIN2HEX(1111111111)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(10.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"\")",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2HEX(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "BIN2HEX(\"0010\")",
+      "excel": "2"
+    },
+    {
+      "formula": "BIN2HEX(\"x\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\" 10\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"10 \")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1.5\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"-1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2HEX(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2HEX(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(D6)",
+      "excel": "A"
+    },
+    {
+      "formula": "BIN2HEX(D7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(D8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(D9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(D10)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(A7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(A8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(A9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(A10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(11)",
+      "excel": "3"
+    },
+    {
+      "formula": "BIN2HEX(1010)",
+      "excel": "A"
+    },
+    {
+      "formula": "BIN2HEX(111111111)",
+      "excel": "1FF"
+    },
+    {
+      "formula": "BIN2HEX(1000000000)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(1111111110)",
+      "excel": "FFFFFFFFFE"
+    },
+    {
+      "formula": "BIN2HEX(10000000000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"0000000000\")",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2HEX(\"00000000001\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000001\")",
+      "excel": "FFFFFFFE01"
+    },
+    {
+      "formula": "BIN2HEX(\"102\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",1)",
+      "excel": "A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",2)",
+      "excel": "0A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",4)",
+      "excel": "000A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",8)",
+      "excel": "0000000A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",10)",
+      "excel": "000000000A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",3.9)",
+      "excel": "00A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",E5)",
+      "excel": "000A"
+    },
+    {
+      "formula": "BIN2HEX(\"1010\",\"4\")",
+      "excel": "000A"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",1)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",2)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",4)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",8)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",10)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",3.9)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",E5)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1111111111\",\"4\")",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",1)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",2)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",4)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",8)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",10)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",3.9)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",E5)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"1000000000\",\"4\")",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(\"2\",\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(0,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(0,1)",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2HEX(0,2)",
+      "excel": "00"
+    },
+    {
+      "formula": "BIN2HEX(0,4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "BIN2HEX(0,8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "BIN2HEX(0,10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "BIN2HEX(0,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(0,3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "BIN2HEX(0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(0,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2HEX(0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2HEX(0,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2HEX(0,E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "BIN2HEX(0,\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "BIN2OCT(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2OCT(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "BIN2OCT(10)",
+      "excel": "2"
+    },
+    {
+      "formula": "BIN2OCT(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(-10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(101)",
+      "excel": "5"
+    },
+    {
+      "formula": "BIN2OCT(1111111111)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(10.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"\")",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2OCT(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "BIN2OCT(\"0010\")",
+      "excel": "2"
+    },
+    {
+      "formula": "BIN2OCT(\"x\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\" 10\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"10 \")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1.5\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"-1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2OCT(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2OCT(D5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(D6)",
+      "excel": "12"
+    },
+    {
+      "formula": "BIN2OCT(D7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(D8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(D9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(D10)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(A7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(A8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(A9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(A10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(11)",
+      "excel": "3"
+    },
+    {
+      "formula": "BIN2OCT(1010)",
+      "excel": "12"
+    },
+    {
+      "formula": "BIN2OCT(111111111)",
+      "excel": "777"
+    },
+    {
+      "formula": "BIN2OCT(1000000000)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(1111111110)",
+      "excel": "7777777776"
+    },
+    {
+      "formula": "BIN2OCT(10000000000)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"0000000000\")",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2OCT(\"00000000001\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000001\")",
+      "excel": "7777777001"
+    },
+    {
+      "formula": "BIN2OCT(\"102\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",2)",
+      "excel": "12"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",4)",
+      "excel": "0012"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",8)",
+      "excel": "00000012"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",10)",
+      "excel": "0000000012"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",3.9)",
+      "excel": "012"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",E5)",
+      "excel": "0012"
+    },
+    {
+      "formula": "BIN2OCT(\"1010\",\"4\")",
+      "excel": "0012"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",1)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",2)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",4)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",8)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",10)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",3.9)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",E5)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1111111111\",\"4\")",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",1)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",2)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",4)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",8)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",10)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",3.9)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",E5)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"1000000000\",\"4\")",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(\"2\",\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(0,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(0,1)",
+      "excel": "0"
+    },
+    {
+      "formula": "BIN2OCT(0,2)",
+      "excel": "00"
+    },
+    {
+      "formula": "BIN2OCT(0,4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "BIN2OCT(0,8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "BIN2OCT(0,10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "BIN2OCT(0,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(0,3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "BIN2OCT(0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(0,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "BIN2OCT(0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "BIN2OCT(0,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "BIN2OCT(0,E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "BIN2OCT(0,\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2BIN(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2BIN(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2BIN(10)",
+      "excel": "1010"
+    },
+    {
+      "formula": "DEC2BIN(-1)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-10)",
+      "excel": "1111110110"
+    },
+    {
+      "formula": "DEC2BIN(101)",
+      "excel": "1100101"
+    },
+    {
+      "formula": "DEC2BIN(1111111111)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(10.5)",
+      "excel": "1010"
+    },
+    {
+      "formula": "DEC2BIN(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2BIN(\"0010\")",
+      "excel": "1010"
+    },
+    {
+      "formula": "DEC2BIN(\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(\" 10\")",
+      "excel": "1010"
+    },
+    {
+      "formula": "DEC2BIN(\"10 \")",
+      "excel": "1010"
+    },
+    {
+      "formula": "DEC2BIN(\"1.5\")",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2BIN(\"-1\")",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2BIN(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2BIN(D5)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(D7)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(D8)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(D9)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(D10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(A7)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(A8)",
+      "excel": "10"
+    },
+    {
+      "formula": "DEC2BIN(A9)",
+      "excel": "111111111"
+    },
+    {
+      "formula": "DEC2BIN(A10)",
+      "excel": "1000000000"
+    },
+    {
+      "formula": "DEC2BIN(-513)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(-512)",
+      "excel": "1000000000"
+    },
+    {
+      "formula": "DEC2BIN(-511)",
+      "excel": "1000000001"
+    },
+    {
+      "formula": "DEC2BIN(511)",
+      "excel": "111111111"
+    },
+    {
+      "formula": "DEC2BIN(512)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(513)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(511.9)",
+      "excel": "111111111"
+    },
+    {
+      "formula": "DEC2BIN(-512.1)",
+      "excel": "1000000000"
+    },
+    {
+      "formula": "DEC2BIN(15)",
+      "excel": "1111"
+    },
+    {
+      "formula": "DEC2BIN(16)",
+      "excel": "10000"
+    },
+    {
+      "formula": "DEC2BIN(255)",
+      "excel": "11111111"
+    },
+    {
+      "formula": "DEC2BIN(256)",
+      "excel": "100000000"
+    },
+    {
+      "formula": "DEC2BIN(-0.5)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2BIN(-10.5)",
+      "excel": "1111110110"
+    },
+    {
+      "formula": "DEC2BIN(\"255\")",
+      "excel": "11111111"
+    },
+    {
+      "formula": "DEC2BIN(\"FF\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(15,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,4)",
+      "excel": "1111"
+    },
+    {
+      "formula": "DEC2BIN(15,8)",
+      "excel": "00001111"
+    },
+    {
+      "formula": "DEC2BIN(15,10)",
+      "excel": "0000001111"
+    },
+    {
+      "formula": "DEC2BIN(15,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(15,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(15,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2BIN(15,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(15,E5)",
+      "excel": "1111"
+    },
+    {
+      "formula": "DEC2BIN(15,\"4\")",
+      "excel": "1111"
+    },
+    {
+      "formula": "DEC2BIN(-1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(-1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(-1,1)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,2)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,4)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,8)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,10)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(-1,3.9)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(-1,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(-1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2BIN(-1,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(-1,E5)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(-1,\"4\")",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "DEC2BIN(0,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(0,1)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2BIN(0,2)",
+      "excel": "00"
+    },
+    {
+      "formula": "DEC2BIN(0,4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2BIN(0,8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "DEC2BIN(0,10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "DEC2BIN(0,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(0,3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "DEC2BIN(0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(0,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2BIN(0,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(0,E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2BIN(0,\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2BIN(256,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,10)",
+      "excel": "0100000000"
+    },
+    {
+      "formula": "DEC2BIN(256,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(256,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(256,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2BIN(256,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(256,\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(1,1)",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2BIN(1,2)",
+      "excel": "01"
+    },
+    {
+      "formula": "DEC2BIN(1,4)",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2BIN(1,8)",
+      "excel": "00000001"
+    },
+    {
+      "formula": "DEC2BIN(1,10)",
+      "excel": "0000000001"
+    },
+    {
+      "formula": "DEC2BIN(1,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(1,3.9)",
+      "excel": "001"
+    },
+    {
+      "formula": "DEC2BIN(1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(1,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2BIN(1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2BIN(1,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2BIN(1,E5)",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2BIN(1,\"4\")",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2HEX(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2HEX(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2HEX(10)",
+      "excel": "A"
+    },
+    {
+      "formula": "DEC2HEX(-1)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-10)",
+      "excel": "FFFFFFFFF6"
+    },
+    {
+      "formula": "DEC2HEX(101)",
+      "excel": "65"
+    },
+    {
+      "formula": "DEC2HEX(1111111111)",
+      "excel": "423A35C7"
+    },
+    {
+      "formula": "DEC2HEX(10.5)",
+      "excel": "A"
+    },
+    {
+      "formula": "DEC2HEX(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2HEX(\"0010\")",
+      "excel": "A"
+    },
+    {
+      "formula": "DEC2HEX(\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(\" 10\")",
+      "excel": "A"
+    },
+    {
+      "formula": "DEC2HEX(\"10 \")",
+      "excel": "A"
+    },
+    {
+      "formula": "DEC2HEX(\"1.5\")",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2HEX(\"-1\")",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2HEX(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2HEX(D5)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(D6)",
+      "excel": "3F2"
+    },
+    {
+      "formula": "DEC2HEX(D7)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(D8)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(D9)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(D10)",
+      "excel": "423A35C7"
+    },
+    {
+      "formula": "DEC2HEX(A7)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(A8)",
+      "excel": "2"
+    },
+    {
+      "formula": "DEC2HEX(A9)",
+      "excel": "1FF"
+    },
+    {
+      "formula": "DEC2HEX(A10)",
+      "excel": "FFFFFFFE00"
+    },
+    {
+      "formula": "DEC2HEX(-549755813889)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(-549755813888)",
+      "excel": "8000000000"
+    },
+    {
+      "formula": "DEC2HEX(-549755813887)",
+      "excel": "8000000001"
+    },
+    {
+      "formula": "DEC2HEX(549755813887)",
+      "excel": "7FFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(549755813888)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(549755813889)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(549755813887.9)",
+      "excel": "7FFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-549755813888.1)",
+      "excel": "8000000000"
+    },
+    {
+      "formula": "DEC2HEX(15)",
+      "excel": "F"
+    },
+    {
+      "formula": "DEC2HEX(16)",
+      "excel": "10"
+    },
+    {
+      "formula": "DEC2HEX(255)",
+      "excel": "FF"
+    },
+    {
+      "formula": "DEC2HEX(256)",
+      "excel": "100"
+    },
+    {
+      "formula": "DEC2HEX(-0.5)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2HEX(-10.5)",
+      "excel": "FFFFFFFFF6"
+    },
+    {
+      "formula": "DEC2HEX(\"255\")",
+      "excel": "FF"
+    },
+    {
+      "formula": "DEC2HEX(\"FF\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(15,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(15,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(15,1)",
+      "excel": "F"
+    },
+    {
+      "formula": "DEC2HEX(15,2)",
+      "excel": "0F"
+    },
+    {
+      "formula": "DEC2HEX(15,4)",
+      "excel": "000F"
+    },
+    {
+      "formula": "DEC2HEX(15,8)",
+      "excel": "0000000F"
+    },
+    {
+      "formula": "DEC2HEX(15,10)",
+      "excel": "000000000F"
+    },
+    {
+      "formula": "DEC2HEX(15,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(15,3.9)",
+      "excel": "00F"
+    },
+    {
+      "formula": "DEC2HEX(15,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(15,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(15,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2HEX(15,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(15,E5)",
+      "excel": "000F"
+    },
+    {
+      "formula": "DEC2HEX(15,\"4\")",
+      "excel": "000F"
+    },
+    {
+      "formula": "DEC2HEX(-1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(-1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(-1,1)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,2)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,4)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,8)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,10)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(-1,3.9)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(-1,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(-1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2HEX(-1,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(-1,E5)",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(-1,\"4\")",
+      "excel": "FFFFFFFFFF"
+    },
+    {
+      "formula": "DEC2HEX(0,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(0,1)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2HEX(0,2)",
+      "excel": "00"
+    },
+    {
+      "formula": "DEC2HEX(0,4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2HEX(0,8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "DEC2HEX(0,10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "DEC2HEX(0,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(0,3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "DEC2HEX(0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(0,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2HEX(0,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(0,E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2HEX(0,\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2HEX(256,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(256,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(256,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(256,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(256,4)",
+      "excel": "0100"
+    },
+    {
+      "formula": "DEC2HEX(256,8)",
+      "excel": "00000100"
+    },
+    {
+      "formula": "DEC2HEX(256,10)",
+      "excel": "0000000100"
+    },
+    {
+      "formula": "DEC2HEX(256,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(256,3.9)",
+      "excel": "100"
+    },
+    {
+      "formula": "DEC2HEX(256,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(256,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(256,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2HEX(256,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(256,E5)",
+      "excel": "0100"
+    },
+    {
+      "formula": "DEC2HEX(256,\"4\")",
+      "excel": "0100"
+    },
+    {
+      "formula": "DEC2HEX(1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(1,1)",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2HEX(1,2)",
+      "excel": "01"
+    },
+    {
+      "formula": "DEC2HEX(1,4)",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2HEX(1,8)",
+      "excel": "00000001"
+    },
+    {
+      "formula": "DEC2HEX(1,10)",
+      "excel": "0000000001"
+    },
+    {
+      "formula": "DEC2HEX(1,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(1,3.9)",
+      "excel": "001"
+    },
+    {
+      "formula": "DEC2HEX(1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(1,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2HEX(1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2HEX(1,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2HEX(1,E5)",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2HEX(1,\"4\")",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2OCT(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2OCT(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2OCT(10)",
+      "excel": "12"
+    },
+    {
+      "formula": "DEC2OCT(-1)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-10)",
+      "excel": "7777777766"
+    },
+    {
+      "formula": "DEC2OCT(101)",
+      "excel": "145"
+    },
+    {
+      "formula": "DEC2OCT(1111111111)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(10.5)",
+      "excel": "12"
+    },
+    {
+      "formula": "DEC2OCT(\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2OCT(\"0010\")",
+      "excel": "12"
+    },
+    {
+      "formula": "DEC2OCT(\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(\" 10\")",
+      "excel": "12"
+    },
+    {
+      "formula": "DEC2OCT(\"10 \")",
+      "excel": "12"
+    },
+    {
+      "formula": "DEC2OCT(\"1.5\")",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2OCT(\"-1\")",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2OCT(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2OCT(D5)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(D6)",
+      "excel": "1762"
+    },
+    {
+      "formula": "DEC2OCT(D7)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(D8)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(D9)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(D10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(A7)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(A8)",
+      "excel": "2"
+    },
+    {
+      "formula": "DEC2OCT(A9)",
+      "excel": "777"
+    },
+    {
+      "formula": "DEC2OCT(A10)",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "DEC2OCT(-536870913)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(-536870912)",
+      "excel": "4000000000"
+    },
+    {
+      "formula": "DEC2OCT(-536870911)",
+      "excel": "4000000001"
+    },
+    {
+      "formula": "DEC2OCT(536870911)",
+      "excel": "3777777777"
+    },
+    {
+      "formula": "DEC2OCT(536870912)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(536870913)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(536870911.9)",
+      "excel": "3777777777"
+    },
+    {
+      "formula": "DEC2OCT(-536870912.1)",
+      "excel": "4000000000"
+    },
+    {
+      "formula": "DEC2OCT(15)",
+      "excel": "17"
+    },
+    {
+      "formula": "DEC2OCT(16)",
+      "excel": "20"
+    },
+    {
+      "formula": "DEC2OCT(255)",
+      "excel": "377"
+    },
+    {
+      "formula": "DEC2OCT(256)",
+      "excel": "400"
+    },
+    {
+      "formula": "DEC2OCT(-0.5)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2OCT(-10.5)",
+      "excel": "7777777766"
+    },
+    {
+      "formula": "DEC2OCT(\"255\")",
+      "excel": "377"
+    },
+    {
+      "formula": "DEC2OCT(\"FF\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(15,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(15,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(15,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(15,2)",
+      "excel": "17"
+    },
+    {
+      "formula": "DEC2OCT(15,4)",
+      "excel": "0017"
+    },
+    {
+      "formula": "DEC2OCT(15,8)",
+      "excel": "00000017"
+    },
+    {
+      "formula": "DEC2OCT(15,10)",
+      "excel": "0000000017"
+    },
+    {
+      "formula": "DEC2OCT(15,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(15,3.9)",
+      "excel": "017"
+    },
+    {
+      "formula": "DEC2OCT(15,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(15,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(15,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2OCT(15,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(15,E5)",
+      "excel": "0017"
+    },
+    {
+      "formula": "DEC2OCT(15,\"4\")",
+      "excel": "0017"
+    },
+    {
+      "formula": "DEC2OCT(-1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(-1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(-1,1)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,2)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,4)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,8)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,10)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(-1,3.9)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(-1,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(-1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2OCT(-1,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(-1,E5)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(-1,\"4\")",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "DEC2OCT(0,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(0,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(0,1)",
+      "excel": "0"
+    },
+    {
+      "formula": "DEC2OCT(0,2)",
+      "excel": "00"
+    },
+    {
+      "formula": "DEC2OCT(0,4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2OCT(0,8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "DEC2OCT(0,10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "DEC2OCT(0,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(0,3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "DEC2OCT(0,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(0,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(0,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2OCT(0,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(0,E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2OCT(0,\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "DEC2OCT(256,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(256,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(256,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(256,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(256,4)",
+      "excel": "0400"
+    },
+    {
+      "formula": "DEC2OCT(256,8)",
+      "excel": "00000400"
+    },
+    {
+      "formula": "DEC2OCT(256,10)",
+      "excel": "0000000400"
+    },
+    {
+      "formula": "DEC2OCT(256,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(256,3.9)",
+      "excel": "400"
+    },
+    {
+      "formula": "DEC2OCT(256,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(256,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(256,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2OCT(256,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(256,E5)",
+      "excel": "0400"
+    },
+    {
+      "formula": "DEC2OCT(256,\"4\")",
+      "excel": "0400"
+    },
+    {
+      "formula": "DEC2OCT(1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(1,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(1,1)",
+      "excel": "1"
+    },
+    {
+      "formula": "DEC2OCT(1,2)",
+      "excel": "01"
+    },
+    {
+      "formula": "DEC2OCT(1,4)",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2OCT(1,8)",
+      "excel": "00000001"
+    },
+    {
+      "formula": "DEC2OCT(1,10)",
+      "excel": "0000000001"
+    },
+    {
+      "formula": "DEC2OCT(1,11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(1,3.9)",
+      "excel": "001"
+    },
+    {
+      "formula": "DEC2OCT(1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(1,C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "DEC2OCT(1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "DEC2OCT(1,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "DEC2OCT(1,E5)",
+      "excel": "0001"
+    },
+    {
+      "formula": "DEC2OCT(1,\"4\")",
+      "excel": "0001"
+    },
+    {
+      "formula": "HEX2BIN(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2BIN(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "HEX2BIN(10)",
+      "excel": "10000"
+    },
+    {
+      "formula": "HEX2BIN(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(-10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(101)",
+      "excel": "100000001"
+    },
+    {
+      "formula": "HEX2BIN(1111111111)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(10.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"\")",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2BIN(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "HEX2BIN(\"0010\")",
+      "excel": "10000"
+    },
+    {
+      "formula": "HEX2BIN(\"x\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\" 10\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"10 \")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1.5\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"-1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2BIN(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2BIN(D5)",
+      "excel": "11111111"
+    },
+    {
+      "formula": "HEX2BIN(D6)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(D7)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(D8)",
+      "excel": "111111111"
+    },
+    {
+      "formula": "HEX2BIN(D9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(D10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(A7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(A8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(A9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(A10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"a\")",
+      "excel": "1010"
+    },
+    {
+      "formula": "HEX2BIN(\"fF\")",
+      "excel": "11111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\")",
+      "excel": "11111111"
+    },
+    {
+      "formula": "HEX2BIN(\"G\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"0xA\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\")",
+      "excel": "111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"200\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\")",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFE\")",
+      "excel": "1111111110"
+    },
+    {
+      "formula": "HEX2BIN(\"7FFFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"8000000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFE00\")",
+      "excel": "1000000000"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFDFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFE0000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFDFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"20000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"00000000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"000000000A\")",
+      "excel": "1010"
+    },
+    {
+      "formula": "HEX2BIN(\"123456789A\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1E3\")",
+      "excel": "111100011"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",8)",
+      "excel": "11111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",10)",
+      "excel": "0011111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FF\",\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",1)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",2)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",4)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",8)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",10)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",3.9)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",E5)",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"FFFFFFFFFF\",\"4\")",
+      "excel": "1111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",1)",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",2)",
+      "excel": "00"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "HEX2BIN(\"0\",\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"G\",\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",10)",
+      "excel": "0111111111"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2BIN(\"1FF\",\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(0)",
+      "excel": 0
+    },
+    {
+      "formula": "HEX2DEC(1)",
+      "excel": 1
+    },
+    {
+      "formula": "HEX2DEC(10)",
+      "excel": 16
+    },
+    {
+      "formula": "HEX2DEC(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(-10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(101)",
+      "excel": 257
+    },
+    {
+      "formula": "HEX2DEC(1111111111)",
+      "excel": 73300775185
+    },
+    {
+      "formula": "HEX2DEC(10.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"\")",
+      "excel": 0
+    },
+    {
+      "formula": "HEX2DEC(\"1\")",
+      "excel": 1
+    },
+    {
+      "formula": "HEX2DEC(\"0010\")",
+      "excel": 16
+    },
+    {
+      "formula": "HEX2DEC(\"x\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\" 10\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"10 \")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"1.5\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"-1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2DEC(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2DEC(E1)",
+      "excel": 0
+    },
+    {
+      "formula": "HEX2DEC(D5)",
+      "excel": 255
+    },
+    {
+      "formula": "HEX2DEC(D6)",
+      "excel": 4112
+    },
+    {
+      "formula": "HEX2DEC(D7)",
+      "excel": -1
+    },
+    {
+      "formula": "HEX2DEC(D8)",
+      "excel": 511
+    },
+    {
+      "formula": "HEX2DEC(D9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(D10)",
+      "excel": 73300775185
+    },
+    {
+      "formula": "HEX2DEC(A7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(A8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(A9)",
+      "excel": 1297
+    },
+    {
+      "formula": "HEX2DEC(A10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"a\")",
+      "excel": 10
+    },
+    {
+      "formula": "HEX2DEC(\"fF\")",
+      "excel": 255
+    },
+    {
+      "formula": "HEX2DEC(\"FF\")",
+      "excel": 255
+    },
+    {
+      "formula": "HEX2DEC(\"G\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"0xA\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"1FF\")",
+      "excel": 511
+    },
+    {
+      "formula": "HEX2DEC(\"200\")",
+      "excel": 512
+    },
+    {
+      "formula": "HEX2DEC(\"FFFFFFFFFF\")",
+      "excel": -1
+    },
+    {
+      "formula": "HEX2DEC(\"FFFFFFFFFE\")",
+      "excel": -2
+    },
+    {
+      "formula": "HEX2DEC(\"7FFFFFFFFF\")",
+      "excel": 549755813887
+    },
+    {
+      "formula": "HEX2DEC(\"8000000000\")",
+      "excel": -549755813888
+    },
+    {
+      "formula": "HEX2DEC(\"FFFFFFFE00\")",
+      "excel": -512
+    },
+    {
+      "formula": "HEX2DEC(\"FFFFFFFDFF\")",
+      "excel": -513
+    },
+    {
+      "formula": "HEX2DEC(\"FFE0000000\")",
+      "excel": -536870912
+    },
+    {
+      "formula": "HEX2DEC(\"FFDFFFFFFF\")",
+      "excel": -536870913
+    },
+    {
+      "formula": "HEX2DEC(\"1FFFFFFF\")",
+      "excel": 536870911
+    },
+    {
+      "formula": "HEX2DEC(\"20000000\")",
+      "excel": 536870912
+    },
+    {
+      "formula": "HEX2DEC(\"FFFFFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"00000000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2DEC(\"000000000A\")",
+      "excel": 10
+    },
+    {
+      "formula": "HEX2DEC(\"123456789A\")",
+      "excel": 78187493530
+    },
+    {
+      "formula": "HEX2DEC(\"1E3\")",
+      "excel": 483
+    },
+    {
+      "formula": "HEX2OCT(0)",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2OCT(1)",
+      "excel": "1"
+    },
+    {
+      "formula": "HEX2OCT(10)",
+      "excel": "20"
+    },
+    {
+      "formula": "HEX2OCT(-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(-10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(101)",
+      "excel": "401"
+    },
+    {
+      "formula": "HEX2OCT(1111111111)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(10.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"\")",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2OCT(\"1\")",
+      "excel": "1"
+    },
+    {
+      "formula": "HEX2OCT(\"0010\")",
+      "excel": "20"
+    },
+    {
+      "formula": "HEX2OCT(\"x\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\" 10\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"10 \")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1.5\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"-1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(C2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2OCT(E1)",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2OCT(D5)",
+      "excel": "377"
+    },
+    {
+      "formula": "HEX2OCT(D6)",
+      "excel": "10020"
+    },
+    {
+      "formula": "HEX2OCT(D7)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(D8)",
+      "excel": "777"
+    },
+    {
+      "formula": "HEX2OCT(D9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(D10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(A7)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(A8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(A9)",
+      "excel": "2421"
+    },
+    {
+      "formula": "HEX2OCT(A10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"a\")",
+      "excel": "12"
+    },
+    {
+      "formula": "HEX2OCT(\"fF\")",
+      "excel": "377"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\")",
+      "excel": "377"
+    },
+    {
+      "formula": "HEX2OCT(\"G\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"0xA\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\")",
+      "excel": "777"
+    },
+    {
+      "formula": "HEX2OCT(\"200\")",
+      "excel": "1000"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\")",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFE\")",
+      "excel": "7777777776"
+    },
+    {
+      "formula": "HEX2OCT(\"7FFFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"8000000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFE00\")",
+      "excel": "7777777000"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFDFF\")",
+      "excel": "7777776777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFE0000000\")",
+      "excel": "4000000000"
+    },
+    {
+      "formula": "HEX2OCT(\"FFDFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FFFFFFF\")",
+      "excel": "3777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"20000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFFF\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"00000000000\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"000000000A\")",
+      "excel": "12"
+    },
+    {
+      "formula": "HEX2OCT(\"123456789A\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1E3\")",
+      "excel": "743"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",4)",
+      "excel": "0377"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",8)",
+      "excel": "00000377"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",10)",
+      "excel": "0000000377"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",3.9)",
+      "excel": "377"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",E5)",
+      "excel": "0377"
+    },
+    {
+      "formula": "HEX2OCT(\"FF\",\"4\")",
+      "excel": "0377"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",1)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",2)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",4)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",8)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",10)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",3.9)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",E5)",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"FFFFFFFFFF\",\"4\")",
+      "excel": "7777777777"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",1)",
+      "excel": "0"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",2)",
+      "excel": "00"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",4)",
+      "excel": "0000"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",8)",
+      "excel": "00000000"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",10)",
+      "excel": "0000000000"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",3.9)",
+      "excel": "000"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",E5)",
+      "excel": "0000"
+    },
+    {
+      "formula": "HEX2OCT(\"0\",\"4\")",
+      "excel": "0000"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",8)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",10)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",3.9)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",E5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"G\",\"4\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",4)",
+      "excel": "0777"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",8)",
+      "excel": "00000777"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",10)",
+      "excel": "0000000777"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",11)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",3.9)",
+      "excel": "777"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",E5)",
+      "excel": "0777"
+    },
+    {
+      "formula": "HEX2OCT(\"1FF\",\"4\")",
+      "excel": "0777"
+    },
+    {
+      "formula": "CONVERT(1,\"shweight\",\"g\")",
+      "excel": 45359.237
+    },
+    {
+      "formula": "CONVERT(1,\"uk_cwt\",\"g\")",
+      "excel": 50802.34544
+    },
+    {
+      "formula": "CONVERT(1,\"lcwt\",\"g\")",
+      "excel": 50802.34544
+    },
+    {
+      "formula": "CONVERT(1,\"hweight\",\"g\")",
+      "excel": 50802.34544
+    },
+    {
+      "formula": "CONVERT(1,\"LTON\",\"g\")",
+      "excel": 1016046.9088
+    },
+    {
+      "formula": "CONVERT(1,\"brton\",\"g\")",
+      "excel": 1016046.9088
+    },
+    {
+      "formula": "CONVERT(1,\"dy\",\"N\")",
+      "excel": 0.00001
+    },
+    {
+      "formula": "CONVERT(1,\"ev\",\"J\")",
+      "excel": 1.602176487e-19
+    },
+    {
+      "formula": "CONVERT(1,\"hh\",\"J\")",
+      "excel": 2684519.537696173
+    },
+    {
+      "formula": "CONVERT(1,\"wh\",\"J\")",
+      "excel": 3600
+    },
+    {
+      "formula": "CONVERT(1,\"btu\",\"J\")",
+      "excel": 1055.05585262
+    },
+    {
+      "formula": "CONVERT(1,\"h\",\"W\")",
+      "excel": 745.6998715822702
+    },
+    {
+      "formula": "CONVERT(1,\"w\",\"W\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"PS\",\"W\")",
+      "excel": 735.49875
+    },
+    {
+      "formula": "CONVERT(1,\"ang3\",\"l\")",
+      "excel": 1e-27
+    },
+    {
+      "formula": "CONVERT(1,\"ang^3\",\"l\")",
+      "excel": 1e-27
+    },
+    {
+      "formula": "CONVERT(1,\"ft^3\",\"l\")",
+      "excel": 28.316846592
+    },
+    {
+      "formula": "CONVERT(1,\"in^3\",\"l\")",
+      "excel": 0.016387064
+    },
+    {
+      "formula": "CONVERT(1,\"ly3\",\"l\")",
+      "excel": 8.467866646237152e+50
+    },
+    {
+      "formula": "CONVERT(1,\"ly^3\",\"l\")",
+      "excel": 8.467866646237152e+50
+    },
+    {
+      "formula": "CONVERT(1,\"mi3\",\"l\")",
+      "excel": 4168181825440.5796
+    },
+    {
+      "formula": "CONVERT(1,\"mi^3\",\"l\")",
+      "excel": 4168181825440.5796
+    },
+    {
+      "formula": "CONVERT(1,\"yd^3\",\"l\")",
+      "excel": 764.554857984
+    },
+    {
+      "formula": "CONVERT(1,\"Nmi3\",\"l\")",
+      "excel": 6352182208000
+    },
+    {
+      "formula": "CONVERT(1,\"Nmi^3\",\"l\")",
+      "excel": 6352182208000
+    },
+    {
+      "formula": "CONVERT(1,\"Picapt3\",\"l\")",
+      "excel": 4.39039566186557e-8
+    },
+    {
+      "formula": "CONVERT(1,\"Picapt^3\",\"l\")",
+      "excel": 4.39039566186557e-8
+    },
+    {
+      "formula": "CONVERT(1,\"Pica3\",\"l\")",
+      "excel": 4.39039566186557e-8
+    },
+    {
+      "formula": "CONVERT(1,\"Pica^3\",\"l\")",
+      "excel": 4.39039566186557e-8
+    },
+    {
+      "formula": "CONVERT(1,\"regton\",\"l\")",
+      "excel": 2831.6846592
+    },
+    {
+      "formula": "CONVERT(1,\"MTON\",\"l\")",
+      "excel": 1132.67386368
+    },
+    {
+      "formula": "CONVERT(1,\"uk_acre\",\"m2\")",
+      "excel": 4046.8564224
+    },
+    {
+      "formula": "CONVERT(1,\"ang^2\",\"m2\")",
+      "excel": 1e-20
+    },
+    {
+      "formula": "CONVERT(1,\"in^2\",\"m2\")",
+      "excel": 0.00064516
+    },
+    {
+      "formula": "CONVERT(1,\"ly2\",\"m2\")",
+      "excel": 8.95054210748189e+31
+    },
+    {
+      "formula": "CONVERT(1,\"ly^2\",\"m2\")",
+      "excel": 8.95054210748189e+31
+    },
+    {
+      "formula": "CONVERT(1,\"Morgen\",\"m2\")",
+      "excel": 2500
+    },
+    {
+      "formula": "CONVERT(1,\"mi2\",\"m2\")",
+      "excel": 2589988.110336
+    },
+    {
+      "formula": "CONVERT(1,\"mi^2\",\"m2\")",
+      "excel": 2589988.110336
+    },
+    {
+      "formula": "CONVERT(1,\"Nmi2\",\"m2\")",
+      "excel": 3429904
+    },
+    {
+      "formula": "CONVERT(1,\"Nmi^2\",\"m2\")",
+      "excel": 3429904
+    },
+    {
+      "formula": "CONVERT(1,\"Picapt2\",\"m2\")",
+      "excel": 1.2445216049382715e-7
+    },
+    {
+      "formula": "CONVERT(1,\"Pica2\",\"m2\")",
+      "excel": 1.2445216049382715e-7
+    },
+    {
+      "formula": "CONVERT(1,\"Pica^2\",\"m2\")",
+      "excel": 1.2445216049382715e-7
+    },
+    {
+      "formula": "CONVERT(1,\"Picapt^2\",\"m2\")",
+      "excel": 1.2445216049382715e-7
+    },
+    {
+      "formula": "CONVERT(1,\"yd^2\",\"m2\")",
+      "excel": 0.83612736
+    },
+    {
+      "formula": "CONVERT(1,\"ksg\",\"sg\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"klbm\",\"lbm\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"ku\",\"u\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kozm\",\"ozm\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kgrain\",\"grain\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kcwt\",\"cwt\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kstone\",\"stone\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kton\",\"ton\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kmi\",\"mi\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kNmi\",\"Nmi\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kin\",\"in\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kft\",\"ft\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kyd\",\"yd\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kang\",\"ang\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kell\",\"ell\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kly\",\"ly\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kpc\",\"pc\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kPica\",\"Pica\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kyr\",\"yr\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kday\",\"day\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"khr\",\"hr\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kmn\",\"mn\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"ksec\",\"sec\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"ks\",\"s\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kp\",\"p\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"katm\",\"atm\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kmmHg\",\"mmHg\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kTorr\",\"Torr\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kpsi\",\"psi\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kN\",\"N\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kdyn\",\"dyn\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"klbf\",\"lbf\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kJ\",\"J\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"ke\",\"e\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kc\",\"c\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kcal\",\"cal\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"keV\",\"eV\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kWh\",\"Wh\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kHPh\",\"HPh\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kBTU\",\"BTU\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kHP\",\"HP\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kW\",\"W\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kT\",\"T\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kga\",\"ga\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kC\",\"C\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kF\",\"F\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kK\",\"K\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kl\",\"l\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kL\",\"L\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"klt\",\"lt\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kgal\",\"gal\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kft3\",\"ft3\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"km3\",\"m3\")",
+      "excel": 1000000000
+    },
+    {
+      "formula": "CONVERT(1,\"km^3\",\"m^3\")",
+      "excel": 1000000000
+    },
+    {
+      "formula": "CONVERT(1,\"kha\",\"ha\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kar\",\"ar\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kft2\",\"ft2\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kbyte\",\"byte\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"km/h\",\"m/h\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"km/s\",\"m/s\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kmph\",\"mph\")",
+      "excel": 1000
+    },
+    {
+      "formula": "CONVERT(1,\"kkn\",\"kn\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Kibyte\",\"byte\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Kim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kibyte\",\"byte\")",
+      "excel": 1024
+    },
+    {
+      "formula": "CONVERT(1,\"kim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Mibyte\",\"byte\")",
+      "excel": 1048576
+    },
+    {
+      "formula": "CONVERT(1,\"Mim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Gibyte\",\"byte\")",
+      "excel": 1073741824
+    },
+    {
+      "formula": "CONVERT(1,\"Gim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Tibyte\",\"byte\")",
+      "excel": 1099511627776
+    },
+    {
+      "formula": "CONVERT(1,\"Tim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Pibyte\",\"byte\")",
+      "excel": 1125899906842624
+    },
+    {
+      "formula": "CONVERT(1,\"Pim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Eibyte\",\"byte\")",
+      "excel": 1152921504606847000
+    },
+    {
+      "formula": "CONVERT(1,\"Eim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Zibyte\",\"byte\")",
+      "excel": 1.1805916207174113e+21
+    },
+    {
+      "formula": "CONVERT(1,\"Zim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Yibyte\",\"byte\")",
+      "excel": 1.2089258196146292e+24
+    },
+    {
+      "formula": "CONVERT(1,\"Yim\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Kbyte\",\"byte\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Km\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Mbyte\",\"byte\")",
+      "excel": 1000000
+    },
+    {
+      "formula": "CONVERT(1,\"Mm\",\"m\")",
+      "excel": 1000000
+    },
+    {
+      "formula": "CONVERT(1,\"mbyte\",\"byte\")",
+      "excel": 0.001
+    },
+    {
+      "formula": "CONVERT(1,\"dabyte\",\"byte\")",
+      "excel": 10
+    },
+    {
+      "formula": "CONVERT(1,\"dam\",\"m\")",
+      "excel": 10
+    },
+    {
+      "formula": "CONVERT(1,\"ebyte\",\"byte\")",
+      "excel": 10
+    },
+    {
+      "formula": "CONVERT(1,\"em\",\"m\")",
+      "excel": 10
+    },
+    {
+      "formula": "CONVERT(1,\"K\",\"Rank\")",
+      "excel": 1.8
+    },
+    {
+      "formula": "CONVERT(1,\"PICA\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Ft\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"c\",\"f\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"C\",\"f\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kg\",\"KG\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kib\",\"bit\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"ft\",\"M\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"MM\",\"m\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"kPa\",\"psi\")",
+      "excel": 0.1450377377302092
+    },
+    {
+      "formula": "CONVERT(1,\"km/h\",\"mph\")",
+      "excel": 0.6213711922373341
+    },
+    {
+      "formula": "CONVERT(1,\"kWh\",\"BTU\")",
+      "excel": 3412.1416331279415
+    },
+    {
+      "formula": "CONVERT(1,\"km^2\",\"m2\")",
+      "excel": 1000000
+    },
+    {
+      "formula": "CONVERT(1,\"ml\",\"cm3\")",
+      "excel": 1
+    },
+    {
+      "formula": "CONVERT(1,\"Pt\",\"l\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Mibit\",\"bit\")",
+      "excel": 1048576
+    },
+    {
+      "formula": "CONVERT(1,\"km\",\"mi\")",
+      "excel": 0.621371192237334
+    },
+    {
+      "formula": "CONVERT(1,\"M\",\"M\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"ft\",\"FT\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"btu\",\"cal\")",
+      "excel": 251.99576111111114
+    },
+    {
+      "formula": "CONVERT(C3,\"Pa\",\"atm\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONVERT(E1,\"Pa\",\"atm\")",
+      "excel": 0
+    },
+    {
+      "formula": "CONVERT(C2,\"Pa\",\"atm\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONVERT(D3,\"Pa\",\"atm\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",\"day\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONVERT(1,C3,\"Pa\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "CONVERT(1,D3,\"atm\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONVERT(1,\"Pa\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "CONVERT(\"2\",\"Pa\",\"atm\")",
+      "excel": 0.000019738465334320257
+    }
+  ]
+}

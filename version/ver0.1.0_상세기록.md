@@ -4,6 +4,89 @@
 - **버전**: `v0.1.0`
 - **개발 기준 커밋**: `49ecd83` (`main`)
 
+## 2026-12-30 진행 현황 (postech · XLSX-631~640 채권 가격 함수)
+
+- **개발** — 수식 탭의 [채권 가격](../docs/하나복오피스_XLSX_채권_가격_함수.md)에 ACCRINT, ACCRINTM, DISC, INTRATE, PRICEDISC, PRICEMAT, RECEIVED, YIELDDISC, YIELDMAT, PRICE를 연결했다. 날짜는 셀 참조, 일련번호, 큰따옴표로 감싼 YYYY-MM-DD로 받는다. 달력에 없는 날짜는 차단하고 유효한 날짜는 DATE 수식으로 저장한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 합성 자료 948건의 원식과 갤러리 결과를 비교했다. Rust·WASM에서도 저장 전후 모두 동일 오류 또는 상대 오차 1e-12 이내였다. 첫 이자일 전후, 윤년과 월말, 일수 기준 0~4, 결제일과 만기일의 순서, 이율·금액과 연간 지급 횟수를 확인했다. 기준 Excel이 3인수 ACCRINTM을 거부하므로 생략된 액면가를 1000으로 명시했다.
+- **검증** — 신규 단위 테스트 6건, npm test 대상 전체 461건 단일 작업자 실행, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 1,018건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,800/3,000개(60%)다.
+- **화면** — 웹과 데스크톱 미리보기 각 26건씩 총 52건을 통과했다. 키보드 이동, 360px 폭, 잘못된 날짜와 순환 참조 차단, 채권 가격과 미수 이자 수식 및 금액 서식의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-bond.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-bond-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-bond.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-bond-narrow.png)
+- **제한과 미확인** — Windows 설치판 및 다른 Excel 버전과 LET 미지원 환경은 미확인이다. 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-641~650 채권 이표 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-621~630 금융 할인·감가상각)
+
+- **개발** — 수식 탭의 [할인·감가상각](../docs/하나복오피스_XLSX_금융_할인_및_감가상각.md)에 XNPV, XIRR, MIRR, SLN, SYD, DB, DDB, VDB, DOLLARDE, DOLLARFR를 연결했다. 첫 날짜와 할인율, 잔존 가치, 부분 기간, 배수와 정액법 전환을 검증했다. 보정식에서도 원본 셀 참조를 유지한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 합성 자료 939건의 원식과 갤러리 수식을 비교했다. Rust·WASM 저장 전후 908건은 같은 오류 또는 상대 오차 1e-12 이내였다. XIRR은 반복 계산으로 인한 절대 차이 0.00000002 미만 30건을 별도 검증했다. 일련번호 1, 2, 3에 현금흐름 −1000, 1100, 250을 적용한 1건은 Excel에서 #NUM!, WASM에서 약 5.90×10⁴⁰이다. 이 수렴 차이를 갤러리와 문서에 안내했다.
+- **검증** — 신규 단위 테스트 6건, npm test 대상 전체 455건 단일 작업자 실행, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 1,008건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,790/3,000개(59.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 각 25건씩 총 50건을 통과했다. 키보드 이동, 360px 폭, 순환 참조 차단, 감가상각액·분수 가격과 셀 서식의 저장 및 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-discount.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-discount-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-discount.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-discount-narrow.png)
+- **제한과 미확인** — 현금흐름과 날짜 참조는 같은 시트에서 범위별 4,096셀까지 지원한다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-631~640 채권 가격 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-611~620 금융 상환 함수)
+
+- **개발** — 수식 탭의 [금융 상환](../docs/하나복오피스_XLSX_금융_상환_함수.md)에 IPMT, PPMT, CUMIPMT, CUMPRINC, ISPMT, FVSCHEDULE, EFFECT, NOMINAL, PDURATION, RRI를 연결했다. 기간 이율에 12%/12 또는 A5/12를 사용할 수 있다. 기초·기말 지급과 상환 방식별 첫 회차를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 합성 자료 600건의 원식과 갤러리 결과를 대조했다. Rust·WASM에서 갤러리 수식의 저장 전후 값과 오류가 모두 일치했다. RRI에서 두 금액이 음수이거나 0인 경우와 누적 상환 함수의 논리형 지급 시점에 대한 차이를 처리했다. 부호가 바뀔 때도 다시 계산하도록 셀 참조를 유지한다.
+- **검증** — 신규 테스트 6건, npm test 대상 전체 449건 단일 작업자 실행, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 998건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,780/3,000개(59.3%)다.
+- **화면** — 웹과 데스크톱 미리보기에서 각 24건씩 총 48건을 통과했다. 선택 상태, 키보드 이동, 360px 폭, 상환 수식과 금액 서식 저장·재열기를 확인했다. 이전 작업에서 보류했던 XLSX-601~610의 회귀 배열, ETS 안내 및 원식 보존도 확인했다.
+  - 금융 상환 [웹](../verification/ribbon-snapshots/demo/xlsx-repayment.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-repayment-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-repayment.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-repayment-narrow.png)
+  - 예측·시계열 [웹](../verification/ribbon-snapshots/demo/xlsx-forecast.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-forecast-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-forecast.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-forecast-narrow.png)
+- **제한과 미확인** — 기간별 이율표는 같은 시트의 최대 4,096셀을 지원한다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-621~630 금융 할인·감가상각.
+
+## 2026-12-30 진행 현황 (postech · XLSX-601~610 예측 및 시계열)
+
+- **개발** — 수식 탭의 [예측·시계열](../docs/하나복오피스_XLSX_예측_및_시계열.md)에 TREND, GROWTH, LINEST, LOGEST, FORECAST.ETS 계열 4종, FREQUENCY, GAUSS를 연결했다. 단일·다중 회귀, 상세 통계 5행과 마지막 구간을 넘는 도수까지 INDEX 수식으로 나눠 한 번에 기록한다. 결과 범위와 입력 셀의 중복, 기존 내용, 통합 문서 버전을 검사한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 388건을 비교했다. Rust·WASM에서 347건이 저장 전후 일치했다. FORECAST.ETS 계열 41건은 셀에서 #NAME?으로 표시되며 Excel에서 재계산된다. 원식에는 근삿값을 포함하지 않는다. 시계열의 중복 시점 집계, 누락 구간 보완, 가법 지수 평활 모델을 이용한 미리보기는 Excel과 차이가 날 수 있다.
+- **검증** — 신규 단위 테스트 6건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 988건, UI 매핑 대조, 릴리스 검사 12건을 통과했다. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,770/3,000개(59%)다.
+- **추가 검증** — npm test 대상 전체를 단일 작업자로 실행해 443건 모두 통과했다. 웹·데스크톱 선택 상태, 키보드 이동, 360px 폭, 저장·재열기 시나리오를 추가해 구문을 확인했다. 가용 메모리가 87MB까지 감소해 브라우저 실행과 화면 캡처는 보류했다. 기존 화면 자료는 이번 변경의 증거로 사용하지 않았다.
+- **제한과 미확인** — 입력 범위별 1,024셀, 독립 변수 16개까지 지원한다. 500 kB 초과 청크 경고가 남았다. 다른 Excel 버전과 Windows 설치판은 미확인이다.
+- **다음** — XLSX-611~620 금융 상환 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-591~600 상관 및 회귀 함수)
+
+- **개발** — 수식 탭의 [상관·회귀](../docs/하나복오피스_XLSX_상관_및_회귀_함수.md)에 CONFIDENCE.T, CORREL, PEARSON, COVARIANCE.P, COVARIANCE.S, RSQ, SLOPE, INTERCEPT, STEYX, FORECAST.LINEAR를 연결했다. 유의수준 백분율과 표본 크기, 모집단과 표본 공분산의 차이, 관측 y와 x의 입력 순서를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 1,388건을 재계산하고 Rust·WASM 저장 전후 결과와 대조했다. 숫자 쌍이 부족하거나 범위 크기가 다른 경우와 빈 셀, 텍스트, 음의 상관관계 및 표준오차를 확인했다. 관측값과 예측할 x값을 바꾸면 원식으로 재계산된다.
+- **검증** — 타입 검사, npm test 대상 437건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 978건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,760/3,000개(58.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 44건 통과. 키보드와 360px 폭, 순환 참조 차단, 선형 예측과 모집단 및 표본 공분산의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-regression.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-regression-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-regression.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-regression-narrow.png)
+- **제한과 미확인** — 각 관측 범위는 최대 4,096셀이다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-601~610 예측 및 시계열.
+
+## 2026-12-30 진행 현황 (postech · XLSX-581~590 검정 및 t분포)
+
+- **개발** — 수식 탭의 [검정·t분포](../docs/하나복오피스_XLSX_검정_및_t분포.md)에 F.INV.RT, F.TEST, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T, T.TEST, Z.TEST, CONFIDENCE.NORM을 연결했다. 단측과 양측, 대응표본과 독립표본 검정, 모집단 표준편차 생략과 백분율 입력을 구분한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 1,622건을 재계산하고 Rust·WASM 저장 전후 결과와 대조했다. 자유도와 확률의 경계, 대응표본 크기 불일치와 참조 오류의 우선순위, z검정에서 숫자가 한 개뿐인 경우를 보정했다. 검정 유형과 표본을 수정해 재계산과 오류 복구를 확인했다.
+- **검증** — 타입 검사, npm test 대상 432건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 968건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,750/3,000개(58.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 42건 통과. 키보드와 360px 폭, 순환 참조 차단, t분포 양측 확률과 등분산 t검정 및 신뢰구간 반폭의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-inference.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-inference-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-inference.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-inference-narrow.png)
+- **제한과 미확인** — F.TEST, T.TEST, Z.TEST는 각 표본 범위에 4,096셀까지 받는다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-591~600 상관 및 회귀 함수.
+
+## 2026-12-30 진행 현황 (postech · XLSX-571~580 이산 확률분포와 F분포)
+
+- **개발** — 수식 탭의 [이산·F분포](../docs/하나복오피스_XLSX_이산_확률분포와_F분포.md)에 BINOM.DIST, BINOM.DIST.RANGE, BINOM.INV, NEGBINOM.DIST, HYPGEOM.DIST, POISSON.DIST, PROB, F.DIST, F.DIST.RT, F.INV를 연결했다. 성공 확률과 기준 확률의 백분율, 선택 상한, 값과 확률 범위 및 분자·분모 자유도를 구별한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729 원식과 함수 모음 수식 1,517건의 결과가 일치했다. Rust·WASM 저장 전후에 1,501건이 Excel과 일치했다. BINOM.INV에서 기준 확률이 누적확률과 같을 때 16건이 Excel보다 1 작았다. 이 경우는 원식을 유지하고 두 기준값을 각각 대조했다. 초기하분포의 가능한 성공 횟수 밖의 값과 확률 0, 빈 셀, 참조 오류를 구별했다.
+- **검증** — 타입 검사, npm test 대상 427건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 958건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,740/3,000개(58%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 40건 통과. 키보드와 360px 폭, 순환 참조 차단, 이항 구간 확률과 포아송 확률, F분포의 오른쪽 꼬리 확률을 저장하고 재열어 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-discrete.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-discrete-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-discrete.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-discrete-narrow.png)
+- **제한과 미확인** — PROB는 값과 확률 범위당 4,096셀까지 받는다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-581~590 검정 및 t분포.
+
+## 2026-12-30 진행 현황 (postech · XLSX-561~570 감마·카이제곱 함수)
+
+- **개발** — 수식 탭의 [감마·카이제곱](../docs/하나복오피스_XLSX_감마_카이제곱_함수.md)에 GAMMA, GAMMA.DIST, GAMMA.INV, GAMMALN, GAMMALN.PRECISE, CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST를 연결했다. 오른쪽 꼬리와 누적확률의 역함수 경계를 구분하고 백분율과 셀 참조를 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729 원식과 함수 모음 수식 1,179건을 재계산하고 Rust·WASM 저장 전후 결과와 비교했다. 감마분포의 값 0에서 형상 1의 밀도를 보정했다. 관측도수와 기대도수의 셀 수가 같으면 행 순서로 대응시키고 관측 범위의 모양으로 자유도를 계산한다. 범위의 크기와 빈 셀, 입력 오류, 참조 수정과 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 422건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 948건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,730/3,000개(57.7%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 38건 통과. 360px에서 스크롤 후 미리보기 전체와 입력 버튼이 함께 보이는지 양쪽에서 추가로 확인했다. 키보드와 360px 폭, 필수 인수 및 순환 참조 차단, 감마 역함수와 카이제곱 검정 및 오른쪽 꼬리 역함수의 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-gamma.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-gamma-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-gamma.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-gamma-narrow.png)
+- **제한과 미확인** — CHISQ.TEST는 관측·기대 범위당 4,096셀까지 받는다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-571~580 이산 확률분포.
+
+## 2026-12-30 진행 현황 (postech · XLSX-551~560 연속 확률분포)
+
+- **개발** — 수식 탭의 [연속 분포](../docs/하나복오피스_XLSX_연속_확률분포.md)에 NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, LOGNORM.DIST, LOGNORM.INV, EXPON.DIST, WEIBULL.DIST, BETA.DIST, BETA.INV를 연결했다. 누적 여부, 역함수의 백분율, 베타분포의 선택 구간과 하한 생략을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 함수 모음 수식 730건을 재계산하고 Rust·WASM 저장 전후 결과와 대조했다. 와이블 분포의 값 0, 베타분포 밀도의 구간 변환 전 값과 양 끝, 역함수의 확률 경계를 보정했다. 참조 셀의 값과 오류를 바꿔 재계산을 확인했다.
+- **검증** — 타입 검사, npm test 대상 417건 단일 작업자 실행, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 계약 938건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,720/3,000개(57.3%)다.
+- **화면** — 웹과 데스크톱 미리보기 총 36건 통과. 키보드 이동과 360px 폭, 필수 인수와 순환 참조 검사, 표준정규 누적확률과 지수분포 밀도, 정규 역함수의 표시 형식과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-distribution.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-distribution-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-distribution.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-distribution-narrow.png)
+- **제한과 미확인** — 같은 시트의 단일 셀을 참조할 수 있다. 다른 Excel 버전과 Windows 설치판은 미확인이다. 500 kB 초과 청크와 실행 시점의 글꼴 경로 해석 경고가 남았다.
+- **다음** — XLSX-561~570 감마·카이제곱 함수.
+
 ## 2026-12-30 진행 현황 (postech · XLSX-541~550 분위수 함수)
 
 - **개발** — 수식 탭의 [분위수](../docs/하나복오피스_XLSX_분위수_함수.md)에 PERCENTILE.EXC, PERCENTRANK.INC, PERCENTRANK.EXC, QUARTILE.INC, QUARTILE.EXC, RANK.AVG, MODE.MULT, STDEVA, STDEVPA, VARA를 연결했다. 공동 최빈값 수를 입력 전에 확인하고 결과 범위 전체를 한 번에 기록한다.

@@ -2,6 +2,105 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-31 · postech 레거시 분포 함수 호환 1
+
+- **완료** — [XLSX-741~750 레거시 분포 함수 10종](../docs/하나복오피스_XLSX_레거시_분포_함수_호환_1.md)을 수식 탭의 함수 모음에 추가했다. 베타·이항·카이제곱·지수분포와 신뢰구간 반폭, 공분산을 지원하고 대응하는 현대 함수를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 레거시 원식·갤러리 수식·현대 함수 2,038세트가 일치했다. WASM 원식의 차이 257건 중 229건을 갤러리에서 보정했다. 보정 후 2,010건은 Excel과 일치했고(숫자 상대 허용 오차 1e-12) 나머지 28건은 두 엔진의 기준값을 따로 저장하고 재열어 비교했다.
+- **검증** — 신규 테스트 7건, 전체 테스트 540건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,128건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,910/3,000개(63.7%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 37건 통과. 키보드 선택, 순환 참조 차단, 360px 미리보기, 레거시 함수 이름·계산값·오류·표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-classic.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-classic-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-classic.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-classic-narrow.png)
+- **제한과 미확인** — CRITBINOM의 기준 확률이 누적확률과 일치하는 경계 28건에서 Excel과 WASM의 정수 결과가 1만큼 달랐다. 보정은 갤러리에서 새로 삽입하는 수식에 적용한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-751~760 레거시 분포 호환 2.
+
+## 2026-12-31 · postech 레거시 집계 함수 호환
+
+- **완료** — [XLSX-731~740 레거시 집계 함수 10종](../docs/하나복오피스_XLSX_레거시_집계_함수_호환.md)을 수식 탭의 함수 모음에 추가했다. 표준편차·분산, 순위·백분위수·사분위수, 최빈값과 선형 예측을 지원하고 각 항목에 대응하는 현대 함수를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 레거시 원식·갤러리 수식·현대 함수 1,900세트를 대조했다. WASM 원식의 차이 178건을 갤러리에서 보정했다. 갤러리 수식은 Excel 재계산과 WASM 저장 전후 검사에서 모두 기준값과 일치했다(숫자 상대 허용 오차 1e-12).
+- **검증** — 신규 테스트 7건, 전체 테스트 533건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,118건, UI 매핑 및 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,900/3,000개(63.3%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 36건 통과. 키보드 탐색, 순환 참조 차단, 360px 미리보기, 레거시 함수 이름·계산 결과·오류·표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-aggregate.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-aggregate-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-aggregate.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-aggregate-narrow.png)
+- **제한과 미확인** — 보정은 갤러리에서 새로 삽입하는 수식에 적용한다. MODE는 집계에서 제외되는 텍스트와 논리값 상수를 생략한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-741~750 레거시 분포 호환 1.
+
+## 2026-12-31 · postech 특수 통계와 공학 함수
+
+- **완료** — [XLSX-721~730 특수 통계와 공학 함수 10종](../docs/하나복오피스_XLSX_특수_통계와_공학_함수.md)을 수식 탭의 함수 모음에 추가했다. 조건별 표본·모집단 분산, 오차 함수와 여오차 함수, 피셔 변환과 역변환, 표준 정규분포 밀도 및 논리값·텍스트를 포함한 분산을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729와 WASM의 원식 결과 1,176건 중 논리값 처리 12건과 피셔 변환·역변환의 경계값 9건에서 차이를 확인했다. 갤러리 수식을 보정해 Excel 재계산과 WASM 저장 전후 결과가 모두 일치했다(숫자 상대 허용 오차 1e-12).
+- **검증** — 신규 테스트 8건, 전체 테스트 526건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,108건, UI 매핑 및 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,890/3,000개(63%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 35건 통과. 키보드 탐색, 순환 참조 차단, 360px 미리보기, 계산 결과·오류·표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-extended.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-extended-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-extended.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-extended-narrow.png)
+- **제한과 미확인** — 보정은 함수 모음에서 새로 삽입하는 수식에 적용한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-731~740 레거시 집계 호환.
+
+## 2026-12-31 · postech 데이터베이스 집계 함수
+
+- **완료** — [XLSX-711~720 데이터베이스 집계 함수 10종](../docs/하나복오피스_XLSX_데이터베이스_집계_함수.md)을 기존 수식 탭의 함수 모음에 추가했다. 열 이름·번호·셀 참조와 DCOUNT·DCOUNTA의 필드 생략, 조건 행과 열의 조합을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729의 합성 사례 1,212건에서 WASM 원식의 DGET 결과 4건이 달랐다. 대상 필드가 비어 있는 행을 제외하도록 갤러리 수식을 보정했다. 갤러리 수식은 Excel 재계산과 WASM 저장 전후 검사에서 모두 기준값과 일치했다(숫자 상대 허용 오차 1e-12).
+- **검증** — 신규 테스트 6건, 전체 테스트 518건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,098건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,880/3,000개(62.7%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 34건 통과. 키보드 선택, 순환 참조 차단, 360px 미리보기, 저장 후 계산 결과와 숫자 표시 형식 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-database.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-database-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-database.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-database-narrow.png)
+- **제한과 미확인** — DGET 보정은 갤러리에서 새로 삽입한 수식에 적용한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-721~730 특수 통계·공학.
+
+## 2026-12-31 · postech 복소수 특수 함수와 베셀 함수
+
+- **완료** — [XLSX-701~710 복소수 특수 함수 6종과 베셀 함수 4종](../docs/하나복오피스_XLSX_복소수_특수_함수와_베셀_함수.md)을 수식 탭의 함수 모음에 추가했다. 허수 단위, 0 근처의 분모, 차수 절삭과 정의역 오류를 확인했다. 큰 입력의 BESSELI 계산은 차수별 비율을 사용해 기준 Excel과의 차이를 줄였다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 3,880건을 재계산했다. WASM과 오류 코드가 모두 일치했다. 복소수 문자열 105건과 베셀 근삿값 1,201건의 차이는 각각 기록해 저장 전후 대조했다. 베셀 함수의 최대 상대 차이는 BESSELJ(8.5,2)에서 약 0.00704%였다.
+- **검증** — 신규 테스트 8건, 전체 테스트 512건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,088건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,870/3,000개(62.3%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 33건 통과. 키보드 선택, 순환 참조 차단, 360px 미리보기와 입력 버튼, 저장 후 허수 단위·차수와 숫자 표시 형식 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-special.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-special-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-special.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-special-narrow.png)
+- **제한과 미확인** — Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-711~720 데이터베이스 집계.
+
+## 2026-12-30 · postech 복소수 변환 함수
+
+- **완료** — 수식 탭 함수 모음에 [XLSX-691~700 복소수 변환 함수](../docs/하나복오피스_XLSX_복소수_변환_함수.md)를 추가했다. 지수, 자연로그·상용로그·밑이 2인 로그, 거듭제곱, 제곱근, 사인·코사인·탄젠트와 쌍곡사인을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 2,884건을 재계산했다. WASM과 비교해 2,516건은 문자열과 오류 코드가 일치했다. 표기나 끝자리가 다른 368건은 두 결과를 각각 기록하고 허수 단위 및 성분별 오차를 검사했다. 0의 로그와 거듭제곱, 큰 지수의 계산 한계와 셀 변경 후 재계산을 확인했다.
+- **검증** — 신규 테스트 8건, 전체 테스트 504건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,078건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,860/3,000개(62%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 32건 통과. 키보드 선택, 순환 참조와 범위 입력 차단, 360px 미리보기와 입력 버튼, 저장 후 복소수 문자열 및 표시 형식 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-transform.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-transform-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-transform.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-transform-narrow.png)
+- **제한과 미확인** — 문자열을 직접 비교하면 수치 표기 차이가 영향을 줄 수 있다. Windows 설치판과 다른 Excel 버전은 미확인이다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-701~710 복소수 특수 함수.
+
+## 2026-12-30 · postech 복소수 기본 함수
+
+- **완료** — 수식 탭의 함수 모음에 [XLSX-681~690 복소수 기본 함수](../docs/하나복오피스_XLSX_복소수_기본_함수.md)를 추가했다. 복소수 만들기와 절댓값, 허수부와 실수부, 편각, 켤레복소수와 사칙연산을 지원한다. IMSUM과 IMPRODUCT는 현재 시트의 범위도 받는다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 2,827건을 대조했다. WASM 저장 전후 숫자는 상대 오차 1e-12 이내였고 문자열과 오류 코드는 일치했다. 공백, 빈 셀과 빈 문자열, i와 j 혼용 및 0으로 나누기를 확인했다. 기준 Excel은 MAP을 지원하지 않아 원래 복소수 함수로 계산하도록 했다.
+- **검증** — 신규 테스트 7건, 전체 테스트 496건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,068건, UI 매핑 대조와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,850/3,000개(61.7%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 31건 통과. 키보드 선택, 순환 참조 차단, 360px 화면의 미리보기와 입력 버튼, 저장한 복소수 문자열과 참조 수식 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-complex.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-complex-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-complex.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-complex-narrow.png)
+- **제한과 미확인** — 창 높이에 따라 수식 미리보기를 보려면 함수 모음 안에서 아래로 스크롤해야 한다. Windows 설치판과 다른 Excel 버전은 미확인이다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-691~700 복소수 변환 함수.
+
+## 2026-12-30 · postech 공학 비트 연산
+
+- **완료** — [XLSX-671~680 비트 연산](../docs/하나복오피스_XLSX_공학_비트_연산.md)을 수식 탭 함수 모음에 추가했다. 8진수 변환 3종, 비트 논리 연산과 이동 5종, DELTA와 GESTEP으로 구성한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 2,276건을 대조했다. Rust·WASM 저장 전과 재열기 후 숫자, 문자열과 오류 코드가 모두 일치했다. 30비트 부호, 48비트 상한, 논리값 처리와 음수 이동량을 확인했다.
+- **검증** — 신규 단위 테스트 8건, 전체 테스트 489건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,058건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,840/3,000개(61.3%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 30건 통과. 키보드 전환, 순환 참조 차단, 360px 화면의 미리보기와 입력 버튼, 저장 후 기존 내용 교체 확인을 검사했다. [웹](../verification/ribbon-snapshots/demo/xlsx-bitwise.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-bitwise-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-bitwise.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-bitwise-narrow.png)
+- **제한과 미확인** — Windows 설치판, 다른 Excel 버전 및 LET 미지원 환경은 미확인이다. 웹 빌드는 Node 힙 800MB에서 중단되어 1,024MB로 재실행해 통과했다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-681~690 복소수 기본 함수.
+
+## 2026-12-30 · postech 공학 단위와 진법 변환
+
+- **완료** — [XLSX-661~670 단위·진법](../docs/하나복오피스_XLSX_공학_단위와_진법_변환.md)을 기존 수식 탭 함수 모음에 추가했다. CONVERT와 2진수·10진수·16진수에서 변환하는 함수 9종을 지원한다. 단위 기호의 대소문자, 접두어, 음수의 2의 보수 표현, 자릿수와 앞자리 0을 보존한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 1,396건을 대조했다. Rust·WASM 저장 전후 숫자는 상대 오차 1e-12 이내였고 문자열과 오류 코드는 모두 일치했다. 단위 기호를 셀로 지정한 수식에서도 값과 단위를 바꾸어 428건을 다시 확인했다.
+- **검증** — 신규 단위 테스트 7건, 전체 테스트 481건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,048건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,830/3,000개(61%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 29건 통과. 키보드 전환, 기존 셀 보호, 360px 화면의 미리보기와 입력 버튼, XLSX를 다시 열었을 때 표시 형식과 문자열 보존을 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-engineering.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-engineering-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-engineering.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-engineering-narrow.png)
+- **제한과 미확인** — Windows 설치판, 다른 Excel 버전 및 LET·IFNA 미지원 환경은 미확인이다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-671~680 공학 비트 연산.
+
+## 2026-12-30 · postech 고급 금융 함수
+
+- **완료** — [XLSX-651~660 고급 금융 함수](../docs/하나복오피스_XLSX_고급_금융_함수.md)를 기존 수식 탭 함수 모음에 연결했다. 단기 국채 가격·수익률, 첫 이표와 마지막 이표가 불규칙한 채권, 감가상각, DISC 음수 할인율과 IRR 복수 근을 지원한다. 입력 날짜와 이율, 직접 순환 참조를 확인하고 셀 참조와 기존 표시 형식을 보존한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 912건을 대조했다. Rust·WASM 저장 전후 843건은 오류가 같거나 상대 오차 1e-12 이내였다. ODDFYIELD 54건과 IRR 15건은 반복 계산의 수치 차이가 있어 양쪽 값을 별도로 기록했다. 긴 수식의 전체 문자 수에 따라 검증용 통합 문서 입력을 나눴다.
+- **검증** — 신규 단위 테스트 7건, 전체 테스트 474건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,038건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,820/3,000개(60.7%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 28건 통과. 키보드로 선택을 전환하고 입력값과 결과를 저장한 뒤 다시 열었다. [웹](../verification/ribbon-snapshots/demo/xlsx-advanced.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-advanced-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-advanced.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-advanced-narrow.png)
+- **제한과 미확인** — Windows 설치판, 다른 Excel 버전 및 LET 미지원 환경은 미확인이다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-661~670 공학 기수 변환.
+
+## 2026-12-30 · postech 채권 이표 함수
+
+- **완료** — [XLSX-641~650 채권 이표 함수](../docs/하나복오피스_XLSX_채권_이표_함수.md)를 수식 탭 함수 모음에 추가했다. 채권 수익률, 듀레이션 2종, 이표 일정 6종, 단기 국채의 채권 등가 수익률을 지원한다. 통합 검색에서도 채권·이표·수익률·듀레이션으로 함수 모음을 찾을 수 있다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식과 갤러리 수식 1,315건을 비교했다. Rust·WASM 저장 전후 1,309건은 오류가 같거나 상대 오차 1e-12 이내였다. 반기 지급 채권 YIELD 6건의 수치 차이(약 2.86e-11)는 Excel과 WASM 값을 각각 기록했다. 윤년, 월말, 일수 기준 0~4와 입력 셀 변경 시 재계산을 확인했다.
+- **검증** — 신규 단위 테스트 6건, 전체 테스트 467건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,028건, UI 매핑 대조, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,810/3,000개(60.3%)다.
+- **화면** — 웹·데스크톱 빌드에서 각 27건 통과. 웹 달력·감가상각 2건은 시트 표시 시간 초과 후 재실행에서 통과했다. 키보드 선택, 좁은 화면, 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-coupon.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-coupon-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-coupon.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-coupon-narrow.png)
+- **제한과 미확인** — Windows 설치판, 다른 Excel 버전 및 LET 미지원 환경은 미확인이다. 웹·데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-651~660 고급 금융 함수.
+
 ## 2026-12-30 · 리본 UI/UX 개선 (빠른 실행·통합 명령 검색·시각 계층)
 
 - **통합 명령 검색 확장**: `OfficeRibbon`의 상단 검색(`어떤 작업을 원하시나요?`)에서 `v0.2.0` 신규 고급 기능(자동 목차, 수식 갤러리, 언어·맞춤법, 문서 보호, 함수 모음 150종, 머리글·바닥글, 구역, 변경 추적, 댓글, 편지 병합, 콘텐츠 컨트롤, 접근성 검사, 인쇄·PDF 등)을 바로 검색하고 클릭 또는 Enter로 실행할 수 있게 연결했다.

@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 928건
-- **기능 구현률 (참고 지표)**: 57% (1710 / 3000)
+- **상세 계약(Contract) 작성 수**: 1128건
+- **기능 구현률 (참고 지표)**: 63.7% (1910 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `unknown` | 1200 | 40.0% |
-| `adapter` | 1170 | 39.0% |
-| `native` | 550 | 18.3% |
+| `adapter` | 1180 | 39.3% |
+| `unknown` | 1000 | 33.3% |
+| `native` | 740 | 24.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `proposed` | 1200 | 40.0% |
-| `roundtrip-tested` | 1070 | 35.7% |
+| `roundtrip-tested` | 1270 | 42.3% |
+| `proposed` | 1000 | 33.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -970,3 +970,203 @@
 | `XLSX-548` | STDEVA | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-549` | STDEVPA | P1 | `native` | `roundtrip-tested` | No |
 | `XLSX-550` | VARA | P1 | `native` | `roundtrip-tested` | No |
+| `XLSX-551` | NORM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-552` | NORM.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-553` | NORM.S.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-554` | NORM.S.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-555` | LOGNORM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-556` | LOGNORM.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-557` | EXPON.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-558` | WEIBULL.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-559` | BETA.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-560` | BETA.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-561` | GAMMA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-562` | GAMMA.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-563` | GAMMA.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-564` | GAMMALN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-565` | GAMMALN.PRECISE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-566` | CHISQ.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-567` | CHISQ.DIST.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-568` | CHISQ.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-569` | CHISQ.INV.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-570` | CHISQ.TEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-571` | BINOM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-572` | BINOM.DIST.RANGE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-573` | BINOM.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-574` | NEGBINOM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-575` | HYPGEOM.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-576` | POISSON.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-577` | PROB | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-578` | F.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-579` | F.DIST.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-580` | F.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-581` | F.INV.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-582` | F.TEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-583` | T.DIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-584` | T.DIST.2T | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-585` | T.DIST.RT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-586` | T.INV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-587` | T.INV.2T | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-588` | T.TEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-589` | Z.TEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-590` | CONFIDENCE.NORM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-591` | CONFIDENCE.T | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-592` | CORREL | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-593` | PEARSON | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-594` | COVARIANCE.P | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-595` | COVARIANCE.S | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-596` | RSQ | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-597` | SLOPE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-598` | INTERCEPT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-599` | STEYX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-600` | FORECAST.LINEAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-601` | TREND | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-602` | GROWTH | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-603` | LINEST | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-604` | LOGEST | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-605` | FORECAST.ETS | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-606` | FORECAST.ETS.CONFINT | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-607` | FORECAST.ETS.SEASONALITY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-608` | FORECAST.ETS.STAT | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-609` | FREQUENCY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-610` | GAUSS | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-611` | IPMT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-612` | PPMT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-613` | CUMIPMT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-614` | CUMPRINC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-615` | ISPMT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-616` | FVSCHEDULE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-617` | EFFECT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-618` | NOMINAL | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-619` | PDURATION | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-620` | RRI | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-621` | XNPV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-622` | XIRR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-623` | MIRR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-624` | SLN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-625` | SYD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-626` | DB | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-627` | DDB | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-628` | VDB | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-629` | DOLLARDE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-630` | DOLLARFR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-631` | ACCRINT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-632` | ACCRINTM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-633` | DISC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-634` | INTRATE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-635` | PRICEDISC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-636` | PRICEMAT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-637` | RECEIVED | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-638` | YIELDDISC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-639` | YIELDMAT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-640` | PRICE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-641` | YIELD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-642` | DURATION | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-643` | MDURATION | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-644` | COUPDAYBS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-645` | COUPDAYS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-646` | COUPDAYSNC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-647` | COUPNCD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-648` | COUPNUM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-649` | COUPPCD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-650` | TBILLEQ | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-651` | TBILLPRICE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-652` | TBILLYIELD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-653` | ODDFPRICE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-654` | ODDFYIELD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-655` | ODDLPRICE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-656` | ODDLYIELD | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-657` | AMORDEGRC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-658` | AMORLINC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-659` | DISC 음수 수익률 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-660` | IRR 복수 근 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-661` | CONVERT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-662` | BIN2DEC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-663` | BIN2HEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-664` | BIN2OCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-665` | DEC2BIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-666` | DEC2HEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-667` | DEC2OCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-668` | HEX2BIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-669` | HEX2DEC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-670` | HEX2OCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-671` | OCT2BIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-672` | OCT2DEC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-673` | OCT2HEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-674` | BITAND | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-675` | BITOR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-676` | BITXOR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-677` | BITLSHIFT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-678` | BITRSHIFT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-679` | DELTA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-680` | GESTEP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-681` | COMPLEX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-682` | IMABS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-683` | IMAGINARY | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-684` | IMREAL | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-685` | IMARGUMENT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-686` | IMCONJUGATE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-687` | IMSUM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-688` | IMSUB | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-689` | IMPRODUCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-690` | IMDIV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-691` | IMEXP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-692` | IMLN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-693` | IMLOG10 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-694` | IMLOG2 | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-695` | IMPOWER | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-696` | IMSQRT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-697` | IMSIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-698` | IMCOS | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-699` | IMTAN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-700` | IMSINH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-701` | IMCOSH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-702` | IMCOT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-703` | IMSEC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-704` | IMCSC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-705` | IMSECH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-706` | IMCSCH | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-707` | BESSELI | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-708` | BESSELJ | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-709` | BESSELK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-710` | BESSELY | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-711` | DSUM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-712` | DAVERAGE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-713` | DCOUNT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-714` | DCOUNTA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-715` | DGET | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-716` | DMAX | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-717` | DMIN | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-718` | DPRODUCT | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-719` | DSTDEV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-720` | DSTDEVP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-721` | DVAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-722` | DVARP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-723` | ERF | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-724` | ERF.PRECISE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-725` | ERFC | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-726` | ERFC.PRECISE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-727` | FISHER | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-728` | FISHERINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-729` | PHI | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-730` | VARPA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-731` | STDEV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-732` | STDEVP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-733` | VAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-734` | VARP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-735` | RANK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-736` | PERCENTILE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-737` | PERCENTRANK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-738` | QUARTILE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-739` | MODE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-740` | FORECAST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-741` | BETADIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-742` | BETAINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-743` | BINOMDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-744` | CHIDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-745` | CHIINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-746` | CHITEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-747` | CONFIDENCE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-748` | COVAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-749` | CRITBINOM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-750` | EXPONDIST | P2 | `native` | `roundtrip-tested` | No |

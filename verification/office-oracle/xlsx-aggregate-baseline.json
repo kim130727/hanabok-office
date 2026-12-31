@@ -1,0 +1,7607 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "notes": "한국어 Excel 16.0.20729 원식 실측. 레거시 집계와 현대 함수의 동치, 순위 및 오차 처리를 검증한다.",
+  "cases": [
+    {
+      "formula": "STDEV(A1:A3)",
+      "excel": 1
+    },
+    {
+      "formula": "STDEV(A1:B3)",
+      "excel": 1.4142135623730951
+    },
+    {
+      "formula": "STDEV(A5:A10)",
+      "excel": 1.3662601021279466
+    },
+    {
+      "formula": "STDEV(A5:A12)",
+      "excel": 3.1594529363709247
+    },
+    {
+      "formula": "STDEV(A5:B12)",
+      "excel": 2.9432125305522874
+    },
+    {
+      "formula": "STDEV(B5:B12)",
+      "excel": 2.449489742783178
+    },
+    {
+      "formula": "STDEV(C5:C12)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(D5:D12)",
+      "excel": 3.9707262140150976
+    },
+    {
+      "formula": "STDEV(E5:E12)",
+      "excel": 2.449489742783178
+    },
+    {
+      "formula": "STDEV(A1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(C2:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV($A$5:$A$8)",
+      "excel": 1.1547005383792515
+    },
+    {
+      "formula": "STDEV(B5:B6,A5:A10)",
+      "excel": 1.246423454758225
+    },
+    {
+      "formula": "STDEV(A1:A3,1,2,3)",
+      "excel": 1.4142135623730951
+    },
+    {
+      "formula": "STDEV(C1:C3,TRUE,9)",
+      "excel": 4.163331998932265
+    },
+    {
+      "formula": "STDEV(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(1,2,3)",
+      "excel": 1
+    },
+    {
+      "formula": "STDEV(2,1,1,2)",
+      "excel": 0.5773502691896257
+    },
+    {
+      "formula": "STDEV(TRUE,FALSE,4)",
+      "excel": 2.0816659994661326
+    },
+    {
+      "formula": "STDEV(\"2\",3,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "STDEV(\"a\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(\"\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(-2,0,5,7,8)",
+      "excel": 4.39317652729776
+    },
+    {
+      "formula": "STDEVP(A1:A3)",
+      "excel": 0.816496580927726
+    },
+    {
+      "formula": "STDEVP(A1:B3)",
+      "excel": 1.2909944487358056
+    },
+    {
+      "formula": "STDEVP(A5:A10)",
+      "excel": 1.247219128924647
+    },
+    {
+      "formula": "STDEVP(A5:A12)",
+      "excel": 2.9553976043842223
+    },
+    {
+      "formula": "STDEVP(A5:B12)",
+      "excel": 2.8497532787944992
+    },
+    {
+      "formula": "STDEVP(B5:B12)",
+      "excel": 2.29128784747792
+    },
+    {
+      "formula": "STDEVP(C5:C12)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(D5:D12)",
+      "excel": 3.624760528488591
+    },
+    {
+      "formula": "STDEVP(E5:E12)",
+      "excel": 2.29128784747792
+    },
+    {
+      "formula": "STDEVP(A1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(C1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(C2:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEVP(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEVP(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEVP($A$5:$A$8)",
+      "excel": 1
+    },
+    {
+      "formula": "STDEVP(B5:B6,A5:A10)",
+      "excel": 1.165922381636102
+    },
+    {
+      "formula": "STDEVP(A1:A3,1,2,3)",
+      "excel": 1.2909944487358056
+    },
+    {
+      "formula": "STDEVP(C1:C3,TRUE,9)",
+      "excel": 3.39934634239519
+    },
+    {
+      "formula": "STDEVP(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEVP(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEVP(TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(1,2,3)",
+      "excel": 0.816496580927726
+    },
+    {
+      "formula": "STDEVP(2,1,1,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "STDEVP(TRUE,FALSE,4)",
+      "excel": 1.699673171197595
+    },
+    {
+      "formula": "STDEVP(\"2\",3,TRUE)",
+      "excel": 0.816496580927726
+    },
+    {
+      "formula": "STDEVP(\"a\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(\"\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(-2,0,5,7,8)",
+      "excel": 3.9293765408777
+    },
+    {
+      "formula": "VAR(A1:A3)",
+      "excel": 1
+    },
+    {
+      "formula": "VAR(A1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "VAR(A5:A10)",
+      "excel": 1.8666666666666671
+    },
+    {
+      "formula": "VAR(A5:A12)",
+      "excel": 9.982142857142858
+    },
+    {
+      "formula": "VAR(A5:B12)",
+      "excel": 8.6625
+    },
+    {
+      "formula": "VAR(B5:B12)",
+      "excel": 6
+    },
+    {
+      "formula": "VAR(C5:C12)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(D5:D12)",
+      "excel": 15.76666666666667
+    },
+    {
+      "formula": "VAR(E5:E12)",
+      "excel": 6
+    },
+    {
+      "formula": "VAR(A1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(C2:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR($A$5:$A$8)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "VAR(B5:B6,A5:A10)",
+      "excel": 1.5535714285714286
+    },
+    {
+      "formula": "VAR(A1:A3,1,2,3)",
+      "excel": 2
+    },
+    {
+      "formula": "VAR(C1:C3,TRUE,9)",
+      "excel": 17.333333333333332
+    },
+    {
+      "formula": "VAR(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VAR(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(1,2,3)",
+      "excel": 1
+    },
+    {
+      "formula": "VAR(2,1,1,2)",
+      "excel": 0.3333333333333333
+    },
+    {
+      "formula": "VAR(TRUE,FALSE,4)",
+      "excel": 4.333333333333333
+    },
+    {
+      "formula": "VAR(\"2\",3,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "VAR(\"a\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(\"\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(-2,0,5,7,8)",
+      "excel": 19.3
+    },
+    {
+      "formula": "VARP(A1:A3)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "VARP(A1:B3)",
+      "excel": 1.6666666666666667
+    },
+    {
+      "formula": "VARP(A5:A10)",
+      "excel": 1.5555555555555556
+    },
+    {
+      "formula": "VARP(A5:A12)",
+      "excel": 8.734375
+    },
+    {
+      "formula": "VARP(A5:B12)",
+      "excel": 8.12109375
+    },
+    {
+      "formula": "VARP(B5:B12)",
+      "excel": 5.25
+    },
+    {
+      "formula": "VARP(C5:C12)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(D5:D12)",
+      "excel": 13.13888888888889
+    },
+    {
+      "formula": "VARP(E5:E12)",
+      "excel": 5.25
+    },
+    {
+      "formula": "VARP(A1)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(C1:C3)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(C2:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VARP(E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VARP(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VARP($A$5:$A$8)",
+      "excel": 1
+    },
+    {
+      "formula": "VARP(B5:B6,A5:A10)",
+      "excel": 1.359375
+    },
+    {
+      "formula": "VARP(A1:A3,1,2,3)",
+      "excel": 1.6666666666666667
+    },
+    {
+      "formula": "VARP(C1:C3,TRUE,9)",
+      "excel": 11.555555555555555
+    },
+    {
+      "formula": "VARP(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VARP(C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "VARP(TRUE)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(1)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(1,2,3)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "VARP(2,1,1,2)",
+      "excel": 0.25
+    },
+    {
+      "formula": "VARP(TRUE,FALSE,4)",
+      "excel": 2.888888888888889
+    },
+    {
+      "formula": "VARP(\"2\",3,TRUE)",
+      "excel": 0.6666666666666666
+    },
+    {
+      "formula": "VARP(\"a\",1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(\"\",2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(-2,0,5,7,8)",
+      "excel": 15.44
+    },
+    {
+      "formula": "MODE(A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(A1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "MODE(A5:A10)",
+      "excel": 4
+    },
+    {
+      "formula": "MODE(A5:A12)",
+      "excel": 4
+    },
+    {
+      "formula": "MODE(A5:B12)",
+      "excel": 4
+    },
+    {
+      "formula": "MODE(B5:B12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(C5:C12)",
+      "excel": 7
+    },
+    {
+      "formula": "MODE(D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(E5:E12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "MODE($A$5:$A$8)",
+      "excel": 4
+    },
+    {
+      "formula": "MODE(B5:B6,A5:A10)",
+      "excel": 1
+    },
+    {
+      "formula": "MODE(A1:A3,1,2,3)",
+      "excel": 3
+    },
+    {
+      "formula": "MODE(C1:C3,TRUE,9)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "MODE(C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(0,0)",
+      "excel": 0
+    },
+    {
+      "formula": "MODE(1,2,3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(2,1,1,2)",
+      "excel": 2
+    },
+    {
+      "formula": "MODE(TRUE,FALSE,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"2\",3,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"a\",1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"\",2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(-2,0,5,7,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,A1:A3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(3,A1:A3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(3,A1:A3,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,3)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,3,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(4,A1:A3)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(4,A1:A3,0)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(4,A1:A3,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,4)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,4,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "RANK(7,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,2.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,2.5,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,A1:A3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(A1,A1:A3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(A1,A1:A3,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,A1)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,A1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(B2,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,A1:A3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,A1:A3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,B2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C2,A1:A3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A1:A3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A1:A3,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A1:A3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1:A3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1:A3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,0.1)",
+      "excel": 3.2
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,0.25)",
+      "excel": 3.5
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,0.5)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,0.75)",
+      "excel": 4.5
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,0.99)",
+      "excel": 4.98
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,B1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1:A3,1)",
+      "excel": 3.5
+    },
+    {
+      "formula": "QUARTILE(A1:A3,1.5)",
+      "excel": 3.5
+    },
+    {
+      "formula": "QUARTILE(A1:A3,2)",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A1:A3,3)",
+      "excel": 4.5
+    },
+    {
+      "formula": "QUARTILE(A1:A3,4)",
+      "excel": 5
+    },
+    {
+      "formula": "QUARTILE(A1:A3,4.5)",
+      "excel": 5
+    },
+    {
+      "formula": "QUARTILE(A1:A3,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,B1)",
+      "excel": 3.5
+    },
+    {
+      "formula": "QUARTILE(A1:A3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,A1:B3)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(1,A1:B3,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(1,A1:B3,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(2,A1:B3)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(2,A1:B3,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(2,A1:B3,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,2)",
+      "excel": 0.2
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,2,2)",
+      "excel": 0.2
+    },
+    {
+      "formula": "RANK(3,A1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(3,A1:B3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(3,A1:B3,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,3)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,3,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "RANK(4,A1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(4,A1:B3,0)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(4,A1:B3,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,4)",
+      "excel": 0.8
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,4,2)",
+      "excel": 0.8
+    },
+    {
+      "formula": "RANK(7,A1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1:B3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1:B3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1:B3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1:B3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1:B3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1:B3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1:B3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1:B3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1:B3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1:B3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,2.5)",
+      "excel": 0.3
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,2.5,2)",
+      "excel": 0.3
+    },
+    {
+      "formula": "RANK(A1,A1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(A1,A1:B3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(A1,A1:B3,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,A1)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,A1,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "RANK(B2,A1:B3)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(B2,A1:B3,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(B2,A1:B3,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,B2)",
+      "excel": 0.2
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,B2,2)",
+      "excel": 0.2
+    },
+    {
+      "formula": "RANK(C2,A1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A1:B3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A1:B3,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1:B3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1:B3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:B3,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,0)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,0.1)",
+      "excel": 1.5
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,0.25)",
+      "excel": 2.25
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,0.5)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,0.75)",
+      "excel": 3.75
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,0.99)",
+      "excel": 4.95
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,B1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(A1:B3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1:B3,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1:B3,0)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(A1:B3,1)",
+      "excel": 2.25
+    },
+    {
+      "formula": "QUARTILE(A1:B3,1.5)",
+      "excel": 2.25
+    },
+    {
+      "formula": "QUARTILE(A1:B3,2)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1:B3,3)",
+      "excel": 3.75
+    },
+    {
+      "formula": "QUARTILE(A1:B3,4)",
+      "excel": 5
+    },
+    {
+      "formula": "QUARTILE(A1:B3,4.5)",
+      "excel": 5
+    },
+    {
+      "formula": "QUARTILE(A1:B3,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1:B3,B1)",
+      "excel": 2.25
+    },
+    {
+      "formula": "QUARTILE(A1:B3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,A5:A10)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(1,A5:A10,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(1,A5:A10,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(2,A5:A10)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(2,A5:A10,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(2,A5:A10,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,2,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "RANK(3,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3)",
+      "excel": 0.7
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,2)",
+      "excel": 0.7
+    },
+    {
+      "formula": "RANK(4,A5:A10)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(4,A5:A10,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(4,A5:A10,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,4)",
+      "excel": 0.8
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,4,2)",
+      "excel": 0.8
+    },
+    {
+      "formula": "RANK(7,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,2.5)",
+      "excel": 0.65
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,2.5,2)",
+      "excel": 0.65
+    },
+    {
+      "formula": "RANK(A1,A5:A10)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,A5:A10,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,A5:A10,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,A1)",
+      "excel": 0.7
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,A1,2)",
+      "excel": 0.7
+    },
+    {
+      "formula": "RANK(B2,A5:A10)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(B2,A5:A10,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(B2,A5:A10,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,B2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,B2,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "RANK(C2,A5:A10)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A5:A10,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A5:A10,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A5:A10)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A5:A10,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A5:A10,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,0)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,0.1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,0.25)",
+      "excel": 1.25
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,0.5)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,0.75)",
+      "excel": 3.5
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,0.99)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,B1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,0)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(A5:A10,1)",
+      "excel": 1.25
+    },
+    {
+      "formula": "QUARTILE(A5:A10,1.5)",
+      "excel": 1.25
+    },
+    {
+      "formula": "QUARTILE(A5:A10,2)",
+      "excel": 2
+    },
+    {
+      "formula": "QUARTILE(A5:A10,3)",
+      "excel": 3.5
+    },
+    {
+      "formula": "QUARTILE(A5:A10,4)",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A5:A10,4.5)",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A5:A10,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,B1)",
+      "excel": 1.25
+    },
+    {
+      "formula": "QUARTILE(A5:A10,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,A5:A12)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(1,A5:A12,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(1,A5:A12,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,1)",
+      "excel": 0.142
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,1,2)",
+      "excel": 0.14
+    },
+    {
+      "formula": "RANK(2,A5:A12)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(2,A5:A12,0)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(2,A5:A12,1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2)",
+      "excel": 0.428
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2,2)",
+      "excel": 0.42
+    },
+    {
+      "formula": "RANK(3,A5:A12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,A5:A12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,A5:A12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,3)",
+      "excel": 0.642
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,3,2)",
+      "excel": 0.64
+    },
+    {
+      "formula": "RANK(4,A5:A12)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(4,A5:A12,0)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(4,A5:A12,1)",
+      "excel": 6
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,4)",
+      "excel": 0.714
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,4,2)",
+      "excel": 0.71
+    },
+    {
+      "formula": "RANK(7,A5:A12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A5:A12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A5:A12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,7)",
+      "excel": 0.964
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,7,2)",
+      "excel": 0.96
+    },
+    {
+      "formula": "RANK(8,A5:A12)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,A5:A12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,A5:A12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,8)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,8,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(0,A5:A12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:A12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:A12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,0)",
+      "excel": 0.107
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,0,2)",
+      "excel": 0.1
+    },
+    {
+      "formula": "RANK(-3,A5:A12)",
+      "excel": 8
+    },
+    {
+      "formula": "RANK(-3,A5:A12,0)",
+      "excel": 8
+    },
+    {
+      "formula": "RANK(-3,A5:A12,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,-3)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,-3,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(2.5,A5:A12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:A12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:A12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5)",
+      "excel": 0.607
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,2)",
+      "excel": 0.6
+    },
+    {
+      "formula": "RANK(A1,A5:A12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,A5:A12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,A5:A12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,A1)",
+      "excel": 0.642
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,A1,2)",
+      "excel": 0.64
+    },
+    {
+      "formula": "RANK(B2,A5:A12)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(B2,A5:A12,0)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(B2,A5:A12,1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,B2)",
+      "excel": 0.428
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,B2,2)",
+      "excel": 0.42
+    },
+    {
+      "formula": "RANK(C2,A5:A12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A5:A12,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A5:A12,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A5:A12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A5:A12,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A5:A12,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,0)",
+      "excel": -3
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,0.1)",
+      "excel": -0.1999999999999993
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,0.25)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,0.5)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,0.75)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,0.99)",
+      "excel": 7.719999999999999
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,B1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(A5:A12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A12,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A12,0)",
+      "excel": -3
+    },
+    {
+      "formula": "QUARTILE(A5:A12,1)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(A5:A12,1.5)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(A5:A12,2)",
+      "excel": 2
+    },
+    {
+      "formula": "QUARTILE(A5:A12,3)",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A5:A12,4)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(A5:A12,4.5)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(A5:A12,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A12,B1)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(A5:A12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A5:A12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,A5:B12)",
+      "excel": 13
+    },
+    {
+      "formula": "RANK(1,A5:B12,0)",
+      "excel": 13
+    },
+    {
+      "formula": "RANK(1,A5:B12,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,1)",
+      "excel": 0.066
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,1,2)",
+      "excel": 0.06
+    },
+    {
+      "formula": "RANK(2,A5:B12)",
+      "excel": 10
+    },
+    {
+      "formula": "RANK(2,A5:B12,0)",
+      "excel": 10
+    },
+    {
+      "formula": "RANK(2,A5:B12,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,2)",
+      "excel": 0.266
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,2,2)",
+      "excel": 0.26
+    },
+    {
+      "formula": "RANK(3,A5:B12)",
+      "excel": 9
+    },
+    {
+      "formula": "RANK(3,A5:B12,0)",
+      "excel": 9
+    },
+    {
+      "formula": "RANK(3,A5:B12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,3)",
+      "excel": 0.466
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,3,2)",
+      "excel": 0.46
+    },
+    {
+      "formula": "RANK(4,A5:B12)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(4,A5:B12,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(4,A5:B12,1)",
+      "excel": 9
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,4)",
+      "excel": 0.533
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,4,2)",
+      "excel": 0.53
+    },
+    {
+      "formula": "RANK(7,A5:B12)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(7,A5:B12,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(7,A5:B12,1)",
+      "excel": 14
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,7)",
+      "excel": 0.866
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,7,2)",
+      "excel": 0.86
+    },
+    {
+      "formula": "RANK(8,A5:B12)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,A5:B12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,A5:B12,1)",
+      "excel": 15
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,8)",
+      "excel": 0.933
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,8,2)",
+      "excel": 0.93
+    },
+    {
+      "formula": "RANK(0,A5:B12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A5:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,0)",
+      "excel": 0.05
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,0,2)",
+      "excel": 0.05
+    },
+    {
+      "formula": "RANK(-3,A5:B12)",
+      "excel": 16
+    },
+    {
+      "formula": "RANK(-3,A5:B12,0)",
+      "excel": 16
+    },
+    {
+      "formula": "RANK(-3,A5:B12,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,-3)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,-3,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(2.5,A5:B12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A5:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,2.5)",
+      "excel": 0.433
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,2.5,2)",
+      "excel": 0.43
+    },
+    {
+      "formula": "RANK(A1,A5:B12)",
+      "excel": 9
+    },
+    {
+      "formula": "RANK(A1,A5:B12,0)",
+      "excel": 9
+    },
+    {
+      "formula": "RANK(A1,A5:B12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,A1)",
+      "excel": 0.466
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,A1,2)",
+      "excel": 0.46
+    },
+    {
+      "formula": "RANK(B2,A5:B12)",
+      "excel": 10
+    },
+    {
+      "formula": "RANK(B2,A5:B12,0)",
+      "excel": 10
+    },
+    {
+      "formula": "RANK(B2,A5:B12,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,B2)",
+      "excel": 0.266
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,B2,2)",
+      "excel": 0.26
+    },
+    {
+      "formula": "RANK(C2,A5:B12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A5:B12,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A5:B12,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A5:B12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A5:B12,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A5:B12,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:B12,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,0)",
+      "excel": -3
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,0.1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,0.25)",
+      "excel": 1.75
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,0.5)",
+      "excel": 3.5
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,0.75)",
+      "excel": 5.25
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,0.99)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,B1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A5:B12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(A5:B12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:B12,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:B12,0)",
+      "excel": -3
+    },
+    {
+      "formula": "QUARTILE(A5:B12,1)",
+      "excel": 1.75
+    },
+    {
+      "formula": "QUARTILE(A5:B12,1.5)",
+      "excel": 1.75
+    },
+    {
+      "formula": "QUARTILE(A5:B12,2)",
+      "excel": 3.5
+    },
+    {
+      "formula": "QUARTILE(A5:B12,3)",
+      "excel": 5.25
+    },
+    {
+      "formula": "QUARTILE(A5:B12,4)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(A5:B12,4.5)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(A5:B12,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:B12,B1)",
+      "excel": 1.75
+    },
+    {
+      "formula": "QUARTILE(A5:B12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A5:B12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,B5:B12)",
+      "excel": 8
+    },
+    {
+      "formula": "RANK(1,B5:B12,0)",
+      "excel": 8
+    },
+    {
+      "formula": "RANK(1,B5:B12,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,1)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,1,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(2,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "RANK(2,B5:B12,0)",
+      "excel": 7
+    },
+    {
+      "formula": "RANK(2,B5:B12,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,2)",
+      "excel": 0.142
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,2,2)",
+      "excel": 0.14
+    },
+    {
+      "formula": "RANK(3,B5:B12)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(3,B5:B12,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(3,B5:B12,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,3)",
+      "excel": 0.285
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,3,2)",
+      "excel": 0.28
+    },
+    {
+      "formula": "RANK(4,B5:B12)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(4,B5:B12,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(4,B5:B12,1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,4)",
+      "excel": 0.428
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,4,2)",
+      "excel": 0.42
+    },
+    {
+      "formula": "RANK(7,B5:B12)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(7,B5:B12,0)",
+      "excel": 2
+    },
+    {
+      "formula": "RANK(7,B5:B12,1)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,7)",
+      "excel": 0.857
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,7,2)",
+      "excel": 0.85
+    },
+    {
+      "formula": "RANK(8,B5:B12)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,B5:B12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,B5:B12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,8)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,8,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(0,B5:B12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,B5:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,B5:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,B5:B12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,B5:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,B5:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,B5:B12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,B5:B12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,B5:B12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,2.5)",
+      "excel": 0.214
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,2.5,2)",
+      "excel": 0.21
+    },
+    {
+      "formula": "RANK(A1,B5:B12)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(A1,B5:B12,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(A1,B5:B12,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,A1)",
+      "excel": 0.285
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,A1,2)",
+      "excel": 0.28
+    },
+    {
+      "formula": "RANK(B2,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "RANK(B2,B5:B12,0)",
+      "excel": 7
+    },
+    {
+      "formula": "RANK(B2,B5:B12,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,B2)",
+      "excel": 0.142
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,B2,2)",
+      "excel": 0.14
+    },
+    {
+      "formula": "RANK(C2,B5:B12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,B5:B12,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,B5:B12,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,B5:B12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,B5:B12,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,B5:B12,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(B5:B12,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,0.1)",
+      "excel": 1.7000000000000002
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,0.25)",
+      "excel": 2.75
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,0.5)",
+      "excel": 4.5
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,0.75)",
+      "excel": 6.25
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,0.99)",
+      "excel": 7.93
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,B1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(B5:B12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(B5:B12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(B5:B12,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(B5:B12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(B5:B12,1)",
+      "excel": 2.75
+    },
+    {
+      "formula": "QUARTILE(B5:B12,1.5)",
+      "excel": 2.75
+    },
+    {
+      "formula": "QUARTILE(B5:B12,2)",
+      "excel": 4.5
+    },
+    {
+      "formula": "QUARTILE(B5:B12,3)",
+      "excel": 6.25
+    },
+    {
+      "formula": "QUARTILE(B5:B12,4)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(B5:B12,4.5)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(B5:B12,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(B5:B12,B1)",
+      "excel": 2.75
+    },
+    {
+      "formula": "QUARTILE(B5:B12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(B5:B12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,4,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C5:C12)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(7,C5:C12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(7,C5:C12,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,7)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,7,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(8,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,2.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,2.5,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,A1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C5:C12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C5:C12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C5:C12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,B2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C2,C5:C12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,C5:C12,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,C5:C12,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,C5:C12,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,C5:C12,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,0)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,0.1)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,0.25)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,0.5)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,0.75)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,0.99)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,1)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,B1)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,0)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,1)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,1.5)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,2)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,3)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,4)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,4.5)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,B1)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,D5:D12)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(1,D5:D12,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(1,D5:D12,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,1)",
+      "excel": 0.2
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,1,2)",
+      "excel": 0.2
+    },
+    {
+      "formula": "RANK(2,D5:D12)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(2,D5:D12,0)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(2,D5:D12,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,2,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "RANK(3,D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,D5:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,D5:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,3)",
+      "excel": 0.466
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,3,2)",
+      "excel": 0.46
+    },
+    {
+      "formula": "RANK(4,D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,D5:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,D5:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,4)",
+      "excel": 0.533
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,4,2)",
+      "excel": 0.53
+    },
+    {
+      "formula": "RANK(7,D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,D5:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,D5:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,7)",
+      "excel": 0.9
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,7,2)",
+      "excel": 0.9
+    },
+    {
+      "formula": "RANK(8,D5:D12)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,D5:D12,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(8,D5:D12,1)",
+      "excel": 6
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,8)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,8,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(0,D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,D5:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,D5:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,0)",
+      "excel": 0.15
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,0,2)",
+      "excel": 0.15
+    },
+    {
+      "formula": "RANK(-3,D5:D12)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(-3,D5:D12,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(-3,D5:D12,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,-3)",
+      "excel": 0
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,-3,2)",
+      "excel": 0
+    },
+    {
+      "formula": "RANK(2.5,D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,D5:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,D5:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,2.5)",
+      "excel": 0.433
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,2.5,2)",
+      "excel": 0.43
+    },
+    {
+      "formula": "RANK(A1,D5:D12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,D5:D12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,D5:D12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,A1)",
+      "excel": 0.466
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,A1,2)",
+      "excel": 0.46
+    },
+    {
+      "formula": "RANK(B2,D5:D12)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(B2,D5:D12,0)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(B2,D5:D12,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,B2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,B2,2)",
+      "excel": 0.4
+    },
+    {
+      "formula": "RANK(C2,D5:D12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,D5:D12,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,D5:D12,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,D5:D12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,D5:D12,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,D5:D12,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D5:D12,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,0)",
+      "excel": -3
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,0.1)",
+      "excel": -1
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,0.25)",
+      "excel": 1.25
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,0.5)",
+      "excel": 3.5
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,0.75)",
+      "excel": 5.75
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,0.99)",
+      "excel": 7.9
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,B1)",
+      "excel": 8
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(D5:D12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D5:D12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(D5:D12,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(D5:D12,0)",
+      "excel": -3
+    },
+    {
+      "formula": "QUARTILE(D5:D12,1)",
+      "excel": 1.25
+    },
+    {
+      "formula": "QUARTILE(D5:D12,1.5)",
+      "excel": 1.25
+    },
+    {
+      "formula": "QUARTILE(D5:D12,2)",
+      "excel": 3.5
+    },
+    {
+      "formula": "QUARTILE(D5:D12,3)",
+      "excel": 5.75
+    },
+    {
+      "formula": "QUARTILE(D5:D12,4)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(D5:D12,4.5)",
+      "excel": 8
+    },
+    {
+      "formula": "QUARTILE(D5:D12,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(D5:D12,B1)",
+      "excel": 1.25
+    },
+    {
+      "formula": "QUARTILE(D5:D12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(D5:D12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,E5:E12)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(1,E5:E12,0)",
+      "excel": 6
+    },
+    {
+      "formula": "RANK(1,E5:E12,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,1)",
+      "excel": 0.285
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,1,2)",
+      "excel": 0.28
+    },
+    {
+      "formula": "RANK(2,E5:E12)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(2,E5:E12,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(2,E5:E12,1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,2)",
+      "excel": 0.428
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,2,2)",
+      "excel": 0.42
+    },
+    {
+      "formula": "RANK(3,E5:E12)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(3,E5:E12,0)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(3,E5:E12,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,3)",
+      "excel": 0.571
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,3,2)",
+      "excel": 0.57
+    },
+    {
+      "formula": "RANK(4,E5:E12)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(4,E5:E12,0)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(4,E5:E12,1)",
+      "excel": 6
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,4)",
+      "excel": 0.714
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,4,2)",
+      "excel": 0.71
+    },
+    {
+      "formula": "RANK(7,E5:E12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,E5:E12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,E5:E12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,E5:E12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,E5:E12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,E5:E12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,E5:E12)",
+      "excel": 7
+    },
+    {
+      "formula": "RANK(0,E5:E12,0)",
+      "excel": 7
+    },
+    {
+      "formula": "RANK(0,E5:E12,1)",
+      "excel": 2
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,0)",
+      "excel": 0.142
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,0,2)",
+      "excel": 0.14
+    },
+    {
+      "formula": "RANK(-3,E5:E12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,E5:E12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,E5:E12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,E5:E12)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,E5:E12,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,E5:E12,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,2.5)",
+      "excel": 0.5
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,2.5,2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "RANK(A1,E5:E12)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(A1,E5:E12,0)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(A1,E5:E12,1)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,A1)",
+      "excel": 0.571
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,A1,2)",
+      "excel": 0.57
+    },
+    {
+      "formula": "RANK(B2,E5:E12)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(B2,E5:E12,0)",
+      "excel": 5
+    },
+    {
+      "formula": "RANK(B2,E5:E12,1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,B2)",
+      "excel": 0.428
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,B2,2)",
+      "excel": 0.42
+    },
+    {
+      "formula": "RANK(C2,E5:E12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,E5:E12,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,E5:E12,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,E5:E12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,E5:E12,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,E5:E12,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(E5:E12,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,0)",
+      "excel": -1
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,0.1)",
+      "excel": -0.2999999999999998
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,0.25)",
+      "excel": 0.75
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,0.5)",
+      "excel": 2.5
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,0.75)",
+      "excel": 4.25
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,0.99)",
+      "excel": 5.93
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,1)",
+      "excel": 6
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,B1)",
+      "excel": 6
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(E5:E12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(E5:E12,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E5:E12,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E5:E12,0)",
+      "excel": -1
+    },
+    {
+      "formula": "QUARTILE(E5:E12,1)",
+      "excel": 0.75
+    },
+    {
+      "formula": "QUARTILE(E5:E12,1.5)",
+      "excel": 0.75
+    },
+    {
+      "formula": "QUARTILE(E5:E12,2)",
+      "excel": 2.5
+    },
+    {
+      "formula": "QUARTILE(E5:E12,3)",
+      "excel": 4.25
+    },
+    {
+      "formula": "QUARTILE(E5:E12,4)",
+      "excel": 6
+    },
+    {
+      "formula": "QUARTILE(E5:E12,4.5)",
+      "excel": 6
+    },
+    {
+      "formula": "QUARTILE(E5:E12,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E5:E12,B1)",
+      "excel": 0.75
+    },
+    {
+      "formula": "QUARTILE(E5:E12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(E5:E12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,A1)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,A1,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,A1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1,3)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1,3,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(4,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,4,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,2.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,2.5,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,A1)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(A1,A1,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(A1,A1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1,A1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A1,A1,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(B2,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,A1,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,A1,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(A1,B2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C2,A1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A1,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,A1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A1,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(A1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1,0)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,0.1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,0.25)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,0.5)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,0.75)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,0.99)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1,B1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(A1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(A1,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1,0)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,1)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,1.5)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,2)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,3)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,4)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,4.5)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A1,B1)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(A1,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A1,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(4,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,4,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,2.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,2.5,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C1:C3)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(A1,C1:C3,0)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(A1,C1:C3,1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,A1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,A1,2)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(B2,C1:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C1:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C1:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,B2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C2,C1:C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,C1:C3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,C1:C3,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,C1:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,C1:C3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,C1:C3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,0.1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,0.25)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,0.5)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,0.75)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,0.99)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,B1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,0)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,1)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,1.5)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,2)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,3)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,4)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,4.5)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,B1)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,4,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,2.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,2.5,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,A1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C2:C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C2:C3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,C2:C3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,B2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C2,C2:C3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,C2:C3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,C2:C3,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,C2:C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,C2:C3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,C2:C3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(C2:C3,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,0.25)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,0.75)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,0.99)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C2:C3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,4.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(C2:C3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(1,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(4,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,4)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,4,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(7,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,7)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,7,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(8,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,8)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,8,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(0,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,0,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(-3,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,-3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,-3,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(2.5,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,2.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,2.5,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(A1,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,A1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,A1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,E1:E3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,E1:E3,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(B2,E1:E3,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,B2,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C2,E1:E3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,E1:E3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,E1:E3,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,E1:E3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,E1:E3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,E1:E3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,0.25)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,0.75)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,0.99)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,-0.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,1.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,2)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,4)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,4.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,B1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(1,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,2,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(4,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(4,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(4,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,4,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(7,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(7,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(7,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,7)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,7,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(8,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(8,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(8,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,8)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,8,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(0,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(0,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(0,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,0,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(-3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(-3,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(-3,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,-3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,-3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2.5,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2.5,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2.5,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,2.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,2.5,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(A1,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(A1,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(A1,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,A1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,A1,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(B2,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(B2,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(B2,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,B2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,B2,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(C2,D1:D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,D1:D3,0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C2,D1:D3,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,C2,2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,-1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,0.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,0.25)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,0.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,0.75)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,0.99)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,1.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,-1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,-0.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,0)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,1.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,4)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,4.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2,A5:A12,-1)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,-1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,0)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,1)",
+      "excel": 0.6
+    },
+    {
+      "formula": "RANK(2,A5:A12,2)",
+      "excel": 4
+    },
+    {
+      "formula": "RANK(2,A5:A12,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,C2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(2,A5:A12,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(2,A5:A12,0.5)",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(A5:A12,2.5,0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "FORECAST(0,A1:A3,B1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "FORECAST(1,A1:A3,B1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "FORECAST(2,A1:A3,B1:B3)",
+      "excel": 4
+    },
+    {
+      "formula": "FORECAST(4,A1:A3,B1:B3)",
+      "excel": 6
+    },
+    {
+      "formula": "FORECAST(-2,A1:A3,B1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "FORECAST(6.5,A1:A3,B1:B3)",
+      "excel": 8.5
+    },
+    {
+      "formula": "FORECAST(B2,A1:A3,B1:B3)",
+      "excel": 4
+    },
+    {
+      "formula": "FORECAST(C2,A1:A3,B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A1:A3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(1,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(2,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(4,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(-2,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(6.5,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(B2,A1:A3,B1:B2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "FORECAST(C2,A1:A3,B1:B2)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A1:A3,B1:B2)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(1,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(2,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(4,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(-2,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(6.5,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(B2,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(C2,C1:C3,B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,C1:C3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(1,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(2,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(4,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(-2,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(6.5,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(B2,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(C2,A1:A3,D1:D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A1:A3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(1,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(2,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(4,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(-2,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(6.5,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(B2,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(C2,E1:E3,B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,E1:E3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A5:A12,B5:B12)",
+      "excel": 2.75
+    },
+    {
+      "formula": "FORECAST(1,A5:A12,B5:B12)",
+      "excel": 2.6666666666666665
+    },
+    {
+      "formula": "FORECAST(2,A5:A12,B5:B12)",
+      "excel": 2.5833333333333335
+    },
+    {
+      "formula": "FORECAST(4,A5:A12,B5:B12)",
+      "excel": 2.4166666666666665
+    },
+    {
+      "formula": "FORECAST(-2,A5:A12,B5:B12)",
+      "excel": 2.9166666666666665
+    },
+    {
+      "formula": "FORECAST(6.5,A5:A12,B5:B12)",
+      "excel": 2.2083333333333335
+    },
+    {
+      "formula": "FORECAST(B2,A5:A12,B5:B12)",
+      "excel": 2.5833333333333335
+    },
+    {
+      "formula": "FORECAST(C2,A5:A12,B5:B12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A5:A12,B5:B12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(1,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(2,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(4,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(-2,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(6.5,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(B2,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(C2,A5:A12,C5:C12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A5:A12,C5:C12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(1,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(2,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(4,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(-2,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(6.5,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(B2,C5:C12,B5:B12)",
+      "excel": 7
+    },
+    {
+      "formula": "FORECAST(C2,C5:C12,B5:B12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,C5:C12,B5:B12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A5:A12,D5:D12)",
+      "excel": 0.12473572938689204
+    },
+    {
+      "formula": "FORECAST(1,A5:A12,D5:D12)",
+      "excel": 0.7695560253699787
+    },
+    {
+      "formula": "FORECAST(2,A5:A12,D5:D12)",
+      "excel": 1.4143763213530653
+    },
+    {
+      "formula": "FORECAST(4,A5:A12,D5:D12)",
+      "excel": 2.7040169133192387
+    },
+    {
+      "formula": "FORECAST(-2,A5:A12,D5:D12)",
+      "excel": -1.1649048625792813
+    },
+    {
+      "formula": "FORECAST(6.5,A5:A12,D5:D12)",
+      "excel": 4.316067653276955
+    },
+    {
+      "formula": "FORECAST(B2,A5:A12,D5:D12)",
+      "excel": 1.4143763213530653
+    },
+    {
+      "formula": "FORECAST(C2,A5:A12,D5:D12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A5:A12,D5:D12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,D5:D12,B5:B12)",
+      "excel": 1.0300429184549356
+    },
+    {
+      "formula": "FORECAST(1,D5:D12,B5:B12)",
+      "excel": 1.4721030042918455
+    },
+    {
+      "formula": "FORECAST(2,D5:D12,B5:B12)",
+      "excel": 1.9141630901287554
+    },
+    {
+      "formula": "FORECAST(4,D5:D12,B5:B12)",
+      "excel": 2.798283261802575
+    },
+    {
+      "formula": "FORECAST(-2,D5:D12,B5:B12)",
+      "excel": 0.14592274678111583
+    },
+    {
+      "formula": "FORECAST(6.5,D5:D12,B5:B12)",
+      "excel": 3.9034334763948495
+    },
+    {
+      "formula": "FORECAST(B2,D5:D12,B5:B12)",
+      "excel": 1.9141630901287554
+    },
+    {
+      "formula": "FORECAST(C2,D5:D12,B5:B12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,D5:D12,B5:B12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A5:A12,E5:E12)",
+      "excel": 2.1666666666666665
+    },
+    {
+      "formula": "FORECAST(1,A5:A12,E5:E12)",
+      "excel": 2.25
+    },
+    {
+      "formula": "FORECAST(2,A5:A12,E5:E12)",
+      "excel": 2.333333333333333
+    },
+    {
+      "formula": "FORECAST(4,A5:A12,E5:E12)",
+      "excel": 2.5
+    },
+    {
+      "formula": "FORECAST(-2,A5:A12,E5:E12)",
+      "excel": 1.9999999999999998
+    },
+    {
+      "formula": "FORECAST(6.5,A5:A12,E5:E12)",
+      "excel": 2.708333333333333
+    },
+    {
+      "formula": "FORECAST(B2,A5:A12,E5:E12)",
+      "excel": 2.333333333333333
+    },
+    {
+      "formula": "FORECAST(C2,A5:A12,E5:E12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A5:A12,E5:E12)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A1:B3,A1:B3)",
+      "excel": 0
+    },
+    {
+      "formula": "FORECAST(1,A1:B3,A1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "FORECAST(2,A1:B3,A1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "FORECAST(4,A1:B3,A1:B3)",
+      "excel": 4
+    },
+    {
+      "formula": "FORECAST(-2,A1:B3,A1:B3)",
+      "excel": -2
+    },
+    {
+      "formula": "FORECAST(6.5,A1:B3,A1:B3)",
+      "excel": 6.5
+    },
+    {
+      "formula": "FORECAST(B2,A1:B3,A1:B3)",
+      "excel": 2
+    },
+    {
+      "formula": "FORECAST(C2,A1:B3,A1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A1:B3,A1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(0,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(1,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(2,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(4,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(-2,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(6.5,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(B2,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "FORECAST(C2,A1,B1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "FORECAST(D3,A1,B1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "STDEV(\"2\",2)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(\"a\",\"a\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(\"a\",1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(\"2\",1,2,1)",
+      "excel": 0.5773502691896257
+    },
+    {
+      "formula": "STDEV(TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(FALSE,0)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(TRUE,TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(\"3\",A1:A3)",
+      "excel": 0.9574271077563381
+    },
+    {
+      "formula": "STDEV(\"5\",\"5\",2)",
+      "excel": 1.7320508075688772
+    },
+    {
+      "formula": "STDEV(\"\",0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(\"a\",D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(\"a\",C5:C12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEV(A5:A6,A7:A8)",
+      "excel": 1.1547005383792515
+    },
+    {
+      "formula": "STDEV(A2:A3,C3,1,2)",
+      "excel": 1.8257418583505538
+    },
+    {
+      "formula": "STDEV(C2,C3,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEV(A1,A1,A2,A2)",
+      "excel": 0.5773502691896257
+    },
+    {
+      "formula": "STDEV(A1,\"a\",A1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(\"2\",2)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(\"a\",\"a\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(\"a\",1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(\"2\",1,2,1)",
+      "excel": 0.5
+    },
+    {
+      "formula": "STDEVP(TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(FALSE,0)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(TRUE,TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(\"3\",A1:A3)",
+      "excel": 0.82915619758885
+    },
+    {
+      "formula": "STDEVP(\"5\",\"5\",2)",
+      "excel": 1.4142135623730951
+    },
+    {
+      "formula": "STDEVP(\"\",0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(\"a\",D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(\"a\",C5:C12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "STDEVP(A5:A6,A7:A8)",
+      "excel": 1
+    },
+    {
+      "formula": "STDEVP(A2:A3,C3,1,2)",
+      "excel": 1.5811388300841898
+    },
+    {
+      "formula": "STDEVP(C2,C3,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "STDEVP(A1,A1,A2,A2)",
+      "excel": 0.5
+    },
+    {
+      "formula": "STDEVP(A1,\"a\",A1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(\"2\",2)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(\"a\",\"a\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(\"a\",1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(\"2\",1,2,1)",
+      "excel": 0.3333333333333333
+    },
+    {
+      "formula": "VAR(TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(FALSE,0)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(TRUE,TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(\"3\",A1:A3)",
+      "excel": 0.9166666666666666
+    },
+    {
+      "formula": "VAR(\"5\",\"5\",2)",
+      "excel": 3
+    },
+    {
+      "formula": "VAR(\"\",0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(\"a\",D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(\"a\",C5:C12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VAR(A5:A6,A7:A8)",
+      "excel": 1.3333333333333333
+    },
+    {
+      "formula": "VAR(A2:A3,C3,1,2)",
+      "excel": 3.3333333333333335
+    },
+    {
+      "formula": "VAR(C2,C3,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "VAR(A1,A1,A2,A2)",
+      "excel": 0.3333333333333333
+    },
+    {
+      "formula": "VAR(A1,\"a\",A1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(\"2\",2)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(\"a\",\"a\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(\"a\",1,1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(\"2\",1,2,1)",
+      "excel": 0.25
+    },
+    {
+      "formula": "VARP(TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(FALSE,0)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(TRUE,TRUE,1)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(\"3\",A1:A3)",
+      "excel": 0.6875
+    },
+    {
+      "formula": "VARP(\"5\",\"5\",2)",
+      "excel": 2
+    },
+    {
+      "formula": "VARP(\"\",0)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(\"a\",D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(\"a\",C5:C12)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "VARP(A5:A6,A7:A8)",
+      "excel": 1
+    },
+    {
+      "formula": "VARP(A2:A3,C3,1,2)",
+      "excel": 2.5
+    },
+    {
+      "formula": "VARP(C2,C3,1,1)",
+      "excel": 0
+    },
+    {
+      "formula": "VARP(A1,A1,A2,A2)",
+      "excel": 0.25
+    },
+    {
+      "formula": "VARP(A1,\"a\",A1)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "MODE(\"2\",2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"a\",\"a\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"a\",1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "MODE(\"2\",1,2,1)",
+      "excel": 1
+    },
+    {
+      "formula": "MODE(TRUE,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(FALSE,0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(TRUE,TRUE,1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"3\",A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"5\",\"5\",2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"\",0)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(\"a\",D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "MODE(\"a\",C5:C12)",
+      "excel": 7
+    },
+    {
+      "formula": "MODE(A5:A6,A7:A8)",
+      "excel": 4
+    },
+    {
+      "formula": "MODE(A2:A3,C3,1,2)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "MODE(C2,C3,1,1)",
+      "excel": 1
+    },
+    {
+      "formula": "MODE(A1,A1,A2,A2)",
+      "excel": 3
+    },
+    {
+      "formula": "MODE(A1,\"a\",A1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,TRUE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(3,E1:E3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,\"1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,\"1\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,\"1\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,\"1\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,C3)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,0.25)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,0.25)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,0.25)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,-0.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,-0.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,0.75)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,0.75)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,0.75)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,3,1.1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,E1:E3,1.1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,\"1\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,\"1\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,\"1\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,\"1\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,C3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,0.25)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,0.25)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,0.25)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,-0.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,-0.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,-0.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,-0.5)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,0.75)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,0.75)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,0.75)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,1.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,1.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,3,1.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(3,D1:D3,1.1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,TRUE)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,TRUE)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,TRUE)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,FALSE)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,FALSE)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(3,C1:C3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,\"1\")",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,\"1\")",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,\"1\")",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,\"1\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,C3)",
+      "excel": 3
+    },
+    {
+      "formula": "QUARTILE(C1:C3,C3)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,C3)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,C3)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(C1:C3,0.25)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,0.25)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,0.25)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,-0.5)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,-0.5)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(C1:C3,0.75)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,0.75)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,0.75)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(C1:C3,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C1:C3,1.1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(C1:C3,3,1.1)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(3,C1:C3,1.1)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,TRUE)",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A5:A10,TRUE)",
+      "excel": 1.25
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,TRUE)",
+      "excel": 0.7
+    },
+    {
+      "formula": "RANK(3,A5:A10,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "QUARTILE(A5:A10,FALSE)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,FALSE)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "RANK(3,A5:A10,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(3,A5:A10,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,\"1\")",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A5:A10,\"1\")",
+      "excel": 1.25
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,\"1\")",
+      "excel": 0.7
+    },
+    {
+      "formula": "RANK(3,A5:A10,\"1\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,C3)",
+      "excel": 4
+    },
+    {
+      "formula": "QUARTILE(A5:A10,C3)",
+      "excel": 1.25
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,C3)",
+      "excel": 0.7
+    },
+    {
+      "formula": "RANK(3,A5:A10,C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,0.25)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,0.25)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "RANK(3,A5:A10,0.25)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "RANK(3,A5:A10,-0.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,0.75)",
+      "excel": 1
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,0.75)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "RANK(3,A5:A10,0.75)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(A5:A10,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(A5:A10,1.1)",
+      "excel": 1.25
+    },
+    {
+      "formula": "PERCENTRANK(A5:A10,3,1.1)",
+      "excel": 0.7
+    },
+    {
+      "formula": "RANK(3,A5:A10,1.1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,TRUE)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,TRUE)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,FALSE)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,FALSE)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(3,C5:C12,\"x\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,\"1\")",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,\"1\")",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,\"1\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,\"1\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,C3)",
+      "excel": 7
+    },
+    {
+      "formula": "QUARTILE(C5:C12,C3)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,C3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,0.25)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,0.25)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,0.25)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,-0.5)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,-0.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,-0.5)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,0.75)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,0.75)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,0.75)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(C5:C12,1.1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "QUARTILE(C5:C12,1.1)",
+      "excel": 7
+    },
+    {
+      "formula": "PERCENTRANK(C5:C12,3,1.1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(3,C5:C12,1.1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(\"3\",A1:A3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(\"3\",A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(\"3\",A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"3\",B1:B3)",
+      "excel": 1
+    },
+    {
+      "formula": "RANK(\"3\",B1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(\"3\",B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"3\",D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(\"3\",D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(\"3\",D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",A1:A3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",A1:A3,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",B1:B3,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",D1:D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",D1:D3,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"\",D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(TRUE,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(TRUE,A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(TRUE,A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(TRUE,B1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(TRUE,B1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(TRUE,B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(TRUE,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(TRUE,D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(TRUE,D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(FALSE,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(FALSE,A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(FALSE,A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(FALSE,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(FALSE,B1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(FALSE,B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(FALSE,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(FALSE,D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(FALSE,D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",A1:A3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",A1:A3,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",B1:B3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",B1:B3,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",D1:D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",D1:D3,D3)",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(\"x\",D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C3,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(C3,A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(C3,A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C3,B1:B3)",
+      "excel": 3
+    },
+    {
+      "formula": "RANK(C3,B1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(C3,B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(C3,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(C3,D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(C3,D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(D3,A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,A1:A3,\"0\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,B1:B3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,B1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,B1:B3,\"0\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(D3,D1:D3,\"0\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(E1,A1:A3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(E1,A1:A3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(E1,A1:A3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(E1,B1:B3)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "RANK(E1,B1:B3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(E1,B1:B3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "RANK(E1,D1:D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(E1,D1:D3,D3)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "RANK(E1,D1:D3,\"0\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,E1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,E1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,E1)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,E1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,E1)",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,E1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,E1)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,E1)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,\"\")",
+      "excel": "#VALUE!"
+    },
+    {
+      "formula": "PERCENTILE(D1:D3,\"2\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,\"2\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "QUARTILE(D1:D3,\"2\")",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTILE(E1:E3,\"2\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,\"2\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(E1:E3,\"2\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,\"2\")",
+      "excel": "#NUM!"
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,\"2\")",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,\"2\")",
+      "excel": 4
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,TRUE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,TRUE)",
+      "excel": 5
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,TRUE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,TRUE)",
+      "excel": 3.5
+    },
+    {
+      "formula": "PERCENTRANK(D1:D3,FALSE)",
+      "excel": "#DIV/0!"
+    },
+    {
+      "formula": "PERCENTRANK(E1:E3,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "PERCENTILE(A1:A3,FALSE)",
+      "excel": 3
+    },
+    {
+      "formula": "PERCENTRANK(A1:A3,FALSE)",
+      "excel": "#N/A"
+    },
+    {
+      "formula": "QUARTILE(A1:A3,FALSE)",
+      "excel": 3
+    }
+  ]
+}
