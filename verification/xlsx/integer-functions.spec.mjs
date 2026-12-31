@@ -1827,3 +1827,69 @@ test("XLSX-721~730 분산, 오차 함수, 피셔 변환과 표준 정규 밀도 
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-731~740 레거시 집계 함수 이름과 계산 결과 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("레거시 집계").press("Enter");
+  await expect(button("STDEV")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("STDEV.S");
+  await args.fill('A1:D4');
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("STDEV").press("ArrowRight");
+  await expect(button("STDEVP")).toBeFocused();
+  await button("STDEVP").press("ArrowLeft");
+  await expect(button("STDEV")).toBeFocused();
+  await args.fill('A1:A3,,B2');
+  await expect(insert).toBeDisabled();
+  await args.fill('A2:A4');
+  const expected='STDEV(A2:A4)';
+  await expect(pane).toContainText("="+expected);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-aggregate";
+  await pane.locator("code").filter({hasText:"="+expected}).scrollIntoViewIfNeeded();
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"="+expected});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 1.00");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [
+    ["D3","RANK","4,A2:A4"],["D4","PERCENTILE","A2:A4,25%"],
+    ["D5","MODE","A2:A4"],["D6","FORECAST","4,A2:A4,B2:B4"],["D7","VARP","A2:A4"]]) {
+    await open(address);
+    await button("레거시 집계").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").formula).toBe(expected);
+  expect(sheet.getCell("D2").result).toBe(1);
+  expect(sheet.getCell("D3").formula).toContain("RANK(");
+  expect(sheet.getCell("D3").result).toBe(2);
+  expect(sheet.getCell("D4").result).toBe(3.5);
+  expect(sheet.getCell("D5").result).toEqual({error:"#N/A"});
+  expect(sheet.getCell("D6").formula).toBe("FORECAST(4,A2:A4,B2:B4)");
+  expect(sheet.getCell("D6").result).toBe(6);
+  expect(sheet.getCell("D7").result).toBeCloseTo(2/3,10);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

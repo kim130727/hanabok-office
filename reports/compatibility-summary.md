@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1108건
-- **기능 구현률 (참고 지표)**: 63% (1890 / 3000)
+- **상세 계약(Contract) 작성 수**: 1118건
+- **기능 구현률 (참고 지표)**: 63.3% (1900 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1020 | 34.0% |
-| `native` | 720 | 24.0% |
+| `unknown` | 1010 | 33.7% |
+| `native` | 730 | 24.3% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1250 | 41.7% |
-| `proposed` | 1020 | 34.0% |
+| `roundtrip-tested` | 1260 | 42.0% |
+| `proposed` | 1010 | 33.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1150,3 +1150,13 @@
 | `XLSX-728` | FISHERINV | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-729` | PHI | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-730` | VARPA | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-731` | STDEV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-732` | STDEVP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-733` | VAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-734` | VARP | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-735` | RANK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-736` | PERCENTILE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-737` | PERCENTRANK | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-738` | QUARTILE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-739` | MODE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-740` | FORECAST | P2 | `native` | `roundtrip-tested` | No |

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1108,
-  "implementationRate": 63,
+  "contractCount": 1118,
+  "implementationRate": 63.3,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1890,
-    "roundtripTested": 1250,
+    "implemented": 1900,
+    "roundtripTested": 1260,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 720,
+    "native": 730,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1020,
+    "unknown": 1010,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1250,
+    "roundtrip-tested": 1260,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1020,
+    "proposed": 1010,
     "specified": 10
   },
   "contracts": [
@@ -8903,6 +8903,86 @@
     {
       "id": "XLSX-730",
       "title": "VARPA",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-731",
+      "title": "STDEV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-732",
+      "title": "STDEVP",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-733",
+      "title": "VAR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-734",
+      "title": "VARP",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-735",
+      "title": "RANK",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-736",
+      "title": "PERCENTILE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-737",
+      "title": "PERCENTRANK",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-738",
+      "title": "QUARTILE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-739",
+      "title": "MODE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-740",
+      "title": "FORECAST",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

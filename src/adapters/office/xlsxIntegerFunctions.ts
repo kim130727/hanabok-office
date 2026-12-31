@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const aggregateFunctions=[
+  {id:"xlsx.731",name:"STDEV",modern:"STDEV.S",description:"표본의 표준편차를 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:A4"},
+  {id:"xlsx.732",name:"STDEVP",modern:"STDEV.P",description:"모집단의 표준편차를 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:A4"},
+  {id:"xlsx.733",name:"VAR",modern:"VAR.S",description:"표본의 분산을 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:A4"},
+  {id:"xlsx.734",name:"VARP",modern:"VAR.P",description:"모집단의 분산을 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:A4"},
+  {id:"xlsx.735",name:"RANK",modern:"RANK.EQ",description:"같은 값에 가장 높은 순위를 부여합니다.",arity:"rankAvg",help:"값, 범위, [정렬 방향]",example:"3, A2:A4, 0"},
+  {id:"xlsx.736",name:"PERCENTILE",modern:"PERCENTILE.INC",description:"최솟값과 최댓값을 포함해 백분위수를 구합니다.",arity:"percentile",help:"범위, 비율",example:"A2:A4, 25%"},
+  {id:"xlsx.737",name:"PERCENTRANK",modern:"PERCENTRANK.INC",description:"최솟값과 최댓값을 포함해 상대 순위를 구합니다.",arity:"percentRank",help:"범위, 값, [자릿수]",example:"A2:A4, 3, 3"},
+  {id:"xlsx.738",name:"QUARTILE",modern:"QUARTILE.INC",description:"최솟값과 최댓값을 포함해 사분위수를 구합니다.",arity:"quartile",help:"범위, 사분위 번호",example:"A2:A4, 1"},
+  {id:"xlsx.739",name:"MODE",modern:"MODE.SNGL",description:"가장 자주 나오는 숫자 하나를 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:B4"},
+  {id:"xlsx.740",name:"FORECAST",modern:"FORECAST.LINEAR",description:"회귀 직선에서 새 x에 해당하는 y를 예측합니다.",arity:"regression",required:3,help:"새 x값, 관측 y 범위, 관측 x 범위",example:"4, A2:A4, B2:B4"},
+] as const;
+
 export const extendedFunctions=[
   {id:"xlsx.721",name:"DVAR",description:"조건에 맞는 숫자의 표본 분산을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, "금액", E1:E2'},
   {id:"xlsx.722",name:"DVARP",description:"조건에 맞는 숫자의 모집단 분산을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
@@ -419,7 +432,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -2014,9 +2027,28 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
     const edge="OR("+value+"="+low+","+value+"="+high+")";
     return guard("OR("+invalid+","+edge+")","IF("+invalid+",#NUM!,0)");
   }
+  // Excel checks scalar arguments before reading the observations. The
+  // legacy RANK rejects text as an order, even when it looks numeric.
+  if (name==="RANK") {
+    const order=args[2];
+    const rank=`IF(ISERROR(MIN(${k})),MIN(${k}),${direct})`;
+    const checked=order?`IF(ISERROR(${order}),${order},IF(ISTEXT(${order}),VALUE("x"),${rank}))`:rank;
+    return `IF(ISERROR(${n}+0),${n}+0,${checked})`;
+  }
+  if (name==="PERCENTILE"||name==="QUARTILE") {
+    const result=name==="QUARTILE"?
+      `IF(ISERROR(MIN(${n})),MIN(${n}),IF(${k}+0<0,#NUM!,${direct}))`:direct;
+    return `IF(ISERROR(${k}+0),${k}+0,${result})`;
+  }
+  // The reference build ignores text and logical literals in MODE.
+  // Keep all references live and in encounter order for tied modes.
+  if (name==="MODE") {
+    const data=args.filter(arg=>!arg.startsWith('"')&&arg!=="TRUE"&&arg!=="FALSE");
+    return data.length?"MODE("+data.join(",")+")":"MODE(NA())";
+  }
   // Excel coerces scalar arguments before inspecting the reference. A
   // singleton has rank 1 in both variants, while no numbers means #N/A.
-  if (name==="PERCENTRANK.INC"||name==="PERCENTRANK.EXC") {
+  if (name==="PERCENTRANK"||name==="PERCENTRANK.INC"||name==="PERCENTRANK.EXC") {
     const value=k+"+0",digits=(args[2]??"3")+"+0";
     const out="OR(COUNT("+n+")=0,"+value+"<MIN("+n+"),"+value+">MAX("+n+"))";
     const rank="IF("+out+",NA(),IF(COUNT("+n+")=1,1,"+direct+"))";
