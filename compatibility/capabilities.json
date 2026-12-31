@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1185,
+      "adapter": 1195,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 960
+      "unknown": 950
     },
     "byStatus": {
-      "roundtrip-tested": 1295,
+      "roundtrip-tested": 1305,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 960,
+      "proposed": 950,
       "specified": 10
     }
   },
@@ -7287,19 +7287,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaOptions.js",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "수식줄 직접 입력과 기존 함수 옵션. 동적 배열을 저장·재열기하고 역방향 조회, 와일드카드, INDEX 참조형은 편집 중 호환 수식으로 계산한 뒤 원식을 복원한다."
       },
       "featureCount": 10,
       "featureIds": [

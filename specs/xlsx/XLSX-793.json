@@ -1,0 +1,81 @@
+{
+  "id": "XLSX-793",
+  "title": "SORTBY 다중 배열",
+  "scope": "수식줄 직접 입력과 SORTBY 다중 배열의 계산 및 원식 저장",
+  "out_of_scope": [
+    "외부 통합 문서 참조",
+    "모든 중첩식과 Excel 버전 호환성 인증",
+    "직접 입력 직후의 동적 결과 범위 확장"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/sortby-function",
+      "clause": "SORTBY function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "formula": "=SORTBY(A1:B5,C1:C5,1,D1:D5,-1)"
+  },
+  "require": [
+    "편집 가능한 XLSX 문서와 셀"
+  ],
+  "behavior": [
+    "둘 이상의 정렬 기준을 순서대로 적용하고 각 기준의 오름차순과 내림차순을 구별한다.",
+    "동적 배열 표시 정보를 기록하고 재열기 후 결과 전체를 대조한다."
+  ],
+  "ensure": [
+    "원본 참조 셀 및 기존 표시 형식 유지",
+    "신규 리본 명령 없이 직접 입력"
+  ],
+  "failures": {
+    "invalid": "호환 처리 범위를 벗어나는 식은 원식 그대로 엔진에 전달한다.",
+    "calculation": "기준 Excel의 숫자, 문자열, 논리값과 오류 코드를 구별한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 편집 및 재열기와 Excel 수식 입력줄 및 결과 대조"
+  },
+  "tests": [
+    "XLSX-791~800"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxFormulaOptions.js",
+      "src/adapters/office/xlsxFormulaCaches.js",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/formula-options.test.mjs",
+      "verification/xlsx/formula-options.spec.mjs",
+      "verification/office-oracle/xlsx-option-cases.mjs",
+      "verification/office-oracle/write-xlsx-options.mjs",
+      "verification/office-oracle/capture-xlsx-options.ps1",
+      "verification/office-oracle/compare-xlsx-options.mjs",
+      "verification/office-oracle/xlsx-options-baseline.json"
+    ]
+  }
+}

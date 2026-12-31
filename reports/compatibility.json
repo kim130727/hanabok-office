@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1168,
-  "implementationRate": 64.5,
+  "contractCount": 1178,
+  "implementationRate": 64.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1935,
-    "roundtripTested": 1295,
+    "implemented": 1945,
+    "roundtripTested": 1305,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1185,
+    "adapter": 1195,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 960
+    "unknown": 950
   },
   "byStatus": {
-    "roundtrip-tested": 1295,
+    "roundtrip-tested": 1305,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 960,
+    "proposed": 950,
     "specified": 10
   },
   "contracts": [
@@ -9383,6 +9383,86 @@
     {
       "id": "XLSX-790",
       "title": "ISERROR",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-791",
+      "title": "UNIQUE exactly_once",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-792",
+      "title": "FILTER 빈 결과 인수",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-793",
+      "title": "SORTBY 다중 배열",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-794",
+      "title": "XLOOKUP 역방향 검색",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-795",
+      "title": "XMATCH 와일드카드",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-796",
+      "title": "MATCH 근사 일치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-797",
+      "title": "VLOOKUP 근사 일치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-798",
+      "title": "HLOOKUP 근사 일치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-799",
+      "title": "INDEX 참조형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-800",
+      "title": "OFFSET 음수 이동",
       "priority": "P2",
       "capability": "adapter",
       "status": "roundtrip-tested",

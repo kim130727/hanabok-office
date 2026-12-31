@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1168건
-- **기능 구현률 (참고 지표)**: 64.5% (1935 / 3000)
+- **상세 계약(Contract) 작성 수**: 1178건
+- **기능 구현률 (참고 지표)**: 64.8% (1945 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1185 | 39.5% |
-| `unknown` | 960 | 32.0% |
+| `adapter` | 1195 | 39.8% |
+| `unknown` | 950 | 31.7% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1295 | 43.2% |
-| `proposed` | 960 | 32.0% |
+| `roundtrip-tested` | 1305 | 43.5% |
+| `proposed` | 950 | 31.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1210,3 +1210,13 @@
 | `XLSX-788` | GETPIVOTDATA | P2 | `preserve-only` | `preserve-only` | No |
 | `XLSX-789` | FIELDVALUE | P2 | `preserve-only` | `preserve-only` | No |
 | `XLSX-790` | ISERROR | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-791` | UNIQUE exactly_once | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-792` | FILTER 빈 결과 인수 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-793` | SORTBY 다중 배열 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-794` | XLOOKUP 역방향 검색 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-795` | XMATCH 와일드카드 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-796` | MATCH 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-797` | VLOOKUP 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-798` | HLOOKUP 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-799` | INDEX 참조형 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-800` | OFFSET 음수 이동 | P2 | `adapter` | `roundtrip-tested` | No |

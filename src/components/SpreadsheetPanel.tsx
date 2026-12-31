@@ -1,5 +1,6 @@
 import {assertExternalPreserved,readExternalIndex,type ExternalIndex} from "../adapters/office/xlsxExternalFunctions.js";
-import {normalizeXlsxFormulaCaches} from "../adapters/office/xlsxFormulaCaches.js";
+import {optionCommit} from "../adapters/office/xlsxFormulaOptions.js";
+import {normalizeXlsxFormulaCaches,prepareXlsxForEditing} from "../adapters/office/xlsxFormulaCaches.js";
 import {XlsxFunctionGallery} from "./XlsxFunctionGallery";
 import {insertMath,readDestination,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 import { useEngineLifecycle } from "./useEngineLifecycle";
@@ -79,6 +80,7 @@ export default function SpreadsheetPanel({
   const selection=useRef<XlsxPluginSelection>(null);
   const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
     id:"hanabok-formulas",
+    beforeCellCommit:(_,cell)=>cell.kind==="formula"?optionCommit(cell.input):{action:"accept"},
     createState:()=>({}),
     initialize:({snapshot})=>{selection.current=snapshot.selection;},
     onEvent:({snapshot})=>{selection.current=snapshot.selection;},
@@ -226,7 +228,7 @@ export default function SpreadsheetPanel({
         if (!controller.signal.aborted) {
           setExternal(readExternalIndex(bytes));
           rememberOriginal(buffer, etag);
-          setFileBytes(bytes);
+          setFileBytes(prepareXlsxForEditing(bytes));
           setMessage("편집기를 초기화하는 중...");
         }
       } catch (err) {

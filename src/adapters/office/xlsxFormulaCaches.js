@@ -1,3 +1,4 @@
+import {arrayMetadata,worksheetOptions} from "./xlsxFormulaOptions.js";
 import {strToU8,zipSync} from "fflate";
 import {readZipEntries} from "./ooxmlPackage.js";
 
@@ -18,22 +19,33 @@ function restoreErrorTests(xml) {
     });
 }
 
-// WASM writes very large or tiny results as hundreds of decimal digits. Excel may
-// reject the sheet before recalculating it. Only shorten numeric formula caches.
+// Load lookup fallbacks into the editor only. The source bytes stay intact.
+export function prepareXlsxForEditing(bytes) {
+  return mapWorksheets(bytes,true);
+}
+
 export function normalizeXlsxFormulaCaches(bytes) {
+  return mapWorksheets(bytes,false);
+}
+
+function mapWorksheets(bytes,editing) {
   const zip=readZipEntries(bytes);
   const changed=new Map();
+  let spill;
+  const canSpill=legacy=>(!legacy||zip.entries.has("xl/metadata.xml"))&&(spill??=arrayMetadata(zip,changed));
   const decoder=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true});
   for (const name of zip.entries.keys()) {
     if (!/^xl\/worksheets\/[^/]+\.xml$/.test(name)) continue;
     const data=zip.readEntryBytes(name);
     if (!data || data[0]===0xff || data[0]===0xfe) continue;
     const original=decoder.decode(data);
-    const xml=restoreErrorTests(original);
-    if (!/<v>-?(?:0\.)?\d{250}/.test(xml)) {
+    const options=worksheetOptions(original,editing,canSpill);
+    const xml=editing?options:restoreErrorTests(options);
+    if (editing||!/<v>-?(?:0\.)?\d{250}/.test(xml)) {
       if (xml!==original) changed.set(name,strToU8(xml));
       continue;
     }
+    // Shorten extremely long numeric caches that Excel cannot parse.
     const fixed=xml.replace(/(<c\b([^>]*)>\s*<f\b[^>]*>[^<]*<\/f>\s*<v>)(-?(?:0\.)?\d{250,})(?=<\/v>)/g,
       (match,prefix,attrs,value)=>{
         const type=/\st\s*=\s*["']([^"']*)["']/.exec(attrs)?.[1];
@@ -45,6 +57,7 @@ export function normalizeXlsxFormulaCaches(bytes) {
   }
   if (!changed.size) return bytes;
   const parts=Object.create(null);
-  for (const name of zip.entries.keys()) parts[name]=changed.get(name)??zip.readEntryBytes(name);
+  for (const name of zip.entries.keys()) if (!changed.has(name)) parts[name]=zip.readEntryBytes(name);
+  for (const [name,bytes] of changed) parts[name]=bytes;
   return zipSync(parts,{level:6});
 }
