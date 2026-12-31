@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1195,
+      "adapter": 1205,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 950
+      "unknown": 940
     },
     "byStatus": {
-      "roundtrip-tested": 1305,
+      "roundtrip-tested": 1315,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 950,
+      "proposed": 940,
       "specified": 10
     }
   },
@@ -7332,19 +7332,24 @@
       ],
       "ooxmlHints": "c,v,sharedStrings",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCellInput.js",
+          "src/components/XlsxInputSettings.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "셀과 수식줄에 직접 입력한 선행 0 및 긴 정수를 텍스트로 보호한다. 파일 환경의 구분자, 정밀도 경고, 지수 표기, 논리값, 빈 문자열과 작은따옴표를 저장 및 재열기로 검증한다."
       },
       "featureCount": 10,
       "featureIds": [

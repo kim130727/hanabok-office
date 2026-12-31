@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 셀 타입 세부
+
+- **완료** — [XLSX-801~810 셀 입력과 숫자 구분자](../docs/하나복오피스_XLSX_셀_입력과_숫자_구분자.md)를 구현했다. 선행 0과 긴 정수는 텍스트로 보존하고 16자리 이상 정수 입력 시 정밀도 안내를 표시한다. 파일 → 환경에서 소수 및 천 단위 구분자를 설정할 수 있다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 최초 저장본과 재저장본 각각 38개의 셀 타입, 값과 수식을 대조했다. 과학 표기, 논리와 텍스트, 수식처럼 보이는 문자열, 빈 문자열과 빈 셀, 작은따옴표 입력을 구별했다.
+- **검증** — 신규 테스트 4건, 전체 테스트 577건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 기능 계약 1,188건, UI 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,955/3,000개(65.2%)다.
+- **화면** — 웹과 데스크톱 빌드에서 셀 선택, 직접 입력, 키보드 이동과 취소, 동일 구분자 차단, 360px 폭 및 저장·재열기를 확인했다. 이전 XLSX-791~800 수식줄 테스트도 양쪽에서 통과했다. [웹 경고](../verification/ribbon-snapshots/demo/xlsx-precision.png) · [웹 설정](../verification/ribbon-snapshots/demo/xlsx-separators.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-separators-narrow.png) · [데스크톱 경고](../verification/ribbon-snapshots/desktop/xlsx-precision.png) · [데스크톱 설정](../verification/ribbon-snapshots/desktop/xlsx-separators.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-separators-narrow.png)
+- **제한과 미확인** — 숫자 구분자는 문서를 열어 둔 동안의 신규 입력에 적용한다. 기존 표시 형식과 운영체제 설정은 유지한다. 이미 손실된 자릿수는 복원하지 못한다. Windows 설치판과 다른 Excel 빌드는 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-811~820 날짜 일련번호.
+
 ## 2026-12-31 · postech 기존 함수 옵션 호환
 
 - **완료** — [XLSX-791~800 기존 함수 옵션](../docs/하나복오피스_XLSX_기존_함수_옵션_호환.md)을 기존 수식줄에 연결했다. UNIQUE·FILTER·SORTBY 동적 배열 정보를 저장한다. 역방향 XLOOKUP, 와일드카드 XMATCH, 내림차순 MATCH의 중복값, 다중 영역 INDEX를 보정했다. VLOOKUP·HLOOKUP의 근사 일치와 OFFSET 음수 이동도 확인했다.

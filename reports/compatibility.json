@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1178,
-  "implementationRate": 64.8,
+  "contractCount": 1188,
+  "implementationRate": 65.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1945,
-    "roundtripTested": 1305,
+    "implemented": 1955,
+    "roundtripTested": 1315,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1195,
+    "adapter": 1205,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 950
+    "unknown": 940
   },
   "byStatus": {
-    "roundtrip-tested": 1305,
+    "roundtrip-tested": 1315,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 950,
+    "proposed": 940,
     "specified": 10
   },
   "contracts": [
@@ -9464,6 +9464,86 @@
       "id": "XLSX-800",
       "title": "OFFSET 음수 이동",
       "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-801",
+      "title": "선행 0 문자열 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-802",
+      "title": "긴 숫자 텍스트 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-803",
+      "title": "과학 표기 자동 인식",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-804",
+      "title": "큰 정수 정밀도 경고",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-805",
+      "title": "소수 구분자 로캘",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-806",
+      "title": "천 단위 구분자 로캘",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-807",
+      "title": "TRUE 텍스트와 논리 구분",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-808",
+      "title": "수식처럼 보이는 텍스트",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-809",
+      "title": "빈 문자열과 진짜 빈 셀",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-810",
+      "title": "입력값 맨 앞 작은따옴표",
+      "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false

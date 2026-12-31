@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1178건
-- **기능 구현률 (참고 지표)**: 64.8% (1945 / 3000)
+- **상세 계약(Contract) 작성 수**: 1188건
+- **기능 구현률 (참고 지표)**: 65.2% (1955 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1195 | 39.8% |
-| `unknown` | 950 | 31.7% |
+| `adapter` | 1205 | 40.2% |
+| `unknown` | 940 | 31.3% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1305 | 43.5% |
-| `proposed` | 950 | 31.7% |
+| `roundtrip-tested` | 1315 | 43.8% |
+| `proposed` | 940 | 31.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1220,3 +1220,13 @@
 | `XLSX-798` | HLOOKUP 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-799` | INDEX 참조형 | P2 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-800` | OFFSET 음수 이동 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-801` | 선행 0 문자열 고정 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-802` | 긴 숫자 텍스트 고정 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-803` | 과학 표기 자동 인식 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-804` | 큰 정수 정밀도 경고 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-805` | 소수 구분자 로캘 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-806` | 천 단위 구분자 로캘 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-807` | TRUE 텍스트와 논리 구분 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-808` | 수식처럼 보이는 텍스트 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-809` | 빈 문자열과 진짜 빈 셀 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-810` | 입력값 맨 앞 작은따옴표 | P0 | `adapter` | `roundtrip-tested` | No |

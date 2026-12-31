@@ -1,3 +1,5 @@
+import {defaultSeparators,parseCellInput} from "../adapters/office/xlsxCellInput.js";
+import {XlsxInputSettings} from "./XlsxInputSettings";
 import {assertExternalPreserved,readExternalIndex,type ExternalIndex} from "../adapters/office/xlsxExternalFunctions.js";
 import {optionCommit} from "../adapters/office/xlsxFormulaOptions.js";
 import {normalizeXlsxFormulaCaches,prepareXlsxForEditing} from "../adapters/office/xlsxFormulaCaches.js";
@@ -78,9 +80,18 @@ export default function SpreadsheetPanel({
   const [sheetNonce, setSheetNonce] = useState(0);
   const [loading, setLoading] = useState(true);
   const selection=useRef<XlsxPluginSelection>(null);
+  const separators = useRef(defaultSeparators);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [precisionWarning, setPrecisionWarning] = useState(false);
+  useEffect(() => {
+    separators.current = defaultSeparators;
+    setSettingsOpen(false);
+    setPrecisionWarning(false);
+  }, [doc.id]);
   const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
     id:"hanabok-formulas",
-    beforeCellCommit:(_,cell)=>cell.kind==="formula"?optionCommit(cell.input):{action:"accept"},
+    beforeCellCommit:(_,cell) => cell.kind === "formula"
+      ? optionCommit(cell.input) : parseCellInput(cell.input, separators.current),
     createState:()=>({}),
     initialize:({snapshot})=>{selection.current=snapshot.selection;},
     onEvent:({snapshot})=>{selection.current=snapshot.selection;},
@@ -266,7 +277,15 @@ export default function SpreadsheetPanel({
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
         }}/>}
+      {settingsOpen && canEdit && <XlsxInputSettings current={separators.current}
+        close={() => setSettingsOpen(false)}
+        apply={next => {
+          separators.current = next;
+          setSettingsOpen(false);
+          setPrecisionWarning(false);
+        }}/>}
       <OfficeRibbon
+        onInputSettings={() => setSettingsOpen(true)}
         onMathFunctions={async()=>{
           const api=editorApiRef.current;
           if (!canEdit||!api||saving||transforming) return;
@@ -871,6 +890,10 @@ export default function SpreadsheetPanel({
         }
       />
 
+      {precisionWarning && canEdit && <div role="status" className="flex items-center justify-between gap-2 bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
+        16자리 이상 정수는 정밀도 손실을 막기 위해 텍스트로 저장합니다.
+        <button type="button" className="shrink-0 font-semibold underline" onClick={() => setPrecisionWarning(false)}>닫기</button>
+      </div>}
       {external.names.size>0&&<p role="note" className="break-words bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
         외부 데이터 함수는 실행하지 않습니다. 저장된 결과가 최신 값과 다를 수 있습니다. 수식과 결과가 변경되면 저장할 수 없습니다. · {[...external.names].join(", ")}
       </p>}
@@ -880,7 +903,13 @@ export default function SpreadsheetPanel({
           {message}
         </div>
       ) : (
-        <div className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
+        <div onInputCapture={event => {
+          const field = event.target;
+          if (field instanceof HTMLElement && field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
+            const value = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : field.textContent || "";
+            setPrecisionWarning(!!parseCellInput(value, separators.current).precision);
+          }
+        }} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
             plugins={selectionPlugins}
             toolbar={<EditorToolbar.FormulaBar />}
