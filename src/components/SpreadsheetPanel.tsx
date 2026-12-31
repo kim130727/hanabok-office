@@ -1,3 +1,4 @@
+import {assertExternalPreserved,readExternalIndex,type ExternalIndex} from "../adapters/office/xlsxExternalFunctions.js";
 import {normalizeXlsxFormulaCaches} from "../adapters/office/xlsxFormulaCaches.js";
 import {XlsxFunctionGallery} from "./XlsxFunctionGallery";
 import {insertMath,readDestination,type Destination} from "../adapters/office/xlsxIntegerFunctions";
@@ -72,6 +73,7 @@ export default function SpreadsheetPanel({
   const [commands, setCommands] = useState<ChurchOfficeCommandAdapter | null>(null);
 
   const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
+  const [external,setExternal]=useState<ExternalIndex>({names:new Set(),records:[]});
   const [sheetNonce, setSheetNonce] = useState(0);
   const [loading, setLoading] = useState(true);
   const selection=useRef<XlsxPluginSelection>(null);
@@ -109,7 +111,7 @@ export default function SpreadsheetPanel({
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
-    prepareEdit: normalizeXlsxFormulaCaches,
+    prepareEdit: bytes=>assertExternalPreserved(external,normalizeXlsxFormulaCaches(bytes)),
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),
@@ -127,6 +129,7 @@ export default function SpreadsheetPanel({
       try {
         const currentBytes = await api.save();
         const nextBytes = await transformXlsxWorkbook(currentBytes, action);
+        assertExternalPreserved(external,nextBytes);
         setCommands(null);
         editorApiRef.current = null;
         setFileBytes(nextBytes);
@@ -139,7 +142,7 @@ export default function SpreadsheetPanel({
         setTransforming(false);
       }
     },
-    [canEdit, markDirty, reportError, setMessage, transforming],
+    [canEdit, external, markDirty, reportError, setMessage, transforming],
   );
 
   const handleExportCsv = useCallback(async () => {
@@ -173,6 +176,7 @@ export default function SpreadsheetPanel({
         const [currentBytes, csvText] = await Promise.all([api.save(), file.text()]);
         const sheetName = file.name.replace(/\.csv$/i, "") || "CSV";
         const nextBytes = await importCsvIntoXlsx(currentBytes, csvText, sheetName);
+        assertExternalPreserved(external,nextBytes);
         setCommands(null);
         editorApiRef.current = null;
         setFileBytes(nextBytes);
@@ -185,7 +189,7 @@ export default function SpreadsheetPanel({
         setTransforming(false);
       }
     },
-    [canEdit, markDirty, reportError, setMessage, transforming],
+    [canEdit, external, markDirty, reportError, setMessage, transforming],
   );
 
   useEffect(() => {
@@ -195,6 +199,7 @@ export default function SpreadsheetPanel({
     const loadXlsx = async () => {
       setFailed(false);
       setFileBytes(null);
+      setExternal({names:new Set(),records:[]});
       setCommands(null);
       editorApiRef.current = null;
       setLoading(true);
@@ -219,6 +224,7 @@ export default function SpreadsheetPanel({
         }
 
         if (!controller.signal.aborted) {
+          setExternal(readExternalIndex(bytes));
           rememberOriginal(buffer, etag);
           setFileBytes(bytes);
           setMessage("편집기를 초기화하는 중...");
@@ -862,6 +868,9 @@ export default function SpreadsheetPanel({
         }
       />
 
+      {external.names.size>0&&<p role="note" className="break-words bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
+        외부 데이터 함수는 실행하지 않습니다. 저장된 결과가 최신 값과 다를 수 있습니다. 수식과 결과가 변경되면 저장할 수 없습니다. · {[...external.names].join(", ")}
+      </p>}
       {loading || !fileBytes ? (
         <div className="flex-1 min-h-0 p-12 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}

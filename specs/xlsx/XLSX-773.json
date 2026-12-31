@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-773",
+  "title": "CUBESET",
+  "scope": "CUBESET 수식 원문 및 저장값 보존, 미지원 실행 거부",
+  "out_of_scope": [
+    "새 수식의 실행과 결과 계산",
+    "외부 연결 또는 실시간 데이터 갱신",
+    "전체 Excel 호환성 인증"
+  ],
+  "priority": "P2",
+  "status": "preserve-only",
+  "capability": "preserve-only",
+  "axes": {
+    "read": true,
+    "edit": false,
+    "write": true,
+    "render": false,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/cubeset-function",
+      "clause": "CUBESET function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "cellRef": "A3",
+    "args": "연결, 집합 식, [표시 이름], [정렬 순서], [정렬 기준]"
+  },
+  "require": [
+    "유효한 XLSX OOXML 패키지"
+  ],
+  "behavior": [
+    "기존 CUBESET 호출을 식별하고 저장값이 최신이 아닐 수 있음을 안내한다.",
+    "함수 모음에서 연결 제공자 미지원을 안내하고 삽입을 거부한다.",
+    "WASM 편집본을 Excel에서 열어 외부 함수가 실행되지 않는 IF 분기의 수식 입력줄을 대조한다."
+  ],
+  "ensure": [
+    "다른 셀 편집 후 기존 수식과 캐시 보존",
+    "외부 데이터 요청 없음"
+  ],
+  "failures": {
+    "unsupported": "삽입 및 실행 거부",
+    "loss": "수식이나 저장값이 바뀌면 편집본 출력과 저장 차단"
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "preserve-only"
+  },
+  "tests": [
+    "XLSX-771~780"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729 (IF(FALSE) 분기에서 수식 보존만 확인)",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxExternalFunctions.js",
+      "src/adapters/office/officeSaveGuard.js",
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/external-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-external-cases.mjs",
+      "verification/office-oracle/write-xlsx-external.mjs",
+      "verification/office-oracle/capture-xlsx-external.ps1"
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1148,
+  "contractCount": 1158,
   "implementationRate": 64.3,
   "verificationRate": 0,
   "counts": {
@@ -14,7 +14,7 @@
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
-    "preserveOnly": 50
+    "preserveOnly": 60
   },
   "byProduct": {
     "DOCX": 700,
@@ -32,15 +32,15 @@
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 980,
-    "preserve-only": 30
+    "preserve-only": 40,
+    "unknown": 970
   },
   "byStatus": {
     "roundtrip-tested": 1290,
-    "preserve-only": 50,
+    "preserve-only": 60,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 980,
+    "proposed": 970,
     "specified": 10
   },
   "contracts": [
@@ -9226,6 +9226,86 @@
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-771",
+      "title": "CUBEMEMBER",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-772",
+      "title": "CUBEVALUE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-773",
+      "title": "CUBESET",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-774",
+      "title": "CUBESETCOUNT",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-775",
+      "title": "CUBERANKEDMEMBER",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-776",
+      "title": "CUBEMEMBERPROPERTY",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-777",
+      "title": "CUBEKPIMEMBER",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-778",
+      "title": "RTD",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-779",
+      "title": "WEBSERVICE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-780",
+      "title": "FILTERXML",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
       "verified": false
     }
   ]

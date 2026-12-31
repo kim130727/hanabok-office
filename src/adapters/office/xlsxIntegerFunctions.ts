@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const externalFunctions=[
+  {id:"xlsx.771",name:"CUBEMEMBER",description:"큐브의 구성원이나 튜플을 조회합니다.",arity:"external",help:"연결, 구성원 식, [표시 이름]",example:""},
+  {id:"xlsx.772",name:"CUBEVALUE",description:"큐브에서 지정한 항목의 집계값을 조회합니다.",arity:"external",help:"연결, [구성원 식], …",example:""},
+  {id:"xlsx.773",name:"CUBESET",description:"큐브의 항목으로 집합을 정의합니다.",arity:"external",help:"연결, 집합 식, [표시 이름], [정렬 순서], [정렬 기준]",example:""},
+  {id:"xlsx.774",name:"CUBESETCOUNT",description:"큐브 집합의 항목 수를 구합니다.",arity:"external",help:"집합",example:""},
+  {id:"xlsx.775",name:"CUBERANKEDMEMBER",description:"집합에서 지정한 순위의 항목을 조회합니다.",arity:"external",help:"연결, 집합 식, 순위, [표시 이름]",example:""},
+  {id:"xlsx.776",name:"CUBEMEMBERPROPERTY",description:"큐브 구성원의 속성을 조회합니다.",arity:"external",help:"연결, 구성원 식, 속성",example:""},
+  {id:"xlsx.777",name:"CUBEKPIMEMBER",description:"큐브의 핵심 성과 지표(KPI) 속성을 조회합니다.",arity:"external",help:"연결, KPI 이름, KPI 속성, [표시 이름]",example:""},
+  {id:"xlsx.778",name:"RTD",description:"등록된 실시간 데이터 서버의 값을 가져옵니다.",arity:"external",help:"프로그램 ID, 서버, 항목 1, [항목 2], …",example:""},
+  {id:"xlsx.779",name:"WEBSERVICE",description:"웹 서비스에서 응답을 가져옵니다.",arity:"external",help:"URL",example:""},
+  {id:"xlsx.780",name:"FILTERXML",description:"XML에서 XPath에 해당하는 값을 찾습니다.",arity:"external",help:"XML, XPath",example:""},
+] as const;
+
 export const historicalFunctions=[
   {id:"xlsx.761",name:"NORMINV",modern:"NORM.INV",hint:"확률은 0 초과 1 미만입니다. 표준편차는 양수입니다.",description:"누적확률에 해당하는 정규분포의 값을 구합니다.",arity:"distribution",required:3,help:"확률, 평균, 표준편차",example:"50%, 10, 2"},
   {id:"xlsx.762",name:"NORMSDIST",modern:"NORM.S.DIST",hint:"누적확률만 계산합니다. 표준화 값 0의 결과는 0.5입니다.",description:"표준정규분포의 왼쪽 누적확률을 구합니다.",arity:"distribution",required:1,help:"표준화 값",example:"0"},
@@ -471,7 +484,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...historicalFunctions,...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...externalFunctions,...historicalFunctions,...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -482,6 +495,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  external:"외부 데이터 함수",
   erf:"하한과 선택 사항인 상한",
   database:"데이터베이스 집계 인수",
   bessel:"베셀 함수 인수",
@@ -1474,6 +1488,11 @@ function databaseGet(native:string,db:string,field:string,criteria:string,range:
 // Restrict the gallery to local references and scalar literals. The native formula
 // bar remains available for expressions, named ranges and cross-sheet references.
 export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonetics,sourceText?:string,context?:ReferenceContext,preview?:CellKinds|number) {
+  if (entry.arity==="external") {
+    const reason=entry.name==="FILTERXML"?"XPath 계산을 지원하지 않아":
+      entry.name==="WEBSERVICE"?"웹 요청을 허용하지 않아":"지원하는 연결 제공자가 없어";
+    throw Error(entry.name+" · "+reason+" 이 함수를 삽입하거나 실행할 수 없습니다.");
+  }
   const dest=point(address);
   const arity=entry.arity;
   if (!functions.includes(entry)||raw.length>8190) throw Error("함수와 입력 길이를 확인하세요.");

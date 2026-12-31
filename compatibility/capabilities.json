@@ -28,15 +28,15 @@
       "adapter": 1180,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 980,
-      "preserve-only": 30
+      "preserve-only": 40,
+      "unknown": 970
     },
     "byStatus": {
       "roundtrip-tested": 1290,
-      "preserve-only": 50,
+      "preserve-only": 60,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 980,
+      "proposed": 970,
       "specified": 10
     }
   },
@@ -7132,19 +7132,25 @@
       ],
       "ooxmlHints": "f; X3 및 외부 데이터 보안 계약",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "preserve-only",
+      "status": "preserve-only",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxExternalFunctions.js",
+          "src/adapters/office/officeSaveGuard.js",
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "외부 연결 제공자와 XPath 평가를 지원하지 않는다. 삽입과 실행을 거부하고 기존 수식 원문 및 셀 캐시 변경 시 저장을 차단한다."
       },
       "featureCount": 10,
       "featureIds": [

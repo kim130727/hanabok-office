@@ -3,9 +3,9 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1148건
+- **상세 계약(Contract) 작성 수**: 1158건
 - **기능 구현률 (참고 지표)**: 64.3% (1930 / 3000)
-- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
+- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 60)
 
 ## 1. 제품별 · 우선순위별 규모
 
@@ -21,10 +21,10 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 980 | 32.7% |
+| `unknown` | 970 | 32.3% |
 | `native` | 760 | 25.3% |
+| `preserve-only` | 40 | 1.3% |
 | `unsupported` | 30 | 1.0% |
-| `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
 
 ## 3. 완료 단계(Status) 분포
@@ -32,9 +32,9 @@
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
 | `roundtrip-tested` | 1290 | 43.0% |
-| `proposed` | 980 | 32.7% |
+| `proposed` | 970 | 32.3% |
 | `unit-tested` | 640 | 21.3% |
-| `preserve-only` | 50 | 1.7% |
+| `preserve-only` | 60 | 2.0% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
 
@@ -1190,3 +1190,13 @@
 | `XLSX-768` | WEIBULL | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-769` | ZTEST | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-770` | CEILING | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-771` | CUBEMEMBER | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-772` | CUBEVALUE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-773` | CUBESET | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-774` | CUBESETCOUNT | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-775` | CUBERANKEDMEMBER | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-776` | CUBEMEMBERPROPERTY | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-777` | CUBEKPIMEMBER | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-778` | RTD | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-779` | WEBSERVICE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-780` | FILTERXML | P2 | `preserve-only` | `preserve-only` | No |
