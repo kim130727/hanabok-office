@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1118,
-  "implementationRate": 63.3,
+  "contractCount": 1128,
+  "implementationRate": 63.7,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1900,
-    "roundtripTested": 1260,
+    "implemented": 1910,
+    "roundtripTested": 1270,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 730,
+    "native": 740,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1010,
+    "unknown": 1000,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1260,
+    "roundtrip-tested": 1270,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1010,
+    "proposed": 1000,
     "specified": 10
   },
   "contracts": [
@@ -8983,6 +8983,86 @@
     {
       "id": "XLSX-740",
       "title": "FORECAST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-741",
+      "title": "BETADIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-742",
+      "title": "BETAINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-743",
+      "title": "BINOMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-744",
+      "title": "CHIDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-745",
+      "title": "CHIINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-746",
+      "title": "CHITEST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-747",
+      "title": "CONFIDENCE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-748",
+      "title": "COVAR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-749",
+      "title": "CRITBINOM",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-750",
+      "title": "EXPONDIST",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

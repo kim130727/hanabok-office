@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const classicFunctions=[
+  {id:"xlsx.741",name:"BETADIST",modern:"BETA.DIST",hint:"누적확률만 계산합니다. 기본 구간은 0~1이며 상한만 지정할 때는 하한을 비우세요.",description:"지정한 구간에서 베타분포의 누적확률을 구합니다.",arity:"distribution",required:3,help:"값, α, β, [하한], [상한]",example:"0.5, 2, 3"},
+  {id:"xlsx.742",name:"BETAINV",modern:"BETA.INV",hint:"확률은 0보다 크고 1보다 작아야 합니다. 기본 구간은 0~1입니다.",description:"베타분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, α, β, [하한], [상한]",example:"50%, 2, 3"},
+  {id:"xlsx.743",name:"BINOMDIST",modern:"BINOM.DIST",hint:"TRUE는 누적확률, FALSE는 정확히 해당 횟수만큼 성공할 확률입니다.",description:"성공 횟수의 이항확률 또는 누적확률을 구합니다.",arity:"discrete",required:4,help:"성공 횟수, 시행 횟수, 성공 확률, 누적",example:"2, 5, 50%, FALSE"},
+  {id:"xlsx.744",name:"CHIDIST",modern:"CHISQ.DIST.RT",hint:"값은 0 이상이며 자유도의 소수 부분은 버립니다.",description:"카이제곱분포의 오른쪽 꼬리 확률을 구합니다.",arity:"distribution",required:2,help:"값, 자유도",example:"2, 2"},
+  {id:"xlsx.745",name:"CHIINV",modern:"CHISQ.INV.RT",hint:"오른쪽 꼬리 확률은 0 초과 1 이하입니다. 예를 들어 5%를 입력하세요.",description:"오른쪽 꼬리 확률에 해당하는 카이제곱 값을 구합니다.",arity:"distribution",required:2,help:"오른쪽 꼬리 확률, 자유도",example:"5%, 2"},
+  {id:"xlsx.746",name:"CHITEST",modern:"CHISQ.TEST",hint:"같은 크기의 관측도수와 기대도수 범위를 차례로 입력하세요.",description:"관측도수와 기대도수로 카이제곱 검정의 p값을 구합니다.",arity:"chiTest",required:2,help:"관측도수 범위, 기대도수 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.747",name:"CONFIDENCE",modern:"CONFIDENCE.NORM",hint:"95% 신뢰구간에는 유의수준 5%를 입력하세요.",description:"정규분포를 이용해 평균의 신뢰구간 반폭을 구합니다.",arity:"inference",required:3,ranges:0,help:"유의수준, 모집단 표준편차, 표본 크기",example:"5%, 2, 25"},
+  {id:"xlsx.748",name:"COVAR",modern:"COVARIANCE.P",hint:"서로 대응하는 숫자 쌍을 포함한 두 범위를 입력하세요.",description:"두 변수의 모집단 공분산을 구합니다.",arity:"regression",required:2,help:"첫째 범위, 둘째 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.749",name:"CRITBINOM",modern:"BINOM.INV",hint:"두 확률은 0 초과 1 미만입니다. 누적확률과 기준이 정확히 같으면 Excel과 한 번 차이 날 수 있습니다.",description:"이항 누적확률이 기준 이상인 가장 작은 성공 횟수를 구합니다.",arity:"discrete",required:3,help:"시행 횟수, 성공 확률, 기준 확률",example:"10, 25%, 95%"},
+  {id:"xlsx.750",name:"EXPONDIST",modern:"EXPON.DIST",hint:"발생률은 양수입니다. TRUE는 누적확률, FALSE는 확률밀도입니다.",description:"지수분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:3,help:"값, 발생률 λ, 누적",example:"1, 2, TRUE"},
+] as const;
+
 export const aggregateFunctions=[
   {id:"xlsx.731",name:"STDEV",modern:"STDEV.S",description:"표본의 표준편차를 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:A4"},
   {id:"xlsx.732",name:"STDEVP",modern:"STDEV.P",description:"모집단의 표준편차를 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:"A2:A4"},
@@ -432,7 +445,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -1470,7 +1483,8 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     return scalarPlan("RAND()",address);
   }
   const businessDays=arity==="workday"||arity==="networkDays";
-  const beta=arity==="distribution"&&entry.name.startsWith("BETA.");
+  const modern="modern" in entry?entry.modern:entry.name;
+  const beta=arity==="distribution"&&modern.startsWith("BETA.");
   const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
   const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"||entry.arity==="complex"||entry.arity==="bessel"?[entry.required,entry.max]:
     entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
@@ -1504,12 +1518,12 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     if (/^"(?:[^"\p{Cc}\p{Cs}\uFFFE\uFFFF]|""){0,255}"$/u.test(part)) return part;
     const token=part.toUpperCase();
     if (arity!=="reference"&&!rangeArg&&i!==dataIndex&&/^(TRUE|FALSE)$/.test(token)) return token;
-    const ratio=entry.name==="CONFIDENCE.T"&&i===0||
-      arity==="inference"&&i===0&&(entry.name.includes(".INV")||entry.name==="CONFIDENCE.NORM")||
+    const ratio=entry.name==="BETADIST"&&i===0||modern==="CONFIDENCE.T"&&i===0||
+      arity==="inference"&&i===0&&(modern.includes(".INV")||modern==="CONFIDENCE.NORM")||
       (arity==="trimMean"||arity==="percentile")&&i===1||
-      (arity==="distribution"&&entry.name.endsWith(".INV")||entry.name==="CHISQ.INV.RT"||entry.name==="F.INV")&&i===0||
-      (entry.name==="BINOM.DIST"||entry.name==="NEGBINOM.DIST")&&i===2||
-      entry.name==="BINOM.DIST.RANGE"&&i===1||entry.name==="BINOM.INV"&&i>0;
+      (arity==="distribution"&&modern.endsWith(".INV")||modern==="CHISQ.INV.RT"||modern==="F.INV")&&i===0||
+      (modern==="BINOM.DIST"||modern==="NEGBINOM.DIST")&&i===2||
+      modern==="BINOM.DIST.RANGE"&&i===1||modern==="BINOM.INV"&&i>0;
     const numeric=ratio&&token.endsWith("%")?token.slice(0,-1):token;
     if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?$/.test(numeric)) {
       if (!Number.isFinite(Number(numeric))||numeric.split("E")[0].replace(/\D/g,"").replace(/^0+/,"").length>15)
@@ -1996,11 +2010,22 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   }
   if (name==="PROB") return probabilityFormula(args,direct);
   if (name==="HYPGEOM.DIST") return hypergeometricFormula(args,direct);
-  if (name==="BINOM.DIST"||name==="BINOM.INV"||name==="NEGBINOM.DIST") {
+  if (name==="BINOM.DIST"||name==="BINOMDIST"||name==="BINOM.INV"||name==="CRITBINOM"||name==="NEGBINOM.DIST") {
     const p=args[2]+"+0";
-    const edge=name==="BINOM.DIST"?"AND("+n+"+0<1,"+k+"+0>=1,"+p+"=1,NOT("+args[3]+"))":
-      name==="BINOM.INV"?"OR("+k+"+0=0,"+k+"+0=1,"+p+"=0)":"OR("+p+"=0,"+p+"=1)";
+    const edge=name==="BINOM.DIST"||name==="BINOMDIST"?"AND("+n+"+0<1,"+k+"+0>=1,"+p+"=1,NOT("+args[3]+"))":
+      name==="BINOM.INV"||name==="CRITBINOM"?"OR("+k+"+0=0,"+k+"+0=1,"+p+"=0)":"OR("+p+"=0,"+p+"=1)";
     return "IF(IFERROR("+edge+",FALSE),IF(ISNUMBER("+direct+"),#NUM!,"+direct+"),"+direct+")";
+  }
+  // Excel evaluates single-cell arguments left to right, before checking
+  // array sizes. A blank scalar differs from an empty multi-cell range.
+  if (name==="CHITEST"||name==="COVAR") {
+    let checked=name==="CHITEST"?chiTestFormula(n,k,direct):direct;
+    for (const ref of [k,n]) {
+      const range=matrixRange(ref);
+      if (range.rows===1&&range.cols===1)
+        checked=`IF(ISERROR(${ref}),${ref},IF(ISBLANK(${ref}),#VALUE!,${checked}))`;
+    }
+    return checked;
   }
   if (name==="CHISQ.TEST") return chiTestFormula(n,k,direct);
   if (name==="GAMMA.DIST"&&args[3]!=="TRUE") {
@@ -2010,8 +2035,8 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   // Excel 16.0.20729 checks the unscaled x for beta density errors,
   // then returns zero at the actual interval endpoints. Keep references
   // live and defer invalid arguments to the original function.
-  if (name==="BETA.DIST"||name==="BETA.INV"||name==="WEIBULL.DIST") {
-    const inverse=name==="BETA.INV";
+  if (name==="BETA.DIST"||name==="BETA.INV"||name==="BETAINV"||name==="WEIBULL.DIST") {
+    const inverse=name==="BETA.INV"||name==="BETAINV";
     if (!inverse&&args[3]==="TRUE") return direct;
     const value=n+"+0",alpha=k+"+0",beta=args[2]+"+0";
     const valid=[alpha+">0",beta+">0"];

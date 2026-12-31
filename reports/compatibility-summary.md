@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1118건
-- **기능 구현률 (참고 지표)**: 63.3% (1900 / 3000)
+- **상세 계약(Contract) 작성 수**: 1128건
+- **기능 구현률 (참고 지표)**: 63.7% (1910 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -21,8 +21,8 @@
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
 | `adapter` | 1180 | 39.3% |
-| `unknown` | 1010 | 33.7% |
-| `native` | 730 | 24.3% |
+| `unknown` | 1000 | 33.3% |
+| `native` | 740 | 24.7% |
 | `unsupported` | 30 | 1.0% |
 | `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1260 | 42.0% |
-| `proposed` | 1010 | 33.7% |
+| `roundtrip-tested` | 1270 | 42.3% |
+| `proposed` | 1000 | 33.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 50 | 1.7% |
 | `unsupported` | 30 | 1.0% |
@@ -1160,3 +1160,13 @@
 | `XLSX-738` | QUARTILE | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-739` | MODE | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-740` | FORECAST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-741` | BETADIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-742` | BETAINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-743` | BINOMDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-744` | CHIDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-745` | CHIINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-746` | CHITEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-747` | CONFIDENCE | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-748` | COVAR | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-749` | CRITBINOM | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-750` | EXPONDIST | P2 | `native` | `roundtrip-tested` | No |
