@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const compatFunctions=[
+  {id:"xlsx.751",name:"FDIST",modern:"F.DIST.RT",hint:"값은 0 이상입니다. 분자와 분모 자유도의 소수 부분은 버립니다.",description:"F분포의 오른쪽 꼬리 확률을 구합니다.",arity:"discrete",required:3,help:"값, 분자 자유도, 분모 자유도",example:"1, 5, 5"},
+  {id:"xlsx.752",name:"FINV",modern:"F.INV.RT",hint:"오른쪽 꼬리 확률을 0.05 또는 5%처럼 입력하세요.",description:"오른쪽 꼬리 확률에 해당하는 F분포의 값을 구합니다.",arity:"inference",required:3,ranges:0,help:"오른쪽 꼬리 확률, 분자 자유도, 분모 자유도",example:"5%, 5, 10"},
+  {id:"xlsx.753",name:"FTEST",modern:"F.TEST",hint:"각 표본에 서로 다른 숫자가 두 개 이상 필요합니다.",description:"두 표본의 분산을 비교하는 양측 F검정의 p값을 구합니다.",arity:"inference",required:2,ranges:2,help:"첫째 표본 범위, 둘째 표본 범위",example:"A2:A4, B2:B4"},
+  {id:"xlsx.754",name:"GAMMADIST",modern:"GAMMA.DIST",hint:"형상과 척도는 양수입니다. TRUE는 누적확률, FALSE는 확률밀도입니다.",description:"감마분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 형상 α, 척도 β, 누적",example:"2, 3, 1, TRUE"},
+  {id:"xlsx.755",name:"GAMMAINV",modern:"GAMMA.INV",hint:"확률은 0 이상 1 미만입니다. 형상과 척도는 양수입니다.",description:"감마분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, 형상 α, 척도 β",example:"50%, 3, 1"},
+  {id:"xlsx.756",name:"HYPGEOMDIST",modern:"HYPGEOM.DIST",hint:"표본과 모집단 순서로 입력하세요. 누적 인수는 생략합니다.",description:"복원 없이 표본을 뽑을 때 지정한 횟수만큼 성공할 확률을 구합니다.",arity:"discrete",required:4,help:"표본 성공 수, 표본 크기, 모집단 성공 수, 모집단 크기",example:"1, 4, 5, 10"},
+  {id:"xlsx.757",name:"LOGINV",modern:"LOGNORM.INV",hint:"확률은 0 초과 1 미만입니다. 자연로그를 취한 값의 평균과 표준편차를 입력하세요.",description:"로그정규분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, 로그 평균, 로그 표준편차",example:"50%, 0, 1"},
+  {id:"xlsx.758",name:"LOGNORMDIST",modern:"LOGNORM.DIST",hint:"값과 로그 표준편차는 양수입니다. 누적확률만 계산합니다.",description:"로그정규분포의 누적확률을 구합니다.",arity:"distribution",required:3,help:"값, 로그 평균, 로그 표준편차",example:"1, 0, 1"},
+  {id:"xlsx.759",name:"NEGBINOMDIST",modern:"NEGBINOM.DIST",hint:"실패 횟수를 먼저 입력하세요. 누적 인수는 생략합니다.",description:"목표 성공 횟수에 도달하기 전까지 지정한 횟수만큼 실패할 확률을 구합니다.",arity:"discrete",required:3,help:"실패 횟수, 목표 성공 횟수, 성공 확률",example:"2, 3, 50%"},
+  {id:"xlsx.760",name:"NORMDIST",modern:"NORM.DIST",hint:"표준편차는 양수입니다. TRUE는 누적확률, FALSE는 확률밀도입니다.",description:"정규분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 평균, 표준편차, 누적",example:"0, 0, 1, TRUE"},
+] as const;
+
 export const classicFunctions=[
   {id:"xlsx.741",name:"BETADIST",modern:"BETA.DIST",hint:"누적확률만 계산합니다. 기본 구간은 0~1이며 상한만 지정할 때는 하한을 비우세요.",description:"지정한 구간에서 베타분포의 누적확률을 구합니다.",arity:"distribution",required:3,help:"값, α, β, [하한], [상한]",example:"0.5, 2, 3"},
   {id:"xlsx.742",name:"BETAINV",modern:"BETA.INV",hint:"확률은 0보다 크고 1보다 작아야 합니다. 기본 구간은 0~1입니다.",description:"베타분포에서 누적확률에 해당하는 값을 구합니다.",arity:"distribution",required:3,help:"확률, α, β, [하한], [상한]",example:"50%, 2, 3"},
@@ -445,7 +458,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -1709,7 +1722,7 @@ function hypergeometricFormula(args:string[],direct:string) {
   const below=x+"<"+sample+"+"+hits+"-"+pop;
   const degenerate="MIN("+sample+","+hits+")=0";
   const edge="AND("+valid.join(",")+",OR("+above+","+below+","+degenerate+"))";
-  const result="IF("+args[4]+",IF("+below+",0,1),IF(OR("+below+","+above+"),0,1))";
+  const result="IF("+(args[4]??"FALSE")+",IF("+below+",0,1),IF(OR("+below+","+above+"),0,1))";
   return "IF(IFERROR("+edge+",FALSE),"+result+","+direct+")";
 }
 
@@ -2009,8 +2022,8 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
     return check(k,args[2]?check(args[2],sample):sample);
   }
   if (name==="PROB") return probabilityFormula(args,direct);
-  if (name==="HYPGEOM.DIST") return hypergeometricFormula(args,direct);
-  if (name==="BINOM.DIST"||name==="BINOMDIST"||name==="BINOM.INV"||name==="CRITBINOM"||name==="NEGBINOM.DIST") {
+  if (name==="HYPGEOM.DIST"||name==="HYPGEOMDIST") return hypergeometricFormula(args,direct);
+  if (name==="BINOM.DIST"||name==="BINOMDIST"||name==="BINOM.INV"||name==="CRITBINOM"||name==="NEGBINOM.DIST"||name==="NEGBINOMDIST") {
     const p=args[2]+"+0";
     const edge=name==="BINOM.DIST"||name==="BINOMDIST"?"AND("+n+"+0<1,"+k+"+0>=1,"+p+"=1,NOT("+args[3]+"))":
       name==="BINOM.INV"||name==="CRITBINOM"?"OR("+k+"+0=0,"+k+"+0=1,"+p+"=0)":"OR("+p+"=0,"+p+"=1)";
@@ -2018,7 +2031,7 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   }
   // Excel evaluates single-cell arguments left to right, before checking
   // array sizes. A blank scalar differs from an empty multi-cell range.
-  if (name==="CHITEST"||name==="COVAR") {
+  if (name==="CHITEST"||name==="COVAR"||name==="FTEST") {
     let checked=name==="CHITEST"?chiTestFormula(n,k,direct):direct;
     for (const ref of [k,n]) {
       const range=matrixRange(ref);
@@ -2028,7 +2041,7 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
     return checked;
   }
   if (name==="CHISQ.TEST") return chiTestFormula(n,k,direct);
-  if (name==="GAMMA.DIST"&&args[3]!=="TRUE") {
+  if ((name==="GAMMA.DIST"||name==="GAMMADIST")&&args[3]!=="TRUE") {
     const boundary="AND("+n+"+0=0,"+k+"+0=1,"+args[2]+"+0>0,NOT("+args[3]+"))";
     return "IF(IFERROR("+boundary+",FALSE),#NUM!,"+direct+")";
   }

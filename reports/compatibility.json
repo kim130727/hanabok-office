@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1128,
-  "implementationRate": 63.7,
+  "contractCount": 1138,
+  "implementationRate": 64,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1910,
-    "roundtripTested": 1270,
+    "implemented": 1920,
+    "roundtripTested": 1280,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 740,
+    "native": 750,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1000,
+    "unknown": 990,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1270,
+    "roundtrip-tested": 1280,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1000,
+    "proposed": 990,
     "specified": 10
   },
   "contracts": [
@@ -9063,6 +9063,86 @@
     {
       "id": "XLSX-750",
       "title": "EXPONDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-751",
+      "title": "FDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-752",
+      "title": "FINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-753",
+      "title": "FTEST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-754",
+      "title": "GAMMADIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-755",
+      "title": "GAMMAINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-756",
+      "title": "HYPGEOMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-757",
+      "title": "LOGINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-758",
+      "title": "LOGNORMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-759",
+      "title": "NEGBINOMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-760",
+      "title": "NORMDIST",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

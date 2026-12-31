@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-31 · postech 레거시 분포 함수 호환 2
+
+- **완료** — [XLSX-751~760 레거시 분포 함수 10종](../docs/하나복오피스_XLSX_레거시_분포_함수_호환_2.md)을 수식 탭의 함수 모음에 추가했다. F분포·감마분포·초기하분포·로그정규분포·음이항분포·정규분포를 지원하고 각 항목의 현대 함수와 입력 순서를 안내한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 원식·갤러리 수식·현대 함수 2,590세트를 비교했다. WASM 원식에서 차이가 있던 FTEST 45건, GAMMADIST 9건, HYPGEOMDIST 114건, NEGBINOMDIST 24건을 보정했다. 갤러리 수식의 Excel 재계산과 WASM 저장 전후 결과가 모두 일치했다(숫자 상대 허용 오차 1e-12).
+- **검증** — 신규 테스트 8건, 전체 테스트 548건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,138건, UI 매핑 대조 및 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,920/3,000개(64%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 38건 통과. 키보드 선택, 순환 참조 차단, 360px 미리보기, 레거시 함수 이름·계산값·오류·표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-compat.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-compat-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-compat.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-compat-narrow.png)
+- **제한과 미확인** — 보정은 갤러리에서 새로 삽입하는 수식에 적용한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-761~770 레거시 분포 호환 3.
+
 ## 2026-12-31 · postech 레거시 분포 함수 호환 1
 
 - **완료** — [XLSX-741~750 레거시 분포 함수 10종](../docs/하나복오피스_XLSX_레거시_분포_함수_호환_1.md)을 수식 탭의 함수 모음에 추가했다. 베타·이항·카이제곱·지수분포와 신뢰구간 반폭, 공분산을 지원하고 대응하는 현대 함수를 안내한다.

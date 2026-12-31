@@ -1959,3 +1959,71 @@ test("XLSX-741~750 레거시 분포 함수 이름과 계산 결과 저장 및 �
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-751~760 레거시 분포 함수 이름과 계산 결과 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page);
+  await load();
+  await open("D2");
+  await button("레거시 분포 2").press("Enter");
+  await expect(button("FDIST")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("F.DIST.RT");
+  await args.fill('D2,2,3');
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("FDIST").press("ArrowRight");
+  await expect(button("FINV")).toBeFocused();
+  await button("FINV").press("ArrowLeft");
+  await expect(button("FDIST")).toBeFocused();
+  await args.fill('0.5,2');
+  await expect(insert).toBeDisabled();
+  await args.fill('1, 5, 5');
+  const expected='FDIST(1,5,5)';
+  await expect(pane).toContainText("="+expected);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-compat";
+  await pane.locator("code").filter({hasText:"="+expected}).scrollIntoViewIfNeeded();
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"="+expected});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 0.50");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [
+    ["D3","HYPGEOMDIST","1,4,5,10"],["D4","FINV","50%,5,5"],
+    ["D5","GAMMADIST","0,1,1,FALSE"],["D6","LOGNORMDIST","1,0,1"],["D7","NEGBINOMDIST","2,3,50%"],
+    ["D8","NORMDIST","0,0,1,TRUE"]]) {
+    await open(address);
+    await button("레거시 분포 2").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").formula).toBe(expected);
+  expect(sheet.getCell("D2").result).toBeCloseTo(0.5,10);
+  expect(sheet.getCell("D3").formula).toContain("HYPGEOMDIST(");
+  expect(sheet.getCell("D3").result).toBeCloseTo(5*10/210,10);
+  expect(sheet.getCell("D4").result).toBeCloseTo(1,9);
+  expect(sheet.getCell("D5").result).toEqual({error:"#NUM!"});
+  expect(sheet.getCell("D6").formula).toBe("LOGNORMDIST(1,0,1)");
+  expect(sheet.getCell("D6").result).toBeCloseTo(0.5,10);
+  expect(sheet.getCell("D7").result).toBeCloseTo(6/32,10);
+  expect(sheet.getCell("D8").result).toBeCloseTo(0.5,10);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});
