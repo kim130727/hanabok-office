@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1098,
-  "implementationRate": 62.7,
+  "contractCount": 1108,
+  "implementationRate": 63,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1880,
-    "roundtripTested": 1240,
+    "implemented": 1890,
+    "roundtripTested": 1250,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 710,
+    "native": 720,
     "adapter": 1180,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1030,
+    "unknown": 1020,
     "preserve-only": 30
   },
   "byStatus": {
-    "roundtrip-tested": 1240,
+    "roundtrip-tested": 1250,
     "preserve-only": 50,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1030,
+    "proposed": 1020,
     "specified": 10
   },
   "contracts": [
@@ -8823,6 +8823,86 @@
     {
       "id": "XLSX-720",
       "title": "DSTDEVP",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-721",
+      "title": "DVAR",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-722",
+      "title": "DVARP",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-723",
+      "title": "ERF",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-724",
+      "title": "ERF.PRECISE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-725",
+      "title": "ERFC",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-726",
+      "title": "ERFC.PRECISE",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-727",
+      "title": "FISHER",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-728",
+      "title": "FISHERINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-729",
+      "title": "PHI",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-730",
+      "title": "VARPA",
       "priority": "P2",
       "capability": "native",
       "status": "roundtrip-tested",

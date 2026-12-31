@@ -1763,3 +1763,67 @@ test("XLSX-711~720 데이터베이스 집계와 조건 범위 저장 및 재열�
   await expect(insert).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test("XLSX-721~730 분산, 오차 함수, 피셔 변환과 표준 정규 밀도 저장 및 재열기",async({page},info)=>{
+  const {errors,button,pane,args,insert,open,load,download}=await setup(page,true);
+  await load();
+  await open("D2");
+  await button("특수 통계·공학").press("Enter");
+  await expect(button("DVAR")).toHaveAttribute("aria-pressed","true");
+  await expect(pane).toContainText("열 제목");
+  await args.fill('A1:D4,1,E1:E2');
+  await expect(pane.getByRole("alert")).toContainText("순환 참조");
+  await expect(insert).toBeDisabled();
+  await button("DVAR").press("ArrowRight");
+  await expect(button("DVARP")).toBeFocused();
+  await button("DVARP").press("ArrowLeft");
+  await expect(button("DVAR")).toBeFocused();
+  await args.fill('A1:B4,,E1:E2');
+  await expect(insert).toBeDisabled();
+  await args.fill('A1:B4, "첫째", E1:E2');
+  const expected='DVAR(A1:B4,"첫째",E1:E2)';
+  await expect(pane).toContainText("="+expected);
+  const path="verification/ribbon-snapshots/"+info.project.name+"/xlsx-extended";
+  await pane.locator("code").filter({hasText:"="+expected}).scrollIntoViewIfNeeded();
+  await pane.screenshot({path:path+".png"});
+  await page.setViewportSize({width:360,height:800});
+  expect(await pane.evaluate(el=>[el,...el.querySelectorAll("button")].every(b=>b.scrollWidth<=b.clientWidth)
+    &&el.querySelector("footer").getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+  const preview=pane.locator("code").filter({hasText:"="+expected});
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toBeInViewport({ratio:1});
+  await expect(insert).toBeInViewport({ratio:1});
+  await pane.screenshot({path:path+"-narrow.png"});
+  await insert.click();
+  await expect(pane.getByRole("status")).toContainText("D2 = 0.50");
+  await button("닫기").click();
+  await page.setViewportSize({width:1440,height:900});
+  for (const [address,name,input] of [
+    ["D3","DVARP","A1:B4,1,E1:E2"],["D4","ERF","-1,1"],
+    ["D5","FISHER","1"],["D6","PHI","0"],["D7","VARPA","A2:A4"]]) {
+    await open(address);
+    await button("특수 통계·공학").click();
+    await button(name).click();
+    await args.fill(input);
+    await insert.click();
+    await expect(pane.getByRole("status")).toContainText(address+" =");
+    await button("닫기").click();
+  }
+  const bytes=await download();
+  const book=new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  const sheet=book.getWorksheet("계산");
+  expect(sheet.getCell("D2").numFmt).toBe("0.00");
+  expect(sheet.getCell("D2").formula).toBe(expected);
+  expect(sheet.getCell("D2").result).toBe(0.5);
+  expect(sheet.getCell("D3").result).toBe(0.25);
+  expect(sheet.getCell("D4").result).toBeCloseTo(1.68540158589943,10);
+  expect(sheet.getCell("D5").result).toEqual({error:"#NUM!"});
+  expect(sheet.getCell("D6").result).toBeCloseTo(1/Math.sqrt(2*Math.PI),10);
+  expect(sheet.getCell("D7").result).toBeCloseTo(2/3,10);
+  await load(bytes);
+  await open("D2");
+  await expect(pane).toContainText("기존 내용 바꾸기 · ="+expected);
+  await expect(insert).toBeDisabled();
+  expect(errors).toEqual([]);
+});

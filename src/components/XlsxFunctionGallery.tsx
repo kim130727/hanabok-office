@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,databaseFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,databaseFunctions,extendedFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -16,7 +16,8 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"단위·진법",items:engineeringFunctions},{title:"비트 연산",items:bitwiseFunctions},
   {title:"복소수",items:complexFunctions},{title:"복소수 변환",items:transformFunctions},
   {title:"복소수·베셀",items:specialFunctions},
-  {title:"데이터베이스",items:databaseFunctions}];
+  {title:"데이터베이스",items:databaseFunctions},
+  {title:"특수 통계·공학",items:extendedFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;
@@ -145,7 +146,15 @@ export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
       case "FORECAST.LINEAR": inputHint="새 x값 다음에 관측 y 범위와 관측 x 범위를 차례로 입력하세요."; break;
     }
   }
-  if (entry.arity==="database") {
+  if (entry.name==="DVAR"||entry.name==="DVARP") {
+    inputHint="두 범위의 첫 행에 열 제목을 넣으세요. "+(entry.name==="DVAR"?"표본 분산은 숫자가 두 개 이상 필요합니다.":"모집단 분산은 숫자가 하나면 0입니다.");
+  } else if (entry.name==="ERF") {
+    inputHint="상한을 생략하면 0부터 입력값까지 계산합니다. 상한이 하한보다 작으면 결과는 음수입니다.";
+  } else if (entry.name==="FISHER") {
+    inputHint="−1보다 크고 1보다 작은 값을 입력하세요. 양 끝값은 #NUM! 오류입니다.";
+  } else if (entry.name==="VARPA") {
+    inputHint="참조한 범위에서 TRUE는 1, FALSE와 텍스트는 0으로 계산하고 빈 셀은 제외합니다.";
+  } else if (entry.arity==="database") {
     inputHint='두 범위 모두 첫 행에 열 제목을 넣으세요. 필드는 "금액", 열 번호(1부터) 또는 셀 주소로 입력하세요.'+
       (entry.name.startsWith("DCOUNT")?" 필드를 생략할 때는 쉼표 두 개를 연달아 입력하세요.":" 같은 행의 조건은 모두, 다른 행은 하나라도 맞으면 됩니다.");
   }

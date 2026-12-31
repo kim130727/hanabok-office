@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const extendedFunctions=[
+  {id:"xlsx.721",name:"DVAR",description:"조건에 맞는 숫자의 표본 분산을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, "금액", E1:E2'},
+  {id:"xlsx.722",name:"DVARP",description:"조건에 맞는 숫자의 모집단 분산을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
+  {id:"xlsx.723",name:"ERF",description:"지정한 구간의 오차 함수 값을 구합니다.",arity:"erf",help:"하한, [상한]",example:'-1, 1'},
+  {id:"xlsx.724",name:"ERF.PRECISE",description:"0에서 지정한 값까지의 오차 함수 값을 구합니다.",arity:"one",help:"값 x",example:'0.5'},
+  {id:"xlsx.725",name:"ERFC",description:"지정한 값에서 무한대까지의 여오차 함수 값을 구합니다.",arity:"one",help:"값 x",example:'1'},
+  {id:"xlsx.726",name:"ERFC.PRECISE",description:"여오차 함수 값을 구합니다.",arity:"one",help:"값 x",example:'1.5'},
+  {id:"xlsx.727",name:"FISHER",description:"상관계수를 피셔 변환합니다.",arity:"one",help:"상관계수 x",example:'0.5'},
+  {id:"xlsx.728",name:"FISHERINV",description:"피셔 변환값에서 원래의 상관계수를 구합니다.",arity:"one",help:"변환값 y",example:'0.55'},
+  {id:"xlsx.729",name:"PHI",description:"표준 정규분포의 확률 밀도를 구합니다.",arity:"one",help:"표준화 값 x",example:'0'},
+  {id:"xlsx.730",name:"VARPA",description:"논리값과 텍스트를 포함해 모집단 분산을 구합니다.",arity:"many",help:"값 또는 범위 1~255개",example:'A2:B4'},
+] as const;
+
 export const databaseFunctions=[
   {id:"xlsx.711",name:"DSUM",description:"조건에 맞는 숫자의 합계를 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, "금액", E1:E2'},
   {id:"xlsx.712",name:"DAVERAGE",description:"조건에 맞는 숫자의 평균을 구합니다.",arity:"database",help:"데이터 범위, 필드, 조건 범위",example:'A1:C6, 3, E1:E2'},
@@ -406,7 +419,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -417,6 +430,7 @@ export function atanhBoundary(raw:string) {
 }
 export type Entry=typeof functions[number];
 export const argumentHelp={
+  erf:"하한과 선택 사항인 상한",
   database:"데이터베이스 집계 인수",
   bessel:"베셀 함수 인수",
   complex:"복소수 함수 인수",
@@ -1457,7 +1471,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
     arity==="side"||arity==="split"?[2,6]:arity==="findBytes"?[2,3]:
     arity==="arrayText"||arity==="valueText"?[1,2]:
     arity==="numberText"||arity==="fixed"?[1,3]:
-    arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
+    arity==="erf"||arity==="optional"||arity==="roman"||arity==="currency"?[1,2]:arity==="base"?[2,3]:
     ["one","positive","unit","radians","square","dimension","text","value","reference"].includes(arity)?[1,1]:[2,2];
   if (parts.some((s,i)=>!s&&!(beta&&i===min&&parts.length===max||arity==="address"&&i>=2&&i<parts.length-1||businessDays&&i===2&&parts.length===4||arity==="side"&&i>=2||arity==="split"&&i>=1||arity==="regexExtract"&&i>=2||arity==="regexReplace"&&i>=3))||parts.length<min||parts.length>max)
     throw Error(argumentHelp[arity]+"를 확인하세요.");
@@ -1912,6 +1926,20 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   if (name==="CONVERT") return unitFormula(args,direct);
   const [n,k]=args;
   const x=Number(n),y=Number(k);
+  // Excel rejects logical arguments here even when supplied by a cell.
+  if (name==="ERF"||name==="ERF.PRECISE"||name==="ERFC"||name==="ERFC.PRECISE") {
+    const checks=args.filter(arg=>!numericLiteral(arg)).map(arg=>"ISLOGICAL("+arg+")");
+    return checks.length?'IF(OR('+checks.join(",")+'),VALUE("x"),'+direct+')':direct;
+  }
+  // Use the reference build's log and exponential ratios near zero. Avoid
+  // cancellation near -1 in the engine by using the odd symmetry of FISHER.
+  if (name==="FISHER"||name==="FISHERINV") {
+    if (numericLiteral(n)&&Math.abs(x)>=0.001&&(name==="FISHERINV"||x>=-0.99)) return direct;
+    const ratio=name==="FISHER"?
+      `LN((1+(${n}))/(1-(${n})))/2`:`(EXP(2*(${n}))-1)/(EXP(2*(${n}))+1)`;
+    const regular=name==="FISHER"?`IF(${n}+0<-0.99,-FISHER(ABS(${n})),${direct})`:direct;
+    return `IF(ABS(${n})<0.001,${ratio},${regular})`;
+  }
   // Use Korean Windows examples as the reference profile. Retain the native
   // branch in Excel and never replace a live cell reference with a literal.
   // The pinned engine rejects negative present values even if the ratio

@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2026-12-31 · postech 특수 통계와 공학 함수
+
+- **완료** — [XLSX-721~730 특수 통계와 공학 함수 10종](../docs/하나복오피스_XLSX_특수_통계와_공학_함수.md)을 수식 탭의 함수 모음에 추가했다. 조건별 표본·모집단 분산, 오차 함수와 여오차 함수, 피셔 변환과 역변환, 표준 정규분포 밀도 및 논리값·텍스트를 포함한 분산을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729와 WASM의 원식 결과 1,176건 중 논리값 처리 12건과 피셔 변환·역변환의 경계값 9건에서 차이를 확인했다. 갤러리 수식을 보정해 Excel 재계산과 WASM 저장 전후 결과가 모두 일치했다(숫자 상대 허용 오차 1e-12).
+- **검증** — 신규 테스트 8건, 전체 테스트 526건(단일 워커), 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 계약 1,108건, UI 매핑 및 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,890/3,000개(63%)다.
+- **화면** — 웹과 데스크톱 빌드에서 각각 35건 통과. 키보드 탐색, 순환 참조 차단, 360px 미리보기, 계산 결과·오류·표시 형식 저장과 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-extended.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-extended-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-extended.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-extended-narrow.png)
+- **제한과 미확인** — 보정은 함수 모음에서 새로 삽입하는 수식에 적용한다. Windows 설치판과 다른 Excel 빌드는 미확인이다. 웹·데스크톱 빌드에는 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-731~740 레거시 집계 호환.
+
 ## 2026-12-31 · postech 데이터베이스 집계 함수
 
 - **완료** — [XLSX-711~720 데이터베이스 집계 함수 10종](../docs/하나복오피스_XLSX_데이터베이스_집계_함수.md)을 기존 수식 탭의 함수 모음에 추가했다. 열 이름·번호·셀 참조와 DCOUNT·DCOUNTA의 필드 생략, 조건 행과 열의 조합을 지원한다.
