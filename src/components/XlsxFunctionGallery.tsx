@@ -3,7 +3,7 @@ import {phoneticCells} from "../adapters/office/xlsxPhonetics.js";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Calculator,X} from "lucide-react";
 import {useModalFocus} from "./useOfficeFocus";
-import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,databaseFunctions,extendedFunctions,aggregateFunctions,classicFunctions,compatFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
+import {argumentHelp,integerFunctions,roundingFunctions,trigFunctions,hyperbolicFunctions,matrixFunctions,textFunctions,splitFunctions,legacyFunctions,calendarFunctions,referenceFunctions,arrayFunctions,lambdaFunctions,informationFunctions,statisticsFunctions,quantileFunctions,distributionFunctions,gammaFunctions,discreteFunctions,inferenceFunctions,regressionFunctions,forecastFunctions,repaymentFunctions,discountFunctions,bondFunctions,couponFunctions,advancedFunctions,engineeringFunctions,bitwiseFunctions,complexFunctions,transformFunctions,specialFunctions,databaseFunctions,extendedFunctions,aggregateFunctions,classicFunctions,compatFunctions,historicalFunctions,readEtsInputs,readModeCount,arrayReadRange,readArrayKinds,needsTextCell,splitSource,readSplitSource,type Api,atanhBoundary,type Entry,type Phonetics,mathPlan,type Destination} from "../adapters/office/xlsxIntegerFunctions";
 
 const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림·조합",items:roundingFunctions},
   {title:"삼각·로그",items:trigFunctions},{title:"쌍곡선",items:hyperbolicFunctions},
@@ -20,7 +20,8 @@ const groups=[{title:"정수·제곱",items:integerFunctions},{title:"반올림�
   {title:"특수 통계·공학",items:extendedFunctions},
   {title:"레거시 집계",items:aggregateFunctions},
   {title:"레거시 분포 1",items:classicFunctions},
-  {title:"레거시 분포 2",items:compatFunctions}];
+  {title:"레거시 분포 2",items:compatFunctions},
+  {title:"레거시 분포 3",items:historicalFunctions}];
 const btn="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:opacity-50";
 export function XlsxFunctionGallery({api,dest,bytes,close,apply}:{
   api:Api;dest:Destination;bytes:Uint8Array|null;close:()=>void;apply:(entry:Entry,args:string,replace:boolean,phonetics?:Phonetics)=>Promise<string>;

@@ -1,10 +1,10 @@
-param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy","calendar","reference","array","lambda","information","statistics","quantile","distribution","gamma","discrete","inference","regression","forecast","repayment","discount","bond","coupon","advanced","engineering","bitwise","complex","transform","special","database","extended","aggregate","classic","compat")][string]$Group)
+param([Parameter(Mandatory)][ValidateSet("rounding","trig","hyperbolic","text","split","legacy","calendar","reference","array","lambda","information","statistics","quantile","distribution","gamma","discrete","inference","regression","forecast","repayment","discount","bond","coupon","advanced","engineering","bitwise","complex","transform","special","database","extended","aggregate","classic","compat","historical")][string]$Group)
 $ErrorActionPreference="Stop"
 # Use only the synthetic local workbook created immediately below.
 if ((Resolve-Path "$PSScriptRoot/../..").Path -ne $PWD.Path) {throw "Run from the project root"}
 node "verification/office-oracle/xlsx-$Group-cases.mjs"
 if ($LASTEXITCODE) {throw "Fixture creation failed"}
-$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471;calendar=481;reference=491;array=501;lambda=511;information=521;statistics=531;quantile=541;distribution=551;gamma=561;discrete=571;inference=581;regression=591;forecast=601;repayment=611;discount=621;bond=631;coupon=641;advanced=651;engineering=661;bitwise=671;complex=681;transform=691;special=701;database=711;extended=721;aggregate=731;classic=741;compat=751}[$Group]
+$id=@{rounding=411;trig=421;hyperbolic=431;text=451;split=461;legacy=471;calendar=481;reference=491;array=501;lambda=511;information=521;statistics=531;quantile=541;distribution=551;gamma=561;discrete=571;inference=581;regression=591;forecast=601;repayment=611;discount=621;bond=631;coupon=641;advanced=651;engineering=661;bitwise=671;complex=681;transform=691;special=701;database=711;extended=721;aggregate=731;classic=741;compat=751;historical=761}[$Group]
 $prefix=Join-Path $PWD "node_modules\.cache\hanabok-xlsx-$id"
 $baseline=if ($Group -eq "lambda") {Get-Content "$prefix-expected.json" -Raw -Encoding utf8 | ConvertFrom-Json}
 else {(Get-Content "$PSScriptRoot/xlsx-$Group-baseline.json" -Raw -Encoding utf8 | ConvertFrom-Json).cases}
@@ -44,7 +44,7 @@ try {
   if ($original -cne $reference.formula -or !(Compare-Result $v $native) -or !(Compare-Result $reference.excel $gallery)) {
     throw "Excel mismatch in $original (Excel $v, gallery $gallery, expected $($reference.excel))"
   }
-  if ($Group -in "aggregate","classic","compat") {
+  if ($Group -in "aggregate","classic","compat","historical") {
     [void][Runtime.InteropServices.Marshal]::ReleaseComObject($cell)
     $cell=$sheet.Range('H'+($i+1))
     $modern=$cell.Value2

@@ -121,6 +121,19 @@ export const referenceFunctions=[
   {id:"xlsx.499",name:"FORMULATEXT",description:"첫 셀의 수식을 등호와 함께 표시합니다. 수식이 없으면 #N/A입니다.",arity:"formulaText",example:"A1"},
   {id:"xlsx.500",name:"HYPERLINK",description:"웹 주소나 통합 문서 안의 위치에 표시할 링크를 만듭니다.",arity:"hyperlink",example:'"#A1", "첫 셀로 이동"'},
 ] as const;
+export const historicalFunctions=[
+  {id:"xlsx.761",name:"NORMINV",modern:"NORM.INV",hint:"확률은 0 초과 1 미만입니다. 표준편차는 양수입니다.",description:"누적확률에 해당하는 정규분포의 값을 구합니다.",arity:"distribution",required:3,help:"확률, 평균, 표준편차",example:"50%, 10, 2"},
+  {id:"xlsx.762",name:"NORMSDIST",modern:"NORM.S.DIST",hint:"누적확률만 계산합니다. 표준화 값 0의 결과는 0.5입니다.",description:"표준정규분포의 왼쪽 누적확률을 구합니다.",arity:"distribution",required:1,help:"표준화 값",example:"0"},
+  {id:"xlsx.763",name:"NORMSINV",modern:"NORM.S.INV",hint:"확률은 0.975 또는 97.5%처럼 입력하세요.",description:"누적확률에 해당하는 표준화 값을 구합니다.",arity:"distribution",required:1,help:"확률",example:"97.5%"},
+  {id:"xlsx.764",name:"POISSON",modern:"POISSON.DIST",hint:"TRUE는 누적확률, FALSE는 정확히 해당 횟수만큼 발생할 확률입니다.",description:"사건 발생 횟수의 포아송 확률을 구합니다.",arity:"discrete",required:3,help:"발생 횟수, 평균, 누적",example:"2, 3, TRUE"},
+  {id:"xlsx.765",name:"TDIST",modern:"T.DIST.RT / T.DIST.2T",hint:"값은 0 이상입니다. 꼬리 수는 1이면 오른쪽, 2이면 양쪽입니다.",description:"t분포의 오른쪽 또는 양쪽 꼬리 확률을 구합니다.",arity:"inference",required:3,ranges:0,help:"값, 자유도, 꼬리 수",example:"2, 10, 2"},
+  {id:"xlsx.766",name:"TINV",modern:"T.INV.2T",hint:"95% 신뢰구간에는 양측 확률 5%를 입력하세요.",description:"양쪽 꼬리 확률에 해당하는 t값을 구합니다.",arity:"inference",required:2,ranges:0,help:"양측 확률, 자유도",example:"5%, 10"},
+  {id:"xlsx.767",name:"TTEST",modern:"T.TEST",hint:"꼬리 수는 1 단측 · 2 양측입니다. 유형은 1 대응표본 · 2 등분산 · 3 이분산입니다.",description:"두 표본의 평균을 비교하는 t검정의 p값을 구합니다.",arity:"inference",required:4,ranges:2,help:"첫째 표본 범위, 둘째 표본 범위, 꼬리 수, 검정 유형",example:"A2:A4, B2:B4, 2, 3"},
+  {id:"xlsx.768",name:"WEIBULL",modern:"WEIBULL.DIST",hint:"형상과 척도는 양수입니다. TRUE는 누적확률, FALSE는 확률밀도입니다.",description:"와이블 분포의 누적확률 또는 확률밀도를 구합니다.",arity:"distribution",required:4,help:"값, 형상 α, 척도 β, 누적",example:"1, 2, 3, TRUE"},
+  {id:"xlsx.769",name:"ZTEST",modern:"Z.TEST",hint:"모집단 표준편차를 생략하면 표본 표준편차로 계산합니다.",description:"가설 평균에 대한 단측 z검정의 p값을 구합니다.",arity:"inference",required:2,ranges:1,help:"표본 범위, 가설 평균, [모집단 표준편차]",example:"A2:A4, 4"},
+  {id:"xlsx.770",name:"CEILING",modern:"CEILING.MATH",hint:"음수에 양수 배수를 쓰면 0에 가까워지고 음수 배수를 쓰면 0에서 멀어집니다.",description:"배수의 부호에 따라 음수를 올림합니다.",arity:"multiple",required:2,help:"숫자, 배수",example:"-4.3, -2"},
+] as const;
+
 export const compatFunctions=[
   {id:"xlsx.751",name:"FDIST",modern:"F.DIST.RT",hint:"값은 0 이상입니다. 분자와 분모 자유도의 소수 부분은 버립니다.",description:"F분포의 오른쪽 꼬리 확률을 구합니다.",arity:"discrete",required:3,help:"값, 분자 자유도, 분모 자유도",example:"1, 5, 5"},
   {id:"xlsx.752",name:"FINV",modern:"F.INV.RT",hint:"오른쪽 꼬리 확률을 0.05 또는 5%처럼 입력하세요.",description:"오른쪽 꼬리 확률에 해당하는 F분포의 값을 구합니다.",arity:"inference",required:3,ranges:0,help:"오른쪽 꼬리 확률, 분자 자유도, 분모 자유도",example:"5%, 5, 10"},
@@ -458,7 +471,7 @@ export const arrayFunctions=[
   {id:"xlsx.509",name:"EXPAND",description:"원본을 왼쪽 위에 두고 지정한 크기까지 빈자리를 채웁니다.",arity:"expand",example:'A2:B3, 3, 3, "-"'},
   {id:"xlsx.510",name:"VSTACK",description:"여러 범위를 위에서 아래로 이어 붙입니다.",arity:"stack",example:"A2:B3, A4:B4"},
 ] as const;
-const functions=[...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
+const functions=[...historicalFunctions,...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
 export function atanhBoundary(raw:string) {
@@ -1498,7 +1511,7 @@ export function mathPlan(entry:Entry,raw:string,address:string,phonetics?:Phonet
   const businessDays=arity==="workday"||arity==="networkDays";
   const modern="modern" in entry?entry.modern:entry.name;
   const beta=arity==="distribution"&&modern.startsWith("BETA.");
-  const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||entry.name==="Z.TEST";
+  const optionalLimit=entry.name==="BINOM.DIST.RANGE"||entry.name==="PROB"||modern==="Z.TEST";
   const [min,max]=entry.arity==="engineering"||entry.arity==="bitwise"||entry.arity==="complex"||entry.arity==="bessel"?[entry.required,entry.max]:
     entry.arity==="discrete"||entry.arity==="inference"||entry.arity==="regression"?[entry.required,entry.required+(optionalLimit?1:0)]:
     entry.arity==="distribution"?[entry.required,entry.required+(beta?2:0)]:
@@ -1961,6 +1974,17 @@ function bitwiseFormula(name:typeof bitwiseFunctions[number]["name"],args:string
   return `LET(_bits,${x},_by,${y},_out,${call},IF(ISERROR(_bits),_bits,IF(ISERROR(_by),_by,${result})))`;
 }
 
+// A single-cell sample error or blank takes precedence over a shape
+// mismatch. Wrap the second check first to preserve argument order.
+function checkScalarSamples(n:string,k:string,checked:string) {
+  for (const ref of [k,n]) {
+    const range=matrixRange(ref);
+    if (range.rows===1&&range.cols===1)
+      checked=`IF(ISERROR(${ref}),${ref},IF(ISBLANK(${ref}),#VALUE!,${checked}))`;
+  }
+  return checked;
+}
+
 function compatibleFormula(name:Entry["name"],args:string[]) {
   const direct=name+"("+args.join(",")+")";
   if (name==="CONVERT") return unitFormula(args,direct);
@@ -1993,28 +2017,43 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   // Unlike IPMT and PPMT, Excel rejects a logical payment type here.
   if ((name==="CUMIPMT"||name==="CUMPRINC")&&!numericLiteral(args[5]))
     return 'IF(ISLOGICAL('+args[5]+'),VALUE("x"),'+direct+')';
+  // The reference Excel build evaluates the zero-count term before
+  // rejecting negative means. Preserve errors in the cumulative flag.
+  if (name==="POISSON"&&!(y>=0)) {
+    const zero=`AND(${n}+0>=0,${n}+0<1,${k}+0<0,ISLOGICAL(NOT(${args[2]})))`;
+    return `IF(IFERROR(${zero},FALSE),EXP(-(${k})),${direct})`;
+  }
+  // Decimal multiples can land one floating-point step to either side
+  // of an integer quotient. Keep negative multiples unchanged in both
+  // directions, deferring zero divisors and other cases to CEILING.
+  if (name==="CEILING"&&!(x>=0)&&!Number.isInteger(y)) {
+    const q=`((${n})/(${k}))`;
+    const exact=`AND(${n}+0<0,ABS(${q}-ROUND(${q},0))<=ABS(${q})*3E-16)`;
+    return `IF(IFERROR(${exact},FALSE),${n}+0,${direct})`;
+  }
   if (name==="T.DIST"&&args[2]!=="TRUE") {
     const density="AND(ISNUMBER("+n+"+0),"+k+"+0<1,NOT("+args[2]+"))";
     return "IF(IFERROR("+density+",FALSE),1/0,"+direct+")";
   }
-  if (name==="T.INV"||name==="T.INV.2T") {
+  if (name==="T.INV"||name==="T.INV.2T"||name==="TINV") {
     const p=n+"+0";
     const atZero="AND("+p+"=0,TRUNC("+k+"+0)=1)";
     // The reference build extends the two-tailed inverse to (1,2)
     // using the lower quantile. Keep the native branch for valid inputs.
-    const inverse=name==="T.INV.2T"
+    const inverse=name==="T.INV.2T"||name==="TINV"
       ?"IF(IFERROR(AND("+p+">1,"+p+"<2),FALSE),T.INV(1-("+p+")/2,"+k+"),"+direct+")"
       :direct;
     return "IF(IFERROR("+atZero+",FALSE),1/0,"+inverse+")";
   }
-  if (name==="T.TEST") {
+  if (name==="T.TEST"||name==="TTEST") {
     // For paired samples Excel checks the size before reading cell errors.
     const [tails,type]=args.slice(2).map(s=>"TRUNC("+s+"+0)");
     const count=(ref:string)=>"ROWS("+ref+")*COLUMNS("+ref+")";
     const unmatched="AND("+type+"=1,OR("+tails+"=1,"+tails+"=2),"+count(n)+"<>"+count(k)+")";
-    return "IF(IFERROR("+unmatched+",FALSE),NA(),"+direct+")";
+    const checked="IF(IFERROR("+unmatched+",FALSE),NA(),"+direct+")";
+    return name==="TTEST"?checkScalarSamples(n,k,checked):checked;
   }
-  if (name==="Z.TEST") {
+  if (name==="Z.TEST"||name==="ZTEST") {
     // Scalar errors take precedence over errors in the sample. A single
     // observation is insufficient even with a supplied population sigma.
     const check=(s:string,result:string)=>"IF(ISERROR("+s+"+0),"+s+"+0,"+result+")";
@@ -2032,13 +2071,8 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   // Excel evaluates single-cell arguments left to right, before checking
   // array sizes. A blank scalar differs from an empty multi-cell range.
   if (name==="CHITEST"||name==="COVAR"||name==="FTEST") {
-    let checked=name==="CHITEST"?chiTestFormula(n,k,direct):direct;
-    for (const ref of [k,n]) {
-      const range=matrixRange(ref);
-      if (range.rows===1&&range.cols===1)
-        checked=`IF(ISERROR(${ref}),${ref},IF(ISBLANK(${ref}),#VALUE!,${checked}))`;
-    }
-    return checked;
+    const checked=name==="CHITEST"?chiTestFormula(n,k,direct):direct;
+    return checkScalarSamples(n,k,checked);
   }
   if (name==="CHISQ.TEST") return chiTestFormula(n,k,direct);
   if ((name==="GAMMA.DIST"||name==="GAMMADIST")&&args[3]!=="TRUE") {
@@ -2048,7 +2082,7 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
   // Excel 16.0.20729 checks the unscaled x for beta density errors,
   // then returns zero at the actual interval endpoints. Keep references
   // live and defer invalid arguments to the original function.
-  if (name==="BETA.DIST"||name==="BETA.INV"||name==="BETAINV"||name==="WEIBULL.DIST") {
+  if (name==="BETA.DIST"||name==="BETA.INV"||name==="BETAINV"||name==="WEIBULL.DIST"||name==="WEIBULL") {
     const inverse=name==="BETA.INV"||name==="BETAINV";
     if (!inverse&&args[3]==="TRUE") return direct;
     const value=n+"+0",alpha=k+"+0",beta=args[2]+"+0";
@@ -2056,7 +2090,7 @@ function compatibleFormula(name:Entry["name"],args:string[]) {
     if (!inverse) valid.push("NOT("+args[3]+")");
     const guard=(condition:string,result:string)=>
       "IF(IFERROR(AND("+valid.join(",")+","+condition+"),FALSE),"+result+","+direct+")";
-    if (name==="WEIBULL.DIST") return guard(value+"=0","0");
+    if (name==="WEIBULL.DIST"||name==="WEIBULL") return guard(value+"=0","0");
     const offset=inverse?3:4;
     const low=(args[offset]||"0")+"+0",high=(args[offset+1]||"1")+"+0";
     valid.push(high+">"+low);
