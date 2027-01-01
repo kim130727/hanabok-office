@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -313,6 +313,9 @@ export function HomeRibbon(props: HomeProps) {
       {sheet && byId("verticalAlignment").map((a,i) => key(a,[ArrowUpToLine,AlignCenter,ArrowDownToLine][i]))}
       {sheet && button("textWrapping")}
       {sheet && menu("병합","merge")}
+      {sheet && props.onSheetAlignment && <button type="button" className="hb-key" data-command="xlsx.961"
+        title="맞춤과 병합" aria-label="맞춤과 병합" aria-haspopup="dialog" disabled={locked}
+        onClick={props.onSheetAlignment}><Settings2/></button>}
       {doc && <>
         <RibbonMenu label="줄간격" face={<ArrowUpDown />} disabled={locked || (!props.onSpacing && !byId("lineSpacing").some(([,id,args])=>adapter.canExecute(id,args)))}>
           {list("lineSpacing")}

@@ -1,0 +1,85 @@
+{
+  "id": "XLSX-969",
+  "title": "병합 셀 복사 정책",
+  "scope": "정렬과 병합 및 병합 셀 복사 정책",
+  "out_of_scope": [
+    "여러 병합 영역 동시 복사",
+    "다른 시트로 병합 복사",
+    "표·배열 수식의 구조 변경"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.mergecells?view=openxml-3.0.1",
+      "clause": "MergeCells",
+      "qnames": [
+        "mergeCells",
+        "mergeCell",
+        "c",
+        "f"
+      ],
+      "parts": [
+        "xl/styles.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.969",
+    "target": "copy"
+  },
+  "require": [
+    "기존 스타일 표가 있는 편집 가능한 워크시트"
+  ],
+  "behavior": [
+    "병합 하나를 같은 시트의 빈 영역에 같은 크기로 복사한다."
+  ],
+  "ensure": [
+    "값·셀 서식을 유지하고 기존 값, 서식, 병합 충돌과 수식 복사를 거부한다."
+  ],
+  "failures": {
+    "invalid": "원본이 손상될 수 있는 변경은 저장 전에 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 맞춤, 병합 범위와 값을 대조한다."
+  },
+  "tests": [
+    "XLSX-961~970"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxMerge.js",
+      "src/adapters/office/xlsxShiftCells.js",
+      "src/adapters/office/xlsxBorders.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxAlignmentDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/alignment.test.mjs",
+      "verification/xlsx/alignment.spec.mjs",
+      "verification/office-oracle/xlsx-alignment-cases.mjs",
+      "verification/office-oracle/write-xlsx-alignment.mjs",
+      "verification/office-oracle/capture-xlsx-alignment.ps1",
+      "verification/office-oracle/compare-xlsx-alignment.mjs"
+    ]
+  }
+}

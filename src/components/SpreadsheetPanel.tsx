@@ -1,3 +1,5 @@
+import {XlsxAlignmentDialog,type AlignmentDraft} from "./XlsxAlignmentDialog";
+import {editMerge,mergeInfo} from "../adapters/office/xlsxMerge.js";
 import {XlsxBorderDialog} from "./XlsxBorderDialog";
 import {XlsxCellStyleDialog,type CellStyleDraft} from "./XlsxCellStyleDialog";
 import {editStyle,inspectStyle} from "../adapters/office/xlsxCellStyle.js";
@@ -116,6 +118,8 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [alignment,setAlignment]=useState<AlignmentDraft|null>(null);
+  useEffect(()=>setAlignment(null),[fileBytes,canEdit]);
   const [cellStyle,setCellStyle]=useState<(CellStyleDraft & {border:boolean})|null>(null);
   useEffect(()=>setCellStyle(null),[fileBytes,canEdit]);
   const [calculation,setCalculation]=useState<CalculationDraft|null>(null);
@@ -220,7 +224,7 @@ export default function SpreadsheetPanel({
     return true;
   }
   const [expanded,setExpanded]=useState<FormulaDraft|null>(null);
-  const traceTarget=useRef<(TraceTarget & {version:string})|null>(null);
+  const traceTarget=useRef<(TraceTarget & {version:string;end?:TraceTarget["point"]})|null>(null);
   const argumentSeparator=useRef(",");
   useEffect(()=>{setExpanded(null);traceTarget.current=null;},[fileBytes,canEdit]);
   useEffect(()=>{argumentSeparator.current=",";},[doc.id]);
@@ -263,7 +267,7 @@ export default function SpreadsheetPanel({
         if (axis==="trace") {
           const jump=traceTarget.current;
           if (jump) {
-            const result=await navigation.selectCells({sheetId:jump.sheetId,selection:{anchor:jump.point,focus:jump.point}},
+            const result=await navigation.selectCells({sheetId:jump.sheetId,selection:{anchor:jump.point,focus:jump.end??jump.point}},
               {expectVersion:jump.version,focus:true});
             if (result.ok) return {ok:true as const,status:"executed" as const};
           }
@@ -321,9 +325,15 @@ export default function SpreadsheetPanel({
   });
   const tabOpener=useRef(tabs.start);
   useLayoutEffect(()=>{tabOpener.current=tabs.start;sheetGroup.current=tabs.group;});
+  const mergeOpener=useRef(openAlignment);
+  useLayoutEffect(()=>{mergeOpener.current=openAlignment;});
   const ribbonCommands=useMemo(()=>{
     if (!commands) return null;
     const executeWithFeedback=async(id:string,args?:unknown)=>{
+      if (id==="merge") {
+        await mergeOpener.current((args as {value?:string})?.value==="unmerge"?"unmerge":"merge");
+        return {ok:true};
+      }
       const action=id==="deleteSheet"?"delete":id==="renameSheet"?"rename":id==="insertSheet"?"insert":
         id==="moveSheet"?((args as {direction?:string})?.direction==="left"?"left":"right"):null;
       if (!action) return commands.executeWithFeedback!(id,args);
@@ -332,6 +342,21 @@ export default function SpreadsheetPanel({
     };
     return {...commands,executeWithFeedback,execute:async(id:string,args?:unknown)=>(await executeWithFeedback(id,args)).ok};
   },[commands]);
+  async function openAlignment(initial?:"merge"|"unmerge") {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const selected=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
+      if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("맞춤을 적용할 셀을 먼저 선택하세요.");
+      const range=selectionText(selected.cells),bytes=await api.save();
+      const info=inspectStyle(bytes,sheet.name,range),merge=mergeInfo(bytes,sheet.name,range);
+      if (api===editorApiRef.current && read.version===await api.version())
+        setAlignment({api,version:read.version,name:sheet.name,sheetId:sheet.sheetId,range,info,merge,initial});
+    } catch(err) {setMessage(err instanceof Error?err.message:"셀 맞춤을 읽을 수 없습니다.");}
+  }
   async function openCellStyle(border=false) {
     const api=editorApiRef.current;
     if (!api || !canEdit || saving || transforming) return;
@@ -559,6 +584,19 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {alignment && canEdit && alignment.api===editorApiRef.current &&
+        <XlsxAlignmentDialog draft={alignment} busy={saving||transforming} close={()=>setAlignment(null)}
+          select={async()=>{
+            const {left,top,right,bottom}=rectangle(alignment.merge.merged);
+            traceTarget.current={sheetId:alignment.sheetId,version:alignment.version,point:{row:top,col:left},end:{row:bottom,col:right}};
+            try {
+              const result=await alignment.api.commands.execute("plugin:hanabok-formulas/trace",null);
+              if (!result.ok) throw Error("병합 영역을 선택할 수 없습니다.");
+            } finally {traceTarget.current=null;}
+          }}
+          apply={request=>replaceSheet(alignment,bytes=>"action" in request
+            ?editMerge(bytes,alignment.name,alignment.range,request)
+            :editStyle(bytes,alignment.name,alignment.range,request))}/>}
       {cellStyle && canEdit && cellStyle.api===editorApiRef.current &&
         <StyleDialog draft={cellStyle} busy={saving||transforming} close={()=>setCellStyle(null)}
           apply={patch=>replaceSheet(cellStyle,bytes=>editStyle(bytes,cellStyle.name,cellStyle.range,patch))}/>}
@@ -699,6 +737,7 @@ export default function SpreadsheetPanel({
           </RibbonMenu>
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
+        onSheetAlignment={()=>void openAlignment()}
         onSheetBorders={()=>void openCellStyle(true)}
         onStyles={()=>void openCellStyle()}
         onCalculation={()=>void openCalculation()}

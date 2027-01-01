@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1355,
+      "adapter": 1365,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 790
+      "unknown": 780
     },
     "byStatus": {
-      "roundtrip-tested": 1465,
+      "roundtrip-tested": 1475,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 790,
+      "proposed": 780,
       "specified": 10
     }
   },
@@ -8082,19 +8082,28 @@
       ],
       "ooxmlHints": "alignment,mergeCells",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxMerge.js",
+          "src/adapters/office/xlsxShiftCells.js",
+          "src/adapters/office/xlsxBorders.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxAlignmentDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 맞춤과 병합에서 선택 영역 가운데·양쪽·분산·축소 맞춤과 읽기 방향을 지정한다. 병합의 값 손실을 차단하고 전체 선택, 빈 영역 복사, 빈 행·열 삽입 뒤 병합과 수식 참조를 Excel에서 대조한다."
       },
       "featureCount": 10,
       "featureIds": [

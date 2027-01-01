@@ -122,7 +122,7 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
-  onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
+  onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
@@ -352,6 +352,7 @@ export function OfficeRibbon({
   onClose,
   onSpacing,
   onLists,
+  onSheetAlignment,
   onSheetBorders,
   onStyles,
   onScriptFonts,
@@ -437,6 +438,7 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
+    if (onSheetAlignment && engineKey==="betteroffice-xlsx") items.push({label:"맞춤과 병합",keywords:"선택 영역 가운데 양쪽 분산 정렬 축소 읽기 방향 셀 복사 행 열 삽입",disabled:busy || !canEdit,onRun:onSheetAlignment});
     if (onSheetBorders && engineKey==="betteroffice-xlsx") items.push({label:"테두리 상세",keywords:"이중 굵은 가는 점선 대각선 RGB 테마 선 색 회전 세로 쓰기 정렬",disabled:busy || !canEdit,onRun:onSheetBorders});
     if (onStyles && engineKey==="betteroffice-xlsx") items.push({label:"셀 스타일",keywords:"테마 글꼴 자동 위첨자 아래첨자 회계 밑줄 채우기 색조 중복 합치기",disabled:busy || !canEdit,onRun:onStyles});
     if (onCalculation) items.push({label:"계산 옵션",keywords:"수식 재계산 자동 반복 현재 시트 계산 캐시 무효화 의존성 데이터 표",disabled:busy || !canEdit,onRun:onCalculation});
@@ -467,7 +469,7 @@ export function OfficeRibbon({
     return items;
   }, [
     onSave, canSave, onPrint, onDownload, saving, onSubmitApproval, canEdit, loading,
-    onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
+    onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
     onPageLayout, onLineNumbers, onNotes, onIndex, onReferences, onRevisions, onComments,
     onFloatingShape, onMailMerge, onControls, onAdvancedFind, onConversion, copyRestricted, properties,
   ]);
@@ -647,7 +649,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon sheetSizes={sheetSizes} onAdvancedFind={onAdvancedFind} key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
-      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} onSheetBorders={onSheetBorders} onStyles={onStyles} />
+      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} onSheetAlignment={onSheetAlignment} onSheetBorders={onSheetBorders} onStyles={onStyles} />
   ) : (
     <div className="hb-home">
       {term ? (

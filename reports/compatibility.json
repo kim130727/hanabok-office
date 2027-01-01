@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1338,
-  "implementationRate": 70.2,
+  "contractCount": 1348,
+  "implementationRate": 70.5,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2105,
-    "roundtripTested": 1465,
+    "implemented": 2115,
+    "roundtripTested": 1475,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1355,
+    "adapter": 1365,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 790
+    "unknown": 780
   },
   "byStatus": {
-    "roundtrip-tested": 1465,
+    "roundtrip-tested": 1475,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 790,
+    "proposed": 780,
     "specified": 10
   },
   "contracts": [
@@ -10743,6 +10743,86 @@
     {
       "id": "XLSX-960",
       "title": "세로 텍스트 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-961",
+      "title": "선택 영역 가운데 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-962",
+      "title": "양쪽 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-963",
+      "title": "분산 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-964",
+      "title": "텍스트 축소 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-965",
+      "title": "세로 분산 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-966",
+      "title": "셀 읽기 방향",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-967",
+      "title": "병합에 여러 값 경고",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-968",
+      "title": "병합 셀 선택 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-969",
+      "title": "병합 셀 복사 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-970",
+      "title": "병합 셀 행열 삽입",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

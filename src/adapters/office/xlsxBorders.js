@@ -28,9 +28,9 @@ export function inspectDetail(xf,border) {
       for (const key of directions) if (enabled(border,key)) edges[key]=brush;
     } else if (sides.includes(edge.name)) edges[edge.name]=brush;
   }
-  const {textRotation,vertical="bottom"}=xf.alignment?.attrs??{};
+  const {textRotation,vertical="bottom",horizontal="general",readingOrder="0"}=xf.alignment?.attrs??{};
   const angle=Number(textRotation??0);
-  return {edges,vertical,rotation:angle>90 && angle<=180?90-angle:angle};
+  return {edges,vertical,horizontal,readingOrder:Number(readingOrder),shrinkToFit:enabled(xf.alignment,"shrinkToFit"),rotation:angle>90 && angle<=180?90-angle:angle};
 }
 
 function validate(brush,theme) {
@@ -42,15 +42,28 @@ function validate(brush,theme) {
     throw Error("테마 선 색을 확인하세요.");
 }
 
-export function detailPatch({edges={},rotation,vertical},theme) {
+export function detailPatch({edges={},rotation,vertical,horizontal,shrinkToFit,readingOrder},theme) {
   const alignment={};
+  if (horizontal!==undefined) {
+    if (!["general","centerContinuous","justify","distributed"].includes(horizontal)) throw Error("가로 맞춤을 확인하세요.");
+    alignment.horizontal=horizontal;
+  }
+  if (readingOrder!==undefined) {
+    if (![0,1,2].includes(readingOrder)) throw Error("읽기 방향을 확인하세요.");
+    alignment.readingOrder=readingOrder;
+  }
+  if (shrinkToFit!==undefined) {
+    if (typeof shrinkToFit!=="boolean") throw Error("축소 맞춤을 확인하세요.");
+    alignment.shrinkToFit=Number(shrinkToFit);
+    if (shrinkToFit) alignment.wrapText=0;
+  }
   if (rotation!==undefined) {
     if (!Number.isInteger(rotation) || (rotation!==255 && Math.abs(rotation)>90))
       throw Error("텍스트 각도는 -90~90 사이의 정수로 입력하세요.");
     alignment.textRotation=rotation<0?90-rotation:rotation;
   }
   if (vertical!==undefined) {
-    if (!["top","center","bottom"].includes(vertical)) throw Error("세로 위치를 확인하세요.");
+    if (!["top","center","bottom","distributed"].includes(vertical)) throw Error("세로 위치를 확인하세요.");
     alignment.vertical=vertical;
   }
   for (const [key,brush] of Object.entries(edges)) {

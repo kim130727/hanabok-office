@@ -318,6 +318,11 @@ function updateSheet(xml,model,area) {
   return splice(xml,edits);
 }
 
+// Create blank cells in order for a checked, empty merge-copy destination.
+export function materializeRange(xml,area) {
+  return updateSheet(xml,{style:id=>Number(id??0)},area);
+}
+
 export function editStyle(bytes,name,range,options) {
   const sheet=openSheet(bytes,name),area=areaOf(range);
   const info=parts(sheet),model=compile(info,options);

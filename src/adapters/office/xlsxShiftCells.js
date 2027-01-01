@@ -1,7 +1,7 @@
 import {strToU8,zipSync} from "fflate";
 import {walk,openSheet,assertWritable} from "./xlsxRangeParts.js";
 import {attributes,columnName} from "./xlsxDimensions.js";
-import {position} from "./xlsxRangeEdit.js";
+import {position,rectangle} from "./xlsxRangeEdit.js";
 import {shiftPlan,shiftKind,rewriteRefs} from "./xlsxShiftPlan.js";
 
 const encode=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
@@ -9,8 +9,8 @@ const unsupported=()=>{throw Error("병합, 표, 보호, 링크, 메모, 그리�
 const disallowed=new Set(["mergeCell","autoFilter","tablePart","hyperlink","drawing","legacyDrawing","picture",
   "dataValidation","conditionalFormatting","pivotTableParts","extLst","protectedRanges","rowBreaks","colBreaks"]);
 
-function inspect(xml,local) {
-  const rows=[],cols=[],formulas=[],hiddenRows=new Set(),hiddenCols=new Set();
+function inspect(xml,local,insert=false) {
+  const merges=[],rows=[],cols=[],formulas=[],hiddenRows=new Set(),hiddenCols=new Set();
   let data,dimension,columns,total=0;
   walk(xml,(n,parent)=>{
     const a=n.attrs;
@@ -25,6 +25,10 @@ function inspect(xml,local) {
     }
     if (!local) {
       if (["conditionalFormatting","dataValidation"].includes(n.name)) unsupported();
+      return;
+    }
+    if (insert && n.name==="mergeCell" && parent?.name==="mergeCells" && !n.prefix) {
+      merges.push(n);
       return;
     }
     if (disallowed.has(n.name) || n.prefix) unsupported();
@@ -64,7 +68,7 @@ function inspect(xml,local) {
     }
   });
   if (local && !data) unsupported();
-  return {data,dimension,columns,rows,cols,formulas,hiddenRows,hiddenCols};
+  return {merges,data,dimension,columns,rows,cols,formulas,hiddenRows,hiddenCols};
 }
 
 function replace(xml,changes) {
@@ -84,6 +88,15 @@ function shiftedSheet(xml,info,plan,name) {
   const tag=n=>xml.slice(n.start,n.tagEnd);
   const open=n=>tag(n).replace(/\/>$/,">");
   let minR=Infinity,minC=Infinity,maxR=0,maxC=0,cellCount=0;
+  for (const merge of info.merges) {
+    const {left,right,top,bottom}=rectangle(merge.attrs.ref);
+    const x=c=>row?c+1:map(c+1,1),y=r=>row?map(r+1,1):r+1;
+    if (x(right)>16384 || y(bottom)>1048576) throw Error("병합 영역이 시트 끝을 넘습니다.");
+    const ref=columnName(x(left))+y(top)+":"+columnName(x(right))+y(bottom);
+    changes.push([merge,attributes(tag(merge),{ref})+xml.slice(merge.tagEnd,merge.end)]);
+    minR=Math.min(minR,y(top));maxR=Math.max(maxR,y(bottom));
+    minC=Math.min(minC,x(left));maxC=Math.max(maxC,x(right));
+  }
   function ensure(index) {
     if (index>1048576) throw Error("마지막 행을 넘겨 이동할 수 없습니다.");
     if (!rows.has(index)) rows.set(index,{cells:new Map()});
@@ -150,11 +163,21 @@ function shiftedSheet(xml,info,plan,name) {
   return replace(xml,changes);
 }
 
+// A blank full line inserted at the first edge shifts the merge. An
+// insertion between its endpoints expands it and preserves the anchor.
+function insertPlan({axis,index}) {
+  const row=axis==="row",max=row?1048576:16384;
+  if ((!row && axis!=="column") || !Number.isInteger(index) || index<1 || index>max)
+    throw Error("삽입할 행 또는 열 위치를 확인하세요.");
+  const map=n=>n>=index?n+1:n;
+  return {row,line:true,max,map,copies:new Map(),interval:(a,b)=>[map(a),map(b)]};
+}
+
 export function shiftCells(bytes,name,request) {
   const {zip,path,read,xml}=openSheet(bytes,name);
-  const kind=shiftKind(request.command);
-  const info=inspect(xml,true);
-  const plan=shiftPlan(request,kind.row?info.hiddenRows:info.hiddenCols);
+  const insert=request.command==="xlsx.970";
+  const info=inspect(xml,true,insert);
+  const plan=insert?insertPlan(request):shiftPlan(request,shiftKind(request.command).row?info.hiddenRows:info.hiddenCols);
   const parts=Object.create(null);
   walk(read("xl/workbook.xml"),n=>{
     if (["definedName","workbookProtection","externalReference","pivotCaches"].includes(n.name)) unsupported();
