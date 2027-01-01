@@ -30,7 +30,7 @@ export function parseSize(axis,value) {
   return Math.round(value*100)/100;
 }
 
-function attributes(tag,patch) {
+export function attributes(tag,patch) {
   const pending={...patch};
   // Match whole quoted attributes so values containing equals signs or
   // attribute-like strings are never interpreted as markup.

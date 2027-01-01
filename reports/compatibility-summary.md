@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1218건
-- **기능 구현률 (참고 지표)**: 66.2% (1985 / 3000)
+- **상세 계약(Contract) 작성 수**: 1228건
+- **기능 구현률 (참고 지표)**: 66.5% (1995 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1235 | 41.2% |
-| `unknown` | 910 | 30.3% |
+| `adapter` | 1245 | 41.5% |
+| `unknown` | 900 | 30.0% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1345 | 44.8% |
-| `proposed` | 910 | 30.3% |
+| `roundtrip-tested` | 1355 | 45.2% |
+| `proposed` | 900 | 30.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1260,3 +1260,13 @@
 | `XLSX-838` | 표준 열 너비 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-839` | 최대 행 끝 이동 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-840` | 최대 열 끝 이동 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-841` | 셀 삽입 오른쪽 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-842` | 셀 삽입 아래 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-843` | 셀 삭제 왼쪽 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-844` | 셀 삭제 위 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-845` | 행 복제 삽입 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-846` | 열 복제 삽입 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-847` | 행 드래그 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-848` | 열 드래그 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-849` | 숨김 행 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-850` | 숨김 열 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |

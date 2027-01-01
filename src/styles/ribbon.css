@@ -306,6 +306,20 @@
   white-space: nowrap;
 }
 
+/* Keep the sheet's two cell menus and the final tools menu visible together. */
+@container ribbon (1040px < width < 1440px) {
+  .hanabok-office-root .hb-home:has(.hb-cell-actions) .hb-group {
+    padding-inline: 3px;
+  }
+  .hanabok-office-root .hb-home:has(.hb-cell-actions) .hb-key {
+    padding-inline: 3px;
+    min-width: 24px;
+  }
+  .hanabok-office-root .hb-home:has(.hb-cell-actions) .hb-arrow {
+    min-width: 16px;
+  }
+}
+
 /* Responsive container queries so single-row pill never overflows at 1024px or 960px */
 @container ribbon (max-width: 1040px) {
   .hanabok-office-root .hb-group {

@@ -1,8 +1,11 @@
-import {changeDimensions} from "../adapters/office/xlsxDimensions.js";
+import {XlsxShiftDialog,useLineDrag,type ShiftDraft} from "./XlsxShiftDialog";
+import {shiftKind,shiftLabels,type ShiftCommand,type ShiftRequest} from "../adapters/office/xlsxShiftPlan.js";
+import {editStructure} from "../adapters/office/xlsxShiftCells.js";
+import {changeDimensions,columnName} from "../adapters/office/xlsxDimensions.js";
 import {RibbonMenu} from "./HomeRibbon";
 import {XlsxSizeDialog,initialChange,sizeLabels,type SizeDraft,type SizeCommand} from "./XlsxSizeDialog";
 import {XlsxRangeEditor,rangeShortcut,type RangeDraft} from "./XlsxRangeEditor";
-import {editSteps} from "../adapters/office/xlsxRangeEdit.js";
+import {editSteps,selectionText} from "../adapters/office/xlsxRangeEdit.js";
 import {lineSteps,clearAnnotation} from "../adapters/office/xlsxRangeParts.js";
 import {dateCommit,uses1904,setDateSystem} from "../adapters/office/xlsxDates.js";
 import {useXlsxDates} from "./useXlsxDates";
@@ -97,6 +100,8 @@ export default function SpreadsheetPanel({
     setPrecisionWarning(false);
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [shiftDraft,setShiftDraft]=useState<ShiftDraft|null>(null);
+  useEffect(()=>setShiftDraft(null),[fileBytes,canEdit]);
   const [sizeDraft,setSizeDraft]=useState<SizeDraft|null>(null);
   const activeSheet=useRef("");
   useEffect(()=>setSizeDraft(null),[fileBytes,canEdit]);
@@ -165,6 +170,39 @@ export default function SpreadsheetPanel({
         void dates.previewSelection(snapshot.selection,date1904);
     },
   })],[date1904]);
+  async function openShift(command:ShiftCommand,drag?:ShiftRequest) {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const current=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===(current?.sheetId??activeSheet.current));
+      if (!sheet?.editable) throw Error("편집할 수 있는 시트를 선택하세요.");
+      const cells=current?.cells;
+      const {row,line}=shiftKind(command);
+      const label=(p:{row:number;col:number})=>row?String(p.row+1):columnName(p.col+1);
+      const start=cells?label(cells.anchor):row?"1":"A";
+      const end=cells?label(cells.focus):start;
+      const range=line?(start===end?start:start+":"+end):cells?selectionText(cells):"A1";
+      setShiftDraft({api,name:sheet.name,version:read.version,request:drag??{command,range}});
+    } catch(err) {setMessage(err instanceof Error?err.message:"셀 선택을 확인하세요.");}
+  }
+  const lineDrag=useLineDrag(canEdit&&!saving&&!transforming,request=>void openShift(request.command,request));
+  async function replaceSheet({api,version}:SizeDraft|ShiftDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
+    if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
+      throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
+    const before=await api.save();
+    const changed=await modify(before);
+    if (changed===before) throw Error("변경할 항목이 없습니다. 범위를 확인하세요.");
+    assertExternalPreserved(external,changed);
+    if (version!==await api.version() || api!==editorApiRef.current) throw Error("문서가 변경되었습니다.");
+    setCommands(null);
+    editorApiRef.current=null;
+    setFileBytes(changed);
+    setSheetNonce(n=>n+1);
+    markDirty();
+  }
   async function openSize(command:SizeCommand) {
     const api=editorApiRef.current;
     if (!api || transforming || saving) return;
@@ -338,21 +376,11 @@ export default function SpreadsheetPanel({
         }}/>}
       {sizeDraft && canEdit && sizeDraft.api===editorApiRef.current && <XlsxSizeDialog draft={sizeDraft} saving={saving}
         close={()=>{setSizeDraft(null);if (sizeDraft.api===editorApiRef.current) sizeDraft.api.focus();}}
-        apply={async change=>{
-          const {api,version,name}=sizeDraft;
-          if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
-            throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
-          const before=await api.save();
-          const changed=changeDimensions(before,name,change);
-          if (changed===before) throw Error("변경할 항목이 없습니다. 범위를 확인하세요.");
-          assertExternalPreserved(external,changed);
-          if (version!==await api.version() || api!==editorApiRef.current) throw Error("문서가 변경되었습니다.");
-          setCommands(null);
-          editorApiRef.current=null;
-          setFileBytes(changed);
-          setSheetNonce(n=>n+1);
-          markDirty();
-        }}/>}
+        apply={change=>replaceSheet(sizeDraft,bytes=>changeDimensions(bytes,sizeDraft.name,change))}/>}
+      {shiftDraft && canEdit && shiftDraft.api===editorApiRef.current &&
+        <XlsxShiftDialog saving={saving} draft={shiftDraft}
+          close={()=>{setShiftDraft(null);if (shiftDraft.api===editorApiRef.current) shiftDraft.api.focus();}}
+          apply={request=>replaceSheet(shiftDraft,bytes=>editStructure(bytes,shiftDraft.name,request))}/>}
       {rangeDraft && canEdit && rangeDraft.api===editorApiRef.current &&
         <XlsxRangeEditor saving={saving} draft={rangeDraft} close={()=>{
           setRangeDraft(null);
@@ -411,7 +439,17 @@ export default function SpreadsheetPanel({
           setPrecisionWarning(false);
         }}/>}
       <OfficeRibbon
-        sheetSizes={<div className="hb-split">
+        sheetSizes={<>
+        <div className="hb-split hb-cell-actions">
+          <button type="button" className="hb-key" aria-label="셀 삽입" title="셀 삽입 · 오른쪽으로"
+            disabled={!canEdit||!commands||saving||transforming} onClick={()=>void openShift("xlsx.841")}>삽입</button>
+          <RibbonMenu label="셀 삽입과 삭제 옵션" className="hb-arrow" disabled={!canEdit||!commands||saving||transforming}>
+            {(Object.keys(shiftLabels) as ShiftCommand[]).map(id=>
+              <button type="button" className="hb-key" key={id} data-command={id}
+                onClick={()=>void openShift(id)}>{shiftLabels[id]}</button>)}
+          </RibbonMenu>
+        </div>
+        <div className="hb-split">
           <button type="button" className="hb-key" aria-label="행 높이 설정" title="행 높이 설정"
             disabled={!canEdit||!commands||saving||transforming} onClick={() =>void openSize("xlsx.833")}>크기</button>
           <RibbonMenu label="행과 열 옵션" className="hb-arrow" disabled={!commands||saving||transforming}>
@@ -420,7 +458,7 @@ export default function SpreadsheetPanel({
                 disabled={!canEdit && id!=="xlsx.839" && id!=="xlsx.840"}
                 onClick={() =>void openSize(id)}>{sizeLabels[id]}</button>)}
           </RibbonMenu>
-        </div>}
+        </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onMathFunctions={async()=>{
           const api=editorApiRef.current;
@@ -1026,6 +1064,7 @@ export default function SpreadsheetPanel({
         }
       />
 
+      {lineDrag.hint && <div role="status" className="absolute bottom-8 right-4 z-50 rounded-md bg-slate-900 px-3 py-2 text-sm text-white pointer-events-none">{lineDrag.hint}</div>}
       {dates.preview && <div role="status" className="bg-blue-50 px-3 py-1 text-xs text-blue-950">{dates.preview}</div>}
       {precisionWarning && canEdit && <div role="status" className="flex items-center justify-between gap-2 bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
         16자리 이상 정수는 정밀도 손실을 막기 위해 텍스트로 저장합니다.
@@ -1040,7 +1079,7 @@ export default function SpreadsheetPanel({
           {message}
         </div>
       ) : (
-        <div onKeyDownCapture={event => {
+        <div {...lineDrag.handlers} onKeyDownCapture={event => {
           if (event.key==="Escape") dates.trackInput("");
           dates.copyDate(event);
           const api=editorApiRef.current;

@@ -18,7 +18,7 @@ export function walk(xml,close) {
   });
   parser.on("text",text=>{
     const top=stack.at(-1);
-    if (top && (top.name==="Row" || top.name==="Column")) top.text=(top.text??"")+text;
+    if (top && (top.name==="Row" || top.name==="Column" || top.name==="f")) top.text=(top.text??"")+text;
   });
   parser.on("closetag",()=>{
     const node=stack.pop();

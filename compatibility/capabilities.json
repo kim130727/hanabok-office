@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1235,
+      "adapter": 1245,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 910
+      "unknown": 900
     },
     "byStatus": {
-      "roundtrip-tested": 1345,
+      "roundtrip-tested": 1355,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 910,
+      "proposed": 900,
       "specified": 10
     }
   },
@@ -7518,19 +7518,26 @@
       ],
       "ooxmlHints": "row,col,sheetData,f",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxShiftCells.js",
+          "src/adapters/office/xlsxShiftPlan.js",
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/adapters/office/xlsxDimensions.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxShiftDialog.tsx"
+        ],
+        "notes": "셀 삽입과 삭제, 행열 복제·이동, 보이는 항목 복사를 지원한다. A1 참조를 갱신하고 WASM으로 재계산한다. 분리되는 수식 범위와 특수 구조는 거부한다."
       },
       "featureCount": 10,
       "featureIds": [

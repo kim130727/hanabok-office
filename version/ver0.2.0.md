@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 셀 삽입 삭제
+
+- **완료** — [XLSX-841~850 셀 삽입과 삭제](../docs/하나복오피스_XLSX_셀_삽입과_삭제.md)를 구현했다. 홈 탭의 셀 그룹에서 선택 영역을 오른쪽·아래로 밀거나 왼쪽·위로 당기고, 행·열을 복제하거나 보이는 항목만 복사할 수 있다. Shift를 누른 채 머리글을 끌어 이동하고 위치를 확인한다.
+- **저장과 재열기** — 다른 시트의 A1 참조를 포함한 수식을 갱신하고 별도 WASM 핸들에서 재계산한다. 한국어 Excel 16.0.20729에서 합성 문서의 저장본과 재저장본 각각 12개 셀과 다른 시트의 참조, 숫자 서식, 숨김과 행 높이를 대조했다. A1을 11에서 111로 바꾸면 합계는 197에서 297로, H1은 34에서 134로 갱신됐다. Check!A1은 23으로 유지됐다.
+- **검증** — 신규 8건 포함 전체 테스트 604건, 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 기능 계약 1,228건, UI 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,995/3,000개(66.5%)다.
+- **화면** — 웹과 데스크톱 빌드에서 메뉴 키보드 조작, 범위 선택, 오류와 취소, 머리글 드래그, 360px 폭, 다운로드와 재저장을 확인했다. [웹 메뉴](../verification/ribbon-snapshots/demo/xlsx-shifts-menu.png) · [웹 보이는 행만 복사](../verification/ribbon-snapshots/demo/xlsx-shifts.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-shifts-narrow.png) · [데스크톱 메뉴](../verification/ribbon-snapshots/desktop/xlsx-shifts-menu.png) · [데스크톱 보이는 행만 복사](../verification/ribbon-snapshots/desktop/xlsx-shifts.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-shifts-narrow.png)
+- **제한과 미확인** — 적용하면 편집기를 다시 열어 실행 취소 이력과 선택 위치가 초기화될 수 있다. 행·열 복제와 이동은 최대 4,096개, 시트의 입력·출력은 각각 10만 셀까지다. 병합·표·보호·특수 참조와 분리되는 수식 범위 등은 변경을 거부한다. Windows 설치판과 다른 Excel 버전은 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-851~860 워크북 시트 편집.
+
 ## 2027-01-01 · postech 행열 크기와 숨김
 
 - **완료** — [XLSX-831~840 행열 크기와 숨김](../docs/하나복오피스_XLSX_행열_크기와_숨김.md)을 구현했다. 홈 탭의 크기 메뉴에서 숨김 해제, 여러 행의 높이와 열의 너비, 시트 기본 크기와 마지막 행·열 이동을 지원한다. 머리글 드래그는 기존 WASM 편집기의 안내선과 크기 변경 동작을 사용한다.

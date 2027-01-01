@@ -1,0 +1,86 @@
+{
+  "id": "XLSX-846",
+  "title": "열 복제 삽입",
+  "scope": "셀 삽입 삭제 및 열 복제 삽입",
+  "out_of_scope": [
+    "여러 시트 동시 편집",
+    "병합과 표, 그리기, 특수 참조가 있는 문서",
+    "불연속 영역"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/move-or-copy-cells-rows-and-columns",
+      "clause": "Move or copy cells, rows, and columns",
+      "qnames": [
+        "sheetData",
+        "row",
+        "col",
+        "c",
+        "f"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml",
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.846",
+    "range": "B"
+  },
+  "require": [
+    "편집 가능한 시트의 연속 범위"
+  ],
+  "behavior": [
+    "숨긴 열을 포함하여 선택 열을 바로 오른쪽에 복제한다.",
+    "주소와 수식 참조를 갱신하고 WASM으로 계산한 뒤 다시 연다."
+  ],
+  "ensure": [
+    "인접 데이터와 스타일 보존",
+    "저장 및 재저장 후 참조와 계산 결과 일치"
+  ],
+  "failures": {
+    "invalid": "시트 끝 초과, 보호, 지원하지 않는 종속 구조와 수식은 오류를 표시하고 적용하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 및 한국어 Excel의 셀 값, 수식, 숨김과 서식 대조"
+  },
+  "tests": [
+    "XLSX-841~850"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxShiftCells.js",
+      "src/adapters/office/xlsxShiftPlan.js",
+      "src/adapters/office/xlsxRangeParts.js",
+      "src/adapters/office/xlsxDimensions.js",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxShiftDialog.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/shifts.test.mjs",
+      "verification/xlsx/shifts.spec.mjs",
+      "verification/office-oracle/xlsx-shift-cases.mjs",
+      "verification/office-oracle/write-xlsx-shifts.mjs",
+      "verification/office-oracle/capture-xlsx-shifts.ps1",
+      "verification/office-oracle/compare-xlsx-shifts.mjs"
+    ]
+  }
+}
