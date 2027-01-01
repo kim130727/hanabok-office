@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1188,
-  "implementationRate": 65.2,
+  "contractCount": 1198,
+  "implementationRate": 65.5,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1955,
-    "roundtripTested": 1315,
+    "implemented": 1965,
+    "roundtripTested": 1325,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1205,
+    "adapter": 1215,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 940
+    "unknown": 930
   },
   "byStatus": {
-    "roundtrip-tested": 1315,
+    "roundtrip-tested": 1325,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 940,
+    "proposed": 930,
     "specified": 10
   },
   "contracts": [
@@ -9543,6 +9543,86 @@
     {
       "id": "XLSX-810",
       "title": "입력값 맨 앞 작은따옴표",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-811",
+      "title": "1900 날짜 체계",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-812",
+      "title": "1904 날짜 체계",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-813",
+      "title": "1900 윤년 호환",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-814",
+      "title": "날짜 체계 간 붙여넣기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-815",
+      "title": "음수 날짜 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-816",
+      "title": "시간 24시간 초과",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-817",
+      "title": "시간 음수 입력",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-818",
+      "title": "날짜 소수 부분",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-819",
+      "title": "날짜 경계 직렬화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-820",
+      "title": "타임존 없는 날짜 저장",
       "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",

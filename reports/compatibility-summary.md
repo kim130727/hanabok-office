@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1188건
-- **기능 구현률 (참고 지표)**: 65.2% (1955 / 3000)
+- **상세 계약(Contract) 작성 수**: 1198건
+- **기능 구현률 (참고 지표)**: 65.5% (1965 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1205 | 40.2% |
-| `unknown` | 940 | 31.3% |
+| `adapter` | 1215 | 40.5% |
+| `unknown` | 930 | 31.0% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1315 | 43.8% |
-| `proposed` | 940 | 31.3% |
+| `roundtrip-tested` | 1325 | 44.2% |
+| `proposed` | 930 | 31.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1230,3 +1230,13 @@
 | `XLSX-808` | 수식처럼 보이는 텍스트 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-809` | 빈 문자열과 진짜 빈 셀 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-810` | 입력값 맨 앞 작은따옴표 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-811` | 1900 날짜 체계 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-812` | 1904 날짜 체계 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-813` | 1900 윤년 호환 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-814` | 날짜 체계 간 붙여넣기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-815` | 음수 날짜 표시 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-816` | 시간 24시간 초과 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-817` | 시간 음수 입력 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-818` | 날짜 소수 부분 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-819` | 날짜 경계 직렬화 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-820` | 타임존 없는 날짜 저장 | P0 | `adapter` | `roundtrip-tested` | No |

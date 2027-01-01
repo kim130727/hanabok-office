@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 날짜 일련번호
+
+- **완료** — [XLSX-811~820 날짜 체계와 누적 시간](../docs/하나복오피스_XLSX_날짜_체계와_누적_시간.md)을 구현했다. 파일 → 환경에서 1900년과 1904년을 선택한다. 통합 문서의 숫자는 유지한다. 기준 변경 시 편집기를 다시 열어 실행 취소 기록이 초기화된다. 단일 날짜 복사와 누적·음수 시간, 시간대 없는 ISO 입력을 지원한다.
+- **계산과 저장** — 한국어 Excel 16.0.20729에서 체계별 최초 저장본과 재저장본 4개를 확인했다. 파일별 31개 셀의 일련번호와 표시값을 검증했다. 1900년의 일련번호 60과 양쪽 체계의 마지막 날짜, 일광 절약 시간 전환 시각을 포함한다.
+- **검증** — 날짜 테스트 7건, 전체 테스트 584건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run, 기능 계약 1,198건, UI 매핑과 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,965/3,000개(65.5%)다.
+- **화면** — 웹과 데스크톱 빌드에서 날짜 셀 선택, Ctrl+C와 Ctrl+V, 설정 방향키와 Esc, 360px 폭, 편집본 저장과 재열기를 확인했다. [웹 설정](../verification/ribbon-snapshots/demo/xlsx-dates.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-dates-narrow.png) · [웹 음수 시간](../verification/ribbon-snapshots/demo/xlsx-negative-time.png) · [데스크톱 설정](../verification/ribbon-snapshots/desktop/xlsx-dates.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-dates-narrow.png) · [데스크톱 음수 시간](../verification/ribbon-snapshots/desktop/xlsx-negative-time.png)
+- **제한과 미확인** — 1904 음수 날짜와 시간은 WASM 셀에 #으로 보이며 지원하는 서식에 한해 선택 시 Excel 표시값을 별도로 안내한다. 붙여넣기 자동 변환은 키보드로 복사한 단일 날짜 값에 적용한다. 체계 변경 후 9999년을 넘는 날짜는 WASM에서 다섯 자리 연도로 표시될 수 있다. 기본 날짜 형식은 지역 설정에 따라 표시 순서가 다를 수 있다. Windows 설치판과 다른 Excel 빌드는 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-821~830 셀 입력 상세.
+
 ## 2027-01-01 · postech 셀 타입 세부
 
 - **완료** — [XLSX-801~810 셀 입력과 숫자 구분자](../docs/하나복오피스_XLSX_셀_입력과_숫자_구분자.md)를 구현했다. 선행 0과 긴 정수는 텍스트로 보존하고 16자리 이상 정수 입력 시 정밀도 안내를 표시한다. 파일 → 환경에서 소수 및 천 단위 구분자를 설정할 수 있다.

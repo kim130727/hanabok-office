@@ -1,3 +1,5 @@
+import {dateCommit,uses1904,setDateSystem} from "../adapters/office/xlsxDates.js";
+import {useXlsxDates} from "./useXlsxDates";
 import {defaultSeparators,parseCellInput} from "../adapters/office/xlsxCellInput.js";
 import {XlsxInputSettings} from "./XlsxInputSettings";
 import {assertExternalPreserved,readExternalIndex,type ExternalIndex} from "../adapters/office/xlsxExternalFunctions.js";
@@ -88,14 +90,7 @@ export default function SpreadsheetPanel({
     setSettingsOpen(false);
     setPrecisionWarning(false);
   }, [doc.id]);
-  const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
-    id:"hanabok-formulas",
-    beforeCellCommit:(_,cell) => cell.kind === "formula"
-      ? optionCommit(cell.input) : parseCellInput(cell.input, separators.current),
-    createState:()=>({}),
-    initialize:({snapshot})=>{selection.current=snapshot.selection;},
-    onEvent:({snapshot})=>{selection.current=snapshot.selection;},
-  })],[]);
+  const [date1904,setDate1904]=useState(false);
   const [gallery,setGallery]=useState<{api:XlsxAsyncEditorApi;dest:Destination}|null>(null);
   useEffect(()=>setGallery(null),[fileBytes,canEdit]);
   const [formulaOpen, setFormulaOpen] = useState(false);
@@ -129,6 +124,19 @@ export default function SpreadsheetPanel({
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),
   });
+  const dates=useXlsxDates(editorApiRef,selection,date1904,setMessage);
+  const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
+    id:"hanabok-formulas",
+    beforeCellCommit:(_,cell) => cell.kind === "formula"
+      ? optionCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current),
+    createState:()=>({}),
+    initialize:({snapshot})=>{selection.current=snapshot.selection;},
+    onEvent:({snapshot},event)=>{
+      selection.current=snapshot.selection;
+      if (event.type==="selection-change" || event.type==="selection-settle" || event.type==="document-change")
+        void dates.previewSelection(snapshot.selection,date1904);
+    },
+  })],[date1904]);
   const engine = useEngineLifecycle(fileBytes, editorApiRef, reportError, setMessage);
 
   const handleTransformSheet = useCallback(
@@ -239,6 +247,7 @@ export default function SpreadsheetPanel({
         if (!controller.signal.aborted) {
           setExternal(readExternalIndex(bytes));
           rememberOriginal(buffer, etag);
+          setDate1904(uses1904(bytes));
           setFileBytes(prepareXlsxForEditing(bytes));
           setMessage("편집기를 초기화하는 중...");
         }
@@ -277,9 +286,30 @@ export default function SpreadsheetPanel({
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
         }}/>}
-      {settingsOpen && canEdit && <XlsxInputSettings current={separators.current}
+      {settingsOpen && canEdit && <XlsxInputSettings current={separators.current} date1904={date1904} busy={transforming || saving}
         close={() => setSettingsOpen(false)}
-        apply={next => {
+        apply={async (next,system) => {
+          const api=editorApiRef.current;
+          if (!api || !canEdit || transforming || saving) return;
+          if (system!==date1904) {
+            setTransforming(true);
+            try {
+              const bytes=await api.save();
+              if (api!==editorApiRef.current) return;
+              const changed=setDateSystem(bytes,system);
+              assertExternalPreserved(external,changed);
+              setCommands(null);
+              editorApiRef.current=null;
+              setDate1904(system);
+              setFileBytes(changed);
+              setSheetNonce(n=>n+1);
+              markDirty();
+            } catch(error) {
+              setSettingsOpen(false);
+              reportError(error);
+              return;
+            } finally {setTransforming(false);}
+          }
           separators.current = next;
           setSettingsOpen(false);
           setPrecisionWarning(false);
@@ -890,6 +920,7 @@ export default function SpreadsheetPanel({
         }
       />
 
+      {dates.preview && <div role="status" className="bg-blue-50 px-3 py-1 text-xs text-blue-950">{dates.preview}</div>}
       {precisionWarning && canEdit && <div role="status" className="flex items-center justify-between gap-2 bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
         16자리 이상 정수는 정밀도 손실을 막기 위해 텍스트로 저장합니다.
         <button type="button" className="shrink-0 font-semibold underline" onClick={() => setPrecisionWarning(false)}>닫기</button>
@@ -903,10 +934,14 @@ export default function SpreadsheetPanel({
           {message}
         </div>
       ) : (
-        <div onInputCapture={event => {
+        <div onKeyDownCapture={event => {
+          if (event.key==="Escape") dates.trackInput("");
+          dates.copyDate(event);
+        }} onInputCapture={event => {
           const field = event.target;
           if (field instanceof HTMLElement && field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
             const value = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : field.textContent || "";
+            dates.trackInput(value);
             setPrecisionWarning(!!parseCellInput(value, separators.current).precision);
           }
         }} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
@@ -922,7 +957,7 @@ export default function SpreadsheetPanel({
             i18n={ko}
             readOnly={!canEdit}
             downloadOnSave={false}
-            onDocumentChange={() => markDirty()}
+            onDocumentChange={() => {markDirty(); void dates.formatDuration();}}
             onReady={(api) => {
               if (!engine.acceptReady()) return;
               editorApiRef.current = api;
