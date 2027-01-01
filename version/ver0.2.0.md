@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 수식 문법 상세
+
+- **완료** — [XLSX-871~880 수식 문법 상세](../docs/하나복오피스_XLSX_수식_문법_상세.md)의 단항 부호, 거듭제곱, 백분율, 참조 연산, 인용과 배열 상수를 수식줄에 연결했다. 잘못된 입력은 확정을 보류하고 문제 위치를 선택한다. 현재 시트의 A1 교집합은 WASM에서 계산할 수 있게 변환하고 저장할 때 원문을 복원한다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 두 파일 각각 수식과 결과 13건이 일치했다. A1을 2에서 5로 바꿨을 때 교집합의 합은 5에서 8, 합집합의 합은 12에서 15로 바뀌고 빈 교집합은 #NULL!을 유지했다.
+- **검증** — 신규 15건 포함 전체 636건과 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run 통과. 기능 계약 1,258건, 리본 매핑 검사 및 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,025/3,000개(67.5%)다.
+- **화면** — 웹과 데스크톱 빌드에서 잘못된 입력 10개의 오류 위치와 키보드 선택, 취소, 수식 조회, 저장과 재저장을 확인했다. [웹 오류 선택](../verification/ribbon-snapshots/demo/xlsx-formula-syntax.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-formula-syntax-narrow.png) · [웹 교집합](../verification/ribbon-snapshots/demo/xlsx-formula-syntax-intersection.png) · [데스크톱 오류 선택](../verification/ribbon-snapshots/desktop/xlsx-formula-syntax.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-formula-syntax-narrow.png) · [데스크톱 교집합](../verification/ribbon-snapshots/desktop/xlsx-formula-syntax-intersection.png)
+- **제한과 미확인** — 교집합은 현재 시트의 230자 이내 일반 A1 수식에 적용한다. 편집 중 수식줄에 내부 계산식이 보이고 초점을 두면 원문을 별도로 표시한다. 시트 간·구조화 참조의 교집합과 참조 이동 후 복원, 다른 Excel 버전, Windows 설치판은 미검증이다. 웹과 데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-881~890 참조 이동.
+
 ## 2027-01-01 · postech 정의 이름
 
 - **완료** — [XLSX-861~870 정의 이름 관리](../docs/하나복오피스_XLSX_정의_이름_관리.md)를 구현했다. 수식 탭에서 통합 문서·시트별 이름을 만들고 참조 범위와 수식을 편집하거나 이름을 삭제한다. 현재 시트의 우선 정의와 참조 오류를 표시하고 숨김 이름, 설명, 외부 참조를 보존한다.

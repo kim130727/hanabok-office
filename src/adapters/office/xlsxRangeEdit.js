@@ -1,6 +1,6 @@
 import {parseCellInput} from "./xlsxCellInput.js";
 import {dateCommit,elapsedDays} from "./xlsxDates.js";
-import {optionCommit} from "./xlsxFormulaOptions.js";
+import {formulaCommit} from "./xlsxFormulaOptions.js";
 
 const limit=4096;
 
@@ -51,8 +51,9 @@ export function editSteps(sheetId,rect,action,input,separators,date1904) {
     throw Error("여러 셀에는 동일한 값만 입력할 수 있습니다. 수식 문자열 앞에는 작은따옴표를 붙이세요.");
   const value=input.replace(/\r\n?/g,"\n");
   const multi=value.includes("\n");
-  const decision=value.startsWith("=") ? optionCommit(value)
+  const decision=value.startsWith("=") ? formulaCommit(value)
     : dateCommit(value,date1904) ?? parseCellInput(value,separators);
+  if (decision.action==="refuse") throw Error(decision.message);
   const entered=decision.input??value;
   const inputs=Array.from({length:rect.rows},()=>Array(rect.cols).fill(entered));
   const steps=[{op:"setCellInputs",target,inputs}];

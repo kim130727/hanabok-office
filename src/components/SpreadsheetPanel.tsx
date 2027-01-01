@@ -1,3 +1,4 @@
+import {formulaIssue,originalIntersection} from "../adapters/office/xlsxFormulaSyntax.js";
 import {XlsxNamePane,type NameDraft} from "./XlsxNamePane";
 import {assertNamePreserved,editName,nameIndex,selectionRef} from "../adapters/office/xlsxDefinedNames.js";
 import {SheetDialog,useSheetTabs,type TabDraft} from "./XlsxSheetTabs";
@@ -16,7 +17,7 @@ import {useXlsxDates} from "./useXlsxDates";
 import {defaultSeparators,parseCellInput} from "../adapters/office/xlsxCellInput.js";
 import {XlsxInputSettings} from "./XlsxInputSettings";
 import {assertExternalPreserved,readExternalIndex,type ExternalIndex} from "../adapters/office/xlsxExternalFunctions.js";
-import {optionCommit} from "../adapters/office/xlsxFormulaOptions.js";
+import {formulaCommit} from "../adapters/office/xlsxFormulaOptions.js";
 import {normalizeXlsxFormulaCaches,prepareXlsxForEditing} from "../adapters/office/xlsxFormulaCaches.js";
 import {XlsxFunctionGallery} from "./XlsxFunctionGallery";
 import {insertMath,readDestination,type Destination} from "../adapters/office/xlsxIntegerFunctions";
@@ -97,11 +98,13 @@ export default function SpreadsheetPanel({
   const selection=useRef<XlsxPluginSelection>(null);
   const separators = useRef(defaultSeparators);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [syntaxHint,setSyntaxHint]=useState("");
   const [precisionWarning, setPrecisionWarning] = useState(false);
   useEffect(() => {
     separators.current = defaultSeparators;
     setSettingsOpen(false);
     setPrecisionWarning(false);
+    setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
   const [nameDraft,setNameDraft]=useState<NameDraft|null>(null);
@@ -161,7 +164,7 @@ export default function SpreadsheetPanel({
   const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
     id:"hanabok-formulas",
     beforeCellCommit:(_,cell) => cell.kind === "formula"
-      ? optionCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current),
+      ? formulaCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current),
     createState:()=>({}),
     commands:(["row","column"] as const).map(axis=>({
       id:"last-"+axis,label:axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],mutatesDocument:false,
@@ -1152,6 +1155,7 @@ export default function SpreadsheetPanel({
       {canEdit && tabs.ui}
       {lineDrag.hint && <div role="status" className="absolute bottom-8 right-4 z-50 rounded-md bg-slate-900 px-3 py-2 text-sm text-white pointer-events-none">{lineDrag.hint}</div>}
       {dates.preview && <div role="status" className="bg-blue-50 px-3 py-1 text-xs text-blue-950">{dates.preview}</div>}
+      {syntaxHint && <div role="status" data-testid="xlsx-syntax-hint" className="break-words bg-amber-50 px-3 py-1.5 text-xs text-amber-950">{syntaxHint}</div>}
       {precisionWarning && canEdit && <div role="status" className="flex items-center justify-between gap-2 bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
         16자리 이상 정수는 정밀도 손실을 막기 위해 텍스트로 저장합니다.
         <button type="button" className="shrink-0 font-semibold underline" onClick={() => setPrecisionWarning(false)}>닫기</button>
@@ -1167,17 +1171,40 @@ export default function SpreadsheetPanel({
       ) : (
         <div ref={tabs.root} {...lineDrag.handlers} {...tabs.handlers} onKeyDownCapture={event => {
           if (tabs.key(event)) return;
-          if (event.key==="Escape") dates.trackInput("");
+          if (event.key==="Escape") {dates.trackInput("");setSyntaxHint("");}
+          const field=event.target;
+          if (canEdit && !event.nativeEvent.isComposing && (event.key==="Enter" || event.key==="Tab") &&
+              (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
+              field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
+            const issue=formulaIssue(field.value);
+            if (issue) {
+              event.preventDefault();
+              event.stopPropagation();
+              field.setSelectionRange(issue.offset,issue.offset+1);
+              setSyntaxHint(issue.message);
+              return;
+            }
+            setSyntaxHint("");
+          }
           dates.copyDate(event);
           const api=editorApiRef.current;
           if (api && canEdit && !transforming)
             void rangeShortcut(event,api,()=>selection.current,draft=>{
               if (api===editorApiRef.current) setRangeDraft(draft);
             }).catch(error=>setMessage(error.message));
+        }} onBlurCapture={()=>setSyntaxHint("")} onFocusCapture={event=>{
+          const field=event.target;
+          if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
+              field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
+            const expression=field.value.slice(1);
+            const original=originalIntersection(expression);
+            if (original!==expression) setSyntaxHint("교집합 원본 수식 · ="+original);
+          }
         }} onInputCapture={event => {
           const field = event.target;
           if (field instanceof HTMLElement && field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
             const value = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : field.textContent || "";
+            setSyntaxHint(formulaIssue(value)?.message??"");
             dates.trackInput(value);
             setPrecisionWarning(!!parseCellInput(value, separators.current).precision);
           }

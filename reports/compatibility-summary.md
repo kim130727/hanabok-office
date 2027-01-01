@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1248건
-- **기능 구현률 (참고 지표)**: 67.2% (2015 / 3000)
+- **상세 계약(Contract) 작성 수**: 1258건
+- **기능 구현률 (참고 지표)**: 67.5% (2025 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1265 | 42.2% |
-| `unknown` | 880 | 29.3% |
+| `adapter` | 1275 | 42.5% |
+| `unknown` | 870 | 29.0% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1375 | 45.8% |
-| `proposed` | 880 | 29.3% |
+| `roundtrip-tested` | 1385 | 46.2% |
+| `proposed` | 870 | 29.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1290,3 +1290,13 @@
 | `XLSX-868` | 이름 설명 보존 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-869` | 외부 이름 참조 보존 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-870` | 잘못된 이름 경고 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-871` | 단항 음수 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-872` | 단항 양수 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-873` | 거듭제곱 결합 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-874` | 백분율 연산 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-875` | 참조 콜론 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-876` | 참조 교집합 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-877` | 참조 합집합 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-878` | 문자열 따옴표 escape | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-879` | 시트명 인용 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-880` | 배열 리터럴 | P0 | `adapter` | `roundtrip-tested` | No |

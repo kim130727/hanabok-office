@@ -1,3 +1,5 @@
+import {syntaxCommit,prepareIntersection,originalIntersection} from "./xlsxFormulaSyntax.js";
+
 // The 0.6.1 engine ignores XLOOKUP search_mode, rejects XMATCH match_mode 2
 // and treats a multi-area INDEX as a scalar. Keep the entered expression
 // in the unused branch so it can be written back without a side table.
@@ -114,6 +116,11 @@ export function originalOption(formula) {
   return optionFormula(original,true)===formula?original:formula;
 }
 
+export function formulaCommit(input) {
+  const syntax=syntaxCommit(input);
+  return syntax.action==="accept"?optionCommit(input):syntax;
+}
+
 export function optionCommit(input) {
   if (!input.startsWith("=")) return {action:"accept"};
   const adjusted="="+optionFormula(input.slice(1));
@@ -158,7 +165,8 @@ const decode=s=>s.replace(/&(amp|lt|gt|quot|apos);/g,(_,key)=>entities[key]);
 const encode=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
 
 export function worksheetOptions(xml,editing,canSpill) {
-  if (!/(?:XLOOKUP|MATCH|INDEX|UNIQUE|FILTER|SORTBY)\(/i.test(xml)) return xml;
+  if (!/(?:XLOOKUP|MATCH|INDEX|UNIQUE|FILTER|SORTBY)\(/i.test(xml) &&
+      !(editing?/<f>[^<]* /.test(xml):xml.includes("hanabok.xlsx.intersect:"))) return xml;
   // Limit changes to complete worksheet cells. Do not rewrite shared formulas,
   // names, literals, XML comments or other metadata.
   return xml.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<c\b([^>]*)>(\s*)<f\b([^>]*)>([^<]+)<\/f>/g,
@@ -174,7 +182,7 @@ export function worksheetOptions(xml,editing,canSpill) {
       }
       if (fattrs||/&#/.test(text)) return all;
       const input=decode(text);
-      const output=editing?optionFormula(input,true):originalOption(input);
+      const output=editing?optionFormula(prepareIntersection(input),true):originalIntersection(originalOption(input));
       return output===input?all:"<c"+attrs+">"+gap+"<f>"+encode(output)+"</f>";
     });
 }

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1248,
-  "implementationRate": 67.2,
+  "contractCount": 1258,
+  "implementationRate": 67.5,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2015,
-    "roundtripTested": 1375,
+    "implemented": 2025,
+    "roundtripTested": 1385,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1265,
+    "adapter": 1275,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 880
+    "unknown": 870
   },
   "byStatus": {
-    "roundtrip-tested": 1375,
+    "roundtrip-tested": 1385,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 880,
+    "proposed": 870,
     "specified": 10
   },
   "contracts": [
@@ -10024,6 +10024,86 @@
       "id": "XLSX-870",
       "title": "잘못된 이름 경고",
       "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-871",
+      "title": "단항 음수",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-872",
+      "title": "단항 양수",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-873",
+      "title": "거듭제곱 결합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-874",
+      "title": "백분율 연산",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-875",
+      "title": "참조 콜론",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-876",
+      "title": "참조 교집합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-877",
+      "title": "참조 합집합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-878",
+      "title": "문자열 따옴표 escape",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-879",
+      "title": "시트명 인용",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-880",
+      "title": "배열 리터럴",
+      "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false

@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1265,
+      "adapter": 1275,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 880
+      "unknown": 870
     },
     "byStatus": {
-      "roundtrip-tested": 1375,
+      "roundtrip-tested": 1385,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 880,
+      "proposed": 870,
       "specified": 10
     }
   },
@@ -7659,19 +7659,24 @@
       ],
       "ooxmlHints": "f; 수식 파서",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaSyntax.js",
+          "src/adapters/office/xlsxFormulaOptions.js",
+          "src/adapters/office/xlsxRangeEdit.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "수식줄에서 부호·지수·백분율·범위 연산·인용·배열 상수를 검사하고 오류 위치를 안내한다. 현재 시트 A1 교집합을 편집 중 변환하며 저장 시 원문으로 복원한다."
       },
       "featureCount": 10,
       "featureIds": [

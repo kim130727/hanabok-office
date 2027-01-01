@@ -1,0 +1,82 @@
+{
+  "id": "XLSX-875",
+  "title": "참조 콜론",
+  "scope": "수식 문법 상세 및 참조 콜론",
+  "out_of_scope": [
+    "시트 간 교집합과 구조화 참조 교집합",
+    "배열의 동적 확장",
+    "공유 수식 변환"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/the-order-in-which-excel-performs-operations-in-formulas",
+      "clause": "The order in which Excel performs operations in formulas",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "address": "D5",
+    "formula": "=SUM($A$1:A3)",
+    "invalid": "=SUM(A1:)"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "절대 시작점과 상대 끝점을 포함한 범위를 합산한다.",
+    "A1을 2에서 5로 바꾸고 재저장한다."
+  ],
+  "ensure": [
+    "저장본의 결과 9, 재저장본의 결과 12",
+    "수식 원문 보존"
+  ],
+  "failures": {
+    "invalid": "잘못된 입력은 9번째 위치를 안내하고 확정을 보류한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기와 Excel 전체 재계산 후 원문·값 비교"
+  },
+  "tests": [
+    "XLSX-871~880"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxFormulaSyntax.js",
+      "src/adapters/office/xlsxFormulaOptions.js",
+      "src/adapters/office/xlsxRangeEdit.js",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/formula-syntax.test.mjs",
+      "verification/xlsx/formula-syntax.spec.mjs",
+      "verification/office-oracle/xlsx-formula-syntax-cases.mjs",
+      "verification/office-oracle/write-xlsx-formula-syntax.mjs",
+      "verification/office-oracle/capture-xlsx-formula-syntax.ps1",
+      "verification/office-oracle/compare-xlsx-formula-syntax.mjs"
+    ]
+  }
+}
