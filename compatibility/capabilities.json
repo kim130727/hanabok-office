@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1375,
+      "adapter": 1385,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 770
+      "unknown": 760
     },
     "byStatus": {
-      "roundtrip-tested": 1485,
+      "roundtrip-tested": 1495,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 770,
+      "proposed": 760,
       "specified": 10
     }
   },
@@ -8180,19 +8180,24 @@
       ],
       "ooxmlHints": "numFmt,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormatString.js",
+          "src/adapters/office/xlsxNumberFormat.js",
+          "src/components/XlsxNumberFormatDialog.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "숫자 형식 세부에서 네 구역 서식 문자열을 직접 편집한다. 인용과 이스케이프, 채우기와 공백, 숫자 자리와 배율을 검사하고 중복 퍼센트 배율 등 Excel에서 열리지 않는 코드를 차단한다."
       },
       "featureCount": 10,
       "featureIds": [

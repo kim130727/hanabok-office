@@ -439,7 +439,7 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
-    if (onNumberDetails && engineKey==="betteroffice-xlsx") items.push({label:"숫자 형식 세부",keywords:"표시 형식 음수 괄호 빨간색 0 숨김 텍스트 접두사 소수 유효 숫자 분수 조건부 로캘 날짜 경과 시간",disabled:busy || !canEdit,onRun:onNumberDetails});
+    if (onNumberDetails && engineKey==="betteroffice-xlsx") items.push({label:"숫자 형식 세부",keywords:"표시 형식 서식 문자열 백슬래시 인용 별표 공백 퍼센트 음수 괄호 빨간색 0 숨김 텍스트 접두사 소수 유효 숫자 분수 조건부 로캘 날짜 경과 시간",disabled:busy || !canEdit,onRun:onNumberDetails});
     if (onSheetAlignment && engineKey==="betteroffice-xlsx") items.push({label:"맞춤과 병합",keywords:"선택 영역 가운데 양쪽 분산 정렬 축소 읽기 방향 셀 복사 행 열 삽입",disabled:busy || !canEdit,onRun:onSheetAlignment});
     if (onSheetBorders && engineKey==="betteroffice-xlsx") items.push({label:"테두리 상세",keywords:"이중 굵은 가는 점선 대각선 RGB 테마 선 색 회전 세로 쓰기 정렬",disabled:busy || !canEdit,onRun:onSheetBorders});
     if (onStyles && engineKey==="betteroffice-xlsx") items.push({label:"셀 스타일",keywords:"테마 글꼴 자동 위첨자 아래첨자 회계 밑줄 채우기 색조 중복 합치기",disabled:busy || !canEdit,onRun:onStyles});

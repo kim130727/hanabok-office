@@ -1,3 +1,4 @@
+import {validateFormatString} from "./xlsxFormatString.js";
 const dates={
   "ko-KR":'[$-412]yyyy"년" m"월" d"일" dddd',
   "en-US":"[$-409]mmmm d, yyyy",
@@ -11,8 +12,9 @@ function integer(value,min,max) {
 
 // Generate only the chosen display rule. Neither values nor formulas are
 // parsed as format codes, including the fourth (text) section.
-export function numberCode({kind,prefix="품목 ",places=3,digits=3,denominator=8,threshold=100,locale="ko-KR"}) {
+export function numberCode({kind,code,prefix="품목 ",places=3,digits=3,denominator=8,threshold=100,locale="ko-KR"}) {
   switch (kind) {
+    case "custom":return validateFormatString(code);
     case "parentheses":return "#,##0.00;(#,##0.00);0.00;@";
     case "red":return "#,##0.00;[Red]-#,##0.00;0.00;@";
     case "hideZero":return "#,##0.00;-#,##0.00;;@";

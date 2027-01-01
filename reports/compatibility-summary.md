@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1358건
-- **기능 구현률 (참고 지표)**: 70.8% (2125 / 3000)
+- **상세 계약(Contract) 작성 수**: 1368건
+- **기능 구현률 (참고 지표)**: 71.2% (2135 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1375 | 45.8% |
-| `unknown` | 770 | 25.7% |
+| `adapter` | 1385 | 46.2% |
 | `native` | 760 | 25.3% |
+| `unknown` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1485 | 49.5% |
-| `proposed` | 770 | 25.7% |
+| `roundtrip-tested` | 1495 | 49.8% |
+| `proposed` | 760 | 25.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1400,3 +1400,13 @@
 | `XLSX-978` | 조건부 숫자 형식 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-979` | 로캘 코드 날짜 형식 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-980` | 경과 시간 [h] 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-981` | 백슬래시 리터럴 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-982` | 인용 문자열 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-983` | 별표 패딩 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-984` | 밑줄 공백 예약 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-985` | 숫자 위치 0 채움 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-986` | 숫자 위치 # 선택 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-987` | 숫자 위치 ? 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-988` | 천 단위 스케일 쉼표 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-989` | 퍼센트 다중 기호 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-990` | 서식 오류 거부 | P1 | `adapter` | `roundtrip-tested` | No |

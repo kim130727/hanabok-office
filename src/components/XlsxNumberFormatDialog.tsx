@@ -1,4 +1,5 @@
-import {useRef,useState} from "react";
+import {previewFormatString} from "../adapters/office/xlsxFormatString.js";
+import {useId,useRef,useState} from "react";
 import {Hash,ArrowRight} from "lucide-react";
 import type {CellStyleDraft} from "./XlsxCellStyleDialog";
 import type {StylePatch} from "../adapters/office/xlsxCellStyle.js";
@@ -31,8 +32,57 @@ function sample({kind,...params}:NumberRule) {
     case "fraction":return ["1.5","1 "+Math.round(denominator/2)+"/"+denominator];
     case "condition":return ["125","125.00",125>=threshold?"text-blue-700":"text-red-700"];
     case "date":return ["45292",{"ko-KR":"2024년 1월 1일 월요일","en-US":"January 1, 2024","ja-JP":"2024年1月1日 月曜日"}[locale]];
+    case "custom":return [];
     case "elapsed":return ["1.5","36:00:00"];
   }
+}
+
+const examples=[
+  ["백슬래시 문자","0\\%",42],
+  ["인용 문자열",'0" kg"',12],
+  ["별표 채우기","0*-",7],
+  ["공백 예약","0_)",42],
+  ["0 채움","000000",42],
+  ["# 선택 자리","0.###",12.34],
+  ["? 자리 정렬","0.???",12.3],
+  ["천 단위 축소",'0," K"',18000],
+  ["퍼센트 두 개",'0.00%"%"',0.0123]
+] as const;
+
+function FormatEditor({code,valid,change,back}:{
+  code:string;valid:boolean;change:(code:string)=>void;back:()=>void;
+}) {
+  const sample=examples.find(([,pattern])=>pattern===code)?.[2]??1234.5;
+  const id=useId();
+  const input=useRef<HTMLInputElement>(null);
+  return <>
+    <div className="flex items-center justify-between gap-2 text-xs">
+      <label htmlFor={id} className="font-semibold">서식 문자열</label>
+      <button type="button" className="rounded px-2 py-1 text-emerald-800 underline" onClick={back}>기본 형식으로</button>
+    </div>
+    <input autoFocus id={id} ref={input} value={code} spellCheck={false} autoComplete="off"
+      aria-invalid={!valid&&!!code} aria-describedby={id+"-hint"} data-command="xlsx.990"
+      placeholder={'#,##0.00" 원"'} className={field+" font-mono"} onChange={e=>change(e.target.value)}/>
+    <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="서식 예제">
+      {examples.map(([label,pattern],i)=><button key={label} type="button" aria-label={label} aria-pressed={code===pattern}
+        className="min-w-0 rounded-md border border-slate-300 px-1 py-1.5 text-xs hover:bg-slate-50 aria-pressed:border-emerald-700 aria-pressed:bg-emerald-50 aria-pressed:text-emerald-900"
+        data-command={"xlsx."+(981+i)} title={pattern}
+        onClick={()=>{change(pattern);input.current?.focus();}}>
+        <span className="block font-semibold">{label}</span>
+        <code className="mt-1 block truncate text-slate-600">{pattern}</code>
+      </button>)}
+    </div>
+    <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs">
+      <div className="mb-1 flex justify-between font-semibold text-slate-600"><span>예시 값</span><span>표시 결과</span></div>
+      {valid?[sample,-sample,0,"ABC"].map(value=>{
+        const text=previewFormatString(code,value);
+        return <div key={value} className="flex justify-between gap-2 py-0.5 font-mono">
+          <span>{value}</span><span className="min-w-0 whitespace-pre-wrap break-all text-emerald-900">{text||"빈칸"}</span>
+        </div>;
+      }):<p className="py-2 text-slate-600">코드를 입력하거나 예제를 선택하세요.</p>}
+    </div>
+    <p id={id+"-hint"} className="text-xs leading-5 text-slate-600">양수, 음수, 0, 텍스트 순으로 최대 네 구역을 세미콜론으로 나눕니다. 글자는 큰따옴표로 감싸세요. 공백과 채우기 폭은 예시입니다.</p>
+  </>;
 }
 
 export function XlsxNumberFormatDialog({draft,busy,close,apply}:{
@@ -40,22 +90,24 @@ export function XlsxNumberFormatDialog({draft,busy,close,apply}:{
 }) {
   const dialog=useRef<HTMLDialogElement>(null);
   const [kind,pick]=useState<NumberRule["kind"]>();
-  const [fields,setFields]=useState({...defaults} as Required<Omit<NumberRule,"kind">>);
+  const [fields,setFields]=useState<Required<Omit<NumberRule,"kind"|"code">>>({...defaults});
+  const [custom,setCustom]=useState(draft.info.formatCode??"");
   const [working,setWorking]=useState(false);
   const [error,fail]=useState("");
   useModalFocus(dialog);
   const {info}=draft;
   const current=info.formatCode??(info.numFmtId?"기본 형식 "+info.numFmtId:"일반");
-  const rule=kind?{kind,...fields}:null;
+  const editing=kind==="custom";
+  const rule=kind?{kind,...fields,code:custom}:null;
   const input=kind&&kind in inputs?inputs[kind as keyof typeof inputs]:null;
   let code="",validation="";
-  if (rule) {
+  if (rule && (!editing||custom)) {
     try {code=numberCode(rule);}
     catch(e) {validation=e instanceof Error?e.message:"옵션을 확인하세요.";}
   }
   const [before,after,tone]=rule&&code?sample(rule):[];
   const changed=!!code;
-  function reset() {pick(undefined);setFields({...defaults});fail("");}
+  function reset() {pick(undefined);setCustom(info.formatCode??'');setFields({...defaults});fail("");}
   async function submit() {
     if (!changed||!rule||busy||working) return;
     setWorking(true);
@@ -75,11 +127,14 @@ export function XlsxNumberFormatDialog({draft,busy,close,apply}:{
           <span className="shrink-0 font-semibold">{info.address} 현재 형식</span>
           <code className="min-w-0 truncate" title={current}>{current}</code>
         </div>
+        {editing?<FormatEditor code={custom} valid={!!code} change={value=>{setCustom(value);fail("");}} back={()=>{pick(undefined);fail("");}}/>:<>
         <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="표시 형식 선택">
           {rules.map(([value,label],i)=><button key={value} type="button" data-command={"xlsx."+(971+i)}
             aria-pressed={kind===value} onClick={()=>{pick(value);fail("");}}
             className="rounded-md border border-slate-300 px-2 py-2 text-xs font-semibold hover:bg-slate-50 focus-visible:outline-emerald-700 aria-pressed:border-emerald-700 aria-pressed:bg-emerald-50 aria-pressed:text-emerald-900">{label}</button>)}
         </div>
+        <button type="button" className="w-full rounded-md border border-emerald-700 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-50"
+          onClick={()=>{pick("custom");fail("");}}>서식 문자열 편집</button>
         {kind==="prefix" && <label className="block text-xs font-semibold">텍스트 앞에 표시할 내용
           <input className={field} value={fields.prefix} maxLength={32} onChange={e=>{setFields({...fields,prefix:e.target.value});fail("");}}/>
         </label>}
@@ -97,6 +152,7 @@ export function XlsxNumberFormatDialog({draft,busy,close,apply}:{
             <strong className={"min-w-0 break-all whitespace-pre-wrap text-sm "+(tone??"text-emerald-900")}>{after}</strong></div>
             <code className="block break-all">{code}</code></>:<p>형식을 고르면 예시와 저장할 코드가 표시됩니다.</p>}
         </section>
+        </>}
         <p className="text-xs leading-5 text-slate-600">값과 수식은 유지됩니다. 적용하면 편집기가 다시 열리고 실행 취소 기록이 초기화됩니다. 색상과 날짜 등은 Excel에서 확인하세요.</p>
         {(validation||error)&&<p role="alert" className="text-sm text-red-700">{validation||error}</p>}
       </fieldset>

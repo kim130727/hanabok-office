@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1358,
-  "implementationRate": 70.8,
+  "contractCount": 1368,
+  "implementationRate": 71.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2125,
-    "roundtripTested": 1485,
+    "implemented": 2135,
+    "roundtripTested": 1495,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1375,
+    "adapter": 1385,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 770
+    "unknown": 760
   },
   "byStatus": {
-    "roundtrip-tested": 1485,
+    "roundtrip-tested": 1495,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 770,
+    "proposed": 760,
     "specified": 10
   },
   "contracts": [
@@ -10903,6 +10903,86 @@
     {
       "id": "XLSX-980",
       "title": "경과 시간 [h] 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-981",
+      "title": "백슬래시 리터럴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-982",
+      "title": "인용 문자열",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-983",
+      "title": "별표 패딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-984",
+      "title": "밑줄 공백 예약",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-985",
+      "title": "숫자 위치 0 채움",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-986",
+      "title": "숫자 위치 # 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-987",
+      "title": "숫자 위치 ? 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-988",
+      "title": "천 단위 스케일 쉼표",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-989",
+      "title": "퍼센트 다중 기호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-990",
+      "title": "서식 오류 거부",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",
