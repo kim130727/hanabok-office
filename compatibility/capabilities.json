@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1215,
+      "adapter": 1225,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 930
+      "unknown": 920
     },
     "byStatus": {
-      "roundtrip-tested": 1325,
+      "roundtrip-tested": 1335,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 930,
+      "proposed": 920,
       "specified": 10
     }
   },
@@ -7424,19 +7424,24 @@
       ],
       "ooxmlHints": "sheetData,c,f",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxRangeEdit.js",
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/components/XlsxRangeEditor.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "셀에서 Ctrl+Enter으로 범위 편집. Alt+Enter 줄바꿈, Ctrl+Enter 동일값 입력, 행·열 내용 및 셀 서식·메모·링크 지우기. 불연속 범위는 거부한다."
       },
       "featureCount": 10,
       "featureIds": [

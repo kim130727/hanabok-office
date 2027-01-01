@@ -1,3 +1,6 @@
+import {XlsxRangeEditor,rangeShortcut,type RangeDraft} from "./XlsxRangeEditor";
+import {editSteps} from "../adapters/office/xlsxRangeEdit.js";
+import {lineSteps,clearAnnotation} from "../adapters/office/xlsxRangeParts.js";
 import {dateCommit,uses1904,setDateSystem} from "../adapters/office/xlsxDates.js";
 import {useXlsxDates} from "./useXlsxDates";
 import {defaultSeparators,parseCellInput} from "../adapters/office/xlsxCellInput.js";
@@ -91,6 +94,8 @@ export default function SpreadsheetPanel({
     setPrecisionWarning(false);
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [rangeDraft,setRangeDraft]=useState<RangeDraft|null>(null);
+  useEffect(()=>setRangeDraft(null),[fileBytes,canEdit]);
   const [gallery,setGallery]=useState<{api:XlsxAsyncEditorApi;dest:Destination}|null>(null);
   useEffect(()=>setGallery(null),[fileBytes,canEdit]);
   const [formulaOpen, setFormulaOpen] = useState(false);
@@ -285,6 +290,35 @@ export default function SpreadsheetPanel({
             if (read.ok) return message+" · "+dest.target.range.a1+" = "+read.ranges[0].cells[0][0].displayText;
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
+        }}/>}
+      {rangeDraft && canEdit && rangeDraft.api===editorApiRef.current &&
+        <XlsxRangeEditor saving={saving} draft={rangeDraft} close={()=>{
+          setRangeDraft(null);
+          if (rangeDraft.api===editorApiRef.current) rangeDraft.api.focus();
+        }} apply={async(action,area,text)=>{
+          const {api,version,sheetId,name}=rangeDraft;
+          const check=async()=>{
+            if (saving || transforming || !canEdit || version!==await api.version() || api!==editorApiRef.current)
+              throw Error("편집 상태가 바뀌었습니다. 셀을 다시 선택하세요.");
+          };
+          await check();
+          if (action==="link" || action==="note") {
+            const changed=clearAnnotation(await api.save(),name,area,action);
+            assertExternalPreserved(external,changed);
+            await check();
+            setCommands(null);
+            editorApiRef.current=null;
+            setFileBytes(changed);
+            setSheetNonce(n=>n+1);
+            markDirty();
+            return;
+          }
+          const steps=action==="row" || action==="column"
+            ? lineSteps(await api.save(),name,sheetId,area,action)
+            : editSteps(sheetId,area,action,text,separators.current,date1904);
+          if (api!==editorApiRef.current) throw Error("문서가 바뀌었습니다.");
+          const result=await api.applyEdits({expectVersion:version,steps});
+          if (!result.ok) throw Error("범위를 편집할 수 없습니다. 셀 보호와 선택 범위를 확인하세요.");
         }}/>}
       {settingsOpen && canEdit && <XlsxInputSettings current={separators.current} date1904={date1904} busy={transforming || saving}
         close={() => setSettingsOpen(false)}
@@ -937,6 +971,11 @@ export default function SpreadsheetPanel({
         <div onKeyDownCapture={event => {
           if (event.key==="Escape") dates.trackInput("");
           dates.copyDate(event);
+          const api=editorApiRef.current;
+          if (api && canEdit && !transforming)
+            void rangeShortcut(event,api,()=>selection.current,draft=>{
+              if (api===editorApiRef.current) setRangeDraft(draft);
+            }).catch(error=>setMessage(error.message));
         }} onInputCapture={event => {
           const field = event.target;
           if (field instanceof HTMLElement && field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
@@ -976,7 +1015,7 @@ export default function SpreadsheetPanel({
         engineLabel="BetterOffice XLSX WASM (Apache-2.0)"
         version={doc.version}
         canEdit={canEdit}
-        extraText={autoSaveEnabled ? "자동 저장 활성 · Ctrl+S 저장" : "수동 저장 · Ctrl+S 저장"}
+        extraText={(autoSaveEnabled ? "자동 저장 활성" : "수동 저장")+" · Ctrl+S 저장"+(canEdit?" · Ctrl+Enter 셀 범위 편집":"")}
         onZoom={(scale) => void commands?.execute("zoom", { scale })}
       />
     </section>

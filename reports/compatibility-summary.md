@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1198건
-- **기능 구현률 (참고 지표)**: 65.5% (1965 / 3000)
+- **상세 계약(Contract) 작성 수**: 1208건
+- **기능 구현률 (참고 지표)**: 65.8% (1975 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1215 | 40.5% |
-| `unknown` | 930 | 31.0% |
+| `adapter` | 1225 | 40.8% |
+| `unknown` | 920 | 30.7% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1325 | 44.2% |
-| `proposed` | 930 | 31.0% |
+| `roundtrip-tested` | 1335 | 44.5% |
+| `proposed` | 920 | 30.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1240,3 +1240,13 @@
 | `XLSX-818` | 날짜 소수 부분 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-819` | 날짜 경계 직렬화 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-820` | 타임존 없는 날짜 저장 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-821` | 셀 내 줄바꿈 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-822` | 셀 입력 중 방향키 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-823` | 다중 셀 동일값 입력 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-824` | 연속 범위 편집 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-825` | 불연속 범위 편집 정책 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-826` | 행 전체 내용 삭제 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-827` | 열 전체 내용 삭제 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-828` | 선택 셀 서식 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-829` | 선택 셀 메모 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-830` | 선택 셀 링크 지우기 | P0 | `adapter` | `roundtrip-tested` | No |

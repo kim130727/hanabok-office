@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1198,
-  "implementationRate": 65.5,
+  "contractCount": 1208,
+  "implementationRate": 65.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1965,
-    "roundtripTested": 1325,
+    "implemented": 1975,
+    "roundtripTested": 1335,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1215,
+    "adapter": 1225,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 930
+    "unknown": 920
   },
   "byStatus": {
-    "roundtrip-tested": 1325,
+    "roundtrip-tested": 1335,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 930,
+    "proposed": 920,
     "specified": 10
   },
   "contracts": [
@@ -9623,6 +9623,86 @@
     {
       "id": "XLSX-820",
       "title": "타임존 없는 날짜 저장",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-821",
+      "title": "셀 내 줄바꿈",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-822",
+      "title": "셀 입력 중 방향키",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-823",
+      "title": "다중 셀 동일값 입력",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-824",
+      "title": "연속 범위 편집",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-825",
+      "title": "불연속 범위 편집 정책",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-826",
+      "title": "행 전체 내용 삭제",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-827",
+      "title": "열 전체 내용 삭제",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-828",
+      "title": "선택 셀 서식 지우기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-829",
+      "title": "선택 셀 메모 지우기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-830",
+      "title": "선택 셀 링크 지우기",
       "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",

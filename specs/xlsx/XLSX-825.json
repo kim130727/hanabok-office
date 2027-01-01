@@ -1,0 +1,81 @@
+{
+  "id": "XLSX-825",
+  "title": "불연속 범위 편집 정책",
+  "scope": "셀 직접 조작 및 불연속 범위 편집 정책",
+  "out_of_scope": [
+    "여러 시트 동시 편집",
+    "스레드 댓글 삭제",
+    "여러 셀에 수식 자동 채우기"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/get-started/select-cell-contents-in-excel",
+      "clause": "Select cell contents in Excel",
+      "qnames": [
+        "sheetData",
+        "c",
+        "f"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "range": "B2,C3"
+  },
+  "require": [
+    "편집 가능한 단일 시트와 셀 선택"
+  ],
+  "behavior": [
+    "불연속 주소를 거부하고 적용 전에 안내한다. 범위를 하나씩 편집한다.",
+    "저장과 재저장 후 대상 범위와 인접 셀, 참조 수식을 대조한다."
+  ],
+  "ensure": [
+    "시트 구조와 선택 밖의 데이터 보존",
+    "적용 전에 대상 범위를 표시"
+  ],
+  "failures": {
+    "invalid": "주소 오류와 불연속 범위를 거부한다.",
+    "protected": "보호된 시트에서는 범위 편집을 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 및 한국어 Excel의 값, 수식, 서식, 메모와 링크 대조"
+  },
+  "tests": [
+    "XLSX-821~830"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxRangeEdit.js",
+      "src/adapters/office/xlsxRangeParts.js",
+      "src/components/XlsxRangeEditor.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/range-edit.test.mjs",
+      "verification/xlsx/range-edit.spec.mjs",
+      "verification/office-oracle/xlsx-range-cases.mjs",
+      "verification/office-oracle/write-xlsx-ranges.mjs",
+      "verification/office-oracle/capture-xlsx-ranges.ps1",
+      "verification/office-oracle/compare-xlsx-ranges.mjs"
+    ]
+  }
+}
