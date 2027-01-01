@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onPasteSpecial?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -273,7 +273,11 @@ export function HomeRibbon(props: HomeProps) {
     <Group title="클립보드">
       <div className="hb-split">
         {button("paste", "", ClipboardPaste, "hb-paste")}
-        <RibbonMenu label="붙여넣기 옵션" disabled={locked} className="hb-arrow">{list("paste", sheet ? "pastePlainText" : "pasteAsPlainText")}</RibbonMenu>
+        <RibbonMenu label="붙여넣기 옵션" disabled={locked} className="hb-arrow">
+          {sheet && props.onPasteSpecial && <button type="button" className="hb-key" data-command="xlsx.991"
+            disabled={locked} aria-haspopup="dialog" onClick={props.onPasteSpecial}><Settings2/>선택 붙여넣기</button>}
+          {list("paste", sheet ? "pastePlainText" : "pasteAsPlainText")}
+        </RibbonMenu>
       </div>
       {button("cut")}{button("copy")}
       {sheet && button("paintFormat", undefined, undefined, "hb-hide-narrow")}

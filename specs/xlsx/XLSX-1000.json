@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-1000",
+  "title": "유효성 검사만 붙여넣기",
+  "scope": "선택 붙여넣기 · 유효성 검사만 붙여넣기",
+  "out_of_scope": [
+    "다른 시트 및 외부 클립보드의 서식",
+    "병합·배열 수식 영역"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/vba/api/excel.xlpastetype",
+      "clause": "XlPasteType",
+      "qnames": [
+        "dataValidation",
+        "formula1",
+        "formula2"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml",
+        "xl/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1000",
+    "target": "validation"
+  },
+  "require": [
+    "편집 가능한 현재 시트에서 원본과 대상이 각각 4,096셀 이내인 범위"
+  ],
+  "behavior": [
+    "유효성 검사 범위를 분할하고 상대 참조를 대상 위치로 변환한다."
+  ],
+  "ensure": [
+    "D7에는 C7과 $A$1+10을 경계로 지정하고 기존 값을 유지한다."
+  ],
+  "failures": {
+    "invalid": "잘못된 범위나 지원하지 않는 구조는 원본을 변경하지 않고 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 대상 값·수식·서식·메모와 유효성 검사를 대조한다."
+  },
+  "tests": [
+    "XLSX-991~1000"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxPasteSpecial.js",
+      "src/adapters/office/xlsxPasteParts.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/adapters/office/xlsxRangeParts.js",
+      "src/components/XlsxPasteSpecialDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/paste-special.test.mjs",
+      "verification/xlsx/paste-special.spec.mjs",
+      "verification/office-oracle/xlsx-paste-special-cases.mjs",
+      "verification/office-oracle/write-xlsx-paste-special.mjs",
+      "verification/office-oracle/capture-xlsx-paste-special.ps1",
+      "verification/office-oracle/compare-xlsx-paste-special.mjs"
+    ]
+  }
+}

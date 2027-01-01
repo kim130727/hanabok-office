@@ -365,7 +365,39 @@ function updateSheet(xml,model,area) {
   return splice(xml,edits);
 }
 
-// Create blank cells in order for a checked, empty merge-copy destination.
+// Paste copies one component between existing XFs. Keep shared styles
+// immutable and reuse a complete matching record where possible.
+export function pasteStyles(sheet) {
+  const {xml,cellXfs,parents,style}=parts(sheet);
+  const records=new Map(cellXfs.map((n,i)=>[xml.slice(n.start,n.end),i]));
+  const added=[];
+  function combine(source,destination,keepBorder) {
+    const src=get(cellXfs,source),dst=get(cellXfs,destination);
+    const base=keepBorder?src:dst;
+    const patch=keepBorder
+      ?{borderId:dst.attrs.borderId??0,applyBorder:dst.attrs.applyBorder??1}
+      :{numFmtId:src.attrs.numFmtId??0,applyNumberFormat:1};
+    const record=xfXml(xml,base,patch,null);
+    if (!records.has(record)) {
+      const id=cellXfs.length+added.length;
+      if (id>=65535) throw Error("셀 서식이 너무 많습니다.");
+      records.set(record,id);
+      added.push(record);
+    }
+    return records.get(record);
+  }
+  function finish(put) {
+    if (!added.length) return;
+    const group=parents.get("cellXfs"),at=cellXfs.at(-1).end;
+    put(style,splice(xml,[
+      [group.start,group.tagEnd,attributes(tag(xml,group),{count:cellXfs.length+added.length})],
+      [at,at,added.join("")]
+    ]));
+  }
+  return {combine,finish};
+}
+
+// Create missing cells in order without changing values or existing styles.
 export function materializeRange(xml,area) {
   return updateSheet(xml,{style:id=>Number(id??0)},area);
 }

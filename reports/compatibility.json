@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1368,
-  "implementationRate": 71.2,
+  "contractCount": 1378,
+  "implementationRate": 71.5,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2135,
-    "roundtripTested": 1495,
+    "implemented": 2145,
+    "roundtripTested": 1505,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1385,
+    "adapter": 1395,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 760
+    "unknown": 750
   },
   "byStatus": {
-    "roundtrip-tested": 1495,
+    "roundtrip-tested": 1505,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 760,
+    "proposed": 750,
     "specified": 10
   },
   "contracts": [
@@ -5957,6 +5957,14 @@
       "verified": false
     },
     {
+      "id": "XLSX-1000",
+      "title": "유효성 검사만 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-101",
       "title": "SUM",
       "priority": "P0",
@@ -10983,6 +10991,78 @@
     {
       "id": "XLSX-990",
       "title": "서식 오류 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-991",
+      "title": "붙여넣기 연산 더하기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-992",
+      "title": "붙여넣기 연산 빼기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-993",
+      "title": "붙여넣기 연산 곱하기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-994",
+      "title": "붙여넣기 연산 나누기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-995",
+      "title": "값과 숫자 형식 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-996",
+      "title": "수식과 숫자 형식 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-997",
+      "title": "열 너비 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-998",
+      "title": "테두리 제외 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-999",
+      "title": "메모만 붙여넣기",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

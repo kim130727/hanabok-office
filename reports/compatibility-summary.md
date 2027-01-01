@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1368건
-- **기능 구현률 (참고 지표)**: 71.2% (2135 / 3000)
+- **상세 계약(Contract) 작성 수**: 1378건
+- **기능 구현률 (참고 지표)**: 71.5% (2145 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1385 | 46.2% |
+| `adapter` | 1395 | 46.5% |
 | `native` | 760 | 25.3% |
-| `unknown` | 760 | 25.3% |
+| `unknown` | 750 | 25.0% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1495 | 49.8% |
-| `proposed` | 760 | 25.3% |
+| `roundtrip-tested` | 1505 | 50.2% |
+| `proposed` | 750 | 25.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -781,6 +781,7 @@
 | `XLSX-080` | 이름 정의 참조 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-081` | 다중 수식 의존성 체인 계산 검증 | P0 | `native` | `unit-tested` | No |
 | `XLSX-100` | 이름 관리자 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-1000` | 유효성 검사만 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
 | `XLSX-111` | 논리 함수 (IF/AND/IFERROR) 상태 판정 열 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
@@ -1410,3 +1411,12 @@
 | `XLSX-988` | 천 단위 스케일 쉼표 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-989` | 퍼센트 다중 기호 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-990` | 서식 오류 거부 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-991` | 붙여넣기 연산 더하기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-992` | 붙여넣기 연산 빼기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-993` | 붙여넣기 연산 곱하기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-994` | 붙여넣기 연산 나누기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-995` | 값과 숫자 형식 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-996` | 수식과 숫자 형식 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-997` | 열 너비 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-998` | 테두리 제외 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-999` | 메모만 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |

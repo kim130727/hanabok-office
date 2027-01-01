@@ -1,3 +1,5 @@
+import {XlsxPasteSpecialDialog,type PasteDraft} from "./XlsxPasteSpecialDialog";
+import {pasteSpecial} from "../adapters/office/xlsxPasteSpecial.js";
 import {XlsxNumberFormatDialog} from "./XlsxNumberFormatDialog";
 import {XlsxAlignmentDialog,type AlignmentDraft} from "./XlsxAlignmentDialog";
 import {editMerge,mergeInfo} from "../adapters/office/xlsxMerge.js";
@@ -119,6 +121,10 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [pasteDraft,setPasteDraft]=useState<PasteDraft|null>(null);
+  const copiedRange=useRef<{sheetId:string;range:string}|null>(null);
+  const copying=useRef<Promise<void>|null>(null);
+  useEffect(()=>{setPasteDraft(null);copiedRange.current=null;},[fileBytes,canEdit]);
   const [alignment,setAlignment]=useState<AlignmentDraft|null>(null);
   useEffect(()=>setAlignment(null),[fileBytes,canEdit]);
   const [cellStyle,setCellStyle]=useState<(CellStyleDraft & {mode:"style"|"border"|"number"})|null>(null);
@@ -262,9 +268,17 @@ export default function SpreadsheetPanel({
     beforeCellCommit:(_,cell) => guardSpill(spillSheet(cell.sheetId)?.arrays??[],cell,cell.input) ?? (cell.kind === "formula"
       ? formulaCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current)),
     createState:()=>({}),
-    commands:(["row","column","trace"] as const).map(axis=>({
-      id:axis==="trace"?"trace":"last-"+axis,label:axis==="trace"?"오류 셀 이동":axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],mutatesDocument:false,
+    commands:(["row","column","trace","copy-range"] as const).map(axis=>({
+      id:axis==="trace"||axis==="copy-range"?axis:"last-"+axis,
+      label:axis==="copy-range"?"복사할 셀 범위 기억":axis==="trace"?"오류 셀 이동":axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],
+      mutatesDocument:false,
       async execute({navigation,snapshot}) {
+        if (axis==="copy-range") {
+          const current=snapshot.selection;
+          copiedRange.current=current?.cells && !current.chartId
+            ?{sheetId:current.sheetId,range:selectionText(current.cells)}:null;
+          return {ok:true as const,status:"executed" as const};
+        }
         if (axis==="trace") {
           const jump=traceTarget.current;
           if (jump) {
@@ -288,6 +302,7 @@ export default function SpreadsheetPanel({
     initialize:({snapshot})=>{selection.current=snapshot.selection;activeSheet.current=snapshot.layout?.sheetId??"";},
     onEvent:({snapshot},event)=>{
       selection.current=snapshot.selection;
+      if (event.type==="document-change") copiedRange.current=null;
       if (snapshot.layout) {
         activeSheet.current=snapshot.layout.sheetId;
       }
@@ -326,11 +341,39 @@ export default function SpreadsheetPanel({
   });
   const tabOpener=useRef(tabs.start);
   useLayoutEffect(()=>{tabOpener.current=tabs.start;sheetGroup.current=tabs.group;});
+  function rememberCopy() {
+    const api=editorApiRef.current;
+    copiedRange.current=null;
+    if (!api) return;
+    // Drain queued Shift+Arrow input before taking the plugin snapshot.
+    const pending=api.version().then(async()=>{
+      if (api===editorApiRef.current && copying.current===pending)
+        await api.commands.execute("plugin:hanabok-formulas/copy-range",null);
+    }).catch(()=>{}).finally(()=>{if (copying.current===pending) copying.current=null;});
+    copying.current=pending;
+  }
+  async function openPasteSpecial() {
+    await copying.current;
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const selected=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
+      if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("붙여넣을 셀을 먼저 선택하세요.");
+      const range=selectionText(selected.cells);
+      const copy=copiedRange.current?.sheetId===sheet.sheetId?copiedRange.current:null;
+      setPasteDraft({api,version:read.version,name:sheet.name,source:copy?.range??range,
+        destination:copy && copy.range!==range?range:""});
+    } catch(e) {setMessage(e instanceof Error?e.message:"붙여넣을 영역을 확인하세요.");}
+  }
   const mergeOpener=useRef(openAlignment);
   useLayoutEffect(()=>{mergeOpener.current=openAlignment;});
   const ribbonCommands=useMemo(()=>{
     if (!commands) return null;
     const executeWithFeedback=async(id:string,args?:unknown)=>{
+      if (id==="copy") rememberCopy();
       if (id==="merge") {
         await mergeOpener.current((args as {value?:string})?.value==="unmerge"?"unmerge":"merge");
         return {ok:true};
@@ -586,6 +629,9 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {pasteDraft && canEdit && pasteDraft.api===editorApiRef.current &&
+        <XlsxPasteSpecialDialog draft={pasteDraft} busy={saving||transforming} close={()=>setPasteDraft(null)}
+          apply={request=>replaceSheet(pasteDraft,bytes=>pasteSpecial(bytes,pasteDraft.name,request))}/>}
       {alignment && canEdit && alignment.api===editorApiRef.current &&
         <XlsxAlignmentDialog draft={alignment} busy={saving||transforming} close={()=>setAlignment(null)}
           select={async()=>{
@@ -740,6 +786,7 @@ export default function SpreadsheetPanel({
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onSheetAlignment={()=>void openAlignment()}
+        onPasteSpecial={()=>void openPasteSpecial()}
         onNumberDetails={()=>void openCellStyle("number")}
         onSheetBorders={()=>void openCellStyle("border")}
         onStyles={()=>void openCellStyle()}
@@ -1368,6 +1415,16 @@ export default function SpreadsheetPanel({
       ) : (
         <div ref={tabs.root} {...lineDrag.handlers} {...tabs.handlers} onKeyDownCapture={event => {
           if (tabs.key(event)) return;
+          const typing=event.target instanceof HTMLElement && event.target.matches('input,textarea,[contenteditable="true"]');
+          if (!typing && (event.ctrlKey||event.metaKey) && !event.nativeEvent.isComposing) {
+            if (event.key.toLowerCase()==="c" && !event.altKey) rememberCopy();
+            if (event.key.toLowerCase()==="v" && event.altKey && canEdit) {
+              event.preventDefault();
+              event.stopPropagation();
+              void openPasteSpecial();
+              return;
+            }
+          }
           if (event.key==="Escape") {spillJob.current?.abort();dates.trackInput("");setSyntaxHint("");}
           const field=event.target;
           if (canEdit && !event.nativeEvent.isComposing && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&

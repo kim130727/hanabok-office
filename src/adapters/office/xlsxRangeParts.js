@@ -5,7 +5,7 @@ import {position,rectangle,clearSteps} from "./xlsxRangeEdit.js";
 
 // Collect source offsets instead of serializing a DOM. Only the removed
 // elements change, including in drawings that also hold non-note objects.
-export function walk(xml,close) {
+export function walk(xml,close,extraText) {
   const parser=new SaxesParser({xmlns:true});
   const stack=[];
   parser.on("opentag",tag=>{
@@ -18,7 +18,7 @@ export function walk(xml,close) {
   });
   parser.on("text",text=>{
     const top=stack.at(-1);
-    if (top && (top.name==="Row" || top.name==="Column" || top.name==="f")) top.text=(top.text??"")+text;
+    if (top && (top.name==="Row" || top.name==="Column" || top.name==="f" || extraText?.has(top.name))) top.text=(top.text??"")+text;
   });
   parser.on("closetag",()=>{
     const node=stack.pop();
