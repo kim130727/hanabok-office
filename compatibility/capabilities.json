@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1295,
+      "adapter": 1305,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 850
+      "unknown": 840
     },
     "byStatus": {
-      "roundtrip-tested": 1405,
+      "roundtrip-tested": 1415,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 850,
+      "proposed": 840,
       "specified": 10
     }
   },
@@ -7798,19 +7798,27 @@
       ],
       "ooxmlHints": "f,calcPr; 계산 엔진",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCalculation.js",
+          "src/adapters/office/xlsxDefinedNames.js",
+          "src/components/XlsxCalculationDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "수식 탭 계산 옵션에서 자동·데이터 표 제외 자동, 현재 시트 계산과 캐시 재생성, 직접 순환 산술식의 반복 계산을 지원한다. 이름·시트 간 참조와 긴 의존성 및 분기를 검증한다."
       },
       "featureCount": 10,
       "featureIds": [

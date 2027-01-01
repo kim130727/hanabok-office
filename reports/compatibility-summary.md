@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1278건
-- **기능 구현률 (참고 지표)**: 68.2% (2045 / 3000)
+- **상세 계약(Contract) 작성 수**: 1288건
+- **기능 구현률 (참고 지표)**: 68.5% (2055 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1295 | 43.2% |
-| `unknown` | 850 | 28.3% |
+| `adapter` | 1305 | 43.5% |
+| `unknown` | 840 | 28.0% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1405 | 46.8% |
-| `proposed` | 850 | 28.3% |
+| `roundtrip-tested` | 1415 | 47.2% |
+| `proposed` | 840 | 28.0% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1320,3 +1320,13 @@
 | `XLSX-898` | 수치 오버플로 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-899` | 배열 크기 불일치 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-900` | 오류 전파 단락 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-901` | 자동 계산 모드 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-902` | 자동 계산 제외 데이터표 모드 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-903` | 현재 시트 계산 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-904` | 캐시 무효화 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-905` | 변경된 이름 의존성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-906` | 삭제된 이름 의존성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-907` | 타 시트 의존성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-908` | 긴 의존성 체인 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-909` | 다중 의존성 분기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-910` | 순환 참조 반복 수렴 | P0 | `adapter` | `roundtrip-tested` | No |

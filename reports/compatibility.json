@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1278,
-  "implementationRate": 68.2,
+  "contractCount": 1288,
+  "implementationRate": 68.5,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2045,
-    "roundtripTested": 1405,
+    "implemented": 2055,
+    "roundtripTested": 1415,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1295,
+    "adapter": 1305,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 850
+    "unknown": 840
   },
   "byStatus": {
-    "roundtrip-tested": 1405,
+    "roundtrip-tested": 1415,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 850,
+    "proposed": 840,
     "specified": 10
   },
   "contracts": [
@@ -10263,6 +10263,86 @@
     {
       "id": "XLSX-900",
       "title": "오류 전파 단락",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-901",
+      "title": "자동 계산 모드",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-902",
+      "title": "자동 계산 제외 데이터표 모드",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-903",
+      "title": "현재 시트 계산",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-904",
+      "title": "캐시 무효화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-905",
+      "title": "변경된 이름 의존성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-906",
+      "title": "삭제된 이름 의존성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-907",
+      "title": "타 시트 의존성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-908",
+      "title": "긴 의존성 체인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-909",
+      "title": "다중 의존성 분기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-910",
+      "title": "순환 참조 반복 수렴",
       "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",

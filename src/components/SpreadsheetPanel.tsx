@@ -1,3 +1,5 @@
+import {XlsxCalculationDialog,type CalculationDraft} from "./XlsxCalculationDialog";
+import {calculationPolicy,calculateWorkbook} from "../adapters/office/xlsxCalculation.js";
 import {formulaIssue,originalIntersection} from "../adapters/office/xlsxFormulaSyntax.js";
 import {XlsxNamePane,type NameDraft} from "./XlsxNamePane";
 import {assertNamePreserved,editName,nameIndex,selectionRef} from "../adapters/office/xlsxDefinedNames.js";
@@ -107,6 +109,9 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [calculation,setCalculation]=useState<CalculationDraft|null>(null);
+  const iterateOnSave=useRef(false);
+  useEffect(()=>{setCalculation(null);iterateOnSave.current=false;},[fileBytes,canEdit]);
   const [nameDraft,setNameDraft]=useState<NameDraft|null>(null);
   const originalNames=useMemo(()=>fileBytes?nameIndex(fileBytes):null,[fileBytes]);
   useEffect(()=>setNameDraft(null),[fileBytes,canEdit]);
@@ -149,7 +154,11 @@ export default function SpreadsheetPanel({
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
-    prepareEdit: bytes=>{
+    prepareEdit: async bytes=>{
+      if (iterateOnSave.current) {
+        const policy=calculationPolicy(bytes);
+        if (policy.iterate && policy.mode!=="manual") bytes=await calculateWorkbook(bytes,"",{...policy,scope:"all"});
+      }
       if (tabInfo) assertHiddenSheets(tabInfo,bytes);
       if (originalNames) assertNamePreserved(originalNames,bytes);
       const selected=sheetGroup.current;
@@ -232,6 +241,20 @@ export default function SpreadsheetPanel({
     };
     return {...commands,executeWithFeedback,execute:async(id:string,args?:unknown)=>(await executeWithFeedback(id,args)).ok};
   },[commands]);
+  async function openCalculation() {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const id=selection.current?.sheetId??activeSheet.current;
+      const sheet=read.sheets.find(item=>item.sheetId===id);
+      if (!sheet) throw Error("계산할 시트를 선택하세요.");
+      const policy=calculationPolicy(await api.save());
+      if (api===editorApiRef.current && read.version===await api.version())
+        setCalculation({api,version:read.version,name:sheet.name,policy});
+    } catch(err) {setMessage(err instanceof Error?err.message:"계산 설정을 읽을 수 없습니다.");}
+  }
   async function openNames(create=false) {
     const api=editorApiRef.current;
     if (!api || saving || transforming) return;
@@ -248,7 +271,7 @@ export default function SpreadsheetPanel({
       setNameDraft({api,version:read.version,index,active,reference,create:create&&canEdit&&!index.locked});
     } catch(err) {setMessage(err instanceof Error?err.message:"정의 이름을 불러오지 못했습니다.");}
   }
-  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft|NameDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
+  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft|NameDraft|CalculationDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
     if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
       throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
     const before=await api.save();
@@ -439,6 +462,9 @@ export default function SpreadsheetPanel({
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
         }}/>}
+      {calculation && canEdit && calculation.api===editorApiRef.current &&
+        <XlsxCalculationDialog draft={calculation} saving={saving} close={()=>setCalculation(null)}
+          apply={request=>replaceSheet(calculation,bytes=>calculateWorkbook(bytes,calculation.name,request))}/>}
       {nameDraft && nameDraft.api===editorApiRef.current &&
         <XlsxNamePane draft={nameDraft} canEdit={canEdit} saving={saving}
           close={()=>{setNameDraft(null);if(nameDraft.api===editorApiRef.current)nameDraft.api.focus();}}
@@ -547,6 +573,7 @@ export default function SpreadsheetPanel({
           </RibbonMenu>
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
+        onCalculation={()=>void openCalculation()}
         onDefinedNames={()=>void openNames()}
         onMathFunctions={async()=>{
           const api=editorApiRef.current;
@@ -1225,7 +1252,7 @@ export default function SpreadsheetPanel({
             i18n={ko}
             readOnly={!canEdit}
             downloadOnSave={false}
-            onDocumentChange={() => {markDirty(); void dates.formatDuration();}}
+            onDocumentChange={() => {iterateOnSave.current=true;markDirty(); void dates.formatDuration();}}
             onReady={(api) => {
               if (!engine.acceptReady()) return;
               editorApiRef.current = api;

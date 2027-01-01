@@ -1,3 +1,4 @@
+import {calculationPolicy,calculateWorkbook} from "./xlsxCalculation.js";
 import {SaxesParser} from "saxes";
 import {readZipEntries} from "./ooxmlPackage.js";
 import {externalCalls} from "./xlsxExternalFunctions.js";
@@ -163,6 +164,8 @@ export async function editName(bytes,request) {
     throw Error("바꿀 참조 범위나 수식을 입력하세요.");
   const {initWasm,openWorkbook}=await import("@betteroffice/xlsx");
   await initWasm();
+  const policy=calculationPolicy(bytes);
+  let saved;
   const book=openWorkbook(bytes);
   try {
     const op=remove?{type:"deleteDefinedName",name,scope}:
@@ -171,14 +174,17 @@ export async function editName(bytes,request) {
     try {result=book.applyOps([op]);}
     catch {throw Error("이름 또는 참조 수식이 잘못되었습니다. 시트 이름과 괄호를 확인하세요.");}
     if (!result.applied) throw Error("정의 이름을 변경할 수 없습니다.");
-    const calc=book.recalculate();
-    if (calc.budgetExhausted || calc.limitedCells.length || calc.unevaluatedCells?.length)
-      throw Error("계산할 수 없는 수식이 있어 이름을 변경하지 않았습니다.");
-    const saved=book.save();
-    const after=nameIndex(saved);
-    const changed=after.items.find(n=>same(n,request));
-    if (remove?!!changed:changed?.refersTo!==expression) throw Error("정의 이름의 저장 결과가 일치하지 않습니다.");
-    checkPreserved(index,after,request);
-    return saved;
+    if (!policy.iterate) {
+      const calc=book.recalculate();
+      if (calc.budgetExhausted || calc.limitedCells.length || calc.unevaluatedCells?.length)
+        throw Error("계산할 수 없는 수식이 있어 이름을 변경하지 않았습니다.");
+    }
+    saved=book.save();
   } finally {book.dispose();}
+  if (policy.iterate) saved=await calculateWorkbook(saved,"",{...policy,scope:"all"});
+  const after=nameIndex(saved);
+  const changed=after.items.find(n=>same(n,request));
+  if (remove?!!changed:changed?.refersTo!==expression) throw Error("정의 이름의 저장 결과가 일치하지 않습니다.");
+  checkPreserved(index,after,request);
+  return saved;
 }

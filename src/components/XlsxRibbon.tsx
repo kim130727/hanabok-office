@@ -1,5 +1,5 @@
 import {
-  LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
+  Settings2, LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
   PanelRight, PanelTop, Printer, Search, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
@@ -8,6 +8,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onCalculation?: ()=>void;
   onDefinedNames?: ()=>void;
   onMathFunctions?: ()=>void;
   actions: RibbonAction[];
@@ -17,7 +18,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function XlsxRibbon({ tab, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
+export function XlsxRibbon({ tab, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
   const options = (...ids: string[]) => actions.filter(([, id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name, id, args, view] = action;
@@ -59,6 +60,10 @@ export function XlsxRibbon({ tab, onDefinedNames, onMathFunctions, actions, adap
       {onDefinedNames&&<Group title="이름">
         <button type="button" data-command="xlsx.861" className="hb-key hb-large" disabled={busy} aria-haspopup="dialog"
           onClick={onDefinedNames}><PanelRight/>이름 관리자</button>
+      </Group>}
+      {onCalculation&&<Group title="계산">
+        <button type="button" data-command="xlsx.901" className="hb-key hb-large" disabled={locked} aria-haspopup="dialog"
+          onClick={onCalculation}><Settings2/>계산 옵션</button>
       </Group>}</>;
       case "review": return <>
         <Group title="검색">{key("findReplace", Search)}</Group>

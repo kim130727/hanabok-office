@@ -1,0 +1,87 @@
+{
+  "id": "XLSX-909",
+  "title": "다중 의존성 분기",
+  "scope": "재계산 정책 및 다중 의존성 분기",
+  "out_of_scope": [
+    "가상 분석 데이터 표의 새 값 생성",
+    "간접 순환 참조와 순환 함수식",
+    "공유 수식·배열 수식의 캐시 재작성"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel",
+      "clause": "Change formula recalculation, iteration, or precision in Excel",
+      "qnames": [
+        "calcPr",
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml",
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.909",
+    "target": "Inputs!E1"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "중간값이 두 갈래로 나뉘었다가 합쳐지는 계산 결과를 확인한다.",
+    "원본 수식을 유지하며 저장 및 재열기 결과를 확인한다."
+  ],
+  "ensure": [
+    "Inputs!E1 81 → 161",
+    "계산 설정 및 원본 수식 유지"
+  ],
+  "failures": {
+    "invalid": "수렴 실패, 계산 한도 초과 또는 지원하지 않는 수식은 변경을 적용하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기와 Excel 재계산 후 결과 대조. 데이터 표 앵커는 합성 XML로 검사"
+  },
+  "tests": [
+    "XLSX-901~910"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxCalculation.js",
+      "src/adapters/office/xlsxDefinedNames.js",
+      "src/components/XlsxCalculationDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx",
+      "src/components/useOfficeFile.ts"
+    ],
+    "testFiles": [
+      "tests/xlsx/recalculation.test.mjs",
+      "verification/xlsx/recalculation.spec.mjs",
+      "verification/office-oracle/xlsx-recalculation-cases.mjs",
+      "verification/office-oracle/write-xlsx-recalculation.mjs",
+      "verification/office-oracle/capture-xlsx-recalculation.ps1",
+      "verification/office-oracle/compare-xlsx-recalculation.mjs"
+    ]
+  }
+}
