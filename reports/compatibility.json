@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1288,
-  "implementationRate": 68.5,
+  "contractCount": 1298,
+  "implementationRate": 68.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2055,
-    "roundtripTested": 1415,
+    "implemented": 2065,
+    "roundtripTested": 1425,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1305,
+    "adapter": 1315,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 840
+    "unknown": 830
   },
   "byStatus": {
-    "roundtrip-tested": 1415,
+    "roundtrip-tested": 1425,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 840,
+    "proposed": 830,
     "specified": 10
   },
   "contracts": [
@@ -10344,6 +10344,86 @@
       "id": "XLSX-910",
       "title": "순환 참조 반복 수렴",
       "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-911",
+      "title": "대규모 SUM 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-912",
+      "title": "대규모 COUNTIF 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-913",
+      "title": "수십 시트 의존 그래프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-914",
+      "title": "영향 없는 셀 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-915",
+      "title": "수식 이동 후 그래프 수정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-916",
+      "title": "배열 결과 캐시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-917",
+      "title": "휘발성 함수 그래프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-918",
+      "title": "계산 중 취소",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-919",
+      "title": "계산 Worker 오류 복구",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-920",
+      "title": "재계산 진행 표시",
+      "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false

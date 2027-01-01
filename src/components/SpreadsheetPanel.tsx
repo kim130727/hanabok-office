@@ -1,3 +1,4 @@
+import {runCalculation} from "../adapters/office/xlsxCalculationJob.js";
 import {XlsxCalculationDialog,type CalculationDraft} from "./XlsxCalculationDialog";
 import {calculationPolicy,calculateWorkbook} from "../adapters/office/xlsxCalculation.js";
 import {formulaIssue,originalIntersection} from "../adapters/office/xlsxFormulaSyntax.js";
@@ -271,16 +272,19 @@ export default function SpreadsheetPanel({
       setNameDraft({api,version:read.version,index,active,reference,create:create&&canEdit&&!index.locked});
     } catch(err) {setMessage(err instanceof Error?err.message:"정의 이름을 불러오지 못했습니다.");}
   }
-  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft|NameDraft|CalculationDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
+  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft|NameDraft|CalculationDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>,signal?:AbortSignal) {
     if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
       throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
+    signal?.throwIfAborted();
     const before=await api.save();
+    signal?.throwIfAborted();
     if (originalNames) assertNamePreserved(originalNames,before);
     const changed=await modify(before);
     if (changed===before) throw Error("변경할 항목이 없습니다. 범위를 확인하세요.");
     if (tabInfo) assertHiddenSheets(tabInfo,changed);
     assertExternalPreserved(external,changed);
     if (version!==await api.version() || api!==editorApiRef.current) throw Error("문서가 변경되었습니다.");
+    signal?.throwIfAborted();
     setCommands(null);
     editorApiRef.current=null;
     setFileBytes(changed);
@@ -464,7 +468,8 @@ export default function SpreadsheetPanel({
         }}/>}
       {calculation && canEdit && calculation.api===editorApiRef.current &&
         <XlsxCalculationDialog draft={calculation} saving={saving} close={()=>setCalculation(null)}
-          apply={request=>replaceSheet(calculation,bytes=>calculateWorkbook(bytes,calculation.name,request))}/>}
+          apply={(request,signal,progress)=>replaceSheet(calculation,
+            bytes=>runCalculation(bytes,calculation.name,request,signal,progress),signal)}/>}
       {nameDraft && nameDraft.api===editorApiRef.current &&
         <XlsxNamePane draft={nameDraft} canEdit={canEdit} saving={saving}
           close={()=>{setNameDraft(null);if(nameDraft.api===editorApiRef.current)nameDraft.api.focus();}}

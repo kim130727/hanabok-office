@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1305,
+      "adapter": 1315,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 840
+      "unknown": 830
     },
     "byStatus": {
-      "roundtrip-tested": 1415,
+      "roundtrip-tested": 1425,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 840,
+      "proposed": 830,
       "specified": 10
     }
   },
@@ -7847,19 +7847,25 @@
       ],
       "ooxmlHints": "f,calcPr; 수식 성능 계약",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCalculation.js",
+          "src/adapters/office/xlsxCalculationJob.js",
+          "src/adapters/office/xlsxCalculation.worker.js",
+          "src/components/XlsxCalculationDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "5만 셀 범위와 32개 시트 의존성, 수식 이동, 휘발성 함수와 고정 SEQUENCE 배열을 검증한다. 계산 옵션에서 진행 단계와 중지 기능을 제공하고 Worker 장애 시 한 번 재시도한다."
       },
       "featureCount": 10,
       "featureIds": [

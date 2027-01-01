@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import pkg from "./package.json" with { type: "json" };
 
 export default defineConfig({
+  worker: { format: "es" },
   root: resolve(__dirname, "desktop/web"),
   base: "./",
   publicDir: false,

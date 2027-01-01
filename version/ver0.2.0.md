@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 수식 성능
+
+- **완료** — [XLSX-911~920 수식 성능과 계산 중지](../docs/하나복오피스_XLSX_수식_성능.md). 계산 옵션에서 실행한 작업의 단계와 시트 처리 건수를 표시한다. Esc나 계산 중지로 원본을 유지하고, 계산 전용 Worker 장애는 새 Worker에서 한 번 재시도한다. 고정 SEQUENCE 배열의 자식 셀까지 캐시를 갱신한다.
+- **계산 검증** — 입력 2만 행, 5만 셀 범위, 32개 시트에서 SUM·COUNTIF와 이동한 수식의 참조, 배열 결과를 확인했다. 전체 캐시 재생성과 압축은 한 차례 측정에서 1,061.57ms가 걸렸다. Excel 16.0.20729에서 편집 전후 16개 값이 일치했다. 별도 테스트로 오류 전파와 복구, 무관한 편집, 고정 시각·난수 시드의 재현을 확인했다.
+- **검증** — 신규 10건 포함 전체 680건과 관련 검사 42건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run 통과. 기능 계약 1,298건과 리본 매핑, 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,065/3,000개(68.8%)다.
+- **화면** — 키보드 및 버튼으로 중단한 뒤 선택과 설정 유지, 장애 주입 후 재시도와 저장·재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-formula-performance.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-formula-performance-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-formula-performance.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-formula-performance-narrow.png)
+- **제한과 미확인** — 고정 배열은 범위당 4,096셀까지 지원한다. 자동 계산 중지는 지원하지 않는다. 데스크톱 웹 빌드로 검사했으며 Windows 설치판과 다른 Excel 버전은 미검증이다. 웹과 데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-921~930 동적 배열 메타데이터.
+
 ## 2027-01-01 · postech 재계산 정책
 
 - **완료** — [XLSX-901~910 재계산 정책](../docs/하나복오피스_XLSX_재계산_정책.md)을 수식 탭과 명령 검색의 계산 옵션에 연결했다. 자동·데이터 표 제외 자동 모드, 현재 시트만 계산, 캐시 초기화 후 전체 계산, 직접 순환 참조 반복 계산을 지원한다.

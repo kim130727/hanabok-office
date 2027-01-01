@@ -1,8 +1,8 @@
 import {strToU8,zipSync} from "fflate";
 import {readZipEntries,resolveRelTarget} from "./ooxmlPackage.js";
 import {walk} from "./xlsxRangeParts.js";
-import {attributes} from "./xlsxDimensions.js";
-import {position} from "./xlsxRangeEdit.js";
+import {attributes,columnName} from "./xlsxDimensions.js";
+import {position,rectangle} from "./xlsxRangeEdit.js";
 
 const workbook="xl/workbook.xml";
 const relations="xl/_rels/workbook.xml.rels";
@@ -56,16 +56,42 @@ function worksheets(zip,xml) {
   return sheets;
 }
 
-function formulas(xml) {
-  const cells=new Map();
+// The array anchor owns every cached member. Accept only complete, fixed
+// SEQUENCE rectangles. Never create spill cells or change their metadata.
+function markArray(address,f,members) {
+  const dims=/^(?:_xlfn\.)?SEQUENCE\(\s*(\d+)\s*,\s*(\d+)\s*[,)]/i.exec(f.text??"");
+  const rect=rectangle(f.attrs.ref??"");
+  if (!dims || rect.rows!==Number(dims[1]) || rect.cols!==Number(dims[2]) ||
+      rect.count>4096 || columnName(rect.left+1)+(rect.top+1)!==address)
+    throw Error("고정 크기 SEQUENCE 배열의 범위를 확인하세요. "+address);
+  for (let row=rect.top;row<=rect.bottom;row++) {
+    for (let col=rect.left;col<=rect.right;col++) {
+      const a=columnName(col+1)+(row+1);
+      if (members.has(a)) throw Error("배열 범위가 겹칩니다. "+a);
+      members.set(a,rect.a1);
+    }
+  }
+}
+
+function formulas(xml,selected=true) {
+  const cells=new Map(),members=new Map();
+  if (!/<(?:[\w.-]+:)?f[\s/>]/.test(xml)) return cells;
   walk(xml,(node,parent)=>{
     if (parent?.name==="c" && node.name==="f") parent.formula=node;
     if (parent?.name==="c" && node.name==="v") parent.cache=node;
-    if (node.name!=="c" || !node.formula || parent?.name!=="row") return;
+    if (node.name!=="c" || parent?.name!=="row") return;
     const address=node.attrs.r;
+    if (selected && node.formula?.attrs.t==="array") markArray(address,node.formula,members);
+    node.array=members.get(address);
+    if (node.array && node.formula?.attrs.t!=="array" &&
+        (node.formula || !node.cache || ![undefined,"n","e"].includes(node.attrs.t)))
+      throw Error("배열 결과 셀을 확인하세요. "+address);
+    if (!node.formula && !node.array) return;
     if (!address || cells.has(address)) throw Error("수식 셀 주소가 잘못되었습니다.");
     cells.set(address,node);
   });
+  for (const address of members.keys())
+    if (!cells.has(address)) throw Error("배열 결과가 누락되었습니다. "+address);
   return cells;
 }
 
@@ -124,7 +150,7 @@ function merge(xml,cells,output) {
   const results=formulas(output),edits=[];
   for (const [address,cell] of cells) {
     const result=results.get(address);
-    if (!result?.cache || !["n","str","e","b",undefined].includes(result.attrs.t))
+    if (!result?.cache || result.array!==cell.array || !["n","str","e","b",undefined].includes(result.attrs.t))
       throw Error("계산 결과를 확인할 수 없습니다. "+address);
     const v=result.cache;
     const value=output.slice(v.tagEnd,v.end).replace(/<\/(?:[\w.-]+:)?v>$/,"");
@@ -136,7 +162,7 @@ function merge(xml,cells,output) {
   return patchXml(xml,edits);
 }
 
-export async function calculateWorkbook(bytes,active,request) {
+export async function calculateWorkbook(bytes,active,request,progress) {
   const zip=readZipEntries(bytes);
   const xml=text(zip,workbook);
   const {update,policy}=settings(xml);
@@ -150,10 +176,12 @@ export async function calculateWorkbook(bytes,active,request) {
   let hasTable=false;
   const temp=new Map(),parts=new Map(),targets=[],cycles=[];
   for (const [index,{name,path}] of sheets.entries()) {
-    const original=text(zip,path),cells=formulas(original),edits=[];
+    progress?.({label:"시트 확인",done:index,total:sheets.length});
     const selected=!one || active===name;
+    const original=text(zip,path),cells=formulas(original,selected),edits=[];
     for (const [address,cell] of cells) {
       const f=cell.formula;
+      if (!f) continue; // Array member, merged with its anchor.
       if (f.attrs.t==="dataTable") hasTable=true;
       if (!selected || f.attrs.t==="dataTable") {
         // Freeze other sheets and What-If table anchors at their stored value.
@@ -162,7 +190,7 @@ export async function calculateWorkbook(bytes,active,request) {
         cells.delete(address);
         continue;
       }
-      if (f.attrs.t && f.attrs.t!=="normal") throw Error("공유 수식 또는 배열 수식이 있어 계산을 적용하지 않았습니다.");
+      if (f.attrs.t && f.attrs.t!=="normal" && !cell.array) throw Error("지원하지 않는 수식 형식입니다. "+address);
       if (f.text) {
         const cycle=iteration(address,f.text,index);
         if (cycle && !options.iterate) throw Error("순환 참조가 있습니다. 반복 계산을 사용하세요. "+address);
@@ -173,6 +201,7 @@ export async function calculateWorkbook(bytes,active,request) {
     if (edits.length) temp.set(path,patchXml(original,edits));
     if (cells.size) targets.push({path,original,cells});
   }
+  progress?.({label:"수식 계산"});
   const {initWasm,openWorkbook}=await import("@betteroffice/xlsx");
   await initWasm();
   const book=openWorkbook(temp.size?pack(zip,temp):bytes);
@@ -182,8 +211,12 @@ export async function calculateWorkbook(bytes,active,request) {
     if (status.budgetExhausted || status.limitedCells.length || status.unevaluatedCells?.length)
       throw Error("계산할 수 없는 수식이 있습니다. 순환 참조와 반복 계산 설정을 확인하세요.");
     const output=readZipEntries(book.save());
-    for (const {path,original,cells} of targets) parts.set(path,merge(original,cells,text(output,path)));
+    for (const [index,{path,original,cells}] of targets.entries()) {
+      parts.set(path,merge(original,cells,text(output,path)));
+      progress?.({label:"계산값 반영",done:index+1,total:targets.length});
+    }
   } finally {book.dispose();}
   if (!one) parts.set(workbook,update(request,hasTable));
+  progress?.({label:"통합 문서 압축"});
   return pack(zip,parts);
 }
