@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1298,
-  "implementationRate": 68.8,
+  "contractCount": 1308,
+  "implementationRate": 69.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2065,
-    "roundtripTested": 1425,
+    "implemented": 2075,
+    "roundtripTested": 1435,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1315,
+    "adapter": 1325,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 830
+    "unknown": 820
   },
   "byStatus": {
-    "roundtrip-tested": 1425,
+    "roundtrip-tested": 1435,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 830,
+    "proposed": 820,
     "specified": 10
   },
   "contracts": [
@@ -10423,6 +10423,86 @@
     {
       "id": "XLSX-920",
       "title": "재계산 진행 표시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-921",
+      "title": "스필 앵커 편집",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-922",
+      "title": "스필 자식 편집 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-923",
+      "title": "스필 병합셀 충돌",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-924",
+      "title": "스필 워크시트 경계",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-925",
+      "title": "스필 테이블 내부 제한",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-926",
+      "title": "스필 범위 축소 정리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-927",
+      "title": "스필 범위 확대",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-928",
+      "title": "스필 참조 삭제 오류",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-929",
+      "title": "암시적 교차 연산자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-930",
+      "title": "레거시 배열 범위 고정",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

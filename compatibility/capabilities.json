@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1315,
+      "adapter": 1325,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 830
+      "unknown": 820
     },
     "byStatus": {
-      "roundtrip-tested": 1425,
+      "roundtrip-tested": 1435,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 830,
+      "proposed": 820,
       "specified": 10
     }
   },
@@ -7894,19 +7894,25 @@
       ],
       "ooxmlHints": "f,formula metadata",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxSpill.js",
+          "src/adapters/office/xlsxSpillReferences.js",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/adapters/office/xlsxCalculation.worker.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "SEQUENCE 앵커 생성·편집·삭제와 충돌 검사를 지원한다. 스필 자식과 레거시 배열은 직접 편집을 거부하며 같은 시트의 SUM(주소#)과 단순 @ 범위를 변환한다."
       },
       "featureCount": 10,
       "featureIds": [

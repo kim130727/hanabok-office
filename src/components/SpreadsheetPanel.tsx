@@ -1,3 +1,4 @@
+import {containsArray,guardSpill,originalSpill,preserveSpills,spillDecision,spillIndex} from "../adapters/office/xlsxSpill.js";
 import {runCalculation} from "../adapters/office/xlsxCalculationJob.js";
 import {XlsxCalculationDialog,type CalculationDraft} from "./XlsxCalculationDialog";
 import {calculationPolicy,calculateWorkbook} from "../adapters/office/xlsxCalculation.js";
@@ -114,6 +115,7 @@ export default function SpreadsheetPanel({
   const iterateOnSave=useRef(false);
   useEffect(()=>{setCalculation(null);iterateOnSave.current=false;},[fileBytes,canEdit]);
   const [nameDraft,setNameDraft]=useState<NameDraft|null>(null);
+  const spills=useMemo(()=>fileBytes?spillIndex(fileBytes):[],[fileBytes]);
   const originalNames=useMemo(()=>fileBytes?nameIndex(fileBytes):null,[fileBytes]);
   useEffect(()=>setNameDraft(null),[fileBytes,canEdit]);
   const tabInfo=useMemo(()=>fileBytes?workbookTabs(fileBytes,true):null,[fileBytes]);
@@ -156,6 +158,7 @@ export default function SpreadsheetPanel({
     editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
     prepareEdit: async bytes=>{
+      bytes=preserveSpills(bytes,spills);
       if (iterateOnSave.current) {
         const policy=calculationPolicy(bytes);
         if (policy.iterate && policy.mode!=="manual") bytes=await calculateWorkbook(bytes,"",{...policy,scope:"all"});
@@ -171,10 +174,48 @@ export default function SpreadsheetPanel({
     onReplace: () => void commands?.execute("findReplace", null),
   });
   const dates=useXlsxDates(editorApiRef,selection,date1904,setMessage);
+  const spillJob=useRef<AbortController|null>(null);
+  useLayoutEffect(()=>()=>spillJob.current?.abort(),[fileBytes,canEdit]);
+  const spillSheet=(id:string)=>spills[Number(/^sheet:(\d+)$/.exec(id)?.[1])];
+  function handleSpill(input:string,field?:HTMLInputElement|HTMLTextAreaElement) {
+    const api=editorApiRef.current;
+    const selected=selection.current;
+    const point=selected?.cells?.anchor;
+    if (!api || !point || !selected) return false;
+    const sheet=spillSheet(selected.sheetId);
+    if (!sheet) return false;
+    const cells=selected.cells;
+    if (!field && cells && (point.row!==cells.focus.row || point.col!==cells.focus.col)) {
+      if (!containsArray(sheet.arrays,cells)) return false;
+      setSyntaxHint("배열이 포함된 범위입니다. 스필 앵커 한 셀을 선택하세요.");
+      return true;
+    }
+    const decision=spillDecision(sheet.arrays,point,input);
+    if (decision?.action==="refuse") {setSyntaxHint(decision.message);return true;}
+    if (decision?.action!=="spill") return false;
+    if (spillJob.current || saving || transforming) return true;
+    // version() and save() would otherwise commit the pending scalar draft.
+    // Keep its text in this request, and close only the active cell editor.
+    field?.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",code:"Escape",bubbles:true,cancelable:true}));
+    const controller=new AbortController();
+    spillJob.current=controller;
+    setSyntaxHint("스필 범위를 확인하고 있습니다.");
+    void (async()=>{
+      try {
+        const version=await api.version();
+        const request={scope:"spill" as const,point:{row:point.row,col:point.col},input};
+        await replaceSheet({api,version},bytes=>runCalculation(bytes,sheet.name,request,controller.signal,()=>{}),controller.signal);
+        setSyntaxHint("");
+      } catch (err) {
+        if (!controller.signal.aborted) setSyntaxHint(err instanceof Error?err.message:"배열을 적용할 수 없습니다.");
+      } finally {spillJob.current=null;}
+    })();
+    return true;
+  }
   const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
     id:"hanabok-formulas",
-    beforeCellCommit:(_,cell) => cell.kind === "formula"
-      ? formulaCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current),
+    beforeCellCommit:(_,cell) => guardSpill(spillSheet(cell.sheetId)?.arrays??[],cell,cell.input) ?? (cell.kind === "formula"
+      ? formulaCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current)),
     createState:()=>({}),
     commands:(["row","column"] as const).map(axis=>({
       id:"last-"+axis,label:axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],mutatesDocument:false,
@@ -199,7 +240,7 @@ export default function SpreadsheetPanel({
       if (event.type==="selection-change" || event.type==="selection-settle" || event.type==="document-change")
         void dates.previewSelection(snapshot.selection,date1904);
     },
-  })],[date1904]);
+  })],[date1904,spills]);
   async function openShift(command:ShiftCommand,drag?:ShiftRequest) {
     const api=editorApiRef.current;
     if (!api || !canEdit || saving || transforming) return;
@@ -272,11 +313,11 @@ export default function SpreadsheetPanel({
       setNameDraft({api,version:read.version,index,active,reference,create:create&&canEdit&&!index.locked});
     } catch(err) {setMessage(err instanceof Error?err.message:"정의 이름을 불러오지 못했습니다.");}
   }
-  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft|NameDraft|CalculationDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>,signal?:AbortSignal) {
+  async function replaceSheet({api,version}:{api:XlsxAsyncEditorApi;version:string},modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>,signal?:AbortSignal) {
     if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
       throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
     signal?.throwIfAborted();
-    const before=await api.save();
+    const before=preserveSpills(await api.save(),spills);
     signal?.throwIfAborted();
     if (originalNames) assertNamePreserved(originalNames,before);
     const changed=await modify(before);
@@ -1203,11 +1244,14 @@ export default function SpreadsheetPanel({
       ) : (
         <div ref={tabs.root} {...lineDrag.handlers} {...tabs.handlers} onKeyDownCapture={event => {
           if (tabs.key(event)) return;
-          if (event.key==="Escape") {dates.trackInput("");setSyntaxHint("");}
+          if (event.key==="Escape") {spillJob.current?.abort();dates.trackInput("");setSyntaxHint("");}
           const field=event.target;
+          if (canEdit && event.key==="Delete" && !(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
+              handleSpill("")) {event.preventDefault();event.stopPropagation();return;}
           if (canEdit && !event.nativeEvent.isComposing && (event.key==="Enter" || event.key==="Tab") &&
               (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
               field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
+            if (handleSpill(field.value,field)) {event.preventDefault();event.stopPropagation();return;}
             const issue=formulaIssue(field.value);
             if (issue) {
               event.preventDefault();
@@ -1229,8 +1273,10 @@ export default function SpreadsheetPanel({
           if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
               field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
             const expression=field.value.slice(1);
+            const source=originalSpill(expression);
             const original=originalIntersection(expression);
-            if (original!==expression) setSyntaxHint("교집합 원본 수식 · ="+original);
+            if (source) setSyntaxHint("배열 원본 수식 · ="+source);
+            else if (original!==expression) setSyntaxHint("교집합 원본 수식 · ="+original);
             else {
               const entered=originalOption(expression);
               if (entered!==expression) setSyntaxHint("원본 수식 · ="+entered);

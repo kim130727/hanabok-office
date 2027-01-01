@@ -1,8 +1,9 @@
+import {editSpill} from "./xlsxSpill.js";
 import {calculateWorkbook} from "./xlsxCalculation.js";
 
 self.onmessage=async({data:{bytes,active,request}})=>{
   try {
-    const result=await calculateWorkbook(bytes,active,request,
+    const result=request.scope==="spill"?await editSpill(bytes,active,request):await calculateWorkbook(bytes,active,request,
       update=>self.postMessage({type:"progress",update}));
     self.postMessage({type:"result",bytes:result},[result.buffer]);
   } catch (error) {

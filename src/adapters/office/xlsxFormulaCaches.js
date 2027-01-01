@@ -1,3 +1,4 @@
+import {mapReferences} from "./xlsxSpillReferences.js";
 import {arrayMetadata,worksheetOptions} from "./xlsxFormulaOptions.js";
 import {strToU8,zipSync} from "fflate";
 import {readZipEntries} from "./ooxmlPackage.js";
@@ -40,7 +41,7 @@ function mapWorksheets(bytes,editing) {
     if (!data || data[0]===0xff || data[0]===0xfe) continue;
     const original=decoder.decode(data);
     const options=worksheetOptions(original,editing,canSpill);
-    const xml=editing?options:restoreErrorTests(options);
+    const xml=mapReferences(editing?options:restoreErrorTests(options),editing);
     if (editing||!/<v>-?(?:0\.)?\d{250}/.test(xml)) {
       if (xml!==original) changed.set(name,strToU8(xml));
       continue;

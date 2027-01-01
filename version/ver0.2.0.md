@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 동적 배열 메타데이터
+
+- **완료** — [XLSX-921~930 동적 배열 편집과 보존](../docs/하나복오피스_XLSX_동적_배열.md). 기존 수식줄에서 SEQUENCE 배열을 생성하고 크기를 조절하거나 삭제할 수 있다. 스필 결과 셀과 레거시 배열의 직접 수정을 거부하고 병합 셀, 표, 워크시트 경계와 주변 값 충돌을 안내한다.
+- **저장과 재열기** — Excel 16.0.20729에서 축소·확대·삭제·재생성한 파일 4개의 값 36개와 SUM(B1#), @A1:A3 수식을 대조했다. 합계는 22 → 52 → #REF! → 18로 바뀌고 교차 결과 8과 레거시 배열 10, 16은 유지됐다.
+- **검증** — 신규 10건 포함 전체 690건 및 관련 테스트 57건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run 통과. 기능 계약 1,308건, 리본 매핑과 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,075/3,000개(69.2%)다.
+- **화면** — 수식줄 키보드 입력, 충돌 안내, 앵커 확대, 스필 참조 입력과 저장 후 재열기를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-spill.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-spill-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-spill.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-spill-narrow.png)
+- **제한과 미확인** — SEQUENCE는 행·열이 정수인 최대 4,096셀을 지원한다. 앵커 적용 시 실행 취소 기록이 초기화된다. 스필 합계와 암시적 교차는 같은 시트의 단순 참조에 한정한다. 복합 메타데이터, Windows 설치판 및 다른 Excel 버전은 미검증이다. 웹과 데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-931~940 수식 UI.
+
 ## 2027-01-01 · postech 수식 성능
 
 - **완료** — [XLSX-911~920 수식 성능과 계산 중지](../docs/하나복오피스_XLSX_수식_성능.md). 계산 옵션에서 실행한 작업의 단계와 시트 처리 건수를 표시한다. Esc나 계산 중지로 원본을 유지하고, 계산 전용 Worker 장애는 새 Worker에서 한 번 재시도한다. 고정 SEQUENCE 배열의 자식 셀까지 캐시를 갱신한다.
