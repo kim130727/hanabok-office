@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1228,
-  "implementationRate": 66.5,
+  "contractCount": 1238,
+  "implementationRate": 66.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1995,
-    "roundtripTested": 1355,
+    "implemented": 2005,
+    "roundtripTested": 1365,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1245,
+    "adapter": 1255,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 900
+    "unknown": 890
   },
   "byStatus": {
-    "roundtrip-tested": 1355,
+    "roundtrip-tested": 1365,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 900,
+    "proposed": 890,
     "specified": 10
   },
   "contracts": [
@@ -9863,6 +9863,86 @@
     {
       "id": "XLSX-850",
       "title": "숨김 열 복사 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-851",
+      "title": "시트 탭 다중 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-852",
+      "title": "그룹 시트 편집",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-853",
+      "title": "그룹 시트 편집 해제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-854",
+      "title": "매우 숨김 시트 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-855",
+      "title": "시트 탭 컨텍스트 메뉴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-856",
+      "title": "시트 이름 길이 유효성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-857",
+      "title": "시트 이름 금지 문자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-858",
+      "title": "시트 이름 중복 처리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-859",
+      "title": "시트 복제 이름 충돌",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-860",
+      "title": "마지막 가시 시트 삭제 거부",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

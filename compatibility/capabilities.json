@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1245,
+      "adapter": 1255,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 900
+      "unknown": 890
     },
     "byStatus": {
-      "roundtrip-tested": 1355,
+      "roundtrip-tested": 1365,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 900,
+      "proposed": 890,
       "specified": 10
     }
   },
@@ -7566,19 +7566,24 @@
       ],
       "ooxmlHints": "workbook,sheetViews,sheetPr",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxSheetTabs.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxSheetTabs.tsx",
+          "src/styles/ribbon.css"
+        ],
+        "notes": "시트 탭 다중 선택, 명시적 그룹 입력과 해제, 가시 시트 메뉴, 이름 검사와 마지막 가시 시트 보호. 매우 숨김은 탭에서 제외하고 보존한다."
       },
       "featureCount": 10,
       "featureIds": [

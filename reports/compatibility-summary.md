@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1228건
-- **기능 구현률 (참고 지표)**: 66.5% (1995 / 3000)
+- **상세 계약(Contract) 작성 수**: 1238건
+- **기능 구현률 (참고 지표)**: 66.8% (2005 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1245 | 41.5% |
-| `unknown` | 900 | 30.0% |
+| `adapter` | 1255 | 41.8% |
+| `unknown` | 890 | 29.7% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1355 | 45.2% |
-| `proposed` | 900 | 30.0% |
+| `roundtrip-tested` | 1365 | 45.5% |
+| `proposed` | 890 | 29.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1270,3 +1270,13 @@
 | `XLSX-848` | 열 드래그 이동 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-849` | 숨김 행 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-850` | 숨김 열 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-851` | 시트 탭 다중 선택 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-852` | 그룹 시트 편집 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-853` | 그룹 시트 편집 해제 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-854` | 매우 숨김 시트 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-855` | 시트 탭 컨텍스트 메뉴 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-856` | 시트 이름 길이 유효성 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-857` | 시트 이름 금지 문자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-858` | 시트 이름 중복 처리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-859` | 시트 복제 이름 충돌 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-860` | 마지막 가시 시트 삭제 거부 | P1 | `adapter` | `roundtrip-tested` | No |

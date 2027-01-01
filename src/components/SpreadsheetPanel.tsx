@@ -1,3 +1,5 @@
+import {SheetDialog,useSheetTabs,type TabDraft} from "./XlsxSheetTabs";
+import {assertHiddenSheets,editTab,groupSteps,saveGroup,workbookTabs} from "../adapters/office/xlsxSheetTabs.js";
 import {XlsxShiftDialog,useLineDrag,type ShiftDraft} from "./XlsxShiftDialog";
 import {shiftKind,shiftLabels,type ShiftCommand,type ShiftRequest} from "../adapters/office/xlsxShiftPlan.js";
 import {editStructure} from "../adapters/office/xlsxShiftCells.js";
@@ -20,7 +22,7 @@ import { useEngineLifecycle } from "./useEngineLifecycle";
 import { downloadName } from "../adapters/office/inputSafety.js";
 import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { defineXlsxPlugin, type XlsxPluginSelection, EditorToolbar, XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
 import { BarChart3, BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
@@ -100,6 +102,10 @@ export default function SpreadsheetPanel({
     setPrecisionWarning(false);
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const tabInfo=useMemo(()=>fileBytes?workbookTabs(fileBytes,true):null,[fileBytes]);
+  const sheetGroup=useRef<string[]>([]);
+  const [tabDraft,setTabDraft]=useState<TabDraft|null>(null);
+  useEffect(()=>setTabDraft(null),[fileBytes,canEdit]);
   const [shiftDraft,setShiftDraft]=useState<ShiftDraft|null>(null);
   useEffect(()=>setShiftDraft(null),[fileBytes,canEdit]);
   const [sizeDraft,setSizeDraft]=useState<SizeDraft|null>(null);
@@ -135,7 +141,12 @@ export default function SpreadsheetPanel({
     write,
     editorRoot, reportError,
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
-    prepareEdit: bytes=>assertExternalPreserved(external,normalizeXlsxFormulaCaches(bytes)),
+    prepareEdit: bytes=>{
+      if (tabInfo) assertHiddenSheets(tabInfo,bytes);
+      const selected=sheetGroup.current;
+      const data=selected.length || tabInfo?.group.length ? saveGroup(bytes,selected) : bytes;
+      return assertExternalPreserved(external,normalizeXlsxFormulaCaches(data));
+    },
     onPrint: () => void commands?.execute("print", null),
     onFind: () => void commands?.execute("findReplace", null),
     onReplace: () => void commands?.execute("findReplace", null),
@@ -189,12 +200,36 @@ export default function SpreadsheetPanel({
     } catch(err) {setMessage(err instanceof Error?err.message:"셀 선택을 확인하세요.");}
   }
   const lineDrag=useLineDrag(canEdit&&!saving&&!transforming,request=>void openShift(request.command,request));
-  async function replaceSheet({api,version}:SizeDraft|ShiftDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
+  const tabs=useSheetTabs(tabInfo,!!commands && canEdit && !saving && !transforming,markDirty,async(action,name,members)=>{
+    const api=editorApiRef.current;
+    if (!api) return;
+    try {
+      const version=await api.version();
+      if (api!==editorApiRef.current) return;
+      const cells=selection.current?.cells;
+      setTabDraft({api,version,name,action,members,range:cells?selectionText(cells):"A1"});
+    } catch {setMessage("시트 편집 상태를 확인하세요.");}
+  });
+  const tabOpener=useRef(tabs.start);
+  useLayoutEffect(()=>{tabOpener.current=tabs.start;sheetGroup.current=tabs.group;});
+  const ribbonCommands=useMemo(()=>{
+    if (!commands) return null;
+    const executeWithFeedback=async(id:string,args?:unknown)=>{
+      const action=id==="deleteSheet"?"delete":id==="renameSheet"?"rename":id==="insertSheet"?"insert":
+        id==="moveSheet"?((args as {direction?:string})?.direction==="left"?"left":"right"):null;
+      if (!action) return commands.executeWithFeedback!(id,args);
+      tabOpener.current(action);
+      return {ok:true};
+    };
+    return {...commands,executeWithFeedback,execute:async(id:string,args?:unknown)=>(await executeWithFeedback(id,args)).ok};
+  },[commands]);
+  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
     if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
       throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
     const before=await api.save();
     const changed=await modify(before);
     if (changed===before) throw Error("변경할 항목이 없습니다. 범위를 확인하세요.");
+    if (tabInfo) assertHiddenSheets(tabInfo,changed);
     assertExternalPreserved(external,changed);
     if (version!==await api.version() || api!==editorApiRef.current) throw Error("문서가 변경되었습니다.");
     setCommands(null);
@@ -238,6 +273,7 @@ export default function SpreadsheetPanel({
       try {
         const currentBytes = await api.save();
         const nextBytes = await transformXlsxWorkbook(currentBytes, action);
+        if (tabInfo) assertHiddenSheets(tabInfo,nextBytes);
         assertExternalPreserved(external,nextBytes);
         setCommands(null);
         editorApiRef.current = null;
@@ -251,7 +287,7 @@ export default function SpreadsheetPanel({
         setTransforming(false);
       }
     },
-    [canEdit, external, markDirty, reportError, setMessage, transforming],
+    [canEdit, tabInfo, external, markDirty, reportError, setMessage, transforming],
   );
 
   const handleExportCsv = useCallback(async () => {
@@ -285,6 +321,7 @@ export default function SpreadsheetPanel({
         const [currentBytes, csvText] = await Promise.all([api.save(), file.text()]);
         const sheetName = file.name.replace(/\.csv$/i, "") || "CSV";
         const nextBytes = await importCsvIntoXlsx(currentBytes, csvText, sheetName);
+        if (tabInfo) assertHiddenSheets(tabInfo,nextBytes);
         assertExternalPreserved(external,nextBytes);
         setCommands(null);
         editorApiRef.current = null;
@@ -298,7 +335,7 @@ export default function SpreadsheetPanel({
         setTransforming(false);
       }
     },
-    [canEdit, external, markDirty, reportError, setMessage, transforming],
+    [canEdit, tabInfo, external, markDirty, reportError, setMessage, transforming],
   );
 
   useEffect(() => {
@@ -374,6 +411,20 @@ export default function SpreadsheetPanel({
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
         }}/>}
+      {tabDraft && canEdit && tabInfo && tabDraft.api===editorApiRef.current &&
+        <SheetDialog draft={tabDraft} info={tabInfo} saving={saving} close={()=>setTabDraft(null)}
+          apply={async(value,range)=>{
+            const {api,version,action,name,members}=tabDraft;
+            if (action!=="group") return replaceSheet(tabDraft,bytes=>editTab(bytes,{action,name,value}));
+            const read=await api.readCells({ranges:[]});
+            if (!read.ok || saving || transforming || !canEdit || api!==editorApiRef.current || version!==read.version)
+              throw Error("문서 상태가 변경되었습니다. 시트를 다시 선택하세요.");
+            const steps=groupSteps(read.sheets,members,range,value,separators.current,date1904);
+            const result=await api.applyEdits({expectVersion:version,steps});
+            if (!result.ok) throw Error("그룹 입력을 적용하지 못했습니다. 범위와 수식을 확인하세요.");
+            markDirty();
+            setMessage(members.length+"개 시트에 입력했습니다.");
+          }}/>}
       {sizeDraft && canEdit && sizeDraft.api===editorApiRef.current && <XlsxSizeDialog draft={sizeDraft} saving={saving}
         close={()=>{setSizeDraft(null);if (sizeDraft.api===editorApiRef.current) sizeDraft.api.focus();}}
         apply={change=>replaceSheet(sizeDraft,bytes=>changeDimensions(bytes,sizeDraft.name,change))}/>}
@@ -394,6 +445,7 @@ export default function SpreadsheetPanel({
           await check();
           if (action==="link" || action==="note") {
             const changed=clearAnnotation(await api.save(),name,area,action);
+            if (tabInfo) assertHiddenSheets(tabInfo,changed);
             assertExternalPreserved(external,changed);
             await check();
             setCommands(null);
@@ -421,6 +473,7 @@ export default function SpreadsheetPanel({
               const bytes=await api.save();
               if (api!==editorApiRef.current) return;
               const changed=setDateSystem(bytes,system);
+              if (tabInfo) assertHiddenSheets(tabInfo,changed);
               assertExternalPreserved(external,changed);
               setCommands(null);
               editorApiRef.current=null;
@@ -481,7 +534,7 @@ export default function SpreadsheetPanel({
         loading={loading || !commands}
         statusTone={failed ? "error" : loading || saving || !commands ? "working" : "ok"}
         statusMessage={message}
-        commandAdapter={commands}
+        commandAdapter={ribbonCommands}
         onDownload={() => void write("original")}
         onCopy={() => void write("copy")}
         onSave={() => void write("save")}
@@ -771,7 +824,7 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
-                      onClick={() => void handleTransformSheet({ kind: "duplicateSheet" }, "현재 시트 복제")}
+                      onClick={() => tabs.start("duplicate")}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >
                       시트 복제
@@ -1064,6 +1117,7 @@ export default function SpreadsheetPanel({
         }
       />
 
+      {canEdit && tabs.ui}
       {lineDrag.hint && <div role="status" className="absolute bottom-8 right-4 z-50 rounded-md bg-slate-900 px-3 py-2 text-sm text-white pointer-events-none">{lineDrag.hint}</div>}
       {dates.preview && <div role="status" className="bg-blue-50 px-3 py-1 text-xs text-blue-950">{dates.preview}</div>}
       {precisionWarning && canEdit && <div role="status" className="flex items-center justify-between gap-2 bg-amber-50 px-3 py-1.5 text-xs text-amber-950">
@@ -1079,7 +1133,8 @@ export default function SpreadsheetPanel({
           {message}
         </div>
       ) : (
-        <div {...lineDrag.handlers} onKeyDownCapture={event => {
+        <div ref={tabs.root} {...lineDrag.handlers} {...tabs.handlers} onKeyDownCapture={event => {
+          if (tabs.key(event)) return;
           if (event.key==="Escape") dates.trackInput("");
           dates.copyDate(event);
           const api=editorApiRef.current;

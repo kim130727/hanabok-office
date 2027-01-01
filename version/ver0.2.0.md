@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 워크북 시트 편집
+
+- **완료** — [XLSX-851~860 시트 탭과 그룹 편집](../docs/하나복오피스_XLSX_시트_탭과_그룹_편집.md)을 구현했다. Ctrl·Shift 다중 선택, 공통 범위 입력과 그룹 해제, 탭 우클릭과 키보드 메뉴, 이름 검사와 복제 이름 충돌 처리, 마지막 가시 시트 삭제 차단을 지원한다. 일반 숨김과 매우 숨김을 구분해 보존한다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 그룹 저장본의 North·South 선택과 North 활성 상태를 확인했다. 이름 변경·복제 후 저장본과 재저장본 각각 7개 시트의 순서, 가시성, 활성 탭, 값, 참조와 서식을 대조했다. North (3)이 활성 탭으로 유지됐고 North!B2만 8에서 14로 바꾸자 West!D2는 16에서 22로 갱신됐다.
+- **검증** — 신규 9건 포함 전체 테스트 613건, 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 기능 계약 1,238건, UI 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,005/3,000개(66.8%)다.
+- **화면** — 웹과 데스크톱 빌드에서 그룹 저장과 재열기, 키보드 선택과 탭 메뉴, 360px 이름 검증, 복제와 마지막 가시 시트 삭제 거부를 확인했다. [웹 메뉴](../verification/ribbon-snapshots/demo/xlsx-sheet-tabs-menu.png) · [웹 그룹 편집](../verification/ribbon-snapshots/demo/xlsx-sheet-tabs.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-sheet-tabs-narrow.png) · [데스크톱 메뉴](../verification/ribbon-snapshots/desktop/xlsx-sheet-tabs-menu.png) · [데스크톱 그룹 편집](../verification/ribbon-snapshots/desktop/xlsx-sheet-tabs.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-sheet-tabs-narrow.png)
+- **제한과 미확인** — 일반 입력은 현재 시트에만 적용한다. 그룹 편집은 전체 4,096셀까지, 수식은 시트별 한 셀까지 지원한다. 시트 구조 변경 시 편집기를 다시 열어 그룹과 실행 취소 기록이 초기화된다. 별도 관계 파트가 있는 시트 등의 복제는 차단한다. Windows 설치판과 다른 Excel 버전은 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-861~870 정의 이름.
+
 ## 2027-01-01 · postech 셀 삽입 삭제
 
 - **완료** — [XLSX-841~850 셀 삽입과 삭제](../docs/하나복오피스_XLSX_셀_삽입과_삭제.md)를 구현했다. 홈 탭의 셀 그룹에서 선택 영역을 오른쪽·아래로 밀거나 왼쪽·위로 당기고, 행·열을 복제하거나 보이는 항목만 복사할 수 있다. Shift를 누른 채 머리글을 끌어 이동하고 위치를 확인한다.
