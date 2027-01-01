@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-866",
+  "title": "이름을 수식으로 정의",
+  "scope": "정의 이름 및 이름을 수식으로 정의",
+  "out_of_scope": [
+    "외부 통합 문서 연결 갱신",
+    "숨김 이름 편집",
+    "기존 이름의 적용 시트 변경"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/names-in-formulas",
+      "clause": "Names in formulas",
+      "qnames": [
+        "definedNames",
+        "definedName",
+        "f"
+      ],
+      "parts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.866",
+    "name": "BonusValue",
+    "refersTo": "SUM(Sales!$A$1,East!$A$1)"
+  },
+  "require": [
+    "워크시트가 포함된 통합 문서"
+  ],
+  "behavior": [
+    "이름에 수식을 지정하고 해당 이름을 사용하는 셀을 재계산한다.",
+    "저장과 재열기 후 정의, 참조와 계산 결과를 대조한다."
+  ],
+  "ensure": [
+    "비대상 이름과 설명 보존",
+    "동일 범위의 이름 중복 방지"
+  ],
+  "failures": {
+    "invalid": "유효하지 않은 이름이나 참조, 보호 또는 보존 실패 시 변경을 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM과 한국어 Excel의 시트별 값과 이름, 설명, 숨김 대조"
+  },
+  "tests": [
+    "XLSX-861~870"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxDefinedNames.js",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxNamePane.tsx",
+      "src/components/OfficeRibbon.tsx",
+      "src/components/XlsxRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/defined-names.test.mjs",
+      "verification/xlsx/defined-names.spec.mjs",
+      "verification/office-oracle/xlsx-defined-name-cases.mjs",
+      "verification/office-oracle/write-xlsx-defined-names.mjs",
+      "verification/office-oracle/capture-xlsx-defined-names.ps1",
+      "verification/office-oracle/compare-xlsx-defined-names.mjs"
+    ]
+  }
+}

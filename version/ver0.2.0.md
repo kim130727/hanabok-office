@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 정의 이름
+
+- **완료** — [XLSX-861~870 정의 이름 관리](../docs/하나복오피스_XLSX_정의_이름_관리.md)를 구현했다. 수식 탭에서 통합 문서·시트별 이름을 만들고 참조 범위와 수식을 편집하거나 이름을 삭제한다. 현재 시트의 우선 정의와 참조 오류를 표시하고 숨김 이름, 설명, 외부 참조를 보존한다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 저장본과 재저장본 각각 3개 시트의 15개 셀과 이름 6개를 대조했다. 같은 이름을 쓴 수식이 시트별로 20·40·60이었고, Sales!A1 변경 후 24·40·60으로 갱신됐다. 합계는 15에서 17, 수식 이름을 사용한 값은 31에서 33으로 바뀌었다. 삭제한 이름의 수식은 #NAME?를 반환했다.
+- **검증** — 신규 8건 포함 전체 테스트 621건, 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 기능 계약 1,248건, UI 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,015/3,000개(67.2%)다.
+- **화면** — 웹과 데스크톱 빌드에서 검색과 키보드 초점, 360px 경고, 이름 추가·수정·삭제, 다운로드와 재저장을 확인했다. [웹 목록](../verification/ribbon-snapshots/demo/xlsx-defined-names.png) · [웹 참조 편집](../verification/ribbon-snapshots/demo/xlsx-defined-names-edit.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-defined-names-narrow.png) · [데스크톱 목록](../verification/ribbon-snapshots/desktop/xlsx-defined-names.png) · [데스크톱 참조 편집](../verification/ribbon-snapshots/desktop/xlsx-defined-names-edit.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-defined-names-narrow.png)
+- **제한과 미확인** — 숨김·외부·시스템·구조화 참조는 읽기 전용이고 기존 이름의 식별자와 적용 범위는 고정이다. 편집기를 다시 열어 실행 취소 기록이 초기화된다. 외부 연결은 합성 XML과 관계 보존만 확인했고 원본을 열거나 갱신하지 않았다. Windows 설치판과 다른 Excel 버전은 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-871~880 수식 문법 상세.
+
 ## 2027-01-01 · postech 워크북 시트 편집
 
 - **완료** — [XLSX-851~860 시트 탭과 그룹 편집](../docs/하나복오피스_XLSX_시트_탭과_그룹_편집.md)을 구현했다. Ctrl·Shift 다중 선택, 공통 범위 입력과 그룹 해제, 탭 우클릭과 키보드 메뉴, 이름 검사와 복제 이름 충돌 처리, 마지막 가시 시트 삭제 차단을 지원한다. 일반 숨김과 매우 숨김을 구분해 보존한다.

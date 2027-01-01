@@ -1,3 +1,5 @@
+import {XlsxNamePane,type NameDraft} from "./XlsxNamePane";
+import {assertNamePreserved,editName,nameIndex,selectionRef} from "../adapters/office/xlsxDefinedNames.js";
 import {SheetDialog,useSheetTabs,type TabDraft} from "./XlsxSheetTabs";
 import {assertHiddenSheets,editTab,groupSteps,saveGroup,workbookTabs} from "../adapters/office/xlsxSheetTabs.js";
 import {XlsxShiftDialog,useLineDrag,type ShiftDraft} from "./XlsxShiftDialog";
@@ -102,6 +104,9 @@ export default function SpreadsheetPanel({
     setPrecisionWarning(false);
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [nameDraft,setNameDraft]=useState<NameDraft|null>(null);
+  const originalNames=useMemo(()=>fileBytes?nameIndex(fileBytes):null,[fileBytes]);
+  useEffect(()=>setNameDraft(null),[fileBytes,canEdit]);
   const tabInfo=useMemo(()=>fileBytes?workbookTabs(fileBytes,true):null,[fileBytes]);
   const sheetGroup=useRef<string[]>([]);
   const [tabDraft,setTabDraft]=useState<TabDraft|null>(null);
@@ -143,6 +148,7 @@ export default function SpreadsheetPanel({
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
     prepareEdit: bytes=>{
       if (tabInfo) assertHiddenSheets(tabInfo,bytes);
+      if (originalNames) assertNamePreserved(originalNames,bytes);
       const selected=sheetGroup.current;
       const data=selected.length || tabInfo?.group.length ? saveGroup(bytes,selected) : bytes;
       return assertExternalPreserved(external,normalizeXlsxFormulaCaches(data));
@@ -223,10 +229,27 @@ export default function SpreadsheetPanel({
     };
     return {...commands,executeWithFeedback,execute:async(id:string,args?:unknown)=>(await executeWithFeedback(id,args)).ok};
   },[commands]);
-  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
+  async function openNames(create=false) {
+    const api=editorApiRef.current;
+    if (!api || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const current=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===(current?.sheetId??activeSheet.current));
+      const index=nameIndex(await api.save());
+      if (api!==editorApiRef.current || read.version!==await api.version()) return;
+      const active=index.sheets.findIndex(s=>s.name===sheet?.name);
+      if (active<0) throw Error("시트를 먼저 선택하세요.");
+      const reference=selectionRef(index.sheets[active].name,current?.cells?selectionText(current.cells):"A1");
+      setNameDraft({api,version:read.version,index,active,reference,create:create&&canEdit&&!index.locked});
+    } catch(err) {setMessage(err instanceof Error?err.message:"정의 이름을 불러오지 못했습니다.");}
+  }
+  async function replaceSheet({api,version}:SizeDraft|ShiftDraft|TabDraft|NameDraft,modify:(bytes:Uint8Array)=>Uint8Array|Promise<Uint8Array>) {
     if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
       throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
     const before=await api.save();
+    if (originalNames) assertNamePreserved(originalNames,before);
     const changed=await modify(before);
     if (changed===before) throw Error("변경할 항목이 없습니다. 범위를 확인하세요.");
     if (tabInfo) assertHiddenSheets(tabInfo,changed);
@@ -274,6 +297,7 @@ export default function SpreadsheetPanel({
         const currentBytes = await api.save();
         const nextBytes = await transformXlsxWorkbook(currentBytes, action);
         if (tabInfo) assertHiddenSheets(tabInfo,nextBytes);
+        if (originalNames) assertNamePreserved(originalNames,nextBytes);
         assertExternalPreserved(external,nextBytes);
         setCommands(null);
         editorApiRef.current = null;
@@ -287,7 +311,7 @@ export default function SpreadsheetPanel({
         setTransforming(false);
       }
     },
-    [canEdit, tabInfo, external, markDirty, reportError, setMessage, transforming],
+    [canEdit, tabInfo, originalNames, external, markDirty, reportError, setMessage, transforming],
   );
 
   const handleExportCsv = useCallback(async () => {
@@ -322,6 +346,7 @@ export default function SpreadsheetPanel({
         const sheetName = file.name.replace(/\.csv$/i, "") || "CSV";
         const nextBytes = await importCsvIntoXlsx(currentBytes, csvText, sheetName);
         if (tabInfo) assertHiddenSheets(tabInfo,nextBytes);
+        if (originalNames) assertNamePreserved(originalNames,nextBytes);
         assertExternalPreserved(external,nextBytes);
         setCommands(null);
         editorApiRef.current = null;
@@ -335,7 +360,7 @@ export default function SpreadsheetPanel({
         setTransforming(false);
       }
     },
-    [canEdit, tabInfo, external, markDirty, reportError, setMessage, transforming],
+    [canEdit, tabInfo, originalNames, external, markDirty, reportError, setMessage, transforming],
   );
 
   useEffect(() => {
@@ -411,6 +436,10 @@ export default function SpreadsheetPanel({
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
         }}/>}
+      {nameDraft && nameDraft.api===editorApiRef.current &&
+        <XlsxNamePane draft={nameDraft} canEdit={canEdit} saving={saving}
+          close={()=>{setNameDraft(null);if(nameDraft.api===editorApiRef.current)nameDraft.api.focus();}}
+          apply={change=>replaceSheet(nameDraft,bytes=>editName(bytes,change))}/>}
       {tabDraft && canEdit && tabInfo && tabDraft.api===editorApiRef.current &&
         <SheetDialog draft={tabDraft} info={tabInfo} saving={saving} close={()=>setTabDraft(null)}
           apply={async(value,range)=>{
@@ -446,6 +475,7 @@ export default function SpreadsheetPanel({
           if (action==="link" || action==="note") {
             const changed=clearAnnotation(await api.save(),name,area,action);
             if (tabInfo) assertHiddenSheets(tabInfo,changed);
+            if (originalNames) assertNamePreserved(originalNames,changed);
             assertExternalPreserved(external,changed);
             await check();
             setCommands(null);
@@ -474,6 +504,7 @@ export default function SpreadsheetPanel({
               if (api!==editorApiRef.current) return;
               const changed=setDateSystem(bytes,system);
               if (tabInfo) assertHiddenSheets(tabInfo,changed);
+              if (originalNames) assertNamePreserved(originalNames,changed);
               assertExternalPreserved(external,changed);
               setCommands(null);
               editorApiRef.current=null;
@@ -513,6 +544,7 @@ export default function SpreadsheetPanel({
           </RibbonMenu>
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
+        onDefinedNames={()=>void openNames()}
         onMathFunctions={async()=>{
           const api=editorApiRef.current;
           if (!canEdit||!api||saving||transforming) return;
@@ -1016,7 +1048,7 @@ export default function SpreadsheetPanel({
                     </button>
                     <button
                       type="button"
-                      onClick={() => void handleTransformSheet({ kind: "defineNamedRange", name: "데이터범위" }, "이름 정의(데이터범위)")}
+                      onClick={() => void openNames(true)}
                       className="px-2 py-1 rounded border border-slate-200 hover:bg-emerald-50"
                     >
                       이름 정의

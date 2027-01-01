@@ -128,6 +128,7 @@ export interface OfficeRibbonProps {
   onStructure?: (action:StructureAction)=>void;
   copyRestricted?: boolean;
   onInputSettings?: () => void;
+  onDefinedNames?: ()=>void;
   onMathFunctions?: ()=>void;
   onConversion?: (mode:"import"|"export"|"review")=>void;
   onAdvancedFind?: ()=>void;
@@ -355,7 +356,7 @@ export function OfficeRibbon({
   underlineMenu,
   onSections,
   onStructure,
-  copyRestricted, onInputSettings, onMathFunctions, onConversion, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
+  copyRestricted, onInputSettings, onDefinedNames, onMathFunctions, onConversion, onAdvancedFind, onLanguage, onMath, onProtection, onMailMerge, onControls, onComments, onRevisions, onNotes, onIndex, onToc, onAutoField, onInfoField, onReferences, onArrange, onFloatingShape, onEffects, onFormat, onAnchor, onWrap,
   pictureHit,
   onTableData,
   onTableStyle,
@@ -434,6 +435,7 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
+    if (onDefinedNames) items.push({ label: "이름 관리자", keywords: "excel defined name 수식 범위 이름 정의", disabled: busy, onRun: onDefinedNames });
     if (onMathFunctions) items.push({ label: "함수 모음", keywords: "formula function excel 수식 함수 수학 통계 람다 배열 달력 금융 채권 이표 수익률 듀레이션", disabled: busy || !canEdit, onRun: onMathFunctions });
     if (onToc) items.push({ label: "자동 목차", keywords: "toc 목차 차례", disabled: busy || !canEdit, onRun: onToc });
     if (onMath) items.push({ label: "수식 갤러리 (OMML)", keywords: "math equation omml 수식 분수 근호", disabled: busy || !canEdit, onRun: onMath });
@@ -460,7 +462,7 @@ export function OfficeRibbon({
     return items;
   }, [
     onSave, canSave, onPrint, onDownload, saving, onSubmitApproval, canEdit, loading,
-    onInputSettings, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
+    onInputSettings, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
     onPageLayout, onLineNumbers, onNotes, onIndex, onReferences, onRevisions, onComments,
     onFloatingShape, onMailMerge, onControls, onAdvancedFind, onConversion, copyRestricted, properties,
   ]);
@@ -632,7 +634,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
-    <XlsxRibbon onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <XlsxRibbon onDefinedNames={onDefinedNames} onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-pptx" && commandAdapter ? (

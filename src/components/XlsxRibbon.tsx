@@ -1,6 +1,6 @@
 import {
   LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
-  PanelTop, Printer, Search, type LucideIcon,
+  PanelRight, PanelTop, Printer, Search, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
 import type { RibbonAction } from "../adapters/office/ribbonCommands";
@@ -8,6 +8,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onDefinedNames?: ()=>void;
   onMathFunctions?: ()=>void;
   actions: RibbonAction[];
   adapter: ChurchOfficeCommandAdapter;
@@ -16,7 +17,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function XlsxRibbon({ tab, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
+export function XlsxRibbon({ tab, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
   const options = (...ids: string[]) => actions.filter(([, id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name, id, args, view] = action;
@@ -51,10 +52,14 @@ export function XlsxRibbon({ tab, onMathFunctions, actions, adapter, locked, bus
           {menu("시트", FileSpreadsheet, options("renameSheet", "deleteSheet", "moveSheet"))}
         </div></Group>
       </>;
-      case "formulas": return <Group title="함수">
+      case "formulas": return <><Group title="함수">
         <button type="button" className="hb-key hb-large" disabled={locked} aria-haspopup="dialog"
           onClick={onMathFunctions}><LayoutGrid/>함수 모음</button>
-      </Group>;
+      </Group>
+      {onDefinedNames&&<Group title="이름">
+        <button type="button" data-command="xlsx.861" className="hb-key hb-large" disabled={busy} aria-haspopup="dialog"
+          onClick={onDefinedNames}><PanelRight/>이름 관리자</button>
+      </Group>}</>;
       case "review": return <>
         <Group title="검색">{key("findReplace", Search)}</Group>
         <Group title="검토">{key("proposalsPanel", MessageSquare)}</Group>

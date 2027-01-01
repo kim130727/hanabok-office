@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1238,
-  "implementationRate": 66.8,
+  "contractCount": 1248,
+  "implementationRate": 67.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2005,
-    "roundtripTested": 1365,
+    "implemented": 2015,
+    "roundtripTested": 1375,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1255,
+    "adapter": 1265,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 890
+    "unknown": 880
   },
   "byStatus": {
-    "roundtrip-tested": 1365,
+    "roundtrip-tested": 1375,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 890,
+    "proposed": 880,
     "specified": 10
   },
   "contracts": [
@@ -9943,6 +9943,86 @@
     {
       "id": "XLSX-860",
       "title": "마지막 가시 시트 삭제 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-861",
+      "title": "시트 간 같은 이름 스코프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-862",
+      "title": "로컬 이름 우선",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-863",
+      "title": "이름 유효 문자 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-864",
+      "title": "이름 삭제 참조 오류",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-865",
+      "title": "이름 참조 범위 수정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-866",
+      "title": "이름을 수식으로 정의",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-867",
+      "title": "숨김 이름 읽기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-868",
+      "title": "이름 설명 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-869",
+      "title": "외부 이름 참조 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-870",
+      "title": "잘못된 이름 경고",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

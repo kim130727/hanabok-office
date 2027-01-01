@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1255,
+      "adapter": 1265,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 890
+      "unknown": 880
     },
     "byStatus": {
-      "roundtrip-tested": 1365,
+      "roundtrip-tested": 1375,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 890,
+      "proposed": 880,
       "specified": 10
     }
   },
@@ -7612,19 +7612,25 @@
       ],
       "ooxmlHints": "workbook,definedNames,externalLinks",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxDefinedNames.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxNamePane.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/XlsxRibbon.tsx"
+        ],
+        "notes": "수식 탭의 이름 관리자에서 범위별 이름을 등록·수정·삭제하고 로컬 우선순위를 확인한다. 숨김·외부 이름은 읽기 전용이며 설명과 연결 정보를 보존한다."
       },
       "featureCount": 10,
       "featureIds": [
