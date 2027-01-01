@@ -1,3 +1,5 @@
+import {XlsxFormulaEditor,formulaDraft,type FormulaDraft} from "./XlsxFormulaEditor";
+import type {TraceTarget} from "../adapters/office/xlsxFormulaEditor.js";
 import {containsArray,guardSpill,originalSpill,preserveSpills,spillDecision,spillIndex} from "../adapters/office/xlsxSpill.js";
 import {runCalculation} from "../adapters/office/xlsxCalculationJob.js";
 import {XlsxCalculationDialog,type CalculationDraft} from "./XlsxCalculationDialog";
@@ -14,7 +16,7 @@ import {changeDimensions,columnName} from "../adapters/office/xlsxDimensions.js"
 import {RibbonMenu} from "./HomeRibbon";
 import {XlsxSizeDialog,initialChange,sizeLabels,type SizeDraft,type SizeCommand} from "./XlsxSizeDialog";
 import {XlsxRangeEditor,rangeShortcut,type RangeDraft} from "./XlsxRangeEditor";
-import {editSteps,selectionText} from "../adapters/office/xlsxRangeEdit.js";
+import {editSteps,rectangle,selectionText} from "../adapters/office/xlsxRangeEdit.js";
 import {lineSteps,clearAnnotation} from "../adapters/office/xlsxRangeParts.js";
 import {dateCommit,uses1904,setDateSystem} from "../adapters/office/xlsxDates.js";
 import {useXlsxDates} from "./useXlsxDates";
@@ -31,7 +33,7 @@ import { useOfficeFile } from "./useOfficeFile";
 import ko from "@betteroffice/xlsx-i18n/ko";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { defineXlsxPlugin, type XlsxPluginSelection, EditorToolbar, XlsxEditor, type XlsxAsyncEditorApi } from "@betteroffice/xlsx-react";
-import { BarChart3, BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
+import { ChevronsUpDown, BarChart3, BookOpen, Copy, Check, Loader2, SlidersHorizontal } from "lucide-react";
 import { useOfficeStorage } from "../adapters/office/storage";
 import {
   computeChartTrendStats,
@@ -212,14 +214,56 @@ export default function SpreadsheetPanel({
     })();
     return true;
   }
+  const [expanded,setExpanded]=useState<FormulaDraft|null>(null);
+  const traceTarget=useRef<(TraceTarget & {version:string})|null>(null);
+  const argumentSeparator=useRef(",");
+  useEffect(()=>{setExpanded(null);traceTarget.current=null;},[fileBytes,canEdit]);
+  useEffect(()=>{argumentSeparator.current=",";},[doc.id]);
+  async function expandFormula(mode:"open"|"help"|"newline"|"reference",field:HTMLInputElement|HTMLTextAreaElement|null=null) {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming || expanded) return;
+    try {
+      const draft=await formulaDraft(api,selection.current,field,mode,argumentSeparator.current);
+      if (api===editorApiRef.current) setExpanded(draft);
+    } catch (e) {setSyntaxHint((e as Error).message);}
+  }
+  async function applyFormula(draft:FormulaDraft,input:string) {
+    const {api,version,target,cell,sheet}=draft;
+    if (saving || transforming || !canEdit || api!==editorApiRef.current) throw Error("편집 상태가 바뀌었습니다.");
+    const ref=rectangle(target.range.a1);
+    const point={row:ref.top,col:ref.left};
+    const decision=spillDecision(spillSheet(target.sheetId)?.arrays??[],point,input)??formulaCommit(input);
+    if (decision.action==="refuse") throw Error(decision.message);
+    if (decision.action==="spill") {
+      const controller=new AbortController();
+      spillJob.current=controller;
+      try {
+        await replaceSheet(draft,bytes=>runCalculation(bytes,sheet.name,{scope:"spill",point,input},controller.signal,()=>{}),controller.signal);
+      } finally {spillJob.current=null;}
+      return;
+    }
+    const expression=decision.action==="replace"?decision.input:input;
+    const result=await api.applyEdits({expectVersion:version,steps:[{op:"setFormulas",target,
+      formulas:[[expression.slice(1)]],expect:{cells:[[{value:cell.value,formula:cell.formula}]]}}]});
+    if (!result.ok) throw Error("수식과 대상 셀을 확인하세요. 문서가 바뀌었으면 셀을 다시 선택하세요.");
+  }
   const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
     id:"hanabok-formulas",
     beforeCellCommit:(_,cell) => guardSpill(spillSheet(cell.sheetId)?.arrays??[],cell,cell.input) ?? (cell.kind === "formula"
       ? formulaCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current)),
     createState:()=>({}),
-    commands:(["row","column"] as const).map(axis=>({
-      id:"last-"+axis,label:axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],mutatesDocument:false,
+    commands:(["row","column","trace"] as const).map(axis=>({
+      id:axis==="trace"?"trace":"last-"+axis,label:axis==="trace"?"오류 셀 이동":axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],mutatesDocument:false,
       async execute({navigation,snapshot}) {
+        if (axis==="trace") {
+          const jump=traceTarget.current;
+          if (jump) {
+            const result=await navigation.selectCells({sheetId:jump.sheetId,selection:{anchor:jump.point,focus:jump.point}},
+              {expectVersion:jump.version,focus:true});
+            if (result.ok) return {ok:true as const,status:"executed" as const};
+          }
+          return {ok:false as const,failure:{code:"missing-target",message:"참조 셀로 이동할 수 없습니다."}};
+        }
         const selected=snapshot.selection;
         const sheetId=selected?.sheetId??snapshot.layout?.sheetId;
         if (!sheetId) return {ok:false as const,failure:{code:"missing-target",message:"시트를 선택하세요."}};
@@ -494,6 +538,18 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {expanded && canEdit && expanded.api===editorApiRef.current && <XlsxFormulaEditor draft={expanded}
+        helpers={FORMULA_HELPERS} saving={saving||transforming}
+        onSeparator={value=>{argumentSeparator.current=value;}}
+        close={()=>{setExpanded(null);if (expanded.api===editorApiRef.current) expanded.api.focus();}}
+        apply={input=>applyFormula(expanded,input)}
+        navigate={async target=>{
+          traceTarget.current={...target,version:expanded.version};
+          try {
+            const result=await expanded.api.commands.execute("plugin:hanabok-formulas/trace",null);
+            if (!result.ok) throw Error("오류 참조 셀로 이동할 수 없습니다.");
+          } finally {traceTarget.current=null;}
+        }}/>}
       {gallery&&canEdit&&gallery.api===editorApiRef.current&&<XlsxFunctionGallery api={gallery.api} dest={gallery.dest} bytes={fileBytes}
         close={()=>{setGallery(null);gallery.api.focus();}}
         apply={async(entry,args,replace,phonetics)=>{
@@ -1246,6 +1302,18 @@ export default function SpreadsheetPanel({
           if (tabs.key(event)) return;
           if (event.key==="Escape") {spillJob.current?.abort();dates.trackInput("");setSyntaxHint("");}
           const field=event.target;
+          if (canEdit && !event.nativeEvent.isComposing && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
+              field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')) {
+            const mode=(event.ctrlKey||event.metaKey)&&event.shiftKey&&event.key.toLowerCase()==="u"?"open":
+              !field.value.startsWith("=")?null:event.key==="F4"?"reference":event.key==="F1"?"help":
+              event.key==="Enter"&&event.altKey?"newline":null;
+            if (mode) {
+              event.preventDefault();
+              event.stopPropagation();
+              void expandFormula(mode,field);
+              return;
+            }
+          }
           if (canEdit && event.key==="Delete" && !(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
               handleSpill("")) {event.preventDefault();event.stopPropagation();return;}
           if (canEdit && !event.nativeEvent.isComposing && (event.key==="Enter" || event.key==="Tab") &&
@@ -1293,7 +1361,16 @@ export default function SpreadsheetPanel({
         }} className="hanabok-office-canvas flex-1 min-h-0 w-full h-full overflow-hidden flex flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:w-full [&>*]:h-full">
           <XlsxEditor
             plugins={selectionPlugins}
-            toolbar={<EditorToolbar.FormulaBar />}
+            toolbar={<div className="flex w-full min-w-0 items-center">
+              <div className="min-w-0 flex-1"><EditorToolbar.FormulaBar /></div>
+              {canEdit&&<button type="button" aria-label="수식 편집 펼치기" title="수식 편집 펼치기 · Ctrl+Shift+U"
+                className="mx-1 rounded p-1 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-700"
+                onMouseDown={e=>e.preventDefault()} onClick={e=>{
+                  const field=e.currentTarget.ownerDocument.activeElement;
+                  void expandFormula("open",(field instanceof HTMLInputElement||field instanceof HTMLTextAreaElement) &&
+                    field.matches('[data-testid="xlsx-formula-input"],[data-testid="xlsx-cell-editor"]')?field:null);
+                }}><ChevronsUpDown size={16}/></button>}
+            </div>}
             showSheetHeaders
             key={`${doc.id}-${sheetNonce}-${engine.attempt}`}
             className="w-full h-full"

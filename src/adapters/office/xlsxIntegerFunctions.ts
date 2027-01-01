@@ -500,6 +500,11 @@ export const arrayFunctions=[
 const functions=[...versionFunctions,...externalFunctions,...historicalFunctions,...compatFunctions,...classicFunctions,...aggregateFunctions,...extendedFunctions,...databaseFunctions,...specialFunctions,...transformFunctions,...complexFunctions,...bitwiseFunctions,...engineeringFunctions,...advancedFunctions,...couponFunctions,...bondFunctions,...discountFunctions,...repaymentFunctions,...forecastFunctions,...regressionFunctions,...inferenceFunctions,...discreteFunctions,...gammaFunctions,...distributionFunctions,...quantileFunctions,...statisticsFunctions,...informationFunctions,...lambdaFunctions,...arrayFunctions,...referenceFunctions,...calendarFunctions,...legacyFunctions,...splitFunctions,...textFunctions,...matrixFunctions,...integerFunctions,...roundingFunctions,...trigFunctions,...hyperbolicFunctions];
 
 // XLSX-440 shares the ATANH control. Cell references are evaluated by the workbook.
+export function formulaHelp(name:string) {
+  const entry=functions.find(fn=>fn.name===name);
+  if (entry) return {description:entry.description,syntax:"="+entry.name+"("+entry.example+")"};
+}
+
 export function atanhBoundary(raw:string) {
   const x=Number(raw.trim());
   if (Number.isFinite(x)&&Math.abs(x)>=1)

@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1325,
+      "adapter": 1335,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 820
+      "unknown": 810
     },
     "byStatus": {
-      "roundtrip-tested": 1435,
+      "roundtrip-tested": 1445,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 820,
+      "proposed": 810,
       "specified": 10
     }
   },
@@ -7941,19 +7941,24 @@
       ],
       "ooxmlHints": "f; 수식 편집 UI",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaEditor.js",
+          "src/components/XlsxFormulaEditor.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/xlsxIntegerFunctions.ts"
+        ],
+        "notes": "수식줄 확장 편집에서 여러 줄 입력, 괄호 짝, 함수 도움말과 인수 이동, F4, 타 시트 주소 삽입, 수식·표시값 복사, 오류 참조 이동과 인수 구분자 전환을 지원한다."
       },
       "featureCount": 10,
       "featureIds": [
