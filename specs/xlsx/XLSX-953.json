@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-953",
+  "title": "가는 테두리",
+  "scope": "테두리 상세 및 가는 테두리",
+  "out_of_scope": [
+    "양쪽 대각선의 서로 다른 선 종류 또는 색",
+    "조건부 서식 편집",
+    "4,096셀을 초과하는 범위의 일괄 편집"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.border?view=openxml-3.0.1",
+      "clause": "Border",
+      "qnames": [
+        "borders",
+        "border",
+        "color",
+        "xf",
+        "c"
+      ],
+      "parts": [
+        "xl/styles.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.953",
+    "target": "thin"
+  },
+  "require": [
+    "기존 스타일 표가 있는 편집 가능한 워크시트"
+  ],
+  "behavior": [
+    "빈 셀을 포함하여 가는 실선을 기록하고 동일한 서식을 재사용한다."
+  ],
+  "ensure": [
+    "오른쪽 가는 선과 새 빈 셀의 스타일 ID를 확인한다."
+  ],
+  "failures": {
+    "invalid": "잘못된 스타일 참조, 범위 초과 및 지원하지 않는 서식은 변경을 적용하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기와 Excel에서 셀 서식·테마·값을 대조한다."
+  },
+  "tests": [
+    "XLSX-951~960"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxBorders.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxBorderDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/borders.test.mjs",
+      "verification/xlsx/borders.spec.mjs",
+      "verification/office-oracle/xlsx-borders-cases.mjs",
+      "verification/office-oracle/write-xlsx-borders.mjs",
+      "verification/office-oracle/capture-xlsx-borders.ps1",
+      "verification/office-oracle/compare-xlsx-borders.mjs"
+    ]
+  }
+}

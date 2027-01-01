@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1328건
-- **기능 구현률 (참고 지표)**: 69.8% (2095 / 3000)
+- **상세 계약(Contract) 작성 수**: 1338건
+- **기능 구현률 (참고 지표)**: 70.2% (2105 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1345 | 44.8% |
-| `unknown` | 800 | 26.7% |
+| `adapter` | 1355 | 45.2% |
+| `unknown` | 790 | 26.3% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1455 | 48.5% |
-| `proposed` | 800 | 26.7% |
+| `roundtrip-tested` | 1465 | 48.8% |
+| `proposed` | 790 | 26.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1370,3 +1370,13 @@
 | `XLSX-948` | 셀 채우기 테마색 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-949` | 셀 색조 조정 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-950` | 서식 스타일 중복 합치기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-951` | 이중 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-952` | 굵은 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-953` | 가는 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-954` | 점선 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-955` | 대각선 하향 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-956` | 대각선 상향 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-957` | RGB 선 색 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-958` | 테마 선 색 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-959` | 대각선 텍스트 회전 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-960` | 세로 텍스트 정렬 | P1 | `adapter` | `roundtrip-tested` | No |

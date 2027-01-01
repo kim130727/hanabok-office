@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -301,6 +301,8 @@ export function HomeRibbon(props: HomeProps) {
       {sheet && <>
         {tint("fillColor","채우기 색")}
         <RibbonMenu label="테두리" face={<Grid2X2/>} disabled={locked}>
+          {props.onSheetBorders && <button type="button" className="hb-key" data-command="xlsx.951"
+            disabled={locked} aria-haspopup="dialog" onClick={props.onSheetBorders}><Settings2/>테두리 상세</button>}
           {list("borderPreset")}<strong>선 종류</strong>{list("borderStyle")}
         </RibbonMenu>
         {tint("borderColor","테두리 색")}

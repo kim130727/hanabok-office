@@ -1,8 +1,14 @@
+export type BorderSide="left"|"right"|"top"|"bottom"|"diagonalDown"|"diagonalUp";
+export type BorderBrush={style:"double"|"thick"|"thin"|"dotted";rgb?:string;theme?:number};
 export type StylePatch={
+  edges?:Partial<Record<BorderSide,BorderBrush|null>>;
+  rotation?:number;vertical?:"top"|"center"|"bottom";
   scheme?:"major"|"minor";auto?:boolean;script?:"baseline"|"superscript"|"subscript";
   underline?:"none"|"singleAccounting"|"doubleAccounting";fill?:number;tint?:number;merge?:boolean;
 };
 export type StyleInfo={
+  edges:Partial<Record<BorderSide,{style:string;rgb?:string;theme?:number;tint?:number}>>;
+  rotation:number;vertical:string;
   theme:{major:string;minor:string;colors:string[]};address:string;scheme:string;font:string;
   auto:boolean;script:string;underline:string;outline:boolean;shadow:boolean;colorIndex:number;tint:number;duplicates:number;
 };

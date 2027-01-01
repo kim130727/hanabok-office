@@ -1,3 +1,4 @@
+import {borderXml,collectDetail,detailPatch,inspectDetail,xfXml} from "./xlsxBorders.js";
 import {strToU8,zipSync} from "fflate";
 import {openSheet,walk,assertWritable} from "./xlsxRangeParts.js";
 import {resolveRelTarget} from "./ooxmlPackage.js";
@@ -54,16 +55,18 @@ export function shade(rgb,tint) {
 }
 
 function table(xml) {
-  const groups={fonts:[],fills:[],cellXfs:[]},parents=new Map();
+  const groups={fonts:[],fills:[],borders:[],cellXfs:[]},parents=new Map();
   walk(xml,(n,p)=>{
     if (p?.name==="styleSheet" && Object.hasOwn(groups,n.name)) parents.set(n.name,n);
+    collectDetail(n,p);
     if (p?.name==="font" || p?.name==="patternFill") (p.fields??={})[n.name]=n;
     if (n.name==="patternFill" && p?.name==="fill") p.pattern=n;
-    if (p && Object.hasOwn(groups,p.name) && n.name===({fonts:"font",fills:"fill",cellXfs:"xf"})[p.name])
+    if (p && Object.hasOwn(groups,p.name) && n.name===({fonts:"font",fills:"fill",borders:"border",cellXfs:"xf"})[p.name])
       groups[p.name].push(n);
   });
   for (const [name,items] of Object.entries(groups)) {
     const p=parents.get(name);
+    if (name==="borders" && !p && !items.length) continue;
     if (!p || !items.length || (p.attrs.count!==undefined && Number(p.attrs.count)!==items.length))
       throw Error("스타일 표의 항목 수를 확인하세요. "+name);
   }
@@ -92,7 +95,7 @@ function inherited(cols,row,col) {
 
 export function inspectStyle(bytes,name,range) {
   const sheet=openSheet(bytes,name),area=areaOf(range);
-  const {xml,theme,fonts,fills,cellXfs}=parts(sheet);
+  const {xml,theme,fonts,fills,borders,cellXfs}=parts(sheet);
   const address=columnName(area.left+1)+(area.top+1);
   const cols=[];
   let cell,row;
@@ -106,7 +109,7 @@ export function inspectStyle(bytes,name,range) {
   const font=get(fonts,xf.attrs.fontId).fields??{};
   const fill=get(fills,xf.attrs.fillId).pattern?.fields?.fgColor?.attrs;
   const enabled=n=>!!n&&!["false","0"].includes(n.attrs.val);
-  return {theme,address,scheme:font.scheme?.attrs.val??"",font:font.name?.attrs.val??"",
+  return {...inspectDetail(xf,borders[Number(xf.attrs.borderId??0)]),theme,address,scheme:font.scheme?.attrs.val??"",font:font.name?.attrs.val??"",
     auto:["1","true"].includes(font.color?.attrs.auto),script:font.vertAlign?.attrs.val??"baseline",
     underline:font.u?.attrs.val??(font.u?"single":"none"),outline:enabled(font.outline),shadow:enabled(font.shadow),
     colorIndex:Number(fill?.theme??-1),tint:Number(fill?.tint??0),
@@ -129,13 +132,14 @@ function fontXml(xml,node,values) {
 }
 
 function compile(data,options) {
-  const {xml,theme,fonts,fills,cellXfs,parents}=data;
+  const {xml,theme,fonts,fills,borders,cellXfs,parents}=data;
   const {scheme,auto,script,underline,fill,tint=0,merge}=options;
   if (scheme && (!["major","minor"].includes(scheme) || !theme[scheme])) throw Error("테마 글꼴을 확인하세요.");
   if (script && !["baseline","superscript","subscript"].includes(script)) throw Error("첨자 위치를 확인하세요.");
   if (underline && !["none","singleAccounting","doubleAccounting"].includes(underline)) throw Error("회계 밑줄을 확인하세요.");
   if (fill!=null && (!Number.isInteger(fill) || !theme.colors[fill])) throw Error("사용할 테마 색을 선택하세요.");
   if (!Number.isFinite(tint)||Math.abs(tint)>1 || (tint && fill==null)) throw Error("테마 색과 색조 범위를 확인하세요.");
+  const {edges,alignment}=detailPatch(options,theme);
   const values={};
   if (scheme) Object.assign(values,{name:'val="'+escape(theme[scheme])+'"',scheme:'val="'+scheme+'"'});
   if (auto) values.color='auto="1"';
@@ -144,7 +148,7 @@ function compile(data,options) {
 
   // Keep named styles and base records untouched. Intern complete XML records,
   // including alignment, protection, number format and extension elements.
-  const edits=[],added={fonts:[],fills:[],cellXfs:[]};
+  const edits=[],added={fonts:[],fills:[],borders:[],cellXfs:[]};
   function pool(name,items) {
     const lookup=new Map(),ids=[];
     let count=0;
@@ -169,6 +173,7 @@ function compile(data,options) {
     return {intern,ids,size:()=>count};
   }
   const fontPool=pool("fonts",fonts),fillPool=pool("fills",fills),xfPool=pool("cellXfs",cellXfs);
+  const borderPool=pool("borders",borders);
   const map=new Map();
   function remap(id) {
     get(cellXfs,id);
@@ -188,12 +193,17 @@ function compile(data,options) {
       patch.fillId=fillPool.intern("<"+p+'fill><'+p+'patternFill patternType="solid">'+fg+"</"+p+"patternFill></"+p+"fill>");
       patch.applyFill=1;
     }
-    const updated=Object.keys(patch).length?xfPool.intern(attributes(tag(xml,xf),patch)+xml.slice(xf.tagEnd,xf.end)):remap(id);
+    if (edges) {
+      patch.borderId=borderPool.intern(borderXml(xml,get(borders,xf.attrs.borderId),edges));
+      patch.applyBorder=1;
+    }
+    if (alignment) patch.applyAlignment=1;
+    const updated=Object.keys(patch).length?xfPool.intern(xfXml(xml,xf,patch,alignment)):remap(id);
     map.set(id,updated);
     return updated;
   }
   function finish() {
-    for (const [name,pool] of [["fonts",fontPool],["fills",fillPool],["cellXfs",xfPool]]) {
+    for (const [name,pool] of [["fonts",fontPool],["fills",fillPool],["borders",borderPool],["cellXfs",xfPool]]) {
       const p=parents.get(name);
       if (added[name].length || pool.size()!==data[name].length)
         edits.push([p.start,p.tagEnd,attributes(tag(xml,p),{count:pool.size()})]);
@@ -204,7 +214,7 @@ function compile(data,options) {
     }
     return splice(xml,edits);
   }
-  return {style,remap,finish,changed:!!edits.length,format:Object.keys(values).length>0||fill!=null};
+  return {style,remap,finish,changed:!!edits.length,format:Object.keys(values).length>0||fill!=null||!!edges||!!alignment};
 }
 
 function updateSheet(xml,model,area) {

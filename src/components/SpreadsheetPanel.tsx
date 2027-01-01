@@ -1,3 +1,4 @@
+import {XlsxBorderDialog} from "./XlsxBorderDialog";
 import {XlsxCellStyleDialog,type CellStyleDraft} from "./XlsxCellStyleDialog";
 import {editStyle,inspectStyle} from "../adapters/office/xlsxCellStyle.js";
 import {XlsxFormulaEditor,formulaDraft,type FormulaDraft} from "./XlsxFormulaEditor";
@@ -115,7 +116,7 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
-  const [cellStyle,setCellStyle]=useState<CellStyleDraft|null>(null);
+  const [cellStyle,setCellStyle]=useState<(CellStyleDraft & {border:boolean})|null>(null);
   useEffect(()=>setCellStyle(null),[fileBytes,canEdit]);
   const [calculation,setCalculation]=useState<CalculationDraft|null>(null);
   const iterateOnSave=useRef(false);
@@ -331,7 +332,7 @@ export default function SpreadsheetPanel({
     };
     return {...commands,executeWithFeedback,execute:async(id:string,args?:unknown)=>(await executeWithFeedback(id,args)).ok};
   },[commands]);
-  async function openCellStyle() {
+  async function openCellStyle(border=false) {
     const api=editorApiRef.current;
     if (!api || !canEdit || saving || transforming) return;
     try {
@@ -343,7 +344,7 @@ export default function SpreadsheetPanel({
       const range=selectionText(selected.cells);
       const info=inspectStyle(await api.save(),sheet.name,range);
       if (api===editorApiRef.current && read.version===await api.version())
-        setCellStyle({api,version:read.version,name:sheet.name,range,info});
+        setCellStyle({border,api,version:read.version,name:sheet.name,range,info});
     } catch(err) {setMessage(err instanceof Error?err.message:"셀 서식을 읽을 수 없습니다.");}
   }
   async function openCalculation() {
@@ -549,6 +550,7 @@ export default function SpreadsheetPanel({
     };
   }, [doc.id, doc.version]);
 
+  const StyleDialog=cellStyle?.border?XlsxBorderDialog:XlsxCellStyleDialog;
   return (
     <section ref={editorRoot} data-office-editor={doc.id}
       className={
@@ -558,7 +560,7 @@ export default function SpreadsheetPanel({
       }
     >
       {cellStyle && canEdit && cellStyle.api===editorApiRef.current &&
-        <XlsxCellStyleDialog draft={cellStyle} busy={saving||transforming} close={()=>setCellStyle(null)}
+        <StyleDialog draft={cellStyle} busy={saving||transforming} close={()=>setCellStyle(null)}
           apply={patch=>replaceSheet(cellStyle,bytes=>editStyle(bytes,cellStyle.name,cellStyle.range,patch))}/>}
       {expanded && canEdit && expanded.api===editorApiRef.current && <XlsxFormulaEditor draft={expanded}
         helpers={FORMULA_HELPERS} saving={saving||transforming}
@@ -697,6 +699,7 @@ export default function SpreadsheetPanel({
           </RibbonMenu>
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
+        onSheetBorders={()=>void openCellStyle(true)}
         onStyles={()=>void openCellStyle()}
         onCalculation={()=>void openCalculation()}
         onDefinedNames={()=>void openNames()}

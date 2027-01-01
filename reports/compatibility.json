@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1328,
-  "implementationRate": 69.8,
+  "contractCount": 1338,
+  "implementationRate": 70.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2095,
-    "roundtripTested": 1455,
+    "implemented": 2105,
+    "roundtripTested": 1465,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1345,
+    "adapter": 1355,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 800
+    "unknown": 790
   },
   "byStatus": {
-    "roundtrip-tested": 1455,
+    "roundtrip-tested": 1465,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 800,
+    "proposed": 790,
     "specified": 10
   },
   "contracts": [
@@ -10663,6 +10663,86 @@
     {
       "id": "XLSX-950",
       "title": "서식 스타일 중복 합치기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-951",
+      "title": "이중 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-952",
+      "title": "굵은 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-953",
+      "title": "가는 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-954",
+      "title": "점선 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-955",
+      "title": "대각선 하향 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-956",
+      "title": "대각선 상향 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-957",
+      "title": "RGB 선 색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-958",
+      "title": "테마 선 색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-959",
+      "title": "대각선 텍스트 회전",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-960",
+      "title": "세로 텍스트 정렬",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",
