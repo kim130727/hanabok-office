@@ -5,7 +5,7 @@ import {position,rectangle,clearSteps} from "./xlsxRangeEdit.js";
 
 // Collect source offsets instead of serializing a DOM. Only the removed
 // elements change, including in drawings that also hold non-note objects.
-function walk(xml,close) {
+export function walk(xml,close) {
   const parser=new SaxesParser({xmlns:true});
   const stack=[];
   parser.on("opentag",tag=>{
@@ -14,7 +14,7 @@ function walk(xml,close) {
       if (!a.prefix) attrs[a.local]=a.value;
       if (a.local==="id" && a.uri.endsWith("/relationships")) attrs.rel=a.value;
     }
-    stack.push({name:tag.local,uri:tag.uri,attrs,start:xml.lastIndexOf("<",parser.position-1)});
+    stack.push({name:tag.local,uri:tag.uri,attrs,tagEnd:parser.position,prefix:tag.prefix?tag.prefix+":" : "",start:xml.lastIndexOf("<",parser.position-1)});
   });
   parser.on("text",text=>{
     const top=stack.at(-1);
@@ -37,7 +37,7 @@ function without(xml,spans) {
   }
   return result.join("")+xml.slice(offset);
 }
-function openSheet(bytes,name) {
+export function openSheet(bytes,name) {
   const zip=readZipEntries(bytes);
   const read=path=>{
     if (!zip.entries.has(path)) throw Error("통합 문서의 연결 정보를 찾을 수 없습니다.");
@@ -56,7 +56,7 @@ function openSheet(bytes,name) {
   const rels=path.replace(/([^/]+)$/,"_rels/$1.rels");
   return {path,rels,zip,read,xml:read(path)};
 }
-function assertWritable(node,parent) {
+export function assertWritable(node,parent) {
   if (node.name==="sheetProtection" && parent?.name==="worksheet")
     throw Error("보호된 시트는 범위 편집을 지원하지 않습니다.");
 }

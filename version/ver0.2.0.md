@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 행열 크기와 숨김
+
+- **완료** — [XLSX-831~840 행열 크기와 숨김](../docs/하나복오피스_XLSX_행열_크기와_숨김.md)을 구현했다. 홈 탭의 크기 메뉴에서 숨김 해제, 여러 행의 높이와 열의 너비, 시트 기본 크기와 마지막 행·열 이동을 지원한다. 머리글 드래그는 기존 WASM 편집기의 안내선과 크기 변경 동작을 사용한다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 합성 문서의 첫 저장본과 재저장본 각각 9개 위치를 대조했다. 3~4행과 C~D열을 표시하고 양옆의 숨김과 숫자 서식을 보존했다. 3~4행은 30pt, C~D열은 해당 환경에서 120pt였다. A1 변경 후 SUM 결과가 28에서 38로 갱신됐다.
+- **검증** — 신규 6건 포함 전체 테스트 596건, 타입 검사, 웹·데스크톱·패키지 빌드, npm pack --dry-run, 기능 계약 1,218건, UI 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 1,985/3,000개(66.2%)다.
+- **화면** — 웹과 데스크톱 빌드에서 키보드 메뉴와 범위 선택, 슬라이더, 360px 폭, 머리글 드래그, XFD1048576 이동, 다운로드와 재저장을 확인했다. [웹 메뉴](../verification/ribbon-snapshots/demo/xlsx-dimensions-menu.png) · [웹 행 높이](../verification/ribbon-snapshots/demo/xlsx-dimensions.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-dimensions-narrow.png) · [데스크톱 메뉴](../verification/ribbon-snapshots/desktop/xlsx-dimensions-menu.png) · [데스크톱 행 높이](../verification/ribbon-snapshots/desktop/xlsx-dimensions.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-dimensions-narrow.png)
+- **제한과 미확인** — 행 범위는 한 번에 4,096개까지다. 리본에서 크기나 숨김을 적용하면 편집기를 다시 열어 실행 취소 이력과 선택 위치가 초기화될 수 있다. 열 너비의 저장 단위와 Excel 표시 값에는 차이가 있을 수 있다. Windows 설치판과 다른 Excel 버전은 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-841~850 셀 삽입 삭제.
+
 ## 2027-01-01 · postech 셀 입력 상세
 
 - **완료** — [XLSX-821~830 셀 입력과 범위 편집](../docs/하나복오피스_XLSX_셀_입력과_범위_편집.md)을 구현했다. Alt+Enter로 줄바꿈을 입력하고 Ctrl+Enter로 범위 편집창을 연다. 같은 값 입력, 행·열 전체의 내용 지우기, 선택 셀의 서식·메모·링크 지우기를 지원한다. 불연속 범위는 거부한다.

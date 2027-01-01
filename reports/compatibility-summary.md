@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1208건
-- **기능 구현률 (참고 지표)**: 65.8% (1975 / 3000)
+- **상세 계약(Contract) 작성 수**: 1218건
+- **기능 구현률 (참고 지표)**: 66.2% (1985 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1225 | 40.8% |
-| `unknown` | 920 | 30.7% |
+| `adapter` | 1235 | 41.2% |
+| `unknown` | 910 | 30.3% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1335 | 44.5% |
-| `proposed` | 920 | 30.7% |
+| `roundtrip-tested` | 1345 | 44.8% |
+| `proposed` | 910 | 30.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1250,3 +1250,13 @@
 | `XLSX-828` | 선택 셀 서식 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-829` | 선택 셀 메모 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-830` | 선택 셀 링크 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-831` | 숨긴 행 다시 표시 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-832` | 숨긴 열 다시 표시 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-833` | 여러 행 동시 높이 변경 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-834` | 여러 열 동시 폭 변경 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-835` | 마우스 행 크기 조절 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-836` | 마우스 열 크기 조절 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-837` | 표준 행 높이 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-838` | 표준 열 너비 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-839` | 최대 행 끝 이동 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-840` | 최대 열 끝 이동 | P0 | `adapter` | `roundtrip-tested` | No |

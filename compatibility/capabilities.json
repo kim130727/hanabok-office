@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1225,
+      "adapter": 1235,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 920
+      "unknown": 910
     },
     "byStatus": {
-      "roundtrip-tested": 1335,
+      "roundtrip-tested": 1345,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 920,
+      "proposed": 910,
       "specified": 10
     }
   },
@@ -7470,19 +7470,26 @@
       ],
       "ooxmlHints": "row,col,dimension",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/adapters/office/xlsxDimensions.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxSizeDialog.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 셀 그룹에서 숨김 해제, 범위 크기, 시트 기본 크기, 마지막 행과 열 이동을 지원한다. 머리글 경계를 끌면 안내선 위치에 맞춰 크기를 변경한다."
       },
       "featureCount": 10,
       "featureIds": [

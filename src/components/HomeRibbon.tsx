@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -335,6 +335,7 @@ export function HomeRibbon(props: HomeProps) {
       {menu("숫자 형식","numberFormat")}
       {byId("decimalPlaces").map((a,i) => key(a,undefined,i ? ".0−" : ".00+","hb-hide-narrow"))}
     </Group>}
+    {sheet && props.sheetSizes && <Group title="셀">{props.sheetSizes}</Group>}
     {slides ? <Group title="그리기·정렬">
       {key(tool("select"),TextCursorInput)}{key(tool("textBox"),CaseSensitive)}
       <ShapeGallery {...props}/>

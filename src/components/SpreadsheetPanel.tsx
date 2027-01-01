@@ -1,3 +1,6 @@
+import {changeDimensions} from "../adapters/office/xlsxDimensions.js";
+import {RibbonMenu} from "./HomeRibbon";
+import {XlsxSizeDialog,initialChange,sizeLabels,type SizeDraft,type SizeCommand} from "./XlsxSizeDialog";
 import {XlsxRangeEditor,rangeShortcut,type RangeDraft} from "./XlsxRangeEditor";
 import {editSteps} from "../adapters/office/xlsxRangeEdit.js";
 import {lineSteps,clearAnnotation} from "../adapters/office/xlsxRangeParts.js";
@@ -94,6 +97,9 @@ export default function SpreadsheetPanel({
     setPrecisionWarning(false);
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [sizeDraft,setSizeDraft]=useState<SizeDraft|null>(null);
+  const activeSheet=useRef("");
+  useEffect(()=>setSizeDraft(null),[fileBytes,canEdit]);
   const [rangeDraft,setRangeDraft]=useState<RangeDraft|null>(null);
   useEffect(()=>setRangeDraft(null),[fileBytes,canEdit]);
   const [gallery,setGallery]=useState<{api:XlsxAsyncEditorApi;dest:Destination}|null>(null);
@@ -135,13 +141,52 @@ export default function SpreadsheetPanel({
     beforeCellCommit:(_,cell) => cell.kind === "formula"
       ? optionCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current),
     createState:()=>({}),
-    initialize:({snapshot})=>{selection.current=snapshot.selection;},
+    commands:(["row","column"] as const).map(axis=>({
+      id:"last-"+axis,label:axis==="row"?sizeLabels["xlsx.839"]:sizeLabels["xlsx.840"],mutatesDocument:false,
+      async execute({navigation,snapshot}) {
+        const selected=snapshot.selection;
+        const sheetId=selected?.sheetId??snapshot.layout?.sheetId;
+        if (!sheetId) return {ok:false as const,failure:{code:"missing-target",message:"시트를 선택하세요."}};
+        const cell=selected?.cells?.anchor;
+        const point={row:axis==="row"?1048575:cell?.row??0,col:axis==="column"?16383:cell?.col??0};
+        const result=await navigation.selectCells({sheetId,selection:{anchor:point,focus:point}},
+          {expectVersion:snapshot.version,focus:true});
+        return result.ok?{ok:true as const,status:"executed" as const}:
+          {ok:false as const,failure:{code:"missing-target",message:"마지막 셀로 이동할 수 없습니다."}};
+      }
+    })),
+    initialize:({snapshot})=>{selection.current=snapshot.selection;activeSheet.current=snapshot.layout?.sheetId??"";},
     onEvent:({snapshot},event)=>{
       selection.current=snapshot.selection;
+      if (snapshot.layout) {
+        activeSheet.current=snapshot.layout.sheetId;
+      }
       if (event.type==="selection-change" || event.type==="selection-settle" || event.type==="document-change")
         void dates.previewSelection(snapshot.selection,date1904);
     },
   })],[date1904]);
+  async function openSize(command:SizeCommand) {
+    const api=editorApiRef.current;
+    if (!api || transforming || saving) return;
+    try {
+      if (command==="xlsx.839" || command==="xlsx.840") {
+        const result=await api.commands.execute(command==="xlsx.839"?"plugin:hanabok-formulas/last-row":"plugin:hanabok-formulas/last-column",null);
+        if (!result.ok) throw Error("마지막 셀로 이동할 수 없습니다.");
+        return;
+      }
+      if (!canEdit) return;
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const current=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===(current?.sheetId??activeSheet.current));
+      if (!sheet?.editable) throw Error("편집할 수 있는 시트에서 셀을 선택하세요.");
+      const cells=current?.cells;
+      const row=["xlsx.831","xlsx.833","xlsx.835","xlsx.837"].includes(command);
+      const change=initialChange(command,row?cells?.anchor.row??0:cells?.anchor.col??0,
+        row?cells?.focus.row??0:cells?.focus.col??0);
+      setSizeDraft({api,name:sheet.name,version:read.version,command,change});
+    } catch(err) {setMessage(err instanceof Error?err.message:"행열 선택을 확인하세요.");}
+  }
   const engine = useEngineLifecycle(fileBytes, editorApiRef, reportError, setMessage);
 
   const handleTransformSheet = useCallback(
@@ -291,6 +336,23 @@ export default function SpreadsheetPanel({
           } catch { /* The formula was committed even if reading the result fails. */ }
           return message;
         }}/>}
+      {sizeDraft && canEdit && sizeDraft.api===editorApiRef.current && <XlsxSizeDialog draft={sizeDraft} saving={saving}
+        close={()=>{setSizeDraft(null);if (sizeDraft.api===editorApiRef.current) sizeDraft.api.focus();}}
+        apply={async change=>{
+          const {api,version,name}=sizeDraft;
+          if (saving || transforming || !canEdit || api!==editorApiRef.current || version!==await api.version())
+            throw Error("편집 상태가 변경되었습니다. 범위를 다시 선택하세요.");
+          const before=await api.save();
+          const changed=changeDimensions(before,name,change);
+          if (changed===before) throw Error("변경할 항목이 없습니다. 범위를 확인하세요.");
+          assertExternalPreserved(external,changed);
+          if (version!==await api.version() || api!==editorApiRef.current) throw Error("문서가 변경되었습니다.");
+          setCommands(null);
+          editorApiRef.current=null;
+          setFileBytes(changed);
+          setSheetNonce(n=>n+1);
+          markDirty();
+        }}/>}
       {rangeDraft && canEdit && rangeDraft.api===editorApiRef.current &&
         <XlsxRangeEditor saving={saving} draft={rangeDraft} close={()=>{
           setRangeDraft(null);
@@ -349,6 +411,16 @@ export default function SpreadsheetPanel({
           setPrecisionWarning(false);
         }}/>}
       <OfficeRibbon
+        sheetSizes={<div className="hb-split">
+          <button type="button" className="hb-key" aria-label="행 높이 설정" title="행 높이 설정"
+            disabled={!canEdit||!commands||saving||transforming} onClick={() =>void openSize("xlsx.833")}>크기</button>
+          <RibbonMenu label="행과 열 옵션" className="hb-arrow" disabled={!commands||saving||transforming}>
+            {(Object.keys(sizeLabels) as SizeCommand[]).map(id=>
+              <button type="button" className="hb-key" key={id} data-command={id}
+                disabled={!canEdit && id!=="xlsx.839" && id!=="xlsx.840"}
+                onClick={() =>void openSize(id)}>{sizeLabels[id]}</button>)}
+          </RibbonMenu>
+        </div>}
         onInputSettings={() => setSettingsOpen(true)}
         onMathFunctions={async()=>{
           const api=editorApiRef.current;

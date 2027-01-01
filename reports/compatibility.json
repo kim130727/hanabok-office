@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1208,
-  "implementationRate": 65.8,
+  "contractCount": 1218,
+  "implementationRate": 66.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1975,
-    "roundtripTested": 1335,
+    "implemented": 1985,
+    "roundtripTested": 1345,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1225,
+    "adapter": 1235,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 920
+    "unknown": 910
   },
   "byStatus": {
-    "roundtrip-tested": 1335,
+    "roundtrip-tested": 1345,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 920,
+    "proposed": 910,
     "specified": 10
   },
   "contracts": [
@@ -9703,6 +9703,86 @@
     {
       "id": "XLSX-830",
       "title": "선택 셀 링크 지우기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-831",
+      "title": "숨긴 행 다시 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-832",
+      "title": "숨긴 열 다시 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-833",
+      "title": "여러 행 동시 높이 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-834",
+      "title": "여러 열 동시 폭 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-835",
+      "title": "마우스 행 크기 조절",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-836",
+      "title": "마우스 열 크기 조절",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-837",
+      "title": "표준 행 높이",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-838",
+      "title": "표준 열 너비",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-839",
+      "title": "최대 행 끝 이동",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-840",
+      "title": "최대 열 끝 이동",
       "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",

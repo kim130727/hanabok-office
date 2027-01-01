@@ -1,0 +1,82 @@
+{
+  "id": "XLSX-838",
+  "title": "표준 열 너비",
+  "scope": "행열 크기와 숨김 및 표준 열 너비",
+  "out_of_scope": [
+    "여러 시트 동시 편집",
+    "글꼴에 따른 픽셀 단위 일치",
+    "자동 맞춤"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-gb/excel/change-the-column-width-and-row-height",
+      "clause": "Change the column width and row height",
+      "qnames": [
+        "sheetFormatPr"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.838",
+    "value": 15
+  },
+  "require": [
+    "열린 통합 문서와 활성 셀"
+  ],
+  "behavior": [
+    "현재 시트의 기본 열 너비를 바꾸고 개별 너비는 유지한다.",
+    "적용 후 시트를 다시 열고 저장과 재저장 결과를 대조한다."
+  ],
+  "ensure": [
+    "선택 밖의 데이터와 수식 보존",
+    "행열 한계 확인"
+  ],
+  "failures": {
+    "invalid": "잘못된 범위나 크기를 거부한다.",
+    "protected": "보호된 시트는 변경하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 및 한국어 Excel의 크기, 숨김, 수식 대조"
+  },
+  "tests": [
+    "XLSX-831~840"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxRangeParts.js",
+      "src/adapters/office/xlsxDimensions.js",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxSizeDialog.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/dimensions.test.mjs",
+      "verification/xlsx/dimensions.spec.mjs",
+      "verification/office-oracle/xlsx-dimension-cases.mjs",
+      "verification/office-oracle/write-xlsx-dimensions.mjs",
+      "verification/office-oracle/capture-xlsx-dimensions.ps1",
+      "verification/office-oracle/compare-xlsx-dimensions.mjs"
+    ]
+  }
+}
