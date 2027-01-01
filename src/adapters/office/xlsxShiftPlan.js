@@ -1,3 +1,4 @@
+import {originalIntersection,prepareIntersection} from "./xlsxFormulaSyntax.js";
 import {rectangle,position} from "./xlsxRangeEdit.js";
 import {columnName,lineBounds} from "./xlsxDimensions.js";
 
@@ -86,6 +87,15 @@ function point(ref,row) {
 }
 
 export function rewriteRefs(text,plan,name,local,offset=0) {
+  // Rebase the source operands, not the temporary intersection rectangle.
+  // A mixed anchor can change which operand supplies an edge.
+  const source=originalIntersection(text);
+  if (source!==text) {
+    const moved=rewriteRefs(source,plan,name,local,offset);
+    const prepared=prepareIntersection(moved);
+    if (moved===prepared) throw Error("교집합 수식의 이동 결과를 보존할 수 없습니다.");
+    return prepared;
+  }
   const {row,max}=plan;
   const plain=text.replace(/"(?:[^"]|"")*"/g,"");
   if (/[\[\]]|(?:\d+|[A-Z]+)\s*:\s*\$?(?:\d+|[A-Z]+)(?![\w$])|:[^!()+*/,-]+!|\bINDIRECT\s*\(/i.test(plain.replace(/\$?[A-Z]{1,3}\$?\d+\s*:\s*\$?[A-Z]{1,3}\$?\d+/gi,"")))
@@ -93,13 +103,24 @@ export function rewriteRefs(text,plan,name,local,offset=0) {
   return text.replace(reference,(token,sheet,a,b)=>{
     if (!a) return token;
     const onSheet=sheet?sheet.slice(0,-1).replace(/^'|'$/g,"").replaceAll("''","'").toLowerCase()===name.toLowerCase():local;
-    const [i,c]=point(a,row),[j,d]=b?point(b,row):[i,c];
+    let first,second;
+    try {
+      first=point(a,row);
+      second=b?point(b,row):first;
+    } catch (error) {
+      // XFE1 and A1048577, for example, can be defined names.
+      if (!b) return token;
+      throw error;
+    }
+    const [i,c]=first,[j,d]=second;
     const pair=onSheet?plan.interval(i,j,c,d):[i,j];
     if (!pair) return "#REF!";
     function format(ref,n) {
       const [,col,abs,num]=/^(\$?[A-Z]+)(\$?)(\d+)$/i.exec(ref);
       if (!(row?abs:col.startsWith("$"))) n+=offset;
-      if (n<1 || n>max) throw Error("수식 참조가 시트 끝을 넘습니다.");
+      // The referenced cell may leave the grid even when all stored
+      // cells fit. Preserve the rest of the formula and its error cache.
+      if (n<1 || n>max) return "#REF!";
       return row?col+abs+n:(col.startsWith("$")?"$":"")+columnName(n)+abs+num;
     }
     return (sheet??"")+format(a,pair[0])+(b?":"+format(b,pair[1]):"");

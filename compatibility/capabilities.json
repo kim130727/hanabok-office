@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1275,
+      "adapter": 1285,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 870
+      "unknown": 860
     },
     "byStatus": {
-      "roundtrip-tested": 1385,
+      "roundtrip-tested": 1395,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 870,
+      "proposed": 860,
       "specified": 10
     }
   },
@@ -7705,19 +7705,25 @@
       ],
       "ooxmlHints": "f; 수식 참조",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxShiftPlan.js",
+          "src/adapters/office/xlsxShiftCells.js",
+          "src/adapters/office/xlsxSheetTabs.js",
+          "src/adapters/office/xlsxFormulaSyntax.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "행·열 복제와 시트 이름 변경·삭제, 범위 삽입·삭제 시 상대·절대·혼합 참조와 교집합 원문을 이동한다. 시트 끝을 넘은 참조는 #REF!로 바꾸고 실제 저장 셀이 밀려나면 변경을 거부한다."
       },
       "featureCount": 10,
       "featureIds": [

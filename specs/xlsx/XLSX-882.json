@@ -1,0 +1,85 @@
+{
+  "id": "XLSX-882",
+  "title": "열 방향 상대 참조 복사",
+  "scope": "참조 이동 및 열 방향 상대 참조 복사",
+  "out_of_scope": [
+    "외부 통합 문서 참조 이동",
+    "공유 수식과 구조화 참조의 범위 재작성",
+    "범위가 분리되는 부분 이동"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/switch-between-relative-and-absolute-references",
+      "clause": "Switch between relative and absolute references",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml",
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "address": "Data!H8",
+    "formula": "=A1",
+    "operation": "H열 복제"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "상대 열만 1 증가한다.",
+    "저장·재열기 후 원본 데이터를 수정해 종속 수식을 다시 계산한다."
+  ],
+  "ensure": [
+    "Data!I8의 수식 =B1",
+    "참조 좌표와 계산 결과 일치"
+  ],
+  "failures": {
+    "invalid": "저장 셀 손실이나 범위 분리가 예상되면 원본을 유지한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기와 Excel 전체 재계산 후 원문·값 비교"
+  },
+  "tests": [
+    "XLSX-881~890"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxShiftPlan.js",
+      "src/adapters/office/xlsxShiftCells.js",
+      "src/adapters/office/xlsxSheetTabs.js",
+      "src/adapters/office/xlsxFormulaSyntax.js",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/reference-move.test.mjs",
+      "verification/xlsx/reference-move.spec.mjs",
+      "verification/office-oracle/xlsx-reference-move-cases.mjs",
+      "verification/office-oracle/write-xlsx-reference-move.mjs",
+      "verification/office-oracle/capture-xlsx-reference-move.ps1",
+      "verification/office-oracle/compare-xlsx-reference-move.mjs"
+    ]
+  }
+}

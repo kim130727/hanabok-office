@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1258건
-- **기능 구현률 (참고 지표)**: 67.5% (2025 / 3000)
+- **상세 계약(Contract) 작성 수**: 1268건
+- **기능 구현률 (참고 지표)**: 67.8% (2035 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1275 | 42.5% |
-| `unknown` | 870 | 29.0% |
+| `adapter` | 1285 | 42.8% |
+| `unknown` | 860 | 28.7% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1385 | 46.2% |
-| `proposed` | 870 | 29.0% |
+| `roundtrip-tested` | 1395 | 46.5% |
+| `proposed` | 860 | 28.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1300,3 +1300,13 @@
 | `XLSX-878` | 문자열 따옴표 escape | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-879` | 시트명 인용 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-880` | 배열 리터럴 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-881` | 행 방향 상대 참조 복사 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-882` | 열 방향 상대 참조 복사 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-883` | 두 축 절대 참조 복사 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-884` | 행 절대 혼합 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-885` | 열 절대 혼합 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-886` | 다른 시트 이름 변경 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-887` | 시트 삭제 참조 오류 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-888` | 행 삽입 범위 확장 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-889` | 열 삭제 범위 축소 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-890` | 참조 끝 경계 초과 | P0 | `adapter` | `roundtrip-tested` | No |

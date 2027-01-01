@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 참조 이동
+
+- **완료** — [XLSX-881~890 참조 이동](../docs/하나복오피스_XLSX_참조_이동.md)에서 상대·절대·혼합 참조 복제, 시트 이름 변경·삭제, 행 삽입과 열 삭제에 따른 범위 변화를 검증했다. 행·열 복제 시 교집합 원문을 새 좌표로 복원한다. 경계를 넘는 참조는 #REF!로 바꾸고, 실제 저장 셀이 밀려나는 변경은 거부한다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 저장본과 재저장본 각각 17개 수식과 결과가 일치했다. Grid의 범위가 A1:C3에서 A1:C4, A1:B4로 바뀌며 합계가 45에서 30으로 줄었다. 다른 시트의 합계도 일치했다.
+- **검증** — 신규 10건 포함 전체 646건, 관련 테스트 42건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run 통과. 기능 계약 1,268건, 리본 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,035/3,000개(67.8%)다.
+- **화면** — 수식줄에서 복제한 셀의 참조를 확인하고 두 번 저장한 파일의 수식과 값을 대조했다. [웹 참조](../verification/ribbon-snapshots/demo/xlsx-reference-move.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-reference-move-narrow.png) · [데스크톱 참조](../verification/ribbon-snapshots/desktop/xlsx-reference-move.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-reference-move-narrow.png)
+- **제한과 미확인** — 기존 구조 편집의 외부 연결·공유 수식·정의 이름 제한을 유지한다. Excel 검증은 생성 파일의 전체 재계산과 결과 대조에 한정했다. 다른 Excel 버전과 Windows 설치판은 미검증이다. 웹과 데스크톱 빌드에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-891~900 계산 오류 경계.
+
 ## 2027-01-01 · postech 수식 문법 상세
 
 - **완료** — [XLSX-871~880 수식 문법 상세](../docs/하나복오피스_XLSX_수식_문법_상세.md)의 단항 부호, 거듭제곱, 백분율, 참조 연산, 인용과 배열 상수를 수식줄에 연결했다. 잘못된 입력은 확정을 보류하고 문제 위치를 선택한다. 현재 시트의 A1 교집합은 WASM에서 계산할 수 있게 변환하고 저장할 때 원문을 복원한다.
