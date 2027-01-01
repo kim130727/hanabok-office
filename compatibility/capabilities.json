@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1285,
+      "adapter": 1295,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 860
+      "unknown": 850
     },
     "byStatus": {
-      "roundtrip-tested": 1395,
+      "roundtrip-tested": 1405,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 860,
+      "proposed": 850,
       "specified": 10
     }
   },
@@ -7752,19 +7752,24 @@
       ],
       "ooxmlHints": "f,calcPr; 계산 엔진",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaOptions.js",
+          "src/adapters/office/xlsxFormulaSyntax.js",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "빈 셀·문자열·숫자·논리 연산과 배열 크기 오류 및 조건부 오류 전파를 검증한다. 단순 거듭제곱과 천 단위 숫자 문자열의 계산을 보정하고 저장 시 원문을 복원한다."
       },
       "featureCount": 10,
       "featureIds": [

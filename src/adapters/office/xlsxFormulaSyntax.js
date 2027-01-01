@@ -11,6 +11,10 @@ function scan(input) {
   let match,array;
   while ((match=re.exec(input))) {
     const at=match.index,c=match[0],prev=tokens.at(-1)?.text;
+    // Oversized literals otherwise silently become text in the editor.
+    // Do not limit computed results, e.g. 10^308 is a valid calculation.
+    if (/^[.0-9]/.test(c) && Number(c)>9.99999999999999e307)
+      return {error:failure(at,"입력 가능한 숫자 범위를 초과했습니다.")};
     if (c==="[") return {}; // Structured and external references have their own escaping.
     if (c==='"'||c==="'") {
       let i=at+1;

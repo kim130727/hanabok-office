@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1268건
-- **기능 구현률 (참고 지표)**: 67.8% (2035 / 3000)
+- **상세 계약(Contract) 작성 수**: 1278건
+- **기능 구현률 (참고 지표)**: 68.2% (2045 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1285 | 42.8% |
-| `unknown` | 860 | 28.7% |
+| `adapter` | 1295 | 43.2% |
+| `unknown` | 850 | 28.3% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1395 | 46.5% |
-| `proposed` | 860 | 28.7% |
+| `roundtrip-tested` | 1405 | 46.8% |
+| `proposed` | 850 | 28.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1310,3 +1310,13 @@
 | `XLSX-888` | 행 삽입 범위 확장 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-889` | 열 삭제 범위 축소 | P0 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-890` | 참조 끝 경계 초과 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-891` | 빈 셀 산술 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-892` | 빈 문자열 산술 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-893` | 문자 숫자 변환 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-894` | 논리 산술 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-895` | 0으로 나눔 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-896` | 정의되지 않은 이름 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-897` | 유효하지 않은 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-898` | 수치 오버플로 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-899` | 배열 크기 불일치 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-900` | 오류 전파 단락 | P0 | `adapter` | `roundtrip-tested` | No |

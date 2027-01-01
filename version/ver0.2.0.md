@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-01 · postech 계산 오류 경계
+
+- **완료** — [XLSX-891~900 계산 오류 경계](../docs/하나복오피스_XLSX_계산_오류_경계.md)에서 빈 셀과 빈 문자열, 숫자 텍스트, 논리 연산, 배열의 크기 불일치, 오류 전파와 조건 분기를 검증했다. 단순 거듭제곱과 천 단위 숫자 문자열의 계산을 보정하고 입력 한계를 넘는 수치의 위치를 안내한다.
+- **저장과 재열기** — 한국어 Excel 16.0.20729에서 저장본과 재저장본 각각 25개 수식의 원문과 결과가 일치했다. 분모를 0에서 4로 바꾸면 12를 나눈 값과 종속 셀이 #DIV/0!에서 3과 4로 복구됐다. 10의 308제곱과 309제곱은 각각 1E+308과 #NUM!으로 구분했다.
+- **검증** — 신규 14건 포함 전체 660건, 관련 테스트 44건, 타입 검사, 패키지·웹·데스크톱 빌드, npm pack --dry-run 통과. 기능 계약 1,278건, 리본 매핑 검사와 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,045/3,000개(68.2%)다.
+- **화면** — 수식줄에서 원문과 입력 오류 위치를 확인하고 재저장한 파일에서 종속 수식의 오류 복구를 확인했다. [웹 수식](../verification/ribbon-snapshots/demo/xlsx-calculation-edges.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-calculation-edges-narrow.png) · [웹 복구](../verification/ribbon-snapshots/demo/xlsx-calculation-edges-recovered.png) · [데스크톱 수식](../verification/ribbon-snapshots/desktop/xlsx-calculation-edges.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-calculation-edges-narrow.png) · [데스크톱 복구](../verification/ribbon-snapshots/desktop/xlsx-calculation-edges-recovered.png)
+- **제한과 미확인** — 보정은 단순 산술식과 POWER 및 IF·IFERROR의 직접 인수에 적용한다. 편집 중 내부 계산식이 보이며 수식줄에 초점을 두면 원문을 별도로 표시한다. 임의 중첩 수식과 다른 Excel 버전, Windows 설치판은 미검증이다. 웹과 데스크톱에 500 kB 초과 청크 경고가 남았다.
+- **다음** — XLSX-901~910 재계산 정책.
+
 ## 2027-01-01 · postech 참조 이동
 
 - **완료** — [XLSX-881~890 참조 이동](../docs/하나복오피스_XLSX_참조_이동.md)에서 상대·절대·혼합 참조 복제, 시트 이름 변경·삭제, 행 삽입과 열 삭제에 따른 범위 변화를 검증했다. 행·열 복제 시 교집합 원문을 새 좌표로 복원한다. 경계를 넘는 참조는 #REF!로 바꾸고, 실제 저장 셀이 밀려나는 변경은 거부한다.

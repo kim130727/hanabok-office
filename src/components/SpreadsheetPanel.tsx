@@ -17,7 +17,7 @@ import {useXlsxDates} from "./useXlsxDates";
 import {defaultSeparators,parseCellInput} from "../adapters/office/xlsxCellInput.js";
 import {XlsxInputSettings} from "./XlsxInputSettings";
 import {assertExternalPreserved,readExternalIndex,type ExternalIndex} from "../adapters/office/xlsxExternalFunctions.js";
-import {formulaCommit} from "../adapters/office/xlsxFormulaOptions.js";
+import {formulaCommit,originalOption} from "../adapters/office/xlsxFormulaOptions.js";
 import {normalizeXlsxFormulaCaches,prepareXlsxForEditing} from "../adapters/office/xlsxFormulaCaches.js";
 import {XlsxFunctionGallery} from "./XlsxFunctionGallery";
 import {insertMath,readDestination,type Destination} from "../adapters/office/xlsxIntegerFunctions";
@@ -1199,6 +1199,10 @@ export default function SpreadsheetPanel({
             const expression=field.value.slice(1);
             const original=originalIntersection(expression);
             if (original!==expression) setSyntaxHint("교집합 원본 수식 · ="+original);
+            else {
+              const entered=originalOption(expression);
+              if (entered!==expression) setSyntaxHint("원본 수식 · ="+entered);
+            }
           }
         }} onInputCapture={event => {
           const field = event.target;

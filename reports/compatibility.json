@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1268,
-  "implementationRate": 67.8,
+  "contractCount": 1278,
+  "implementationRate": 68.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2035,
-    "roundtripTested": 1395,
+    "implemented": 2045,
+    "roundtripTested": 1405,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1285,
+    "adapter": 1295,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 860
+    "unknown": 850
   },
   "byStatus": {
-    "roundtrip-tested": 1395,
+    "roundtrip-tested": 1405,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 860,
+    "proposed": 850,
     "specified": 10
   },
   "contracts": [
@@ -10183,6 +10183,86 @@
     {
       "id": "XLSX-890",
       "title": "참조 끝 경계 초과",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-891",
+      "title": "빈 셀 산술",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-892",
+      "title": "빈 문자열 산술",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-893",
+      "title": "문자 숫자 변환",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-894",
+      "title": "논리 산술",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-895",
+      "title": "0으로 나눔",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-896",
+      "title": "정의되지 않은 이름",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-897",
+      "title": "유효하지 않은 참조",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-898",
+      "title": "수치 오버플로",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-899",
+      "title": "배열 크기 불일치",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-900",
+      "title": "오류 전파 단락",
       "priority": "P0",
       "capability": "adapter",
       "status": "roundtrip-tested",

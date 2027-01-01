@@ -96,14 +96,51 @@ function prefixes(text) {
   });
 }
 
+// The pinned engine uses 0^0 = 1 and reports #NUM! for 0 raised to a
+// negative exponent. Excel evaluates both operands before choosing the error.
+// Only duplicate scalar references and constants, never volatile expressions.
+const operand=String.raw`(?:\$?[A-Z]{1,3}\$?[1-9]\d{0,6}|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:E[+-]?\d+)?|TRUE|FALSE|"[^"]*")`;
+const binary=new RegExp("^("+operand+")\\s*([+*/^-])\\s*("+operand+")$","i");
+const power=new RegExp("^POWER\\(\\s*("+operand+")\\s*,\\s*("+operand+")\\s*\\)$","i");
+function ungroup(value) {
+  // Accept only complete thousands groups in arithmetic text literals.
+  if (!/^"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?"$/.test(value)) return value;
+  return value.replaceAll(",","");
+}
+
+function scalarAlternative(expression) {
+  const pair=binary.exec(expression);
+  const args=pair??power.exec(expression);
+  if (!args) return;
+  const op=pair?pair[2]:"^";
+  const left=ungroup(args[1]),right=ungroup(args.at(-1));
+  const plain=left+op+right;
+  const converted=left!==args[1] || right!==args.at(-1);
+  if (op!=="^" || (Number.isFinite(+left) && +left!==0) || +right>0)
+    return converted?plain:undefined;
+  // Multiplication coerces blanks and booleans, but keeps "" a #VALUE! error.
+  return "IF(("+left+")*1=0,IF(("+right+")*1=0,#NUM!,IF(("+right+")*1<0,#DIV/0!,0)),"+plain+")";
+}
+
+// Keep corrections inside their original branch so IF and IFERROR remain lazy.
+function arithmeticAlternative(expression) {
+  if (!/\^|POWER\(|\d,\d{3}/i.test(expression)) return;
+  const conditional=/^(IF|IFERROR)\(([\s\S]*)\)$/i.exec(expression);
+  if (!conditional) return scalarAlternative(expression);
+  if (/['{}\[\]]/.test(expression)) return;
+  const args=argumentsOf(conditional[2]);
+  if (args.length<2 || args.length>(conditional[1].toUpperCase()==="IF"?3:2)) return;
+  const changed=args.map(arg=>scalarAlternative(arg)??arg);
+  if (changed.some((value,i)=>value!==args[i])) return conditional[1]+"("+changed.join(",")+")";
+}
+
 const marker='IF(N("hanabok.xlsx.options"),';
 export function optionFormula(formula,xml=false) {
-  if (formula.length>8191) return formula;
+  if (formula.length>8191 || formula.startsWith(marker)) return formula;
   const match=/^(?:_xlfn\.)?(INDEX|MATCH|XMATCH|XLOOKUP)\(([\s\S]*)\)$/i.exec(formula);
-  if (!match) return formula;
-  const alt=fallback(match[1].toUpperCase(),argumentsOf(match[2]));
+  const alt=match?fallback(match[1].toUpperCase(),argumentsOf(match[2])):arithmeticAlternative(formula);
   if (!alt) return formula;
-  const wrapped=marker+formula+","+(xml?prefixes(alt):alt)+")";
+  const wrapped=marker+formula+","+(xml&&match?prefixes(alt):alt)+")";
   return wrapped.length<=8191?wrapped:formula;
 }
 
@@ -166,7 +203,7 @@ const encode=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">",
 
 export function worksheetOptions(xml,editing,canSpill) {
   if (!/(?:XLOOKUP|MATCH|INDEX|UNIQUE|FILTER|SORTBY)\(/i.test(xml) &&
-      !(editing?/<f>[^<]* /.test(xml):xml.includes("hanabok.xlsx.intersect:"))) return xml;
+      !(editing?/<f>[^<]*(?: |\^|POWER\(|\d,\d{3})/i.test(xml):xml.includes("hanabok.xlsx."))) return xml;
   // Limit changes to complete worksheet cells. Do not rewrite shared formulas,
   // names, literals, XML comments or other metadata.
   return xml.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<c\b([^>]*)>(\s*)<f\b([^>]*)>([^<]+)<\/f>/g,
