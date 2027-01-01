@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-948",
+  "title": "셀 채우기 테마색",
+  "scope": "스타일 속성 및 셀 채우기 테마색",
+  "out_of_scope": [
+    "셀 내부 일부 글자만 변경",
+    "이름이 지정된 스타일 및 조건부 서식의 병합",
+    "4,096셀을 초과하는 범위의 일괄 편집"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.foregroundcolor?view=openxml-3.0.1",
+      "clause": "ForegroundColor",
+      "qnames": [
+        "font",
+        "fill",
+        "cellXfs",
+        "xf",
+        "c"
+      ],
+      "parts": [
+        "xl/styles.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.948",
+    "target": "fgColor theme"
+  },
+  "require": [
+    "기존 스타일 표가 있는 편집 가능한 워크시트"
+  ],
+  "behavior": [
+    "통합 문서 테마의 인덱스를 단색 채우기에 기록한다.",
+    "변경 전후의 스타일 ID와 재열기 결과를 대조한다."
+  ],
+  "ensure": [
+    "값이 없는 셀도 적용하고 범위 밖의 기존 데이터 유지"
+  ],
+  "failures": {
+    "invalid": "잘못된 스타일 참조, 범위 초과 및 지원하지 않는 서식은 변경을 적용하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기와 Excel에서 셀 서식·테마·값을 대조한다."
+  },
+  "tests": [
+    "XLSX-941~950"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxCellStyleDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/cell-style.test.mjs",
+      "verification/xlsx/cell-style.spec.mjs",
+      "verification/office-oracle/xlsx-cell-style-cases.mjs",
+      "verification/office-oracle/write-xlsx-cell-style.mjs",
+      "verification/office-oracle/capture-xlsx-cell-style.ps1",
+      "verification/office-oracle/compare-xlsx-cell-style.mjs"
+    ]
+  }
+}

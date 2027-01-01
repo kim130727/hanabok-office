@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1335,
+      "adapter": 1345,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 810
+      "unknown": 800
     },
     "byStatus": {
-      "roundtrip-tested": 1445,
+      "roundtrip-tested": 1455,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 810,
+      "proposed": 800,
       "specified": 10
     }
   },
@@ -7987,19 +7987,25 @@
       ],
       "ooxmlHints": "styles.xml,font,fill",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxCellStyleDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈의 셀 스타일에서 테마 글꼴과 색, 자동 색, 첨자, 회계 밑줄, 색조 및 중복 셀 서식 병합을 지원한다. 기존 윤곽과 그림자는 유지하며 세부 속성을 Excel에서 대조한다."
       },
       "featureCount": 10,
       "featureIds": [

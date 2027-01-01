@@ -12,6 +12,7 @@
 @source "../../src/components/XlsxSheetTabs.tsx";
 @source "../../src/components/XlsxNamePane.tsx";
 @source "../../src/components/XlsxCalculationDialog.tsx";
+@source "../../src/components/XlsxCellStyleDialog.tsx";
 @source "../../src/components/XlsxFormulaEditor.tsx";
 @source "../../src/components/PdfOutputDialog.tsx";
 @source "../../src/components/DocxDirectionDialog.tsx";

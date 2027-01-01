@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode, type KeyboardEvent 
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpDown, ArrowUpToLine,
   Bold, CaseSensitive, ChevronDown, ClipboardPaste, Copy, Eraser, Grid2X2, Highlighter,
-  IndentDecrease, IndentIncrease, Italic, Layers, List, ListOrdered, PaintBucket,
+  IndentDecrease, IndentIncrease, Italic, Layers, LayoutGrid, List, ListOrdered, PaintBucket,
   Paintbrush, PanelTop, Plus, Replace, Scissors, Search, Settings2, Shapes, Strikethrough,
   Subscript, Superscript, TextCursorInput, TextSelect, Trash2, Underline, WrapText, type LucideIcon,
 } from "lucide-react";
@@ -334,6 +334,10 @@ export function HomeRibbon(props: HomeProps) {
     {sheet && <Group title="표시 형식">
       {menu("숫자 형식","numberFormat")}
       {byId("decimalPlaces").map((a,i) => key(a,undefined,i ? ".0−" : ".00+","hb-hide-narrow"))}
+    </Group>}
+    {sheet && props.onStyles && <Group title="스타일">
+      <button type="button" className="hb-key hb-large" data-command="xlsx.941" aria-haspopup="dialog"
+        disabled={locked} onClick={props.onStyles}><LayoutGrid/>셀 스타일</button>
     </Group>}
     {sheet && props.sheetSizes && <Group title="셀">{props.sheetSizes}</Group>}
     {slides ? <Group title="그리기·정렬">

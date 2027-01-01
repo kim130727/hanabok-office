@@ -436,6 +436,7 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
+    if (onStyles && engineKey==="betteroffice-xlsx") items.push({label:"셀 스타일",keywords:"테마 글꼴 자동 위첨자 아래첨자 회계 밑줄 채우기 색조 중복 합치기",disabled:busy || !canEdit,onRun:onStyles});
     if (onCalculation) items.push({label:"계산 옵션",keywords:"수식 재계산 자동 반복 현재 시트 계산 캐시 무효화 의존성 데이터 표",disabled:busy || !canEdit,onRun:onCalculation});
     if (onDefinedNames) items.push({ label: "이름 관리자", keywords: "excel defined name 수식 범위 이름 정의", disabled: busy, onRun: onDefinedNames });
     if (onMathFunctions) items.push({ label: "함수 모음", keywords: "formula function excel 수식 함수 수학 통계 람다 배열 달력 금융 채권 이표 수익률 듀레이션", disabled: busy || !canEdit, onRun: onMathFunctions });
@@ -464,7 +465,7 @@ export function OfficeRibbon({
     return items;
   }, [
     onSave, canSave, onPrint, onDownload, saving, onSubmitApproval, canEdit, loading,
-    onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
+    onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
     onPageLayout, onLineNumbers, onNotes, onIndex, onReferences, onRevisions, onComments,
     onFloatingShape, onMailMerge, onControls, onAdvancedFind, onConversion, copyRestricted, properties,
   ]);

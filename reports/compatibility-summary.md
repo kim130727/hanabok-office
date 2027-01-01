@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1318건
-- **기능 구현률 (참고 지표)**: 69.5% (2085 / 3000)
+- **상세 계약(Contract) 작성 수**: 1328건
+- **기능 구현률 (참고 지표)**: 69.8% (2095 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,8 +20,8 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1335 | 44.5% |
-| `unknown` | 810 | 27.0% |
+| `adapter` | 1345 | 44.8% |
+| `unknown` | 800 | 26.7% |
 | `native` | 760 | 25.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1445 | 48.2% |
-| `proposed` | 810 | 27.0% |
+| `roundtrip-tested` | 1455 | 48.5% |
+| `proposed` | 800 | 26.7% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -1360,3 +1360,13 @@
 | `XLSX-938` | 수식 결과 복사 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-939` | 수식 오류 추적 이동 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-940` | 수식 인수 구분자 로캘 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-941` | 글꼴 테마 상속 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-942` | 글꼴 색 자동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-943` | 글자 위첨자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-944` | 글자 아래첨자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-945` | 회계 밑줄 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-946` | 글꼴 윤곽 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-947` | 글꼴 그림자 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-948` | 셀 채우기 테마색 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-949` | 셀 색조 조정 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-950` | 서식 스타일 중복 합치기 | P1 | `adapter` | `roundtrip-tested` | No |

@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1318,
-  "implementationRate": 69.5,
+  "contractCount": 1328,
+  "implementationRate": 69.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2085,
-    "roundtripTested": 1445,
+    "implemented": 2095,
+    "roundtripTested": 1455,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1335,
+    "adapter": 1345,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 810
+    "unknown": 800
   },
   "byStatus": {
-    "roundtrip-tested": 1445,
+    "roundtrip-tested": 1455,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 810,
+    "proposed": 800,
     "specified": 10
   },
   "contracts": [
@@ -10583,6 +10583,86 @@
     {
       "id": "XLSX-940",
       "title": "수식 인수 구분자 로캘",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-941",
+      "title": "글꼴 테마 상속",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-942",
+      "title": "글꼴 색 자동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-943",
+      "title": "글자 위첨자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-944",
+      "title": "글자 아래첨자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-945",
+      "title": "회계 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-946",
+      "title": "글꼴 윤곽 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-947",
+      "title": "글꼴 그림자 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-948",
+      "title": "셀 채우기 테마색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-949",
+      "title": "셀 색조 조정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-950",
+      "title": "서식 스타일 중복 합치기",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

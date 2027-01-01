@@ -1,3 +1,5 @@
+import {XlsxCellStyleDialog,type CellStyleDraft} from "./XlsxCellStyleDialog";
+import {editStyle,inspectStyle} from "../adapters/office/xlsxCellStyle.js";
 import {XlsxFormulaEditor,formulaDraft,type FormulaDraft} from "./XlsxFormulaEditor";
 import type {TraceTarget} from "../adapters/office/xlsxFormulaEditor.js";
 import {containsArray,guardSpill,originalSpill,preserveSpills,spillDecision,spillIndex} from "../adapters/office/xlsxSpill.js";
@@ -113,6 +115,8 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [cellStyle,setCellStyle]=useState<CellStyleDraft|null>(null);
+  useEffect(()=>setCellStyle(null),[fileBytes,canEdit]);
   const [calculation,setCalculation]=useState<CalculationDraft|null>(null);
   const iterateOnSave=useRef(false);
   useEffect(()=>{setCalculation(null);iterateOnSave.current=false;},[fileBytes,canEdit]);
@@ -327,6 +331,21 @@ export default function SpreadsheetPanel({
     };
     return {...commands,executeWithFeedback,execute:async(id:string,args?:unknown)=>(await executeWithFeedback(id,args)).ok};
   },[commands]);
+  async function openCellStyle() {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const selected=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
+      if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("스타일을 적용할 셀을 먼저 선택하세요.");
+      const range=selectionText(selected.cells);
+      const info=inspectStyle(await api.save(),sheet.name,range);
+      if (api===editorApiRef.current && read.version===await api.version())
+        setCellStyle({api,version:read.version,name:sheet.name,range,info});
+    } catch(err) {setMessage(err instanceof Error?err.message:"셀 서식을 읽을 수 없습니다.");}
+  }
   async function openCalculation() {
     const api=editorApiRef.current;
     if (!api || !canEdit || saving || transforming) return;
@@ -538,6 +557,9 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {cellStyle && canEdit && cellStyle.api===editorApiRef.current &&
+        <XlsxCellStyleDialog draft={cellStyle} busy={saving||transforming} close={()=>setCellStyle(null)}
+          apply={patch=>replaceSheet(cellStyle,bytes=>editStyle(bytes,cellStyle.name,cellStyle.range,patch))}/>}
       {expanded && canEdit && expanded.api===editorApiRef.current && <XlsxFormulaEditor draft={expanded}
         helpers={FORMULA_HELPERS} saving={saving||transforming}
         onSeparator={value=>{argumentSeparator.current=value;}}
@@ -675,6 +697,7 @@ export default function SpreadsheetPanel({
           </RibbonMenu>
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
+        onStyles={()=>void openCellStyle()}
         onCalculation={()=>void openCalculation()}
         onDefinedNames={()=>void openNames()}
         onMathFunctions={async()=>{
