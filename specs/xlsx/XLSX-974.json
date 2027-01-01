@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-974",
+  "title": "텍스트 접두사 서식",
+  "scope": "숫자 형식 세부 · 텍스트 접두사 서식",
+  "out_of_scope": [
+    "임의의 서식 코드 직접 편집",
+    "4,096셀 초과 일괄 변경"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.numberingformat?view=openxml-3.0.1",
+      "clause": "NumberingFormat",
+      "qnames": [
+        "numFmts",
+        "numFmt",
+        "cellXfs",
+        "xf",
+        "c"
+      ],
+      "parts": [
+        "xl/styles.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.974",
+    "target": "prefix"
+  },
+  "require": [
+    "기존 스타일 표가 있는 편집 가능한 워크시트"
+  ],
+  "behavior": [
+    "텍스트 구역에 입력한 접두사를 리터럴로 추가하고 XML 특수 문자를 이스케이프한다."
+  ],
+  "ensure": [
+    "ABC 원문과 공유 문자열 표를 보존하고 잘못된 접두사를 거부한다."
+  ],
+  "failures": {
+    "invalid": "입력 범위와 형식 표를 검사하고 오류 시 원본을 보존한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 셀 값, 숫자 형식과 표시 문자열을 대조한다."
+  },
+  "tests": [
+    "XLSX-971~980"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxNumberFormat.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxNumberFormatDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/number-format.test.mjs",
+      "verification/xlsx/number-format.spec.mjs",
+      "verification/office-oracle/xlsx-number-format-cases.mjs",
+      "verification/office-oracle/write-xlsx-number-format.mjs",
+      "verification/office-oracle/capture-xlsx-number-format.ps1",
+      "verification/office-oracle/compare-xlsx-number-format.mjs"
+    ]
+  }
+}

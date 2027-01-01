@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1365,
+      "adapter": 1375,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 780
+      "unknown": 770
     },
     "byStatus": {
-      "roundtrip-tested": 1475,
+      "roundtrip-tested": 1485,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 780,
+      "proposed": 770,
       "specified": 10
     }
   },
@@ -8132,19 +8132,26 @@
       ],
       "ooxmlHints": "numFmt,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxNumberFormat.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxNumberFormatDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 숫자 형식 세부에서 음수 괄호·색, 0 숨김, 접두사, 소수·유효 숫자, 고정 분모, 조건, 로캘 날짜와 경과 시간을 지정한다. 사용자 지정 형식 ID를 재사용하고 Excel에서 원래 값과 표시 문자열을 대조한다."
       },
       "featureCount": 10,
       "featureIds": [

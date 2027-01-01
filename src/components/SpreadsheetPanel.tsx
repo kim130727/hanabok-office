@@ -1,3 +1,4 @@
+import {XlsxNumberFormatDialog} from "./XlsxNumberFormatDialog";
 import {XlsxAlignmentDialog,type AlignmentDraft} from "./XlsxAlignmentDialog";
 import {editMerge,mergeInfo} from "../adapters/office/xlsxMerge.js";
 import {XlsxBorderDialog} from "./XlsxBorderDialog";
@@ -120,7 +121,7 @@ export default function SpreadsheetPanel({
   const [date1904,setDate1904]=useState(false);
   const [alignment,setAlignment]=useState<AlignmentDraft|null>(null);
   useEffect(()=>setAlignment(null),[fileBytes,canEdit]);
-  const [cellStyle,setCellStyle]=useState<(CellStyleDraft & {border:boolean})|null>(null);
+  const [cellStyle,setCellStyle]=useState<(CellStyleDraft & {mode:"style"|"border"|"number"})|null>(null);
   useEffect(()=>setCellStyle(null),[fileBytes,canEdit]);
   const [calculation,setCalculation]=useState<CalculationDraft|null>(null);
   const iterateOnSave=useRef(false);
@@ -357,7 +358,7 @@ export default function SpreadsheetPanel({
         setAlignment({api,version:read.version,name:sheet.name,sheetId:sheet.sheetId,range,info,merge,initial});
     } catch(err) {setMessage(err instanceof Error?err.message:"셀 맞춤을 읽을 수 없습니다.");}
   }
-  async function openCellStyle(border=false) {
+  async function openCellStyle(mode:"style"|"border"|"number"="style") {
     const api=editorApiRef.current;
     if (!api || !canEdit || saving || transforming) return;
     try {
@@ -369,7 +370,7 @@ export default function SpreadsheetPanel({
       const range=selectionText(selected.cells);
       const info=inspectStyle(await api.save(),sheet.name,range);
       if (api===editorApiRef.current && read.version===await api.version())
-        setCellStyle({border,api,version:read.version,name:sheet.name,range,info});
+        setCellStyle({mode,api,version:read.version,name:sheet.name,range,info});
     } catch(err) {setMessage(err instanceof Error?err.message:"셀 서식을 읽을 수 없습니다.");}
   }
   async function openCalculation() {
@@ -575,7 +576,8 @@ export default function SpreadsheetPanel({
     };
   }, [doc.id, doc.version]);
 
-  const StyleDialog=cellStyle?.border?XlsxBorderDialog:XlsxCellStyleDialog;
+  const StyleDialog=cellStyle?.mode==="number"?XlsxNumberFormatDialog:
+    cellStyle?.mode==="border"?XlsxBorderDialog:XlsxCellStyleDialog;
   return (
     <section ref={editorRoot} data-office-editor={doc.id}
       className={
@@ -738,7 +740,8 @@ export default function SpreadsheetPanel({
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onSheetAlignment={()=>void openAlignment()}
-        onSheetBorders={()=>void openCellStyle(true)}
+        onNumberDetails={()=>void openCellStyle("number")}
+        onSheetBorders={()=>void openCellStyle("border")}
         onStyles={()=>void openCellStyle()}
         onCalculation={()=>void openCalculation()}
         onDefinedNames={()=>void openNames()}

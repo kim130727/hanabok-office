@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1348,
-  "implementationRate": 70.5,
+  "contractCount": 1358,
+  "implementationRate": 70.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2115,
-    "roundtripTested": 1475,
+    "implemented": 2125,
+    "roundtripTested": 1485,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1365,
+    "adapter": 1375,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 780
+    "unknown": 770
   },
   "byStatus": {
-    "roundtrip-tested": 1475,
+    "roundtrip-tested": 1485,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 780,
+    "proposed": 770,
     "specified": 10
   },
   "contracts": [
@@ -10823,6 +10823,86 @@
     {
       "id": "XLSX-970",
       "title": "병합 셀 행열 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-971",
+      "title": "음수 괄호 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-972",
+      "title": "음수 빨간색 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-973",
+      "title": "0 숨김 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-974",
+      "title": "텍스트 접두사 서식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-975",
+      "title": "소수 선택 자리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-976",
+      "title": "유효 숫자 표현",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-977",
+      "title": "분수 분모 고정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-978",
+      "title": "조건부 숫자 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-979",
+      "title": "로캘 코드 날짜 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-980",
+      "title": "경과 시간 [h] 형식",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

@@ -1,3 +1,4 @@
+import {numberCode} from "./xlsxNumberFormat.js";
 import {borderXml,collectDetail,detailPatch,inspectDetail,xfXml} from "./xlsxBorders.js";
 import {strToU8,zipSync} from "fflate";
 import {openSheet,walk,assertWritable} from "./xlsxRangeParts.js";
@@ -55,9 +56,21 @@ export function shade(rgb,tint) {
 }
 
 function table(xml) {
+  const formats=new Map(),reserved=new Set();
   const groups={fonts:[],fills:[],borders:[],cellXfs:[]},parents=new Map();
   walk(xml,(n,p)=>{
     if (p?.name==="styleSheet" && Object.hasOwn(groups,n.name)) parents.set(n.name,n);
+    if (p?.name==="styleSheet" && n.name==="numFmts") {
+      if (parents.has(n.name)) throw Error("중복 숫자 형식 표를 확인하세요.");
+      parents.set(n.name,n);
+    }
+    if (n.attrs.numFmtId!==undefined) reserved.add(Number(n.attrs.numFmtId));
+    if (n.name==="numFmt" && p?.name==="numFmts" && n.uri===p.uri) {
+      const id=Number(n.attrs.numFmtId);
+      if (!Number.isInteger(id) || id<0 || formats.has(id) || n.attrs.formatCode===undefined)
+        throw Error("숫자 형식 ID와 코드를 확인하세요.");
+      formats.set(id,n.attrs.formatCode);
+    }
     collectDetail(n,p);
     if (p?.name==="font" || p?.name==="patternFill") (p.fields??={})[n.name]=n;
     if (n.name==="patternFill" && p?.name==="fill") p.pattern=n;
@@ -70,7 +83,9 @@ function table(xml) {
     if (!p || !items.length || (p.attrs.count!==undefined && Number(p.attrs.count)!==items.length))
       throw Error("스타일 표의 항목 수를 확인하세요. "+name);
   }
-  return {...groups,parents};
+  const count=parents.get("numFmts")?.attrs.count;
+  if (count!==undefined && Number(count)!==formats.size) throw Error("숫자 형식 개수를 확인하세요.");
+  return {...groups,parents,formats,reserved};
 }
 
 function get(items,id=0) {
@@ -95,7 +110,7 @@ function inherited(cols,row,col) {
 
 export function inspectStyle(bytes,name,range) {
   const sheet=openSheet(bytes,name),area=areaOf(range);
-  const {xml,theme,fonts,fills,borders,cellXfs}=parts(sheet);
+  const {xml,theme,fonts,fills,borders,cellXfs,formats}=parts(sheet);
   const address=columnName(area.left+1)+(area.top+1);
   const cols=[];
   let cell,row;
@@ -109,7 +124,8 @@ export function inspectStyle(bytes,name,range) {
   const font=get(fonts,xf.attrs.fontId).fields??{};
   const fill=get(fills,xf.attrs.fillId).pattern?.fields?.fgColor?.attrs;
   const enabled=n=>!!n&&!["false","0"].includes(n.attrs.val);
-  return {...inspectDetail(xf,borders[Number(xf.attrs.borderId??0)]),theme,address,scheme:font.scheme?.attrs.val??"",font:font.name?.attrs.val??"",
+  const numFmtId=Number(xf.attrs.numFmtId??0);
+  return {numFmtId,formatCode:formats.get(numFmtId),...inspectDetail(xf,borders[Number(xf.attrs.borderId??0)]),theme,address,scheme:font.scheme?.attrs.val??"",font:font.name?.attrs.val??"",
     auto:["1","true"].includes(font.color?.attrs.auto),script:font.vertAlign?.attrs.val??"baseline",
     underline:font.u?.attrs.val??(font.u?"single":"none"),outline:enabled(font.outline),shadow:enabled(font.shadow),
     colorIndex:Number(fill?.theme??-1),tint:Number(fill?.tint??0),
@@ -129,6 +145,31 @@ function fontXml(xml,node,values) {
   const end=src.lastIndexOf("</");
   edits.push([end,end,extra.join("")]);
   return splice(src,edits);
+}
+
+// numFmtId is a key, not a position in the table. Leave holes used by
+// named styles or other references alone, even in sparse style sheets.
+function internNumberFormat({xml,parents,formats,reserved},rule,edits) {
+  const code=numberCode(rule);
+  for (const [id,value] of formats) if (id>=164 && value===code) return id;
+  let id=164;
+  while (reserved.has(id)) id++;
+  if (id>65535) throw Error("숫자 형식 ID가 부족합니다.");
+  const group=parents.get("numFmts"),fonts=parents.get("fonts");
+  const prefix=group?.prefix??fonts.prefix;
+  const child="<"+prefix+'numFmt numFmtId="'+id+'" formatCode="'+escape(code)+'"/>';
+  const endTag="</"+prefix+"numFmts>";
+  if (!group) {
+    edits.push([fonts.start,fonts.start,"<"+prefix+'numFmts count="1">'+child+endTag]);
+  } else {
+    const open=attributes(tag(xml,group),{count:formats.size+1});
+    if (open.endsWith("/>")) edits.push([group.start,group.end,open.slice(0,-2)+">"+child+endTag]);
+    else {
+      const at=xml.lastIndexOf("</",group.end-1);
+      edits.push([group.start,group.tagEnd,open],[at,at,child]);
+    }
+  }
+  return id;
 }
 
 function compile(data,options) {
@@ -174,6 +215,8 @@ function compile(data,options) {
   }
   const fontPool=pool("fonts",fonts),fillPool=pool("fills",fills),xfPool=pool("cellXfs",cellXfs);
   const borderPool=pool("borders",borders);
+  const remapped=!!edits.length;
+  const numFmtId=options.numberFormat===undefined?undefined:internNumberFormat(data,options.numberFormat,edits);
   const map=new Map();
   function remap(id) {
     get(cellXfs,id);
@@ -192,6 +235,10 @@ function compile(data,options) {
       const fg='<'+p+'fgColor theme="'+fill+'"'+(tint?' tint="'+tint+'"':"")+'/>';
       patch.fillId=fillPool.intern("<"+p+'fill><'+p+'patternFill patternType="solid">'+fg+"</"+p+"patternFill></"+p+"fill>");
       patch.applyFill=1;
+    }
+    if (numFmtId!==undefined) {
+      patch.numFmtId=numFmtId;
+      patch.applyNumberFormat=1;
     }
     if (edges) {
       patch.borderId=borderPool.intern(borderXml(xml,get(borders,xf.attrs.borderId),edges));
@@ -214,7 +261,7 @@ function compile(data,options) {
     }
     return splice(xml,edits);
   }
-  return {style,remap,finish,changed:!!edits.length,format:Object.keys(values).length>0||fill!=null||!!edges||!!alignment};
+  return {style,remap,finish,changed:remapped,format:numFmtId!==undefined||Object.keys(values).length>0||fill!=null||!!edges||!!alignment};
 }
 
 function updateSheet(xml,model,area) {

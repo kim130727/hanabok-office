@@ -16,7 +16,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -337,7 +337,11 @@ export function HomeRibbon(props: HomeProps) {
       </>}
     </Group>
     {sheet && <Group title="표시 형식">
-      {menu("숫자 형식","numberFormat")}
+      <RibbonMenu label="숫자 형식" face="숫자 형식" disabled={locked}>
+        {props.onNumberDetails && <button type="button" className="hb-key" data-command="xlsx.971" disabled={locked}
+          aria-haspopup="dialog" onClick={props.onNumberDetails}><Settings2/>숫자 형식 세부</button>}
+        {list("numberFormat")}
+      </RibbonMenu>
       {byId("decimalPlaces").map((a,i) => key(a,undefined,i ? ".0−" : ".00+","hb-hide-narrow"))}
     </Group>}
     {sheet && props.onStyles && <Group title="스타일">
