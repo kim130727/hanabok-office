@@ -1,9 +1,11 @@
 # 하나복오피스 (`@hanabok/office`)
 
+[기술 문서](docs/README.md) · [향후 개발](todo/README.md)
+
 웹과 Windows 데스크톱에서 동일한 편집 엔진을 공유하는 독립형 오피스 패키지 및 데모 프로젝트입니다.
 기존 `saenuree3` 통합 플랫폼의 오피스 기능을 보존·분리하여 `v0.1.0`으로 구축했습니다.
 
-[개발 진행 현황](version/ver0.1.0.md) · [마이크로소프트 오피스 호환성 기능 명세](docs/마이크로소프트_오피스_호환성_기능_명세.md)
+[개발 진행 현황](version/ver0.2.0.md) · [마이크로소프트 오피스 호환성 기능 명세](docs/마이크로소프트_오피스_호환성_기능_명세.md)
 
 ## 지원 문서 형식 및 엔진
 
@@ -67,7 +69,7 @@ npm run build:desktop
 npm pack --dry-run
 ```
 
-## 호스트(`saenuree3`) 연동 예시
+## 기존 호스트 어댑터 연동 예시
 
 ```tsx
 import "@hanabok/office/styles.css";
