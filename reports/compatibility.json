@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1418,
-  "implementationRate": 72.8,
+  "contractCount": 1428,
+  "implementationRate": 73.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2185,
-    "roundtripTested": 1545,
+    "implemented": 2195,
+    "roundtripTested": 1555,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1435,
+    "adapter": 1445,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 710
+    "unknown": 700
   },
   "byStatus": {
-    "roundtrip-tested": 1545,
+    "roundtrip-tested": 1555,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 710,
+    "proposed": 700,
     "specified": 10
   },
   "contracts": [
@@ -6287,6 +6287,86 @@
     {
       "id": "XLSX-1040",
       "title": "필터된 영역 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1041",
+      "title": "표 자동 확장 행",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1042",
+      "title": "표 자동 확장 열",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1043",
+      "title": "표 헤더 이름 중복 방지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1044",
+      "title": "표 열 이름 변경 참조 갱신",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1045",
+      "title": "표 열 삭제 참조 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1046",
+      "title": "총계 COUNT",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1047",
+      "title": "총계 AVERAGE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1048",
+      "title": "총계 MIN/MAX",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1049",
+      "title": "총계 사용자 수식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1050",
+      "title": "표 자체 필터 제거",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

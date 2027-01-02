@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1435,
+      "adapter": 1445,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 710
+      "unknown": 700
     },
     "byStatus": {
-      "roundtrip-tested": 1545,
+      "roundtrip-tested": 1555,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 710,
+      "proposed": 700,
       "specified": 10
     }
   },
@@ -8476,19 +8476,28 @@
       ],
       "ooxmlHints": "table,tableColumn,totalsRowFunction",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxStructuredTable.js",
+          "src/adapters/office/xlsxTableIndex.js",
+          "src/adapters/office/xlsxTableReferences.js",
+          "src/adapters/office/ribbonLayouts.ts",
+          "src/components/XlsxTablePane.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "표 안에서 행과 열을 확장하고 중복 머리글을 방지한다. 열 이름 변경·삭제 시 구조화 참조를 갱신하며 숫자 개수·평균·최솟값·최댓값·사용자 총계를 기록하고 표 필터를 독립적으로 제거한다."
       },
       "featureCount": 10,
       "featureIds": [

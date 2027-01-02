@@ -20,6 +20,7 @@
 @source "../../src/components/XlsxAutoFillDialog.tsx";
 @source "../../src/components/XlsxSortDialog.tsx";
 @source "../../src/components/XlsxFilterDialog.tsx";
+@source "../../src/components/XlsxTablePane.tsx";
 @source "../../src/components/XlsxFormulaEditor.tsx";
 @source "../../src/components/PdfOutputDialog.tsx";
 @source "../../src/components/DocxDirectionDialog.tsx";

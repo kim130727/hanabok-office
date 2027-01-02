@@ -10,6 +10,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onXlsxTable?: ()=>void;
   filterTools?: FilterTools;
   onSortDetails?: (by:SortBy)=>void;
   onCalculation?: ()=>void;
@@ -22,7 +23,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function XlsxRibbon({ tab, filterTools, onSortDetails, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
+export function XlsxRibbon({ tab, onXlsxTable, filterTools, onSortDetails, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
   const options = (...ids: string[]) => actions.filter(([, id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name, id, args, view] = action;
@@ -47,6 +48,10 @@ export function XlsxRibbon({ tab, filterTools, onSortDetails, onCalculation, onD
   }
   function groups() {
     switch (tab) {
+      case "table": return <Group title="구조">
+        <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked || !onXlsxTable}
+          onClick={onXlsxTable}><PanelRight/>표 구조</button>
+      </Group>;
       case "data": return <Group title="정렬 및 필터">
         <div className="hb-split">
           <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}

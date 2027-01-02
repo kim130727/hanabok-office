@@ -2,6 +2,15 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-02 · postech 구조화 테이블
+
+- **완료** — [XLSX-1041~1050 구조화 테이블](../docs/하나복오피스_XLSX_구조화_테이블.md). 표 아래와 오른쪽의 빈 영역에 입력한 값을 저장 시 자동으로 포함한다. 중복 머리글을 차단하고 이름 변경과 삭제 시 구조화 참조를 갱신한다. COUNT·AVERAGE·MIN·MAX·사용자 수식을 총계 행에 설정하며 선택한 표의 필터만 제거한다.
+- **저장과 재열기** — Windows Excel 16.0.20729에서 최초 저장본 및 BetterOffice XLSX 0.6.1로 편집한 재저장본의 표를 각각 10개씩 확인했다. 표 이름, 범위, 머리글과 열 개수, 집계 결과, 필터 및 총계 행 표시 상태가 모두 일치했다.
+- **검증** — 관련 90건, 신규 10건을 포함한 전체 810건, 타입 검사, 패키지·웹·데스크톱 빌드와 npm pack --dry-run 통과. 기능 계약 1,428건, 리본 매핑 및 릴리스 검사 12건 통과. 공통 Office 기준 검사는 dry-run이다. 구현 지표는 2,195/3,000개(73.2%)다.
+- **화면** — 표 안팎의 탭 전환, 키보드 조작, 중복 이름 거부, 이름 변경, 총계 수식 교체, 필터 제거, 저장 시 행 확장, 재열기와 삭제 취소를 확인했다. [웹](../verification/ribbon-snapshots/demo/xlsx-structured-table.png) · [웹 360px](../verification/ribbon-snapshots/demo/xlsx-structured-table-narrow.png) · [데스크톱](../verification/ribbon-snapshots/desktop/xlsx-structured-table.png) · [데스크톱 360px](../verification/ribbon-snapshots/desktop/xlsx-structured-table-narrow.png)
+- **제한과 미확인** — 머리글 한 행이 있는 4,096셀 이내의 기존 표를 지원한다. 총계 행이나 계산 열이 있으면 아래로 확장할 수 없다. 작업창에서 적용하면 실행 취소 기록이 초기화된다. Windows 설치판과 다른 Excel 버전은 미검증이다. 500 kB 초과 청크 경고가 남았고, 패키지의 글꼴 경로 경고는 한글 글꼴 9개가 배포 목록에 포함된 것을 확인했다.
+- **다음** — XLSX-1051~1060 테이블 디자인.
+
 ## 2027-01-02 · postech 날짜 및 재적용 필터
 
 - **완료** — [XLSX-1031~1040 날짜 및 재적용 필터](../docs/하나복오피스_XLSX_날짜_및_재적용_필터.md). 오늘·어제·이번 주·지난 달·이번 분기·올해와 연·월·일 그룹을 선택한다. 여러 열의 조건을 함께 저장하고 다시 적용하거나 한 열만 해제한다. 복사할 때 숨긴 행과 열을 제외한다.

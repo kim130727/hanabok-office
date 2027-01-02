@@ -1,3 +1,5 @@
+import {XlsxTablePane,type TableDraft} from "./XlsxTablePane";
+import {editTable,expandTableInputs,tableIndex,type TableInfo} from "../adapters/office/xlsxStructuredTable.js";
 import {XlsxFilterDialog,type FilterDraft} from "./XlsxFilterDialog";
 import {applyFilter,existingFilterRange,filterModes,type FilterMode} from "../adapters/office/xlsxAdvancedFilter.js";
 import {XlsxSortDialog,type SortDraft} from "./XlsxSortDialog";
@@ -127,6 +129,18 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const tables=useMemo(()=>fileBytes?tableIndex(fileBytes):[],[fileBytes]);
+  const [selectedTable,setSelectedTable]=useState<TableInfo>();
+  const [tableDraft,setTableDraft]=useState<TableDraft|null>(null);
+  useEffect(()=>{setTableDraft(null);setSelectedTable(undefined);},[fileBytes,canEdit]);
+  function tableAt(sheetId:string,row:number,col:number) {
+    return tables.find(t=>t.sheetId===sheetId && t.area.top<=row && row<=t.area.bottom && t.area.left<=col && col<=t.area.right);
+  }
+  function trackTable(current:XlsxPluginSelection) {
+    if (!tables.length) return;
+    const point=current?.cells?.anchor;
+    setSelectedTable(point && current && !current.chartId?tableAt(current.sheetId,point.row,point.col):undefined);
+  }
   const [filterDraft,setFilterDraft]=useState<FilterDraft|null>(null);
   useEffect(()=>setFilterDraft(null),[fileBytes,canEdit]);
   const [sortDraft,setSortDraft]=useState<SortDraft|null>(null);
@@ -189,6 +203,7 @@ export default function SpreadsheetPanel({
   } = useOfficeFile(doc, "XLSX", canEdit, serialize, onUpdated, {
     prepareEdit: async bytes=>{
       bytes=preserveSpills(bytes,spills);
+      if (fileBytes && tables.length) bytes=await expandTableInputs(fileBytes,bytes,tables);
       if (iterateOnSave.current) {
         const policy=calculationPolicy(bytes);
         if (policy.iterate && policy.mode!=="manual") bytes=await calculateWorkbook(bytes,"",{...policy,scope:"all"});
@@ -277,7 +292,9 @@ export default function SpreadsheetPanel({
   }
   const selectionPlugins=useMemo(()=>[defineXlsxPlugin({
     id:"hanabok-formulas",
-    beforeCellCommit:(_,cell) => guardSpill(spillSheet(cell.sheetId)?.arrays??[],cell,cell.input) ?? (cell.kind === "formula"
+    beforeCellCommit:(_,cell) => tableAt(cell.sheetId,cell.row,cell.col)?.area.top===cell.row
+      ? {action:"refuse" as const,message:"표 탭에서 표 구조를 열어 열 이름을 변경하세요."}
+      : guardSpill(spillSheet(cell.sheetId)?.arrays??[],cell,cell.input) ?? (cell.kind === "formula"
       ? formulaCommit(cell.input) : dateCommit(cell.input,date1904) ?? parseCellInput(cell.input, separators.current)),
     createState:()=>({}),
     commands:(["row","column","trace","copy-range"] as const).map(axis=>({
@@ -311,9 +328,10 @@ export default function SpreadsheetPanel({
           {ok:false as const,failure:{code:"missing-target",message:"마지막 셀로 이동할 수 없습니다."}};
       }
     })),
-    initialize:({snapshot})=>{selection.current=snapshot.selection;activeSheet.current=snapshot.layout?.sheetId??"";},
+    initialize:({snapshot})=>{trackTable(snapshot.selection);selection.current=snapshot.selection;activeSheet.current=snapshot.layout?.sheetId??"";},
     onEvent:({snapshot},event)=>{
       selection.current=snapshot.selection;
+      trackTable(snapshot.selection);
       if (event.type==="document-change") copiedRange.current=null;
       if (snapshot.layout) {
         activeSheet.current=snapshot.layout.sheetId;
@@ -321,7 +339,7 @@ export default function SpreadsheetPanel({
       if (event.type==="selection-change" || event.type==="selection-settle" || event.type==="document-change")
         void dates.previewSelection(snapshot.selection,date1904);
     },
-  })],[date1904,spills]);
+  })],[date1904,spills,tables]);
   async function openShift(command:ShiftCommand,drag?:ShiftRequest) {
     const api=editorApiRef.current;
     if (!api || !canEdit || saving || transforming) return;
@@ -363,6 +381,19 @@ export default function SpreadsheetPanel({
         await api.commands.execute("plugin:hanabok-formulas/copy-range",null);
     }).catch(()=>{}).finally(()=>{if (copying.current===pending) copying.current=null;});
     copying.current=pending;
+  }
+  async function openTable() {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const current=selection.current,point=current?.cells?.anchor;
+      const info=current && point && tableAt(current.sheetId,point.row,point.col);
+      if (!info || !point || !read.sheets.find(s=>s.sheetId===info.sheetId)?.editable)
+        throw Error("편집할 표의 셀을 선택하세요.");
+      setTableDraft({api,version:read.version,info,index:point.col-info.area.left});
+    } catch(e) {setMessage(e instanceof Error?e.message:"표를 확인하세요.");}
   }
   async function openFilter(mode:FilterMode) {
     const api=editorApiRef.current;
@@ -685,6 +716,9 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {tableDraft && canEdit && tableDraft.api===editorApiRef.current &&
+        <XlsxTablePane draft={tableDraft} busy={saving||transforming} close={()=>setTableDraft(null)}
+          apply={request=>replaceSheet(tableDraft,bytes=>editTable(bytes,tableDraft.info.sheet,request))}/>}
       {filterDraft && canEdit && filterDraft.api===editorApiRef.current &&
         <XlsxFilterDialog draft={filterDraft} busy={saving||transforming} close={()=>setFilterDraft(null)}
           copy={async text=>{
@@ -858,6 +892,7 @@ export default function SpreadsheetPanel({
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onSheetAlignment={()=>void openAlignment()}
+        onXlsxTable={selectedTable?()=>void openTable():undefined}
         filterTools={{modes:filterModes,open:mode=>void openFilter(mode)}}
         onSortDetails={by=>void openSort(by)}
         autoFillTools={{modes:fillModes,open:mode=>void openAutoFill(mode)}}

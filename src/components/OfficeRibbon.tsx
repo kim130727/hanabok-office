@@ -131,6 +131,7 @@ export interface OfficeRibbonProps {
   onStructure?: (action:StructureAction)=>void;
   copyRestricted?: boolean;
   onInputSettings?: () => void;
+  onXlsxTable?: ()=>void;
   filterTools?: FilterTools;
   onSortDetails?: (by:SortBy)=>void;
   onCalculation?: ()=>void;
@@ -357,6 +358,7 @@ export function OfficeRibbon({
   onClose,
   onSpacing,
   onLists,
+  onXlsxTable,
   filterTools,
   onSortDetails,
   autoFillTools,
@@ -409,7 +411,7 @@ export function OfficeRibbon({
     if (tab.key === "mailings") return !!onMailMerge;
     if (tab.key === "developer") return !!onControls;
     if (tab.key === "picture") return pictureHit || commandAdapter?.canExecute("imageTransform", { action: "flipH" });
-    if (tab.key === "table") return tableHit || commandAdapter?.canExecute("tableAction", "selectTable");
+    if (tab.key === "table") return engineKey==="betteroffice-xlsx"?!!onXlsxTable:tableHit || commandAdapter?.canExecute("tableAction", "selectTable");
     return true;
   }) : null;
   const lostContext = (activeTab === "table" || activeTab === "picture")
@@ -449,6 +451,7 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
+    if (onXlsxTable && engineKey==="betteroffice-xlsx") items.push({label:"표 구조",keywords:"자동 확장 행 열 이름 삭제 머리글 총계 필터",disabled:busy || !canEdit,onRun:onXlsxTable});
     if (filterTools && engineKey==="betteroffice-xlsx") {
       for (const [mode,label] of filterTools.modes.slice(10))
         items.push({label,keywords:"데이터 날짜 필터 "+label,disabled:busy || !canEdit,onRun:()=>filterTools.open(mode)});
@@ -492,7 +495,7 @@ export function OfficeRibbon({
     return items;
   }, [
     onSave, canSave, onPrint, onDownload, saving, onSubmitApproval, canEdit, loading,
-    filterTools, onSortDetails, autoFillTools, onPasteSpecial, onNumberDetails, onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
+    onXlsxTable, filterTools, onSortDetails, autoFillTools, onPasteSpecial, onNumberDetails, onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
     onPageLayout, onLineNumbers, onNotes, onIndex, onReferences, onRevisions, onComments,
     onFloatingShape, onMailMerge, onControls, onAdvancedFind, onConversion, copyRestricted, properties,
   ]);
@@ -664,7 +667,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
-    <XlsxRibbon filterTools={filterTools} onSortDetails={onSortDetails} onCalculation={onCalculation} onDefinedNames={onDefinedNames} onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <XlsxRibbon onXlsxTable={onXlsxTable} filterTools={filterTools} onSortDetails={onSortDetails} onCalculation={onCalculation} onDefinedNames={onDefinedNames} onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-pptx" && commandAdapter ? (
