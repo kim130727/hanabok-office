@@ -113,7 +113,7 @@ export function sortPalette(sheet,by,put) {
     if (!rgb || !/^#[a-f0-9]{6}$/i.test(rgb)) return null;
     return shade(rgb,Number(a.tint??0)).slice(1).toUpperCase();
   }
-  // Excel references a differential format, not the cell XF, from sortCondition.
+  // A colour filter needs a solid foreground. A background alone selects unfilled cells in Excel.
   function record(rgb) {
     let group,after;
     const records=[];
@@ -125,6 +125,8 @@ export function sortPalette(sheet,by,put) {
     const p=(group??after).prefix;
     const body=by==="fontColor"?
       '<'+p+'font><'+p+'color rgb="FF'+rgb+'"/></'+p+'font>':
+      by==="colorFilter"?
+      '<'+p+'fill><'+p+'patternFill patternType="solid"><'+p+'fgColor rgb="FF'+rgb+'"/><'+p+'bgColor rgb="FFFFFFFF"/></'+p+'patternFill></'+p+'fill>':
       '<'+p+'fill><'+p+'patternFill><'+p+'bgColor rgb="FF'+rgb+'"/></'+p+'patternFill></'+p+'fill>';
     const dxf="<"+p+"dxf>"+body+"</"+p+"dxf>";
     const found=records.indexOf(dxf);

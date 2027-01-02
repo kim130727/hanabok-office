@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1415,
+      "adapter": 1425,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 730
+      "unknown": 720
     },
     "byStatus": {
-      "roundtrip-tested": 1525,
+      "roundtrip-tested": 1535,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 730,
+      "proposed": 720,
       "specified": 10
     }
   },
@@ -8376,19 +8376,28 @@
       ],
       "ooxmlHints": "autoFilter,filterColumn",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxAdvancedFilter.js",
+          "src/adapters/office/xlsxFilterCriteria.js",
+          "src/adapters/office/xlsxSortKeys.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxFilterDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "데이터 탭에서 빈 셀과 비어 있지 않은 셀, 두 조건 AND·OR, 상하위 개수와 상위 비율, 평균 초과, 셀 색·아이콘으로 필터링한다. 자동 필터와 행 숨김 상태를 함께 기록하고 수동으로 숨긴 행은 해제 시 유지한다."
       },
       "featureCount": 10,
       "featureIds": [

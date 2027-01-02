@@ -32,35 +32,21 @@ export function sortPlan(request) {
   return {area,keyRange,data,example,point,start,end,lo,hi,count:end-start+1,list,normalize};
 }
 
-const flag=s=>s==="1" || s==="true";
-export function sortContext(sheet,plan,horizontal) {
-  const {area,start,end}=plan;
-  const hidden=new Set(),rules=[],inline=new Map();
-  let cell,filter;
+export function columnContext(sheet,visit=()=>{}) {
+  const rules=[],inline=new Map();
+  let cell="";
   walk(sheet.xml,(n,p)=>{
-    if (flag(n.attrs.hidden)) {
-      if (!horizontal && n.name==="row") hidden.add(Number(n.attrs.r)-1);
-      if (horizontal && n.name==="col")
-        for(let i=Math.max(start,Number(n.attrs.min)-1);i<=Math.min(end,Number(n.attrs.max)-1);i++) hidden.add(i);
-    }
-    if (n.name==="t" && p?.name!=="rPh") cell=(cell??"")+n.text;
+    visit(n,p);
+    if (n.name==="t" && p?.name!=="rPh") cell+=n.text??"";
     if (n.name==="c") {
-      if (n.attrs.t==="inlineStr" && cell!==undefined) inline.set(n.attrs.r,cell);
-      cell=undefined;
+      if (n.attrs.t==="inlineStr") inline.set(n.attrs.r,cell);
+      cell="";
     }
-    if (n.name==="autoFilter" && p?.name==="worksheet" && n.attrs.ref) filter=rectangle(n.attrs.ref);
-    if (n.name==="hyperlink" && n.attrs.ref && intersects(area,rectangle(n.attrs.ref)))
-      throw Error("하이퍼링크가 있는 범위는 정렬할 수 없습니다.");
     if (n.name==="cfvo" && p?.name==="iconSet") (p.steps??=[]).push(n.attrs);
     if (n.name==="iconSet" && p?.name==="cfRule") p.icons=n;
     if (n.name==="cfRule" && n.icons && p?.attrs.sqref)
       rules.push({icons:n.icons,ref:p.attrs.sqref});
   },new Set(["t"]));
-  if (filter && intersects(filter,area) && (horizontal || filter.a1!==area.a1 || area.a1===plan.data))
-    throw Error("자동 필터가 설정된 범위는 머리글을 포함한 전체 범위를 위에서 아래로 정렬하세요.");
-  const indices=[];
-  for(let i=start;i<=end;i++) if (!hidden.has(i)) indices.push(i);
-  if (indices.length<2) throw Error("표시된 정렬 항목이 두 개 이상 필요합니다.");
   const strings=[];
   if (sheet.zip.entries.has("xl/sharedStrings.xml")) {
     let text="";
@@ -81,6 +67,29 @@ export function sortContext(sheet,plan,horizontal) {
     if (v===undefined || v==="") return {value:""};
     return {value:c.attrs.t && c.attrs.t!=="n"?v:Number(v)};
   }
+  return {rules,read};
+}
+
+const flag=s=>s==="1" || s==="true";
+export function sortContext(sheet,plan,horizontal) {
+  const {area,start,end}=plan;
+  const hidden=new Set();
+  let filter;
+  const {rules,read}=columnContext(sheet,(n,p)=>{
+    if (flag(n.attrs.hidden)) {
+      if (!horizontal && n.name==="row") hidden.add(Number(n.attrs.r)-1);
+      if (horizontal && n.name==="col")
+        for(let i=Math.max(start,Number(n.attrs.min)-1);i<=Math.min(end,Number(n.attrs.max)-1);i++) hidden.add(i);
+    }
+    if (n.name==="autoFilter" && p?.name==="worksheet" && n.attrs.ref) filter=rectangle(n.attrs.ref);
+    if (n.name==="hyperlink" && n.attrs.ref && intersects(area,rectangle(n.attrs.ref)))
+      throw Error("하이퍼링크가 있는 범위는 정렬할 수 없습니다.");
+  });
+  if (filter && intersects(filter,area) && (horizontal || filter.a1!==area.a1 || area.a1===plan.data))
+    throw Error("자동 필터가 설정된 범위는 머리글을 포함한 전체 범위를 위에서 아래로 정렬하세요.");
+  const indices=[];
+  for(let i=start;i<=end;i++) if (!hidden.has(i)) indices.push(i);
+  if (indices.length<2) throw Error("표시된 정렬 항목이 두 개 이상 필요합니다.");
   return {indices,rules,read,inFilter:filter?.a1===area.a1};
 }
 

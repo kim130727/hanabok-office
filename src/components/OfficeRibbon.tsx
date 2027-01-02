@@ -1,3 +1,4 @@
+import type {FilterTools} from "./XlsxFilterDialog";
 import type {SortBy} from "../adapters/office/xlsxSortDetails.js";
 import type {AutoFillTools} from "./XlsxAutoFillDialog";
 import type {AutoKind} from "../adapters/office/docxAutoFields";
@@ -130,6 +131,7 @@ export interface OfficeRibbonProps {
   onStructure?: (action:StructureAction)=>void;
   copyRestricted?: boolean;
   onInputSettings?: () => void;
+  filterTools?: FilterTools;
   onSortDetails?: (by:SortBy)=>void;
   onCalculation?: ()=>void;
   onDefinedNames?: ()=>void;
@@ -355,6 +357,7 @@ export function OfficeRibbon({
   onClose,
   onSpacing,
   onLists,
+  filterTools,
   onSortDetails,
   autoFillTools,
   onPasteSpecial,
@@ -446,6 +449,7 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
+    if (filterTools && engineKey==="betteroffice-xlsx") items.push({label:"고급 필터",keywords:"데이터 빈 셀 AND OR 상위 하위 백분율 평균 초과 셀 색 아이콘 해제",disabled:busy || !canEdit,onRun:()=>filterTools.open("blank")});
     if (onSortDetails && engineKey==="betteroffice-xlsx") items.push({label:"정렬 상세",keywords:"데이터 정렬 셀 색상 글자색 아이콘 사용자 지정 목록 왼쪽 대소문자 숫자 문자열 빈 셀 오류값 병합",disabled:busy || !canEdit,onRun:()=>onSortDetails("value")});
     if (autoFillTools && engineKey==="betteroffice-xlsx") {
       for (const [mode,label] of autoFillTools.modes) items.push({label:"자동 채우기 · "+label,keywords:"채우기 연속 데이터 "+label,
@@ -484,7 +488,7 @@ export function OfficeRibbon({
     return items;
   }, [
     onSave, canSave, onPrint, onDownload, saving, onSubmitApproval, canEdit, loading,
-    onSortDetails, autoFillTools, onPasteSpecial, onNumberDetails, onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
+    filterTools, onSortDetails, autoFillTools, onPasteSpecial, onNumberDetails, onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
     onPageLayout, onLineNumbers, onNotes, onIndex, onReferences, onRevisions, onComments,
     onFloatingShape, onMailMerge, onControls, onAdvancedFind, onConversion, copyRestricted, properties,
   ]);
@@ -656,7 +660,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-xlsx" && commandAdapter ? (
-    <XlsxRibbon onSortDetails={onSortDetails} onCalculation={onCalculation} onDefinedNames={onDefinedNames} onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
+    <XlsxRibbon filterTools={filterTools} onSortDetails={onSortDetails} onCalculation={onCalculation} onDefinedNames={onDefinedNames} onMathFunctions={onMathFunctions} key={activeLayoutTab.key} tab={activeLayoutTab.key} adapter={commandAdapter}
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab && activeLayoutTab.key !== "home" &&
     engineKey === "betteroffice-pptx" && commandAdapter ? (

@@ -1,6 +1,7 @@
+import type {FilterTools} from "./XlsxFilterDialog";
 import type {SortBy} from "../adapters/office/xlsxSortDetails.js";
 import {
-  ArrowUpDown, Settings2, LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
+  Filter, ArrowUpDown, Settings2, LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
   PanelRight, PanelTop, Printer, Search, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
@@ -9,6 +10,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  filterTools?: FilterTools;
   onSortDetails?: (by:SortBy)=>void;
   onCalculation?: ()=>void;
   onDefinedNames?: ()=>void;
@@ -20,7 +22,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function XlsxRibbon({ tab, onSortDetails, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
+export function XlsxRibbon({ tab, filterTools, onSortDetails, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
   const options = (...ids: string[]) => actions.filter(([, id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name, id, args, view] = action;
@@ -55,6 +57,17 @@ export function XlsxRibbon({ tab, onSortDetails, onCalculation, onDefinedNames, 
                 data-command={"xlsx."+(1011+i)} aria-haspopup="dialog" onClick={()=>onSortDetails?.(mode)}>{label}</button>)}
           </RibbonMenu>
         </div>
+        {filterTools&&<div className="hb-split">
+          <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}
+            onClick={()=>filterTools.open("blank")}><Filter/>고급 필터</button>
+          <RibbonMenu label="고급 필터 옵션" disabled={locked} className="hb-arrow">
+            {filterTools.modes.map(([mode,label],i)=><button key={mode} type="button" className="hb-key"
+              data-command={"xlsx."+(1021+i)} aria-haspopup="dialog" disabled={locked}
+              onClick={()=>filterTools.open(mode)}>{label}</button>)}
+            <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}
+              onClick={()=>filterTools.open("clear")}>고급 필터 해제</button>
+          </RibbonMenu>
+        </div>}
       </Group>;
       case "insert": return <>
         <Group title="행·열"><div className="hb-row">

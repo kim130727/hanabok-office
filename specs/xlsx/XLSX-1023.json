@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-1023",
+  "title": "두 조건 AND",
+  "scope": "고급 필터 조건 · 두 조건 AND",
+  "out_of_scope": [
+    "서로 다른 열 조건 동시 적용",
+    "표·피벗·병합 영역"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.filtercolumn?view=openxml-3.0.1",
+      "clause": "FilterColumn",
+      "qnames": [
+        "autoFilter",
+        "filterColumn",
+        "customFilters",
+        "row"
+      ],
+      "parts": [
+        "xl/worksheets/sheet3.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1023",
+    "target": "and"
+  },
+  "require": [
+    "현재 시트의 머리글과 데이터 행이 있는 연속 범위로 4,096셀 이내"
+  ],
+  "behavior": [
+    "한 열에 지정한 두 비교 조건을 모두 만족하는 행을 표시한다."
+  ],
+  "ensure": [
+    "20 이상 50 미만인 3·4·5행을 표시하고 수식 결과도 비교한다."
+  ],
+  "failures": {
+    "invalid": "범위나 조건이 잘못되거나 기존 필터를 보호해야 할 때는 변경 전에 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 필터 열과 종류, 열 때와 다시 적용할 때의 표시 행을 대조한다."
+  },
+  "tests": [
+    "XLSX-1021~1030"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxAdvancedFilter.js",
+      "src/adapters/office/xlsxFilterCriteria.js",
+      "src/adapters/office/xlsxSortKeys.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxFilterDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/filter-criteria.test.mjs",
+      "verification/xlsx/filter-criteria.spec.mjs",
+      "verification/office-oracle/xlsx-filter-criteria-cases.mjs",
+      "verification/office-oracle/write-xlsx-filter-criteria.mjs",
+      "verification/office-oracle/capture-xlsx-filter-criteria.ps1",
+      "verification/office-oracle/compare-xlsx-filter-criteria.mjs"
+    ]
+  }
+}

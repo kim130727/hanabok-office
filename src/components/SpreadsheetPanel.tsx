@@ -1,3 +1,5 @@
+import {XlsxFilterDialog,type FilterDraft} from "./XlsxFilterDialog";
+import {applyFilter,existingFilterRange,filterModes,type FilterMode} from "../adapters/office/xlsxAdvancedFilter.js";
 import {XlsxSortDialog,type SortDraft} from "./XlsxSortDialog";
 import {sortDetails,type SortBy} from "../adapters/office/xlsxSortDetails.js";
 import {XlsxAutoFillDialog,type FillDraft} from "./XlsxAutoFillDialog";
@@ -125,6 +127,8 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [filterDraft,setFilterDraft]=useState<FilterDraft|null>(null);
+  useEffect(()=>setFilterDraft(null),[fileBytes,canEdit]);
   const [sortDraft,setSortDraft]=useState<SortDraft|null>(null);
   useEffect(()=>setSortDraft(null),[fileBytes,canEdit]);
   const [fillDraft,setFillDraft]=useState<FillDraft|null>(null);
@@ -359,6 +363,23 @@ export default function SpreadsheetPanel({
         await api.commands.execute("plugin:hanabok-formulas/copy-range",null);
     }).catch(()=>{}).finally(()=>{if (copying.current===pending) copying.current=null;});
     copying.current=pending;
+  }
+  async function openFilter(mode:FilterMode) {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const selected=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
+      if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("필터를 적용할 셀을 선택하세요.");
+      const selectionRange=rectangle(selectionText(selected.cells));
+      const current=fileBytes && (selectionRange.count===1 || mode==="clear")?existingFilterRange(fileBytes,sheet.name):null;
+      const area=current?rectangle(current):selectionRange;
+      const col=selectionRange.left;
+      const key=columnName((col>=area.left && col<=area.right?col:area.left)+1);
+      setFilterDraft({api,version:read.version,name:sheet.name,range:area.a1,key,mode});
+    } catch(e) {setMessage(e instanceof Error?e.message:"필터 범위를 확인하세요.");}
   }
   async function openSort(by:SortBy) {
     const api=editorApiRef.current;
@@ -661,6 +682,9 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {filterDraft && canEdit && filterDraft.api===editorApiRef.current &&
+        <XlsxFilterDialog draft={filterDraft} busy={saving||transforming} close={()=>setFilterDraft(null)}
+          apply={request=>replaceSheet(filterDraft,bytes=>applyFilter(bytes,filterDraft.name,request))}/>}
       {sortDraft && canEdit && sortDraft.api===editorApiRef.current &&
         <XlsxSortDialog draft={sortDraft} busy={saving||transforming} close={()=>setSortDraft(null)}
           apply={request=>replaceSheet(sortDraft,bytes=>sortDetails(bytes,sortDraft.name,request))}/>}
@@ -824,6 +848,7 @@ export default function SpreadsheetPanel({
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onSheetAlignment={()=>void openAlignment()}
+        filterTools={{modes:filterModes,open:mode=>void openFilter(mode)}}
         onSortDetails={by=>void openSort(by)}
         autoFillTools={{modes:fillModes,open:mode=>void openAutoFill(mode)}}
         onPasteSpecial={()=>void openPasteSpecial()}
