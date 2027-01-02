@@ -2,9 +2,17 @@
 
 2026-12-30 기준 · `main` · 이전 버전 기록: [v0.1.0](./ver0.1.0.md) · [상세 개발 기록](./ver0.1.0_상세기록.md) · [호환성 보고서](../reports/compatibility-summary.md)
 
+## 2027-01-02 · H-03 XLSX-751~760 완료 확인
+
+[레거시 분포 호환 2](../docs/하나복오피스_XLSX_751-760_레거시_분포_호환_2_완료_검증.md)의 세 요구사항을 [postech 구현 커밋](https://github.com/kim130727/hanabok-office/commit/2d4a754578fb9477b74d2de66a6bd8c0fcc2a307)과 대조했다. 이 문서 정리에는 구현 코드와 계약의 `main` 반영이 포함되지 않는다.
+
+- 한국어 Excel 16.0.20729에서 10개 함수의 인수·경계값·오류 등 2,590세트를 비교했다. WASM 원식은 FTEST 45건, GAMMADIST 9건, HYPGEOMDIST 114건, NEGBINOMDIST 24건에서 차이가 있었다. 원식을 보존하고 함수 모음에서 새로 넣는 수식에만 보정했다. 보정 수식은 저장 전후 모두 Excel 결과와 일치했다. 숫자 상대 허용 오차는 `1e-12`이며 오류 코드는 정확히 대조했다.
+- [기존 검증 기록](https://github.com/kim130727/hanabok-office/blob/984b79979a28385e862710ab6ddcba54b7aa6d7b/version/ver0.2.0.md)에서 웹·데스크톱 화면 시험 각 38건 통과를 확인했다. H-01에서 다시 통과한 `tests/xlsx/compat-functions.test.mjs` 8건의 결과를 재사용했다.
+- H-03에서 `postech`의 계약 10개(`roundtrip-tested`), XLSX-G76 명령 10개, 기준값 건수와 화면 증거 4개를 대조했다. Excel과 전체 시험은 재실행하지 않았다. 다른 Excel 빌드와 Windows 설치판은 미확인이다.
+
 ## 2027-01-02 · 문서 분류
 
-[편집기 명세](../docs/README.md)와 [초기 통합 플랫폼 자료](../docs/archive/README.md)를 분리하고 [다음 개발 항목](../todo/README.md)에 XLSX-751~760을 정리했다. 문서 경로만 검증했으며 수식 구현과 Office 회귀 시험은 진행하지 않았다.
+[편집기 명세](../docs/README.md)와 [초기 통합 플랫폼 자료](../docs/archive/README.md)를 분리하고 [다음 개발 항목](../docs/하나복오피스_XLSX_751-760_레거시_분포_호환_2_완료_검증.md)에 XLSX-751~760을 정리했다. 문서 경로만 검증했으며 수식 구현과 Office 회귀 시험은 진행하지 않았다.
 
 ## 2026-12-31 · postech 레거시 분포 함수 호환 1
 
