@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1388,
-  "implementationRate": 71.8,
+  "contractCount": 1398,
+  "implementationRate": 72.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2155,
-    "roundtripTested": 1515,
+    "implemented": 2165,
+    "roundtripTested": 1525,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1405,
+    "adapter": 1415,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 740
+    "unknown": 730
   },
   "byStatus": {
-    "roundtrip-tested": 1515,
+    "roundtrip-tested": 1525,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 740,
+    "proposed": 730,
     "specified": 10
   },
   "contracts": [
@@ -6047,6 +6047,86 @@
     {
       "id": "XLSX-1010",
       "title": "중간값 보간",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1011",
+      "title": "셀 색상 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1012",
+      "title": "글자색 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1013",
+      "title": "아이콘 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1014",
+      "title": "사용자 지정 목록 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1015",
+      "title": "왼쪽에서 오른쪽 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1016",
+      "title": "대소문자 구분 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1017",
+      "title": "숫자 문자열 정렬 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1018",
+      "title": "빈 셀 정렬 순서",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1019",
+      "title": "오류값 정렬 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1020",
+      "title": "병합셀 정렬 거부",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

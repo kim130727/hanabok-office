@@ -99,6 +99,46 @@ function parts(sheet) {
   const theme=palette(pathsByType.theme?sheet.read(pathsByType.theme):"");
   return {...pathsByType,xml,theme,...table(xml)};
 }
+// Resolve explicit cell formats once per sort. Conditional colours and
+// indexed palettes must not be mistaken for an explicit RGB match.
+export function sortPalette(sheet,by,put) {
+  const {style,xml,cellXfs,fonts,fills,theme}=parts(sheet);
+  function color(id) {
+    const xf=get(cellXfs,id).attrs;
+    const pattern=get(fills,xf.fillId).pattern;
+    const a=by==="fontColor"?get(fonts,xf.fontId).fields?.color?.attrs:
+      pattern?.attrs.patternType==="solid"?pattern.fields?.fgColor?.attrs:null;
+    if (!a || ["1","true"].includes(a.auto)) return null;
+    const rgb=a.rgb?"#"+a.rgb.slice(-6):theme.colors[Number(a.theme)];
+    if (!rgb || !/^#[a-f0-9]{6}$/i.test(rgb)) return null;
+    return shade(rgb,Number(a.tint??0)).slice(1).toUpperCase();
+  }
+  // Excel references a differential format, not the cell XF, from sortCondition.
+  function record(rgb) {
+    let group,after;
+    const records=[];
+    walk(xml,(n,p)=>{
+      if (p?.name==="styleSheet" && n.name==="dxfs") group=n;
+      if (p?.name==="styleSheet" && ["cellXfs","cellStyles"].includes(n.name)) after=n;
+      if (p?.name==="dxfs" && n.name==="dxf") records.push(xml.slice(n.start,n.end));
+    });
+    const p=(group??after).prefix;
+    const body=by==="fontColor"?
+      '<'+p+'font><'+p+'color rgb="FF'+rgb+'"/></'+p+'font>':
+      '<'+p+'fill><'+p+'patternFill><'+p+'bgColor rgb="FF'+rgb+'"/></'+p+'patternFill></'+p+'fill>';
+    const dxf="<"+p+"dxf>"+body+"</"+p+"dxf>";
+    const found=records.indexOf(dxf);
+    if (found>=0) return found;
+    const start=group?.start??after.end,end=group?.end??after.end;
+    const open=group?tag(xml,group):"<"+p+"dxfs>";
+    const old=group && group.tagEnd!==group.end?xml.slice(group.tagEnd,xml.lastIndexOf("</",group.end-1)):"";
+    const next=attributes(open,{count:records.length+1}).replace(/\/>$/,">")+old+dxf+"</"+p+"dxfs>";
+    put(style,xml.slice(0,start)+next+xml.slice(end));
+    return records.length;
+  }
+  return {color,record};
+}
+
 function areaOf(range) {
   const area=rectangle(range);
   if (area.count>4096) throw Error("셀 스타일은 한 번에 4,096셀까지 변경할 수 있습니다.");

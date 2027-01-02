@@ -1,3 +1,5 @@
+import {XlsxSortDialog,type SortDraft} from "./XlsxSortDialog";
+import {sortDetails,type SortBy} from "../adapters/office/xlsxSortDetails.js";
 import {XlsxAutoFillDialog,type FillDraft} from "./XlsxAutoFillDialog";
 import {autoFill,fillModes,type FillMode} from "../adapters/office/xlsxAutoFill.js";
 import {XlsxPasteSpecialDialog,type PasteDraft} from "./XlsxPasteSpecialDialog";
@@ -123,6 +125,8 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [sortDraft,setSortDraft]=useState<SortDraft|null>(null);
+  useEffect(()=>setSortDraft(null),[fileBytes,canEdit]);
   const [fillDraft,setFillDraft]=useState<FillDraft|null>(null);
   useEffect(()=>setFillDraft(null),[fileBytes,canEdit]);
   const [pasteDraft,setPasteDraft]=useState<PasteDraft|null>(null);
@@ -355,6 +359,18 @@ export default function SpreadsheetPanel({
         await api.commands.execute("plugin:hanabok-formulas/copy-range",null);
     }).catch(()=>{}).finally(()=>{if (copying.current===pending) copying.current=null;});
     copying.current=pending;
+  }
+  async function openSort(by:SortBy) {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const selected=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
+      if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("정렬할 셀을 선택하세요.");
+      setSortDraft({api,version:read.version,name:sheet.name,range:selectionText(selected.cells),by});
+    } catch(e) {setMessage(e instanceof Error?e.message:"정렬 범위를 확인하세요.");}
   }
   async function openAutoFill(mode:FillMode) {
     const api=editorApiRef.current;
@@ -645,6 +661,9 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {sortDraft && canEdit && sortDraft.api===editorApiRef.current &&
+        <XlsxSortDialog draft={sortDraft} busy={saving||transforming} close={()=>setSortDraft(null)}
+          apply={request=>replaceSheet(sortDraft,bytes=>sortDetails(bytes,sortDraft.name,request))}/>}
       {fillDraft && canEdit && fillDraft.api===editorApiRef.current &&
         <XlsxAutoFillDialog draft={fillDraft} busy={saving||transforming} close={()=>setFillDraft(null)}
           apply={request=>replaceSheet(fillDraft,bytes=>autoFill(bytes,fillDraft.name,request))}/>}
@@ -805,6 +824,7 @@ export default function SpreadsheetPanel({
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onSheetAlignment={()=>void openAlignment()}
+        onSortDetails={by=>void openSort(by)}
         autoFillTools={{modes:fillModes,open:mode=>void openAutoFill(mode)}}
         onPasteSpecial={()=>void openPasteSpecial()}
         onNumberDetails={()=>void openCellStyle("number")}

@@ -1,0 +1,86 @@
+{
+  "id": "XLSX-1013",
+  "title": "아이콘 정렬",
+  "scope": "정렬 상세 · 아이콘 정렬",
+  "out_of_scope": [
+    "다중 기준 동시 정렬",
+    "표·피벗·배열 수식 영역"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.sortcondition?view=openxml-3.0.1",
+      "clause": "SortCondition",
+      "qnames": [
+        "autoFilter",
+        "sortState",
+        "sortCondition",
+        "row",
+        "c"
+      ],
+      "parts": [
+        "xl/worksheets/sheet3.xml",
+        "xl/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1013",
+    "target": "icon"
+  },
+  "require": [
+    "현재 시트의 연속된 직사각형 범위로 머리글 포함 4,096셀 이내"
+  ],
+  "behavior": [
+    "조건부 서식의 경곗값과 역순 설정으로 아이콘을 구분한다."
+  ],
+  "ensure": [
+    "3Arrows 아이콘 번호 2를 우선하고 원래 규칙과 숨긴 행을 유지한다."
+  ],
+  "failures": {
+    "invalid": "병합 영역과 잘못된 기준은 파일 변경 전에 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 항목 순서, 정렬 키, 숨김 상태 및 병합 영역을 대조한다."
+  },
+  "tests": [
+    "XLSX-1011~1020"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxSortDetails.js",
+      "src/adapters/office/xlsxSortKeys.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/adapters/office/xlsxTransform.ts",
+      "src/adapters/office/ribbonLayouts.ts",
+      "src/components/XlsxSortDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/sort-details.test.mjs",
+      "verification/xlsx/sort-details.spec.mjs",
+      "verification/office-oracle/xlsx-sort-details-cases.mjs",
+      "verification/office-oracle/write-xlsx-sort-details.mjs",
+      "verification/office-oracle/capture-xlsx-sort-details.ps1",
+      "verification/office-oracle/compare-xlsx-sort-details.mjs"
+    ]
+  }
+}

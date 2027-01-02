@@ -3,8 +3,8 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1388건
-- **기능 구현률 (참고 지표)**: 71.8% (2155 / 3000)
+- **상세 계약(Contract) 작성 수**: 1398건
+- **기능 구현률 (참고 지표)**: 72.2% (2165 / 3000)
 - **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
@@ -20,9 +20,9 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1405 | 46.8% |
+| `adapter` | 1415 | 47.2% |
 | `native` | 760 | 25.3% |
-| `unknown` | 740 | 24.7% |
+| `unknown` | 730 | 24.3% |
 | `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
@@ -31,8 +31,8 @@
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1515 | 50.5% |
-| `proposed` | 740 | 24.7% |
+| `roundtrip-tested` | 1525 | 50.8% |
+| `proposed` | 730 | 24.3% |
 | `unit-tested` | 640 | 21.3% |
 | `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
@@ -793,6 +793,16 @@
 | `XLSX-1009` | 날짜 근무일 채우기 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
 | `XLSX-1010` | 중간값 보간 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1011` | 셀 색상 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1012` | 글자색 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1013` | 아이콘 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1014` | 사용자 지정 목록 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1015` | 왼쪽에서 오른쪽 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1016` | 대소문자 구분 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1017` | 숫자 문자열 정렬 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1018` | 빈 셀 정렬 순서 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1019` | 오류값 정렬 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1020` | 병합셀 정렬 거부 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-111` | 논리 함수 (IF/AND/IFERROR) 상태 판정 열 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-131` | 조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행 | P0 | `adapter` | `unit-tested` | No |

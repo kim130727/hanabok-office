@@ -1,5 +1,6 @@
+import type {SortBy} from "../adapters/office/xlsxSortDetails.js";
 import {
-  Settings2, LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
+  ArrowUpDown, Settings2, LayoutGrid, Columns2, Download, FilePlus2, FileSpreadsheet, MessageSquare,
   PanelRight, PanelTop, Printer, Search, type LucideIcon,
 } from "lucide-react";
 import type { ChurchOfficeCommandAdapter } from "../adapters/office/commandAdapter";
@@ -8,6 +9,7 @@ import { Group, moveFocus, RibbonMenu } from "./HomeRibbon";
 
 interface Props {
   tab: string;
+  onSortDetails?: (by:SortBy)=>void;
   onCalculation?: ()=>void;
   onDefinedNames?: ()=>void;
   onMathFunctions?: ()=>void;
@@ -18,7 +20,7 @@ interface Props {
   run: (label: string, id: string, args: unknown) => Promise<void>;
 }
 
-export function XlsxRibbon({ tab, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
+export function XlsxRibbon({ tab, onSortDetails, onCalculation, onDefinedNames, onMathFunctions, actions, adapter, locked, busy, run }: Props) {
   const options = (...ids: string[]) => actions.filter(([, id]) => ids.includes(id));
   function item(action: RibbonAction, Icon?: LucideIcon, cls = "", text = action[0]) {
     const [name, id, args, view] = action;
@@ -43,6 +45,17 @@ export function XlsxRibbon({ tab, onCalculation, onDefinedNames, onMathFunctions
   }
   function groups() {
     switch (tab) {
+      case "data": return <Group title="정렬 및 필터">
+        <div className="hb-split">
+          <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}
+            onClick={()=>onSortDetails?.("value")}><ArrowUpDown/>정렬 상세</button>
+          <RibbonMenu label="정렬 옵션" disabled={locked} className="hb-arrow">
+            {([["cellColor","셀 색상 정렬"],["fontColor","글자색 정렬"],["icon","아이콘 정렬"],["custom","사용자 지정 목록 정렬"]] as const)
+              .map(([mode,label],i)=><button key={mode} type="button" className="hb-key" disabled={locked}
+                data-command={"xlsx."+(1011+i)} aria-haspopup="dialog" onClick={()=>onSortDetails?.(mode)}>{label}</button>)}
+          </RibbonMenu>
+        </div>
+      </Group>;
       case "insert": return <>
         <Group title="행·열"><div className="hb-row">
           {menu("행", PanelTop, options("insertRows", "deleteRows"))}

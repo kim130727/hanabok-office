@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1405,
+      "adapter": 1415,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 740
+      "unknown": 730
     },
     "byStatus": {
-      "roundtrip-tested": 1515,
+      "roundtrip-tested": 1525,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 740,
+      "proposed": 730,
       "specified": 10
     }
   },
@@ -8325,19 +8325,29 @@
       ],
       "ooxmlHints": "autoFilter,sortState",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxSortDetails.js",
+          "src/adapters/office/xlsxSortKeys.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/adapters/office/xlsxTransform.ts",
+          "src/adapters/office/ribbonLayouts.ts",
+          "src/components/XlsxSortDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "데이터 탭에서 선택 범위의 셀 색상·글자색·아이콘·사용자 지정 목록 또는 값으로 정렬한다. 가로 방향, 대소문자와 숫자 문자열, 빈 셀과 오류값 순서를 지정한다. 숨긴 항목은 고정하고 병합 영역은 거부한다."
       },
       "featureCount": 10,
       "featureIds": [
