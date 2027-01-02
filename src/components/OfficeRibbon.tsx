@@ -1,3 +1,4 @@
+import type {AutoFillTools} from "./XlsxAutoFillDialog";
 import type {AutoKind} from "../adapters/office/docxAutoFields";
 import type {Kind as InfoKind} from "../adapters/office/docxInfoFields";
 import type {Mode as WrapMode} from "../adapters/office/docxPictureWrap";
@@ -122,7 +123,7 @@ export interface OfficeRibbonProps {
   onRename?: () => void;
   onDelete?: () => void;
   onClose: () => void;
-  onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onPasteSpecial?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
+  onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; autoFillTools?: AutoFillTools; onPasteSpecial?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void;
   underlineMenu?: React.ReactNode;
   onSections?: ()=>void;
   onStructure?: (action:StructureAction)=>void;
@@ -352,6 +353,7 @@ export function OfficeRibbon({
   onClose,
   onSpacing,
   onLists,
+  autoFillTools,
   onPasteSpecial,
   onNumberDetails,
   onSheetAlignment,
@@ -440,6 +442,10 @@ export function OfficeRibbon({
     if (onDownload) items.push({ label: "원본 다운로드", keywords: "download 다운로드 내보내기", disabled: saving, onRun: onDownload });
     if (onSubmitApproval) items.push({ label: "전자결재 상신", keywords: "approval 전자결재 상신", disabled: !canEdit || loading, onRun: onSubmitApproval });
     if (onInputSettings) items.push({label:"환경 · 숫자 입력",keywords:"소수 천 단위 구분자 로캘",disabled:busy || !canEdit,onRun:onInputSettings});
+    if (autoFillTools && engineKey==="betteroffice-xlsx") {
+      for (const [mode,label] of autoFillTools.modes) items.push({label:"자동 채우기 · "+label,keywords:"채우기 연속 데이터 "+label,
+        disabled:busy || !canEdit,onRun:()=>autoFillTools.open(mode)});
+    }
     if (onPasteSpecial && engineKey==="betteroffice-xlsx") items.push({label:"선택 붙여넣기",keywords:"붙여넣기 연산 더하기 빼기 곱하기 나누기 값 수식 숫자 형식 열 너비 테두리 제외 메모 유효성 검사",disabled:busy || !canEdit,onRun:onPasteSpecial});
     if (onNumberDetails && engineKey==="betteroffice-xlsx") items.push({label:"숫자 형식 세부",keywords:"표시 형식 서식 문자열 백슬래시 인용 별표 공백 퍼센트 음수 괄호 빨간색 0 숨김 텍스트 접두사 소수 유효 숫자 분수 조건부 로캘 날짜 경과 시간",disabled:busy || !canEdit,onRun:onNumberDetails});
     if (onSheetAlignment && engineKey==="betteroffice-xlsx") items.push({label:"맞춤과 병합",keywords:"선택 영역 가운데 양쪽 분산 정렬 축소 읽기 방향 셀 복사 행 열 삽입",disabled:busy || !canEdit,onRun:onSheetAlignment});
@@ -473,7 +479,7 @@ export function OfficeRibbon({
     return items;
   }, [
     onSave, canSave, onPrint, onDownload, saving, onSubmitApproval, canEdit, loading,
-    onPasteSpecial, onNumberDetails, onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
+    autoFillTools, onPasteSpecial, onNumberDetails, onSheetAlignment, onSheetBorders, onStyles, engineKey, onInputSettings, onCalculation, onDefinedNames, onMathFunctions, busy, onToc, onMath, onLanguage, onProtection, onHeaders, onSections,
     onPageLayout, onLineNumbers, onNotes, onIndex, onReferences, onRevisions, onComments,
     onFloatingShape, onMailMerge, onControls, onAdvancedFind, onConversion, copyRestricted, properties,
   ]);
@@ -653,7 +659,7 @@ export function OfficeRibbon({
       actions={allActions} locked={busy || !canEdit} busy={busy} run={run} />
   ) : !term && activeLayoutTab?.key === "home" && engineKey && commandAdapter ? (
     <HomeRibbon sheetSizes={sheetSizes} onAdvancedFind={onAdvancedFind} key={engineKey} engine={engineKey} adapter={commandAdapter} actions={allActions}
-      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} onPasteSpecial={onPasteSpecial} onNumberDetails={onNumberDetails} onSheetAlignment={onSheetAlignment} onSheetBorders={onSheetBorders} onStyles={onStyles} />
+      locked={busy || !canEdit} busy={busy} run={run} extras={extraControls} underlineMenu={underlineMenu} onScriptFonts={onScriptFonts} onSpacing={onSpacing} onLists={onLists} autoFillTools={autoFillTools} onPasteSpecial={onPasteSpecial} onNumberDetails={onNumberDetails} onSheetAlignment={onSheetAlignment} onSheetBorders={onSheetBorders} onStyles={onStyles} />
   ) : (
     <div className="hb-home">
       {term ? (

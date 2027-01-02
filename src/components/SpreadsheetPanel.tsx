@@ -1,3 +1,5 @@
+import {XlsxAutoFillDialog,type FillDraft} from "./XlsxAutoFillDialog";
+import {autoFill,fillModes,type FillMode} from "../adapters/office/xlsxAutoFill.js";
 import {XlsxPasteSpecialDialog,type PasteDraft} from "./XlsxPasteSpecialDialog";
 import {pasteSpecial} from "../adapters/office/xlsxPasteSpecial.js";
 import {XlsxNumberFormatDialog} from "./XlsxNumberFormatDialog";
@@ -121,6 +123,8 @@ export default function SpreadsheetPanel({
     setSyntaxHint("");
   }, [doc.id]);
   const [date1904,setDate1904]=useState(false);
+  const [fillDraft,setFillDraft]=useState<FillDraft|null>(null);
+  useEffect(()=>setFillDraft(null),[fileBytes,canEdit]);
   const [pasteDraft,setPasteDraft]=useState<PasteDraft|null>(null);
   const copiedRange=useRef<{sheetId:string;range:string}|null>(null);
   const copying=useRef<Promise<void>|null>(null);
@@ -351,6 +355,18 @@ export default function SpreadsheetPanel({
         await api.commands.execute("plugin:hanabok-formulas/copy-range",null);
     }).catch(()=>{}).finally(()=>{if (copying.current===pending) copying.current=null;});
     copying.current=pending;
+  }
+  async function openAutoFill(mode:FillMode) {
+    const api=editorApiRef.current;
+    if (!api || !canEdit || saving || transforming) return;
+    try {
+      const read=await api.readCells({ranges:[]});
+      if (!read.ok || api!==editorApiRef.current) return;
+      const selected=selection.current;
+      const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
+      if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("편집할 원본 셀을 먼저 선택하세요.");
+      setFillDraft({api,version:read.version,name:sheet.name,source:selectionText(selected.cells),mode});
+    } catch(e) {setMessage(e instanceof Error?e.message:"채울 범위를 확인하세요.");}
   }
   async function openPasteSpecial() {
     await copying.current;
@@ -629,6 +645,9 @@ export default function SpreadsheetPanel({
           : "bg-white rounded-2xl border-2 border-emerald-200 overflow-hidden shadow-sm flex flex-col h-[calc(100vh-140px)] min-h-[640px]"
       }
     >
+      {fillDraft && canEdit && fillDraft.api===editorApiRef.current &&
+        <XlsxAutoFillDialog draft={fillDraft} busy={saving||transforming} close={()=>setFillDraft(null)}
+          apply={request=>replaceSheet(fillDraft,bytes=>autoFill(bytes,fillDraft.name,request))}/>}
       {pasteDraft && canEdit && pasteDraft.api===editorApiRef.current &&
         <XlsxPasteSpecialDialog draft={pasteDraft} busy={saving||transforming} close={()=>setPasteDraft(null)}
           apply={request=>replaceSheet(pasteDraft,bytes=>pasteSpecial(bytes,pasteDraft.name,request))}/>}
@@ -786,6 +805,7 @@ export default function SpreadsheetPanel({
         </div></>}
         onInputSettings={() => setSettingsOpen(true)}
         onSheetAlignment={()=>void openAlignment()}
+        autoFillTools={{modes:fillModes,open:mode=>void openAutoFill(mode)}}
         onPasteSpecial={()=>void openPasteSpecial()}
         onNumberDetails={()=>void openCellStyle("number")}
         onSheetBorders={()=>void openCellStyle("border")}

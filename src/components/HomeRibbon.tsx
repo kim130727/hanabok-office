@@ -1,3 +1,4 @@
+import type {AutoFillTools} from "./XlsxAutoFillDialog";
 import { useEffect, useId, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpDown, ArrowUpToLine,
@@ -16,7 +17,7 @@ type Tools = {
   locked: boolean;
   run: (label: string, id: string, args: unknown) => Promise<void>;
 };
-type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; onPasteSpecial?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
+type HomeProps = Tools & { engine: RibbonEngineKey; busy: boolean; onAdvancedFind?: ()=>void; onSpacing?: (mode:'spacing'|'tabs')=>void; onLists?: ()=>void; autoFillTools?: AutoFillTools; onPasteSpecial?: ()=>void; onNumberDetails?: ()=>void; onSheetAlignment?: ()=>void; onSheetBorders?: ()=>void; onStyles?: ()=>void; onScriptFonts?: (mode:'fonts'|'typography')=>void; underlineMenu?: ReactNode; sheetSizes?:ReactNode; extras?: ReactNode };
 
 const icons: Record<string, LucideIcon> = {
   bold: Bold, italic: Italic, underline: Underline, strikethrough: Strikethrough,
@@ -364,7 +365,15 @@ export function HomeRibbon(props: HomeProps) {
         {props.onAdvancedFind&&<button type="button" className="hb-key" disabled={locked} aria-haspopup="dialog"
           data-command="docx.681" onClick={props.onAdvancedFind}><Settings2/>상세 찾기</button>}
         {button("selectAll","")}</>
-        : <>{button("findReplace","")}{button("clearContents","")}</>}
+        : <>{sheet && props.autoFillTools && <div className="hb-split">
+          <button type="button" className="hb-key" aria-label="자동 채우기" aria-haspopup="dialog"
+            disabled={locked} onClick={()=>props.autoFillTools?.open("extend")}><ArrowDownToLine/>채우기</button>
+          <RibbonMenu label="채우기 옵션" disabled={locked} className="hb-arrow">
+            {props.autoFillTools.modes.map(([mode,label],i)=><button key={mode} type="button" className="hb-key"
+              data-command={"xlsx."+(1001+i)} aria-haspopup="dialog" disabled={locked}
+              onClick={()=>props.autoFillTools?.open(mode)}>{label}</button>)}
+          </RibbonMenu>
+        </div>}{button("findReplace","")}{button("clearContents","")}</>}
     </Group>}
     {extras && <Group title="하나복"><RibbonMenu label="하나복 도구" face="도구" className="hb-extra">
       <div className="hb-extras" onClick={e => e.stopPropagation()}>{extras}</div>

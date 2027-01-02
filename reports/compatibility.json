@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1378,
-  "implementationRate": 71.5,
+  "contractCount": 1388,
+  "implementationRate": 71.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2145,
-    "roundtripTested": 1505,
+    "implemented": 2155,
+    "roundtripTested": 1515,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1395,
+    "adapter": 1405,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 750
+    "unknown": 740
   },
   "byStatus": {
-    "roundtrip-tested": 1505,
+    "roundtrip-tested": 1515,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 750,
+    "proposed": 740,
     "specified": 10
   },
   "contracts": [
@@ -5965,11 +5965,91 @@
       "verified": false
     },
     {
+      "id": "XLSX-1001",
+      "title": "채우기 값만 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1002",
+      "title": "채우기 서식만 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1003",
+      "title": "채우기 서식 제외",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1004",
+      "title": "사용자 목록 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1005",
+      "title": "요일 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1006",
+      "title": "월 이름 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1007",
+      "title": "분기 숫자 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1008",
+      "title": "증가율 계열",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1009",
+      "title": "날짜 근무일 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-101",
       "title": "SUM",
       "priority": "P0",
       "capability": "native",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1010",
+      "title": "중간값 보간",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "verified": false
     },
     {

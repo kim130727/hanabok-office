@@ -1,0 +1,85 @@
+{
+  "id": "XLSX-1009",
+  "title": "날짜 근무일 채우기",
+  "scope": "자동 채우기 상세 · 날짜 근무일 채우기",
+  "out_of_scope": [
+    "두 방향 동시 채우기",
+    "병합·배열 수식 영역",
+    "공휴일 달력"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/vba/api/excel.xlautofilltype",
+      "clause": "XlAutoFillType",
+      "qnames": [
+        "sheetData",
+        "c",
+        "f",
+        "v",
+        "xf"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml",
+        "xl/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1009",
+    "target": "workdays"
+  },
+  "require": [
+    "편집 가능한 현재 시트에서 원본과 끝 셀이 같은 행 또는 열이고 전체 4,096셀 이내"
+  ],
+  "behavior": [
+    "통합 문서의 날짜 체계에 따라 토요일과 일요일을 건너뛰고 시각을 보존한다."
+  ],
+  "ensure": [
+    "금요일 정오 다음은 월요일 정오가 된다. 1904 날짜 체계도 검사한다."
+  ],
+  "failures": {
+    "invalid": "잘못된 원본이나 범위는 파일을 교체하지 않고 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 원본과 채운 값, 수식 및 서식을 대조한다."
+  },
+  "tests": [
+    "XLSX-1001~1010"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxAutoFill.js",
+      "src/adapters/office/xlsxCellTransfer.js",
+      "src/adapters/office/xlsxDates.js",
+      "src/components/XlsxAutoFillDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/auto-fill.test.mjs",
+      "verification/xlsx/auto-fill.spec.mjs",
+      "verification/office-oracle/xlsx-auto-fill-cases.mjs",
+      "verification/office-oracle/write-xlsx-auto-fill.mjs",
+      "verification/office-oracle/capture-xlsx-auto-fill.ps1",
+      "verification/office-oracle/compare-xlsx-auto-fill.mjs"
+    ]
+  }
+}

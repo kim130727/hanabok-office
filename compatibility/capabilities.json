@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1395,
+      "adapter": 1405,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 750
+      "unknown": 740
     },
     "byStatus": {
-      "roundtrip-tested": 1505,
+      "roundtrip-tested": 1515,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 750,
+      "proposed": 740,
       "specified": 10
     }
   },
@@ -8276,19 +8276,27 @@
       ],
       "ooxmlHints": "sheetData,f; 채우기 동작",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxAutoFill.js",
+          "src/adapters/office/xlsxCellTransfer.js",
+          "src/adapters/office/xlsxDates.js",
+          "src/components/XlsxAutoFillDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈의 채우기 메뉴에서 값·서식·서식 제외, 사용자 목록과 요일·월·분기, 증가율·근무일 및 중간값 보간을 같은 행이나 열로 확장한다. WASM으로 수식 참조를 이동하고 계산 결과를 갱신한다."
       },
       "featureCount": 10,
       "featureIds": [

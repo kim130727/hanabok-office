@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-1003",
+  "title": "채우기 서식 제외",
+  "scope": "자동 채우기 상세 · 채우기 서식 제외",
+  "out_of_scope": [
+    "두 방향 동시 채우기",
+    "병합·배열 수식 영역"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/vba/api/excel.xlautofilltype",
+      "clause": "XlAutoFillType",
+      "qnames": [
+        "sheetData",
+        "c",
+        "f",
+        "v",
+        "xf"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml",
+        "xl/styles.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1003",
+    "target": "extend"
+  },
+  "require": [
+    "편집 가능한 현재 시트에서 원본과 끝 셀이 같은 행 또는 열이고 전체 4,096셀 이내"
+  ],
+  "behavior": [
+    "대상 서식을 유지하고 등차 패턴을 확장하거나 원본 수식의 상대 참조를 이동한다."
+  ],
+  "ensure": [
+    "C2의 수식은 B2+$B$1로 이동하고 K1:K2의 2와 5는 8과 11로 이어진다."
+  ],
+  "failures": {
+    "invalid": "잘못된 원본이나 범위는 파일을 교체하지 않고 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 원본과 채운 값, 수식 및 서식을 대조한다."
+  },
+  "tests": [
+    "XLSX-1001~1010"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxAutoFill.js",
+      "src/adapters/office/xlsxCellTransfer.js",
+      "src/adapters/office/xlsxDates.js",
+      "src/components/XlsxAutoFillDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/auto-fill.test.mjs",
+      "verification/xlsx/auto-fill.spec.mjs",
+      "verification/office-oracle/xlsx-auto-fill-cases.mjs",
+      "verification/office-oracle/write-xlsx-auto-fill.mjs",
+      "verification/office-oracle/capture-xlsx-auto-fill.ps1",
+      "verification/office-oracle/compare-xlsx-auto-fill.mjs"
+    ]
+  }
+}
