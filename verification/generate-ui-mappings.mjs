@@ -93,7 +93,7 @@ for (const [count, rows] of [[1000,base],[3000,all]]) {
         const seq = (order.get(key) ?? 0) + 1
         order.set(key, seq)
         lines.push('| ' + [id, rows.get(id).replaceAll('|','&#124;'), m.path,
-          m.control + ' ' + m.size, seq, m.icon, m.when, m.commandId ?? '—', advice[m.control]].join(' | ') + ' |')
+          m.control + ' ' + m.size, seq, m.icon, m.when, m.commandId ?? '—', ev?.featureOverrides?.[id]?.status === 'preserve-only' ? '원문 보존 · 삽입과 실행 거부' : advice[m.control]].join(' | ') + ' |')
         total++
       }
       lines.push('')

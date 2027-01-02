@@ -1,0 +1,81 @@
+{
+  "id": "XLSX-891",
+  "title": "빈 셀 산술",
+  "scope": "계산 오류 경계 및 빈 셀 산술",
+  "out_of_scope": [
+    "외부 통합 문서의 재계산",
+    "공유 수식과 동적 배열 수식 변환",
+    "임의로 중첩한 거듭제곱 보정"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/detect-formula-errors-in-excel",
+      "clause": "Detect formula errors in Excel",
+      "qnames": [
+        "f",
+        "c",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "address": "B1",
+    "formula": "=A1+5"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "빈 셀 A1을 산술에서는 0으로 취급하고 ISBLANK 결과도 확인한다.",
+    "입력값을 바꿔 종속성을 갱신하고 재저장한다."
+  ],
+  "ensure": [
+    "첫 저장 결과 5, 재저장 결과 8",
+    "수식과 값의 자료형 보존"
+  ],
+  "failures": {
+    "invalid": "오류는 Excel 오류 코드와 XML 오류 형식으로 보존하며 수치 입력 한도를 넘으면 확정을 보류한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기와 Excel 전체 재계산 후 원문·값 비교"
+  },
+  "tests": [
+    "XLSX-891~900"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxFormulaOptions.js",
+      "src/adapters/office/xlsxFormulaSyntax.js",
+      "src/adapters/office/xlsxFormulaCaches.js",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/calculation-edges.test.mjs",
+      "verification/xlsx/calculation-edges.spec.mjs",
+      "verification/office-oracle/xlsx-calculation-edges-cases.mjs",
+      "verification/office-oracle/write-xlsx-calculation-edges.mjs",
+      "verification/office-oracle/capture-xlsx-calculation-edges.ps1",
+      "verification/office-oracle/compare-xlsx-calculation-edges.mjs"
+    ]
+  }
+}

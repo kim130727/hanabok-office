@@ -4,17 +4,17 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1128,
-  "implementationRate": 63.7,
+  "contractCount": 1428,
+  "implementationRate": 73.2,
   "verificationRate": 0,
   "counts": {
-    "implemented": 1910,
-    "roundtripTested": 1270,
+    "implemented": 2195,
+    "roundtripTested": 1555,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
     "unsupported": 30,
-    "preserveOnly": 50
+    "preserveOnly": 65
   },
   "byProduct": {
     "DOCX": 700,
@@ -28,19 +28,19 @@
     "P2": 750
   },
   "byCapability": {
-    "native": 740,
-    "adapter": 1180,
+    "native": 760,
+    "adapter": 1445,
     "extend-engine": 20,
     "unsupported": 30,
-    "unknown": 1000,
-    "preserve-only": 30
+    "preserve-only": 45,
+    "unknown": 700
   },
   "byStatus": {
-    "roundtrip-tested": 1270,
-    "preserve-only": 50,
+    "roundtrip-tested": 1555,
+    "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 1000,
+    "proposed": 700,
     "specified": 10
   },
   "contracts": [
@@ -5957,11 +5957,419 @@
       "verified": false
     },
     {
+      "id": "XLSX-1000",
+      "title": "유효성 검사만 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1001",
+      "title": "채우기 값만 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1002",
+      "title": "채우기 서식만 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1003",
+      "title": "채우기 서식 제외",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1004",
+      "title": "사용자 목록 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1005",
+      "title": "요일 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1006",
+      "title": "월 이름 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1007",
+      "title": "분기 숫자 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1008",
+      "title": "증가율 계열",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1009",
+      "title": "날짜 근무일 채우기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
       "id": "XLSX-101",
       "title": "SUM",
       "priority": "P0",
       "capability": "native",
       "status": "unit-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1010",
+      "title": "중간값 보간",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1011",
+      "title": "셀 색상 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1012",
+      "title": "글자색 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1013",
+      "title": "아이콘 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1014",
+      "title": "사용자 지정 목록 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1015",
+      "title": "왼쪽에서 오른쪽 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1016",
+      "title": "대소문자 구분 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1017",
+      "title": "숫자 문자열 정렬 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1018",
+      "title": "빈 셀 정렬 순서",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1019",
+      "title": "오류값 정렬 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1020",
+      "title": "병합셀 정렬 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1021",
+      "title": "빈 셀 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1022",
+      "title": "비어있지 않은 셀 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1023",
+      "title": "두 조건 AND",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1024",
+      "title": "두 조건 OR",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1025",
+      "title": "상위 N 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1026",
+      "title": "하위 N 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1027",
+      "title": "상위 백분율 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1028",
+      "title": "평균 초과 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1029",
+      "title": "셀 색 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1030",
+      "title": "아이콘 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1031",
+      "title": "오늘 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1032",
+      "title": "어제 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1033",
+      "title": "이번 주 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1034",
+      "title": "지난 달 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1035",
+      "title": "이번 분기 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1036",
+      "title": "올해 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1037",
+      "title": "날짜 그룹 트리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1038",
+      "title": "필터 재적용",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1039",
+      "title": "다른 열 필터 독립",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1040",
+      "title": "필터된 영역 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1041",
+      "title": "표 자동 확장 행",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1042",
+      "title": "표 자동 확장 열",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1043",
+      "title": "표 헤더 이름 중복 방지",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1044",
+      "title": "표 열 이름 변경 참조 갱신",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1045",
+      "title": "표 열 삭제 참조 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1046",
+      "title": "총계 COUNT",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1047",
+      "title": "총계 AVERAGE",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1048",
+      "title": "총계 MIN/MAX",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1049",
+      "title": "총계 사용자 수식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1050",
+      "title": "표 자체 필터 제거",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "verified": false
     },
     {
@@ -9065,6 +9473,1998 @@
       "title": "EXPONDIST",
       "priority": "P2",
       "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-751",
+      "title": "FDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-752",
+      "title": "FINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-753",
+      "title": "FTEST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-754",
+      "title": "GAMMADIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-755",
+      "title": "GAMMAINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-756",
+      "title": "HYPGEOMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-757",
+      "title": "LOGINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-758",
+      "title": "LOGNORMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-759",
+      "title": "NEGBINOMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-760",
+      "title": "NORMDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-761",
+      "title": "NORMINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-762",
+      "title": "NORMSDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-763",
+      "title": "NORMSINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-764",
+      "title": "POISSON",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-765",
+      "title": "TDIST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-766",
+      "title": "TINV",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-767",
+      "title": "TTEST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-768",
+      "title": "WEIBULL",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-769",
+      "title": "ZTEST",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-770",
+      "title": "CEILING",
+      "priority": "P2",
+      "capability": "native",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-771",
+      "title": "CUBEMEMBER",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-772",
+      "title": "CUBEVALUE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-773",
+      "title": "CUBESET",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-774",
+      "title": "CUBESETCOUNT",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-775",
+      "title": "CUBERANKEDMEMBER",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-776",
+      "title": "CUBEMEMBERPROPERTY",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-777",
+      "title": "CUBEKPIMEMBER",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-778",
+      "title": "RTD",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-779",
+      "title": "WEBSERVICE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-780",
+      "title": "FILTERXML",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-781",
+      "title": "ENCODEURL",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-782",
+      "title": "STOCKHISTORY",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-783",
+      "title": "IMAGE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-784",
+      "title": "TRANSLATE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-785",
+      "title": "GROUPBY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-786",
+      "title": "PIVOTBY",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-787",
+      "title": "TRIMRANGE",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-788",
+      "title": "GETPIVOTDATA",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-789",
+      "title": "FIELDVALUE",
+      "priority": "P2",
+      "capability": "preserve-only",
+      "status": "preserve-only",
+      "verified": false
+    },
+    {
+      "id": "XLSX-790",
+      "title": "ISERROR",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-791",
+      "title": "UNIQUE exactly_once",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-792",
+      "title": "FILTER 빈 결과 인수",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-793",
+      "title": "SORTBY 다중 배열",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-794",
+      "title": "XLOOKUP 역방향 검색",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-795",
+      "title": "XMATCH 와일드카드",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-796",
+      "title": "MATCH 근사 일치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-797",
+      "title": "VLOOKUP 근사 일치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-798",
+      "title": "HLOOKUP 근사 일치",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-799",
+      "title": "INDEX 참조형",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-800",
+      "title": "OFFSET 음수 이동",
+      "priority": "P2",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-801",
+      "title": "선행 0 문자열 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-802",
+      "title": "긴 숫자 텍스트 고정",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-803",
+      "title": "과학 표기 자동 인식",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-804",
+      "title": "큰 정수 정밀도 경고",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-805",
+      "title": "소수 구분자 로캘",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-806",
+      "title": "천 단위 구분자 로캘",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-807",
+      "title": "TRUE 텍스트와 논리 구분",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-808",
+      "title": "수식처럼 보이는 텍스트",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-809",
+      "title": "빈 문자열과 진짜 빈 셀",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-810",
+      "title": "입력값 맨 앞 작은따옴표",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-811",
+      "title": "1900 날짜 체계",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-812",
+      "title": "1904 날짜 체계",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-813",
+      "title": "1900 윤년 호환",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-814",
+      "title": "날짜 체계 간 붙여넣기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-815",
+      "title": "음수 날짜 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-816",
+      "title": "시간 24시간 초과",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-817",
+      "title": "시간 음수 입력",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-818",
+      "title": "날짜 소수 부분",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-819",
+      "title": "날짜 경계 직렬화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-820",
+      "title": "타임존 없는 날짜 저장",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-821",
+      "title": "셀 내 줄바꿈",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-822",
+      "title": "셀 입력 중 방향키",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-823",
+      "title": "다중 셀 동일값 입력",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-824",
+      "title": "연속 범위 편집",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-825",
+      "title": "불연속 범위 편집 정책",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-826",
+      "title": "행 전체 내용 삭제",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-827",
+      "title": "열 전체 내용 삭제",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-828",
+      "title": "선택 셀 서식 지우기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-829",
+      "title": "선택 셀 메모 지우기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-830",
+      "title": "선택 셀 링크 지우기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-831",
+      "title": "숨긴 행 다시 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-832",
+      "title": "숨긴 열 다시 표시",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-833",
+      "title": "여러 행 동시 높이 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-834",
+      "title": "여러 열 동시 폭 변경",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-835",
+      "title": "마우스 행 크기 조절",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-836",
+      "title": "마우스 열 크기 조절",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-837",
+      "title": "표준 행 높이",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-838",
+      "title": "표준 열 너비",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-839",
+      "title": "최대 행 끝 이동",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-840",
+      "title": "최대 열 끝 이동",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-841",
+      "title": "셀 삽입 오른쪽 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-842",
+      "title": "셀 삽입 아래 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-843",
+      "title": "셀 삭제 왼쪽 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-844",
+      "title": "셀 삭제 위 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-845",
+      "title": "행 복제 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-846",
+      "title": "열 복제 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-847",
+      "title": "행 드래그 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-848",
+      "title": "열 드래그 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-849",
+      "title": "숨김 행 복사 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-850",
+      "title": "숨김 열 복사 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-851",
+      "title": "시트 탭 다중 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-852",
+      "title": "그룹 시트 편집",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-853",
+      "title": "그룹 시트 편집 해제",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-854",
+      "title": "매우 숨김 시트 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-855",
+      "title": "시트 탭 컨텍스트 메뉴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-856",
+      "title": "시트 이름 길이 유효성",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-857",
+      "title": "시트 이름 금지 문자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-858",
+      "title": "시트 이름 중복 처리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-859",
+      "title": "시트 복제 이름 충돌",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-860",
+      "title": "마지막 가시 시트 삭제 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-861",
+      "title": "시트 간 같은 이름 스코프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-862",
+      "title": "로컬 이름 우선",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-863",
+      "title": "이름 유효 문자 검사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-864",
+      "title": "이름 삭제 참조 오류",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-865",
+      "title": "이름 참조 범위 수정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-866",
+      "title": "이름을 수식으로 정의",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-867",
+      "title": "숨김 이름 읽기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-868",
+      "title": "이름 설명 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-869",
+      "title": "외부 이름 참조 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-870",
+      "title": "잘못된 이름 경고",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-871",
+      "title": "단항 음수",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-872",
+      "title": "단항 양수",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-873",
+      "title": "거듭제곱 결합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-874",
+      "title": "백분율 연산",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-875",
+      "title": "참조 콜론",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-876",
+      "title": "참조 교집합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-877",
+      "title": "참조 합집합",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-878",
+      "title": "문자열 따옴표 escape",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-879",
+      "title": "시트명 인용",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-880",
+      "title": "배열 리터럴",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-881",
+      "title": "행 방향 상대 참조 복사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-882",
+      "title": "열 방향 상대 참조 복사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-883",
+      "title": "두 축 절대 참조 복사",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-884",
+      "title": "행 절대 혼합 참조",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-885",
+      "title": "열 절대 혼합 참조",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-886",
+      "title": "다른 시트 이름 변경 참조",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-887",
+      "title": "시트 삭제 참조 오류",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-888",
+      "title": "행 삽입 범위 확장",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-889",
+      "title": "열 삭제 범위 축소",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-890",
+      "title": "참조 끝 경계 초과",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-891",
+      "title": "빈 셀 산술",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-892",
+      "title": "빈 문자열 산술",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-893",
+      "title": "문자 숫자 변환",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-894",
+      "title": "논리 산술",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-895",
+      "title": "0으로 나눔",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-896",
+      "title": "정의되지 않은 이름",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-897",
+      "title": "유효하지 않은 참조",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-898",
+      "title": "수치 오버플로",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-899",
+      "title": "배열 크기 불일치",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-900",
+      "title": "오류 전파 단락",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-901",
+      "title": "자동 계산 모드",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-902",
+      "title": "자동 계산 제외 데이터표 모드",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-903",
+      "title": "현재 시트 계산",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-904",
+      "title": "캐시 무효화",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-905",
+      "title": "변경된 이름 의존성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-906",
+      "title": "삭제된 이름 의존성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-907",
+      "title": "타 시트 의존성",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-908",
+      "title": "긴 의존성 체인",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-909",
+      "title": "다중 의존성 분기",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-910",
+      "title": "순환 참조 반복 수렴",
+      "priority": "P0",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-911",
+      "title": "대규모 SUM 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-912",
+      "title": "대규모 COUNTIF 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-913",
+      "title": "수십 시트 의존 그래프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-914",
+      "title": "영향 없는 셀 변경",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-915",
+      "title": "수식 이동 후 그래프 수정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-916",
+      "title": "배열 결과 캐시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-917",
+      "title": "휘발성 함수 그래프",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-918",
+      "title": "계산 중 취소",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-919",
+      "title": "계산 Worker 오류 복구",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-920",
+      "title": "재계산 진행 표시",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-921",
+      "title": "스필 앵커 편집",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-922",
+      "title": "스필 자식 편집 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-923",
+      "title": "스필 병합셀 충돌",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-924",
+      "title": "스필 워크시트 경계",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-925",
+      "title": "스필 테이블 내부 제한",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-926",
+      "title": "스필 범위 축소 정리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-927",
+      "title": "스필 범위 확대",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-928",
+      "title": "스필 참조 삭제 오류",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-929",
+      "title": "암시적 교차 연산자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-930",
+      "title": "레거시 배열 범위 고정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-931",
+      "title": "수식 중 줄바꿈",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-932",
+      "title": "수식 괄호 짝 강조",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-933",
+      "title": "함수 도움말 열기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-934",
+      "title": "함수 인수 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-935",
+      "title": "범위 절대 참조 전환",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-936",
+      "title": "타 시트 범위 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-937",
+      "title": "수식 직접 표시 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-938",
+      "title": "수식 결과 복사",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-939",
+      "title": "수식 오류 추적 이동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-940",
+      "title": "수식 인수 구분자 로캘",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-941",
+      "title": "글꼴 테마 상속",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-942",
+      "title": "글꼴 색 자동",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-943",
+      "title": "글자 위첨자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-944",
+      "title": "글자 아래첨자",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-945",
+      "title": "회계 밑줄",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-946",
+      "title": "글꼴 윤곽 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-947",
+      "title": "글꼴 그림자 보존",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-948",
+      "title": "셀 채우기 테마색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-949",
+      "title": "셀 색조 조정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-950",
+      "title": "서식 스타일 중복 합치기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-951",
+      "title": "이중 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-952",
+      "title": "굵은 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-953",
+      "title": "가는 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-954",
+      "title": "점선 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-955",
+      "title": "대각선 하향 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-956",
+      "title": "대각선 상향 테두리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-957",
+      "title": "RGB 선 색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-958",
+      "title": "테마 선 색",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-959",
+      "title": "대각선 텍스트 회전",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-960",
+      "title": "세로 텍스트 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-961",
+      "title": "선택 영역 가운데 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-962",
+      "title": "양쪽 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-963",
+      "title": "분산 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-964",
+      "title": "텍스트 축소 맞춤",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-965",
+      "title": "세로 분산 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-966",
+      "title": "셀 읽기 방향",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-967",
+      "title": "병합에 여러 값 경고",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-968",
+      "title": "병합 셀 선택 범위",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-969",
+      "title": "병합 셀 복사 정책",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-970",
+      "title": "병합 셀 행열 삽입",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-971",
+      "title": "음수 괄호 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-972",
+      "title": "음수 빨간색 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-973",
+      "title": "0 숨김 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-974",
+      "title": "텍스트 접두사 서식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-975",
+      "title": "소수 선택 자리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-976",
+      "title": "유효 숫자 표현",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-977",
+      "title": "분수 분모 고정",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-978",
+      "title": "조건부 숫자 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-979",
+      "title": "로캘 코드 날짜 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-980",
+      "title": "경과 시간 [h] 형식",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-981",
+      "title": "백슬래시 리터럴",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-982",
+      "title": "인용 문자열",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-983",
+      "title": "별표 패딩",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-984",
+      "title": "밑줄 공백 예약",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-985",
+      "title": "숫자 위치 0 채움",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-986",
+      "title": "숫자 위치 # 선택",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-987",
+      "title": "숫자 위치 ? 정렬",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-988",
+      "title": "천 단위 스케일 쉼표",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-989",
+      "title": "퍼센트 다중 기호",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-990",
+      "title": "서식 오류 거부",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-991",
+      "title": "붙여넣기 연산 더하기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-992",
+      "title": "붙여넣기 연산 빼기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-993",
+      "title": "붙여넣기 연산 곱하기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-994",
+      "title": "붙여넣기 연산 나누기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-995",
+      "title": "값과 숫자 형식 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-996",
+      "title": "수식과 숫자 형식 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-997",
+      "title": "열 너비 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-998",
+      "title": "테두리 제외 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-999",
+      "title": "메모만 붙여넣기",
+      "priority": "P1",
+      "capability": "adapter",
       "status": "roundtrip-tested",
       "verified": false
     }

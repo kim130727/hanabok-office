@@ -1,0 +1,81 @@
+{
+  "id": "XLSX-987",
+  "title": "숫자 위치 ? 정렬",
+  "scope": "서식 문자열 · 숫자 위치 ? 정렬",
+  "out_of_scope": [
+    "직접 입력한 날짜·분수·지수·대괄호 조건 코드",
+    "실제 글꼴 너비를 반영한 미리보기"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.numberingformat?view=openxml-3.0.1",
+      "clause": "NumberingFormat",
+      "qnames": [
+        "numFmts",
+        "numFmt",
+        "cellXfs",
+        "xf",
+        "c"
+      ],
+      "parts": [
+        "xl/styles.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.987",
+    "target": "align"
+  },
+  "require": [
+    "기존 스타일 표가 있는 편집 가능한 워크시트"
+  ],
+  "behavior": [
+    "표시하지 않는 자릿수에 공백을 남긴다."
+  ],
+  "ensure": [
+    "12.3에서 나머지 소수 두 자리를 공백으로 예약한다."
+  ],
+  "failures": {
+    "invalid": "지원하지 않는 문법이나 잘못된 서식 문자열은 적용 전에 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 셀 값, 숫자 형식과 표시 문자열을 대조한다."
+  },
+  "tests": [
+    "XLSX-981~990"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxFormatString.js",
+      "src/adapters/office/xlsxNumberFormat.js",
+      "src/components/XlsxNumberFormatDialog.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/format-string.test.mjs",
+      "verification/xlsx/format-string.spec.mjs",
+      "verification/office-oracle/xlsx-format-string-cases.mjs",
+      "verification/office-oracle/write-xlsx-format-string.mjs",
+      "verification/office-oracle/capture-xlsx-format-string.ps1",
+      "verification/office-oracle/compare-xlsx-format-string.mjs"
+    ]
+  }
+}

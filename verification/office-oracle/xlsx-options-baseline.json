@@ -1,0 +1,1282 @@
+{
+  "version": "16.0",
+  "build": 20729,
+  "cases": [
+    {
+      "address": "H1",
+      "formula": "=UNIQUE(A1:A5,FALSE,TRUE)",
+      "rows": 3,
+      "cols": 1,
+      "values": [
+        "beta",
+        "delta",
+        "gamma"
+      ]
+    },
+    {
+      "address": "K1",
+      "formula": "=FILTER(B1:B5,C1:C5>9,\"없음\")",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "없음"
+      ]
+    },
+    {
+      "address": "N1",
+      "formula": "=SORTBY(A1:B5,C1:C5,1,D1:D5,-1)",
+      "rows": 5,
+      "cols": 2,
+      "values": [
+        "delta",
+        40,
+        "gamma",
+        50,
+        "alpha",
+        30,
+        "beta",
+        20,
+        "alpha",
+        10
+      ]
+    },
+    {
+      "address": "Q1",
+      "formula": "=XLOOKUP(\"alpha\",A1:A5,B1:B5,\"없음\",0,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        30
+      ]
+    },
+    {
+      "address": "T1",
+      "formula": "=XMATCH(\"a*?\",A1:A5,2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "W1",
+      "formula": "=MATCH(25,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "Z1",
+      "formula": "=VLOOKUP(25,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "AC1",
+      "formula": "=HLOOKUP(25,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "AF1",
+      "formula": "=INDEX((A1:B2,A3:B5),2,2,2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        40
+      ]
+    },
+    {
+      "address": "AI1",
+      "formula": "=OFFSET(B3,-1,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "beta"
+      ]
+    },
+    {
+      "address": "H13",
+      "formula": "=UNIQUE(A7:E7,TRUE,TRUE)",
+      "rows": 1,
+      "cols": 3,
+      "values": [
+        10,
+        40,
+        70
+      ]
+    },
+    {
+      "address": "K13",
+      "formula": "=UNIQUE(A1:B5,FALSE,TRUE)",
+      "rows": 5,
+      "cols": 2,
+      "values": [
+        "alpha",
+        10,
+        "beta",
+        20,
+        "alpha",
+        30,
+        "delta",
+        40,
+        "gamma",
+        50
+      ]
+    },
+    {
+      "address": "N13",
+      "formula": "=UNIQUE(A29:C31,FALSE,TRUE)",
+      "rows": 1,
+      "cols": 3,
+      "values": [
+        2,
+        "2",
+        false
+      ]
+    },
+    {
+      "address": "Q13",
+      "formula": "=UNIQUE(A1:A5,FALSE,FALSE)",
+      "rows": 4,
+      "cols": 1,
+      "values": [
+        "alpha",
+        "beta",
+        "delta",
+        "gamma"
+      ]
+    },
+    {
+      "address": "T13",
+      "formula": "=UNIQUE(A1:A5,,TRUE)",
+      "rows": 3,
+      "cols": 1,
+      "values": [
+        "beta",
+        "delta",
+        "gamma"
+      ]
+    },
+    {
+      "address": "W13",
+      "formula": "=FILTER(A1:B5,C1:C5=1,\"없음\")",
+      "rows": 3,
+      "cols": 2,
+      "values": [
+        "alpha",
+        30,
+        "delta",
+        40,
+        "gamma",
+        50
+      ]
+    },
+    {
+      "address": "Z13",
+      "formula": "=FILTER(A1:B5,B1:B5<0,0)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "address": "AC13",
+      "formula": "=FILTER(A1:B5,B1:B5>99,FALSE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        false
+      ]
+    },
+    {
+      "address": "AF13",
+      "formula": "=FILTER(A1:B5,B1:B5>=30,\"없음\")",
+      "rows": 3,
+      "cols": 2,
+      "values": [
+        "alpha",
+        30,
+        "delta",
+        40,
+        "gamma",
+        50
+      ]
+    },
+    {
+      "address": "AI13",
+      "formula": "=FILTER(A1:B5,B1:B5<1,\"a,b\")",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "a,b"
+      ]
+    },
+    {
+      "address": "H25",
+      "formula": "=SORTBY(B1:B5,C1:C5,-1,D1:D5,1)",
+      "rows": 5,
+      "cols": 1,
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "address": "K25",
+      "formula": "=SORTBY(A1:B5,D1:D5,-1,C1:C5,-1)",
+      "rows": 5,
+      "cols": 2,
+      "values": [
+        "delta",
+        40,
+        "gamma",
+        50,
+        "beta",
+        20,
+        "alpha",
+        30,
+        "alpha",
+        10
+      ]
+    },
+    {
+      "address": "N25",
+      "formula": "=SORTBY(A1:B5,C1:C5,1,D1:D5,1,B1:B5,-1)",
+      "rows": 5,
+      "cols": 2,
+      "values": [
+        "alpha",
+        30,
+        "gamma",
+        50,
+        "delta",
+        40,
+        "alpha",
+        10,
+        "beta",
+        20
+      ]
+    },
+    {
+      "address": "Q25",
+      "formula": "=XLOOKUP(\"ALPHA\",A1:A5,B1:B5,,0,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        30
+      ]
+    },
+    {
+      "address": "T25",
+      "formula": "=XLOOKUP(\"missing\",A1:A5,B1:B5,\"a,b\",0,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "a,b"
+      ]
+    },
+    {
+      "address": "W25",
+      "formula": "=XLOOKUP(\"missing\",A1:A5,B1:B5,,0,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "Z25",
+      "formula": "=XLOOKUP(A1,$A$1:$A$5,$B$1:$B$5,0,,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        30
+      ]
+    },
+    {
+      "address": "AC25",
+      "formula": "=XLOOKUP(20,A7:E7,A8:E8,0,0,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "AF25",
+      "formula": "=XLOOKUP(25,E1:E5,F1:F5,0,-1,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "AI25",
+      "formula": "=XLOOKUP(25,E1:E5,F1:F5,0,1,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        104
+      ]
+    },
+    {
+      "address": "H37",
+      "formula": "=XLOOKUP(\"a*\",A1:A5,B1:B5,0,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        30
+      ]
+    },
+    {
+      "address": "K37",
+      "formula": "=XMATCH(\"~*\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "N37",
+      "formula": "=XMATCH(\"~*\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "Q37",
+      "formula": "=XMATCH(\"~?\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        6
+      ]
+    },
+    {
+      "address": "T37",
+      "formula": "=XMATCH(\"~?\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        6
+      ]
+    },
+    {
+      "address": "W37",
+      "formula": "=XMATCH(\"A~*\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "Z37",
+      "formula": "=XMATCH(\"A~*\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "AC37",
+      "formula": "=XMATCH(\"*a*\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "AF37",
+      "formula": "=XMATCH(\"*a*\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        10
+      ]
+    },
+    {
+      "address": "AI37",
+      "formula": "=XMATCH(\"?\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "H49",
+      "formula": "=XMATCH(\"?\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        12
+      ]
+    },
+    {
+      "address": "K49",
+      "formula": "=XMATCH(\"a?\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "N49",
+      "formula": "=XMATCH(\"a?\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        10
+      ]
+    },
+    {
+      "address": "Q49",
+      "formula": "=XMATCH(\"a~?\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "T49",
+      "formula": "=XMATCH(\"a~?\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "W49",
+      "formula": "=XMATCH(\"a~~\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        4
+      ]
+    },
+    {
+      "address": "Z49",
+      "formula": "=XMATCH(\"a~~\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        4
+      ]
+    },
+    {
+      "address": "AC49",
+      "formula": "=XMATCH(\"*\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "AF49",
+      "formula": "=XMATCH(\"*\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        12
+      ]
+    },
+    {
+      "address": "AI49",
+      "formula": "=XMATCH(\"가?\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        8
+      ]
+    },
+    {
+      "address": "H61",
+      "formula": "=XMATCH(\"가?\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        8
+      ]
+    },
+    {
+      "address": "K61",
+      "formula": "=XMATCH(\"A*\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "N61",
+      "formula": "=XMATCH(\"A*\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        10
+      ]
+    },
+    {
+      "address": "Q61",
+      "formula": "=XMATCH(\"?나\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        8
+      ]
+    },
+    {
+      "address": "T61",
+      "formula": "=XMATCH(\"?나\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        8
+      ]
+    },
+    {
+      "address": "W61",
+      "formula": "=XMATCH(\"ABC\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "Z61",
+      "formula": "=XMATCH(\"ABC\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "AC61",
+      "formula": "=XMATCH(\"~\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "AF61",
+      "formula": "=XMATCH(\"~\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "AI61",
+      "formula": "=XMATCH(\">3\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        11
+      ]
+    },
+    {
+      "address": "H73",
+      "formula": "=XMATCH(\">3\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        11
+      ]
+    },
+    {
+      "address": "K73",
+      "formula": "=XMATCH(\"b*\",A10:A21,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "N73",
+      "formula": "=XMATCH(\"b*\",A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "Q73",
+      "formula": "=XMATCH(A11,A10:A21,2,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        10
+      ]
+    },
+    {
+      "address": "T73",
+      "formula": "=MATCH(-1,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "W73",
+      "formula": "=MATCH(-1,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "Z73",
+      "formula": "=VLOOKUP(-1,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "AC73",
+      "formula": "=HLOOKUP(-1,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "AF73",
+      "formula": "=MATCH(0,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "AI73",
+      "formula": "=MATCH(0,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "H85",
+      "formula": "=VLOOKUP(0,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "K85",
+      "formula": "=HLOOKUP(0,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "N85",
+      "formula": "=MATCH(9.999999,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "Q85",
+      "formula": "=MATCH(9.999999,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "T85",
+      "formula": "=VLOOKUP(9.999999,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "W85",
+      "formula": "=HLOOKUP(9.999999,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "Z85",
+      "formula": "=MATCH(10,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "AC85",
+      "formula": "=MATCH(10,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "AF85",
+      "formula": "=VLOOKUP(10,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        101
+      ]
+    },
+    {
+      "address": "AI85",
+      "formula": "=HLOOKUP(10,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        101
+      ]
+    },
+    {
+      "address": "H97",
+      "formula": "=MATCH(10.000001,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "K97",
+      "formula": "=MATCH(10.000001,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        4
+      ]
+    },
+    {
+      "address": "N97",
+      "formula": "=VLOOKUP(10.000001,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        101
+      ]
+    },
+    {
+      "address": "Q97",
+      "formula": "=HLOOKUP(10.000001,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        101
+      ]
+    },
+    {
+      "address": "T97",
+      "formula": "=MATCH(19.95,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "W97",
+      "formula": "=MATCH(19.95,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        4
+      ]
+    },
+    {
+      "address": "Z97",
+      "formula": "=VLOOKUP(19.95,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        101
+      ]
+    },
+    {
+      "address": "AC97",
+      "formula": "=HLOOKUP(19.95,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        101
+      ]
+    },
+    {
+      "address": "AF97",
+      "formula": "=MATCH(20,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "AI97",
+      "formula": "=MATCH(20,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "H109",
+      "formula": "=VLOOKUP(20,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "K109",
+      "formula": "=HLOOKUP(20,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "N109",
+      "formula": "=MATCH(20.000001,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "Q109",
+      "formula": "=MATCH(20.000001,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "T109",
+      "formula": "=VLOOKUP(20.000001,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "W109",
+      "formula": "=HLOOKUP(20.000001,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "Z109",
+      "formula": "=MATCH(25,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "AC109",
+      "formula": "=MATCH(25,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "AF109",
+      "formula": "=VLOOKUP(25,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "AI109",
+      "formula": "=HLOOKUP(25,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "H121",
+      "formula": "=MATCH(39.5,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "K121",
+      "formula": "=MATCH(39.5,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "N121",
+      "formula": "=VLOOKUP(39.5,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "Q121",
+      "formula": "=HLOOKUP(39.5,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "T121",
+      "formula": "=MATCH(40,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        4
+      ]
+    },
+    {
+      "address": "W121",
+      "formula": "=MATCH(40,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        2
+      ]
+    },
+    {
+      "address": "Z121",
+      "formula": "=VLOOKUP(40,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        104
+      ]
+    },
+    {
+      "address": "AC121",
+      "formula": "=HLOOKUP(40,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        104
+      ]
+    },
+    {
+      "address": "AF121",
+      "formula": "=MATCH(69.99,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        4
+      ]
+    },
+    {
+      "address": "AI121",
+      "formula": "=MATCH(69.99,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "H133",
+      "formula": "=VLOOKUP(69.99,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        104
+      ]
+    },
+    {
+      "address": "K133",
+      "formula": "=HLOOKUP(69.99,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        104
+      ]
+    },
+    {
+      "address": "N133",
+      "formula": "=MATCH(70,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "Q133",
+      "formula": "=MATCH(70,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        1
+      ]
+    },
+    {
+      "address": "T133",
+      "formula": "=VLOOKUP(70,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        105
+      ]
+    },
+    {
+      "address": "W133",
+      "formula": "=HLOOKUP(70,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        105
+      ]
+    },
+    {
+      "address": "Z133",
+      "formula": "=MATCH(71,E1:E5,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        5
+      ]
+    },
+    {
+      "address": "AC133",
+      "formula": "=MATCH(71,A23:A27,-1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#N/A"
+      ]
+    },
+    {
+      "address": "AF133",
+      "formula": "=VLOOKUP(71,E1:F5,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        105
+      ]
+    },
+    {
+      "address": "AI133",
+      "formula": "=HLOOKUP(71,A7:E8,2,TRUE)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        105
+      ]
+    },
+    {
+      "address": "H145",
+      "formula": "=MATCH(25,E1:E5)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        3
+      ]
+    },
+    {
+      "address": "K145",
+      "formula": "=VLOOKUP(25,E1:F5,2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "N145",
+      "formula": "=HLOOKUP(25,A7:E8,2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        103
+      ]
+    },
+    {
+      "address": "Q145",
+      "formula": "=INDEX((A1:B2,A3:B5),2,2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        20
+      ]
+    },
+    {
+      "address": "T145",
+      "formula": "=INDEX((A1:B2,A3:B5),2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "beta"
+      ]
+    },
+    {
+      "address": "W145",
+      "formula": "=INDEX((A1:B2,A3:B5),1,2,C1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        30
+      ]
+    },
+    {
+      "address": "Z145",
+      "formula": "=INDEX((A1:B2,A3:B5),2,2,3)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#REF!"
+      ]
+    },
+    {
+      "address": "AC145",
+      "formula": "=INDEX((A1:B2,A3:B5),4,1,2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#REF!"
+      ]
+    },
+    {
+      "address": "AF145",
+      "formula": "=INDEX((A1:B2,A3:B5,E1:F5),5,2,3)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        105
+      ]
+    },
+    {
+      "address": "AI145",
+      "formula": "=OFFSET(A1,-1,0)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#REF!"
+      ]
+    },
+    {
+      "address": "H157",
+      "formula": "=OFFSET(B1,0,-2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "#REF!"
+      ]
+    },
+    {
+      "address": "K157",
+      "formula": "=OFFSET(C5,-4,-2)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        "alpha"
+      ]
+    },
+    {
+      "address": "N157",
+      "formula": "=OFFSET(C3,-1,-1,1,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        20
+      ]
+    },
+    {
+      "address": "Q157",
+      "formula": "=SUM(OFFSET(C3,-1,-1,2,1))",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        50
+      ]
+    },
+    {
+      "address": "T157",
+      "formula": "=INDEX(OFFSET(C3,-1,-1,2,1),2,1)",
+      "rows": 1,
+      "cols": 1,
+      "values": [
+        30
+      ]
+    }
+  ]
+}

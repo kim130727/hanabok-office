@@ -3,9 +3,9 @@
 - **기준 명세**: `docs/하나복오피스_3000기능_장기개발설계서_v3.0.md` (v3.0)
 - **실사 기준일**: 2026-12-28
 - **총 분류 / 기능 수**: 300개 분류 / 3000개 기능
-- **상세 계약(Contract) 작성 수**: 1128건
-- **기능 구현률 (참고 지표)**: 63.7% (1910 / 3000)
-- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 50)
+- **상세 계약(Contract) 작성 수**: 1428건
+- **기능 구현률 (참고 지표)**: 73.2% (2195 / 3000)
+- **기준 Office 검증률**: 0% (0 / 3000, 미시험 3000 · 미지원 30 · 보존 전용 65)
 
 ## 1. 제품별 · 우선순위별 규모
 
@@ -20,21 +20,21 @@
 
 | Capability | 기능 수 | 비율 |
 |---|---:|---:|
-| `adapter` | 1180 | 39.3% |
-| `unknown` | 1000 | 33.3% |
-| `native` | 740 | 24.7% |
+| `adapter` | 1445 | 48.2% |
+| `native` | 760 | 25.3% |
+| `unknown` | 700 | 23.3% |
+| `preserve-only` | 45 | 1.5% |
 | `unsupported` | 30 | 1.0% |
-| `preserve-only` | 30 | 1.0% |
 | `extend-engine` | 20 | 0.7% |
 
 ## 3. 완료 단계(Status) 분포
 
 | Status | 기능 수 | 비율 |
 |---|---:|---:|
-| `roundtrip-tested` | 1270 | 42.3% |
-| `proposed` | 1000 | 33.3% |
+| `roundtrip-tested` | 1555 | 51.8% |
+| `proposed` | 700 | 23.3% |
 | `unit-tested` | 640 | 21.3% |
-| `preserve-only` | 50 | 1.7% |
+| `preserve-only` | 65 | 2.2% |
 | `unsupported` | 30 | 1.0% |
 | `specified` | 10 | 0.3% |
 
@@ -781,7 +781,58 @@
 | `XLSX-080` | 이름 정의 참조 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-081` | 다중 수식 의존성 체인 계산 검증 | P0 | `native` | `unit-tested` | No |
 | `XLSX-100` | 이름 관리자 | P0 | `adapter` | `unit-tested` | No |
+| `XLSX-1000` | 유효성 검사만 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1001` | 채우기 값만 복사 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1002` | 채우기 서식만 복사 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1003` | 채우기 서식 제외 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1004` | 사용자 목록 채우기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1005` | 요일 채우기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1006` | 월 이름 채우기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1007` | 분기 숫자 채우기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1008` | 증가율 계열 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1009` | 날짜 근무일 채우기 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-101` | SUM | P0 | `native` | `unit-tested` | No |
+| `XLSX-1010` | 중간값 보간 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1011` | 셀 색상 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1012` | 글자색 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1013` | 아이콘 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1014` | 사용자 지정 목록 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1015` | 왼쪽에서 오른쪽 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1016` | 대소문자 구분 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1017` | 숫자 문자열 정렬 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1018` | 빈 셀 정렬 순서 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1019` | 오류값 정렬 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1020` | 병합셀 정렬 거부 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1021` | 빈 셀 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1022` | 비어있지 않은 셀 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1023` | 두 조건 AND | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1024` | 두 조건 OR | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1025` | 상위 N 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1026` | 하위 N 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1027` | 상위 백분율 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1028` | 평균 초과 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1029` | 셀 색 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1030` | 아이콘 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1031` | 오늘 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1032` | 어제 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1033` | 이번 주 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1034` | 지난 달 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1035` | 이번 분기 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1036` | 올해 필터 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1037` | 날짜 그룹 트리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1038` | 필터 재적용 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1039` | 다른 열 필터 독립 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1040` | 필터된 영역 복사 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1041` | 표 자동 확장 행 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1042` | 표 자동 확장 열 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1043` | 표 헤더 이름 중복 방지 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1044` | 표 열 이름 변경 참조 갱신 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1045` | 표 열 삭제 참조 변경 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1046` | 총계 COUNT | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1047` | 총계 AVERAGE | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1048` | 총계 MIN/MAX | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1049` | 총계 사용자 수식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-1050` | 표 자체 필터 제거 | P1 | `adapter` | `roundtrip-tested` | No |
 | `XLSX-111` | 논리 함수 (IF/AND/IFERROR) 상태 판정 열 | P0 | `adapter` | `unit-tested` | No |
 | `XLSX-121` | SUMIF | P0 | `native` | `unit-tested` | No |
 | `XLSX-131` | 조회 함수 (VLOOKUP / INDEX-MATCH) 요약 행 | P0 | `adapter` | `unit-tested` | No |
@@ -1170,3 +1221,252 @@
 | `XLSX-748` | COVAR | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-749` | CRITBINOM | P2 | `native` | `roundtrip-tested` | No |
 | `XLSX-750` | EXPONDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-751` | FDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-752` | FINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-753` | FTEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-754` | GAMMADIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-755` | GAMMAINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-756` | HYPGEOMDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-757` | LOGINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-758` | LOGNORMDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-759` | NEGBINOMDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-760` | NORMDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-761` | NORMINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-762` | NORMSDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-763` | NORMSINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-764` | POISSON | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-765` | TDIST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-766` | TINV | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-767` | TTEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-768` | WEIBULL | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-769` | ZTEST | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-770` | CEILING | P2 | `native` | `roundtrip-tested` | No |
+| `XLSX-771` | CUBEMEMBER | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-772` | CUBEVALUE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-773` | CUBESET | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-774` | CUBESETCOUNT | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-775` | CUBERANKEDMEMBER | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-776` | CUBEMEMBERPROPERTY | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-777` | CUBEKPIMEMBER | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-778` | RTD | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-779` | WEBSERVICE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-780` | FILTERXML | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-781` | ENCODEURL | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-782` | STOCKHISTORY | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-783` | IMAGE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-784` | TRANSLATE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-785` | GROUPBY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-786` | PIVOTBY | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-787` | TRIMRANGE | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-788` | GETPIVOTDATA | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-789` | FIELDVALUE | P2 | `preserve-only` | `preserve-only` | No |
+| `XLSX-790` | ISERROR | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-791` | UNIQUE exactly_once | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-792` | FILTER 빈 결과 인수 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-793` | SORTBY 다중 배열 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-794` | XLOOKUP 역방향 검색 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-795` | XMATCH 와일드카드 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-796` | MATCH 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-797` | VLOOKUP 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-798` | HLOOKUP 근사 일치 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-799` | INDEX 참조형 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-800` | OFFSET 음수 이동 | P2 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-801` | 선행 0 문자열 고정 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-802` | 긴 숫자 텍스트 고정 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-803` | 과학 표기 자동 인식 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-804` | 큰 정수 정밀도 경고 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-805` | 소수 구분자 로캘 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-806` | 천 단위 구분자 로캘 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-807` | TRUE 텍스트와 논리 구분 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-808` | 수식처럼 보이는 텍스트 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-809` | 빈 문자열과 진짜 빈 셀 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-810` | 입력값 맨 앞 작은따옴표 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-811` | 1900 날짜 체계 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-812` | 1904 날짜 체계 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-813` | 1900 윤년 호환 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-814` | 날짜 체계 간 붙여넣기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-815` | 음수 날짜 표시 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-816` | 시간 24시간 초과 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-817` | 시간 음수 입력 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-818` | 날짜 소수 부분 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-819` | 날짜 경계 직렬화 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-820` | 타임존 없는 날짜 저장 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-821` | 셀 내 줄바꿈 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-822` | 셀 입력 중 방향키 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-823` | 다중 셀 동일값 입력 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-824` | 연속 범위 편집 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-825` | 불연속 범위 편집 정책 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-826` | 행 전체 내용 삭제 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-827` | 열 전체 내용 삭제 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-828` | 선택 셀 서식 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-829` | 선택 셀 메모 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-830` | 선택 셀 링크 지우기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-831` | 숨긴 행 다시 표시 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-832` | 숨긴 열 다시 표시 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-833` | 여러 행 동시 높이 변경 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-834` | 여러 열 동시 폭 변경 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-835` | 마우스 행 크기 조절 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-836` | 마우스 열 크기 조절 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-837` | 표준 행 높이 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-838` | 표준 열 너비 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-839` | 최대 행 끝 이동 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-840` | 최대 열 끝 이동 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-841` | 셀 삽입 오른쪽 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-842` | 셀 삽입 아래 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-843` | 셀 삭제 왼쪽 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-844` | 셀 삭제 위 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-845` | 행 복제 삽입 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-846` | 열 복제 삽입 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-847` | 행 드래그 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-848` | 열 드래그 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-849` | 숨김 행 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-850` | 숨김 열 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-851` | 시트 탭 다중 선택 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-852` | 그룹 시트 편집 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-853` | 그룹 시트 편집 해제 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-854` | 매우 숨김 시트 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-855` | 시트 탭 컨텍스트 메뉴 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-856` | 시트 이름 길이 유효성 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-857` | 시트 이름 금지 문자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-858` | 시트 이름 중복 처리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-859` | 시트 복제 이름 충돌 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-860` | 마지막 가시 시트 삭제 거부 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-861` | 시트 간 같은 이름 스코프 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-862` | 로컬 이름 우선 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-863` | 이름 유효 문자 검사 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-864` | 이름 삭제 참조 오류 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-865` | 이름 참조 범위 수정 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-866` | 이름을 수식으로 정의 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-867` | 숨김 이름 읽기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-868` | 이름 설명 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-869` | 외부 이름 참조 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-870` | 잘못된 이름 경고 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-871` | 단항 음수 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-872` | 단항 양수 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-873` | 거듭제곱 결합 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-874` | 백분율 연산 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-875` | 참조 콜론 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-876` | 참조 교집합 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-877` | 참조 합집합 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-878` | 문자열 따옴표 escape | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-879` | 시트명 인용 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-880` | 배열 리터럴 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-881` | 행 방향 상대 참조 복사 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-882` | 열 방향 상대 참조 복사 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-883` | 두 축 절대 참조 복사 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-884` | 행 절대 혼합 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-885` | 열 절대 혼합 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-886` | 다른 시트 이름 변경 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-887` | 시트 삭제 참조 오류 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-888` | 행 삽입 범위 확장 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-889` | 열 삭제 범위 축소 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-890` | 참조 끝 경계 초과 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-891` | 빈 셀 산술 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-892` | 빈 문자열 산술 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-893` | 문자 숫자 변환 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-894` | 논리 산술 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-895` | 0으로 나눔 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-896` | 정의되지 않은 이름 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-897` | 유효하지 않은 참조 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-898` | 수치 오버플로 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-899` | 배열 크기 불일치 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-900` | 오류 전파 단락 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-901` | 자동 계산 모드 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-902` | 자동 계산 제외 데이터표 모드 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-903` | 현재 시트 계산 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-904` | 캐시 무효화 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-905` | 변경된 이름 의존성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-906` | 삭제된 이름 의존성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-907` | 타 시트 의존성 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-908` | 긴 의존성 체인 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-909` | 다중 의존성 분기 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-910` | 순환 참조 반복 수렴 | P0 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-911` | 대규모 SUM 범위 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-912` | 대규모 COUNTIF 범위 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-913` | 수십 시트 의존 그래프 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-914` | 영향 없는 셀 변경 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-915` | 수식 이동 후 그래프 수정 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-916` | 배열 결과 캐시 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-917` | 휘발성 함수 그래프 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-918` | 계산 중 취소 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-919` | 계산 Worker 오류 복구 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-920` | 재계산 진행 표시 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-921` | 스필 앵커 편집 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-922` | 스필 자식 편집 거부 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-923` | 스필 병합셀 충돌 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-924` | 스필 워크시트 경계 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-925` | 스필 테이블 내부 제한 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-926` | 스필 범위 축소 정리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-927` | 스필 범위 확대 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-928` | 스필 참조 삭제 오류 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-929` | 암시적 교차 연산자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-930` | 레거시 배열 범위 고정 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-931` | 수식 중 줄바꿈 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-932` | 수식 괄호 짝 강조 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-933` | 함수 도움말 열기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-934` | 함수 인수 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-935` | 범위 절대 참조 전환 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-936` | 타 시트 범위 선택 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-937` | 수식 직접 표시 복사 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-938` | 수식 결과 복사 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-939` | 수식 오류 추적 이동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-940` | 수식 인수 구분자 로캘 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-941` | 글꼴 테마 상속 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-942` | 글꼴 색 자동 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-943` | 글자 위첨자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-944` | 글자 아래첨자 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-945` | 회계 밑줄 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-946` | 글꼴 윤곽 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-947` | 글꼴 그림자 보존 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-948` | 셀 채우기 테마색 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-949` | 셀 색조 조정 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-950` | 서식 스타일 중복 합치기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-951` | 이중 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-952` | 굵은 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-953` | 가는 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-954` | 점선 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-955` | 대각선 하향 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-956` | 대각선 상향 테두리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-957` | RGB 선 색 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-958` | 테마 선 색 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-959` | 대각선 텍스트 회전 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-960` | 세로 텍스트 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-961` | 선택 영역 가운데 맞춤 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-962` | 양쪽 맞춤 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-963` | 분산 맞춤 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-964` | 텍스트 축소 맞춤 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-965` | 세로 분산 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-966` | 셀 읽기 방향 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-967` | 병합에 여러 값 경고 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-968` | 병합 셀 선택 범위 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-969` | 병합 셀 복사 정책 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-970` | 병합 셀 행열 삽입 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-971` | 음수 괄호 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-972` | 음수 빨간색 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-973` | 0 숨김 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-974` | 텍스트 접두사 서식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-975` | 소수 선택 자리 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-976` | 유효 숫자 표현 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-977` | 분수 분모 고정 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-978` | 조건부 숫자 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-979` | 로캘 코드 날짜 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-980` | 경과 시간 [h] 형식 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-981` | 백슬래시 리터럴 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-982` | 인용 문자열 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-983` | 별표 패딩 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-984` | 밑줄 공백 예약 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-985` | 숫자 위치 0 채움 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-986` | 숫자 위치 # 선택 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-987` | 숫자 위치 ? 정렬 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-988` | 천 단위 스케일 쉼표 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-989` | 퍼센트 다중 기호 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-990` | 서식 오류 거부 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-991` | 붙여넣기 연산 더하기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-992` | 붙여넣기 연산 빼기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-993` | 붙여넣기 연산 곱하기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-994` | 붙여넣기 연산 나누기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-995` | 값과 숫자 형식 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-996` | 수식과 숫자 형식 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-997` | 열 너비 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-998` | 테두리 제외 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |
+| `XLSX-999` | 메모만 붙여넣기 | P1 | `adapter` | `roundtrip-tested` | No |

@@ -1,0 +1,81 @@
+{
+  "id": "XLSX-839",
+  "title": "최대 행 끝 이동",
+  "scope": "행열 크기와 숨김 및 최대 행 끝 이동",
+  "out_of_scope": [
+    "여러 시트 동시 편집",
+    "글꼴에 따른 픽셀 단위 일치",
+    "자동 맞춤"
+  ],
+  "priority": "P0",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits",
+      "clause": "Excel specifications and limits",
+      "qnames": [
+        "dimension"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.839",
+    "range": "A1"
+  },
+  "require": [
+    "열린 통합 문서와 활성 셀"
+  ],
+  "behavior": [
+    "활성 열에서 1048576행으로 이동한다.",
+    "셀 내용을 바꾸지 않고 이름 상자에서 주소를 확인한다."
+  ],
+  "ensure": [
+    "선택 밖의 데이터와 수식 보존",
+    "행열 한계 확인"
+  ],
+  "failures": {
+    "invalid": "활성 시트와 셀이 없으면 이동하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 및 한국어 Excel의 크기, 숨김, 수식 대조"
+  },
+  "tests": [
+    "XLSX-831~840"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxRangeParts.js",
+      "src/adapters/office/xlsxDimensions.js",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxSizeDialog.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/dimensions.test.mjs",
+      "verification/xlsx/dimensions.spec.mjs",
+      "verification/office-oracle/xlsx-dimension-cases.mjs",
+      "verification/office-oracle/write-xlsx-dimensions.mjs",
+      "verification/office-oracle/capture-xlsx-dimensions.ps1",
+      "verification/office-oracle/compare-xlsx-dimensions.mjs"
+    ]
+  }
+}

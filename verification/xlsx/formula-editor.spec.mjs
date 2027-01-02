@@ -1,0 +1,110 @@
+import {test,expect} from "@playwright/test";
+import {readFile} from "node:fs/promises";
+import {strFromU8,unzipSync} from "fflate";
+import {sourceBytes,multiline} from "../office-oracle/xlsx-formula-editor-cases.mjs";
+import {inspectOoxmlPackage} from "../../src/adapters/office/ooxmlPackage.js";
+
+test("XLSX-931~940 수식 편집과 참조 이동",async({page},info)=>{
+  test.setTimeout(450000);
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.route(/^https?:/,route=>new URL(route.request().url()).hostname==="127.0.0.1"?route.continue():route.abort());
+  const box=page.getByTestId("xlsx-name-box");
+  const bar=page.getByTestId("xlsx-formula-input");
+  const button=name=>page.getByRole("button",{name,exact:true});
+  async function open(bytes) {
+    await page.goto("/",{waitUntil:"domcontentloaded"});
+    await page.locator("input[type=file]").first().setInputFiles({name:"formula-editor.xlsx",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",buffer:Buffer.from(bytes)});
+    await page.getByTestId("xlsx-scroll").locator("canvas[data-painted-sheet]").waitFor({timeout:110000});
+    await expect(bar).toBeEditable();
+  }
+  async function select(address) {
+    await box.fill(address);
+    await box.press("Enter");
+    await expect(box).toHaveValue(address);
+  }
+  async function download() {
+    if (!await button("편집본 저장").isVisible()) await button("파일").click();
+    const pending=page.waitForEvent("download");
+    await button("편집본 저장").click();
+    const bytes=await readFile(await (await pending).path());
+    expect(inspectOoxmlPackage(bytes,"xlsx").errors).toEqual([]);
+    return bytes;
+  }
+  const capture=async name=>{
+    await page.screenshot({path:"verification/ribbon-snapshots/"+info.project.name+"/xlsx-"+name+".png",animations:"disabled"});
+  };
+  await page.context().grantPermissions(["clipboard-read","clipboard-write"]);
+  const dialog=page.getByRole("dialog",{name:"수식 편집"});
+  const input=dialog.getByLabel("수식 원문");
+  const expand=button("수식 편집 펼치기");
+  const selection=()=>input.evaluate(el=>el.value.slice(el.selectionStart,el.selectionEnd));
+  const clipboard=()=>page.evaluate(async()=>(await navigator.clipboard.readText()).replaceAll("\r\n","\n"));
+  const selectText=(el,start,end=start)=>el.evaluate((e,[a,b])=>{
+    e.focus();
+    e.setSelectionRange(a,b);
+    e.dispatchEvent(new Event("select",{bubbles:true}));
+  },[start,end]);
+  await open(await sourceBytes());
+  await select("B1");
+  await expect(bar).toHaveValue("=SUM(A1:A2,1)");
+  await bar.click();
+  await selectText(bar,5,10);
+  await bar.press("F4");
+  await expect(input).toHaveValue("=SUM($A$1:$A$2,1)");
+  await expect.poll(selection).toBe("$A$1:$A$2");
+  await input.press("F1");
+  await expect(dialog.getByRole("note")).toContainText("합계");
+  await expect(dialog.locator("mark")).toHaveCount(2);
+  await input.press("Alt+ArrowRight");
+  await expect.poll(selection).toBe("1");
+  await input.press("Alt+Enter");
+  await expect(input).toHaveValue("=SUM($A$1:$A$2,\n)");
+  await dialog.getByLabel("참조 시트").selectOption({label:"Sales 2"});
+  await dialog.getByLabel("참조 범위").fill("B1:B2");
+  await button("범위 삽입").click();
+  await expect(input).toHaveValue(multiline);
+  await button("수식 복사").click();
+  await expect.poll(clipboard).toBe(multiline);
+  await button("결과 복사").click();
+  await expect.poll(clipboard).toBe("31");
+  await button("이전 인수").click();
+  await expect.poll(selection).toBe("$A$1:$A$2");
+  await capture("formula-editor");
+  await page.setViewportSize({width:360,height:760});
+  await expect(button("적용")).toBeInViewport({ratio:1});
+  expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBeTruthy();
+  await capture("formula-editor-narrow");
+  await input.press("Control+Enter");
+  await expect(dialog).toBeHidden();
+  await page.setViewportSize({width:1440,height:900});
+  await select("F1");
+  await bar.click();
+  await bar.fill("=SUM(A1,2)");
+  await selectText(bar,8,9);
+  await bar.press("Control+Shift+u");
+  await dialog.getByLabel("인수 구분자").selectOption(";");
+  await expect(input).toHaveValue("=SUM(A1;2)");
+  await expect.poll(selection).toBe("2");
+  await button("적용").click();
+  await expect(dialog).toBeHidden();
+  await select("D1");
+  await expand.click();
+  await button("오류 셀 이동").click();
+  await expect(box).toHaveValue("C1");
+  const bytes=await download();
+  const xml=strFromU8(unzipSync(bytes)["xl/worksheets/sheet1.xml"]);
+  expect(xml).toContain("<f>SUM(A1,2)</f><v>12</v>");
+  expect(xml).toContain("<v>46</v>");
+  await open(bytes);
+  await select("B1");
+  await expand.click();
+  await expect(input).toHaveValue(multiline);
+  await input.fill("=1+2");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(box).toHaveValue("B1");
+  await expand.click();
+  await expect(input).toHaveValue(multiline);
+  expect(errors).toEqual([]);
+});

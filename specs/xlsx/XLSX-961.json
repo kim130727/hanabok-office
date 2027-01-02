@@ -1,0 +1,83 @@
+{
+  "id": "XLSX-961",
+  "title": "선택 영역 가운데 맞춤",
+  "scope": "정렬과 병합 및 선택 영역 가운데 맞춤",
+  "out_of_scope": [
+    "4,096셀 초과 일괄 맞춤",
+    "다중 선택 범위"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.alignment?view=openxml-3.0.1",
+      "clause": "Alignment",
+      "qnames": [
+        "alignment",
+        "xf",
+        "c"
+      ],
+      "parts": [
+        "xl/styles.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.961",
+    "target": "centerContinuous"
+  },
+  "require": [
+    "기존 스타일 표가 있는 편집 가능한 워크시트"
+  ],
+  "behavior": [
+    "선택한 각 행을 병합하지 않고 빈 셀에 걸쳐 가운데로 맞춘다."
+  ],
+  "ensure": [
+    "A1:C1 모두 가운데 맞춤으로 저장하고 제목 값과 개별 셀을 유지한다."
+  ],
+  "failures": {
+    "invalid": "원본이 손상될 수 있는 변경은 저장 전에 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel에서 맞춤, 병합 범위와 값을 대조한다."
+  },
+  "tests": [
+    "XLSX-961~970"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxMerge.js",
+      "src/adapters/office/xlsxShiftCells.js",
+      "src/adapters/office/xlsxBorders.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxAlignmentDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/HomeRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/alignment.test.mjs",
+      "verification/xlsx/alignment.spec.mjs",
+      "verification/office-oracle/xlsx-alignment-cases.mjs",
+      "verification/office-oracle/write-xlsx-alignment.mjs",
+      "verification/office-oracle/capture-xlsx-alignment.ps1",
+      "verification/office-oracle/compare-xlsx-alignment.mjs"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-919",
+  "title": "계산 Worker 오류 복구",
+  "scope": "수식 성능 및 계산 Worker 오류 복구",
+  "out_of_scope": [
+    "가변 크기 배열 범위 생성",
+    "공유 수식 재작성",
+    "편집기 내부 자동 계산 중지"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation",
+      "clause": "Excel Recalculation",
+      "qnames": [
+        "calcPr",
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml",
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "target": "Worker error"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "계산 전용 Worker가 중단되면 원본 복사본으로 한 번만 다시 시도한다.",
+    "원본 수식과 계산 결과를 저장하고 다시 열어 확인한다."
+  ],
+  "ensure": [
+    "복구 후 설정·종속값 저장, 반복 실패와 입력 오류는 적용하지 않음",
+    "실패 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "지원하지 않는 배열, 계산 한도 초과 또는 복구 실패 시 반영을 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "계산 중지와 복구 후 웹 및 데스크톱 화면에서 저장 및 재열기"
+  },
+  "tests": [
+    "XLSX-911~920"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxCalculation.js",
+      "src/adapters/office/xlsxCalculationJob.js",
+      "src/adapters/office/xlsxCalculation.worker.js",
+      "src/components/XlsxCalculationDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/formula-performance.test.mjs",
+      "verification/xlsx/formula-performance.spec.mjs",
+      "verification/office-oracle/xlsx-formula-performance-cases.mjs",
+      "verification/office-oracle/write-xlsx-formula-performance.mjs",
+      "verification/office-oracle/capture-xlsx-formula-performance.ps1",
+      "verification/office-oracle/compare-xlsx-formula-performance.mjs"
+    ]
+  }
+}

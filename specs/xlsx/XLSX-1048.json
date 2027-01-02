@@ -1,0 +1,85 @@
+{
+  "id": "XLSX-1048",
+  "title": "총계 MIN/MAX",
+  "scope": "구조화 테이블 · 총계 MIN/MAX",
+  "out_of_scope": [
+    "표 새로 만들기",
+    "병합·보호 영역",
+    "외부 통합 문서 참조 편집"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.tablecolumn?view=openxml-3.0.1",
+      "clause": "TableColumn",
+      "qnames": [
+        "table",
+        "tableColumns",
+        "tableColumn",
+        "autoFilter"
+      ],
+      "parts": [
+        "xl/tables/table1.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1048",
+    "target": "min/max"
+  },
+  "require": [
+    "머리글 한 행과 데이터가 있는 4,096셀 이내의 기존 표"
+  ],
+  "behavior": [
+    "각 열에 최솟값이나 최댓값을 기록한다."
+  ],
+  "ensure": [
+    "같은 행에 최솟값 10과 최댓값 8을 별도 열로 보존한다."
+  ],
+  "failures": {
+    "invalid": "표 범위나 머리글, 수식 또는 입력 대상에 문제가 있으면 원본 변경 전에 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "최초 저장본과 WASM 재저장본을 Excel에서 열어 표 범위와 열 개수, 머리글, 총계와 필터 상태를 비교한다."
+  },
+  "tests": [
+    "XLSX-1041~1050"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxStructuredTable.js",
+      "src/adapters/office/xlsxTableIndex.js",
+      "src/adapters/office/xlsxTableReferences.js",
+      "src/adapters/office/ribbonLayouts.ts",
+      "src/components/XlsxTablePane.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/structured-table.test.mjs",
+      "verification/xlsx/structured-table.spec.mjs",
+      "verification/office-oracle/xlsx-structured-table-cases.mjs",
+      "verification/office-oracle/write-xlsx-structured-table.mjs",
+      "verification/office-oracle/capture-xlsx-structured-table.ps1",
+      "verification/office-oracle/compare-xlsx-structured-table.mjs"
+    ]
+  }
+}

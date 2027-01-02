@@ -1,0 +1,80 @@
+{
+  "id": "XLSX-937",
+  "title": "수식 직접 표시 복사",
+  "scope": "수식 UI 및 수식 직접 표시 복사",
+  "out_of_scope": [
+    "외부 통합 문서 참조 추적",
+    "정의 이름과 구조화 참조의 오류 추적",
+    "소수점 기호의 자동 변환"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/create-or-change-a-cell-reference",
+      "clause": "Create or change a cell reference",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml",
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "target": "수식 복사"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "현재 편집하는 수식 전체를 클립보드에 쓴다.",
+    "편집 중 원문과 텍스트 선택 상태를 유지하고 적용 후 저장 및 재열기 결과를 확인한다."
+  ],
+  "ensure": [
+    "등호, 줄바꿈 및 참조 기호 보존"
+  ],
+  "failures": {
+    "invalid": "입력 오류, 보호된 셀 또는 문서 버전 불일치가 있으면 수식을 적용하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "웹과 데스크톱에서 입력·복사·이동과 재열기를 확인하고 Excel에서 다중 행 수식 및 계산값을 대조한다."
+  },
+  "tests": [
+    "XLSX-931~940"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxFormulaEditor.js",
+      "src/components/XlsxFormulaEditor.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/adapters/office/xlsxIntegerFunctions.ts"
+    ],
+    "testFiles": [
+      "tests/xlsx/formula-editor.test.mjs",
+      "verification/xlsx/formula-editor.spec.mjs",
+      "verification/office-oracle/xlsx-formula-editor-cases.mjs",
+      "verification/office-oracle/write-xlsx-formula-editor.mjs",
+      "verification/office-oracle/capture-xlsx-formula-editor.ps1",
+      "verification/office-oracle/compare-xlsx-formula-editor.mjs"
+    ]
+  }
+}

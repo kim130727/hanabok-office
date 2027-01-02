@@ -1,0 +1,82 @@
+{
+  "id": "XLSX-928",
+  "title": "스필 참조 삭제 오류",
+  "scope": "동적 배열 메타데이터 및 스필 참조 삭제 오류",
+  "out_of_scope": [
+    "가변 행·열 인수와 4,096셀을 초과하는 배열",
+    "다른 시트의 스필 참조",
+    "복합 메타데이터 인덱스 편집"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/dynamic-array-formulas-and-spilled-array-behavior",
+      "clause": "Dynamic array formulas and spilled array behavior",
+      "qnames": [
+        "c",
+        "f",
+        "v",
+        "dynamicArrayProperties"
+      ],
+      "parts": [
+        "xl/metadata.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "target": "SUM(B1#)"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "앵커 삭제 시 자식 값을 비우고 참조 오류를 전파한다.",
+    "저장 후 수식과 결과 및 변경되지 않은 주변 셀을 확인한다."
+  ],
+  "ensure": [
+    "삭제 시 #REF!, 재생성 후 합계 18"
+  ],
+  "failures": {
+    "invalid": "충돌 및 지원 범위 밖의 배열은 적용하지 않는다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 저장·재열기 및 Excel에서 축소·확대·삭제·재생성 파일의 결과 대조"
+  },
+  "tests": [
+    "XLSX-921~930"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxSpill.js",
+      "src/adapters/office/xlsxSpillReferences.js",
+      "src/adapters/office/xlsxFormulaCaches.js",
+      "src/adapters/office/xlsxCalculation.worker.js",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/spill.test.mjs",
+      "verification/xlsx/spill.spec.mjs",
+      "verification/office-oracle/xlsx-spill-cases.mjs",
+      "verification/office-oracle/write-xlsx-spill.mjs",
+      "verification/office-oracle/capture-xlsx-spill.ps1",
+      "verification/office-oracle/compare-xlsx-spill.mjs"
+    ]
+  }
+}

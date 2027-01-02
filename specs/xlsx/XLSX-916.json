@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-916",
+  "title": "배열 결과 캐시",
+  "scope": "수식 성능 및 배열 결과 캐시",
+  "out_of_scope": [
+    "가변 크기 배열 범위 생성",
+    "공유 수식 재작성",
+    "편집기 내부 자동 계산 중지"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation",
+      "clause": "Excel Recalculation",
+      "qnames": [
+        "calcPr",
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml",
+        "xl/worksheets/sheet2.xml"
+      ]
+    }
+  ],
+  "input": {
+    "target": "E1:E3"
+  },
+  "require": [
+    "수식 입력이 가능한 워크시트"
+  ],
+  "behavior": [
+    "고정 크기 SEQUENCE의 모든 결과와 종속 셀의 캐시를 갱신한다.",
+    "원본 수식과 계산 결과를 저장하고 다시 열어 확인한다."
+  ],
+  "ensure": [
+    "E1:E3 결과 1,2,3 → 5,6,7 및 합 6 → 18",
+    "실패 시 원본 유지"
+  ],
+  "failures": {
+    "invalid": "지원하지 않는 배열, 계산 한도 초과 또는 복구 실패 시 반영을 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재열기 및 Excel 재계산 결과 대조"
+  },
+  "tests": [
+    "XLSX-911~920"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxCalculation.js",
+      "src/adapters/office/xlsxCalculationJob.js",
+      "src/adapters/office/xlsxCalculation.worker.js",
+      "src/components/XlsxCalculationDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/formula-performance.test.mjs",
+      "verification/xlsx/formula-performance.spec.mjs",
+      "verification/office-oracle/xlsx-formula-performance-cases.mjs",
+      "verification/office-oracle/write-xlsx-formula-performance.mjs",
+      "verification/office-oracle/capture-xlsx-formula-performance.ps1",
+      "verification/office-oracle/compare-xlsx-formula-performance.mjs"
+    ]
+  }
+}

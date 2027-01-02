@@ -1,0 +1,326 @@
+{
+  "1900": {
+    "version": "16.0",
+    "build": 20729,
+    "date1904": false,
+    "cases": [
+      {
+        "address": "A1",
+        "value": -1,
+        "display": "#######"
+      },
+      {
+        "address": "A2",
+        "value": 0,
+        "display": "1900-01-00 00:00:00"
+      },
+      {
+        "address": "A3",
+        "value": 1,
+        "display": "1900-01-01 00:00:00"
+      },
+      {
+        "address": "A4",
+        "value": 58,
+        "display": "1900-02-27 00:00:00"
+      },
+      {
+        "address": "A5",
+        "value": 59,
+        "display": "1900-02-28 00:00:00"
+      },
+      {
+        "address": "A6",
+        "value": 60,
+        "display": "1900-02-29 00:00:00"
+      },
+      {
+        "address": "A7",
+        "value": 60.5,
+        "display": "1900-02-29 12:00:00"
+      },
+      {
+        "address": "A8",
+        "value": 61,
+        "display": "1900-03-01 00:00:00"
+      },
+      {
+        "address": "A9",
+        "value": 1462,
+        "display": "1904-01-01 00:00:00"
+      },
+      {
+        "address": "A10",
+        "value": 45000.5,
+        "display": "2023-03-15 12:00:00"
+      },
+      {
+        "address": "A11",
+        "value": 45000.75,
+        "display": "2023-03-15 18:00:00"
+      },
+      {
+        "address": "A12",
+        "value": 2958465,
+        "display": "9999-12-31 00:00:00"
+      },
+      {
+        "address": "A13",
+        "value": 2958465.999988426,
+        "display": "9999-12-31 23:59:59"
+      },
+      {
+        "address": "A14",
+        "value": -0.25,
+        "display": "#######"
+      },
+      {
+        "address": "A15",
+        "value": 0,
+        "display": "0:00:00"
+      },
+      {
+        "address": "A16",
+        "value": 0.25,
+        "display": "6:00:00"
+      },
+      {
+        "address": "A17",
+        "value": 1,
+        "display": "24:00:00"
+      },
+      {
+        "address": "A18",
+        "value": 1.5,
+        "display": "36:00:00"
+      },
+      {
+        "address": "A19",
+        "value": 3.125,
+        "display": "75:00:00"
+      },
+      {
+        "address": "A20",
+        "value": 1462,
+        "display": "1904-01-01 00:00:00"
+      },
+      {
+        "address": "A21",
+        "value": 36585,
+        "display": "2000-02-29 00:00:00"
+      },
+      {
+        "address": "A22",
+        "value": 45659.52425925926,
+        "display": "2025-01-02 12:34:56"
+      },
+      {
+        "address": "A23",
+        "value": 45361.104166666664,
+        "display": "2024-03-10 02:30:00"
+      },
+      {
+        "address": "A24",
+        "value": 45599.0625,
+        "display": "2024-11-03 01:30:00"
+      },
+      {
+        "address": "A25",
+        "value": 2958465.999988426,
+        "display": "9999-12-31 23:59:59"
+      },
+      {
+        "address": "A26",
+        "value": 60,
+        "display": "1900-02-29 00:00:00"
+      },
+      {
+        "address": "A27",
+        "value": 1.0625,
+        "display": "25:30:00"
+      },
+      {
+        "address": "A28",
+        "value": -0.25,
+        "display": "#######"
+      },
+      {
+        "address": "A29",
+        "value": 2.043090277777778,
+        "display": "49:02:03"
+      },
+      {
+        "address": "A30",
+        "value": -1.2604166666666667,
+        "display": "#######"
+      },
+      {
+        "address": "B3",
+        "value": 46462.5,
+        "display": "2027-03-16 12:00"
+      }
+    ]
+  },
+  "1904": {
+    "version": "16.0",
+    "build": 20729,
+    "date1904": true,
+    "cases": [
+      {
+        "address": "A1",
+        "value": -1,
+        "display": "-1904-01-02 00:00:00"
+      },
+      {
+        "address": "A2",
+        "value": 0,
+        "display": "1904-01-01 00:00:00"
+      },
+      {
+        "address": "A3",
+        "value": 1,
+        "display": "1904-01-02 00:00:00"
+      },
+      {
+        "address": "A4",
+        "value": 58,
+        "display": "1904-02-28 00:00:00"
+      },
+      {
+        "address": "A5",
+        "value": 59,
+        "display": "1904-02-29 00:00:00"
+      },
+      {
+        "address": "A6",
+        "value": 60,
+        "display": "1904-03-01 00:00:00"
+      },
+      {
+        "address": "A7",
+        "value": 60.5,
+        "display": "1904-03-01 12:00:00"
+      },
+      {
+        "address": "A8",
+        "value": 61,
+        "display": "1904-03-02 00:00:00"
+      },
+      {
+        "address": "A9",
+        "value": 1462,
+        "display": "1908-01-02 00:00:00"
+      },
+      {
+        "address": "A10",
+        "value": 45000.5,
+        "display": "2027-03-16 12:00:00"
+      },
+      {
+        "address": "A11",
+        "value": 45000.75,
+        "display": "2027-03-16 18:00:00"
+      },
+      {
+        "address": "A12",
+        "value": 2957003,
+        "display": "9999-12-31 00:00:00"
+      },
+      {
+        "address": "A13",
+        "value": 2957003.999988426,
+        "display": "9999-12-31 23:59:59"
+      },
+      {
+        "address": "A14",
+        "value": -0.25,
+        "display": "-6:00:00"
+      },
+      {
+        "address": "A15",
+        "value": 0,
+        "display": "0:00:00"
+      },
+      {
+        "address": "A16",
+        "value": 0.25,
+        "display": "6:00:00"
+      },
+      {
+        "address": "A17",
+        "value": 1,
+        "display": "24:00:00"
+      },
+      {
+        "address": "A18",
+        "value": 1.5,
+        "display": "36:00:00"
+      },
+      {
+        "address": "A19",
+        "value": 3.125,
+        "display": "75:00:00"
+      },
+      {
+        "address": "A20",
+        "value": 0,
+        "display": "1904-01-01 00:00:00"
+      },
+      {
+        "address": "A21",
+        "value": 35123,
+        "display": "2000-02-29 00:00:00"
+      },
+      {
+        "address": "A22",
+        "value": 44197.52425925926,
+        "display": "2025-01-02 12:34:56"
+      },
+      {
+        "address": "A23",
+        "value": 43899.104166666664,
+        "display": "2024-03-10 02:30:00"
+      },
+      {
+        "address": "A24",
+        "value": 44137.0625,
+        "display": "2024-11-03 01:30:00"
+      },
+      {
+        "address": "A25",
+        "value": 2957003.999988426,
+        "display": "9999-12-31 23:59:59"
+      },
+      {
+        "address": "A26",
+        "value": 59,
+        "display": "1904-02-29 00:00:00"
+      },
+      {
+        "address": "A27",
+        "value": 1.0625,
+        "display": "25:30:00"
+      },
+      {
+        "address": "A28",
+        "value": -0.25,
+        "display": "-6:00:00"
+      },
+      {
+        "address": "A29",
+        "value": 2.043090277777778,
+        "display": "49:02:03"
+      },
+      {
+        "address": "A30",
+        "value": -1.2604166666666667,
+        "display": "-30:15:00"
+      },
+      {
+        "address": "B3",
+        "value": 43538.5,
+        "display": "2023-03-15 12:00"
+      }
+    ]
+  }
+}

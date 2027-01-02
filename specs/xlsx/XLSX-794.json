@@ -1,0 +1,80 @@
+{
+  "id": "XLSX-794",
+  "title": "XLOOKUP 역방향 검색",
+  "scope": "수식줄 직접 입력과 XLOOKUP 역방향 검색의 계산 및 원식 저장",
+  "out_of_scope": [
+    "외부 통합 문서 참조",
+    "모든 중첩식과 Excel 버전 호환성 인증"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
+      "clause": "XLOOKUP function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "formula": "=XLOOKUP(\"alpha\",A1:A5,B1:B5,\"없음\",0,-1)"
+  },
+  "require": [
+    "편집 가능한 XLSX 문서와 셀"
+  ],
+  "behavior": [
+    "역방향 검색 모드 -1에서 중복 키의 마지막 값과 찾지 못했을 때의 값을 구별한다.",
+    "원식을 저장하고 재열기 후 한국어 Excel의 결과와 대조한다."
+  ],
+  "ensure": [
+    "원본 참조 셀 및 기존 표시 형식 유지",
+    "신규 리본 명령 없이 직접 입력"
+  ],
+  "failures": {
+    "invalid": "호환 처리 범위를 벗어나는 식은 원식 그대로 엔진에 전달한다.",
+    "calculation": "기준 Excel의 숫자, 문자열, 논리값과 오류 코드를 구별한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 편집 및 재열기와 Excel 수식 입력줄 및 결과 대조"
+  },
+  "tests": [
+    "XLSX-791~800"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxFormulaOptions.js",
+      "src/adapters/office/xlsxFormulaCaches.js",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/formula-options.test.mjs",
+      "verification/xlsx/formula-options.spec.mjs",
+      "verification/office-oracle/xlsx-option-cases.mjs",
+      "verification/office-oracle/write-xlsx-options.mjs",
+      "verification/office-oracle/capture-xlsx-options.ps1",
+      "verification/office-oracle/compare-xlsx-options.mjs",
+      "verification/office-oracle/xlsx-options-baseline.json"
+    ]
+  }
+}

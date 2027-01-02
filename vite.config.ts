@@ -61,6 +61,7 @@ function isExternal(id: string): boolean {
 }
 
 export default defineConfig({
+  worker: { format: "es" },
   // Only the web library delegates durable storage to the host.
   define: { __HANABOK_HOST_PACKAGE__: "true" },
   plugins: [externalizeOfficeFonts(), react(), tailwindcss()],

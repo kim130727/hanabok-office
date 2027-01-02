@@ -1,0 +1,84 @@
+{
+  "id": "XLSX-853",
+  "title": "그룹 시트 편집 해제",
+  "scope": "워크북 시트 편집 및 그룹 시트 편집 해제",
+  "out_of_scope": [
+    "외부 통합 문서 이동",
+    "관계 파트가 있는 시트 복제",
+    "다중 창 선택 동기화"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/group-worksheets",
+      "clause": "Group worksheets",
+      "qnames": [
+        "workbookView",
+        "sheet",
+        "sheetViews",
+        "sheetView"
+      ],
+      "parts": [
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "sheet": "North",
+    "range": "B2",
+    "value": "14"
+  },
+  "require": [
+    "일반 워크시트가 포함된 통합 문서"
+  ],
+  "behavior": [
+    "그룹 해제 또는 일반 탭 선택 후 개별 편집한다.",
+    "저장과 재열기 후 활성 시트, 가시성, 참조 수식과 서식을 확인한다."
+  ],
+  "ensure": [
+    "비대상 시트 데이터와 숨김 상태 보존",
+    "가시 시트 하나 이상 유지"
+  ],
+  "failures": {
+    "invalid": "허용하지 않는 이름, 그룹 범위, 삭제와 복제는 적용 전에 중단한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 및 한국어 Excel의 시트 순서, 활성 상태, 숨김, 값과 수식 대조"
+  },
+  "tests": [
+    "XLSX-851~860"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxSheetTabs.js",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxSheetTabs.tsx",
+      "src/styles/ribbon.css"
+    ],
+    "testFiles": [
+      "tests/xlsx/sheet-tabs.test.mjs",
+      "verification/xlsx/sheet-tabs.spec.mjs",
+      "verification/office-oracle/xlsx-sheet-tab-cases.mjs",
+      "verification/office-oracle/write-xlsx-sheet-tabs.mjs",
+      "verification/office-oracle/capture-xlsx-sheet-tabs.ps1",
+      "verification/office-oracle/compare-xlsx-sheet-tabs.mjs"
+    ]
+  }
+}

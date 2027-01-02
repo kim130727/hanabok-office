@@ -1,0 +1,81 @@
+{
+  "id": "XLSX-786",
+  "title": "PIVOTBY",
+  "scope": "PIVOTBY 입력과 저장 결과 비교",
+  "out_of_scope": [
+    "외부 연결 실행 및 갱신",
+    "동적 결과 크기 변경과 모든 선택 인수",
+    "전체 Excel 버전 호환성 인증"
+  ],
+  "priority": "P2",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://support.microsoft.com/en-us/excel/functions/pivotby-function",
+      "clause": "PIVOTBY function",
+      "qnames": [
+        "c",
+        "f",
+        "v"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "args": "행 키, 열 키, 값, 집계 함수, 0, 0, , 0"
+  },
+  "require": [
+    "유효한 XLSX OOXML 패키지"
+  ],
+  "behavior": [
+    "행과 열의 조합별로 값을 집계합니다.",
+    "행과 열 키의 조합을 집계하며 값이 없는 조합은 빈 문자열로 표시한다.",
+    "셀별 INDEX와 대체 수식을 사용하며 결과 범위는 입력 시 고정한다."
+  ],
+  "ensure": [
+    "입력 범위와 기존 내용 보호",
+    "저장 후 재열기 결과 확인"
+  ],
+  "failures": {
+    "invalid": "잘못된 인수와 직접 순환 참조는 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 저장 및 재열기와 기준 Excel 결과 비교"
+  },
+  "tests": [
+    "XLSX-781~790"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729 (대체 수식)",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxIntegerFunctions.ts",
+      "src/adapters/office/xlsxFormulaCaches.js",
+      "src/adapters/office/xlsxExternalFunctions.js",
+      "src/components/XlsxFunctionGallery.tsx",
+      "src/components/SpreadsheetPanel.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/version-functions.test.mjs",
+      "verification/xlsx/integer-functions.spec.mjs",
+      "verification/office-oracle/xlsx-version-cases.mjs",
+      "verification/office-oracle/write-xlsx-version.mjs",
+      "verification/office-oracle/capture-xlsx-version.ps1"
+    ]
+  }
+}

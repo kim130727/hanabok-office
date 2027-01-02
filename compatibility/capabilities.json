@@ -24,19 +24,19 @@
       "P2": 750
     },
     "byCapability": {
-      "native": 740,
-      "adapter": 1180,
+      "native": 760,
+      "adapter": 1445,
       "extend-engine": 20,
       "unsupported": 30,
-      "unknown": 1000,
-      "preserve-only": 30
+      "preserve-only": 45,
+      "unknown": 700
     },
     "byStatus": {
-      "roundtrip-tested": 1270,
-      "preserve-only": 50,
+      "roundtrip-tested": 1555,
+      "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 1000,
+      "proposed": 700,
       "specified": 10
     }
   },
@@ -7038,19 +7038,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "레거시 분포 함수 10종의 오른쪽 꼬리 확률, 누적 인수, 표본과 모수 경계 및 오류를 한국어 Excel의 현대 함수와 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7081,19 +7085,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "native",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "레거시 정규·포아송·t·와이블 분포, z검정과 CEILING 음수 배수의 결과와 오류를 한국어 Excel과 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7124,19 +7132,25 @@
       ],
       "ooxmlHints": "f; X3 및 외부 데이터 보안 계약",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "preserve-only",
+      "status": "preserve-only",
       "axes": {
-        "read": false,
+        "read": true,
         "edit": false,
-        "write": false,
+        "write": true,
         "render": false,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxExternalFunctions.js",
+          "src/adapters/office/officeSaveGuard.js",
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "외부 연결 제공자와 XPath 평가를 지원하지 않는다. 삽입과 실행을 거부하고 기존 수식 원문 및 셀 캐시 변경 시 저장을 차단한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7167,19 +7181,82 @@
       ],
       "ooxmlHints": "f; X3 및 버전별 기능 확인",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxIntegerFunctions.ts",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/adapters/office/xlsxExternalFunctions.js",
+          "src/components/XlsxFunctionGallery.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "ENCODEURL, GROUPBY, PIVOTBY, TRIMRANGE와 ISERROR를 검증했다. STOCKHISTORY, IMAGE, TRANSLATE, GETPIVOTDATA와 FIELDVALUE는 실행을 거부하고 수식과 저장값만 보존한다."
+      },
+      "featureOverrides": {
+        "XLSX-782": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-783": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-784": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-788": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        },
+        "XLSX-789": {
+          "capability": "preserve-only",
+          "status": "preserve-only",
+          "axes": {
+            "read": true,
+            "edit": false,
+            "write": true,
+            "render": false,
+            "verified": false
+          }
+        }
       },
       "featureCount": 10,
       "featureIds": [
@@ -7210,19 +7287,23 @@
       ],
       "ooxmlHints": "f; X3 함수 개별 정의",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaOptions.js",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "수식줄 직접 입력과 기존 함수 옵션. 동적 배열을 저장·재열기하고 역방향 조회, 와일드카드, INDEX 참조형은 편집 중 호환 수식으로 계산한 뒤 원식을 복원한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7251,19 +7332,24 @@
       ],
       "ooxmlHints": "c,v,sharedStrings",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCellInput.js",
+          "src/components/XlsxInputSettings.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "셀과 수식줄에 직접 입력한 선행 0 및 긴 정수를 텍스트로 보호한다. 파일 환경의 구분자, 정밀도 경고, 지수 표기, 논리값, 빈 문자열과 작은따옴표를 저장 및 재열기로 검증한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7292,19 +7378,24 @@
       ],
       "ooxmlHints": "workbookPr,date1904",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxDates.js",
+          "src/components/useXlsxDates.ts",
+          "src/components/XlsxInputSettings.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "파일 환경의 1900·1904 기준 연도 선택, 날짜 복사, 누적 시간과 ISO 입력. 1904 음수는 그리드의 # 대신 선택 시 별도의 표시값으로 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7333,19 +7424,24 @@
       ],
       "ooxmlHints": "sheetData,c,f",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxRangeEdit.js",
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/components/XlsxRangeEditor.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "셀에서 Ctrl+Enter으로 범위 편집. Alt+Enter 줄바꿈, Ctrl+Enter 동일값 입력, 행·열 내용 및 셀 서식·메모·링크 지우기. 불연속 범위는 거부한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7374,19 +7470,26 @@
       ],
       "ooxmlHints": "row,col,dimension",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/adapters/office/xlsxDimensions.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxSizeDialog.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 셀 그룹에서 숨김 해제, 범위 크기, 시트 기본 크기, 마지막 행과 열 이동을 지원한다. 머리글 경계를 끌면 안내선 위치에 맞춰 크기를 변경한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7415,19 +7518,26 @@
       ],
       "ooxmlHints": "row,col,sheetData,f",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxShiftCells.js",
+          "src/adapters/office/xlsxShiftPlan.js",
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/adapters/office/xlsxDimensions.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxShiftDialog.tsx"
+        ],
+        "notes": "셀 삽입과 삭제, 행열 복제·이동, 보이는 항목 복사를 지원한다. A1 참조를 갱신하고 WASM으로 재계산한다. 분리되는 수식 범위와 특수 구조는 거부한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7456,19 +7566,24 @@
       ],
       "ooxmlHints": "workbook,sheetViews,sheetPr",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxSheetTabs.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxSheetTabs.tsx",
+          "src/styles/ribbon.css"
+        ],
+        "notes": "시트 탭 다중 선택, 명시적 그룹 입력과 해제, 가시 시트 메뉴, 이름 검사와 마지막 가시 시트 보호. 매우 숨김은 탭에서 제외하고 보존한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7497,19 +7612,25 @@
       ],
       "ooxmlHints": "workbook,definedNames,externalLinks",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxDefinedNames.js",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxNamePane.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/XlsxRibbon.tsx"
+        ],
+        "notes": "수식 탭의 이름 관리자에서 범위별 이름을 등록·수정·삭제하고 로컬 우선순위를 확인한다. 숨김·외부 이름은 읽기 전용이며 설명과 연결 정보를 보존한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7538,19 +7659,24 @@
       ],
       "ooxmlHints": "f; 수식 파서",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaSyntax.js",
+          "src/adapters/office/xlsxFormulaOptions.js",
+          "src/adapters/office/xlsxRangeEdit.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "수식줄에서 부호·지수·백분율·범위 연산·인용·배열 상수를 검사하고 오류 위치를 안내한다. 현재 시트 A1 교집합을 편집 중 변환하며 저장 시 원문으로 복원한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7579,19 +7705,25 @@
       ],
       "ooxmlHints": "f; 수식 참조",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxShiftPlan.js",
+          "src/adapters/office/xlsxShiftCells.js",
+          "src/adapters/office/xlsxSheetTabs.js",
+          "src/adapters/office/xlsxFormulaSyntax.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "행·열 복제와 시트 이름 변경·삭제, 범위 삽입·삭제 시 상대·절대·혼합 참조와 교집합 원문을 이동한다. 시트 끝을 넘은 참조는 #REF!로 바꾸고 실제 저장 셀이 밀려나면 변경을 거부한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7620,19 +7752,24 @@
       ],
       "ooxmlHints": "f,calcPr; 계산 엔진",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaOptions.js",
+          "src/adapters/office/xlsxFormulaSyntax.js",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "빈 셀·문자열·숫자·논리 연산과 배열 크기 오류 및 조건부 오류 전파를 검증한다. 단순 거듭제곱과 천 단위 숫자 문자열의 계산을 보정하고 저장 시 원문을 복원한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7661,19 +7798,27 @@
       ],
       "ooxmlHints": "f,calcPr; 계산 엔진",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCalculation.js",
+          "src/adapters/office/xlsxDefinedNames.js",
+          "src/components/XlsxCalculationDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx",
+          "src/components/useOfficeFile.ts"
+        ],
+        "notes": "수식 탭 계산 옵션에서 자동·데이터 표 제외 자동, 현재 시트 계산과 캐시 재생성, 직접 순환 산술식의 반복 계산을 지원한다. 이름·시트 간 참조와 긴 의존성 및 분기를 검증한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7702,19 +7847,25 @@
       ],
       "ooxmlHints": "f,calcPr; 수식 성능 계약",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCalculation.js",
+          "src/adapters/office/xlsxCalculationJob.js",
+          "src/adapters/office/xlsxCalculation.worker.js",
+          "src/components/XlsxCalculationDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "5만 셀 범위와 32개 시트 의존성, 수식 이동, 휘발성 함수와 고정 SEQUENCE 배열을 검증한다. 계산 옵션에서 진행 단계와 중지 기능을 제공하고 Worker 장애 시 한 번 재시도한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7743,19 +7894,25 @@
       ],
       "ooxmlHints": "f,formula metadata",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxSpill.js",
+          "src/adapters/office/xlsxSpillReferences.js",
+          "src/adapters/office/xlsxFormulaCaches.js",
+          "src/adapters/office/xlsxCalculation.worker.js",
+          "src/components/SpreadsheetPanel.tsx"
+        ],
+        "notes": "SEQUENCE 앵커 생성·편집·삭제와 충돌 검사를 지원한다. 스필 자식과 레거시 배열은 직접 편집을 거부하며 같은 시트의 SUM(주소#)과 단순 @ 범위를 변환한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7784,19 +7941,24 @@
       ],
       "ooxmlHints": "f; 수식 편집 UI",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormulaEditor.js",
+          "src/components/XlsxFormulaEditor.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/adapters/office/xlsxIntegerFunctions.ts"
+        ],
+        "notes": "수식줄 확장 편집에서 여러 줄 입력, 괄호 짝, 함수 도움말과 인수 이동, F4, 타 시트 주소 삽입, 수식·표시값 복사, 오류 참조 이동과 인수 구분자 전환을 지원한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7825,19 +7987,25 @@
       ],
       "ooxmlHints": "styles.xml,font,fill",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxCellStyleDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈의 셀 스타일에서 테마 글꼴과 색, 자동 색, 첨자, 회계 밑줄, 색조 및 중복 셀 서식 병합을 지원한다. 기존 윤곽과 그림자는 유지하며 세부 속성을 Excel에서 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7866,19 +8034,26 @@
       ],
       "ooxmlHints": "styles.xml,border,alignment",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxBorders.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxBorderDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 테두리 상세에서 각 셀의 네 면과 양쪽 대각선에 선 종류와 RGB·테마 색을 지정한다. 회전과 세로 쓰기 및 세로 위치를 편집하고 저장 후 Excel에서 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7907,19 +8082,28 @@
       ],
       "ooxmlHints": "alignment,mergeCells",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxMerge.js",
+          "src/adapters/office/xlsxShiftCells.js",
+          "src/adapters/office/xlsxBorders.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxAlignmentDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 맞춤과 병합에서 선택 영역 가운데·양쪽·분산·축소 맞춤과 읽기 방향을 지정한다. 병합의 값 손실을 차단하고 전체 선택, 빈 영역 복사, 빈 행·열 삽입 뒤 병합과 수식 참조를 Excel에서 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7948,19 +8132,26 @@
       ],
       "ooxmlHints": "numFmt,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxNumberFormat.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxNumberFormatDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈 숫자 형식 세부에서 음수 괄호·색, 0 숨김, 접두사, 소수·유효 숫자, 고정 분모, 조건, 로캘 날짜와 경과 시간을 지정한다. 사용자 지정 형식 ID를 재사용하고 Excel에서 원래 값과 표시 문자열을 대조한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -7989,19 +8180,24 @@
       ],
       "ooxmlHints": "numFmt,cellXfs",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxFormatString.js",
+          "src/adapters/office/xlsxNumberFormat.js",
+          "src/components/XlsxNumberFormatDialog.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "숫자 형식 세부에서 네 구역 서식 문자열을 직접 편집한다. 인용과 이스케이프, 채우기와 공백, 숫자 자리와 배율을 검사하고 중복 퍼센트 배율 등 Excel에서 열리지 않는 코드를 차단한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -8030,19 +8226,28 @@
       ],
       "ooxmlHints": "sheetData,f; 붙여넣기 동작",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxPasteSpecial.js",
+          "src/adapters/office/xlsxPasteParts.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/adapters/office/xlsxRangeParts.js",
+          "src/components/XlsxPasteSpecialDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "현재 시트의 원본 범위를 고정해 사칙연산과 값·수식 및 숫자 형식, 열 너비, 테두리 제외, 메모, 유효성 검사를 선택 적용한다. WASM으로 상대 참조를 옮기고 종속 수식을 재계산한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -8071,19 +8276,27 @@
       ],
       "ooxmlHints": "sheetData,f; 채우기 동작",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxAutoFill.js",
+          "src/adapters/office/xlsxCellTransfer.js",
+          "src/adapters/office/xlsxDates.js",
+          "src/components/XlsxAutoFillDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/HomeRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "홈의 채우기 메뉴에서 값·서식·서식 제외, 사용자 목록과 요일·월·분기, 증가율·근무일 및 중간값 보간을 같은 행이나 열로 확장한다. WASM으로 수식 참조를 이동하고 계산 결과를 갱신한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -8112,19 +8325,29 @@
       ],
       "ooxmlHints": "autoFilter,sortState",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxSortDetails.js",
+          "src/adapters/office/xlsxSortKeys.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/adapters/office/xlsxTransform.ts",
+          "src/adapters/office/ribbonLayouts.ts",
+          "src/components/XlsxSortDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "데이터 탭에서 선택 범위의 셀 색상·글자색·아이콘·사용자 지정 목록 또는 값으로 정렬한다. 가로 방향, 대소문자와 숫자 문자열, 빈 셀과 오류값 순서를 지정한다. 숨긴 항목은 고정하고 병합 영역은 거부한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -8153,19 +8376,28 @@
       ],
       "ooxmlHints": "autoFilter,filterColumn",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxAdvancedFilter.js",
+          "src/adapters/office/xlsxFilterCriteria.js",
+          "src/adapters/office/xlsxSortKeys.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxFilterDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "데이터 탭에서 빈 셀과 비어 있지 않은 셀, 두 조건 AND·OR, 상하위 개수와 상위 비율, 평균 초과, 셀 색·아이콘으로 필터링한다. 자동 필터와 행 숨김 상태를 함께 기록하고 수동으로 숨긴 행은 해제 시 유지한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -8194,19 +8426,28 @@
       ],
       "ooxmlHints": "autoFilter,filterColumn",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxAdvancedFilter.js",
+          "src/adapters/office/xlsxFilterCriteria.js",
+          "src/adapters/office/xlsxDateFilter.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxFilterDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "오늘·어제·이번 주·지난 달·이번 분기·올해 및 연월일 그룹을 필터링한다. 열별 조건을 조합하고 재적용하거나 한 열만 해제한다. 표시된 셀 값만 탭으로 구분해 복사한다."
       },
       "featureCount": 10,
       "featureIds": [
@@ -8235,19 +8476,28 @@
       ],
       "ooxmlHints": "table,tableColumn,totalsRowFunction",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxStructuredTable.js",
+          "src/adapters/office/xlsxTableIndex.js",
+          "src/adapters/office/xlsxTableReferences.js",
+          "src/adapters/office/ribbonLayouts.ts",
+          "src/components/XlsxTablePane.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "표 안에서 행과 열을 확장하고 중복 머리글을 방지한다. 열 이름 변경·삭제 시 구조화 참조를 갱신하며 숫자 개수·평균·최솟값·최댓값·사용자 총계를 기록하고 표 필터를 독립적으로 제거한다."
       },
       "featureCount": 10,
       "featureIds": [

@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  worker: { format: "es" },
   root: resolve(__dirname, "demo"),
   publicDir: resolve(__dirname, "demo/public"),
   plugins: [react(), tailwindcss()],
