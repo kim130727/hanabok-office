@@ -25,18 +25,18 @@
     },
     "byCapability": {
       "native": 760,
-      "adapter": 1425,
+      "adapter": 1435,
       "extend-engine": 20,
       "unsupported": 30,
       "preserve-only": 45,
-      "unknown": 720
+      "unknown": 710
     },
     "byStatus": {
-      "roundtrip-tested": 1535,
+      "roundtrip-tested": 1545,
       "preserve-only": 65,
       "unit-tested": 640,
       "unsupported": 30,
-      "proposed": 720,
+      "proposed": 710,
       "specified": 10
     }
   },
@@ -8426,19 +8426,28 @@
       ],
       "ooxmlHints": "autoFilter,filterColumn",
       "engine": "@betteroffice/xlsx-react@0.6.1 + exceljs@4.x",
-      "capability": "unknown",
-      "status": "proposed",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
       "axes": {
-        "read": false,
-        "edit": false,
-        "write": false,
-        "render": false,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "render": true,
         "verified": false
       },
       "evidence": {
         "sdkCommands": [],
-        "hanabokFiles": [],
-        "notes": "상세 엔진 조사 및 계약 작성 대기"
+        "hanabokFiles": [
+          "src/adapters/office/xlsxAdvancedFilter.js",
+          "src/adapters/office/xlsxFilterCriteria.js",
+          "src/adapters/office/xlsxDateFilter.js",
+          "src/adapters/office/xlsxCellStyle.js",
+          "src/components/XlsxFilterDialog.tsx",
+          "src/components/SpreadsheetPanel.tsx",
+          "src/components/XlsxRibbon.tsx",
+          "src/components/OfficeRibbon.tsx"
+        ],
+        "notes": "오늘·어제·이번 주·지난 달·이번 분기·올해 및 연월일 그룹을 필터링한다. 열별 조건을 조합하고 재적용하거나 한 열만 해제한다. 표시된 셀 값만 탭으로 구분해 복사한다."
       },
       "featureCount": 10,
       "featureIds": [

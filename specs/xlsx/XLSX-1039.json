@@ -1,0 +1,82 @@
+{
+  "id": "XLSX-1039",
+  "title": "다른 열 필터 독립",
+  "scope": "날짜 및 재적용 필터 · 다른 열 필터 독립",
+  "out_of_scope": [
+    "표·피벗·병합 영역",
+    "외부 필터 조건 편집"
+  ],
+  "priority": "P1",
+  "status": "roundtrip-tested",
+  "capability": "adapter",
+  "axes": {
+    "read": true,
+    "edit": true,
+    "write": true,
+    "render": true,
+    "verified": false
+  },
+  "reference": [
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.filtercolumn?view=openxml-3.0.1",
+      "clause": "FilterColumn",
+      "qnames": [
+        "autoFilter",
+        "filterColumn",
+        "row"
+      ],
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ]
+    }
+  ],
+  "input": {
+    "commandId": "xlsx.1039",
+    "target": "clearColumn"
+  },
+  "require": [
+    "현재 시트의 머리글과 데이터 행이 있는 연속 범위로 4,096셀 이내"
+  ],
+  "behavior": [
+    "조건을 열마다 저장하고 한 열만 해제한다."
+  ],
+  "ensure": [
+    "두 열의 교집합을 표시한 뒤 한 열을 해제해도 수동 숨김과 남은 조건을 보존한다."
+  ],
+  "failures": {
+    "invalid": "범위나 조건이 잘못되거나 기존 필터를 보호해야 할 때는 변경 전에 거부한다."
+  },
+  "io": {
+    "formats": [
+      ".xlsx"
+    ],
+    "import": true,
+    "export": true,
+    "roundtrip": "WASM 재저장 전후 Excel로 열 때와 재적용할 때 표시 행을 비교한다."
+  },
+  "tests": [
+    "XLSX-1031~1040"
+  ],
+  "evidence": {
+    "engineVersion": "@betteroffice/xlsx-react@0.6.1 + @betteroffice/xlsx@0.6.1",
+    "referenceOfficeBuild": "Excel 16.0.20729",
+    "hanabokFiles": [
+      "src/adapters/office/xlsxAdvancedFilter.js",
+      "src/adapters/office/xlsxFilterCriteria.js",
+      "src/adapters/office/xlsxDateFilter.js",
+      "src/adapters/office/xlsxCellStyle.js",
+      "src/components/XlsxFilterDialog.tsx",
+      "src/components/SpreadsheetPanel.tsx",
+      "src/components/XlsxRibbon.tsx",
+      "src/components/OfficeRibbon.tsx"
+    ],
+    "testFiles": [
+      "tests/xlsx/date-filter.test.mjs",
+      "verification/xlsx/date-filter.spec.mjs",
+      "verification/office-oracle/xlsx-date-filter-cases.mjs",
+      "verification/office-oracle/write-xlsx-date-filter.mjs",
+      "verification/office-oracle/capture-xlsx-date-filter.ps1",
+      "verification/office-oracle/compare-xlsx-date-filter.mjs"
+    ]
+  }
+}

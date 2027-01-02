@@ -4,12 +4,12 @@
   "auditedAt": "2026-12-28",
   "totalGroups": 300,
   "totalFeatures": 3000,
-  "contractCount": 1408,
-  "implementationRate": 72.5,
+  "contractCount": 1418,
+  "implementationRate": 72.8,
   "verificationRate": 0,
   "counts": {
-    "implemented": 2175,
-    "roundtripTested": 1535,
+    "implemented": 2185,
+    "roundtripTested": 1545,
     "unitTested": 640,
     "compatibilityVerified": 0,
     "untested": 3000,
@@ -29,18 +29,18 @@
   },
   "byCapability": {
     "native": 760,
-    "adapter": 1425,
+    "adapter": 1435,
     "extend-engine": 20,
     "unsupported": 30,
     "preserve-only": 45,
-    "unknown": 720
+    "unknown": 710
   },
   "byStatus": {
-    "roundtrip-tested": 1535,
+    "roundtrip-tested": 1545,
     "preserve-only": 65,
     "unit-tested": 640,
     "unsupported": 30,
-    "proposed": 720,
+    "proposed": 710,
     "specified": 10
   },
   "contracts": [
@@ -6207,6 +6207,86 @@
     {
       "id": "XLSX-1030",
       "title": "아이콘 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1031",
+      "title": "오늘 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1032",
+      "title": "어제 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1033",
+      "title": "이번 주 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1034",
+      "title": "지난 달 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1035",
+      "title": "이번 분기 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1036",
+      "title": "올해 필터",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1037",
+      "title": "날짜 그룹 트리",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1038",
+      "title": "필터 재적용",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1039",
+      "title": "다른 열 필터 독립",
+      "priority": "P1",
+      "capability": "adapter",
+      "status": "roundtrip-tested",
+      "verified": false
+    },
+    {
+      "id": "XLSX-1040",
+      "title": "필터된 영역 복사",
       "priority": "P1",
       "capability": "adapter",
       "status": "roundtrip-tested",

@@ -374,11 +374,14 @@ export default function SpreadsheetPanel({
       const sheet=read.sheets.find(s=>s.sheetId===selected?.sheetId);
       if (!sheet?.editable || !selected?.cells || selected.chartId) throw Error("필터를 적용할 셀을 선택하세요.");
       const selectionRange=rectangle(selectionText(selected.cells));
-      const current=fileBytes && (selectionRange.count===1 || mode==="clear")?existingFilterRange(fileBytes,sheet.name):null;
+      const bytes=await api.save();
+      if (api!==editorApiRef.current || read.version!==await api.version()) throw Error("셀을 다시 선택하세요.");
+      const current=selectionRange.count===1 || ["clear","clearColumn","reapply"].includes(mode)
+        ?existingFilterRange(bytes,sheet.name):null;
       const area=current?rectangle(current):selectionRange;
       const col=selectionRange.left;
       const key=columnName((col>=area.left && col<=area.right?col:area.left)+1);
-      setFilterDraft({api,version:read.version,name:sheet.name,range:area.a1,key,mode});
+      setFilterDraft({api,bytes,version:read.version,name:sheet.name,range:area.a1,key,mode});
     } catch(e) {setMessage(e instanceof Error?e.message:"필터 범위를 확인하세요.");}
   }
   async function openSort(by:SortBy) {
@@ -684,6 +687,13 @@ export default function SpreadsheetPanel({
     >
       {filterDraft && canEdit && filterDraft.api===editorApiRef.current &&
         <XlsxFilterDialog draft={filterDraft} busy={saving||transforming} close={()=>setFilterDraft(null)}
+          copy={async text=>{
+            if (filterDraft.version!==await filterDraft.api.version() || filterDraft.api!==editorApiRef.current)
+              throw Error("문서가 변경되었습니다. 범위를 다시 선택하세요.");
+            if (!navigator.clipboard) throw Error("클립보드를 사용할 수 없습니다.");
+            await navigator.clipboard.writeText(text);
+            setMessage("표시된 셀을 복사했습니다.");
+          }}
           apply={request=>replaceSheet(filterDraft,bytes=>applyFilter(bytes,filterDraft.name,request))}/>}
       {sortDraft && canEdit && sortDraft.api===editorApiRef.current &&
         <XlsxSortDialog draft={sortDraft} busy={saving||transforming} close={()=>setSortDraft(null)}

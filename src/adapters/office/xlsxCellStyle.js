@@ -99,6 +99,17 @@ function parts(sheet) {
   const theme=palette(pathsByType.theme?sheet.read(pathsByType.theme):"");
   return {...pathsByType,xml,theme,...table(xml)};
 }
+export function calendarStyles(sheet) {
+  const {cellXfs,formats}=parts(sheet);
+  return id=>{
+    const code=Number(get(cellXfs,id).attrs.numFmtId??0);
+    const custom=formats.get(code);
+    if (custom) return /[yd]/i.test(custom.replace(/"[^"]*"|\[[^\]]*\]|\\./g,""));
+    return (code>=14 && code<=17) || code===22 || (code>=27 && code<=31) ||
+      (code>=34 && code<=36) || (code>=50 && code<=58);
+  };
+}
+
 // Resolve explicit cell formats once per sort. Conditional colours and
 // indexed palettes must not be mistaken for an explicit RGB match.
 export function sortPalette(sheet,by,put) {
@@ -138,7 +149,19 @@ export function sortPalette(sheet,by,put) {
     put(style,xml.slice(0,start)+next+xml.slice(end));
     return records.length;
   }
-  return {color,record};
+  function lookup(id) {
+    const colors=[];
+    walk(xml,(n,p)=>{
+      if (n.name==="fgColor" && p?.name==="patternFill") p.rgb=n.attrs.rgb;
+      if (n.name==="patternFill" && p?.name==="fill") p.rgb=n.rgb;
+      if (n.name==="fill" && p?.name==="dxf") p.rgb=n.rgb;
+      if (n.name==="dxf" && p?.name==="dxfs") colors.push(n.rgb);
+    });
+    const rgb=colors[id]?.slice(-6);
+    if (!rgb) throw Error("저장된 필터 색을 확인하세요.");
+    return rgb.toUpperCase();
+  }
+  return {color,record,lookup};
 }
 
 function areaOf(range) {

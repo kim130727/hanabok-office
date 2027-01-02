@@ -61,11 +61,20 @@ export function XlsxRibbon({ tab, filterTools, onSortDetails, onCalculation, onD
           <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}
             onClick={()=>filterTools.open("blank")}><Filter/>고급 필터</button>
           <RibbonMenu label="고급 필터 옵션" disabled={locked} className="hb-arrow">
-            {filterTools.modes.map(([mode,label],i)=><button key={mode} type="button" className="hb-key"
+            {filterTools.modes.slice(0,10).map(([mode,label],i)=><button key={mode} type="button" className="hb-key"
               data-command={"xlsx."+(1021+i)} aria-haspopup="dialog" disabled={locked}
               onClick={()=>filterTools.open(mode)}>{label}</button>)}
             <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}
               onClick={()=>filterTools.open("clear")}>고급 필터 해제</button>
+          </RibbonMenu>
+        </div>}
+        {filterTools&&<div className="hb-split">
+          <button type="button" className="hb-key" aria-haspopup="dialog" disabled={locked}
+            onClick={()=>filterTools.open("today")}><Filter/>날짜 필터</button>
+          <RibbonMenu label="날짜 필터 옵션" disabled={locked} className="hb-arrow">
+            {filterTools.modes.slice(10).map(([mode,label],i)=><button key={mode} type="button" className="hb-key"
+              data-command={"xlsx."+(1031+i)} aria-haspopup="dialog" disabled={locked}
+              onClick={()=>filterTools.open(mode)}>{label}</button>)}
           </RibbonMenu>
         </div>}
       </Group>;
